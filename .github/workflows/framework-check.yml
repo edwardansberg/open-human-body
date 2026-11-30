@@ -1,0 +1,20 @@
+name: Framework checks
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    # This repository only. A project generated from the template deletes this
+    # file in its first session; until then the job is skipped there.
+    if: github.repository == 'edwardansberg/progress-driven-sdlc'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Links, size budget and neutral state
+        run: python3 docs/upstream/check.py
