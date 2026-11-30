@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Open Human Body</title>
+    <meta
+      name="description"
+      content="An open-source 3D model of the human body in your browser: skeleton, muscles, nervous system, vessels and organs. Switch layers, search parts and fly the camera anywhere."
+    />
+    <meta name="color-scheme" content="dark" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2315181d'/%3E%3Ccircle cx='16' cy='8' r='4' fill='%23e8dcc0'/%3E%3Cpath d='M16 13v9m-6-7h12m-9 13l3-6 3 6' stroke='%23e8dcc0' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header class="topbar">
+        <h1>Open Human Body</h1>
+        <div class="search" role="search">
+          <label class="visually-hidden" for="search-input">Search body parts</label>
+          <input
+            id="search-input"
+            type="search"
+            role="combobox"
+            aria-expanded="false"
+            aria-controls="search-results"
+            aria-autocomplete="list"
+            placeholder="Search parts, for example femur"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <ul id="search-results" role="listbox" aria-label="Search results" hidden></ul>
+        </div>
+        <div class="toolbar">
+          <button id="btn-panels" type="button" aria-pressed="false" class="only-narrow">Layers</button>
+          <button id="btn-reset" type="button" title="Show the whole body from the front (R)">Reset view</button>
+          <button id="btn-fly" type="button" aria-pressed="false" title="Drag to look around instead of turning the body (F)">
+            Fly mode
+          </button>
+          <button id="btn-ghost" type="button" aria-pressed="false" title="Make everything except the selection see-through (G)">
+            See through
+          </button>
+          <button id="btn-help" type="button">Help</button>
+          <button id="btn-about" type="button">About</button>
+        </div>
+      </header>
+
+      <aside id="sidebar" aria-label="Layers and places">
+        <section aria-labelledby="layers-heading">
+          <h2 id="layers-heading">Layers</h2>
+          <ul id="layer-list" class="layer-list"></ul>
+          <button id="btn-show-all" type="button" hidden>Show hidden parts</button>
+        </section>
+        <section aria-labelledby="places-heading">
+          <h2 id="places-heading">Places</h2>
+          <ul id="place-list" class="place-list"></ul>
+        </section>
+      </aside>
+
+      <main>
+        <canvas
+          id="view"
+          tabindex="0"
+          aria-label="3D view of the body. Drag to turn, scroll to move closer, W A S D Q E to fly, arrow keys to turn. Use the search field and the layer list to choose what is shown."
+        ></canvas>
+        <div id="hover-label" class="hover-label" hidden></div>
+        <div id="overlay" class="overlay" hidden>
+          <div class="overlay-box" role="alert">
+            <p id="overlay-text"></p>
+            <button id="overlay-retry" type="button" hidden>Try again</button>
+          </div>
+        </div>
+      </main>
+
+      <aside id="info" aria-label="Selected part" aria-live="polite"></aside>
+
+      <footer class="status">
+        <span id="status-text" role="status"></span>
+        <span class="credit">
+          Model data: <a id="credit-link" href="#" target="_blank" rel="noopener">BodyParts3D</a>, © DBCLS, CC BY 4.0
+        </span>
+      </footer>
+    </div>
+
+    <dialog id="help-dialog" aria-labelledby="help-title">
+      <h2 id="help-title">How to move around</h2>
+      <dl class="keys">
+        <dt>Drag</dt>
+        <dd>Turn the body around the point you grabbed. In fly mode: look around.</dd>
+        <dt>Right drag, or Shift + drag</dt>
+        <dd>Slide the view sideways.</dd>
+        <dt>Scroll, or pinch</dt>
+        <dd>Move towards the point under the cursor. Keep scrolling to pass through a surface and go inside.</dd>
+        <dt>W A S D, Q E</dt>
+        <dd>Fly forward, left, back, right, down, up. Hold Shift to go faster. The flight slows down near surfaces.</dd>
+        <dt>Arrow keys, + and −</dt>
+        <dd>Turn, move closer, move away.</dd>
+        <dt>Click</dt>
+        <dd>Select a part. Double-click to select and move to it.</dd>
+        <dt>/</dt>
+        <dd>Search. Enter picks the first result.</dd>
+        <dt>R, F, G, H, I, Esc</dt>
+        <dd>Reset the view, fly mode, see through, hide the selection, show only the selection, clear the selection.</dd>
+      </dl>
+      <p>
+        To go inside the nose or the ear, pick it under <em>Places</em>, or scroll into it and switch to fly mode. A
+        layer set to half see-through or less lets clicks pass through to what is behind it.
+      </p>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </dialog>
+
+    <dialog id="about-dialog" aria-labelledby="about-title">
+      <h2 id="about-title">About Open Human Body</h2>
+      <p>
+        An open-source 3D model of the human body that runs in the browser. Version <span id="about-version"></span>.
+      </p>
+      <p>
+        The code is free software under the MIT licence:
+        <a href="https://github.com/edwardansberg/open-human-body" target="_blank" rel="noopener"
+          >github.com/edwardansberg/open-human-body</a
+        >.
+      </p>
+      <p id="about-data"></p>
+      <p>
+        This is an educational model of one adult male body. It is not a medical device and is no basis for diagnosis
+        or treatment. Some structures are missing from the source data; the README lists them.
+      </p>
+      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
