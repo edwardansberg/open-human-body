@@ -154,18 +154,32 @@ export class Navigation {
   }
 
   /**
-   * A view that frames a box.
+   * A view that frames a box, whatever the shape of the window.
    * @param fill how much of the view the box may take, 0 to 1
    * @param direction from the box towards the camera; default: keep the
    *   current viewing direction
    */
   viewOfBox(min: Vec3, max: Vec3, fill = 0.7, direction?: Vec3): View {
     const center = new THREE.Vector3((min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2);
-    const radius = Math.max(0.005, Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2);
-    const halfFov = THREE.MathUtils.degToRad(this.camera.fov / 2);
-    const aspect = Math.min(1, this.camera.aspect);
-    const distance = radius / (Math.sin(halfFov) * fill * aspect);
     const away = direction ? new THREE.Vector3(...direction).normalize() : this.forward().negate();
+    // The camera's axes when it looks at the centre from that direction.
+    const angles = anglesTowards(away, new THREE.Vector3(), this.yaw);
+    const orientation = quaternionOf(angles.yaw, angles.pitch);
+    const right = new THREE.Vector3(1, 0, 0).applyQuaternion(orientation);
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(orientation);
+    // How far the box reaches sideways, upwards and towards the camera.
+    let halfWidth = 0.005;
+    let halfHeight = 0.005;
+    let halfDepth = 0;
+    const corner = new THREE.Vector3();
+    for (let i = 0; i < 8; i++) {
+      corner.set(i & 1 ? max[0] : min[0], i & 2 ? max[1] : min[1], i & 4 ? max[2] : min[2]).sub(center);
+      halfWidth = Math.max(halfWidth, Math.abs(corner.dot(right)));
+      halfHeight = Math.max(halfHeight, Math.abs(corner.dot(up)));
+      halfDepth = Math.max(halfDepth, Math.abs(corner.dot(away)));
+    }
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const distance = Math.max(halfHeight / tan, halfWidth / (tan * this.camera.aspect)) / fill + halfDepth;
     const position = center.clone().addScaledVector(away, distance);
     return { position: position.toArray() as Vec3, target: center.toArray() as Vec3 };
   }

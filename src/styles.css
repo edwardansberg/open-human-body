@@ -504,14 +504,13 @@ dialog form {
     max-width: none;
   }
 
+  /* The drawer shares the grid cell of the view and lies on top of it, so
+     that the top bar with its "Layers" button stays reachable. */
   #sidebar {
-    position: absolute;
-    z-index: 15;
-    top: 0;
-    bottom: 0;
-    left: 0;
-    width: min(300px, 86vw);
     grid-area: main;
+    z-index: 15;
+    justify-self: start;
+    width: min(300px, 86vw);
     display: none;
   }
 

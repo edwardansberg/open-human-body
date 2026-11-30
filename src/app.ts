@@ -89,7 +89,7 @@ export class App {
       catalog = await loadCatalog(dataUrl);
     } catch (error) {
       const reason = error instanceof Error ? error.message : String(error);
-      overlay(`The body model could not be loaded. ${reason}`, () => void App.start());
+      overlay(`The body model could not be loaded. ${reason}`, () => location.reload());
       return null;
     }
     overlay(null);
