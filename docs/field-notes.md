@@ -95,3 +95,63 @@ File: `release.md`, "Release receipts".
 Kind: Open question.
 
 The owner speaks of version numbers ("the word to call a release version 1.0"). The default receipt is a dated tag. The framework does not say how a version relates to a receipt. Chosen: dated `live-*` receipts whose message names the product version from `package.json`.
+
+### 11. Sub-agents: the framework invites, the host tool forbids
+
+File: `AGENTS.md`, "Authority" ("Use sub-agents whenever your tool offers them and they help"); `collaboration.md`.
+Kind: Unsure.
+
+The agent's host tool tells it not to start sub-agents unless the user asks, because each one is costly. `AGENTS.md` says host controls always apply, and two lines later invites sub-agents freely. The agent started exactly one, a read-only review of the result, because here the builder is also the one who accepts, and an independent look is the only second pair of eyes. It did its own research and tests itself.
+
+Change proposed: "whenever they help" could read "when the host allows them and the work gains more than they cost"; and name the case that matters most: a review of the result when acceptance is delegated.
+
+### 12. A runbook written before its first use
+
+File: `evidence.md`, "Records and status"; `documents.md`, runbooks ("the last verification date and its source"); `release.md`, step 3.
+Kind: Unsure.
+
+`release.md` has the runbook written after the first release. This goal builds the release workflow, so the runbook was written with it, before any release. Its "Last verified" line then has to say that it is not verified yet, which is close to the kind of status sentence that `evidence.md` forbids ("no release exists yet").
+
+Change proposed: allow "Last verified: never" in a runbook as a statement about the document, or say that a runbook is written only after its first run.
+
+### 13. No home for developer documents
+
+File: `documents.md`; `AGENTS.md`, "Where things live".
+Kind: Open question.
+
+The product asks for documents from which an AI agent can extend the app. The framework names homes for runbooks (`docs/ops/`) and security (`docs/security/`), and tells context to stay a short map. It names no home for architecture and how-to documents. Chosen: `docs/dev/`, linked from context and the README.
+
+### 14. Reading cost of a first session that goes to release
+
+File: all playbooks.
+Kind: Slowed.
+
+The fifteen framework files read in this session are about 55,000 bytes. Each was read once, at its trigger or just before. The one-playbook-per-step design works for a session that does one step; a session that is handed the whole lifecycle reads everything anyway, and the triggers add no saving.
+
+### 15. What worked without friction
+
+Not a problem, recorded for balance.
+
+- `plan.md`, "first slice as one real workflow inside a usable shell": it shaped the first build well. Status from real evidence, an error the user can recover from, labelled controls and keyboard use were all things the agent would otherwise have left for later.
+- `publish.md`, "inspect the metadata before the first push": this is what surfaced note 4.
+- `evidence.md`, Passed, Failed, Skipped and Pending as different results: it kept the record honest about what a browser check on one strong machine does and does not show.
+- The 6,000-byte limit on the record forced a short plan; the detail went to `docs/dev/` and `docs/data-sources.md`, where it is more useful.
+
+### 16. The review by a sub-agent paid for itself
+
+File: `collaboration.md`, "Sub-agents and review".
+Kind: Worked; one change proposed.
+
+The agent had tried the result in its browser and found it good. A read-only review by a sub-agent then found 11 real defects in the interface and the camera, among them a search result that stayed invisible and a wheel that raced on trackpads. The page's advice held: a bounded task, the snapshot, the evidence expected back; findings treated as evidence; the cycle ended after one round. The review ran about eight minutes, during which the agent had little useful work that did not touch the reviewed files.
+
+Change proposed: where the builder also accepts, `close.md` could require one independent review before acceptance, not leave it to judgment. And `collaboration.md` could say what to do while a review runs: prepare the record and the evidence file, do not touch the reviewed code.
+
+### 17. The session ends at the first acceptance point
+
+File: `build.md`, step 5 ("Then stop for review"); `authority.md` (note 1).
+Kind: Blocked.
+
+The owner asked for a run through all goals to a release, with few messages. The result of the first goal is ready, and the session stops here: acceptance, merge, the repository setting for the public site and the release are all human-only until the owner writes in this session. The agent did not start the next goal, because the framework allows one active goal and tells the agent to stop at review. One confirming message removes the block for the rest of the project.
+
+Open question: may an agent that waits for an acceptance it will give itself, once confirmed, plan the next goal meanwhile? `collaboration.md` says one active workstream; nothing says whether planning ahead counts.
+
