@@ -2,7 +2,9 @@
 
 An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear.
 
-**Status: early.** The explorable body is being built. Moving body parts, muscle activity and animations such as walking are the next goals; see the [roadmap](docs/roadmap.md).
+**Try it:** https://edwardansberg.github.io/open-human-body/
+
+**Status: early.** The explorable body is there. A more complete body, moving body parts with muscle activity, and animations such as walking are the next goals; see the [roadmap](docs/roadmap.md).
 
 ## Run it
 
