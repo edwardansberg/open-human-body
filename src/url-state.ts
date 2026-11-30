@@ -12,6 +12,8 @@ export interface UrlState {
   select?: string;
   view?: View;
   mode?: NavigationMode;
+  /** See-through mode. */
+  ghost?: boolean;
 }
 
 const round = (n: number): string => String(Number(n.toFixed(4)));
@@ -24,6 +26,7 @@ export function encodeState(state: UrlState): string {
   if (state.select) pairs.push(`select=${state.select}`);
   if (state.view) pairs.push(`view=${[...state.view.position, ...state.view.target].map(round).join(',')}`);
   if (state.mode === 'fly') pairs.push('mode=fly');
+  if (state.ghost) pairs.push('ghost=1');
   return pairs.join('&');
 }
 
@@ -52,5 +55,6 @@ export function decodeState(hash: string): UrlState {
     }
   }
   if (params.get('mode') === 'fly') state.mode = 'fly';
+  if (params.get('ghost') === '1') state.ghost = true;
   return state;
 }

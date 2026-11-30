@@ -148,8 +148,13 @@ export class Navigation {
     this.dirty = true;
   }
 
-  /** True while a flight started by flyTo is under way. */
+  /**
+   * True while a flight started by flyTo is under way. A flight whose time
+   * is over is finished here, so that it also ends when the browser draws
+   * no frames, as in a background tab.
+   */
   isFlying(): boolean {
+    if (this.flight && performance.now() - this.flight.startedAt >= this.flight.duration * 1000) this.advanceFlight();
     return this.flight !== null;
   }
 
@@ -267,7 +272,10 @@ export class Navigation {
     const distance = surface ? surface.distanceTo(this.camera.position) : this.camera.position.distanceTo(this.pivot);
     // Far away: a share of the distance. Close up: fixed small steps, which
     // carry the camera through the surface and on into what is behind it.
-    const step = Math.max(MIN_STEP, distance * (1 - Math.pow(0.85, Math.abs(amount))));
+    // The floor shrinks with the input, so that a trackpad's many small
+    // events add up to the same speed as a wheel's few large ones.
+    const floor = MIN_STEP * Math.min(1, Math.abs(amount));
+    const step = Math.max(floor, distance * (1 - Math.pow(0.85, Math.abs(amount))));
     this.camera.position.addScaledVector(direction, Math.sign(amount) * step);
     if (this.mode === 'fly') this.pivot.copy(this.camera.position).addScaledVector(this.forward(), Math.max(0.05, distance));
     this.changed();
@@ -341,7 +349,12 @@ export class Navigation {
   // ---- input ---------------------------------------------------------------
 
   private readonly onKeyDown = (event: KeyboardEvent): void => {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.altKey) {
+      // With a modifier held, some systems send no key-up for the other
+      // keys; forget them, so that none stays pressed.
+      this.keys.clear();
+      return;
+    }
     if (event.code in MOVE_KEYS || event.code in TURN_KEYS || event.code.startsWith('Shift')) {
       this.keys.add(event.code);
       this.stopFlight();
@@ -408,9 +421,15 @@ export class Navigation {
       const center = this.pointerCenter();
       if (this.pinchDistance > 0 && spread > 0) {
         const amount = Math.log(spread / this.pinchDistance) / Math.log(1 / 0.85);
-        if (Math.abs(amount) > 0.01) this.dolly(center.x, center.y, amount);
+        // Keep the reference until the fingers have moved enough, so that a
+        // slow pinch adds up instead of being lost.
+        if (Math.abs(amount) > 0.01) {
+          this.dolly(center.x, center.y, amount);
+          this.pinchDistance = spread;
+        }
+      } else {
+        this.pinchDistance = spread;
       }
-      this.pinchDistance = spread;
       this.pan(dx / 2, dy / 2);
     }
   };
@@ -418,6 +437,8 @@ export class Navigation {
   private readonly onPointerUp = (event: PointerEvent): void => {
     if (!this.pointers.delete(event.pointerId)) return;
     if (this.element.hasPointerCapture(event.pointerId)) this.element.releasePointerCapture(event.pointerId);
+    // A third finger lifted: measure the pinch anew from the two that stay.
+    if (this.pointers.size === 2) this.pinchDistance = this.pointerSpread();
     if (this.pointers.size > 0 || this.dragMoved || event.type === 'pointercancel' || this.dragButton !== 0) return;
     const now = performance.now();
     const isDouble =

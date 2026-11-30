@@ -20,6 +20,8 @@ export class App {
   private readonly viewer: Viewer;
   private readonly navigation: Navigation;
   private readonly ui: Ui;
+  /** True while see-through mode is on because a selection asked for it. */
+  private autoGhost = false;
   private uiQueued = false;
   private urlTimer = 0;
   private hoverPosition: { x: number; y: number } | null = null;
@@ -130,12 +132,19 @@ export class App {
         const group = this.catalog.parts[index]!.group;
         if (!this.model.isGroupVisible(group)) this.model.setGroupVisible(group, true);
       }
+      // ... and when "Hide" or "Show only this" had removed it.
+      this.model.unhide(parts);
       this.model.setSelected(parts);
-      if (reveal && !this.model.isGhost()) this.model.setGhost(true);
+      if (reveal && !this.model.isGhost()) {
+        this.model.setGhost(true);
+        this.autoGhost = true;
+      }
       if (focus) this.focusSelection();
     } else {
       this.model.setSelected([]);
-      if (this.model.isGhost()) this.model.setGhost(false);
+      // See-through mode that the user switched on stays on.
+      if (this.autoGhost) this.model.setGhost(false);
+      this.autoGhost = false;
     }
     this.queueUi();
     this.queueUrl();
@@ -177,7 +186,9 @@ export class App {
   }
 
   setGhost(ghost: boolean): void {
+    this.autoGhost = false;
     this.model.setGhost(ghost);
+    this.queueUrl();
   }
 
   resetView(): void {
@@ -190,10 +201,11 @@ export class App {
   goToPlace(id: string): boolean {
     const place = PLACES.find((p) => p.id === id);
     if (!place) return false;
-    for (const layer of place.layers) {
+    const known = (layer: string) => this.catalog.layers.some((l) => l.id === layer);
+    for (const layer of place.layers.filter(known)) {
       if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
     }
-    for (const layer of place.hide ?? []) {
+    for (const layer of (place.hide ?? []).filter(known)) {
       if (this.model.layerState(layer).visible) void this.setLayerVisible(layer, false);
     }
     if (place.select) this.selectById(place.select, false, true);
@@ -242,9 +254,13 @@ export class App {
     };
   }
 
-  /** Resolves when no visible layer is loading and no flight is under way. */
+  /**
+   * Resolves when no visible layer is loading and no flight is under way.
+   * A layer that failed to load stays failed; `state()` shows its status.
+   */
   async whenLoaded(): Promise<void> {
-    await Promise.all(this.model.layerStatesList().filter((l) => l.visible).map((l) => this.model.loadLayer(l.id)));
+    const waiting = this.model.layerStatesList().filter((l) => l.visible && l.status !== 'error');
+    await Promise.all(waiting.map((l) => this.model.loadLayer(l.id)));
     while (this.navigation.isFlying()) await new Promise((resolve) => setTimeout(resolve, 50));
   }
 
@@ -267,7 +283,8 @@ export class App {
     for (const id of layers) void this.model.setLayerVisible(id, true);
     this.navigation.setView(state.view ?? this.viewOfPlace(PLACES[0]!));
     if (state.mode) this.navigation.setMode(state.mode);
-    if (state.select) this.selectById(state.select, !state.view, true);
+    if (state.select) this.selectById(state.select, !state.view, false);
+    if (state.ghost) this.model.setGhost(true);
     this.queueUi();
   }
 
@@ -307,7 +324,7 @@ export class App {
   }
 
   private shortcut(event: KeyboardEvent): void {
-    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.ctrlKey || event.metaKey || event.altKey || event.repeat) return;
     switch (event.code) {
       case 'KeyR':
         this.resetView();
@@ -366,7 +383,7 @@ export class App {
     });
   }
 
-  /** Writes the shareable state to the address bar, at most twice a second. */
+  /** Writes the shareable state to the address bar, half a second after the last change. */
   private queueUrl(): void {
     window.clearTimeout(this.urlTimer);
     this.urlTimer = window.setTimeout(() => {
@@ -377,6 +394,7 @@ export class App {
         select: this.selection ? this.catalog.idOf(this.selection) : undefined,
         view: this.getView(),
         mode: this.navigation.mode,
+        ghost: this.model.isGhost(),
       });
       history.replaceState(null, '', `#${hash}`);
     }, 500);

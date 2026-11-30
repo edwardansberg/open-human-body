@@ -42,7 +42,7 @@ describe('places', () => {
     for (const place of PLACES) {
       expect(ids.has(place.id)).toBe(false);
       ids.add(place.id);
-      for (const layer of place.layers) expect(layers.has(layer), `${place.id}: ${layer}`).toBe(true);
+      for (const layer of [...place.layers, ...(place.hide ?? [])]) expect(layers.has(layer), `${place.id}: ${layer}`).toBe(true);
       expect(Boolean(place.view) !== Boolean(place.fit), `${place.id}: give view or fit`).toBe(true);
       if (place.view) {
         const distance = new THREE.Vector3(...place.view.position).distanceTo(new THREE.Vector3(...place.view.target));

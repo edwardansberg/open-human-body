@@ -7,6 +7,7 @@ import { NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
 import { MeshoptDecoder } from 'meshoptimizer';
 import { beforeAll, describe, expect, it } from 'vitest';
+import { PLACES } from '../src/content/places';
 import { Catalog } from '../src/model/catalog';
 import type { ModelIndex } from '../src/model/types';
 
@@ -89,6 +90,12 @@ describe('index.json', () => {
     expect(layerOf('right inferior nasal concha')).toBe('skeleton');
     expect(layerOf('left temporal bone')).toBe('skeleton');
     expect(layerOf('external ear')).toBe('skin');
+  });
+
+  it('knows every part or set that a place selects', () => {
+    for (const place of PLACES) {
+      if (place.select) expect(catalog.find(place.select), `${place.id}: ${place.select}`).not.toBeNull();
+    }
   });
 
   it('finds sets and parts through the catalog', () => {

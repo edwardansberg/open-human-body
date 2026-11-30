@@ -64,7 +64,12 @@ export class Viewer {
 
   /** The nearest clickable part under a screen position. */
   pick(clientX: number, clientY: number): PickResult | null {
-    return this.cast(this.rayAt(clientX, clientY), this.model.pickable());
+    const ray = this.rayAt(clientX, clientY);
+    const solid = this.cast(ray, this.model.pickable());
+    if (solid || !this.model.isGhost()) return solid;
+    // See-through mode: a click that misses the solid selection selects the
+    // see-through part under the cursor.
+    return this.cast(ray, this.model.visibleMeshes());
   }
 
   /** The nearest visible surface under a screen position, for navigation. */
@@ -74,6 +79,7 @@ export class Viewer {
 
   /** The distance to the nearest visible surface straight ahead. */
   distanceAhead(): number | null {
+    this.camera.updateMatrixWorld();
     this.raycaster.setFromCamera(new THREE.Vector2(0, 0), this.camera);
     return this.cast(this.raycaster, this.model.visibleMeshes())?.distance ?? null;
   }
@@ -84,6 +90,8 @@ export class Viewer {
       ((clientX - rect.left) / rect.width) * 2 - 1,
       -((clientY - rect.top) / rect.height) * 2 + 1,
     );
+    // The camera may have moved since the last drawn frame.
+    this.camera.updateMatrixWorld();
     this.raycaster.setFromCamera(ndc, this.camera);
     return this.raycaster;
   }

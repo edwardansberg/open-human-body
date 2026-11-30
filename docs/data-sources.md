@@ -24,9 +24,9 @@ Files used by the build; sizes in bytes; checksums in [`tools/data/source.mjs`](
 
 Also downloaded on 2026-11-30 and not used: `partof_BP3D_4.0_obj_99.zip`, 64,785,437 bytes (its 1,258 mesh files are all contained in the is-a archive), and `README_e.html`, 19,263 bytes.
 
-Where it lives: the download stays in `.cache/bodyparts3d/`, which Git ignores. The repository holds the derived web model in `public/data/` (about 7 MB), under the same licence; see [DATA-LICENSE.md](../DATA-LICENSE.md).
+Where it lives: the download stays in `.cache/bodyparts3d/`, which Git ignores. The repository holds the derived web model in `public/data/` (about 14 MB), under the same licence; see [DATA-LICENSE.md](../DATA-LICENSE.md).
 
-What the build changes: files that belong to one named part are merged; coordinates are converted from millimetres to metres with the y axis up; equal vertices are welded; meshes are simplified to within 0.4 mm of the source surface (0.8 mm for parts longer than 25 cm); normals are recomputed; positions are stored with 14 bits per axis.
+What the build changes: files that belong to one named part are merged; coordinates are converted from millimetres to metres with the y axis up; equal vertices are welded; dense meshes are thinned to a common density per layer, staying within 0.3 mm of the source surface; normals are recomputed; positions are stored with 14 bits per axis.
 
 Known gaps of the source, verified in the name tables on 2026-11-30: no peripheral nerves, no spinal cord, no lung tissue, no middle or inner ear. One adult male body.
 

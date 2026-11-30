@@ -14,7 +14,7 @@ await app.whenLoaded();            // visible layers are loaded, no flight is un
 The page keeps its shareable state in the hash and reads it on load:
 
 ```text
-#layers=skeleton,organs&opacity=skin:0.3&select=FMA7088&view=0.13,1.35,0.54,0.02,1.31,0.12&mode=fly
+#layers=skeleton,organs&opacity=skin:0.3&select=FMA7088&view=0.13,1.35,0.54,0.02,1.31,0.12&mode=fly&ghost=1
 ```
 
 - `layers`: visible layer ids. Without it, the default layers are shown.
@@ -22,6 +22,7 @@ The page keeps its shareable state in the hash and reads it on load:
 - `select`: FMA id of a part or a set.
 - `view`: camera position x,y,z and target x,y,z in metres.
 - `mode`: `fly`, or absent for orbit.
+- `ghost`: `1` when see-through mode is on.
 
 Changing only the hash does not reload the page. Call `location.reload()` afterwards, or use the methods below.
 
@@ -31,7 +32,7 @@ Changing only the hash does not reload the page. Call `location.reload()` afterw
 - `app.catalog.find(id)`: a selection for an FMA id, or null. `app.catalog.nameOf(selection)`, `partsOf(selection)`, `boundsOf(partIndices)`.
 - `app.selectById(id, focus = true, reveal = focus)`: select a part or a set. `focus` flies the camera to it; `reveal` makes everything else see-through. Returns false for an unknown id.
 - `app.select(null)`: clear the selection.
-- `app.setLayerVisible(id, visible)`: returns a promise that resolves when the layer has loaded.
+- `app.setLayerVisible(id, visible)`: returns a promise that resolves when the layer has loaded or has failed to load; `app.state().layers` shows which.
 - `app.setLayerOpacity(id, opacity)`: 0.05 to 1.
 - `app.hideSelection()`, `app.isolateSelection()`, `app.showAll()`.
 - `app.setGhost(true | false)`: see-through mode.
@@ -73,5 +74,5 @@ app.partAt(box.left + box.width / 2, box.top + box.height / 2);
 ## Notes for automated checks
 
 - The view draws only when something changed. `app.state().frames` rises when a frame was drawn.
-- Flights are timed by the clock, so they end on time even when the browser draws few frames, as it does for a background tab.
+- Flights are timed by the clock. `whenLoaded()` and `state()` finish a flight whose time is over, so a script does not hang when the browser draws no frames, as in a background tab.
 - Ids of interface elements are stable: `search-input`, `layer-check-<layer>`, `layer-opacity-<layer>`, `btn-reset`, `btn-fly`, `btn-ghost`, `view`.

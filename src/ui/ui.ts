@@ -110,16 +110,6 @@ export class Ui {
     this.hoverLabel.style.top = `${y}px`;
   }
 
-  /** Covers the view with a message. A retry callback adds a button. */
-  showOverlay(message: string | null, retry?: () => void): void {
-    const overlay = byId('overlay');
-    overlay.hidden = message === null;
-    byId('overlay-text').textContent = message ?? '';
-    const button = byId<HTMLButtonElement>('overlay-retry');
-    button.hidden = !retry;
-    button.onclick = retry ?? null;
-  }
-
   focusSearch(): void {
     this.searchInput.focus();
     this.searchInput.select();
@@ -129,11 +119,20 @@ export class Ui {
     // Rebuild only when something shown changed, so that a slider that is
     // being dragged is not replaced under the pointer.
     const key = JSON.stringify([
-      state.layers.map((l) => [l.status, l.visible, Math.round(l.progress * 20), l.error]),
+      state.layers.map((l) => [l.status, l.visible, l.error]),
       state.groupVisible,
       [...this.expanded],
     ]);
-    if (key === this.lastLayerKey) return;
+    if (key === this.lastLayerKey) {
+      // Only a download moved on: change the text in place. Replacing the
+      // list would swallow a click that is under way on one of its controls.
+      for (const layer of state.layers) {
+        if (layer.status !== 'loading') continue;
+        const note = document.getElementById(`layer-note-${layer.id}`);
+        if (note) note.textContent = `loading ${Math.round(layer.progress * 100)} %`;
+      }
+      return;
+    }
     this.lastLayerKey = key;
     const focused = document.activeElement instanceof HTMLElement ? document.activeElement.id : '';
     this.layerList.replaceChildren(...state.layers.map((layer) => this.layerItem(layer, state)));
@@ -146,7 +145,7 @@ export class Ui {
     const groups = Object.entries(this.catalog.index.groups).filter(([, g]) => g.layer === layer.id);
     let note: HTMLElement | null = null;
     if (layer.status === 'loading') {
-      note = h('span', { class: 'layer-note' }, `loading ${Math.round(layer.progress * 100)} %`);
+      note = h('span', { class: 'layer-note', id: `layer-note-${layer.id}` }, `loading ${Math.round(layer.progress * 100)} %`);
     } else if (layer.status === 'error') {
       note = h(
         'span',
@@ -269,7 +268,7 @@ export class Ui {
       facts.push(['Layers', catalog.layersOf(selection).map((id) => catalog.layers.find((l) => l.id === id)!.name).join(', ')]);
     }
     facts.push(['Size', `${size[0]} × ${size[1]} × ${size[2]} mm`]);
-    facts.push(['FMA id', catalog.idOf(selection).replace('FMA', '')]);
+    facts.push(['FMA id', catalog.idOf(selection)]);
 
     const members =
       selection.type === 'set'
@@ -334,19 +333,25 @@ export class Ui {
     const input = this.searchInput;
     input.addEventListener('input', () => this.updateResults());
     input.addEventListener('focus', () => this.updateResults());
+    // Leaving the field, also with Tab, closes the list. A press on the list
+    // must not take the focus away before its click arrives.
+    input.addEventListener('blur', () => this.closeResults());
+    this.searchList.addEventListener('mousedown', (event) => event.preventDefault());
     input.addEventListener('keydown', (event) => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
         event.preventDefault();
-        if (this.results.length === 0) return;
-        const step = event.key === 'ArrowDown' ? 1 : -1;
-        this.activeResult = (this.activeResult + step + this.results.length) % this.results.length;
+        if (this.results.length === 0) this.updateResults();
+        const count = this.results.length;
+        if (count === 0) return;
+        // From "none active", down goes to the first and up to the last.
+        if (event.key === 'ArrowDown') this.activeResult = (this.activeResult + 1) % count;
+        else this.activeResult = (this.activeResult <= 0 ? count : this.activeResult) - 1;
         this.markActiveResult();
       } else if (event.key === 'Enter') {
         const hit = this.results[Math.max(0, this.activeResult)];
         if (hit) this.choose(hit);
       } else if (event.key === 'Escape') {
         this.closeResults();
-        input.blur();
       }
     });
     document.addEventListener('pointerdown', (event) => {
@@ -400,7 +405,8 @@ export class Ui {
 
   private choose(hit: SearchHit): void {
     this.closeResults();
-    this.searchInput.blur();
+    // Hand the keyboard to the view, so that the camera keys work at once.
+    byId('view').focus({ preventScroll: true });
     this.actions.select({ type: hit.type, index: hit.index }, true);
   }
 

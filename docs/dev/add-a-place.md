@@ -29,7 +29,7 @@ A place is an entry in the "Places" list: a named camera position, optionally wi
      mode: 'orbit',                    // 'fly' for a spot inside a cavity
    },
    ```
-4. Run `npm test`. A test checks ids, layer names and that each place has either `fit` or `view`.
+4. Run `npm test`. The tests check ids, the layer names in `layers` and `hide`, that `select` names a part or set that exists, and that each place has either `fit` or `view`.
 5. Open the place in the app and look at it in a wide and in a narrow window.
 
 ## Tips

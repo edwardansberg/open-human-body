@@ -202,6 +202,21 @@ export class BodyModel {
     this.onChange();
   }
 
+  /** Makes parts visible again that "hide" or "isolate" had removed. */
+  unhide(parts: readonly number[]): void {
+    let changed = false;
+    for (const p of parts) {
+      if (this.hidden.delete(p)) changed = true;
+      if (this.isolated && !this.isolated.has(p)) {
+        this.isolated.add(p);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    this.applyVisibility();
+    this.onChange();
+  }
+
   showAll(): void {
     this.hidden.clear();
     this.isolated = null;
@@ -251,7 +266,11 @@ export class BodyModel {
     );
   }
 
-  /** Meshes that a click can hit: visible and not see-through. */
+  /**
+   * Meshes that a click hits first: visible and not see-through. In
+   * see-through mode that is the selection only; the viewer falls back to
+   * every visible mesh when the click misses these.
+   */
   pickable(): THREE.Mesh[] {
     const out: THREE.Mesh[] = [];
     for (let i = 0; i < this.meshes.length; i++) {

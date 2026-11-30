@@ -9,6 +9,7 @@ describe('url state', () => {
       select: 'FMA24474',
       view: { position: [0.1, 1.5, 0.4], target: [0, 1.5, 0.1] },
       mode: 'fly',
+      ghost: true,
     };
     expect(decodeState('#' + encodeState(state))).toEqual(state);
   });
