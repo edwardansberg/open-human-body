@@ -1,0 +1,327 @@
+// The body in the scene: loads layer files on demand and owns everything
+// about how parts look: visibility, opacity, selection and hover highlight.
+import * as THREE from 'three';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Catalog } from '../model/catalog';
+
+export type LayerStatus = 'idle' | 'loading' | 'ready' | 'error';
+
+export interface LayerState {
+  id: string;
+  status: LayerStatus;
+  visible: boolean;
+  opacity: number;
+  /** 0 to 1 while loading. */
+  progress: number;
+  error: string | null;
+}
+
+/** Parts in a layer at or below this opacity let clicks pass through. */
+export const PICK_THROUGH_OPACITY = 0.5;
+const GHOST_OPACITY = 0.1;
+const SELECTED_EMISSIVE = new THREE.Color('#2f7fd6');
+const HOVER_EMISSIVE = new THREE.Color('#4a4a4a');
+
+interface GroupMaterials {
+  layer: string;
+  base: THREE.MeshStandardMaterial;
+  selected: THREE.MeshStandardMaterial;
+  hovered: THREE.MeshStandardMaterial;
+}
+
+export class BodyModel {
+  /** The scene node that holds every layer. */
+  readonly root = new THREE.Group();
+  /** Called after any change that needs a new frame or a UI refresh. */
+  onChange: () => void = () => {};
+
+  private readonly layerStates = new Map<string, LayerState>();
+  private readonly layerNodes = new Map<string, THREE.Group>();
+  private readonly loading = new Map<string, Promise<void>>();
+  private readonly groupVisible = new Map<string, boolean>();
+  private readonly materials = new Map<string, GroupMaterials>();
+  private readonly meshes: (THREE.Mesh | undefined)[];
+  private readonly hidden = new Set<number>();
+  private isolated: Set<number> | null = null;
+  private selected = new Set<number>();
+  private hovered: number | null = null;
+  private ghost = false;
+  private readonly loader: GLTFLoader;
+
+  constructor(
+    private readonly catalog: Catalog,
+    private readonly dataUrl: string,
+  ) {
+    this.root.name = 'body';
+    this.meshes = new Array<THREE.Mesh | undefined>(catalog.parts.length);
+    this.loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+    for (const layer of catalog.layers) {
+      this.layerStates.set(layer.id, { id: layer.id, status: 'idle', visible: false, opacity: 1, progress: 0, error: null });
+    }
+    for (const [id, group] of Object.entries(catalog.index.groups)) {
+      this.groupVisible.set(id, true);
+      const base = new THREE.MeshStandardMaterial({
+        name: id,
+        color: new THREE.Color(group.color),
+        roughness: 0.62,
+        metalness: 0,
+        side: THREE.DoubleSide,
+      });
+      const selected = base.clone();
+      selected.name = `${id}:selected`;
+      selected.emissive = SELECTED_EMISSIVE.clone();
+      selected.emissiveIntensity = 0.55;
+      selected.color.lerp(new THREE.Color('#9cc8ff'), 0.45);
+      const hovered = base.clone();
+      hovered.name = `${id}:hovered`;
+      hovered.emissive = HOVER_EMISSIVE.clone();
+      hovered.emissiveIntensity = 0.5;
+      this.materials.set(id, { layer: group.layer, base, selected, hovered });
+    }
+  }
+
+  // ---- layers --------------------------------------------------------------
+
+  layerState(id: string): LayerState {
+    const state = this.layerStates.get(id);
+    if (!state) throw new Error(`Unknown layer "${id}".`);
+    return state;
+  }
+
+  layerStatesList(): LayerState[] {
+    return this.catalog.layers.map((l) => this.layerState(l.id));
+  }
+
+  /** Shows or hides a layer. Showing loads its file the first time. */
+  setLayerVisible(id: string, visible: boolean): Promise<void> {
+    const state = this.layerState(id);
+    state.visible = visible;
+    this.applyVisibility();
+    this.onChange();
+    return visible ? this.loadLayer(id) : Promise.resolve();
+  }
+
+  setLayerOpacity(id: string, opacity: number): void {
+    this.layerState(id).opacity = Math.min(1, Math.max(0.05, opacity));
+    this.applyMaterials();
+    this.onChange();
+  }
+
+  isGroupVisible(group: string): boolean {
+    return this.groupVisible.get(group) ?? true;
+  }
+
+  setGroupVisible(group: string, visible: boolean): void {
+    this.groupVisible.set(group, visible);
+    this.applyVisibility();
+    this.onChange();
+  }
+
+  /** Loads a layer file. Safe to call again: retries after an error. */
+  loadLayer(id: string): Promise<void> {
+    const state = this.layerState(id);
+    if (state.status === 'ready') return Promise.resolve();
+    const running = this.loading.get(id);
+    if (running) return running;
+    const info = this.catalog.layers.find((l) => l.id === id)!;
+    state.status = 'loading';
+    state.progress = 0;
+    state.error = null;
+    this.onChange();
+    const url = `${this.dataUrl}${info.file}?v=${this.catalog.index.revision}`;
+    const promise = new Promise<void>((resolve) => {
+      this.loader.load(
+        url,
+        (gltf) => {
+          this.adoptLayer(id, gltf.scene);
+          state.status = 'ready';
+          state.progress = 1;
+          this.loading.delete(id);
+          this.applyVisibility();
+          this.onChange();
+          resolve();
+        },
+        (event) => {
+          state.progress = Math.min(0.99, event.loaded / (event.total || info.bytes));
+          this.onChange();
+        },
+        (error) => {
+          state.status = 'error';
+          state.error = error instanceof Error ? error.message : 'The layer file could not be loaded.';
+          this.loading.delete(id);
+          this.onChange();
+          resolve();
+        },
+      );
+    });
+    this.loading.set(id, promise);
+    return promise;
+  }
+
+  private adoptLayer(id: string, scene: THREE.Group): void {
+    const node = new THREE.Group();
+    node.name = `layer:${id}`;
+    const found: THREE.Mesh[] = [];
+    scene.traverse((object) => {
+      if ((object as THREE.Mesh).isMesh) found.push(object as THREE.Mesh);
+    });
+    scene.updateMatrixWorld(true);
+    for (const mesh of found) {
+      const selection = this.catalog.find(mesh.name);
+      if (!selection || selection.type !== 'part') continue;
+      const part = this.catalog.parts[selection.index]!;
+      // Keep the world transform: the files store quantized positions and put
+      // the scale and offset on the node.
+      mesh.matrix.copy(mesh.matrixWorld);
+      mesh.matrixAutoUpdate = false;
+      (mesh.material as THREE.Material).dispose();
+      mesh.material = this.materials.get(part.group)!.base;
+      mesh.userData.partIndex = selection.index;
+      this.meshes[selection.index] = mesh;
+      node.add(mesh);
+    }
+    node.updateMatrixWorld(true);
+    this.layerNodes.set(id, node);
+    this.root.add(node);
+    this.applyPartMaterials();
+  }
+
+  // ---- per-part state ------------------------------------------------------
+
+  hideParts(parts: readonly number[]): void {
+    for (const p of parts) this.hidden.add(p);
+    this.applyVisibility();
+    this.onChange();
+  }
+
+  /** Shows only these parts, in whatever layers are visible. */
+  isolate(parts: readonly number[] | null): void {
+    this.isolated = parts ? new Set(parts) : null;
+    this.applyVisibility();
+    this.onChange();
+  }
+
+  /** Makes parts visible again that "hide" or "isolate" had removed. */
+  unhide(parts: readonly number[]): void {
+    let changed = false;
+    for (const p of parts) {
+      if (this.hidden.delete(p)) changed = true;
+      if (this.isolated && !this.isolated.has(p)) {
+        this.isolated.add(p);
+        changed = true;
+      }
+    }
+    if (!changed) return;
+    this.applyVisibility();
+    this.onChange();
+  }
+
+  showAll(): void {
+    this.hidden.clear();
+    this.isolated = null;
+    this.applyVisibility();
+    this.onChange();
+  }
+
+  hiddenCount(): number {
+    return this.hidden.size;
+  }
+
+  isIsolating(): boolean {
+    return this.isolated !== null;
+  }
+
+  setSelected(parts: readonly number[]): void {
+    this.selected = new Set(parts);
+    this.applyPartMaterials();
+    this.onChange();
+  }
+
+  setHovered(part: number | null): void {
+    if (part === this.hovered) return;
+    this.hovered = part;
+    this.applyPartMaterials();
+    this.onChange();
+  }
+
+  /** Makes everything except the selection nearly transparent. */
+  setGhost(ghost: boolean): void {
+    this.ghost = ghost;
+    this.applyMaterials();
+    this.onChange();
+  }
+
+  isGhost(): boolean {
+    return this.ghost;
+  }
+
+  isPartVisible(index: number): boolean {
+    const part = this.catalog.parts[index]!;
+    return (
+      this.layerState(part.layer).visible &&
+      this.isGroupVisible(part.group) &&
+      !this.hidden.has(index) &&
+      (this.isolated === null || this.isolated.has(index))
+    );
+  }
+
+  /**
+   * Meshes that a click hits first: visible and not see-through. In
+   * see-through mode that is the selection only; the viewer falls back to
+   * every visible mesh when the click misses these.
+   */
+  pickable(): THREE.Mesh[] {
+    const out: THREE.Mesh[] = [];
+    for (let i = 0; i < this.meshes.length; i++) {
+      const mesh = this.meshes[i];
+      if (!mesh || !mesh.visible) continue;
+      if (!this.selected.has(i)) {
+        if (this.ghost) continue;
+        if (this.layerState(this.catalog.parts[i]!.layer).opacity <= PICK_THROUGH_OPACITY) continue;
+      }
+      out.push(mesh);
+    }
+    return out;
+  }
+
+  /** Every visible mesh, also the see-through ones: for camera navigation. */
+  visibleMeshes(): THREE.Mesh[] {
+    return this.meshes.filter((m): m is THREE.Mesh => !!m && m.visible);
+  }
+
+  // ---- applying state to the scene ----------------------------------------
+
+  private applyVisibility(): void {
+    for (let i = 0; i < this.meshes.length; i++) {
+      const mesh = this.meshes[i];
+      if (mesh) mesh.visible = this.isPartVisible(i);
+    }
+  }
+
+  private applyMaterials(): void {
+    for (const { layer, base, hovered } of this.materials.values()) {
+      const opacity = this.ghost ? GHOST_OPACITY : this.layerState(layer).opacity;
+      for (const material of [base, hovered]) {
+        const transparent = opacity < 1;
+        if (material.transparent !== transparent) material.needsUpdate = true;
+        material.transparent = transparent;
+        material.opacity = opacity;
+        material.depthWrite = !transparent;
+      }
+    }
+    this.applyPartMaterials();
+  }
+
+  private applyPartMaterials(): void {
+    for (let i = 0; i < this.meshes.length; i++) {
+      const mesh = this.meshes[i];
+      if (!mesh) continue;
+      const set = this.materials.get(this.catalog.parts[i]!.group)!;
+      const selected = this.selected.has(i);
+      mesh.material = selected ? set.selected : i === this.hovered ? set.hovered : set.base;
+      // Draw the selection last, so that it shows through see-through layers.
+      mesh.renderOrder = selected ? 1 : 0;
+    }
+  }
+}

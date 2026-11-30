@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Not initialized
+Status: Initialized 2026-11-30
 
-Last substantive update: Not yet initialized
+Last substantive update: 2026-11-30, initialized; no items
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -12,24 +12,6 @@ Contract: [Document Contracts](framework/documents.md#techdebtmd)
 
 No accepted deferred items yet.
 
-<!-- TEMPLATE SETUP: Add an entry only after evidence verifies the problem, the
-user accepts the recommendation, and the user intentionally postpones it. Remove
-this comment after the register is initialized. Copy and complete this shape:
-
-### `<AREA>-001` — Concise title
-
-- State: Deferred
-- Area: Affected system or practice
-- Identified: YYYY-MM-DD
-- Problem: Verified weakness or maintenance burden.
-- Impact: Concrete risk, cost, or constraint.
-- Accepted recommendation: Remedy the user agrees is worthwhile.
-- Reason postponed: Why it is intentionally not active now.
-- Reconsider when: Evidence-based trigger, not an invented date.
-- Evidence: Relevant files, tests, incidents, metrics, or runtime observations.
-- Dependencies: Required decisions or prerequisite work, if any.
-- Caution: Important rollout, compatibility, or safety concern.
--->
 
 ## Resolved or Closed Debt
 

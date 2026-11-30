@@ -1,0 +1,30 @@
+name: Checks
+
+# Type check, tests and a production build on the three desktop operating
+# systems. This is also the proof that a fresh clone installs and builds
+# everywhere with the documented commands.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      # Serves the build that the step above made and fetches every file.
+      - run: npm run smoke

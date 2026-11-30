@@ -1,16 +1,24 @@
 # Project work record
 
-State revision: starter-1
+State revision: closed-1
 Status: No active workstream
-Current gate: None; the project is not initialized yet
-Next action: The human describes the first goal. The agent then follows [start page](/docs/framework/start.md) and plans that goal.
+Current gate: None
+Next action: Agent: plan roadmap goal 2, "Complete body". The owner session asked for it on 2026-12-01 without a further approval step.
+
+## Last outcome
+
+The explorable body, roadmap goal 1: 1,658 named parts in six layers with search, selection and a camera that flies anywhere. Accepted candidate `70d200a245e6dd6d2980355cb91de5caf9bcf515`, accepted by the owner session on 2026-12-01. Record, evidence and release plan: [archive](/docs/workstreams/archive/2026/2026-12-01-feat-explorable-body-viewer/workstream.md).
 
 ## Scope and authority
 
-No workstream, scope, decision or approval is recorded. The [standing agreement](/docs/context.md#standing-working-agreement) is not established yet; starter text grants nothing.
+No workstream is active. The [standing agreement](/docs/context.md#standing-working-agreement) holds: the starting session is the owner, the agent is the builder.
 
-## Evidence and resumption
+Decisions of the owner session, 2026-12-01, that the next workstream starts from:
 
-Nothing has been inspected or checked for this project. Inspect the repository before initialization and preserve any existing work. Use the [scaffold](/docs/framework/workstream-template.md) when a real workstream starts; a quick change needs none.
+- "Complete body" is roadmap goal 2: real shapes wherever open data has them, hand-made ones where it has none, marked as schematic in the app.
+- Lungs, nerves outside the head and the spinal cord from Z-Anatomy or the Open 3D Model, in files of their own with their licence and credit, apart from the credit-only data. Share-alike data and its download are the human's to allow; the owner session reported the human's approval, and the agent waits for the human's own word in its session before any such download.
+- Middle and inner ear: no usable open data is known; model them by hand.
 
-[Context](/docs/context.md), [roadmap](/docs/roadmap.md) and [debt](/docs/techdebt.md) hold no project commitments yet. The [briefing](/docs/progress.md) derives from starter-1.
+Not checked in goal 1 and open as proposals: Firefox, Safari, a weak laptop, a phone with touch, a screen reader.
+
+[Context](/docs/context.md), [roadmap](/docs/roadmap.md), [debt](/docs/techdebt.md), [field notes](/docs/field-notes.md). The [briefing](/docs/progress.md) derives from closed-1.

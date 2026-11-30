@@ -1,0 +1,357 @@
+// Builds the web model in public/data/ from the BodyParts3D download.
+//
+//   node tools/data/build.mjs            build everything
+//   node tools/data/build.mjs --stats    print counts only, write nothing
+//
+// Input:  .cache/bodyparts3d/ (see tools/data/fetch.mjs)
+// Output: public/data/index.json and one binary glTF file per layer.
+//
+// The steps for each part: read its OBJ files, merge them, convert millimetres
+// (x left, y back, z up) to glTF metres (x left, y up, z front), weld equal
+// positions, simplify within an error bound, compute smooth normals. Each
+// layer is then written as a quantized, meshopt-compressed .glb file.
+import { createHash } from 'node:crypto';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { Document, NodeIO } from '@gltf-transform/core';
+import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { meshopt } from '@gltf-transform/functions';
+import { strFromU8, unzipSync } from 'fflate';
+import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
+import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
+import { parseObj } from './obj.mjs';
+import { SOURCE } from './source.mjs';
+import { ancestors, deriveParts, readTables } from './tables.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const cacheDir = join(root, '.cache', 'bodyparts3d');
+const outDir = join(root, 'public', 'data');
+const statsOnly = process.argv.includes('--stats');
+
+// Simplification. The source meshes differ a lot in density: a femur has
+// 3,200 triangles, an eyeball's sclera 39,000. A part is therefore thinned
+// only down to a common density, and never beyond an error bound.
+/**
+ * Target density per layer: square millimetres of surface per triangle.
+ * Bones have fine relief and keep the most; soft tissue is smooth.
+ */
+const AREA_PER_TRIANGLE_MM2 = { skeleton: 2, muscles: 8, nervous: 4, vessels: 6, organs: 4, skin: 8 };
+/** The largest allowed deviation from the source surface, in metres. */
+const MAX_ERROR_M = 0.0003;
+/** ... and as a share of the part's own size, for very small parts. */
+const MAX_ERROR_RELATIVE = 0.004;
+/** No part is thinned below this many triangles. */
+const MIN_TRIANGLES = Number(process.env.OHB_MIN_TRIANGLES ?? 600);
+/** The lowest point of the source body, so that the floor is y = 0. */
+const FLOOR_MM = -78.1112;
+/** A set that contains more parts than this is too generic to be useful. */
+const MAX_SET_PARTS = 800;
+
+function fail(message) {
+  console.error(`data:build failed: ${message}`);
+  process.exit(1);
+}
+
+const zipPath = join(cacheDir, SOURCE.meshArchive.file);
+if (!existsSync(zipPath)) fail(`${zipPath} is missing. Run "npm run data:fetch" first.`);
+
+const tables = readTables(cacheDir);
+const partFiles = deriveParts(tables);
+const zipBytes = readFileSync(zipPath);
+const zipFolder = SOURCE.meshArchive.file.replace(/\.zip$/, '');
+
+function readObjFiles(fileIds) {
+  const wanted = new Set(fileIds.map((id) => `${zipFolder}/${id}.obj`));
+  const entries = unzipSync(zipBytes, { filter: (file) => wanted.has(file.name) });
+  return fileIds.map((id) => {
+    const bytes = entries[`${zipFolder}/${id}.obj`];
+    if (!bytes) fail(`${id}.obj is not in ${SOURCE.meshArchive.file}`);
+    return parseObj(strFromU8(bytes));
+  });
+}
+
+/** Merges meshes and converts BodyParts3D millimetres to glTF metres. */
+function mergeAndConvert(meshes) {
+  const vertexTotal = meshes.reduce((n, m) => n + m.positions.length / 3, 0);
+  const indexTotal = meshes.reduce((n, m) => n + m.indices.length, 0);
+  const positions = new Float32Array(vertexTotal * 3);
+  const indices = new Uint32Array(indexTotal);
+  let vertexOffset = 0;
+  let indexOffset = 0;
+  for (const mesh of meshes) {
+    const count = mesh.positions.length / 3;
+    for (let i = 0; i < count; i++) {
+      const x = mesh.positions[i * 3];
+      const y = mesh.positions[i * 3 + 1];
+      const z = mesh.positions[i * 3 + 2];
+      const o = (vertexOffset + i) * 3;
+      positions[o] = x / 1000;
+      positions[o + 1] = (z - FLOOR_MM) / 1000;
+      positions[o + 2] = -y / 1000;
+    }
+    for (let i = 0; i < mesh.indices.length; i++) indices[indexOffset + i] = mesh.indices[i] + vertexOffset;
+    vertexOffset += count;
+    indexOffset += mesh.indices.length;
+  }
+  return { positions, indices };
+}
+
+/** Drops unused vertices and degenerate triangles. */
+function compact(positions, indices) {
+  const kept = [];
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i];
+    const b = indices[i + 1];
+    const c = indices[i + 2];
+    if (a !== b && b !== c && a !== c) kept.push(a, b, c);
+  }
+  const remap = new Int32Array(positions.length / 3).fill(-1);
+  const outPositions = [];
+  const outIndices = new Uint32Array(kept.length);
+  for (let i = 0; i < kept.length; i++) {
+    const v = kept[i];
+    if (remap[v] === -1) {
+      remap[v] = outPositions.length / 3;
+      outPositions.push(positions[v * 3], positions[v * 3 + 1], positions[v * 3 + 2]);
+    }
+    outIndices[i] = remap[v];
+  }
+  return { positions: new Float32Array(outPositions), indices: outIndices };
+}
+
+function weld(positions, indices) {
+  const remap = MeshoptSimplifier.generatePositionRemap(positions, 3);
+  const welded = new Uint32Array(indices.length);
+  for (let i = 0; i < indices.length; i++) welded[i] = remap[indices[i]];
+  return compact(positions, welded);
+}
+
+function extent(positions) {
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < positions.length; i += 3) {
+    for (let k = 0; k < 3; k++) {
+      const v = positions[i + k];
+      if (v < min[k]) min[k] = v;
+      if (v > max[k]) max[k] = v;
+    }
+  }
+  return { min, max };
+}
+
+function surfaceArea(positions, indices) {
+  let area = 0;
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i] * 3;
+    const b = indices[i + 1] * 3;
+    const c = indices[i + 2] * 3;
+    const ux = positions[b] - positions[a];
+    const uy = positions[b + 1] - positions[a + 1];
+    const uz = positions[b + 2] - positions[a + 2];
+    const vx = positions[c] - positions[a];
+    const vy = positions[c + 1] - positions[a + 1];
+    const vz = positions[c + 2] - positions[a + 2];
+    area += Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx) / 2;
+  }
+  return area;
+}
+
+function simplifyMesh(positions, indices, layer) {
+  const triangles = indices.length / 3;
+  if (triangles <= MIN_TRIANGLES) return { positions, indices };
+  const areaMm2 = surfaceArea(positions, indices) * 1e6;
+  const wanted = Math.max(MIN_TRIANGLES, Math.round(areaMm2 / AREA_PER_TRIANGLE_MM2[layer]));
+  if (wanted >= triangles) return { positions, indices };
+  const { min, max } = extent(positions);
+  const diagonal = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]);
+  const maxError = Math.min(MAX_ERROR_M, diagonal * MAX_ERROR_RELATIVE);
+  const [simplified] = MeshoptSimplifier.simplify(indices, positions, 3, wanted * 3, maxError, ['ErrorAbsolute']);
+  return compact(positions, simplified);
+}
+
+function computeNormals(positions, indices) {
+  const normals = new Float32Array(positions.length);
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i] * 3;
+    const b = indices[i + 1] * 3;
+    const c = indices[i + 2] * 3;
+    const ux = positions[b] - positions[a];
+    const uy = positions[b + 1] - positions[a + 1];
+    const uz = positions[b + 2] - positions[a + 2];
+    const vx = positions[c] - positions[a];
+    const vy = positions[c + 1] - positions[a + 1];
+    const vz = positions[c + 2] - positions[a + 2];
+    // The cross product's length is twice the triangle's area: area weighting.
+    const nx = uy * vz - uz * vy;
+    const ny = uz * vx - ux * vz;
+    const nz = ux * vy - uy * vx;
+    for (const o of [a, b, c]) {
+      normals[o] += nx;
+      normals[o + 1] += ny;
+      normals[o + 2] += nz;
+    }
+  }
+  for (let i = 0; i < normals.length; i += 3) {
+    const length = Math.hypot(normals[i], normals[i + 1], normals[i + 2]);
+    if (length > 0) {
+      normals[i] /= length;
+      normals[i + 1] /= length;
+      normals[i + 2] /= length;
+    } else {
+      normals[i + 1] = 1;
+    }
+  }
+  return normals;
+}
+
+const round = (value, digits = 4) => Number(value.toFixed(digits));
+
+function hexToLinear(hex) {
+  const channel = (i) => {
+    const s = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
+    return s <= 0.04045 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+  };
+  return [channel(0), channel(1), channel(2), 1];
+}
+
+async function main() {
+  await MeshoptSimplifier.ready;
+  await MeshoptEncoder.ready;
+
+  // 1. Describe every part.
+  const parts = [];
+  for (const [id, files] of partFiles) {
+    const name = tables.names.get(id);
+    const chain = [name, ...ancestors(id, tables.isaParent).map((a) => tables.names.get(a))];
+    const { group, layer } = classify(chain);
+    parts.push({ id, name, files, group, layer, side: sideOf(name), kind: chain[1] ?? null });
+  }
+  const layerOrder = new Map(LAYERS.map((l, i) => [l.id, i]));
+  parts.sort(
+    (a, b) => layerOrder.get(a.layer) - layerOrder.get(b.layer) || a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1),
+  );
+
+  // 2. Convert the meshes, layer by layer.
+  let sourceTriangles = 0;
+  let builtTriangles = 0;
+  const layerInfo = [];
+  const io = new NodeIO()
+    .registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
+    .registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
+  if (!statsOnly) mkdirSync(outDir, { recursive: true });
+
+  for (const layer of LAYERS) {
+    const layerParts = parts.filter((p) => p.layer === layer.id);
+    const doc = new Document();
+    doc.getRoot().getAsset().generator = 'open-human-body data:build';
+    doc.getRoot().getAsset().copyright = SOURCE.attribution;
+    const buffer = doc.createBuffer();
+    const scene = doc.createScene(layer.id);
+    const materials = new Map();
+    let layerTriangles = 0;
+
+    for (const part of layerParts) {
+      const merged = mergeAndConvert(readObjFiles(part.files));
+      sourceTriangles += merged.indices.length / 3;
+      const welded = weld(merged.positions, merged.indices);
+      const mesh = simplifyMesh(welded.positions, welded.indices, layer.id);
+      const triangles = mesh.indices.length / 3;
+      if (triangles === 0) fail(`${part.id} ${part.name} has no triangles after conversion`);
+      const { min, max } = extent(mesh.positions);
+      part.min = min.map((v) => round(v));
+      part.max = max.map((v) => round(v));
+      part.triangles = triangles;
+      layerTriangles += triangles;
+      if (statsOnly) continue;
+
+      let material = materials.get(part.group);
+      if (!material) {
+        material = doc
+          .createMaterial(part.group)
+          .setBaseColorFactor(hexToLinear(GROUPS[part.group].color))
+          .setRoughnessFactor(0.7)
+          .setMetallicFactor(0)
+          .setDoubleSided(true);
+        materials.set(part.group, material);
+      }
+      const vertexCount = mesh.positions.length / 3;
+      const indexArray = vertexCount <= 65535 ? new Uint16Array(mesh.indices) : mesh.indices;
+      const primitive = doc
+        .createPrimitive()
+        .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(mesh.positions).setBuffer(buffer))
+        .setAttribute(
+          'NORMAL',
+          doc.createAccessor().setType('VEC3').setArray(computeNormals(mesh.positions, mesh.indices)).setBuffer(buffer),
+        )
+        .setIndices(doc.createAccessor().setType('SCALAR').setArray(indexArray).setBuffer(buffer))
+        .setMaterial(material);
+      scene.addChild(doc.createNode(part.id).setMesh(doc.createMesh(part.id).addPrimitive(primitive)));
+    }
+
+    builtTriangles += layerTriangles;
+    const info = { id: layer.id, name: layer.name, file: `${layer.id}.glb`, parts: layerParts.length, triangles: layerTriangles };
+    if (!statsOnly) {
+      await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14, quantizeNormal: 8 }));
+      const glb = await io.writeBinary(doc);
+      writeFileSync(join(outDir, info.file), glb);
+      info.bytes = glb.byteLength;
+      info.sha256 = createHash('sha256').update(glb).digest('hex');
+    }
+    layerInfo.push(info);
+    console.log(
+      `${layer.id.padEnd(9)} ${String(layerParts.length).padStart(5)} parts ${String(layerTriangles).padStart(9)} triangles` +
+        (info.bytes ? ` ${(info.bytes / 1e6).toFixed(2)} MB` : ''),
+    );
+  }
+  console.log(`total     ${String(parts.length).padStart(5)} parts ${String(builtTriangles).padStart(9)} triangles (source: ${sourceTriangles})`);
+  if (statsOnly) return;
+
+  // 3. Sets: concepts that are made of several parts, such as "femur",
+  // "muscle of forearm" or "respiratory system".
+  const partIndexOfFile = new Map();
+  parts.forEach((part, index) => part.files.forEach((file) => partIndexOfFile.set(file, index)));
+  const partIds = new Set(parts.map((p) => p.id));
+  const sets = [];
+  for (const [id, files] of tables.filesOf) {
+    if (partIds.has(id)) continue;
+    const members = [...new Set([...files].map((file) => partIndexOfFile.get(file)))].sort((a, b) => a - b);
+    if (members.length < 2 || members.length > MAX_SET_PARTS) continue;
+    sets.push({ id, name: tables.names.get(id), parts: members });
+  }
+  sets.sort((a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1));
+
+  // 4. The index: everything the app needs before it loads any geometry.
+  const index = {
+    formatVersion: 1,
+    source: {
+      name: SOURCE.name,
+      release: SOURCE.release,
+      url: SOURCE.homepage,
+      licence: SOURCE.licence,
+      licenceUrl: SOURCE.licenceUrl,
+      attribution: SOURCE.attribution,
+    },
+    units: 'metres; x to the body\'s left, y up, z to the front; the floor is y = 0',
+    layers: layerInfo,
+    groups: Object.fromEntries(Object.entries(GROUPS).map(([id, g]) => [id, { layer: g.layer, name: g.name, color: g.color }])),
+    parts: parts.map((p) => ({
+      id: p.id,
+      name: p.name,
+      layer: p.layer,
+      group: p.group,
+      ...(p.side ? { side: p.side } : {}),
+      ...(p.kind ? { kind: p.kind } : {}),
+      min: p.min,
+      max: p.max,
+      triangles: p.triangles,
+    })),
+    sets,
+  };
+  const body = JSON.stringify(index);
+  const revision = createHash('sha256').update(body).update(layerInfo.map((l) => l.sha256).join('')).digest('hex').slice(0, 12);
+  writeFileSync(join(outDir, 'index.json'), JSON.stringify({ revision, ...index }) + '\n');
+  console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${revision}`);
+}
+
+main().catch((error) => fail(error.stack ?? String(error)));

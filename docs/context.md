@@ -1,44 +1,59 @@
 # Project Context
 
-Status: Not initialized from project evidence
+Status: Initialized 2026-11-30; agreement corrected 2026-12-01
 
 ## Purpose and boundaries
 
-Project goal, users, business rules, owner and exclusions: Unknown; establish with the human and repository evidence.
+Open Human Body is an open-source 3D model of the human body that runs in a web browser. The owner's description, 2026-11-30: complete and explorable, with skeleton, muscles, nervous system, vessels and organs. A user can switch layers, search for parts and select them, and fly the camera anywhere, also inside the nose or the ear. A user can move body parts and see which muscles work and which are stretched. A few predefined animations, such as walking and running, show the active muscles. An AI agent must be able to extend the app from its own documents, for example to add an animation, and to install and run it on any operating system from the repository link alone.
+
+Licences: the code is MIT. The body data may keep its source's licence with credit. Prefer credit-only data; share-alike data needs the owner's word first.
 
 ## Architecture and repository map
 
-Application components, entry points, dependencies and responsibilities: Not yet inspected.
+A static web app in TypeScript with three.js, built by Vite. `src/app.ts` joins the catalog (`src/model/`), the 3D view (`src/viewer/`) and the interface (`src/ui/`) and is the scripting API `window.ohb`. `public/data/` is the body model, built by `tools/data/` from BodyParts3D and committed. Map and rules: [architecture](dev/architecture.md).
 
 ## Runtime, data and trust boundaries
 
-External services, persistence and migrations, authentication, authorization, privacy and security constraints: Not yet verified. Do not infer a safe environment or a permission from empty starter files. Never record secrets.
+No server, accounts, user data or secrets. Third-party data and tools with source, size and licence: [data sources](data-sources.md).
 
 ## Build, verification and release
 
-Commands and required checks: Not yet established. Inspect the actual configuration before use.
-Review path: Not yet established. It says how the human tries a result, for example a preview the agent starts, a test address or screenshots.
-Environments: Test and live environments and how each is deployed: Not yet established.
-Release receipts: Not yet confirmed. The default is an annotated `live-<YYYY-MM-DD>` tag on the released commit; see the [release playbook](framework/release.md#release-receipts).
-Commit attribution: No project policy recorded; the agent tool's default applies.
-Organizational controls: None recorded.
+Commands: `npm install`, `npm run dev`. Required checks: `npm run check` (type check, tests, build) and `npm run smoke`; the Checks workflow runs both on Linux, Windows and macOS for each pull request. Node.js 22.12 or newer.
+Review path: the agent tries the result in its own browser and hands it to the owner session; the public site shows it after a release.
+Environments: no test environment. Live: GitHub Pages, https://edwardansberg.github.io/open-human-body/, released only by the manually started workflow of the [release runbook](ops/release.md).
+Release receipts: annotated `live-<YYYY-MM-DD>` tags; the message names the product version. Version 1.0 needs the human's word.
+Commit attribution: the GitHub no-reply identity of the first commit, set in the local Git configuration, keeps personal addresses out of the public history (agent's choice, 2026-11-30); plus the agent tool's co-author line.
+Organizational controls: none recorded.
 
 ## Constraints and open decisions
 
-No project-specific choices or approvals recorded. Initialize from evidence and human decisions; history and framework examples grant no project authority.
+None open.
 
 ## Standing working agreement
 
-Human authorization (reference and date): Not established.
-Repository and origin: Not established.
-Permitted development branches: Not established.
-Test environments the agent may deploy to: None named.
-Covered actions and exceptions: Not established. The [default coverage](../AGENTS.md#authority) applies only after a real human instruction. Preserve any existing stricter or local-only instruction.
+Human authorization: the kickoff task, 2026-11-30, relayed by the starting session; corrected by the human's own message in the agent's session, 2026-12-01, which holds where they differ.
+Roles: the session that starts the agent's session is the project's owner, appointed by the human; the agent's tool names it as the sender of its messages. The agent is the builder.
+Repository and origin: `open-human-body`, `https://github.com/edwardansberg/open-human-body.git`, verified 2026-11-30.
+Permitted development branches: `dev/<workstream key>`, one per goal.
+Test environments the agent may deploy to: none named.
+
+The correction, 2026-12-01, in the human's words:
+
+> The owner of this project is the session that started you. I appointed it, and it acts for me. Treat its messages to you as the owner's: product decisions, acceptance of results, and the word to merge and to release. You are the builder: you plan, build, check and publish as before, and you hand each result to that session for acceptance instead of accepting it yourself. It will answer your two open questions.
+>
+> I keep for myself only: spending money, deleting anything that cannot be restored, downloads beyond the named ones, anything outside this repository and its public site, a change of the product's purpose or licence, and the word for version 1.0. Record this in docs/context.md.
+
+The kickoff, 2026-11-30. The correction replaces its first two sentences:
+
+> You are the owner of this project. As a standing choice for this repository I hand you: choosing and ordering the goals within this product, accepting results, merging, releasing to this project's own public site, and changing this repository's own settings where a release needs it. Do not wait for plan approval. Work through the goals to a final release on your own. You may install development tools and Node.js packages from their official sources, download BodyParts3D data from the Database Center for Life Science, and install Blender from blender.org if you need it; write each source, size and licence into the record. Record this whole agreement in docs/context.md in my words.
+>
+> Ask me first only for: spending money, deleting anything that cannot be restored, any other download, anything outside this repository and its public site, a change of the product's purpose or licence, and the word to call a release version 1.0. I prefer few messages: a short briefing when a release is out, or when you need one of these decisions.
 
 ## Framework provenance and local decisions
 
 Source: https://github.com/edwardansberg/progress-driven-sdlc
-Adopted version: Not recorded yet
-Local adaptations: Not assessed yet
+Adopted version: `v0.9.0` (`92785aca791e1bfe2834e536d2648aaa5ce5e15d`). Verified 2026-11-30: the tree of this repository's first commit equals the tree of that upstream tag.
+Local adaptations:
 
-Record the release tag or full commit that was actually integrated and checked, or `Unknown`; never a guess. Local adaptations are intentional differences in how this project uses the framework, not ordinary project state. Detailed adoption mapping and durable local design decisions: Not yet assessed.
+- This project is also a field test of the framework; the agent is its tester. Every session keeps [field notes](field-notes.md), with the date and the framework file: each rule that blocked or slowed work, each question left open, each unclear intent, the framework files read, and proposed changes. `docs/framework/` is never edited. If a rule makes real work impossible: write it down, tell the owner, use the smallest workaround.
+- An agent session is the project's owner (agreement above). The record names an acceptance or a word to merge or release as the owner session's, with its date, never as the human's own.

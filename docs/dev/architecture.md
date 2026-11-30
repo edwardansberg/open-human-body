@@ -1,0 +1,77 @@
+# Architecture
+
+How the app is put together, and where to change what. Written for a developer or an AI agent who has only this repository.
+
+## In one paragraph
+
+A static web app. `npm run build` writes plain files to `dist/`; there is no server code, no account and no stored user data. The body model is a set of files in `public/data/`, built once from BodyParts3D by the scripts in `tools/data/` and committed. In the browser, the app reads the model's index, draws the layers with three.js and offers a panel-based interface in plain HTML.
+
+## Map
+
+```text
+index.html               the page: every panel and dialog as static HTML
+src/main.ts              entry: starts the app, publishes it as window.ohb
+src/app.ts               the App class: all actions and the scripting API
+src/url-state.ts         state in the address bar (shareable links)
+src/content/places.ts    the list under "Places": data, no logic
+src/model/               the catalog: names, layers, sets, search. No 3D, no DOM
+  types.ts               shape of public/data/index.json
+  catalog.ts             lookups and bounding boxes
+  search.ts              text search and ranking
+src/viewer/              everything three.js
+  body-model.ts          loads layer files; visibility, opacity, highlight
+  viewer.ts              renderer, lights, frame loop, ray picking
+  navigation.ts          camera: orbit, fly, wheel, keys, touch, flights
+src/ui/                  the interface: draws state, reports clicks
+  ui.ts, dom.ts
+src/styles.css
+public/data/             the built model (generated, committed)
+tools/data/              the data build (Node scripts)
+tests/                   unit tests and checks of the built model
+docs/dev/                these documents
+```
+
+## How the pieces talk
+
+`App` owns the state and is the only place where the pieces meet.
+
+- The interface never touches the 3D scene. A click calls one of the actions in `UiActions` (`src/ui/ui.ts`), which `App` implements. After any change, `App` hands the interface a fresh `UiState` snapshot and the interface redraws.
+- `BodyModel` owns how parts look. It keeps one shared material per group (bones, arteries, …) with a selected and a hovered variant, so changing a layer's opacity is one material change.
+- `Viewer` draws only when something changed (`invalidate()`), so an idle page uses no power.
+- `Navigation` moves the camera and asks its host (the app) for the surface under the cursor. It knows nothing about parts or layers.
+- `Catalog` knows every part's name and bounding box from the index alone. Search and "go to" therefore work before a layer's geometry has loaded.
+
+## The model data
+
+`public/data/index.json` lists layers, groups, parts and sets. One `.glb` file per layer holds the meshes; a mesh node's name is the part's id. Details and the build: [data-pipeline.md](data-pipeline.md).
+
+- Part: one selectable mesh, for example "left femur". Its id is its id in the Foundational Model of Anatomy, for example `FMA24475`.
+- Set: a named collection of parts, for example "femur" (both), "muscle of forearm", "heart".
+- Group: a tissue class inside a layer with one colour, for example "Arteries".
+- Layer: skeleton, muscles, nervous, vessels, organs, skin. A layer is one file and loads the first time it is shown.
+
+Coordinates everywhere: metres; x to the body's left, y up from the floor, z to the front.
+
+## Where to change what
+
+- A new place in the "Places" list: [add-a-place.md](add-a-place.md). Data only.
+- A colour, a group, or which layer a part belongs to: `tools/data/classify.mjs`, then rebuild the data ([data-pipeline.md](data-pipeline.md)).
+- A new button or panel: the HTML in `index.html`, the wiring in `src/ui/ui.ts`, the action in `UiActions` and `App`.
+- A new keyboard shortcut: camera keys in `src/viewer/navigation.ts`; app shortcuts in `App.shortcut`; then the help dialog in `index.html`.
+- How selection or hover looks: the materials at the top of `src/viewer/body-model.ts`.
+- Camera feel (speeds, limits): the constants at the top of `src/viewer/navigation.ts`.
+- Something a script should be able to do: a public method on `App`, documented in [scripting-api.md](scripting-api.md).
+
+## Rules of the code
+
+- TypeScript in strict mode. No framework, and one runtime dependency: three.js.
+- `src/model/` must not import three.js or touch the DOM; it is tested in Node.
+- No network requests except for the files in `public/data/`.
+- Every control has a visible label or an `aria-label` and works with the keyboard.
+- An error the user can do something about is shown on the page with a way to retry, not only in the console.
+
+## Checks
+
+`npm run check` runs the type check, the tests and a production build. `npm run smoke` then serves that build and fetches the page and every model file. The tests in `tests/data.test.ts` open the committed model and compare it with its index; they fail if someone edits one without the other. A workflow runs both commands on Linux, Windows and macOS for every pull request.
+
+What the automatic checks do not cover: the 3D picture itself and the feel of the camera. Check those in a browser; [scripting-api.md](scripting-api.md) shows how to drive the app from a script.

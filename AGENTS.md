@@ -69,4 +69,3 @@ A small, clear, reversible, low-risk change needs no workstream: inspect, change
 - Deployment, recovery or incidents: the runbooks in `docs/ops/`. Trust boundaries and secrets: `docs/security/`.
 - Choosing direction or closing work: roadmap and debt.
 - Only when the human asks: [optional features](docs/framework/optional/README.md), off otherwise.
-- In the upstream framework repository only: its record, briefing and workspaces are in `docs/upstream/`, and the files above are product starters. Read [template maintenance](docs/upstream/maintain-template.md). Applications delete `docs/upstream/` and this line.

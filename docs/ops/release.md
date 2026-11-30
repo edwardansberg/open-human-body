@@ -1,0 +1,68 @@
+# Release to the Public Site
+
+Purpose: put the main version where people use it: https://edwardansberg.github.io/open-human-body/ (GitHub Pages). This is the project's only live environment; there is no test environment.
+
+## Authority
+
+A release needs the owner's word or the standing agreement ([context](../context.md#standing-working-agreement)). Calling a release version 1.0 always needs the owner's own word. Follow the [release playbook](../framework/release.md); this page holds the project's steps.
+
+## How it works
+
+The workflow `.github/workflows/release.yml` builds the main version, runs `npm run check` and publishes `dist/` to GitHub Pages. It starts only when someone starts it. A merge does not release, and no tag starts a workflow in this repository.
+
+One-time setup, a repository setting: GitHub Pages with the source "GitHub Actions".
+
+```
+gh api -X POST repos/edwardansberg/open-human-body/pages -f build_type=workflow
+```
+
+## Before
+
+1. The work is accepted and merged. Identify the commit: `git fetch origin && git rev-parse origin/main`.
+2. The Checks workflow passed on that commit: `gh run list --branch main --workflow check.yml --limit 1`.
+3. Name the rollback target: `git tag --list "live-*" --sort=-creatordate | head -n 1`. If there is none, say so.
+4. The product version in `package.json` is the one you mean to release.
+
+## Release
+
+```
+gh workflow run release.yml --ref main
+gh run watch "$(gh run list --workflow release.yml --limit 1 --json databaseId --jq '.[0].databaseId')"
+```
+
+## Checks after the release
+
+Run all of them against the public address; a failure means a failed release.
+
+1. The page answers: `curl -sI https://edwardansberg.github.io/open-human-body/` shows status 200.
+2. The model is the released one: the `revision` in `https://edwardansberg.github.io/open-human-body/data/index.json` equals the one in `public/data/index.json` of the released commit.
+3. In a browser, with the [scripting API](../dev/scripting-api.md):
+   - `await (await ohbReady).whenLoaded()` resolves and `ohb.state().layers` shows the default layers as `ready`;
+   - a search for "femur" lists "Femur", "Left femur", "Right femur", and choosing one selects it;
+   - the places "Inside the nose" and "Inside the ear" open;
+   - the About dialog shows the version and the data credit.
+
+## Receipt
+
+An annotated tag on the released commit, pushed to the origin. Add `.2`, `.3` for further releases on the same day.
+
+```
+git tag -a live-YYYY-MM-DD <commit> -m "Environment: GitHub Pages, https://edwardansberg.github.io/open-human-body/
+Version: <package.json version>
+Deployed by: <who>, workflow run <id>
+Verified by: <who>
+Rollback target: <previous receipt, or none>
+Checks: <each check and its result>
+Workstream: <key or archive path>"
+git push origin live-YYYY-MM-DD
+```
+
+## Failure and rollback
+
+A failed release gets no receipt. Report it at once.
+
+The workflow releases only the main version. To go back, revert the faulty change on the main version through a pull request and release again; then the site equals the reverted main version. Do not release from another branch or a local folder.
+
+If the workflow fails before the deploy job, nothing changed on the site.
+
+Last verified: not yet; the first release will verify this page.

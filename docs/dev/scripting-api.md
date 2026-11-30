@@ -1,0 +1,78 @@
+# Scripting API
+
+The running app publishes itself as `window.ohb`. Everything the interface can do, a script can do: in the browser console, in a browser test, or from an AI agent that drives a browser. The object is the `App` instance from `src/app.ts`; this page lists the methods that are meant to be stable.
+
+## Start
+
+```js
+const app = await window.ohbReady; // null if the app could not start
+await app.whenLoaded();            // visible layers are loaded, no flight is under way
+```
+
+## State in the address bar
+
+The page keeps its shareable state in the hash and reads it on load:
+
+```text
+#layers=skeleton,organs&opacity=skin:0.3&select=FMA7088&view=0.13,1.35,0.54,0.02,1.31,0.12&mode=fly&ghost=1
+```
+
+- `layers`: visible layer ids. Without it, the default layers are shown.
+- `opacity`: `layer:value` pairs for layers that are see-through.
+- `select`: FMA id of a part or a set.
+- `view`: camera position x,y,z and target x,y,z in metres.
+- `mode`: `fly`, or absent for orbit.
+- `ghost`: `1` when see-through mode is on.
+
+Changing only the hash does not reload the page. Call `location.reload()` afterwards, or use the methods below.
+
+## Methods
+
+- `app.catalog.search(text, limit?)`: hits as `{ type: 'part' | 'set', index, score }`.
+- `app.catalog.find(id)`: a selection for an FMA id, or null. `app.catalog.nameOf(selection)`, `partsOf(selection)`, `boundsOf(partIndices)`.
+- `app.selectById(id, focus = true, reveal = focus)`: select a part or a set. `focus` flies the camera to it; `reveal` makes everything else see-through. Returns false for an unknown id.
+- `app.select(null)`: clear the selection.
+- `app.setLayerVisible(id, visible)`: returns a promise that resolves when the layer has loaded or has failed to load; `app.state().layers` shows which.
+- `app.setLayerOpacity(id, opacity)`: 0.05 to 1.
+- `app.hideSelection()`, `app.isolateSelection()`, `app.showAll()`.
+- `app.setGhost(true | false)`: see-through mode.
+- `app.setMode('orbit' | 'fly')`.
+- `app.getView()`, `app.setView({ position: [x, y, z], target: [x, y, z] })`.
+- `app.goToPlace(id)`: a place from `src/content/places.ts`. `app.resetView()`.
+- `app.boundsOf(id)`: `{ min, max }` in metres for a part or a set, or null.
+- `app.partAt(clientX, clientY)`: the part a click at that screen position would select, or null.
+- `app.state()`: a plain snapshot: layers with status, selection, mode, view, `flying`, counts of hidden and visible parts, frames drawn.
+
+## Examples
+
+Select the heart and wait until the camera has arrived:
+
+```js
+app.selectById('FMA7088');
+await app.whenLoaded();
+```
+
+Show only bones and vessels:
+
+```js
+for (const layer of app.state().layers) await app.setLayerVisible(layer.id, ['skeleton', 'vessels'].includes(layer.id));
+```
+
+Find where a place should be: move the camera by hand, then
+
+```js
+JSON.stringify(app.getView());
+```
+
+Check that a click in the middle of the view would hit something:
+
+```js
+const box = document.getElementById('view').getBoundingClientRect();
+app.partAt(box.left + box.width / 2, box.top + box.height / 2);
+```
+
+## Notes for automated checks
+
+- The view draws only when something changed. `app.state().frames` rises when a frame was drawn.
+- Flights are timed by the clock. `whenLoaded()` and `state()` finish a flight whose time is over, so a script does not hang when the browser draws no frames, as in a background tab.
+- Ids of interface elements are stable: `search-input`, `layer-check-<layer>`, `layer-opacity-<layer>`, `btn-reset`, `btn-fly`, `btn-ghost`, `view`.

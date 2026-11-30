@@ -1,5 +1,3 @@
-No development work is active. Describe the goal you want to achieve and any important constraints.
+The first goal, the explorable body, is finished: the owner session accepted it on 2026-12-01 after trying it from a fresh copy, and the work is filed in the project's history. The checks passed on Linux, Windows and macOS; other browsers, a phone and a weak computer were not tried by anyone. The owner session also gave the word to merge and to release version 0.1.0, and made "Complete body" the next goal. No decision is needed from you for the merge or the release.
 
-Your agent will inspect the project, prepare a plan and carry out the agreed work within your working agreement. You keep control of important decisions and of accepting the result.
-
-Source: [work record](/docs/progress-agent.md), starter-1.
+Source: [work record](/docs/progress-agent.md), closed-1. Filed work: [archive](/docs/workstreams/archive/2026/2026-12-01-feat-explorable-body-viewer/workstream.md).
