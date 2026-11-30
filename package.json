@@ -19,6 +19,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "check": "npm run typecheck && npm run test && npm run build",
+    "smoke": "node tools/smoke.mjs",
     "data:fetch": "node tools/data/fetch.mjs",
     "data:build": "node tools/data/build.mjs"
   },

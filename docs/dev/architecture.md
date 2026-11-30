@@ -72,6 +72,6 @@ Coordinates everywhere: metres; x to the body's left, y up from the floor, z to 
 
 ## Checks
 
-`npm run check` runs the type check, the tests and a production build. The tests in `tests/data.test.ts` open the committed model and compare it with its index; they fail if someone edits one without the other. A workflow runs the same command on Linux, Windows and macOS for every pull request.
+`npm run check` runs the type check, the tests and a production build. `npm run smoke` then serves that build and fetches the page and every model file. The tests in `tests/data.test.ts` open the committed model and compare it with its index; they fail if someone edits one without the other. A workflow runs both commands on Linux, Windows and macOS for every pull request.
 
 What the automatic checks do not cover: the 3D picture itself and the feel of the camera. Check those in a browser; [scripting-api.md](scripting-api.md) shows how to drive the app from a script.

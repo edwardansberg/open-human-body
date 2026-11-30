@@ -27,10 +27,12 @@ This is an educational model. It is not a medical device.
 
 ## For developers and AI agents
 
-- `npm run check` runs the type check, the tests and a production build.
+- `npm run check` runs the type check, the tests and a production build; `npm run smoke` serves that build and fetches every file.
 - [docs/dev/architecture.md](docs/dev/architecture.md): how the app is put together and where to change what.
 - [docs/dev/scripting-api.md](docs/dev/scripting-api.md): drive the running app from the browser console or a script.
+- [docs/dev/add-a-place.md](docs/dev/add-a-place.md): add an entry to the "Places" list; the smallest complete change, good as a first one.
 - [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md): rebuild the model from the source data.
+- [docs/data-sources.md](docs/data-sources.md): every download and tool with its source, size and licence.
 - [AGENTS.md](AGENTS.md): how work is planned, checked and recorded in this repository.
 
 ## Licences

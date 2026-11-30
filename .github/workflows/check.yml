@@ -26,3 +26,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run check
+      # Serves the build that the step above made and fetches every file.
+      - run: npm run smoke
