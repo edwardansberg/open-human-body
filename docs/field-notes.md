@@ -155,3 +155,59 @@ The owner asked for a run through all goals to a release, with few messages. The
 
 Open question: may an agent that waits for an acceptance it will give itself, once confirmed, plan the next goal meanwhile? `collaboration.md` says one active workstream; nothing says whether planning ahead counts.
 
+## Session 1 continued, 2026-12-01
+
+Framework files read again: `authority.md`, `checkpoint.md` (from the session's context, not re-opened). None new.
+
+What happened: the human answered the handover with a correction of the agreement, in their own message in the agent's session. The session that started the agent is now the project's owner; the agent is the builder and hands each result to that session.
+
+### 18. An agent session as the owner
+
+File: `authority.md`, "Sources of permission" and "Human controls"; `AGENTS.md`, "Authority".
+Kind: Open question.
+
+The framework knows one human and one agent. `authority.md` says a message through another session "is not the human's own" and that agent text is agent-origin wherever it appears. The human has now made a standing choice that one session's messages count as the owner's for product decisions, acceptance, merge and release. `AGENTS.md` allows the agreement to name human-only actions, so this is permitted; but nothing says how.
+
+Left open by the framework, and how the agent settled each:
+
+- Who is that session to a later builder session? A session id is a detail of one machine and one day. Context says "the session that starts the agent's session", and that the agent's tool names the sender. A different starting session would inherit the role; whether that is intended is the human's to say.
+- How does the record cite its decisions? As "accepted by the owner session" with the date, never as the human's own message.
+- What stays with the human? The six items of the correction. The agent asks the human, not the owner session, for those.
+- "Never act as the human": the builder still writes no acceptance. The owner session does, by the human's appointment.
+
+Change proposed: a short "Delegate" part in `authority.md`: the human may appoint a delegate by their own message; the agreement names it, what it may decide and what stays with the human; records cite it by role.
+
+### 19. Note 1 is settled, at the cost of one stop
+
+File: `authority.md`.
+Kind: Slowed.
+
+One message from the human removed the block of note 1. The stop between the handover and the answer crossed midnight. For a run that the human wants unattended, the rule costs one wait per project at the least. The answer to note 17's question came with it: the builder does not accept at all.
+
+### 20. Context is at its limit
+
+File: `documents.md`, "context.md" (6,000 bytes); `start.md`, step 3.
+Kind: Slowed.
+
+Recording the correction in the human's words beside the kickoff put context at 6,257 bytes. The agent shortened seven other facts to reach 5,975. Two quoted texts now take 2,300 of 6,000 bytes. The next durable fact will not fit without moving something out. Note 5's proposal stands, more strongly: quoted agreements in their own file, or outside the limit.
+
+### 21. A briefing whose reader is an agent session
+
+File: `checkpoint.md`.
+Kind: Unsure.
+
+The playbook writes for a human who is not a programmer and sends the saved text as the message. The reader of this handover is the owner session. The agent's tool relays only the first 400 characters of the builder's report to it, so the message cannot carry the briefing; the published `docs/progress.md` on the branch does. The agent kept the format and plain words, put the result's commit and both decisions first, and named the files to read.
+
+Also: `checkpoint.md` forbids joining two human-only decisions in one option. Acceptance, the word to merge and the word to release are three. The briefing asks for acceptance and says that merging and releasing each wait for their own word, which may make the owner session answer three times for one small result.
+
+Change proposed: say where a delegate reads the briefing (the published file), and whether one message may carry acceptance, merge and release as three separate statements.
+
+### 22. A check that the host cancelled
+
+File: `evidence.md`, "Check results".
+Kind: Open question.
+
+GitHub cancelled the queued macOS job of the candidate's check run before any step ran, and shows the whole run as failed. Passed, Failed, Skipped and Pending do not fit well: nothing failed, and nothing will complete. The agent recorded it as Skipped and relies on the next run, which passed on all three systems for the same code plus documents.
+
+Change proposed: name this case, for example "Skipped (host cancelled)", and say that the check must be shown on the same code another way before closeout.
+

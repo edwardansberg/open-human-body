@@ -1,9 +1,9 @@
 # Active workstream: feat-explorable-body-viewer
 
-State revision: candidate-1
+State revision: candidate-1.1
 Status: Ready for user validation
-Current gate: The owner confirms the standing agreement in the agent's session; then the agent's acceptance under it
-Next action: Owner: confirm the agreement, and decide how to fill the gaps of the source data. Then agent: accept, close out, merge and release as the agreement allows.
+Current gate: Acceptance by the owner session
+Next action: Owner session: accept the result or return it, and decide how to fill the gaps of the source data. Then agent: close out; merge and release on the owner session's word.
 Workspace: /docs/workstreams/active/feat-explorable-body-viewer/
 Repository / branch: `open-human-body`, `dev/feat-explorable-body-viewer`
 Implementation base: `9c8dc2589727a9733305a420cc6e2720ad1f5b4f`
@@ -20,8 +20,9 @@ Excluded: moving body parts and animations (goals 2 and 3); any data source othe
 ## Decisions and authorization
 
 - Request: the owner's kickoff task, 2026-11-30, relayed by the starting session; direct execution without plan approval. Agreement: [context](/docs/context.md#standing-working-agreement).
-- Open, owner: confirm the agreement in this session. Until then the agent does not accept, merge, release or change repository settings ([context](/docs/context.md#constraints-and-open-decisions)). Everything below was routine work.
-- Open, owner: how to fill the gaps of the source data. Proposal, not a decision: stay with credit-only data and let the agent add the missing structures as simplified, clearly marked drawings. The alternative, share-alike data (Z-Anatomy or the Open 3D Model, CC BY-SA 4.0, read on their pages 2026-11-30), needs the owner's word and a new download; its inner ear is non-commercial and would stay out.
+- Agreement: corrected by the human's own message in this session, 2026-12-01. The starting session is the project's owner and accepts results; the agent is the builder ([context](/docs/context.md#standing-working-agreement)). This closes the question of the relayed agreement.
+- Open, owner session: how to fill the gaps of the source data. Proposal, not a decision: stay with credit-only data and let the agent add the missing structures as simplified, clearly marked drawings. The alternative, share-alike data (Z-Anatomy or the Open 3D Model, CC BY-SA 4.0, read on their pages 2026-11-30), needs the owner session's word and, as a download beyond the named ones, the human's; its inner ear is non-commercial and would stay out.
+- Open, owner session: confirm the goals of the [roadmap](/docs/roadmap.md) and their order; they are the agent's proposal.
 - Decided by the agent, reversible: TypeScript, Vite, three.js; plain HTML interface; the built model (14 MB) is committed, the 145 MB source download is needed only to rebuild; commits use the GitHub no-reply identity.
 - Data licence: BodyParts3D 4.0 is CC BY 4.0, credit only (licence page updated 2025-02-27, read 2026-11-30).
 
@@ -41,15 +42,15 @@ The result is acceptable when:
 - [x] Viewer: layers and groups, search, selection, see-through, navigation, places, link state, scripting API.
 - [x] Checks: type check, tests, build and a serving check, on three operating systems.
 - [x] Documents: README, architecture, scripting API, data pipeline, adding a place, data sources, release runbook.
-- [ ] Release 0.1.0 to GitHub Pages and its receipt: waits for the owner's confirmation.
+- [ ] Release 0.1.0 to GitHub Pages and its receipt: after acceptance, on the owner session's word.
 
-Agent execution after the confirmation: record the acceptance as the agent's under the agreement; [close](/docs/framework/close.md) on this branch; mark the pull request ready and merge; enable GitHub Pages with the Actions source; release with the [runbook](/docs/ops/release.md); check criterion 6 on the public site; tag the receipt. Then plan roadmap goal 2.
+Agent execution after acceptance: record it as the owner session's, with its date; [close](/docs/framework/close.md) on this branch. On the owner session's word to merge: mark the pull request ready and merge. On its word to release: enable GitHub Pages with the Actions source, release with the [runbook](/docs/ops/release.md), check criterion 6 on the public site, tag the receipt. Then plan roadmap goal 2.
 
 ## Evidence and unresolved risks
 
 Detail: [verification](/docs/workstreams/active/feat-explorable-body-viewer/verification.md). Summary for the candidate:
 
-- Criterion 1: for the candidate, Passed on GitHub's Linux and Windows machines (install, type check, 62 tests, build, serving); macOS is Pending for the candidate (its job was still queued at GitHub when inspected on 2026-11-30) and Passed for the commit before, `4243f11`. The documented `npm install` and `npm run dev` from a fresh clone: Passed on the development machine (Windows) for `4243f11`.
+- Criterion 1: Passed on GitHub's Linux, Windows and macOS machines (install, type check, 62 tests, build, serving) for `0f7088a`, which is the candidate plus documents only. In the candidate's own run GitHub cancelled the queued macOS job before it started. `npm install` and `npm run dev` from a fresh clone: Passed on the development machine (Windows) for `4243f11`.
 - Criteria 2, 3 and 5: Passed in the agent's browser with real clicks and keys.
 - Criterion 4: Passed with a limit: the source has no eardrum or inner ear, so "inside the ear" is the bony canal.
 - Criterion 6: Pending; nothing is released.
@@ -61,4 +62,4 @@ Downloads and tools: [data sources](/docs/data-sources.md). Framework observatio
 
 ## Human review and next gate
 
-The owner's two answers above. To try the result before the release: clone the branch, run `npm install` and `npm run dev`, open the printed address; switch layers, search "heart", open the places "Inside the nose" and "Brain". The agent tried exactly this in its own browser. After the release the owner tries the public site.
+The owner session's acceptance and its answer on the data gaps. The agent tried the result in its own browser: layers, search for "heart", the places "Inside the nose" and "Brain". To try it before the release: clone the branch, run `npm install` and `npm run dev`, open the printed address.

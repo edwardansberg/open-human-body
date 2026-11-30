@@ -97,8 +97,13 @@ Found while re-checking: ray picking used the camera position of the last drawn 
 Check: automatic checks on the candidate.
 Basis: `npm run check` (62 tests) and `npm run smoke`.
 Scope: `70d200a`; GitHub-hosted runners, run 46494934058; and the development machine.
-Result: Passed on `ubuntu-latest`, `windows-latest` and the development machine. `macos-latest`: Pending; its job was still queued at GitHub when inspected on 2026-11-30. It Passed for the commit before, `4243f11`, run 46493516337.
-Limitations: inspect the run again before acceptance.
+Result: Passed on `ubuntu-latest`, `windows-latest` and the development machine. `macos-latest`: Skipped; GitHub cancelled the queued job before it started (inspected 2026-12-01; no step ran).
+
+Check: the same automatic checks on the candidate's code, all three systems.
+Basis: `0f7088a` is the candidate plus four document files; `git diff 70d200a 0f7088a --stat` lists nothing else.
+Scope: `0f7088a`; GitHub-hosted runners `ubuntu-latest`, `windows-latest`, `macos-latest`; run 46496745820.
+Result: Passed on all three.
+Limitations: as above: no browser, `npm ci` instead of `npm install`.
 
 ## Not checked
 

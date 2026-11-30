@@ -1,11 +1,11 @@
 # Product Roadmap
 
 Status: Initialized 2026-11-30
-Authority: Direction, not implementation or release authorization. The owner described the product; the owner handed the choice and order of goals inside it to the agent ([agreement](context.md#standing-working-agreement)). The goals below are the agent's ordering of the owner's description.
+Authority: Direction, not implementation or release authorization. The human described the product and appointed the starting session as the project's owner ([agreement](context.md#standing-working-agreement)). The goals below and their order are the agent's proposal of 2026-11-30; the owner session has not confirmed them yet.
 
 ## Current
 
-1. Explorable body: the whole body from open data in the browser, with layers for skeleton, muscles, nervous system, vessels and organs, search, selection and a camera that flies anywhere, also inside the nose and the ear. Installable from the repository link on any operating system. Exit evidence: the app runs from a fresh clone with the documented commands; each layer switches; a searched part can be selected; the camera reaches the nasal cavity and the inner ear.
+1. Explorable body: the whole body from open data in the browser, with layers for skeleton, muscles, nervous system, vessels and organs, search, selection and a camera that flies anywhere, also inside the nose and the ear. Installable from the repository link on any operating system. Exit evidence: the app runs from a fresh clone with the documented commands; each layer switches; a searched part can be selected; the camera reaches the nasal cavity and the ear canal.
 
 ## Next
 
@@ -15,7 +15,7 @@ Authority: Direction, not implementation or release authorization. The owner des
 
 ## Later
 
-Version 1.0, on the owner's word.
+Version 1.0, on the human's word.
 
 ## Deferred
 
