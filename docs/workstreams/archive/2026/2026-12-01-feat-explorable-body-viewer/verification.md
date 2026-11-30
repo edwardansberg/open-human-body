@@ -1,6 +1,6 @@
 # Verification: feat-explorable-body-viewer
 
-Results for the explorable body, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/progress-agent.md) carries the summary; this file carries the detail. Results are tied to the commit and environment in Scope and are not extended to later commits unless a line says so.
+Results for the explorable body, each as Check, Basis, Scope, Result and Limitations. The [work record](workstream.md) carries the summary; this file carries the detail. Results are tied to the commit and environment in Scope and are not extended to later commits unless a line says so.
 
 Environment "agent browser": the browser pane of the agent's tool on the development machine, Windows 11, Chromium, NVIDIA GeForce RTX 5080 Laptop GPU, app served by `npm run dev`. The agent drove it with real pointer and key events and with the scripting API.
 
