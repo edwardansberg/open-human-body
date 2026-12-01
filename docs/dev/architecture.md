@@ -4,7 +4,7 @@ How the app is put together, and where to change what. Written for a developer o
 
 ## In one paragraph
 
-A static web app. `npm run build` writes plain files to `dist/`; there is no server code, no account and no stored user data. The body model is a set of files in `public/data/`, built once from BodyParts3D by the scripts in `tools/data/` and committed. In the browser, the app reads the model's index, draws the layers with three.js and offers a panel-based interface in plain HTML.
+A static web app. `npm run build` writes plain files to `dist/`; there is no server code, no account and no stored user data. The body model is a set of files in `public/data/`, built by the scripts in `tools/data/` from BodyParts3D, Z-Anatomy and a few hand-made shapes, and committed. In the browser, the app reads the model's index, draws the layers with three.js and offers a panel-based interface in plain HTML.
 
 ## Map
 

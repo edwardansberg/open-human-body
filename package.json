@@ -1,6 +1,6 @@
 {
   "name": "open-human-body",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An open-source, explorable 3D model of the human body that runs in a web browser.",
   "license": "MIT",
   "private": true,
@@ -21,6 +21,7 @@
     "check": "npm run typecheck && npm run test && npm run build",
     "smoke": "node tools/smoke.mjs",
     "data:fetch": "node tools/data/fetch.mjs",
+    "data:export": "node tools/data/zanatomy/export.mjs",
     "data:build": "node tools/data/build.mjs"
   },
   "dependencies": {

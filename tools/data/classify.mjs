@@ -27,6 +27,7 @@ export const GROUPS = {
   muscle: { layer: 'muscles', name: 'Muscles', color: '#a8443c' },
   brain: { layer: 'nervous', name: 'Brain', color: '#e3b9a8' },
   nerve: { layer: 'nervous', name: 'Nerves', color: '#e8c93a' },
+  cord: { layer: 'nervous', name: 'Spinal cord and roots', color: '#f0dc9a' },
   artery: { layer: 'vessels', name: 'Arteries', color: '#c8242b' },
   vein: { layer: 'vessels', name: 'Veins', color: '#2f55a8' },
   heart: { layer: 'organs', name: 'Heart', color: '#b03a48' },

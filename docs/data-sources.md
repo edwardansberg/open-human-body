@@ -34,9 +34,22 @@ Known gaps of the source, verified in the name tables on 2026-11-30: no peripher
 
 Not a download. The middle and inner ear are drawn by the scripts in `tools/data/schematic/` from textbook anatomy, because no open data with a usable licence has them (Z-Anatomy's inner ear allows no commercial use). Output: `public/data/schematic/`, about 90 KB, MIT like the code. The app marks these parts as schematic.
 
-### Z-Anatomy (not downloaded)
+### Z-Anatomy
 
-Planned for lungs, nerves outside the head and the spinal cord. Source: https://github.com/Z-Anatomy/Models-of-human-anatomy, file `Z-Anatomy.zip`, 86,734,957 bytes. Licence: CC BY-SA 4.0, share-alike; its licence file, read on 2026-12-01, asks for credit to Z-Anatomy and to BodyParts3D and lists third-party models, of which the inner ear (CC BY-NC-SA 4.0) and the kidney (CC BY-NC 4.0) will not be used. Share-alike data and this download wait for the human's own word.
+Publisher: the Z-Anatomy project (Gauthier Kervyn and others), https://github.com/Z-Anatomy/Models-of-human-anatomy
+Licence: Creative Commons Attribution-ShareAlike 4.0 International, share-alike. Allowed for this project by the human on 2026-12-01 ([context](context.md#purpose-and-boundaries)).
+Required credit, from its licence file read on 2026-12-01: "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" and "BodyParts3D - The Database Center for Life Science". The file also lists models used as reference or adapted: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0", which is credited here because nerves were taken; and an inner ear (CC BY-NC-SA 4.0) and a kidney (CC BY-NC 4.0), from which nothing was taken.
+Downloaded: 2026-12-01, `Z-Anatomy.zip` at commit `42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6`, 86,734,957 bytes; checksum in [`tools/data/source.mjs`](../tools/data/source.mjs). It unpacks to 294 MB: a Blender file and the template's scripts, which this project does not run.
+
+Taken: 5 lobes of the lungs, 198 nerves that leave the head or lie outside it, and 10 parts of the spinal cord (white matter, roots, ganglia, cauda equina). Not taken: everything BodyParts3D already has, the coverings of the cord, and the text labels and helper objects of the atlas.
+
+Where it lives: the download stays in `.cache/z-anatomy/`, which Git ignores. The repository holds the derived parts in `public/data/z-anatomy/` (1.5 MB) with a `LICENSE.md`, under the same licence.
+
+What the build changes: Z-Anatomy's body is straighter and symmetric, so its bones lie 5 to 20 mm from the same bones in this model. The build moves every point by the shift of the nearest bones that both models have (218 bones). Measured by predicting each bone's middle from the other bones, the fit is within 1.5 mm at the median and 28.5 mm at worst.
+
+### The Open 3D Model (not downloaded)
+
+Also allowed by the human on 2026-12-01, as a second source of share-alike data. Not needed so far: Z-Anatomy had every structure that was wanted.
 
 ## Software
 
@@ -51,6 +64,6 @@ Installed with `npm install` from the npm registry, https://registry.npmjs.org; 
 - `meshoptimizer`: MIT. Mesh simplification and compression in the data build; its decoder ships inside `three`.
 - `fflate`: MIT. Reading the source archive in the data build.
 
-Already on the development machine, not installed by the project: Node.js 24, Git, GitHub CLI, Python 3 (used only for one-off inspection of the download, not by the project).
+Already on the development machine, not installed by the project: Node.js 24, Git, GitHub CLI, Python 3 (used only for one-off inspection of the downloads, not by the project).
 
-Blender: not installed; not needed so far.
+Blender 4.5.17 LTS: downloaded on 2026-12-01 from https://download.blender.org/release/Blender4.5/, `blender-4.5.17-windows-x64.zip`, 398,351,060 bytes, 893 MB unpacked; licence GPL-3.0-or-later. Its SHA-256 equals the one blender.org publishes beside it. It is unpacked in `.cache/blender/`, not installed into the system and not part of the app or the repository; it only reads the Z-Anatomy file during `npm run data:export`.

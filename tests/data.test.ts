@@ -1,7 +1,7 @@
 // Checks the committed model in public/data/: the index agrees with the
 // layer files, and the things the product promises are really in the data.
 import { createHash } from 'node:crypto';
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
 import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
@@ -26,6 +26,9 @@ describe('index.json', () => {
     expect(index.sources.bodyparts3d?.licence).toBe('CC BY 4.0');
     expect(index.sources.bodyparts3d?.attribution).toContain('The Database Center for Life Science');
     expect(index.sources.schematic?.licence).toBe('MIT');
+    expect(index.sources['z-anatomy']?.licence).toBe('CC BY-SA 4.0');
+    expect(index.sources['z-anatomy']?.attribution).toContain('Z-Anatomy');
+    expect(index.sources['z-anatomy']?.attribution).toContain('BodyParts3D');
     for (const source of Object.values(index.sources)) {
       for (const field of ['name', 'url', 'licence', 'licenceUrl', 'attribution', 'note'] as const) {
         expect(source[field].length, `${source.name}: ${field}`).toBeGreaterThan(0);
@@ -39,7 +42,7 @@ describe('index.json', () => {
     for (const p of index.parts) {
       expect(ids.has(p.id), p.id).toBe(false);
       ids.add(p.id);
-      expect(p.id).toMatch(/^(FMA\d+|OHB-[a-z-]+)$/);
+      expect(p.id).toMatch(/^(FMA\d+|(OHB|ZA)-[a-z0-9-]+)$/);
       expect(layers.has(p.layer), p.name).toBe(true);
       expect(index.groups[p.group]?.layer, p.name).toBe(p.layer);
       expect(index.sources[p.source], p.name).toBeDefined();
@@ -181,6 +184,91 @@ describe('the hand-made ear', () => {
     expect(found('cochlea').slice(0, 2)).toEqual(['left cochlea', 'right cochlea']);
     expect(found('inner ear')[0]).toBe('inner ear');
     expect(catalog.partsOf(catalog.find('OHB-left-ear')!)).toHaveLength(10);
+  });
+});
+
+describe('the parts from Z-Anatomy', () => {
+  const zParts = index.parts.filter((p) => p.source === 'z-anatomy');
+  const box = (parts: PartInfo[]) => catalog.boundsOf(parts.map((p) => index.parts.indexOf(p)));
+  const inside = (p: PartInfo, outer: ReturnType<typeof box>, slack: number) =>
+    [0, 1, 2].every((k) => p.min[k]! >= outer.min[k]! - slack && p.max[k]! <= outer.max[k]! + slack);
+
+  it('are nerves, spinal cord and lungs, with ids of their own and no name the model had', () => {
+    expect(zParts.length).toBeGreaterThan(200);
+    const others = new Set(index.parts.filter((p) => p.source !== 'z-anatomy').map((p) => p.name));
+    for (const p of zParts) {
+      expect(p.id.startsWith('ZA-'), p.name).toBe(true);
+      expect(p.schematic, p.name).toBeUndefined();
+      expect(['nerve', 'cord', 'respiratory'], p.name).toContain(p.group);
+      expect(others.has(p.name), p.name).toBe(false);
+    }
+  });
+
+  it('take nothing from the models that allow no commercial use', () => {
+    for (const p of zParts) expect(p.name, p.name).not.toMatch(/cochlea|vestibul|semicircular|kidney|renal/);
+  });
+
+  it('have the five lobes of the lungs inside the rib cage', () => {
+    const lobes = zParts.filter((p) => p.kind === 'lobe of lung');
+    expect(lobes.map((p) => p.name).sort()).toEqual([
+      'inferior lobe of left lung',
+      'inferior lobe of right lung',
+      'middle lobe of right lung',
+      'superior lobe of left lung',
+      'superior lobe of right lung',
+    ]);
+    const ribCage = box(index.parts.filter((p) => /\brib$|thoracic vertebra$|^sternum$|^manubrium$|^body of sternum$/.test(p.name)));
+    for (const lobe of lobes) {
+      expect(inside(lobe, ribCage, 0.02), lobe.name).toBe(true);
+      expect(lobe.side, lobe.name).toBe(lobe.name.includes('left') ? 'left' : 'right');
+      expect((lobe.min[0] + lobe.max[0]) / 2 > 0, lobe.name).toBe(lobe.side === 'left');
+    }
+    expect(catalog.partsOf(catalog.find('ZA-set-lungs')!)).toHaveLength(5);
+  });
+
+  it('have the spinal cord inside the column of vertebrae', () => {
+    const cord = part('white matter of spinal cord')!;
+    const column = box(index.parts.filter((p) => / vertebra$|^atlas$|^axis$|^sacrum$/.test(p.name)));
+    expect(inside(cord, column, 0.005)).toBe(true);
+    expect(cord.max[1] - cord.min[1]).toBeGreaterThan(0.4);
+    expect(Math.abs((cord.min[0] + cord.max[0]) / 2)).toBeLessThan(0.005);
+    expect(catalog.search('spinal cord')[0]).toBeDefined();
+  });
+
+  it('have the great nerves of the limbs on the side their name says', () => {
+    for (const name of ['median nerve', 'ulnar nerve', 'radial nerve', 'sciatic nerve', 'femoral nerve', 'tibial nerve']) {
+      const left = part(`left ${name}`);
+      const right = part(`right ${name}`);
+      expect(left?.group, name).toBe('nerve');
+      expect(right?.group, name).toBe('nerve');
+      expect((left!.min[0] + left!.max[0]) / 2, name).toBeGreaterThan(0);
+      expect((right!.min[0] + right!.max[0]) / 2, name).toBeLessThan(0);
+    }
+    // The sciatic nerve runs down the back of the thigh, beside the femur.
+    const sciatic = part('left sciatic nerve')!;
+    const femur = part('left femur')!;
+    expect(sciatic.min[1]).toBeLessThan(femur.max[1]);
+    expect(sciatic.max[1]).toBeGreaterThan(femur.min[1]);
+    expect(Math.abs((sciatic.min[0] + sciatic.max[0]) / 2 - (femur.min[0] + femur.max[0]) / 2)).toBeLessThan(0.06);
+  });
+});
+
+describe('licences of the data', () => {
+  it('lie beside the files of each source', () => {
+    for (const [id, source] of Object.entries(index.sources)) {
+      const path = join(dataDir, id, 'LICENSE.md');
+      expect(existsSync(path), path).toBe(true);
+      const text = readFileSync(path, 'utf8');
+      expect(text).toContain(source.licence);
+      expect(text).toContain(source.attribution);
+    }
+  });
+
+  it('never mix sources in one file', () => {
+    for (const layer of index.layers) {
+      expect(new Set(layer.files.map((f) => f.source)).size).toBe(layer.files.length);
+      for (const file of layer.files) expect(file.file).toBe(`${file.source}/${layer.id}.glb`);
+    }
   });
 });
 

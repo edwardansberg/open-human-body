@@ -45,6 +45,11 @@ try {
     const bytes = response.status === 200 ? (await response.arrayBuffer()).byteLength : 0;
     check(bytes === file.bytes, `${file.file} is served complete (${file.bytes} bytes)`);
   }
+  for (const [id, source] of Object.entries(localIndex.sources)) {
+    const response = await fetch(new URL(`data/${id}/LICENSE.md`, base));
+    const text = response.status === 200 ? await response.text() : '';
+    check(text.includes(source.licence), `data/${id}/LICENSE.md is served and names ${source.licence}`);
+  }
 } catch (error) {
   failures.push(String(error));
   console.error(error);
