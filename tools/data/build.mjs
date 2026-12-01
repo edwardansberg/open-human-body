@@ -24,6 +24,7 @@ import { strFromU8, unzipSync } from 'fflate';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
+import { bodyParts } from './schematic/body.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
 import { ORGAN_ANCHORS, buildFit, changeAxes, modelNamesOf } from './zanatomy/fit.mjs';
@@ -307,6 +308,27 @@ async function main() {
   }
   const handMadeSets = earSets();
   for (const part of earParts()) parts.push({ ...part, files: [], source: 'schematic', schematic: true });
+  // The hand-made parts of the trunk take their place from parts of this body.
+  const pointsOf = (list) => {
+    const clouds = list.map((part) => mergeAndConvert(readObjFiles(part.files)).positions);
+    const all = new Float32Array(clouds.reduce((n, c) => n + c.length, 0));
+    let offset = 0;
+    for (const c of clouds) {
+      all.set(c, offset);
+      offset += c.length;
+    }
+    return all;
+  };
+  const byName = new Map(parts.map((p) => [p.name, p]));
+  const trunk = bodyParts(
+    (name) => {
+      if (!byName.has(name)) throw new Error(`the hand-made parts need "${name}", and the model has no such part`);
+      return pointsOf([byName.get(name)]);
+    },
+    pointsOf(parts.filter((p) => p.group === 'heart')),
+  );
+  handMadeSets.push(...trunk.sets);
+  for (const part of trunk.parts) parts.push({ ...part, files: [], source: 'schematic', schematic: true });
   // Z-Anatomy: what BodyParts3D lacks. A part whose name the model has already is left out.
   const zAnatomy = readZAnatomy(zExportDir, new Set(parts.map((p) => p.name)));
   for (const part of zAnatomy.parts) parts.push({ ...part, side: part.side ?? sideOf(part.name), files: [], source: 'z-anatomy' });
@@ -581,6 +603,14 @@ async function main() {
   const eardrums = parts.filter((p) => p.id.endsWith('tympanic-membrane')).map((p) => p.final.positions);
   const earReport = { eardrumPointsInsideBone: round(share(eardrums.map((cloud) => cloud.filter(() => true)), bones), 3) };
   console.log(`ear report: ${JSON.stringify(earReport)}`);
+  // The hand-made duct and nerves run beside the bones, not through them.
+  const handMade = (id) => parts.filter((p) => p.id === id).map((p) => p.final.positions);
+  const handMadeReport = {
+    ...trunk.report,
+    thoracicDuctPointsInsideBone: round(share(handMade('OHB-thoracic-duct'), bones), 3),
+    phrenicNervePointsInsideBone: round(share([...handMade('OHB-left-phrenic-nerve'), ...handMade('OHB-right-phrenic-nerve')], bones), 3),
+  };
+  console.log(`hand-made report: ${JSON.stringify(handMadeReport)}`);
 
   // 5. The index: everything the app needs before it loads any geometry.
   const index = {
@@ -607,7 +637,7 @@ async function main() {
       triangles: p.triangles,
     })),
     sets,
-    reports: { zAnatomyFit: fitReport, ear: earReport, takenTwice },
+    reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(
     join(outDir, 'LICENSE.md'),

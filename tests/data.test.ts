@@ -363,6 +363,49 @@ describe('the parts from Z-Anatomy', () => {
   });
 });
 
+describe('the hand-made parts of the trunk', () => {
+  it('are in the model, marked as schematic, each in its layer', () => {
+    for (const [name, group] of [
+      ['tracheal cartilages', 'cartilage'],
+      ['pericardium', 'covering'],
+      ['thoracic duct', 'lymph'],
+      ['left phrenic nerve', 'nerve'],
+      ['right phrenic nerve', 'nerve'],
+    ] as const) {
+      expect(part(name)?.group, name).toBe(group);
+      expect(part(name)?.schematic, name).toBe(true);
+      expect(part(name)?.source, name).toBe('schematic');
+    }
+  });
+
+  it('lie where the model has their neighbours', () => {
+    const inside = (inner: string, outer: string, slack: number) => {
+      const a = part(inner)!;
+      const b = part(outer)!;
+      for (const k of [0, 1, 2]) {
+        expect(a.min[k]!, `${inner} in ${outer}`).toBeGreaterThan(b.min[k]! - slack);
+        expect(a.max[k]!, `${inner} in ${outer}`).toBeLessThan(b.max[k]! + slack);
+      }
+    };
+    // The rings lie around the trachea; the sac lies around the heart.
+    inside('tracheal cartilages', 'trachea', 0.003);
+    inside('cavity of left ventricle', 'pericardium', 0.001);
+    // The duct runs from the first lumbar vertebrae to the root of the neck, left of the middle at its end.
+    const duct = part('thoracic duct')!;
+    expect(duct.min[1]).toBeLessThan(part('first lumbar vertebra')!.max[1]);
+    expect(duct.max[1]).toBeGreaterThan(part('first thoracic vertebra')!.min[1]);
+    // A phrenic nerve runs from the neck to the diaphragm.
+    const nerve = part('left phrenic nerve')!;
+    expect(nerve.max[1]).toBeGreaterThan(part('fifth cervical vertebra')!.min[1]);
+    expect(nerve.min[1]).toBeLessThan(part('diaphragm')!.max[1] + 0.01);
+    const report = index.reports.handMade;
+    expect(report.trachealRings).toBeGreaterThanOrEqual(16);
+    expect(report.trachealRings).toBeLessThanOrEqual(20);
+    expect(report.thoracicDuctPointsInsideBone).toBeLessThan(0.02);
+    expect(report.phrenicNervePointsInsideBone).toBeLessThan(0.1);
+  });
+});
+
 describe('the audit', () => {
   it('was made from this very model', () => {
     // Regenerate with "npm run data:audit" after every change of the data.

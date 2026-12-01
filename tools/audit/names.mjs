@@ -34,6 +34,8 @@ const PHRASES = [
   [/\bsegmental bronchus\b/g, 'segmental bronchial tree'],
   [/\bupper (lobar|lobe)\b/g, 'superior $1'],
   [/\blower (lobar|lobe)\b/g, 'inferior $1'],
+  // the model is one male body
+  [/\bmale urethra\b/g, 'urethra'],
   // spelling and word choice
   [/\bcoeliac\b/g, 'celiac'],
   [/\bhemi-azygos\b/g, 'hemiazygos'],

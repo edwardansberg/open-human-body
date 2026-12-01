@@ -62,7 +62,7 @@ export const PLACES: PlaceDefinition[] = [
     about: 'Ligaments and menisci of the joint',
     fit: { min: [0.04, 0.42, 0.0], max: [0.15, 0.56, 0.13], direction: [0.5, 0.1, 1] },
     layers: ['skeleton'],
-    hide: ['muscles', 'skin'],
+    hide: ['muscles', 'nervous', 'vessels', 'organs', 'skin'],
     mode: 'orbit',
   },
   {

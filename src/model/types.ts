@@ -89,6 +89,8 @@ export interface ModelIndex {
   reports: {
     zAnatomyFit: Record<string, number | string[]>;
     ear: Record<string, number>;
+    /** Measurements of the hand-made parts of the trunk. */
+    handMade: Record<string, number>;
     /** Parts from Z-Anatomy that lie mostly inside one BodyParts3D part of the same kind: perhaps the same structure. */
     takenTwice: { id: string; name: string; inside: number; of: string }[];
   };

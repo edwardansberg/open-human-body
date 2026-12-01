@@ -1,13 +1,13 @@
 {
- "modelRevision": "4086b98fe0bd",
+ "modelRevision": "549c5a8035b0",
  "zAnatomy": {
   "objects": 7184,
   "labelsAndHelpers": 3948,
   "withShape": 3198,
-  "inTheModel": 1339,
+  "inTheModel": 1343,
   "taken": 1332,
-  "missing": 211,
-  "notStructures": 316,
+  "missing": 217,
+  "notStructures": 306,
   "perSystem": [
    {
     "id": "bones",
@@ -71,15 +71,24 @@
     "taken": 45,
     "missing": 2,
     "notStructures": 0
+   },
+   {
+    "id": "integument",
+    "name": "Skin, hair and nails",
+    "objects": 256,
+    "inTheModel": 4,
+    "taken": 0,
+    "missing": 6,
+    "notStructures": 246
    }
   ]
  },
  "standardList": {
   "terms": 7191,
-  "structures": 2710,
-  "inTheModel": 1046,
-  "taken": 832,
-  "missing": 832
+  "structures": 2720,
+  "inTheModel": 1054,
+  "taken": 881,
+  "missing": 785
  },
  "takenIds": [
   "ZA-accessory-pancreatic-duct",

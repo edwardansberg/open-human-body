@@ -60,7 +60,10 @@ const SYSTEMS = {
   6: { id: 'lymphoid', name: 'Lymphoid organs and lymph nodes', kind: 'lymph' },
   7: { id: 'nervous', name: 'Nervous system and sense organs', kind: 'nervous' },
   8: { id: 'viscera', name: 'Organs of digestion, breathing, urine, reproduction and the glands', kind: 'organ' },
+  9: { id: 'integument', name: 'Skin, hair and nails', kind: 'skin' },
 };
+/** The atlas keeps these with its regions of the surface; they are structures. */
+const OF_THE_SKIN = /^(nail plate|eyelashes|hairs of|pubic hairs)/i;
 /** What kind of thing a model part is, for the shape test. */
 const KIND_OF_GROUP = {
   bone: 'skeleton', tooth: 'skeleton', cartilage: 'skeleton', ligament: 'ligament', muscle: 'muscle', fascia: 'muscle',
@@ -87,6 +90,8 @@ const NOT_TAKEN = [
     'not taken: Z-Anatomy adapted its ear from a model that allows no commercial use; this model draws the ear by hand'],
   [/kidney|renal (pelvis|pyramid|column|cortex|medulla|sinus|papilla|calyx|calix)|calices/i,
     'not taken: Z-Anatomy adapted its kidney from a model that allows no commercial use'],
+  // Tried on 2026-12-01: moved onto this body by the bones, the nails lie under its skin.
+  [/^(nail plate|eyelashes)/i, 'not taken: it lies on the skin of the atlas, and this body has another skin; moved by the bones it ends up under it'],
 ];
 const BRAIN_INSIDE = /gyrus|gyri|sulcus|sulci|nucleus|nuclei|tract|fascicul|lobule|lobe\b|commissure|capsule|peduncle|colliculus|vermis|substance|matter|horn of spinal|canal|fissure|operculum|insula|cuneus|uncus|thalam|striat|pallid|putamen|caudate|amygdal|hippocamp|cerebell|pons|medulla oblongata|midbrain|ventricle|aqueduct|callosum|fornix|septum pellucidum|septal|pineal|mamillary|infundibulum|chiasm|pyramid|olive|tonsil of cerebellum|flocculus|radiation|lemniscus|corona|claustrum|hypophysis|plexus\.|choroid plexus|body\b|area\b|part\)|\(.*part/i;
 
@@ -189,7 +194,7 @@ function decide(object) {
   if (!/[a-z]{3}/i.test(object.name) || /segment of eyeball/i.test(object.name)) {
     return { status: 'not a structure', basis: 'an object of the atlas without a name of its own, or a division whose parts are listed' };
   }
-  if (!object.system) {
+  if (!object.system || (object.system.id === 'integument' && !OF_THE_SKIN.test(object.name))) {
     return { status: 'not a structure', basis: 'a region of the surface, a reference line or a term of movement in the atlas' };
   }
   // A person has looked at these and said what they are in the model.
@@ -333,7 +338,7 @@ const STRUCTURE =
   /\b(muscle|muscles|bone|bones|vertebra|rib|cartilage|cartilages|tooth|ligament|ligaments|joint|joints|meniscus|labrum|disc|membrane|artery|arteries|vein|veins|nerve|nerves|ganglion|ganglia|trunk|duct|ducts|gland|glands|node|nodes|tonsil|tonsils|tendon|bursa|bursae|fascia|aponeurosis|retinaculum|omentum|mesentery|mesocolon|peritoneum|pleura|pericardium|dura|arachnoid|pia|falx|tentorium|nail|breast|heart|lung|liver|stomach|oesophagus|duodenum|jejunum|ileum|caecum|colon|rectum|pancreas|gallbladder|spleen|thymus|kidney|ureter|bladder|urethra|prostate|testis|epididymis|penis|scrotum|ovary|uterus|vagina|clitoris|tongue|pharynx|larynx|trachea|bronchus|eyeball|lens|cornea|sclera|iris|retina|cochlea|malleus|incus|stapes|skin|hair)\b/i;
 /** Terms that are headings, kinds of things or inconstant: not one structure. */
 const GENERAL =
-  /^(\(.*\)|.* (system|systems)|.*\(.*(system|part of).*\)|skeletal muscle|.*pennate muscle|.*fusiform muscle|.*-headed muscle|.*-bellied muscle|striated .*|smooth .*|joint|ligament|nerve|artery|vein|bone|muscle|gland|lymph node|.* joints|.* muscles|.* bones|.* ligaments|.* nodes|.* nerves|.* arteries|.* veins|.* glands|(membranous|endochondral|pneumatised|compact|spongy|cortical|trabecular|long|short|flat|irregular|sesamoid) bone|.*bone marrow|(articular|epiphysial) cartilage|intermediate tendon|nutrient artery|nerve fascicle|nerve plexuses|capsular ligament|(extra|intra)capsular ligament|extraperitoneal ligament|(fibrous|cartilaginous|synovial|bony) joint|.* (fibres|fibers))$/i;
+  /^(\(.*\)|.* (system|systems)|.*\(.*(system|part of).*\)|skeletal muscle|.*pennate muscle|.*fusiform muscle|.*-headed muscle|.*-bellied muscle|striated .*|smooth .*|joint|ligament|nerve|artery|vein|bone|muscle|gland|lymph node|.* joints|.* muscles|.* bones|.* ligaments|.* nodes|.* nerves|.* arteries|.* veins|.* glands|(membranous|endochondral|pneumatised|compact|spongy|cortical|trabecular|long|short|flat|irregular|sesamoid) bone|.*bone marrow|(articular|epiphysial) cartilage|intermediate tendon|nutrient artery|nerve fascicle|nerve plexuses|capsular ligament|(extra|intra)capsular ligament|extraperitoneal ligament|(fibrous|cartilaginous|synovial|bony|pivot|hinge|plane|saddle|condylar|ball and socket|cylindrical|bicondylar|ellipsoid|simple|complex) joint|(triangular|quadrate|orbicular|dilator|sphincter|cutaneous|flat|long|short|broad) muscle|belly of muscle|muscle fascicle|head of muscle|(synovial|submuscular|subfascial|subcutaneous|subtendinous) bursa|fascia of (individual muscle|abdominal organ|pelvic organ)|(parietal|visceral|extraperitoneal) fascia|(cutaneous|nutrient|deep|superficial) vein|(mixed|autonomic|motor|sensory|cranial|spinal) nerve|rootlet of nerve|trunk of spinal nerve|spinal nerve plexus|(sensory|autonomic|sympathetic|parasympathetic|visceral|terminal|craniospinal sensory) (ganglion|ganglia)|sensory ganglion of cranial nerve|synovial membrane of articular capsule|articular (labrum|disc|meniscus|capsule)|.* (fibres|fibers))$/i;
 
 const ta2 = readFileSync(join(cache, 'TA2.csv'), 'utf8')
   .replace(/^﻿/, '')
@@ -350,6 +355,7 @@ for (const d of decided) {
 }
 const labelKeys = new Set(inventory.objects.filter((o) => HELPER.test(o.name)).map((o) => keyOf(o.name.replace(/\.[a-z0-9]+$/, ''))));
 
+const takenSets = new Map(index.sets.filter((set) => set.id.startsWith('ZA-set-')).map((set) => [keyOf(set.name), set.name]));
 function decideTerm({ id, term }) {
   const [, chapter] = chapterOf(id);
   const key = keyOf(term);
@@ -364,6 +370,9 @@ function decideTerm({ id, term }) {
   }
   const own = byKey.get(`${key}|`) ?? byKey.get(`${key}|left`);
   if (own) return { level: 'structure', status: 'in the model', basis: own.schematic ? 'drawn by hand, schematic' : 'same name', as: own.name };
+  // A set of taken parts under the term's name: "coracoclavicular ligament"
+  // is the conoid and the trapezoid ligament.
+  if (takenSets.has(key)) return { level: 'structure', status: 'taken', basis: 'taken as its parts', as: takenSets.get(key) };
   // The term names a whole whose parts the model has: "orbicularis oculi"
   // and its orbital and palpebral part; "male urethra" and "urethra".
   const words = distinctiveWords(term);
