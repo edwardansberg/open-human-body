@@ -447,3 +447,45 @@ Kind: Worked.
 
 The session was restarted between two messages. The start steps (inspect, read the record and the agreement) took one command and matched what the record said. The section "For the session that takes the next goal" was written for a stranger and served its own author.
 
+
+## 2026-12-01, the second pass of the complete body (same session, after a compaction)
+
+Framework files used: `AGENTS.md`, `checkpoint.md` (read anew); `build.md`, `publish.md`, `plan.md` from the summary of the session's earlier context.
+
+What happened: the audit was built, 1,332 parts were taken from Z-Anatomy by its list, five parts were drawn by hand, and the result went to an independent review before the handover.
+
+### 48. The start steps after a compaction, and a record that had stood still
+
+File: `AGENTS.md`, "Every session", last line.
+Kind: Slowed down; partly not followed.
+
+The context was compacted in the middle of the implementation. The summary said exactly where the work stood, so the agent went on from it and read the work record only two hours later, for a criterion's wording. The record then still said "Next action: package 1", although packages 1 to 3 were done: the framework asks for a record update at a review point, a decision or a handoff, and a long implementation has none of these. So the rule "after a compaction, repeat these steps" would have given the agent older news than its own summary.
+
+Change proposed, in `build.md`: when a package of the plan is finished and committed, tick it in the record and rewrite the "Next action" line in the same commit. Then the start steps are worth repeating.
+
+### 49. A measuring tool that was wrong for a week of decisions
+
+File: `evidence.md`.
+Kind: Open question.
+
+The audit decides by the boxes of objects. Blender's own boxes turned out to be up to ten times too wide for objects that lie askew; a test on the side of parts found it by accident. Every decision made on those boxes before was "verified" in the framework's sense: observed, tied to a revision. The framework has no word for evidence whose instrument later proves faulty. The agent re-ran everything, which was cheap here. Where it is not cheap, the record would need a line such as "Evidence withdrawn: reason, what it touched".
+
+### 50. Tests passed, and the nails were under the skin
+
+File: `build.md`, checks.
+Kind: Worked, by luck.
+
+Nails from Z-Anatomy passed every check: in the plan, exported, built, counted by the audit, tests green. In the app they lay under the model's skin, all but one thumb. Only a look at the picture showed it. The agent dropped them and wrote the reason into the audit. The playbook says to verify; it does not say that for a thing meant to be seen, one check must be a look. For this project every "taken now" claim is of that kind, and the owner's region-by-region walk is the real check.
+
+### 51. Acceptance by a document that the builder's tool writes
+
+File: `plan.md`, step 4; note 45.
+Kind: Open question.
+
+Note 45 asked for an outside yardstick. This goal has two: all of Z-Anatomy and Terminologia Anatomica. Both are read by rules the builder wrote, and the rules decide what counts as a structure and what counts as present. The count of "missing" fell from 832 to 785 in one afternoon by changing rules, not the model. The audit says so in its own text, and the reviewer was asked to attack the rules first. Still, a yardstick read through the builder's rules is partly the builder's list again. The framework could ask that the reading rules be reviewed apart from the result.
+
+### 52. Small things
+
+- `AGENTS.md`, "Records never state what Git tracks": the audit documents state the model's revision hash on purpose, so that a test can tell a stale audit. That is a fact of the content, not host status; the rule's wording does not make the difference clear.
+- `documents.md`, the 6,000 bytes: `docs/context.md` is at 5,992. Each new durable fact now costs the removal of another.
+- The task list of the app and the plan's packages in the record are two lists of the same work. The framework knows only its own.
