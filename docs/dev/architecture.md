@@ -48,7 +48,7 @@ docs/dev/                these documents
 - Part: one selectable mesh, for example "left femur". Its id is its id in the Foundational Model of Anatomy, for example `FMA24475`; a part from Z-Anatomy has an id that starts with `ZA-`, a hand-made part one that starts with `OHB-`. Each part names its source, and a hand-made one is marked schematic.
 - Source: where data comes from, with its licence and credit, for example BodyParts3D. The app lists all sources in the About dialog and the status line.
 - Set: a named collection of parts, for example "femur" (both), "muscle of forearm", "heart".
-- Group: a tissue class inside a layer with one colour, for example "Arteries".
+- Group: a tissue class inside a layer with one colour, for example "Arteries". A group marked `hiddenAtFirst`, such as the fasciae, covers what lies under it: it is drawn only after the user switches it on or selects one of its parts.
 - Layer: skeleton, muscles, nervous, vessels, organs, skin. A layer loads all its files the first time it is shown.
 
 Coordinates everywhere: metres; x to the body's left, y up from the floor, z to the front.

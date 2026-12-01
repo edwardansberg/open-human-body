@@ -40,8 +40,9 @@ export const HAND_MADE = {
 };
 
 /**
- * Z-Anatomy: lungs, nerves and spinal cord. Share-alike; the human allowed
- * this source on 2026-12-01. Its files stay in a directory of their own.
+ * Z-Anatomy: everything it has and BodyParts3D lacks; docs/audit lists it.
+ * Share-alike; the human allowed this source on 2026-12-01. Its files stay
+ * in a directory of their own.
  */
 export const Z_ANATOMY = {
   name: 'Z-Anatomy',
@@ -57,6 +58,15 @@ export const Z_ANATOMY = {
     file: 'License.txt',
     bytes: 2754,
     sha256: '196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520',
+  },
+  // The terms of Terminologia Anatomica, second edition, as the atlas ships
+  // them: the standard list of the audit. Read by tools/audit only; nothing
+  // of it goes into public/data.
+  terms: {
+    url: 'https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6/TA2.csv',
+    file: 'TA2.csv',
+    bytes: 1510396,
+    sha256: '0f9092a328b27dcd15d696d9f9a4087deb229a1aad21b75876657622de835974',
   },
   download: {
     url: 'https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6/Z-Anatomy.zip',

@@ -7,13 +7,18 @@ Source, licence and exact files: [data sources](../data-sources.md). Another sou
 ## Commands
 
 ```
-npm run data:fetch     # downloads about 230 MB into .cache/ and checks each file
-npm run data:export    # lets Blender export the Z-Anatomy parts (about a minute)
-npm run data:build     # writes public/data/ (about 30 seconds)
-npm test               # checks the result against its index
+npm run data:fetch      # downloads about 230 MB into .cache/ and checks each file
+npm run data:inventory  # lets Blender list every object of Z-Anatomy
+npm run data:plan       # the audit decides what is taken: tools/data/zanatomy/take.json
+npm run data:export     # lets Blender export those parts (about two minutes)
+npm run data:build      # writes public/data/ (about two minutes)
+npm run data:audit      # writes docs/audit/ and the README's figures from the built model
+npm test                # checks the model against its index and against the audit
 ```
 
-`data:export` needs Blender from https://www.blender.org/download/ (checked with 4.5 LTS). Set the environment variable `BLENDER` to its program file, or have `blender` on the PATH. Blender runs without a window and with the scripts inside the Z-Anatomy file disabled.
+The order matters: the plan reads the model that is there and decides what Z-Anatomy adds to it; the audit then describes the model that was built. After any change of the data, run the build and the audit; a test fails when the audit is of another model.
+
+`data:inventory` and `data:export` need Blender from https://www.blender.org/download/ (checked with 4.5 LTS). Set the environment variable `BLENDER` to its program file, or have `blender` on the PATH. Blender runs without a window and with the scripts inside the Z-Anatomy file disabled.
 
 `node tools/data/build.mjs --stats` prints the counts without writing anything.
 
@@ -26,8 +31,9 @@ The build is repeatable: the same input and the same package versions give byte-
 - `tools/data/tables.mjs`: reads the source's tables and derives the parts.
 - `tools/data/classify.mjs`: layers, groups, colours and the rules that sort a part into a group.
 - `tools/data/obj.mjs`: reads the source's mesh files.
-- `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender with `export.py`, which says what is taken and writes one OBJ file per part plus the anchors for the fit; `parts.mjs` turns that into parts and sets of this model; `fit.mjs` moves the parts onto this model's body; `inspect.py` lists what a Z-Anatomy file contains.
-- `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear.
+- `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender: with `inspect.py`, which lists every object of the atlas, or with `export.py`, which writes one OBJ file for each object named in `take.json` plus the anchors for the fit. `parts.mjs` names the parts (name, side, id), sorts them into layers and groups, and reads the export; `fit.mjs` moves the parts onto this model's body.
+- `tools/audit/`: the audit. `audit.mjs` compares the model with Z-Anatomy and with the standard list and writes the plan or the documents; `names.mjs` brings the names of both vocabularies to one form; `same-as.json` holds the pairs a person has looked at.
+- `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear; `body.mjs` draws the parts of the trunk around parts of this body.
 - `tools/data/build.mjs`: converts the meshes and writes the output.
 
 ## What the build does
@@ -40,7 +46,7 @@ The build is repeatable: the same input and the same package versions give byte-
 
 ## Level of detail
 
-The source meshes differ a lot in density: a femur has 3,200 triangles, the sclera of an eye 39,000. The build thins a mesh only down to a common density per layer (`AREA_PER_TRIANGLE_MM2`), never moves the surface by more than 0.3 mm (`MAX_ERROR_M`) and never goes below 600 triangles (`MIN_TRIANGLES`). Bones keep all their triangles in practice. The result is 2.6 million triangles and 16 MB, from 6.7 million in BodyParts3D and 1 million in the Z-Anatomy export. Hand-made parts are not thinned.
+The source meshes differ a lot in density: a femur has 3,200 triangles, the sclera of an eye 39,000. The build thins a mesh only down to a common density per layer (`AREA_PER_TRIANGLE_MM2`), never moves the surface by more than 0.3 mm (`MAX_ERROR_M`) and never goes below 600 triangles (`MIN_TRIANGLES`). Bones keep all their triangles in practice. The result is 3.7 million triangles and 23 MB, from 6.7 million in BodyParts3D and the Z-Anatomy export. Hand-made parts are not thinned.
 
 To change it, edit the constants at the top of `build.mjs`, rebuild, look at the result in the app from close up, and commit `public/data/` together with the script.
 
@@ -61,11 +67,21 @@ A part is simplified in its own shape first and moved afterwards.
 
 The build measures the result and writes it into `index.json` under `reports.zAnatomyFit`: how far apart the anchors were and are, and what share of the nerve and lung points lies inside a bone or the heart's wall of this model. The same share is measured inside Z-Anatomy itself, because some of its nerves lie in its bones already. `tests/data.test.ts` fails when these figures get worse. If a new release of Z-Anatomy renames bones, extend `modelNamesOf`.
 
-What is taken is decided in `export.py` by Z-Anatomy's own collections: nerves that are not only in the head, the lobes in "Lungs", and the listed parts of the spinal cord. Parts of the models that Z-Anatomy lists under non-commercial licences are excluded by name there; a test reads the names again, which is not proof of origin. The kidney is not used as an anchor either.
+## The audit decides what is taken
+
+`tools/audit/audit.mjs` goes through every object of Z-Anatomy that has a shape of its own and decides, in this order: is it a structure at all; has a person said what it is in the model (`same-as.json`); does the model have it under the same name once both names are brought to one form (`names.mjs`); does it lie on a part of the same kind (the boxes of the fitted object and the part overlap); is it the same thing cut into other pieces; is it excluded (the ear and the kidney, which Z-Anatomy adapted from models that allow no commercial use; the inside of the brain; nails and eyelashes). What is left is taken. `npm run data:plan` writes that list, with the name, id, layer and group of each part, to `take.json`; the export and the build carry it out and name nothing anew.
+
+To ask why an object was decided as it was: `OHB_WHY="thyroid|pleura" node tools/audit/audit.mjs --plan`. When the audit is wrong about a pair, add the pair to `same-as.json` rather than a special case to the code.
+
+The audit also reads Terminologia Anatomica (`TA2.csv`) and says for each term whether it names a structure a model shows as a part, and whether the model has it. The rules for that (`FEATURE`, `STRUCTURE`, `GENERAL` in `audit.mjs`) are rough; the document says so.
+
+A group that covers what lies under it (fasciae, the dura, the pleura) has `hiddenAtFirst` in `classify.mjs`: the app shows it only when the user switches it on or selects one of its parts.
+
+The build lists under `reports.takenTwice` the parts from Z-Anatomy that lie mostly inside one BodyParts3D part of the same kind: candidates for a pair the audit missed. The kidney is not used as an anchor for the fit.
 
 ## Hand-made parts
 
-A part that no open data has is drawn by a script and marked `schematic` in the index; the app shows that mark wherever it shows the part. `tools/data/schematic/ear.mjs` is the model to follow: it states the anatomy it draws at the top, lays the shapes out in millimetres in a local frame (towards the middle of the head, up, towards the front) from one anchor point measured in the real model, builds the left side and mirrors it. Measure the anchor; do not guess it: the ear's first anchor put the eardrum inside the bone. To add such a part: write a function that returns a mesh from the generators, add it to the list of parts with a name, layer, group and kind, rebuild, and add a test in `tests/data.test.ts` for its place and size. Ids of hand-made parts start with `OHB-`; do not guess ids of the Foundational Model of Anatomy.
+A part that no open data has is drawn by a script and marked `schematic` in the index; the app shows that mark wherever it shows the part. Two models to follow. `tools/data/schematic/body.mjs` draws a part around parts of this body, which the build hands to it as clouds of points: rings around the model's trachea, a duct along its vertebrae. Prefer this way: the part then follows the body. `tools/data/schematic/ear.mjs` works from one measured point: it states the anatomy it draws at the top, lays the shapes out in millimetres in a local frame (towards the middle of the head, up, towards the front) from one anchor point measured in the real model, builds the left side and mirrors it. Measure the anchor; do not guess it: the ear's first anchor put the eardrum inside the bone. To add such a part: write a function that returns a mesh from the generators, add it to the list of parts with a name, layer, group and kind, rebuild, and add a test in `tests/data.test.ts` for its place and size. Ids of hand-made parts start with `OHB-`; do not guess ids of the Foundational Model of Anatomy.
 
 ## Adding a source
 
@@ -73,4 +89,4 @@ Add its description to `SOURCES` in `build.mjs`, give its parts that source id, 
 
 ## Known gaps of the source
 
-BodyParts3D 4.0 has no nerves outside the head, no spinal cord, no lung tissue, and no middle or inner ear. The model is of one adult male. The middle and inner ear are hand-made; the others come from Z-Anatomy.
+BodyParts3D 4.0 has no nerves outside the head, no spinal cord, no lung tissue, no muscles of the face, few ligaments, no lymph nodes and no middle or inner ear. The model is of one adult male. What Z-Anatomy has of these is taken from it; a few parts are hand-made; what is still missing is listed in [the audit](../audit/README.md).

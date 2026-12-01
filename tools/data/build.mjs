@@ -14,7 +14,7 @@
 // positions, simplify within an error bound, compute smooth normals. Each
 // layer is then written as a quantized, meshopt-compressed .glb file.
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
@@ -655,6 +655,14 @@ async function main() {
   const body = JSON.stringify(index);
   const revision = createHash('sha256').update(body).digest('hex').slice(0, 12);
   writeFileSync(join(outDir, 'index.json'), JSON.stringify({ revision, ...index }) + '\n');
+  // A layer file of an earlier build that this one did not write is stale.
+  const written = new Set(layerInfo.flatMap((layer) => layer.files.map((f) => f.file)));
+  for (const sourceId of Object.keys(SOURCES)) {
+    if (!existsSync(join(outDir, sourceId))) continue;
+    for (const file of readdirSync(join(outDir, sourceId))) {
+      if (file.endsWith('.glb') && !written.has(`${sourceId}/${file}`)) rmSync(join(outDir, sourceId, file));
+    }
+  }
   console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${revision}`);
 }
 
