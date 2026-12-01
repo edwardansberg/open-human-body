@@ -1,10 +1,12 @@
 # Active workstream: feat-complete-body
 
-State revision: plan-1
-Status: Implementing
-Current gate: Build the parts that need no download; the share-alike import waits for the human's own word
-Next action: Agent: package 1 (several sources in the data format), then package 2 (hand-made ear). Human: write the approval of share-alike data in the agent's session.
+State revision: build-1
+Status: Blocked
+Current gate: The human's own word on share-alike data and its download; packages 1 and 2 are built and checked
+Next action: Human: allow or refuse the download and use of Z-Anatomy, in the agent's session. Then agent: package 3, or close the goal at the hand-made ear if refused.
 Repository / branch: `open-human-body`, `dev/feat-complete-body`, stacked on `docs/after-release-0.1.0`
+Workspace: /docs/workstreams/active/feat-complete-body/
+Interim result: `2a5c76f8d5e4b5ee1f5d005cca22ad86f9c22704` (packages 1 and 2)
 Implementation base: `1b93d13026b82b46d787bab38159cdbf8c93c091`
 Snapshot observation: 2026-12-01, agent, local checkout. The main version is `1b93d13` with the receipt `live-2026-12-01`; the documents branch adds one commit; no uncommitted work.
 
@@ -35,19 +37,24 @@ The result is acceptable when:
 
 A check on the live site belongs to the release plan, not here.
 
-- [ ] 1. Several sources in the data format: the index lists sources, each part names its source, a layer may have one file per source; the app shows them. Evidence: tests on the built model; browser.
-- [ ] 2. Hand-made ear: eardrum, malleus, incus, stapes, vestibule, cochlea, three semicircular canals, auditory tube, both sides. Evidence: browser pictures; tests on names, sides and position inside the temporal bones.
+- [x] 1. Several sources in the data format: the index lists sources, each part names its source, a layer may have one file per source; the app shows them. Evidence: tests on the built model; browser.
+- [x] 2. Hand-made ear: eardrum, malleus, incus, stapes, vestibule, cochlea, three semicircular canals, auditory tube, both sides. Evidence: browser pictures; tests on names, sides and position inside the temporal bones.
 - [ ] 3. Z-Anatomy import: download (87 MB, CC BY-SA 4.0) and Blender from blender.org; export lungs, nerves and spinal cord; check the fit to the body; build into `public/data/z-anatomy/`. Waits for the human's word. Evidence: build log, tests, browser.
 - [ ] 4. What the open data lacks after package 3: by hand, schematic.
 - [ ] 5. Documents: data sources, licences per source, data pipeline, README.
 
-Agent execution: packages 1 and 2 now. Assumption: Z-Anatomy keeps BodyParts3D's coordinates; test: compare the bounding box of one unchanged bone after export; otherwise fit by a measured transform. Assumption: its nerves are curves that Blender can turn into meshes on export. If Z-Anatomy does not yield a structure, try the Open 3D Model; that is another download for the human to allow. Recovery: each package is a commit on this branch; the data format carries a version and the app refuses a format it does not know.
+Agent execution: package 3 next, once allowed: fetch with a checksum, install Blender, export by a script that is kept in `tools/data/`. Assumption: Z-Anatomy keeps BodyParts3D's coordinates; test: compare the bounding box of one unchanged bone after export; otherwise fit by a measured transform. Assumption: its nerves are curves that Blender can turn into meshes on export. If Z-Anatomy does not yield a structure, try the Open 3D Model; that is another download for the human to allow. Recovery: each package is a commit on this branch; the data format carries a version and the app refuses a format it does not know.
 
 ## Evidence and unresolved risks
 
-- Verified, 2026-12-01: Z-Anatomy's licence file states CC BY-SA 4.0 for its content, asks for credit to Z-Anatomy and to BodyParts3D, and lists third-party models, among them an inner ear under CC BY-NC-SA 4.0 and a kidney under CC BY-NC 4.0. Its repository holds `Z-Anatomy.zip`, 86,734,957 bytes, a Blender template.
+Detail: [verification](/docs/workstreams/active/feat-complete-body/verification.md). For the interim result:
+
+- Criteria 2, 3 and 4 (as far as the hand-made source goes): Passed in the agent's browser and in 70 tests. The six BodyParts3D files have the checksums of the released ones.
+- Criterion 5: Passed on Linux, Windows and macOS for `2a5c76f` (run 46542216132).
+- Criterion 1: not started; waits for the human's word.
+- Verified, 2026-12-01: Z-Anatomy's licence file states CC BY-SA 4.0, asks for credit to Z-Anatomy and to BodyParts3D, and lists an inner ear (CC BY-NC-SA 4.0) and a kidney (CC BY-NC 4.0) from third parties. `Z-Anatomy.zip` is 86,734,957 bytes, a Blender template.
 - Inference requiring validation: which of the wanted structures Z-Anatomy really contains.
-- Risk: hand-made anatomy is only as good as the agent's knowledge of it; the app must say "schematic" wherever it shows such a part.
+- Risk: the hand-made ear rests on the agent's knowledge of anatomy and was judged in a small picture; nobody with anatomical training has looked at it. The app says "schematic" wherever it shows these parts.
 - Not checked in goal 1 and still open: Firefox, Safari, a weak laptop, a phone, a screen reader.
 
 ## Human review and next gate

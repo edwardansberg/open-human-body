@@ -272,3 +272,30 @@ Kind: Unsure.
 
 The merge happened on 2026-12-01 local time; the host reports it as 2026-11-30 in UTC. Records here use the local date of the session. The framework does not say which clock a date refers to.
 
+## Session 1 continued, 2026-12-01: the second goal starts
+
+Framework files used: `plan.md`, `build.md`, `publish.md`, `statuses.md` (from the session's context). None new.
+
+### 30. One status for a goal that is half built and half waiting
+
+File: `statuses.md`; `build.md`, step 2 ("continue the independent authorized work").
+Kind: Unsure.
+
+Two of five packages are built and checked; the third waits for the human's word and the others depend on it. The status is one word for the whole goal. "Implementing" would hide the wait, "Blocked" hides the finished part, and "Ready for user validation" is wrong because the result is not the goal. The agent chose Blocked and put the finished packages into the gate line.
+
+Change proposed: let the gate line carry this ("built so far, waiting for"), and say so in `statuses.md`.
+
+### 31. A briefing for two readers
+
+File: `checkpoint.md`.
+Kind: Unsure.
+
+With an owner session and a human who kept some decisions, one briefing now carries a decision for each: the human's word on share-alike data, the owner session's word to merge a documents change. The playbook assumes one reader. The agent labelled each decision with its reader.
+
+### 32. The second plan was quick
+
+File: `plan.md`.
+Kind: Worked.
+
+Planning the second goal took minutes: the scaffold, the context and the first archive gave the shape. Note 24's lesson was applied (no live check among the criteria). The rule to build what does not depend on an open decision gave a useful first slice.
+
