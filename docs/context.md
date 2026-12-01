@@ -4,7 +4,7 @@ Status: Initialized 2026-11-30; agreement corrected 2026-12-01
 
 ## Purpose and boundaries
 
-Open Human Body is an open-source 3D model of the human body that runs in a browser. The owner session's description of 2026-11-30, in its own words, not the human's: complete and explorable, with skeleton, muscles, nervous system, vessels and organs. A user can switch layers, search and select parts, and fly the camera anywhere, also inside nose or ear. A user can move body parts and see which muscles work and which are stretched. Predefined animations, such as walking and running, show the active muscles. An AI agent must be able to extend the app from its documents, for example add an animation, and to install and run it on any operating system from the repository link alone.
+Open Human Body is an open-source 3D model of the human body that runs in a browser. The owner session's description of 2026-11-30, in its words, not the human's: complete and explorable, with skeleton, muscles, nervous system, vessels and organs. A user can switch layers, search and select parts, and fly the camera anywhere, also inside nose or ear. A user can move body parts and see which muscles work and which are stretched. Predefined animations, such as walking and running, show the active muscles. An AI agent must be able to extend the app from its documents, for example add an animation, and to install and run it on any operating system from the repository link alone.
 
 Licences: the code is MIT. The body data may keep its source's licence with credit. Prefer credit-only data. Share-alike data from Z-Anatomy and the Open 3D Model is allowed (the human, 2026-12-01); any other needs the human's word.
 
