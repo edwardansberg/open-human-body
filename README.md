@@ -4,7 +4,7 @@ An open-source 3D model of the human body that runs in a web browser. Switch lay
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
-**Status: early.** The explorable body is there. A more complete body, moving body parts with muscle activity, and animations such as walking are the next goals; see the [roadmap](docs/roadmap.md).
+**Status: early.** The body can be explored, and it has gaps, listed below. Closing them, then moving body parts with muscle activity and animations such as walking, are the next goals; see the [roadmap](docs/roadmap.md).
 
 ## Run it
 
@@ -21,13 +21,24 @@ Then open the address that the last command prints, normally http://localhost:51
 
 ## What is in the model
 
-1,891 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. Most of it is [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. The lobes of the lungs, the nerves of the trunk and the limbs and the spinal cord come from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) and were moved to fit that body.
+1,893 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. Most of it is [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. The lobes of the lungs, the nerves of the trunk and the limbs and the spinal cord come from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) and were moved to fit that body.
 
 Where no open data exists, parts are drawn by hand and marked as schematic in the app: so far the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube). They show a typical shape and place, not this body.
 
 Nobody with anatomical training has reviewed the hand-made parts or the fit of the Z-Anatomy parts. Treat both as a careful sketch.
 
-Not in the model: the coverings of the brain and the spinal cord, lymph vessels and nodes, and anything of a female body.
+**The model is not complete.** Known to be missing, checked in the model's own index on 2026-12-01:
+
+- the muscles of the face (around the eyes and the mouth, of the cheeks and the forehead) and the muscles of chewing (masseter, temporalis, pterygoids);
+- the nerves of the face: the facial nerve, and of the trigeminal nerve everything but its branch to the eye;
+- the thyroid and parathyroid glands, the parotid gland and the tonsils;
+- most ligaments, joint capsules and menisci, and most tendons;
+- the coverings of the brain and the spinal cord, of the heart and of the lungs;
+- lymph vessels and nodes;
+- the nails;
+- anything of a female body.
+
+This list is not complete either. A structure-by-structure audit against a standard list of the body is the current goal; see the [roadmap](docs/roadmap.md).
 
 This is an educational model. It is not a medical device.
 
