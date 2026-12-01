@@ -136,9 +136,10 @@ describe('the hand-made ear', () => {
     'anterior semicircular canal',
     'posterior semicircular canal',
     'lateral semicircular canal',
+    'common crus of semicircular canals',
   ];
 
-  it('has every part on both sides, as mirror images', () => {
+  it('has all eleven parts on both sides, as mirror images', () => {
     for (const name of names) {
       const left = part(`left ${name}`);
       const right = part(`right ${name}`);
@@ -178,12 +179,33 @@ describe('the hand-made ear', () => {
     expect(size('left stapes')).toBeLessThan(0.005);
   });
 
+  it('has an eardrum whose middle closes the bony canal, by the measurement of the build', () => {
+    // The model's canal is narrower than a real eardrum, so the rim lies in
+    // the bone; if all of it did, the eardrum would be in the wrong place.
+    const inside = index.reports.ear.eardrumPointsInsideBone!;
+    expect(inside).toBeGreaterThan(0.2);
+    expect(inside).toBeLessThan(0.8);
+  });
+
+  it('joins the anterior and the posterior canal in the common crus', () => {
+    for (const side of ['left', 'right']) {
+      const crus = part(`${side} common crus of semicircular canals`)!;
+      for (const name of ['anterior semicircular canal', 'posterior semicircular canal', 'vestibule of ear']) {
+        const other = part(`${side} ${name}`)!;
+        // The boxes touch or overlap on every axis.
+        for (let k = 0; k < 3; k++) {
+          expect(crus.min[k]! <= other.max[k]! + 0.0005 && other.min[k]! <= crus.max[k]! + 0.0005, `${side} ${name}`).toBe(true);
+        }
+      }
+    }
+  });
+
   it('is found by search, as parts and as sets', () => {
     const found = (text: string) => catalog.search(text).map((hit) => catalog.nameOf({ type: hit.type, index: hit.index }));
     expect(found('eardrum')).toContain('left tympanic membrane (eardrum)');
     expect(found('cochlea').slice(0, 2)).toEqual(['left cochlea', 'right cochlea']);
     expect(found('inner ear')[0]).toBe('inner ear');
-    expect(catalog.partsOf(catalog.find('OHB-left-ear')!)).toHaveLength(10);
+    expect(catalog.partsOf(catalog.find('OHB-left-ear')!)).toHaveLength(11);
   });
 });
 
@@ -194,7 +216,10 @@ describe('the parts from Z-Anatomy', () => {
     [0, 1, 2].every((k) => p.min[k]! >= outer.min[k]! - slack && p.max[k]! <= outer.max[k]! + slack);
 
   it('are nerves, spinal cord and lungs, with ids of their own and no name the model had', () => {
-    expect(zParts.length).toBeGreaterThan(200);
+    // 213 objects are taken by tools/data/zanatomy/export.py; none may be lost on the way.
+    expect(zParts).toHaveLength(213);
+    expect(zParts.filter((p) => p.group === 'nerve')).toHaveLength(200);
+    expect(zParts.filter((p) => p.group === 'cord')).toHaveLength(8);
     const others = new Set(index.parts.filter((p) => p.source !== 'z-anatomy').map((p) => p.name));
     for (const p of zParts) {
       expect(p.id.startsWith('ZA-'), p.name).toBe(true);
@@ -204,8 +229,34 @@ describe('the parts from Z-Anatomy', () => {
     }
   });
 
-  it('take nothing from the models that allow no commercial use', () => {
-    for (const p of zParts) expect(p.name, p.name).not.toMatch(/cochlea|vestibul|semicircular|kidney|renal/);
+  it('have no part whose name points to the inner ear or the kidney', () => {
+    // The same words that export.py excludes. This reads names only: it
+    // cannot prove where Z-Anatomy took an object from.
+    for (const p of zParts) expect(p.name, p.name).not.toMatch(/cochlea|vestibul|semicircular|ampulla|saccul|utric|kidney|renal/);
+  });
+
+  it('say on which side they lie, in the name and in the data', () => {
+    for (const p of zParts) {
+      // A part that lies wholly on one side must say that side. A few, such
+      // as the right vagus nerve, cross the middle on their way; those only
+      // have to carry their side in the name.
+      if (p.min[0] > 0.004) expect(p.side, p.name).toBe('left');
+      if (p.max[0] < -0.004) expect(p.side, p.name).toBe('right');
+      if (p.side) expect(p.name, p.name).toContain(p.side);
+    }
+    expect(part('right common plantar digital branches of medial plantar nerve')?.side).toBe('right');
+  });
+
+  it('fit this body, by the measurements of the build', () => {
+    const fit = index.reports.zAnatomyFit as Record<string, number>;
+    expect(fit.anchors).toBeGreaterThan(200);
+    expect(fit.apartAfterMedianMm).toBeLessThan(5);
+    expect(fit.apartAfterMedianMm).toBeLessThan(fit.apartBeforeMedianMm! / 3);
+    // Some nerve points lie inside bone in Z-Anatomy itself (the sacrum is
+    // solid there). The fit may add a little to that, not much.
+    expect(fit.nervePointsInsideBone).toBeLessThan(fit.nervePointsInsideBoneInZAnatomy! + 0.03);
+    expect(fit.lungPointsInsideBone).toBeLessThan(0.02);
+    expect(fit.lungPointsInsideHeartWall).toBeLessThan(0.05);
   });
 
   it('have the five lobes of the lungs inside the rib cage', () => {
@@ -232,7 +283,8 @@ describe('the parts from Z-Anatomy', () => {
     expect(inside(cord, column, 0.005)).toBe(true);
     expect(cord.max[1] - cord.min[1]).toBeGreaterThan(0.4);
     expect(Math.abs((cord.min[0] + cord.max[0]) / 2)).toBeLessThan(0.005);
-    expect(catalog.search('spinal cord')[0]).toBeDefined();
+    expect(catalog.search('spinal cord').map((hit) => catalog.nameOf({ type: hit.type, index: hit.index }))).toContain('white matter of spinal cord');
+    expect(catalog.search('spinal cord and roots')[0]?.type).toBe('set');
   });
 
   it('have the great nerves of the limbs on the side their name says', () => {
@@ -262,6 +314,17 @@ describe('licences of the data', () => {
       expect(text).toContain(source.licence);
       expect(text).toContain(source.attribution);
     }
+  });
+
+  it('include the licence text of Z-Anatomy word for word', () => {
+    const text = readFileSync(join(dataDir, 'z-anatomy', 'LICENSE-Z-Anatomy.txt'));
+    expect(createHash('sha256').update(text).digest('hex')).toBe('196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520');
+    expect(text.toString('utf8')).toContain('Creative Commons Attribution-ShareAlike 4.0 International');
+  });
+
+  it('say in the index itself how the licences apply to it', () => {
+    expect(index.licenceNote).toContain('Each part names its source');
+    expect(readFileSync(join(dataDir, 'LICENSE.md'), 'utf8')).toContain('z-anatomy/');
   });
 
   it('never mix sources in one file', () => {

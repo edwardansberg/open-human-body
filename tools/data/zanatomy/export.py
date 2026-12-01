@@ -9,9 +9,9 @@
 # no commercial use; and everything BodyParts3D already has.
 #
 # Output: one OBJ file per part, in Z-Anatomy's own coordinates (metres, z
-# up), and manifest.json with the parts and with the bounding boxes of the
-# bones, which the build uses to fit the parts onto the BodyParts3D skeleton.
-# Scripts inside the .blend file are not run.
+# up); for the fit onto the BodyParts3D body, the points of every bone and of
+# a few organs as "anchors" (they are measured, not published); and
+# manifest.json, which lists both. Scripts inside the .blend file are not run.
 import json
 import os
 import re
@@ -29,6 +29,9 @@ NERVE_COLLECTIONS = {"Nerves", "Peripheral nervous system"}
 NOT_TAKEN = re.compile(r"cochlea|vestibul|semicircular|ampulla|saccul|utric|kidney|renal", re.I)
 # Labels, lines and insertion areas of the atlas carry these suffixes.
 HELPER_SUFFIX = re.compile(r"\.(j|i|t|o\d*[lr]?|e\d*[lr]?)$")
+# Organs whose position helps to place the lungs. Not the kidney: it comes
+# from a model that allows no commercial use.
+ORGAN_ANCHORS = {"Left ventricle", "Right ventricle", "Left atrium", "Right atrium", "Diaphragm", "Trachea", "Stomach", "Spleen", "Urinary bladder"}
 SPINAL = {
     "White matter of spinal cord": "cord",
     "Spinal ganglion.l": "cord",
@@ -82,12 +85,14 @@ bpy.context.view_layer.update()
 depsgraph = bpy.context.evaluated_depsgraph_get()
 
 parts = []
+empty = []
 used = set()
 for obj, category in sorted(selected, key=lambda item: item[0].name):
     evaluated = obj.evaluated_get(depsgraph)
     mesh = bpy.data.meshes.new_from_object(evaluated, preserve_all_data_layers=False, depsgraph=depsgraph)
     mesh.calc_loop_triangles()
     if len(mesh.loop_triangles) == 0:
+        empty.append(obj.name)
         bpy.data.meshes.remove(mesh)
         continue
     slug = re.sub(r"[^a-z0-9]+", "-", obj.name.lower()).strip("-")
@@ -103,10 +108,13 @@ for obj, category in sorted(selected, key=lambda item: item[0].name):
         for triangle in mesh.loop_triangles:
             a, b, c = triangle.vertices
             handle.write("f %d %d %d\n" % (a + 1, b + 1, c + 1))
+    lo, hi = world_box(obj)
     parts.append(
         {
             "file": slug + ".obj",
             "name": obj.name,
+            "min": lo,
+            "max": hi,
             "type": obj.type,
             "category": category,
             "collections": sorted(c.name for c in obj.users_collection if c.name != "OHB export"),
@@ -116,22 +124,36 @@ for obj, category in sorted(selected, key=lambda item: item[0].name):
     )
     bpy.data.meshes.remove(mesh)
 
-bones = []
-for obj in bpy.data.objects:
+anchors = []
+os.makedirs(os.path.join(out_dir, "anchors"), exist_ok=True)
+for obj in sorted(bpy.data.objects, key=lambda o: o.name):
     if obj.type != "MESH" or len(obj.data.polygons) <= 50 or HELPER_SUFFIX.search(obj.name):
         continue
-    if "1: Skeletal system" not in {c.name for c in obj.users_collection}:
+    is_bone = "1: Skeletal system" in {c.name for c in obj.users_collection}
+    if not is_bone and obj.name not in ORGAN_ANCHORS:
         continue
-    lo, hi = world_box(obj)
-    bones.append({"name": obj.name, "min": lo, "max": hi})
+    slug = re.sub(r"[^a-z0-9]+", "-", obj.name.lower()).strip("-")
+    matrix = obj.matrix_world
+    obj.data.calc_loop_triangles()
+    with open(os.path.join(out_dir, "anchors", slug + ".obj"), "w", encoding="utf-8") as handle:
+        for vertex in obj.data.vertices:
+            p = matrix @ vertex.co
+            handle.write("v %.6f %.6f %.6f\n" % (p.x, p.y, p.z))
+        for triangle in obj.data.loop_triangles:
+            a, b, c = triangle.vertices
+            handle.write("f %d %d %d\n" % (a + 1, b + 1, c + 1))
+    anchors.append({"name": obj.name, "file": "anchors/" + slug + ".obj", "kind": "bone" if is_bone else "organ"})
 
 manifest = {
     "source": "Z-Anatomy",
     "blender": bpy.app.version_string,
     "units": "metres; x to the body's left, y to the back, z up",
     "parts": parts,
-    "bones": sorted(bones, key=lambda b: b["name"]),
+    "anchors": anchors,
+    "empty": empty,
 }
 with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as handle:
     json.dump(manifest, handle, indent=1)
-print("export: %d parts, %d bones written to %s" % (len(parts), len(bones), out_dir))
+if empty:
+    print("export: left out, no geometry: " + ", ".join(empty))
+print("export: %d parts, %d anchors written to %s" % (len(parts), len(anchors), out_dir))

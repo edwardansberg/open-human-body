@@ -12,10 +12,37 @@
 //   u: up
 //   a: towards the front (anterior)
 // The right ear is the mirror image.
-import { arc, cone, ellipsoid, merge, normalize, smoothPath, tube } from './shapes.mjs';
+//
+// The layout, as a textbook has it:
+// - The eardrum closes the canal. Its outer face looks outwards, forwards
+//   and down, and its middle is pulled inwards by the handle of the malleus.
+// - The chain of ossicles crosses the middle ear: malleus on the eardrum,
+//   incus behind it, stapes from the incus inwards to the vestibule.
+// - The vestibule is the middle of the inner ear. The cochlea lies in front
+//   of it; the three semicircular canals lie behind and above it, each in
+//   its own plane, at right angles to one another. The anterior and the
+//   posterior canal share one limb, the common crus.
+// - The auditory tube runs from the middle ear forwards, inwards and down.
+import { cone, ellipsoid, merge, normalize, smoothPath, tube } from './shapes.mjs';
 
-/** Inner end of the left bony ear canal, in model metres (x left, y up, z front). */
-const ANCHOR_LEFT = [0.0435, 1.5825, 0.085];
+/**
+ * The origin of the local frame, in model metres (x left, y up, z front).
+ * Measured in the model: the bony ear canal of the left temporal bone is free
+ * from x = 0.044 to 0.052, about 7 mm high and 4 mm wide, with its middle at
+ * y = 1.583, z = 0.0856; the right side is its mirror image within half a
+ * millimetre. The origin puts the middle of the eardrum at x = 0.0465, inside
+ * that canal. A real eardrum is wider than this model's canal, so its rim
+ * lies in the bone and its middle closes the canal.
+ */
+const ANCHOR_LEFT = [0.0471, 1.583, 0.0856];
+
+const add = (p, ...vectors) => vectors.reduce((sum, v) => [sum[0] + v[0], sum[1] + v[1], sum[2] + v[2]], p);
+const times = (v, s) => [v[0] * s, v[1] * s, v[2] * s];
+const UP = [0, 1, 0];
+/** Directions in the horizontal plane, 45 degrees between the axes: the petrous bone points forwards and inwards. */
+const FRONT_OUT = normalize([-1, 0, 1]);
+const BACK_IN = normalize([1, 0, -1]);
+const BACK_OUT = normalize([-1, 0, -1]);
 
 /** Tube through a few hand-placed points, smoothed. */
 const limb = (points, radii, sides = 8) => {
@@ -24,9 +51,9 @@ const limb = (points, radii, sides = 8) => {
 };
 
 function eardrum() {
-  // About 9 mm across, pulled inwards at its centre, where the handle of the
-  // malleus is attached. It faces outwards, forwards and down.
-  return cone([0.6, 0, 0], [1, -0.35, 0.3], 4.4, 1.4);
+  // About 9 mm across. The cone's tip, the umbo, points inwards; the outer
+  // face therefore looks outwards, and it is tilted to look forwards and down.
+  return cone([0.6, 0, 0], [1, 0.35, -0.3], 4.4, 1.4);
 }
 
 function malleus() {
@@ -80,18 +107,47 @@ function cochlea() {
   return tube(points, radii, 10);
 }
 
-/** A canal: most of a ring, open towards the vestibule, where both ends enter. */
-function canal(center, normal) {
-  const toVestibule = [VESTIBULE[0] - center[0], VESTIBULE[1] - center[1], VESTIBULE[2] - center[2]];
-  const gap = 0.45; // radians left open on each side of the direction to the vestibule
-  const points = arc(center, normal, 3.3, gap, Math.PI * 2 - gap, 32, toVestibule);
-  const radii = points.map((_, i) => (i < 3 ? 0.75 : 0.45)); // the wider end is the ampulla
+/**
+ * A canal: the greater part of a circle from one point to another, bulging
+ * towards `bulge`. The end at `from` is the ampulla, the wider end.
+ */
+function canal(from, to, bulge, radius = 3.3) {
+  const chord = [to[0] - from[0], to[1] - from[1], to[2] - from[2]];
+  const half = Math.hypot(...chord) / 2;
+  const e1 = normalize(chord);
+  const along = bulge[0] * e1[0] + bulge[1] * e1[1] + bulge[2] * e1[2];
+  const e2 = normalize([bulge[0] - e1[0] * along, bulge[1] - e1[1] * along, bulge[2] - e1[2] * along]);
+  const height = Math.sqrt(Math.max(0, radius * radius - half * half));
+  const center = add(times(add(from, to), 0.5), times(e2, height));
+  const start = Math.atan2(half, height); // the angle of `from`, measured from the direction away from the bulge
+  const points = [];
+  const radii = [];
+  const steps = 32;
+  for (let i = 0; i <= steps; i++) {
+    const t = -start - (i / steps) * (2 * Math.PI - 2 * start);
+    points.push(add(center, times(e1, Math.sin(t) * radius), times(e2, -Math.cos(t) * radius)));
+    radii.push(i < 4 ? 0.75 : 0.45);
+  }
   return tube(points, radii, 8);
 }
 
-const anteriorCanal = () => canal([10.2, 6.3, -2.6], [0.7, 0, 0.7]);
-const posteriorCanal = () => canal([11.2, 3.6, -6.4], [0.7, 0, -0.7]);
-const lateralCanal = () => canal([8.4, 3.8, -5.6], [0, 1, 0.3]);
+/** Where the anterior and the posterior canal meet, above and behind the vestibule. */
+const CRUS_TOP = add(VESTIBULE, times(BACK_IN, 1.6), times(UP, 4.2));
+
+// The anterior canal stands upright, across the long axis of the petrous
+// bone: from its ampulla at the front and outer side of the vestibule, up
+// and over to the common crus.
+const anteriorCanal = () => canal(add(VESTIBULE, times(FRONT_OUT, 2.0), times(UP, 2.0)), CRUS_TOP, UP);
+// The posterior canal stands upright, along the long axis of the petrous
+// bone: from its ampulla below and behind the vestibule, backwards and up to
+// the common crus.
+const posteriorCanal = () => canal(add(VESTIBULE, times(BACK_IN, 1.6), times(BACK_OUT, 1.6), times(UP, -1.6)), CRUS_TOP, BACK_OUT);
+// The lateral canal lies nearly level, its front end about 30 degrees
+// higher: from its ampulla at the front, outwards and round to the back of
+// the vestibule.
+const lateralCanal = () => canal(add(VESTIBULE, times(FRONT_OUT, 2.2), times(UP, 1.1)), add(VESTIBULE, [0.3, -1.1, -1.9]), [-1, 0.25, -0.35]);
+/** The shared limb of the anterior and the posterior canal, down into the vestibule. */
+const commonCrus = () => limb([CRUS_TOP, add(VESTIBULE, times(BACK_IN, 1.4), times(UP, 2.9)), add(VESTIBULE, times(BACK_IN, 1.1), times(UP, 1.6))], [0.5, 0.55, 0.6]);
 
 function auditoryTube() {
   // From the front of the middle ear forwards, inwards and down to the throat
@@ -110,6 +166,7 @@ const PARTS = [
   { key: 'anterior-semicircular-canal', name: 'anterior semicircular canal', layer: 'organs', group: 'ear', kind: 'inner ear', make: anteriorCanal },
   { key: 'posterior-semicircular-canal', name: 'posterior semicircular canal', layer: 'organs', group: 'ear', kind: 'inner ear', make: posteriorCanal },
   { key: 'lateral-semicircular-canal', name: 'lateral semicircular canal', layer: 'organs', group: 'ear', kind: 'inner ear', make: lateralCanal },
+  { key: 'common-crus', name: 'common crus of semicircular canals', layer: 'organs', group: 'ear', kind: 'inner ear', make: commonCrus },
 ];
 
 /** Local millimetres of the left ear to model metres, for one side. */
@@ -125,7 +182,7 @@ function toModel(mesh, side) {
   const indices = new Uint32Array(mesh.indices);
   // The local frame (m, u, a) is the mirror image of the model's axes on the
   // left side, and not on the right: turn the triangles where needed, so
-  // that every surface faces outwards.
+  // that every surface faces the same way on both sides.
   if (side === 'left') {
     for (let i = 0; i < indices.length; i += 3) [indices[i + 1], indices[i + 2]] = [indices[i + 2], indices[i + 1]];
   }
@@ -151,7 +208,7 @@ export function earParts() {
   return parts;
 }
 
-/** Sets of ear parts: [id, name, test on a part's key]. */
+/** Sets of ear parts. */
 export function earSets() {
   const ids = (side, test) => PARTS.filter((p) => test(p)).map((p) => `OHB-${side}-${p.key}`);
   const both = (test) => [...ids('left', test), ...ids('right', test)];
@@ -163,6 +220,6 @@ export function earSets() {
     { id: 'OHB-middle-ear', name: 'middle ear', parts: both(middle) },
     { id: 'OHB-inner-ear', name: 'inner ear', parts: both(inner) },
     { id: 'OHB-auditory-ossicles', name: 'auditory ossicles', parts: both((p) => p.kind === 'auditory ossicle') },
-    { id: 'OHB-semicircular-canals', name: 'semicircular canals', parts: both((p) => p.key.endsWith('semicircular-canal')) },
+    { id: 'OHB-semicircular-canals', name: 'semicircular canals', parts: both((p) => p.key.endsWith('semicircular-canal') || p.key === 'common-crus') },
   ];
 }

@@ -131,9 +131,13 @@ export class BodyModel {
     this.onChange();
     const totalBytes = info.files.reduce((n, f) => n + f.bytes, 0);
     const loaded = info.files.map(() => 0);
+    // Progress of this attempt only: once it has failed or finished, files
+    // that are still arriving must not write into the state of a retry.
+    let current = true;
     const promise = Promise.all(
       info.files.map((file, i) =>
         this.loader.loadAsync(`${this.dataUrl}${file.file}?v=${this.catalog.index.revision}`, (event) => {
+          if (!current) return;
           loaded[i] = Math.min(event.loaded, file.bytes);
           state.progress = Math.min(0.99, loaded.reduce((n, b) => n + b, 0) / totalBytes);
           this.onChange();
@@ -151,6 +155,7 @@ export class BodyModel {
         state.error = error instanceof Error ? error.message : 'A file of the layer could not be loaded.';
       })
       .finally(() => {
+        current = false;
         this.loading.delete(id);
         this.onChange();
       });
@@ -169,7 +174,10 @@ export class BodyModel {
       scene.updateMatrixWorld(true);
       for (const mesh of found) {
         const selection = this.catalog.find(mesh.name);
-        if (!selection || selection.type !== 'part') continue;
+        if (!selection || selection.type !== 'part') {
+          console.warn(`The layer file of "${id}" holds a mesh that the index does not know: ${mesh.name}`);
+          continue;
+        }
         const part = this.catalog.parts[selection.index]!;
         // Keep the world transform: the files store quantized positions and
         // put the scale and offset on the node.

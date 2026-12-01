@@ -18,9 +18,9 @@ If you redistribute these files or anything made from them, keep the credit line
 
 > Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0
 
-Z-Anatomy asks for this credit and for credit to the model it was made from, "BodyParts3D - The Database Center for Life Science". Its licence file also names models it used as reference or adapted; of those, this project may contain traces of "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0". Nothing was taken from the inner ear and kidney models that Z-Anatomy lists under non-commercial licences.
+Z-Anatomy asks for this credit and for credit to the model it was made from, "BodyParts3D - The Database Center for Life Science". Its licence text is kept word for word in `public/data/z-anatomy/LICENSE-Z-Anatomy.txt`. That text also names models "used as reference/included and adapted"; of those, "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0" is credited here, because six of the taken nerves are cranial nerves. Nothing was taken from the inner ear and kidney models that Z-Anatomy lists under non-commercial licences.
 
-- Source: https://github.com/Z-Anatomy/Models-of-human-anatomy, the template of 2026-11-29
+- Source: https://github.com/Z-Anatomy/Models-of-human-anatomy, commit `42cdefa` (the repository's state of 2026-11-29)
 - Licence: Creative Commons Attribution-ShareAlike 4.0 International, https://creativecommons.org/licenses/by-sa/4.0/
 
 This licence is share-alike. If you redistribute these files or anything made from them, give the credit above, say what you changed, and put your version under the same licence. The MIT licence of the code and the licences of the other directories are not changed by this.
@@ -33,6 +33,6 @@ Parts drawn by hand for this project, because no open data has them: the middle 
 
 ## `public/data/index.json`
 
-Names, ids and groupings come from the sources above: for BodyParts3D parts, from its tables, which use names and ids of the Foundational Model of Anatomy; for Z-Anatomy parts, from its object and collection names, so those entries are share-alike as well. Each source's directory holds a `LICENSE.md` with its licence and credit.
+This one file describes the parts of every source: names, ids, boxes and groupings. Each part names its source, and its entry is under that source's licence: BodyParts3D entries come from its tables, which use names and ids of the Foundational Model of Anatomy; Z-Anatomy entries come from its object and collection names and are share-alike. A set can hold parts of several sources: the sets "left lung" and "right lung" of BodyParts3D now also hold the lobes from Z-Anatomy. The index says this itself, in its field `licenceNote`, and `public/data/LICENSE.md` repeats it on the site. Each source's directory holds a `LICENSE.md` with its licence and credit.
 
 The steps of the build are in [`tools/data/build.mjs`](tools/data/build.mjs) and described in [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md); every download is listed in [docs/data-sources.md](docs/data-sources.md).

@@ -45,12 +45,19 @@ export const HAND_MADE = {
  */
 export const Z_ANATOMY = {
   name: 'Z-Anatomy',
-  release: 'template of 2026-11-29',
+  release: 'repository state of 2026-11-29',
   homepage: 'https://github.com/Z-Anatomy/Models-of-human-anatomy',
   licence: 'CC BY-SA 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   attribution:
-    'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; made from BodyParts3D - The Database Center for Life Science; with "Cranial Nerves and Foramina" by University of Dundee, CAHID - CC-BY 4.0, as a reference',
+    'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; BodyParts3D - The Database Center for Life Science; used as reference/included and adapted in Z-Anatomy: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"',
+  // The licence text of the source, kept word for word beside the files.
+  licenceText: {
+    url: 'https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6/License.txt',
+    file: 'License.txt',
+    bytes: 2754,
+    sha256: '196b66b56551a862e59872f7cdb70e6d9a6ad84e9105962fca8ec28c14e97520',
+  },
   download: {
     url: 'https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6/Z-Anatomy.zip',
     file: 'Z-Anatomy.zip',

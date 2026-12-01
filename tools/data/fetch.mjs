@@ -50,6 +50,7 @@ try {
   mkdirSync(zCacheDir, { recursive: true });
   console.log(`${Z_ANATOMY.name}, ${Z_ANATOMY.licence}: ${Z_ANATOMY.attribution}`);
   await fetchOne(Z_ANATOMY.download, zCacheDir);
+  await fetchOne(Z_ANATOMY.licenceText, zCacheDir);
 } catch (error) {
   console.error(`data:fetch failed: ${error.message}`);
   process.exit(1);

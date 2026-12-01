@@ -1,21 +1,38 @@
-// Fits Z-Anatomy geometry onto the BodyParts3D skeleton of this model.
+// Fits Z-Anatomy geometry onto the BodyParts3D body of this model.
 //
 // Z-Anatomy was made from BodyParts3D, but its body was straightened and
-// made symmetric: after the plain change of axes, bones lie 5 to 20 mm away
-// from the same bones in this model. Nerves and lungs taken over unchanged
+// made symmetric: after the plain change of axes, a bone lies 5 to 20 mm away
+// from the same bone in this model. Nerves and lungs taken over unchanged
 // would run through the wrong places.
 //
-// The fit uses the bones that both models have as landmarks. Each bone gives
-// three points (its middle and both ends of its long axis) and, for each, the
-// shift from where Z-Anatomy has it to where this model has it. A point of a
-// nerve is moved by the average shift of the landmarks nearest to it,
-// weighted by closeness. Near a bone the part follows that bone; between
-// bones the shift changes smoothly.
+// The fit uses structures that both models have as anchors: the bones, and a
+// few organs around the lungs. Each anchor is cut into a 3 x 3 x 3 grid of
+// its own bounding box, in both models; the middle of the points in each
+// cell is a landmark, with the shift from where Z-Anatomy has it to where
+// this model has it. Landmarks therefore lie on the bones themselves and
+// follow their curves. A point of a nerve is moved by the average shift of
+// the landmarks nearest to it, weighted by closeness, with weights that
+// fade to nothing at the edge of the neighbourhood, so that the shift never
+// jumps.
 
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 const FINGERS = { first: 'thumb', second: 'index finger', third: 'middle finger', fourth: 'ring finger', fifth: 'little finger' };
 const TOES = { first: 'big toe', second: 'second toe', third: 'third toe', fourth: 'fourth toe', fifth: 'little toe' };
 const REGIONS = { C: 'cervical', T: 'thoracic', L: 'lumbar' };
+
+/**
+ * Organs used as anchors besides the bones: names in Z-Anatomy and a test for
+ * the parts of this model that make up the same thing. The kidney is left
+ * out on purpose: Z-Anatomy's comes from a model that allows no commercial use.
+ */
+export const ORGAN_ANCHORS = [
+  { name: 'heart', z: ['Left ventricle', 'Right ventricle', 'Left atrium', 'Right atrium'], model: (p) => p.group === 'heart' && /^(wall|cavity) of/.test(p.name) },
+  { name: 'diaphragm', z: ['Diaphragm'], model: (p) => p.name === 'diaphragm' },
+  { name: 'trachea', z: ['Trachea'], model: (p) => p.name === 'trachea' },
+  { name: 'stomach', z: ['Stomach'], model: (p) => p.name === 'stomach' },
+  { name: 'spleen', z: ['Spleen'], model: (p) => p.name === 'spleen' },
+  { name: 'urinary bladder', z: ['Urinary bladder'], model: (p) => p.name === 'urinary bladder' },
+];
 
 /** Names this model may use for a Z-Anatomy bone, most likely first. */
 export function modelNamesOf(zName) {
@@ -35,103 +52,170 @@ export function modelNamesOf(zName) {
   return names;
 }
 
-const center = (box) => [0, 1, 2].map((k) => (box.min[k] + box.max[k]) / 2);
-
 /** The plain change of axes: Z-Anatomy (x left, y back, z up) to the model (x left, y up, z front). */
-const axes = (p) => [p[0], p[2], -p[1]];
+export function changeAxes(positions) {
+  const out = new Float32Array(positions.length);
+  for (let i = 0; i < positions.length; i += 3) {
+    out[i] = positions[i];
+    out[i + 1] = positions[i + 2];
+    out[i + 2] = -positions[i + 1];
+  }
+  return out;
+}
+
+function boxOf(points) {
+  const min = [Infinity, Infinity, Infinity];
+  const max = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < points.length; i += 3) {
+    for (let k = 0; k < 3; k++) {
+      if (points[i + k] < min[k]) min[k] = points[i + k];
+      if (points[i + k] > max[k]) max[k] = points[i + k];
+    }
+  }
+  return { min, max };
+}
+
+const GRID = 3;
+const OUTLIER_M = 0.03;
+
+/** The middle of the points in each cell of the 3 x 3 x 3 grid of their box. */
+function cellMiddles(points, box) {
+  const cells = new Map();
+  const size = [0, 1, 2].map((k) => Math.max(1e-9, box.max[k] - box.min[k]));
+  for (let i = 0; i < points.length; i += 3) {
+    const cell = [0, 1, 2].map((k) => Math.min(GRID - 1, Math.floor(((points[i + k] - box.min[k]) / size[k]) * GRID)));
+    const key = cell[0] * GRID * GRID + cell[1] * GRID + cell[2];
+    let entry = cells.get(key);
+    if (!entry) cells.set(key, (entry = { sum: [0, 0, 0], count: 0 }));
+    entry.sum[0] += points[i];
+    entry.sum[1] += points[i + 1];
+    entry.sum[2] += points[i + 2];
+    entry.count++;
+  }
+  const total = points.length / 3;
+  const out = new Map();
+  for (const [key, { sum, count }] of cells) {
+    // A cell that holds only a sliver of the anchor is a poor landmark.
+    if (count >= Math.max(3, total * 0.01)) out.set(key, sum.map((v) => v / count));
+  }
+  return out;
+}
+
+const NEAREST = 12;
+const median = (list) => [...list].sort((a, b) => a - b)[Math.floor(list.length / 2)];
 
 /**
- * @param {{ name: string, min: number[], max: number[] }[]} zBones bone boxes from the export
- * @param {{ name: string, min: number[], max: number[] }[]} modelParts parts of this model
+ * @param {{ name: string, z: Float32Array, model: Float32Array }[]} anchors point clouds of the same
+ *   structure in Z-Anatomy's coordinates and in the model's
  */
-export function buildFit(zBones, modelParts) {
-  const byName = new Map(modelParts.map((p) => [p.name, p]));
-  const pairs = [];
-  for (const bone of zBones) {
-    const model = modelNamesOf(bone.name).map((n) => byName.get(n)).find(Boolean);
-    if (model) pairs.push({ z: bone, model });
-  }
-  if (pairs.length < 40) throw new Error(`only ${pairs.length} bones of Z-Anatomy were found in the model; the fit needs more`);
-
-  // Landmarks: where a point is in Z-Anatomy (after the change of axes) and
-  // where the same point of the same bone is in the model.
-  const landmarks = [];
-  for (const { z, model } of pairs) {
-    const zBox = { min: axes(z.min), max: axes(z.max) };
-    // The change of axes flips one axis, so sort each pair of bounds again.
-    for (let k = 0; k < 3; k++) {
-      if (zBox.min[k] > zBox.max[k]) [zBox.min[k], zBox.max[k]] = [zBox.max[k], zBox.min[k]];
+export function buildFit(anchors) {
+  const rejected = [];
+  let landmarks = [];
+  for (const anchor of anchors) {
+    const zPoints = changeAxes(anchor.z);
+    const zBox = boxOf(zPoints);
+    const modelBox = boxOf(anchor.model);
+    // The same structure has nearly the same size in both models. A pair
+    // that differs much is two different things under one name.
+    const differs = [0, 1, 2].some((k) => {
+      const a = zBox.max[k] - zBox.min[k];
+      const b = modelBox.max[k] - modelBox.min[k];
+      return Math.abs(a - b) > 0.012 && Math.abs(a - b) > 0.25 * Math.max(a, b);
+    });
+    if (differs) {
+      rejected.push(`${anchor.name} (size differs)`);
+      continue;
     }
-    const from = center(zBox);
-    const to = center(model);
-    landmarks.push({ from, to, bone: z.name });
-    const size = [0, 1, 2].map((k) => zBox.max[k] - zBox.min[k]);
-    const long = size.indexOf(Math.max(...size));
-    for (const end of ['min', 'max']) {
-      const a = [...from];
-      const b = [...to];
-      a[long] = zBox[end][long];
-      b[long] = model[end][long];
-      landmarks.push({ from: a, to: b, bone: z.name });
+    const from = cellMiddles(zPoints, zBox);
+    const to = cellMiddles(anchor.model, modelBox);
+    for (const [key, a] of from) {
+      const b = to.get(key);
+      if (b) landmarks.push({ from: a, shift: [b[0] - a[0], b[1] - a[1], b[2] - a[2]], anchor: anchor.name });
     }
   }
-  for (const l of landmarks) l.shift = [0, 1, 2].map((k) => l.to[k] - l.from[k]);
 
-  const NEAREST = 8;
-  /** The shift at a point, from the nearest landmarks; `skipBone` leaves one bone out. */
-  function shiftAt(p, skipBone) {
-    const best = [];
+  /** The shift at a point, from the nearest landmarks; `skip` leaves one anchor out. */
+  function shiftAt(x, y, z, skip) {
+    // The NEAREST + 1 closest landmarks, kept sorted; the last one only sets the radius.
+    const dist = new Float64Array(NEAREST + 1).fill(Infinity);
+    const near = new Array(NEAREST + 1).fill(null);
     for (const l of landmarks) {
-      if (l.bone === skipBone) continue;
-      const d2 = (l.from[0] - p[0]) ** 2 + (l.from[1] - p[1]) ** 2 + (l.from[2] - p[2]) ** 2;
-      if (best.length < NEAREST) {
-        best.push([d2, l]);
-        best.sort((a, b) => a[0] - b[0]);
-      } else if (d2 < best[NEAREST - 1][0]) {
-        best[NEAREST - 1] = [d2, l];
-        best.sort((a, b) => a[0] - b[0]);
+      if (l.anchor === skip) continue;
+      const d2 = (l.from[0] - x) ** 2 + (l.from[1] - y) ** 2 + (l.from[2] - z) ** 2;
+      if (d2 >= dist[NEAREST]) continue;
+      let i = NEAREST;
+      while (i > 0 && dist[i - 1] > d2) {
+        dist[i] = dist[i - 1];
+        near[i] = near[i - 1];
+        i--;
       }
+      dist[i] = d2;
+      near[i] = l;
     }
+    const radius = Math.sqrt(dist[NEAREST]);
     let total = 0;
     const shift = [0, 0, 0];
-    for (const [d2, l] of best) {
-      const w = 1 / (d2 + 1e-6); // one square millimetre: no landmark dominates completely
+    for (let i = 0; i < NEAREST && near[i]; i++) {
+      // Close landmarks count most; the weight fades to zero at the radius,
+      // so a landmark that enters or leaves the neighbourhood changes nothing.
+      const fade = Number.isFinite(radius) ? (1 - Math.sqrt(dist[i]) / radius) ** 2 : 1;
+      const w = fade / (dist[i] + 4e-6); // 2 mm: no single landmark dominates
       total += w;
-      for (let k = 0; k < 3; k++) shift[k] += w * l.shift[k];
+      for (let k = 0; k < 3; k++) shift[k] += w * near[i].shift[k];
     }
-    return shift.map((v) => v / total);
+    return total > 0 ? shift.map((v) => v / total) : [0, 0, 0];
   }
 
-  /** A point in Z-Anatomy's coordinates to the model's. */
-  function toModel(x, y, z) {
-    const p = axes([x, y, z]);
-    const s = shiftAt(p);
-    return [p[0] + s[0], p[1] + s[1], p[2] + s[2]];
+  /** How far each anchor's landmarks are from where the other anchors predict them. */
+  function leaveOneOut() {
+    const errors = new Map();
+    for (const l of landmarks) {
+      const s = shiftAt(l.from[0], l.from[1], l.from[2], l.anchor);
+      const e = Math.hypot(s[0] - l.shift[0], s[1] - l.shift[1], s[2] - l.shift[2]);
+      if (!errors.has(l.anchor)) errors.set(l.anchor, []);
+      errors.get(l.anchor).push(e);
+    }
+    return new Map([...errors].map(([name, list]) => [name, list.reduce((a, b) => a + b, 0) / list.length]));
   }
 
-  // How good is the fit? Predict each bone's middle from the other bones and
-  // compare with where the model has it.
-  const errors = pairs.map(({ z, model }) => {
-    const zBox = { min: axes(z.min), max: axes(z.max) };
-    const from = [0, 1, 2].map((k) => (zBox.min[k] + zBox.max[k]) / 2);
-    const s = shiftAt(from, z.name);
-    const to = center(model);
-    return Math.hypot(from[0] + s[0] - to[0], from[1] + s[1] - to[1], from[2] + s[2] - to[2]);
-  });
-  const plain = pairs.map(({ z, model }) => {
-    const zBox = { min: axes(z.min), max: axes(z.max) };
-    const from = [0, 1, 2].map((k) => (zBox.min[k] + zBox.max[k]) / 2);
-    const to = center(model);
-    return Math.hypot(from[0] - to[0], from[1] - to[1], from[2] - to[2]);
-  });
-  const sorted = (list) => [...list].sort((a, b) => a - b);
-  const median = (list) => sorted(list)[Math.floor(list.length / 2)];
+  // An anchor that the others contradict grossly is badly matched: leave it
+  // out and measure again. The limit is wide on purpose: a long bone such as
+  // the femur is predicted poorly by its neighbours and is still right.
+  let errors = leaveOneOut();
+  const outliers = [...errors].filter(([, e]) => e > OUTLIER_M).map(([name]) => name);
+  if (outliers.length > 0) {
+    for (const name of outliers) rejected.push(`${name} (${(errors.get(name) * 1000).toFixed(0)} mm from the others)`);
+    landmarks = landmarks.filter((l) => !outliers.includes(l.anchor));
+    errors = leaveOneOut();
+  }
+  const used = new Set(landmarks.map((l) => l.anchor));
+  if (used.size < 60) throw new Error(`only ${used.size} anchors of Z-Anatomy were found in the model; the fit needs more`);
+
+  // For the report: how far apart the anchors were before, once the shift of
+  // the whole body (about 10 cm) is taken away.
+  const wholeBody = [0, 1, 2].map((k) => median(landmarks.map((l) => l.shift[k])));
+  const before = landmarks.map((l) => Math.hypot(l.shift[0] - wholeBody[0], l.shift[1] - wholeBody[1], l.shift[2] - wholeBody[2]));
+  const after = [...errors.values()];
   const stats = {
-    bones: pairs.length,
+    anchors: used.size,
     landmarks: landmarks.length,
-    unfittedMedianMm: median(plain) * 1000,
-    leaveOneOutMedianMm: median(errors) * 1000,
-    leaveOneOutWorstMm: Math.max(...errors) * 1000,
+    rejected,
+    beforeMedianMm: median(before) * 1000,
+    beforeWorstMm: Math.max(...before) * 1000,
+    leaveOneOutMedianMm: median(after) * 1000,
+    leaveOneOutWorstMm: Math.max(...after) * 1000,
   };
-  return { toModel, stats };
+
+  /** Moves points that are already in the model's axes (see changeAxes) onto the model's body, in place. */
+  function apply(positions) {
+    for (let i = 0; i < positions.length; i += 3) {
+      const s = shiftAt(positions[i], positions[i + 1], positions[i + 2]);
+      positions[i] += s[0];
+      positions[i + 1] += s[1];
+      positions[i + 2] += s[2];
+    }
+    return positions;
+  }
+
+  return { apply, stats };
 }

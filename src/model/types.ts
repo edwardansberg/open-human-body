@@ -44,8 +44,8 @@ export interface GroupInfo {
 /** One selectable piece of the body: one mesh. */
 export interface PartInfo {
   /**
-   * Foundational Model of Anatomy id, for example "FMA24474"; hand-made
-   * parts have ids that start with "OHB-".
+   * Foundational Model of Anatomy id, for example "FMA24474". Parts from
+   * Z-Anatomy have ids that start with "ZA-", hand-made parts with "OHB-".
    */
   id: string;
   name: string;
@@ -75,12 +75,16 @@ export interface SetInfo {
 export interface ModelIndex {
   revision: string;
   formatVersion: number;
+  /** How the licences of the sources apply to this index itself. */
+  licenceNote: string;
   sources: Record<string, SourceInfo>;
   units: string;
   layers: LayerInfo[];
   groups: Record<string, GroupInfo>;
   parts: PartInfo[];
   sets: SetInfo[];
+  /** Measurements the build made of its own result, for tests and for readers. */
+  reports: { zAnatomyFit: Record<string, number | string[]>; ear: Record<string, number> };
 }
 
 /** What the user has selected: one part or one set. */

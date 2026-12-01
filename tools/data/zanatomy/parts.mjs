@@ -12,7 +12,7 @@ const CATEGORY = {
 
 /** Collections of the atlas that say where something is, not what it is. */
 const NOT_A_SET =
-  /^(\d+: .*|bonus collection|nerves|peripheral nervous system|central nervous system|meninges|spinal dura|respiratory system|head|neck|trunk|thorax|abdomen|pelvis|back|(left|right) (upper|lower) limb)$/;
+  /^(\d+: .*|bonus collection|nerves|peripheral nervous system|central nervous system|meninges|spinal dura|respiratory system|head|neck|trunk|thorax|abdomen|pelvis|back|(left|right) (upper|lower) limb|cranial nerves|cervical nerves)$/;
 
 const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -32,7 +32,7 @@ export function nameOf(zName) {
 /**
  * @param {string} exportDir the directory export.py wrote
  * @param {Set<string>} takenNames names the model already has; such parts are left out
- * @returns {{ parts: object[], sets: object[], bones: object[] }} `parts[].load()` reads the mesh
+ * @returns {{ parts: object[], sets: object[], anchors: object[], leftOut: string[] }} `parts[].load()` reads the mesh
  */
 export function readZAnatomy(exportDir, takenNames) {
   const manifestPath = join(exportDir, 'manifest.json');
@@ -41,11 +41,22 @@ export function readZAnatomy(exportDir, takenNames) {
   }
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const parts = [];
+  const leftOut = [...(manifest.empty ?? []).map((n) => `${n} (no geometry)`)];
   const setMembers = new Map();
   const seen = new Set();
   for (const entry of manifest.parts) {
-    const { name, side } = nameOf(entry.name);
-    if (takenNames.has(name) || seen.has(name)) continue;
+    let { name, side } = nameOf(entry.name);
+    // A few objects of the atlas lack the ".l" or ".r" of their side. If such
+    // a part lies wholly on one side and its name says no side, add it.
+    if (!side && !/\b(left|right)\b/.test(name)) {
+      if (entry.min[0] > 0.004) side = 'left';
+      else if (entry.max[0] < -0.004) side = 'right';
+      if (side) name = `${side} ${name}`;
+    }
+    if (takenNames.has(name) || seen.has(name)) {
+      leftOut.push(`${entry.name} (the model has "${name}" already)`);
+      continue;
+    }
     seen.add(name);
     const collections = entry.collections.filter((c) => !NOT_A_SET.test(c.toLowerCase()));
     const id = `ZA-${slug(name)}`;
@@ -73,5 +84,10 @@ export function readZAnatomy(exportDir, takenNames) {
     if (ids.length < 2 || names.has(name) || takenNames.has(name)) continue;
     sets.push({ id: `ZA-set-${slug(name)}`, name, parts: ids });
   }
-  return { parts, sets, bones: manifest.bones };
+  const anchors = manifest.anchors.map((a) => ({
+    name: a.name,
+    kind: a.kind,
+    load: () => parseObj(readFileSync(join(exportDir, a.file), 'utf8')),
+  }));
+  return { parts, sets, anchors, leftOut };
 }

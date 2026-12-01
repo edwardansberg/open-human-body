@@ -9,7 +9,7 @@ Source, licence and exact files: [data sources](../data-sources.md). Another sou
 ```
 npm run data:fetch     # downloads about 230 MB into .cache/ and checks each file
 npm run data:export    # lets Blender export the Z-Anatomy parts (about a minute)
-npm run data:build     # writes public/data/ (about 20 seconds)
+npm run data:build     # writes public/data/ (about 30 seconds)
 npm test               # checks the result against its index
 ```
 
@@ -26,7 +26,7 @@ The build is repeatable: the same input and the same package versions give byte-
 - `tools/data/tables.mjs`: reads the source's tables and derives the parts.
 - `tools/data/classify.mjs`: layers, groups, colours and the rules that sort a part into a group.
 - `tools/data/obj.mjs`: reads the source's mesh files.
-- `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender with `export.py`, which says what is taken and writes one OBJ file per part plus the boxes of all bones; `parts.mjs` turns that into parts and sets of this model; `fit.mjs` moves the parts onto this model's skeleton; `inspect.py` lists what a Z-Anatomy file contains.
+- `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender with `export.py`, which says what is taken and writes one OBJ file per part plus the anchors for the fit; `parts.mjs` turns that into parts and sets of this model; `fit.mjs` moves the parts onto this model's body; `inspect.py` lists what a Z-Anatomy file contains.
 - `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear.
 - `tools/data/build.mjs`: converts the meshes and writes the output.
 
@@ -50,13 +50,22 @@ Edit `GROUPS` or the rules in `tools/data/classify.mjs`, add a case to `tests/cl
 
 ## The fit of Z-Anatomy
 
-Z-Anatomy was made from BodyParts3D, but its body was straightened and made symmetric, so its nerves would miss this model's bones by 5 to 20 mm. `fit.mjs` matches the bones that both models have by name (218 of them), takes three landmarks per bone (the middle and both ends of its long axis) and moves every point by the average shift of its eight nearest landmarks, weighted by closeness. The build prints how good the fit is: each bone's middle is predicted from the other bones and compared with the model. If a new release of Z-Anatomy renames bones, extend `modelNamesOf` in `fit.mjs`.
+Z-Anatomy was made from BodyParts3D, but its body was straightened and made symmetric, so the same bone lies 5 to 40 mm away in the two models, and nerves taken over unchanged would miss this model's bones. `fit.mjs` repairs that:
 
-What is taken is decided in `export.py` by Z-Anatomy's own collections: nerves that are not only in the head, the lobes in "Lungs", and the listed parts of the spinal cord. Parts of the models that Z-Anatomy lists under non-commercial licences are excluded by name there, and a test repeats the check.
+1. Anchors. Structures that both models have: the bones, matched by name (`modelNamesOf`), and a few organs around the lungs (`ORGAN_ANCHORS`). `export.py` writes Z-Anatomy's meshes of them; the build reads this model's.
+2. Landmarks. Each anchor is cut into a 3 x 3 x 3 grid of its own box, in both models. The middle of the points in a cell is a landmark with a shift: from where Z-Anatomy has it to where this model has it. Landmarks so lie on the bones and follow their curves.
+3. The shift at any point is the average shift of its twelve nearest landmarks, weighted by closeness. The weights fade to nothing at the edge of that neighbourhood, so the shift never jumps.
+4. Safeguards. A pair whose boxes differ much in size is two different things under one name and is left out, as is an anchor that the others contradict by more than 3 cm. The build prints what it left out.
+
+A part is simplified in its own shape first and moved afterwards.
+
+The build measures the result and writes it into `index.json` under `reports.zAnatomyFit`: how far apart the anchors were and are, and what share of the nerve and lung points lies inside a bone or the heart's wall of this model. The same share is measured inside Z-Anatomy itself, because some of its nerves lie in its bones already. `tests/data.test.ts` fails when these figures get worse. If a new release of Z-Anatomy renames bones, extend `modelNamesOf`.
+
+What is taken is decided in `export.py` by Z-Anatomy's own collections: nerves that are not only in the head, the lobes in "Lungs", and the listed parts of the spinal cord. Parts of the models that Z-Anatomy lists under non-commercial licences are excluded by name there; a test reads the names again, which is not proof of origin. The kidney is not used as an anchor either.
 
 ## Hand-made parts
 
-A part that no open data has is drawn by a script and marked `schematic` in the index; the app shows that mark wherever it shows the part. `tools/data/schematic/ear.mjs` is the model to follow: it lays the shapes out in millimetres in a local frame (towards the middle of the head, up, towards the front) from one anchor point found in the real model, builds the left side and mirrors it. To add such a part: write a function that returns a mesh from the generators, add it to the list of parts with a name, layer, group and kind, rebuild, and add a test in `tests/data.test.ts` for its place and size. Ids of hand-made parts start with `OHB-`; do not guess ids of the Foundational Model of Anatomy.
+A part that no open data has is drawn by a script and marked `schematic` in the index; the app shows that mark wherever it shows the part. `tools/data/schematic/ear.mjs` is the model to follow: it states the anatomy it draws at the top, lays the shapes out in millimetres in a local frame (towards the middle of the head, up, towards the front) from one anchor point measured in the real model, builds the left side and mirrors it. Measure the anchor; do not guess it: the ear's first anchor put the eardrum inside the bone. To add such a part: write a function that returns a mesh from the generators, add it to the list of parts with a name, layer, group and kind, rebuild, and add a test in `tests/data.test.ts` for its place and size. Ids of hand-made parts start with `OHB-`; do not guess ids of the Foundational Model of Anatomy.
 
 ## Adding a source
 

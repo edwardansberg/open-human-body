@@ -14,7 +14,7 @@
 // positions, simplify within an error bound, compute smooth normals. Each
 // layer is then written as a quantized, meshopt-compressed .glb file.
 import { createHash } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
@@ -26,7 +26,7 @@ import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
-import { buildFit } from './zanatomy/fit.mjs';
+import { ORGAN_ANCHORS, buildFit, changeAxes, modelNamesOf } from './zanatomy/fit.mjs';
 import { readZAnatomy } from './zanatomy/parts.mjs';
 import { ancestors, deriveParts, readTables } from './tables.mjs';
 
@@ -214,6 +214,38 @@ function computeNormals(positions, indices) {
 
 const round = (value, digits = 4) => Number(value.toFixed(digits));
 
+/**
+ * Is a point inside a closed mesh? Counts how often a ray from the point
+ * towards +x passes through the surface: an odd count means inside.
+ * @param {{ positions: Float32Array, indices: Uint32Array, min: number[], max: number[] }} mesh
+ */
+function isInside(x, y, z, mesh) {
+  if (x < mesh.min[0] || x > mesh.max[0] || y < mesh.min[1] || y > mesh.max[1] || z < mesh.min[2] || z > mesh.max[2]) return false;
+  const { positions, indices } = mesh;
+  let crossings = 0;
+  for (let i = 0; i < indices.length; i += 3) {
+    const a = indices[i] * 3;
+    const b = indices[i + 1] * 3;
+    const c = indices[i + 2] * 3;
+    // The triangle seen along x: is (y, z) inside it?
+    const ay = positions[a + 1] - y;
+    const az = positions[a + 2] - z;
+    const by = positions[b + 1] - y;
+    const bz = positions[b + 2] - z;
+    const cy = positions[c + 1] - y;
+    const cz = positions[c + 2] - z;
+    const w0 = by * cz - bz * cy;
+    const w1 = cy * az - cz * ay;
+    const w2 = ay * bz - az * by;
+    if (!((w0 >= 0 && w1 >= 0 && w2 >= 0) || (w0 <= 0 && w1 <= 0 && w2 <= 0))) continue;
+    const sum = w0 + w1 + w2;
+    if (sum === 0) continue;
+    const hitX = (w0 * positions[a] + w1 * positions[b] + w2 * positions[c]) / sum;
+    if (hitX > x) crossings++;
+  }
+  return crossings % 2 === 1;
+}
+
 function hexToLinear(hex) {
   const channel = (i) => {
     const s = parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16) / 255;
@@ -255,6 +287,9 @@ function licenceFile(id) {
     '',
     `Changes by Open Human Body: ${source.note}`,
     '',
+    ...(id === 'z-anatomy'
+      ? [`The licence text of Z-Anatomy itself, as its repository had it at commit 42cdefa, is in LICENSE-Z-Anatomy.txt.`, '']
+      : []),
   ].join('\n');
 }
 
@@ -275,7 +310,52 @@ async function main() {
   // Z-Anatomy: what BodyParts3D lacks. A part whose name the model has already is left out.
   const zAnatomy = readZAnatomy(zExportDir, new Set(parts.map((p) => p.name)));
   for (const part of zAnatomy.parts) parts.push({ ...part, side: part.side ?? sideOf(part.name), files: [], source: 'z-anatomy' });
-  let fit = null;
+  console.log(`z-anatomy: ${zAnatomy.parts.length} parts taken` + (zAnatomy.leftOut.length ? `; left out: ${zAnatomy.leftOut.join('; ')}` : ''));
+
+  // The fit of Z-Anatomy onto this body: the same bones and a few organs in
+  // both models, as clouds of points.
+  const cloudOf = (list) => {
+    const clouds = list.map((part) => mergeAndConvert(readObjFiles(part.files)).positions);
+    const all = new Float32Array(clouds.reduce((n, c) => n + c.length, 0));
+    let offset = 0;
+    for (const c of clouds) {
+      all.set(c, offset);
+      offset += c.length;
+    }
+    return all;
+  };
+  const joined = (arrays) => {
+    const all = new Float32Array(arrays.reduce((n, a) => n + a.length, 0));
+    let offset = 0;
+    for (const a of arrays) {
+      all.set(a, offset);
+      offset += a.length;
+    }
+    return all;
+  };
+  const ownParts = parts.filter((p) => p.source === 'bodyparts3d');
+  const ownBones = new Map(ownParts.filter((p) => p.layer === 'skeleton').map((p) => [p.name, p]));
+  const anchors = [];
+  for (const anchor of zAnatomy.anchors.filter((a) => a.kind === 'bone')) {
+    const own = modelNamesOf(anchor.name).map((name) => ownBones.get(name)).find(Boolean);
+    if (own) anchors.push({ name: anchor.name, z: anchor.load().positions, model: cloudOf([own]) });
+  }
+  for (const organ of ORGAN_ANCHORS) {
+    const theirs = zAnatomy.anchors.filter((a) => organ.z.includes(a.name));
+    const own = ownParts.filter(organ.model);
+    if (theirs.length === organ.z.length && own.length > 0) {
+      anchors.push({ name: organ.name, z: joined(theirs.map((a) => a.load().positions)), model: cloudOf(own) });
+    }
+  }
+  const fit = buildFit(anchors);
+  {
+    const f = fit.stats;
+    console.log(
+      `z-anatomy fit: ${f.anchors} anchors, ${f.landmarks} landmarks; apart before ${f.beforeMedianMm.toFixed(1)} mm (median) to ${f.beforeWorstMm.toFixed(1)} mm, ` +
+        `after ${f.leaveOneOutMedianMm.toFixed(1)} mm to ${f.leaveOneOutWorstMm.toFixed(1)} mm, each anchor predicted from the others` +
+        (f.rejected.length ? `; not used: ${f.rejected.join('; ')}` : ''),
+    );
+  }
   const seen = new Set();
   for (const part of parts) {
     if (seen.has(part.id)) fail(`two parts share the id ${part.id}`);
@@ -314,27 +394,13 @@ async function main() {
           // Hand-made: already in model coordinates and as coarse as it should be.
           mesh = compact(part.mesh.positions, part.mesh.indices);
         } else if (part.load) {
-          // Z-Anatomy: move every point onto this model's skeleton. The fit
-          // needs the bones, which the skeleton layer has converted by now.
-          if (!fit) {
-            fit = buildFit(zAnatomy.bones, parts.filter((p) => p.source === 'bodyparts3d' && p.layer === 'skeleton' && p.min));
-            const s = fit.stats;
-            console.log(
-              `z-anatomy fit: ${s.bones} bones, ${s.landmarks} landmarks; bone middles ${s.unfittedMedianMm.toFixed(1)} mm apart before, ` +
-                `${s.leaveOneOutMedianMm.toFixed(1)} mm after (median, each bone predicted from the others; worst ${s.leaveOneOutWorstMm.toFixed(1)} mm)`,
-            );
-          }
+          // Z-Anatomy: simplify in its own shape, then move every point onto
+          // this model's body. Nerves are thin tubes: keep them closer to
+          // the source than big organs.
           const raw = part.load();
-          const positions = new Float32Array(raw.positions.length);
-          for (let i = 0; i < raw.positions.length; i += 3) {
-            const p = fit.toModel(raw.positions[i], raw.positions[i + 1], raw.positions[i + 2]);
-            positions[i] = p[0];
-            positions[i + 1] = p[1];
-            positions[i + 2] = p[2];
-          }
-          const welded = weld(positions, raw.indices);
-          // Nerves are thin tubes: keep them closer to the source than big organs.
+          const welded = weld(changeAxes(raw.positions), raw.indices);
           mesh = simplifyMesh(welded.positions, welded.indices, layer.id, part.group === 'respiratory' ? MAX_ERROR_M : 0.0001);
+          fit.apply(mesh.positions);
         } else {
           const merged = mergeAndConvert(readObjFiles(part.files));
           sourceTriangles += merged.indices.length / 3;
@@ -348,6 +414,8 @@ async function main() {
         part.max = max.map((v) => round(v));
         part.triangles = triangles;
         fileTriangles += triangles;
+        // Kept for the report on the fit, below.
+        if (part.source !== 'bodyparts3d' || part.group === 'bone' || part.group === 'cartilage' || part.group === 'heart') part.final = mesh;
         if (statsOnly) continue;
 
         let material = materials.get(part.group);
@@ -382,6 +450,12 @@ async function main() {
         mkdirSync(join(outDir, sourceId), { recursive: true });
         writeFileSync(join(outDir, info.file), glb);
         writeFileSync(join(outDir, sourceId, 'LICENSE.md'), licenceFile(sourceId));
+        if (sourceId === 'z-anatomy') {
+          // The source's own licence text, word for word.
+          const original = join(root, '.cache', 'z-anatomy', Z_ANATOMY.licenceText.file);
+          if (!existsSync(original)) fail(`${original} is missing. Run "npm run data:fetch" first.`);
+          copyFileSync(original, join(outDir, sourceId, 'LICENSE-Z-Anatomy.txt'));
+        }
         info.bytes = glb.byteLength;
         info.sha256 = createHash('sha256').update(glb).digest('hex');
       }
@@ -432,9 +506,55 @@ async function main() {
   }
   sets.sort((a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1));
 
-  // 4. The index: everything the app needs before it loads any geometry.
+  // 4. A report on the fit of Z-Anatomy: how much of it ended up inside
+  // something solid of this model. A nerve runs beside a bone, not through it.
+  const share = (points, solids) => {
+    let inside = 0;
+    let tested = 0;
+    for (const cloud of points) {
+      for (let i = 0; i < cloud.length; i += 3 * 4) {
+        tested++;
+        if (solids.some((solid) => isInside(cloud[i], cloud[i + 1], cloud[i + 2], solid))) inside++;
+      }
+    }
+    return tested === 0 ? 0 : inside / tested;
+  };
+  const solid = (part) => ({ ...part.final, ...extent(part.final.positions) });
+  const bones = parts.filter((p) => p.final && p.source === 'bodyparts3d' && p.group !== 'heart').map(solid);
+  const heart = parts.filter((p) => p.final && p.source === 'bodyparts3d' && p.group === 'heart' && /^wall of/.test(p.name)).map(solid);
+  const taken = parts.filter((p) => p.source === 'z-anatomy');
+  // The same question asked of Z-Anatomy itself, before the fit: some nerves
+  // lie inside its bones already, where a canal of the bone is not hollow in
+  // the mesh (the cauda equina in the sacrum) or a nerve hugs a rib.
+  const theirBones = zAnatomy.anchors
+    .filter((a) => a.kind === 'bone')
+    .map((a) => a.load())
+    .map((mesh) => ({ ...mesh, ...extent(mesh.positions) }));
+  const theirNerves = zAnatomy.parts.filter((p) => p.group !== 'respiratory').map((p) => p.load().positions);
+  const fitReport = {
+    anchors: fit.stats.anchors,
+    landmarks: fit.stats.landmarks,
+    anchorsNotUsed: fit.stats.rejected,
+    apartBeforeMedianMm: round(fit.stats.beforeMedianMm, 1),
+    apartBeforeWorstMm: round(fit.stats.beforeWorstMm, 1),
+    apartAfterMedianMm: round(fit.stats.leaveOneOutMedianMm, 1),
+    apartAfterWorstMm: round(fit.stats.leaveOneOutWorstMm, 1),
+    nervePointsInsideBoneInZAnatomy: round(share(theirNerves, theirBones), 3),
+    nervePointsInsideBone: round(share(taken.filter((p) => p.group !== 'respiratory').map((p) => p.final.positions), bones), 3),
+    lungPointsInsideBone: round(share(taken.filter((p) => p.group === 'respiratory').map((p) => p.final.positions), bones), 3),
+    lungPointsInsideHeartWall: round(share(taken.filter((p) => p.group === 'respiratory').map((p) => p.final.positions), heart), 3),
+  };
+  console.log(`z-anatomy fit report: ${JSON.stringify(fitReport)}`);
+  // The hand-made eardrum must close the bony canal, not lie inside the bone.
+  const eardrums = parts.filter((p) => p.id.endsWith('tympanic-membrane')).map((p) => p.final.positions);
+  const earReport = { eardrumPointsInsideBone: round(share(eardrums.map((cloud) => cloud.filter(() => true)), bones), 3) };
+  console.log(`ear report: ${JSON.stringify(earReport)}`);
+
+  // 5. The index: everything the app needs before it loads any geometry.
   const index = {
     formatVersion: 2,
+    licenceNote:
+      'This index holds names, ids, boxes and groupings from every source listed under "sources". Each part names its source, and its entry is under that source\'s licence; a set may hold parts of several sources. The licence of each source lies beside its files, in <source>/LICENSE.md.',
     sources: SOURCES,
     units: 'metres; x to the body\'s left, y up, z to the front; the floor is y = 0',
     layers: layerInfo,
@@ -453,7 +573,21 @@ async function main() {
       triangles: p.triangles,
     })),
     sets,
+    reports: { zAnatomyFit: fitReport, ear: earReport },
   };
+  writeFileSync(
+    join(outDir, 'LICENSE.md'),
+    [
+      '# Licences of this body model',
+      '',
+      'The model is put together from several sources. Each has a directory of its own, with its licence and credit in a LICENSE.md:',
+      '',
+      ...Object.entries(SOURCES).map(([id, source]) => `- ${id}/: ${`${source.name} ${source.release}`.trim()}, ${source.licence}`),
+      '',
+      index.licenceNote,
+      '',
+    ].join('\n'),
+  );
   const body = JSON.stringify(index);
   const revision = createHash('sha256').update(body).digest('hex').slice(0, 12);
   writeFileSync(join(outDir, 'index.json'), JSON.stringify({ revision, ...index }) + '\n');

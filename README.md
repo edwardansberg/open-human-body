@@ -25,6 +25,8 @@ Then open the address that the last command prints, normally http://localhost:51
 
 Where no open data exists, parts are drawn by hand and marked as schematic in the app: so far the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube). They show a typical shape and place, not this body.
 
+Nobody with anatomical training has reviewed the hand-made parts or the fit of the Z-Anatomy parts. Treat both as a careful sketch.
+
 Not in the model: the coverings of the brain and the spinal cord, lymph vessels and nodes, and anything of a female body.
 
 This is an educational model. It is not a medical device.
@@ -42,5 +44,5 @@ This is an educational model. It is not a medical device.
 ## Licences
 
 - Code and documents: [MIT](LICENSE).
-- Body model data in `public/data/`: each source has a directory of its own and keeps its licence. BodyParts3D is © The Database Center for Life Science, CC BY 4.0. The Z-Anatomy parts are CC BY-SA 4.0, share-alike: what you make from those files keeps that licence. See [DATA-LICENSE.md](DATA-LICENSE.md).
+- Body model data in `public/data/`: each source has a directory of its own for its model files and keeps its licence; the index beside them describes the parts of all sources. BodyParts3D is © The Database Center for Life Science, CC BY 4.0. The Z-Anatomy parts are CC BY-SA 4.0, share-alike: what you make from those files keeps that licence. See [DATA-LICENSE.md](DATA-LICENSE.md).
 - The process documents in `docs/framework/` come from [Progress-Driven SDLC](https://github.com/edwardansberg/progress-driven-sdlc) and keep [their notice](docs/framework/LICENSE).
