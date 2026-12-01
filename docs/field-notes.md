@@ -459,11 +459,11 @@ What happened: the audit was built, 1,332 parts were taken from Z-Anatomy by its
 File: `AGENTS.md`, "Every session", last line.
 Kind: Slowed down; partly not followed.
 
-The context was compacted in the middle of the implementation. The summary said exactly where the work stood, so the agent went on from it and read the work record only two hours later, for a criterion's wording. The record then still said "Next action: package 1", although packages 1 to 3 were done: the framework asks for a record update at a review point, a decision or a handoff, and a long implementation has none of these. So the rule "after a compaction, repeat these steps" would have given the agent older news than its own summary.
+The context was compacted in the middle of the implementation. The summary said exactly where the work stood, so the agent went on from it and read the work record only much later, for a criterion's wording. The record then still said "Next action: package 1", although packages 1 to 3 were done: the framework asks for a record update at a review point, a decision or a handoff, and a long implementation has none of these. So the rule "after a compaction, repeat these steps" would have given the agent older news than its own summary.
 
 Change proposed, in `build.md`: when a package of the plan is finished and committed, tick it in the record and rewrite the "Next action" line in the same commit. Then the start steps are worth repeating.
 
-### 49. A measuring tool that was wrong for a week of decisions
+### 49. A measuring tool that was wrong under earlier decisions
 
 File: `evidence.md`.
 Kind: Open question.
@@ -482,7 +482,7 @@ Nails from Z-Anatomy passed every check: in the plan, exported, built, counted b
 File: `plan.md`, step 4; note 45.
 Kind: Open question.
 
-Note 45 asked for an outside yardstick. This goal has two: all of Z-Anatomy and Terminologia Anatomica. Both are read by rules the builder wrote, and the rules decide what counts as a structure and what counts as present. The count of "missing" fell from 832 to 785 in one afternoon by changing rules, not the model. The audit says so in its own text, and the reviewer was asked to attack the rules first. Still, a yardstick read through the builder's rules is partly the builder's list again. The framework could ask that the reading rules be reviewed apart from the result.
+Note 45 asked for an outside yardstick. This goal has two: all of Z-Anatomy and Terminologia Anatomica. Both are read by rules the builder wrote, and the rules decide what counts as a structure and what counts as present. The count of "missing" fell from 832 to 785 in one step by changing rules, not the model. The audit says so in its own text, and the reviewer was asked to attack the rules first. Still, a yardstick read through the builder's rules is partly the builder's list again. The framework could ask that the reading rules be reviewed apart from the result.
 
 ### 52. Small things
 
