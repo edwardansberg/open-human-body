@@ -65,4 +65,4 @@ The workflow releases only the main version. To go back, revert the faulty chang
 
 If the workflow fails before the deploy job, nothing changed on the site.
 
-Last verified: not yet; the first release will verify this page.
+Last verified: 2026-12-01, by the release of `1b93d13026b82b46d787bab38159cdbf8c93c091`, receipt `live-2026-12-01`. Every step ran as written. Observed then: the Checks workflow also runs on the merge to the main version and takes about a minute, longer when GitHub's macOS machines are queued; wait for it before starting the release. The release workflow took about two minutes. Pushing the receipt tag started no workflow.

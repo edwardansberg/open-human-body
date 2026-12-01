@@ -211,3 +211,64 @@ GitHub cancelled the queued macOS job of the candidate's check run before any st
 
 Change proposed: name this case, for example "Skipped (host cancelled)", and say that the check must be shown on the same code another way before closeout.
 
+## Session 1 continued, 2026-12-01: closeout, merge and first release
+
+Framework files used: `close.md`, `release.md`, `publish.md`, `workstreams.md` (from the session's context). None new.
+
+What happened: the owner session accepted the result and gave the word to merge and to release in one message, as three separate statements. The agent closed out, merged, switched on the public site, released version 0.1.0, verified it and pushed the receipt `live-2026-12-01`.
+
+### 23. Closeout before merge held up
+
+File: `close.md`, steps 2 and 3; `evidence.md`, "Records and status".
+Kind: Worked.
+
+Writing the closeout so that it stays true after the merge and the release was possible without strain: outcome, release plan and receipt convention, and no sentence about merged or live. The receipt tag carries the rest. Nothing had to be edited after the merge or the release.
+
+### 24. A live check as an acceptance criterion
+
+File: `plan.md`, step 4; `close.md`, step 1.
+Kind: Slowed (own mistake that the framework could prevent).
+
+The plan's criterion 6 was "the released site shows the same result". It cannot pass before a release, and `close.md` lets no Pending check count. The paragraph "accepts the candidate for release" covered it, so the agent moved the criterion to the release plan at closeout.
+
+Change proposed: one sentence in `plan.md`: a check that needs the live site is not an acceptance criterion; write it into the release plan.
+
+### 25. Which merge keeps the record true
+
+File: `close.md`, step 3 ("Use the project's merge method").
+Kind: Open question.
+
+The project had no merge method. Records and the receipt name the accepted candidate by its commit. A squash merge would leave that commit outside the main version, and `git merge-base --is-ancestor` would fail for the very commit that was accepted. The agent used a merge commit.
+
+Change proposed: say that the merge must keep the accepted candidate reachable from the default branch, or that the record then names the squashed commit as well.
+
+### 26. The size limit and the finished record
+
+File: `documents.md` (6,000 bytes); `close.md`, step 2.4 ("Preserve the record as it is; do not condense it").
+Kind: Open question.
+
+Finishing the record adds the acceptance, three closeout lines and the follow-ups. The archived record is 6,117 bytes. The limit is stated for `progress-agent.md`; whether it binds the archived file is not said. The agent left it, because condensing is forbidden.
+
+### 27. The documents change after a release, when the next goal starts at once
+
+File: `release.md`, step 3.
+Kind: Slowed.
+
+The step wants what the release established on its own branch with its own draft pull request, merged on the owner's word. The owner session had already told the agent to start the next goal without waiting. The agent now has two open branches that both touch `docs/field-notes.md`; it stacked the goal's branch on the documents branch to avoid a conflict, and has to ask for one more word to merge a four-line change.
+
+Change proposed: let this documents change travel on the next goal's branch when that goal starts in the same session, or count it as routine under the standing agreement.
+
+### 28. A kept item that reaches the builder through the owner session
+
+File: `authority.md`; the corrected agreement in context.
+Kind: Slowed.
+
+The owner session reported the human's approval of share-alike data, which is one of the items the human kept. By the relay rule and the agreement the builder needs the human's own word, and said so in its session at once. Three parties now pass one sentence around. The builder went on with the part of the goal that needs no download.
+
+### 29. Dates and time zones
+
+File: `evidence.md` ("tied to the revision, environment and date").
+Kind: Unsure.
+
+The merge happened on 2026-12-01 local time; the host reports it as 2026-11-30 in UTC. Records here use the local date of the session. The framework does not say which clock a date refers to.
+
