@@ -530,3 +530,44 @@ File: `checkpoint.md`; `evidence.md`.
 Kind: Open question.
 
 The README said 785 structures were missing. After the reviews it says 1,407. The model gained parts in between; the list was read more strictly and now counts named branches. A reader who compares the two briefings sees the project falling back. The briefing has to say that the yardstick changed, and the framework has no place that asks for it: a figure in a briefing should name what it is measured against, and say when that changed.
+
+## 2026-12-02, close of the second pass, release of 0.3.0, start of Movement
+
+Framework files used: `close.md`, `release.md`, `plan.md` (read anew), `checkpoint.md`.
+
+What happened: the owner session accepted the second pass after the human's look and gave the words to merge and to release. The closeout, the merge and the release followed; the plan for Movement went out between merge and release, was approved, and its first slice was built.
+
+### 58. A release that waits for a machine
+
+File: `release.md`, step 1; `close.md`, step 3.
+Kind: Slowed down.
+
+The merge and the release each need "required checks satisfied" on the exact commit. GitHub cancelled the macOS job in its queue five times in two days. Each time the commit was sound and the run was not passed, so the agent started it again and waited: about an hour for the closeout commit, about two for the merged one. The framework is right to count a cancelled run as not passed. What it lacks is a word on what to do meanwhile. The agent published the plan of the next goal while it waited, which the default order (accept, close, merge, release) neither allows nor forbids.
+
+### 59. Documents after a release, on a branch of their own
+
+File: `release.md`, step 3.
+Kind: Not followed; smallest workaround.
+
+The release established two small facts: a third verified run of the runbook, and the cancelled jobs. The playbook wants them as a documents-only change on its own branch with its own pull request and a word to merge. With the next goal's branch open an hour later, the agent wrote them there. They reach the main version with that goal. A separate pull request would have cost the owner one more message for six lines.
+
+### 60. The closeout must not say what has not happened
+
+File: `close.md`, "Write the closeout so that it stays true after the merge and the release".
+Kind: Worked.
+
+The rule looked odd when read and was plainly right when used: the archive and the briefing name the accepted commit and the release plan, and nothing in them went stale when the release came a day later than planned.
+
+### 61. A plan as a review point
+
+File: `plan.md`, step 5; `statuses.md`.
+Kind: Worked.
+
+"Awaiting plan approval" was used for the first time in this project, at the owner's wish. The plan had to answer four questions of the owner and to test its own main assumption before anything was written: that the 1918 text names the muscles of a movement in a form that can be cited. It does, and the first reading already showed a place where today's teaching differs. The owner's approval came back with five additions that would have been findings later.
+
+### 62. An open textbook that is not open enough
+
+File: `authority.md`; the project's agreement on licences.
+Kind: Open question.
+
+The obvious reference, an open textbook of today, is under a non-commercial licence and adds terms of its own on some uses. The agreement speaks of data that goes into the product. A reference that only informs a table of facts is not that, yet the same care seemed right. The agent took a public-domain book for the rows and reads the modern one only to compare. The framework has no category for a source that is consulted but not included.

@@ -40,6 +40,9 @@
           <button id="btn-fly" type="button" aria-pressed="false" title="Drag to look around instead of turning the body (F)">
             Fly mode
           </button>
+          <button id="btn-move" type="button" aria-pressed="false" title="Move the body at its joints and see which muscles work (M)">
+            Move
+          </button>
           <button id="btn-ghost" type="button" aria-pressed="false" title="Make everything except the selection see-through (G)">
             See through
           </button>
@@ -49,6 +52,14 @@
       </header>
 
       <aside id="sidebar" aria-label="Layers and places">
+        <section id="move-section" aria-labelledby="move-heading" hidden>
+          <h2 id="move-heading">Move</h2>
+          <p id="move-status" class="move-hint" role="status"></p>
+          <ul id="move-sliders" class="move-sliders"></ul>
+          <button id="btn-rest" type="button" hidden>Rest position</button>
+          <div id="move-active" aria-live="polite"></div>
+          <p id="move-not-yet" class="move-note"></p>
+        </section>
         <section aria-labelledby="layers-heading">
           <h2 id="layers-heading">Layers</h2>
           <ul id="layer-list" class="layer-list"></ul>
@@ -67,6 +78,7 @@
           aria-label="3D view of the body. Drag to turn, scroll to move closer, W A S D Q E to fly, arrow keys to turn. Use the search field and the layer list to choose what is shown."
         ></canvas>
         <div id="hover-label" class="hover-label" hidden></div>
+        <div id="move-legend" class="move-legend" hidden></div>
         <div id="overlay" class="overlay" hidden>
           <div class="overlay-box" role="alert">
             <p id="overlay-text"></p>
@@ -102,6 +114,12 @@
         <dd>Search. Enter picks the first result.</dd>
         <dt>R, F, G, H, I, Esc</dt>
         <dd>Reset the view, fly mode, see through, hide the selection, show only the selection, clear the selection.</dd>
+        <dt>M</dt>
+        <dd>
+          Move mode: sliders turn the joints, and the muscles that work, the muscles that give way and the ligaments that
+          tighten or loosen are marked. Which part has which role comes from a textbook. The bending itself is a drawing: every
+          joint is a pin, nothing bulges or slides, and it is no simulation of a body.
+        </dd>
       </dl>
       <p>
         To go inside the nose or the ear, pick it under <em>Places</em>, or scroll into it and switch to fly mode. A

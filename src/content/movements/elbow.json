@@ -1,0 +1,104 @@
+{
+  "joint": "elbow",
+  "label": "Elbow",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Elbow-joint, Movements, pp. 322-324",
+    "ranges": "CDC, Normal Joint Range of Motion Study, reference values for males of 20 to 44 years"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the elbow",
+        "term": "flexion of the forearm at the elbow",
+        "limit": 145,
+        "limitSource": "CDC: elbow flexion 144.6 degrees",
+        "roles": [
+          {
+            "name": "biceps brachii",
+            "parts": ["long head of biceps brachii", "short head of biceps brachii"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the forearm up towards the upper arm",
+            "source": "Gray 1918, p. 323: flexion is produced by the Biceps brachii and Brachialis"
+          },
+          {
+            "name": "brachialis",
+            "parts": ["brachialis"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the ulna up; it lies under the biceps",
+            "source": "Gray 1918, p. 323: flexion is produced by the Biceps brachii and Brachialis"
+          },
+          {
+            "name": "brachioradialis",
+            "parts": ["brachioradialis"],
+            "role": "works",
+            "share": "assists",
+            "does": "helps to bend the elbow",
+            "source": "Gray 1918, p. 323: assisted by the Brachioradialis"
+          }
+        ],
+        "notMarked": [
+          "Gray adds as helpers \"the muscles arising from the medial condyle of the humerus\" without naming them here; they are not marked.",
+          "Gray names no single ligament: bending is limited \"by the tension of the structures on the front and back of the joint\" and by the soft parts of arm and forearm meeting (p. 324)."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Straighten the elbow",
+        "term": "extension of the forearm at the elbow",
+        "limit": 1,
+        "limitSource": "CDC: elbow extension 0.8 degrees beyond straight",
+        "roles": [
+          {
+            "name": "triceps brachii",
+            "parts": ["long head of triceps brachii", "lateral head of triceps brachii", "medial head of triceps brachii"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the tip of the elbow up and so straightens the arm",
+            "source": "Gray 1918, p. 323: extension, by the Triceps brachii and Anconaeus"
+          },
+          {
+            "name": "anconeus",
+            "parts": ["anconeus"],
+            "role": "works",
+            "share": "main",
+            "does": "a small muscle behind the elbow that helps the triceps",
+            "source": "Gray 1918, p. 323: extension, by the Triceps brachii and Anconaeus"
+          },
+          {
+            "name": "extensors of the wrist",
+            "parts": ["extensor carpi radialis longus", "extensor carpi radialis brevis", "extensor carpi ulnaris"],
+            "role": "works",
+            "share": "assists",
+            "does": "muscles of the forearm that straighten the wrist",
+            "source": "Gray 1918, p. 323: assisted by the Extensors of the wrist",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name only the triceps brachii and the anconeus for straightening the elbow.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5"
+            }
+          },
+          {
+            "name": "extensor digitorum and extensor digiti minimi",
+            "parts": ["extensor digitorum", "extensor digiti minimi"],
+            "role": "works",
+            "share": "assists",
+            "does": "muscles of the forearm that straighten the fingers",
+            "source": "Gray 1918, p. 323: assisted by the Extensor digitorum communis and the Extensor digiti quinti proprius",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name only the triceps brachii and the anconeus for straightening the elbow.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray names no single ligament: straightening is limited \"by the tension of the structures on the front and back of the joint\" (p. 324)."
+        ]
+      }
+    }
+  ]
+}

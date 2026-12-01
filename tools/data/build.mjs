@@ -24,6 +24,7 @@ import { strFromU8, unzipSync } from 'fflate';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
+import { measureJoints } from './joints.mjs';
 import { bodyParts } from './schematic/body.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
@@ -269,7 +270,7 @@ const SOURCES = {
   bodyparts3d: describe(SOURCE, 'The meshes were merged into named parts, simplified and given new normals.'),
   'z-anatomy': describe(
     Z_ANATOMY,
-    'Everything Z-Anatomy has and BodyParts3D lacks was taken: muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, lungs, spinal cord, coverings and more; docs/audit lists each one. The parts were moved to fit the BodyParts3D body of this model and simplified. Share-alike: what is made from these files keeps this licence.',
+    'What Z-Anatomy has and BodyParts3D lacks was taken: muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, lungs, spinal cord, coverings and more. Not taken: its ear and kidney, the inside of its brain, nails and eyelashes; docs/audit lists each object and says why. The parts were moved to fit the BodyParts3D body of this model and simplified. Share-alike: what is made from these files keeps this licence.',
   ),
   schematic: describe(HAND_MADE, 'Drawn by hand from textbook anatomy; typical shapes, not measured from a body.'),
 };
@@ -705,6 +706,22 @@ async function main() {
   console.log(`hand-made report: ${JSON.stringify(handMadeReport)}`);
 
   // 5. The index: everything the app needs before it loads any geometry.
+  // The joints of the Move mode, measured from the bones, and the parts of each limb.
+  const movement = measureJoints(parts.filter((p) => p.final).map((p) => ({ id: p.id, name: p.name, side: p.side, group: p.group, positions: p.final.positions })));
+  const jointsFile =
+    JSON.stringify(
+      {
+        formatVersion: 1,
+        about:
+          'Joints of the Move mode. Points and axes are measured by the build from the bones of this model, in its units and axes; "measured" says how. A positive angle around an axis is the movement the axis is named after. "zone" is the stretch on both sides of the joint over which a part bends, set by eye. "chains" lists the parts of each limb. See docs/dev/add-a-movement.md.',
+        joints: movement.joints,
+        chains: movement.chains,
+      },
+      null,
+      1,
+    ) + '\n';
+  writeFileSync(join(outDir, 'joints.json'), jointsFile);
+  console.log(`joints.json: ${movement.joints.length} joints; ${Object.entries(movement.chains).map(([id, c]) => `${id} ${c.parts.length} parts`).join(', ')}`);
   const index = {
     formatVersion: 2,
     licenceNote:
@@ -730,6 +747,7 @@ async function main() {
     })),
     sets,
     aliases,
+    movement: { file: 'joints.json', bytes: Buffer.byteLength(jointsFile), sha256: createHash('sha256').update(jointsFile).digest('hex') },
     reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(

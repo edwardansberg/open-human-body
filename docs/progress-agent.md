@@ -1,12 +1,12 @@
 # Active workstream: feat-movement-mode
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session's word on the plan
-Next action: Owner session: read the plan, answer its three questions, say go or what to change. Agent: nothing is built before that.
+State revision: slice-1
+Status: Implementing
+Current gate: The owner session's early look at the first slice; no decision attached
+Next action: Agent: package 2, the other joints, starting with the ankle and the wrist; the shoulder and the hip last. Owner session: look at the first slice when it likes.
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
-Snapshot observation: 2026-12-02, agent, local checkout: clean tree on the new branch.
+Snapshot observation: 2026-12-02, agent, local checkout.
 
 ## Goal and scope
 
@@ -21,7 +21,8 @@ Excluded: spine, neck, shoulder blade, fingers and toes; combined movements such
 ## Decisions and authorization
 
 - Request: the owner session's message of 2026-12-01 with the human's words; the plan is a review point, handed over before building. Agreement: [context](/docs/context.md#standing-working-agreement).
-- Proposed by the agent, for the owner session to confirm: (1) "disabled" is read as the muscles that give way, and the display has three kinds: works, gives way, ligament tight or slack. (2) The reference for roles is Gray's "Anatomy of the Human Body", 1918, public domain, read on the Internet Archive and cited by heading and page; typical ranges come from the CDC's Normal Joint Range of Motion Study, public domain; nothing of either is stored in the repository. (3) Scope as above.
+- Owner session, 2026-12-02: the plan at `af315ba` is approved: scope, method, reference, criteria, packages. "Disabled" means the muscles that give way. Gray 1918 for roles and the CDC's study for ranges are acceptable; reading them online is research. Additions: (a) where 1918 and today's teaching differ, say so in the row and the panel and list the rows in the handover; (b) no kind told from another by red against green; (c) the mode says which joints cannot be moved yet; (d) what is left out goes on the roadmap as a second part of movement; (e) one side's joint marks that side only.
+- Decided by the agent, reversible: a part belongs to a limb when most of it lies nearest to that limb's bones; "gives way" is the app's rule, said so: the muscles that work in the opposite movement; marks follow the direction of the joint's last change; a row where today differs is marked as that, not as a fact.
 - Not used as a source: OpenStax "Anatomy and Physiology 2e" is under CC BY-NC-SA 4.0; the agent reads it to compare and reports differences.
 
 ## Acceptance criteria and plan
@@ -38,7 +39,7 @@ Details, the four answers the owner session asked for, assumptions and risks: [p
 
 The owner session accepts with its own sample of movements and their muscles, written before it reads the table, by trying the mode, and by asking the human to look.
 
-- [ ] 1. First slice: switch, elbow and knee, slider, bending, roles with passages, legend. An early look by the owner session is asked for here.
+- [x] 1. First slice: switch, elbow and knee, slider, bending, roles with passages, legend (this commit). The owner session's early look is asked for here.
 - [ ] 2. The other joints and their rows.
 - [ ] 3. Dragging the limb, keyboard, position in the address.
 - [ ] 4. Documents; a sub-agent adds a movement from them.
@@ -47,7 +48,10 @@ The owner session accepts with its own sample of movements and their muscles, wr
 ## Evidence and unresolved risks
 
 - Verified, 2026-12-02, model `e731ab26d628`: no part has a skeleton or weights; a left arm is about 230 parts and 150,000 triangles, a left leg about 470 parts and 350,000.
-- Verified by reading, 2026-12-02: the Internet Archive has the full text of Gray 1918 (`anatomyofhumanbo1918gray`), with "The Knee-joint" and "The Action of Muscles on Joints" among its headings; the passages on single muscles were not yet read. The CDC's archived page gives reference values for 11 movements of 5 joints.
+- Verified by reading, 2026-12-02: the Internet Archive has the full text of Gray 1918 (`anatomyofhumanbo1918gray`). The CDC's archived page gives reference values for 11 movements of 5 joints.
+- Verified, 2026-12-02, first slice, development machine: `npm run check` (123 tests) and `npm run smoke` pass; tests cover the geometry of bending, the joints in their bones, every row resolving to one part a side with its passage, marks on the moved side only. In the agent's browser elbow (90, 140 degrees) and knee (90, 135) bend with the bones staying on one another; a step of the knee slider takes about 10 ms. Gray names the muscles for elbow (p. 323) and knee (p. 347) and the knee's ligaments; for the elbow no single ligament.
+- Rows where 1918 and today differ so far: the wrist and finger extensors as helpers in straightening the elbow; the posterior cruciate ligament in the bent knee.
+- Not yet: the skin does not move (it is one mesh without a side); dragging the limb; the position in the address; `add-a-movement.md`.
 - Risk: shoulder and hip, where muscles come from the trunk, may bend poorly. Open postponed problems of the data: [debt register](/docs/techdebt.md).
 
 ## Human review and next gate

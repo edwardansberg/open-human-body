@@ -1,0 +1,159 @@
+{
+  "joint": "knee",
+  "label": "Knee",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, The Knee-joint, Movements, ending on p. 347",
+    "ranges": "CDC, Normal Joint Range of Motion Study, reference values for males of 20 to 44 years"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the knee",
+        "term": "flexion of the leg at the knee",
+        "limit": 138,
+        "limitSource": "CDC: knee flexion 137.7 degrees",
+        "roles": [
+          {
+            "name": "biceps femoris",
+            "parts": ["long head of biceps femoris", "short head of biceps femoris"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the shin back, on the outer side of the thigh",
+            "source": "Gray 1918, p. 347: flexion by the Biceps femoris, Semitendinosus, and Semimembranosus"
+          },
+          {
+            "name": "semitendinosus",
+            "parts": ["semitendinosus"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the shin back, on the inner side of the thigh",
+            "source": "Gray 1918, p. 347: flexion by the Biceps femoris, Semitendinosus, and Semimembranosus"
+          },
+          {
+            "name": "semimembranosus",
+            "parts": ["semimembranosus"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the shin back, on the inner side of the thigh",
+            "source": "Gray 1918, p. 347: flexion by the Biceps femoris, Semitendinosus, and Semimembranosus"
+          },
+          {
+            "name": "gracilis and sartorius",
+            "parts": ["gracilis", "sartorius"],
+            "role": "works",
+            "share": "assists",
+            "does": "long thin muscles of the thigh that help to bend the knee",
+            "source": "Gray 1918, p. 347: assisted by the Gracilis, Sartorius, Gastrocnemius, Popliteus, and Plantaris"
+          },
+          {
+            "name": "gastrocnemius",
+            "parts": ["lateral head of gastrocnemius", "medial head of gastrocnemius"],
+            "role": "works",
+            "share": "assists",
+            "does": "the calf muscle; it starts above the knee and so helps to bend it",
+            "source": "Gray 1918, p. 347: assisted by the Gracilis, Sartorius, Gastrocnemius, Popliteus, and Plantaris"
+          },
+          {
+            "name": "popliteus and plantaris",
+            "parts": ["popliteus", "plantaris"],
+            "role": "works",
+            "share": "assists",
+            "does": "small muscles behind the knee; the popliteus unlocks the straight knee",
+            "source": "Gray 1918, p. 347: assisted by the Gracilis, Sartorius, Gastrocnemius, Popliteus, and Plantaris"
+          },
+          {
+            "name": "patellar ligament",
+            "parts": ["patellar ligament"],
+            "role": "tight",
+            "does": "is stretched over the front of the bent knee",
+            "source": "Gray 1918, p. 347: during flexion, the ligamentum patellae is put upon the stretch"
+          },
+          {
+            "name": "collateral ligaments",
+            "parts": ["superficial part of tibial collateral ligament", "deep part of tibial collateral ligament", "fibular collateral ligament"],
+            "role": "slack",
+            "does": "the bands at the two sides of the knee; loose when the knee is bent far",
+            "source": "Gray 1918, p. 347: in extreme flexion the posterior cruciate ligament, the oblique popliteal, and collateral ligaments are relaxed"
+          },
+          {
+            "name": "oblique popliteal ligament",
+            "parts": ["oblique popliteal ligament"],
+            "role": "slack",
+            "does": "a band across the back of the knee; loose when the knee is bent far",
+            "source": "Gray 1918, p. 347: in extreme flexion the posterior cruciate ligament, the oblique popliteal, and collateral ligaments are relaxed"
+          },
+          {
+            "name": "anterior cruciate ligament",
+            "parts": ["anterior cruciate ligament"],
+            "role": "slack",
+            "does": "one of the two crossed bands inside the knee; a little loose when the knee is bent far",
+            "source": "Gray 1918, p. 347: and, to a slight extent, the anterior cruciate ligament, are relaxed"
+          },
+          {
+            "name": "posterior cruciate ligament",
+            "parts": ["posterior cruciate ligament"],
+            "role": "slack",
+            "does": "the other crossed band inside the knee",
+            "source": "Gray 1918, p. 347: in extreme flexion the posterior cruciate ligament, the oblique popliteal, and collateral ligaments are relaxed",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today teach that the posterior cruciate ligament holds the bent knee and is under tension there.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray: bending is stopped in life by the calf meeting the thigh, not by a ligament (p. 347)."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Straighten the knee",
+        "term": "extension of the leg at the knee",
+        "limit": 1,
+        "limitSource": "CDC: knee extension 1.0 degree beyond straight",
+        "roles": [
+          {
+            "name": "quadriceps femoris",
+            "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+            "role": "works",
+            "share": "main",
+            "does": "the four-headed muscle on the front of the thigh; it pulls the kneecap and with it the shin forwards",
+            "source": "Gray 1918, p. 347: extension of the leg on the thigh is performed by the Quadriceps femoris"
+          },
+          {
+            "name": "patellar ligament",
+            "parts": ["patellar ligament"],
+            "role": "tight",
+            "does": "carries the pull of the quadriceps from the kneecap to the shin",
+            "source": "Gray 1918, p. 347: in the act of extending the knee, the ligamentum patellae is tightened by the Quadriceps femoris"
+          },
+          {
+            "name": "collateral ligaments",
+            "parts": ["superficial part of tibial collateral ligament", "deep part of tibial collateral ligament", "fibular collateral ligament"],
+            "role": "tight",
+            "does": "the bands at the two sides of the knee; tight when the knee is straight, so that it cannot bend sideways",
+            "source": "Gray 1918, p. 347: when the knee-joint is fully extended the oblique popliteal and collateral ligaments, the anterior cruciate ligament, and the posterior cruciate ligament, are rendered tense"
+          },
+          {
+            "name": "oblique popliteal ligament",
+            "parts": ["oblique popliteal ligament"],
+            "role": "tight",
+            "does": "a band across the back of the knee; it stops the knee from bending backwards",
+            "source": "Gray 1918, p. 347: when the knee-joint is fully extended the oblique popliteal and collateral ligaments, the anterior cruciate ligament, and the posterior cruciate ligament, are rendered tense"
+          },
+          {
+            "name": "cruciate ligaments",
+            "parts": ["anterior cruciate ligament", "posterior cruciate ligament"],
+            "role": "tight",
+            "does": "the two crossed bands inside the knee; tight when the knee is straight",
+            "source": "Gray 1918, p. 347: when the knee-joint is fully extended the oblique popliteal and collateral ligaments, the anterior cruciate ligament, and the posterior cruciate ligament, are rendered tense"
+          }
+        ],
+        "notMarked": []
+      }
+    }
+  ]
+}

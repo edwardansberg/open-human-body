@@ -45,6 +45,12 @@ try {
     const bytes = response.status === 200 ? (await response.arrayBuffer()).byteLength : 0;
     check(bytes === file.bytes, `${file.file} is served complete (${file.bytes} bytes)`);
   }
+  {
+    // The joints of the Move mode.
+    const response = await fetch(new URL(`data/${localIndex.movement.file}?v=${localIndex.revision}`, base));
+    const bytes = response.status === 200 ? (await response.arrayBuffer()).byteLength : 0;
+    check(bytes === localIndex.movement.bytes, `${localIndex.movement.file} is served complete (${localIndex.movement.bytes} bytes)`);
+  }
   for (const [id, source] of Object.entries(localIndex.sources)) {
     const response = await fetch(new URL(`data/${id}/LICENSE.md`, base));
     const text = response.status === 200 ? await response.text() : '';

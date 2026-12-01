@@ -96,6 +96,8 @@ export interface ModelIndex {
   sets: SetInfo[];
   /** Other names under which the search finds a part or a set. */
   aliases: AliasInfo[];
+  /** The file with the joints of the Move mode, beside the index. */
+  movement: { file: string; bytes: number; sha256: string };
   /** Measurements the build made of its own result, for tests and for readers. */
   reports: {
     zAnatomyFit: Record<string, number | string[]>;
