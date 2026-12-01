@@ -27,7 +27,7 @@
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { baseName, distinctiveWords, keyOf, oneNameInsideTheOther, sameType, sideOfName } from './names.mjs';
+import { baseName, distinctiveWords, keyOf, namesAPieceOf, sameCore, sameQualifiers, sameType, sideOfName } from './names.mjs';
 import { classifyTaken, identityOf } from '../data/zanatomy/parts.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -124,7 +124,8 @@ for (const part of ownParts) {
 for (const set of index.sets) {
   const members = set.parts.map((i) => index.parts[i]).filter((p) => p.source !== 'z-anatomy');
   if (members.length === 0) continue;
-  const key = `${keyOf(set.name)}|`;
+  // A set named for one side stands for that side only.
+  const key = `${keyOf(set.name)}|${sideOfName(set.name) ?? ''}`;
   if (!byKey.has(key)) byKey.set(key, { name: set.name, set: true, members, source: members[0].source, schematic: members.every((p) => p.schematic) });
 }
 
@@ -204,6 +205,8 @@ function decide(object) {
       ownParts.find((p) => p.name === (object.side ? `${object.side} ${told}` : told)) ??
       ownParts.find((p) => p.name === told) ??
       ownParts.find((p) => p.name.endsWith(` ${told}`) && (!object.side || p.side === object.side)) ??
+      // The side may stand inside the model's name: "white matter of left cerebral hemisphere".
+      ownParts.find((p) => p.name.replace(/\b(left|right) /g, '') === told && (!object.side || !p.side || p.side === object.side)) ??
       index.sets.find((x) => x.name === told);
     if (!own) fail(`tools/audit/same-as.json names "${told}" for "${object.base}", but the model has no such part or set`);
     return { status: 'in the model', basis: 'same structure under another name, by the reviewed list', as: own.name, source: own.source ?? 'bodyparts3d' };
@@ -213,7 +216,8 @@ function decide(object) {
   // its parts is named after it. "Lower lobe of left lung" is a set of
   // airways and vessels there, with no lung tissue in it.
   if (byName?.set) {
-    const words = distinctiveWords(object.name);
+    // All its words: "deep femoral artery" is not in "lateral circumflex femoral artery".
+    const words = object.key.split(' ');
     const named = byName.members.some((member) => {
       const other = new Set(keyOf(member.name).split(' '));
       return words.every((w) => other.has(w));
@@ -224,28 +228,42 @@ function decide(object) {
     return { status: 'in the model', basis: byName.set ? 'same name as a set of parts' : 'same name', as: byName.name, source: byName.source, schematic: Boolean(byName.schematic) };
   }
   const box = fittedBox(object);
-  const words = new Set(distinctiveWords(object.name));
-  const agrees = (part) => sameType(object.name, part.name) && distinctiveWords(part.name).some((w) => words.has(w));
-  const sameKind = ownByKind.get(object.system.kind) ?? [];
-  const candidates = (COMPATIBLE[object.system.kind] ?? []).flatMap((kind) => ownByKind.get(kind) ?? []);
-  // By shape. A box alone proves little: either the names also agree on
-  // what the thing is, or the boxes are nearly equal and the kind is the same.
+  const sameSide = (part) => !object.side || !part.side || object.side === part.side;
+  const candidates = (COMPATIBLE[object.system.kind] ?? []).flatMap((kind) => ownByKind.get(kind) ?? []).filter(sameSide);
+  // By shape: the boxes lie on each other, and the names agree in everything
+  // but their vocabulary: the same type of thing, the same words of place
+  // and kind, the same words for the structure itself. "Internal oblique" on
+  // "external oblique" is no match, nor is a nerve on one of its branches.
   let best = null;
   for (const part of candidates) {
     const shared = overlap(box, part);
     if (shared === 0) continue;
     const score = shared / (volume(box) + volume(part) - shared);
-    const accepted = (score >= 0.5 && agrees(part)) || (score >= 0.85 && sameKind.includes(part) && sameType(object.name, part.name));
+    const accepted = score >= 0.5 && sameType(object.name, part.name) && sameQualifiers(object.name, part.name) && sameCore(object.name, part.name);
     if (accepted && (!best || score > best.score)) best = { part, score };
   }
-  if (best) return { status: 'in the model', basis: 'same place and size', as: best.part.name, source: best.part.source };
-  // The same thing cut differently: one lies inside the other, and the names agree on what it is.
+  if (best) return { status: 'in the model', basis: 'same place and size', as: best.part.name, source: best.part.source, score: best.score };
+  // The same thing cut differently. Either the object is a piece of a part
+  // of the model and lies in it: a head of a muscle the model has whole.
   for (const part of candidates) {
     const shared = overlap(box, part);
     if (shared === 0) continue;
-    const inside = Math.max(shared / volume(part), shared / volume(box));
-    if (inside >= 0.7 && sameType(object.name, part.name) && oneNameInsideTheOther(object.name, part.name)) {
-      return { status: 'in the model', basis: 'same thing, cut differently', as: part.name, source: part.source };
+    if (shared / volume(box) >= 0.7 && sameType(object.name, part.name) && namesAPieceOf(object.name, part.name)) {
+      return { status: 'in the model', basis: 'same thing, cut differently', as: part.name, source: part.source, score: shared / volume(box) };
+    }
+  }
+  // Or the object is a whole of which the model has the pieces, and the
+  // pieces together cover it. A nerve of which the model has two end
+  // branches only is not covered, and is taken.
+  const pieces = candidates.filter((part) => overlap(box, part) > 0 && sameType(object.name, part.name) && namesAPieceOf(part.name, object.name));
+  if (pieces.length > 0) {
+    const union = {
+      min: [0, 1, 2].map((k) => Math.min(...pieces.map((p) => p.min[k]))),
+      max: [0, 1, 2].map((k) => Math.max(...pieces.map((p) => p.max[k]))),
+    };
+    const covered = overlap(box, union) / volume(box);
+    if (covered >= 0.7) {
+      return { status: 'in the model', basis: 'same thing, cut differently', as: pieces[0].name, source: pieces[0].source, score: covered };
     }
   }
   for (const [pattern, reason] of NOT_TAKEN) {
@@ -266,6 +284,12 @@ function decide(object) {
 }
 
 const decided = real.map((object) => ({ object, ...decide(object) }));
+// A reviewed pair that no object uses is a spelling mistake or a leftover.
+{
+  const bases = new Set(real.map((object) => object.base));
+  const unused = Object.keys(SAME_AS).filter((name) => !bases.has(name));
+  if (unused.length > 0) fail(`tools/audit/same-as.json has pairs for names that no object of Z-Anatomy has: ${unused.join('; ')}`);
+}
 
 // Two objects of the atlas that would become the same part: keep the first.
 const seenIdentity = new Set();
@@ -283,6 +307,14 @@ for (const d of decided) {
 
 const count = (status) => decided.filter((d) => d.status === status).length;
 
+// For a person who reads the pairs: OHB_PAIRS=<file> writes every match made by shape.
+if (process.env.OHB_PAIRS) {
+  const lines = decided
+    .filter((d) => d.status === 'in the model' && /place and size|cut differently/.test(d.basis))
+    .map((d) => `${d.basis === 'same place and size' ? 'S' : 'C'} ${d.score.toFixed(2)} | ${d.object.name} | ${d.as}`)
+    .sort();
+  writeFileSync(process.env.OHB_PAIRS, `${lines.join('\n')}\n`);
+}
 // To ask why: OHB_WHY="thyroid|pleura" node tools/audit/audit.mjs --plan
 if (process.env.OHB_WHY) {
   const pattern = new RegExp(process.env.OHB_WHY, 'i');

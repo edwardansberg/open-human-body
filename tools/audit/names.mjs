@@ -134,3 +134,81 @@ export function oneNameInsideTheOther(a, b) {
   return small.every((w) => large.has(w));
 }
 
+
+/**
+ * Words that place or qualify a structure. Two names that differ in a word
+ * of one of these groups name two structures: the internal and the external
+ * oblique, a superior and an inferior artery, a branch and its trunk.
+ */
+const QUALIFIERS = [
+  ['internal', 'external', 'interior', 'exterior'],
+  ['superior', 'inferior', 'middle', 'supreme', 'highest', 'lowest'],
+  ['anterior', 'posterior', 'lateral', 'medial', 'intermediate', 'median', 'central'],
+  ['superficial', 'deep'],
+  ['short', 'long', 'brevis', 'longus', 'longissimus'],
+  ['major', 'minor', 'greater', 'lesser', 'great', 'small', 'magnus', 'minimus', 'maximus', 'medius', 'least', 'accessory'],
+  ['proximal', 'distal'],
+  ['dorsal', 'plantar', 'palmar', 'ventral'],
+  ['ascending', 'descending', 'transverse', 'oblique', 'horizontal', 'vertical', 'straight', 'circumflex', 'recurrent'],
+  ['hand', 'foot', 'finger', 'toe', 'thumb', 'hallux'],
+  ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'],
+  ['cervical', 'thoracic', 'lumbar', 'sacral', 'coccygeal', 'capitis', 'cervicis', 'thoracis', 'lumborum'],
+  ['branch', 'branches', 'division', 'head', 'part', 'belly', 'root', 'trunk', 'segment', 'tributary', 'origin', 'tendon', 'cord'],
+  ['common', 'proper', 'communicating'],
+];
+const QUALIFIER_OF = new Map(QUALIFIERS.flatMap((group, i) => group.map((word) => [word, i])));
+const FILLER = new Set(['of', 'the', 'and', 'to', 'for', 'with', 'in']);
+
+/** The words of a name in the audit's common form, with the side dropped. */
+function wordsOf(name) {
+  return keyOf(name).split(' ').filter((w) => w && !FILLER.has(w));
+}
+
+/** The qualifying words of a name, by group. */
+function qualifiersOf(name) {
+  const groups = new Map();
+  for (const word of wordsOf(name)) {
+    const group = QUALIFIER_OF.get(word);
+    if (group === undefined) continue;
+    if (!groups.has(group)) groups.set(group, new Set());
+    groups.get(group).add(word);
+  }
+  return groups;
+}
+
+/** The words that say which structure it is: neither qualifier nor type. */
+export function coreWords(name) {
+  return wordsOf(name).filter((w) => !QUALIFIER_OF.has(w) && !TYPES.includes(w) && !/^(nodes|arteries|veins|nerves|ligaments|glands|ducts)$/.test(w));
+}
+
+/** Do two names place and qualify their structure with the same words? */
+export function sameQualifiers(a, b) {
+  const qa = qualifiersOf(a);
+  const qb = qualifiersOf(b);
+  for (const group of new Set([...qa.keys(), ...qb.keys()])) {
+    const wa = [...(qa.get(group) ?? [])].sort().join(' ');
+    const wb = [...(qb.get(group) ?? [])].sort().join(' ');
+    if (wa !== wb) return false;
+  }
+  return true;
+}
+
+/** Do two names say the same structure, apart from qualifiers and type? */
+export function sameCore(a, b) {
+  const ca = [...new Set(coreWords(a))].sort().join(' ');
+  const cb = [...new Set(coreWords(b))].sort().join(' ');
+  return ca === cb;
+}
+
+/**
+ * Is `whole` the name of something of which `piece` names a piece? Every
+ * word of the whole, qualifiers included, is in the piece's name, and the
+ * piece's name says more: "biceps brachii" and "long head of biceps
+ * brachii"; not "external oblique" and "internal abdominal oblique".
+ */
+export function namesAPieceOf(piece, whole) {
+  const large = new Set(wordsOf(piece).filter((w) => !TYPES.includes(w)));
+  const small = wordsOf(whole).filter((w) => !TYPES.includes(w));
+  if (small.length === 0 || coreWords(whole).length === 0) return false;
+  return small.every((w) => large.has(w)) && large.size > new Set(small).size;
+}

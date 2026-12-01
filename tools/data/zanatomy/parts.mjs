@@ -97,7 +97,7 @@ export function classifyTaken(object) {
       if (has('Nerves', 'Peripheral nervous system') || /nerve|ganglion|plexus|root|ramus|rami|trunk/.test(name)) return at('nervous', 'nerve');
       return null;
     case '8':
-      if (/pleura|pericardium|peritoneum|omentum|mesocolon|mesentery|meso-/.test(name)) return at('organs', 'covering');
+      if (/pleura|pericardium|peritoneum|omentum|mesocolon|mesentery|meso-|mucosa/.test(name)) return at('organs', 'covering');
       if (has('Respiratory system') || /bronch|lung|trachea|larynx|laryn|nasal|nose|pharynx$|epiglott|vocal|arytenoid|cricoid|thyroid cartilage/.test(name)) return at('organs', 'respiratory');
       if (/gland|thyroid|hypophysis|pineal|thymus/.test(name) && !/prostate|seminal|bulbo/.test(name)) return at('organs', 'gland');
       if (/ureter|bladder|urethra|prostate|testis|epididymis|penis|seminal|deferens|ejaculatory|scrotum|spermatic|bulbo/.test(name)) return at('organs', 'urogenital');
