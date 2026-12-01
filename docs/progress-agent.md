@@ -3,7 +3,7 @@
 State revision: slice-1
 Status: Implementing
 Current gate: The owner session's early look at the first slice; no decision attached
-Next action: Agent: package 2, the other joints, starting with the ankle and the wrist; the shoulder and the hip last. Owner session: look at the first slice when it likes.
+Next action: Owner session: the early look at `dc31680`. Agent: then package 2, the other joints, ankle and wrist first, shoulder and hip last.
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
 Snapshot observation: 2026-12-02, agent, local checkout.

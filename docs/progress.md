@@ -13,6 +13,6 @@ The first slice, for your look. Start a preview from `dc31680` or later (`npm ci
 - What the first test showed: the bending looks clean at both joints, at 90 degrees and near the end of the range. A step of a slider takes about 10 ms for a leg. Gray names the muscles for both joints and the ligaments of the knee; for the elbow it names no single ligament, and the table then has none and says so.
 - Not in this slice: the skin does not move yet, so switch it off while you move; dragging the limb itself; the position in the address of the page; the document for adding a movement.
 
-Next from me, without waiting: the other joints, the ankle and the wrist first, the shoulder and the hip last.
+Next from me: the other joints, the ankle and the wrist first, the shoulder and the hip last. I start on them when you have looked, because what you see may change how all of them are built; tell me if I should not wait.
 
 Source: [work record](/docs/progress-agent.md), slice-1.
