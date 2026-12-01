@@ -416,3 +416,34 @@ Kind: Observation.
 
 Two goals were planned, built, reviewed, accepted, closed, merged and released, with one human and three kinds of agent session, in what the human experienced as five messages. The documents stayed true through all of it: nothing had to be corrected after a merge or a release, and a new session can start from the repository. The cost was reading (note 14), the stop at the first acceptance (notes 1, 17, 19) and several small ceremonies for small things (notes 21, 27, 43).
 
+## Session 1 continued, 2026-12-01: the accepted goal was not complete
+
+Framework files used: `plan.md`, `publish.md`, `close.md` (from the session's context; the session was restarted and the start steps repeated).
+
+What happened: the human opened the released model and saw a face without muscles and almost without nerves. The owner session withdrew nothing but said its acceptance came too early, postponed the next goal and ordered a second pass with an audit.
+
+### 45. Acceptance against the builder's own list of gaps
+
+File: `plan.md`, step 4 (criteria); `close.md`, step 1; `evidence.md` ("Expected results come from requirements, not from the implementation's own values").
+Kind: Blocked a true result; the most important note of this field test.
+
+Goal 2 was called "Complete body". Its criteria were the builder's: the four gaps the builder had found while building goal 1 (nerves, cord, lungs, ear). The builder met them, two reviews checked the work against them, the owner session accepted against them, and the release went out with a README that named three more gaps. Nobody had asked whether the body is complete, which was the goal's name. One look by the human at the face found it.
+
+Every step followed the framework. The criteria were observable, the checks passed, the limits were written down, even "nobody with anatomical training has looked". The failure sits before all that: the criteria came from what the builder happened to know was missing, not from the requirement. The framework's rule on expected results is in `evidence.md`, a file to open "only when you need the exact form of a label"; the plan playbook does not carry it.
+
+Change proposed, in `plan.md`, step 4: for a goal that claims a whole ("complete", "all", "every"), the plan must name the outside yardstick that defines the whole, and the first package is the comparison with it. And in `close.md`, step 1: the acceptor checks the result against the goal as the human worded it, not only against the listed criteria.
+
+### 46. A released statement that was wrong
+
+File: `release.md`; `checkpoint.md`.
+Kind: Open question.
+
+The README on the public repository said what the model lacks, and that list was wrong for a day. The framework has "failed release" for a release that does not work. It has no word for a release that works and says something untrue. The owner session ordered a documents-only correction with a word to merge in advance, which took one small pull request. Nothing was rolled back, and no receipt changed.
+
+### 47. A restarted session
+
+File: `AGENTS.md`, "Every session".
+Kind: Worked.
+
+The session was restarted between two messages. The start steps (inspect, read the record and the agreement) took one command and matched what the record said. The section "For the session that takes the next goal" was written for a stranger and served its own author.
+
