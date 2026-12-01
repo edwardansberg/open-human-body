@@ -60,7 +60,8 @@ export class BodyModel {
       this.layerStates.set(layer.id, { id: layer.id, status: 'idle', visible: false, opacity: 1, progress: 0, error: null });
     }
     for (const [id, group] of Object.entries(catalog.index.groups)) {
-      this.groupVisible.set(id, true);
+      // A group that covers what lies under it starts switched off.
+      this.groupVisible.set(id, !group.hiddenAtFirst);
       const base = new THREE.MeshStandardMaterial({
         name: id,
         color: new THREE.Color(group.color),
@@ -243,6 +244,8 @@ export class BodyModel {
 
   setSelected(parts: readonly number[]): void {
     this.selected = new Set(parts);
+    // A selected part of a group that is switched off is shown while it is selected.
+    this.applyVisibility();
     this.applyPartMaterials();
     this.onChange();
   }
@@ -269,7 +272,7 @@ export class BodyModel {
     const part = this.catalog.parts[index]!;
     return (
       this.layerState(part.layer).visible &&
-      this.isGroupVisible(part.group) &&
+      (this.isGroupVisible(part.group) || this.selected.has(index)) &&
       !this.hidden.has(index) &&
       (this.isolated === null || this.isolated.has(index))
     );

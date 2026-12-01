@@ -1,6 +1,6 @@
 // The catalog: the model index plus lookups. It knows the name and bounding
 // box of every part before any geometry is loaded.
-import { SearchIndex, type SearchHit } from './search';
+import { SearchIndex, type SearchAlias, type SearchHit } from './search';
 import type { LayerInfo, ModelIndex, PartInfo, Selection, SetInfo, Vec3 } from './types';
 
 export const SUPPORTED_FORMAT = 2;
@@ -27,7 +27,12 @@ export class Catalog {
     this.layers = index.layers;
     index.parts.forEach((part, i) => this.partIndexById.set(part.id, i));
     index.sets.forEach((set, i) => this.setIndexById.set(set.id, i));
-    this.searchIndex = new SearchIndex(index.parts, index.sets);
+    const aliases: SearchAlias[] = [];
+    for (const alias of index.aliases ?? []) {
+      const target = this.find(alias.id);
+      if (target) aliases.push({ name: alias.name, type: target.type, index: target.index, inside: alias.inside === true });
+    }
+    this.searchIndex = new SearchIndex(index.parts, index.sets, aliases);
   }
 
   search(text: string, limit?: number): SearchHit[] {

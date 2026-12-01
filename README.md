@@ -21,24 +21,35 @@ Then open the address that the last command prints, normally http://localhost:51
 
 ## What is in the model
 
-1,893 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. Most of it is [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. The lobes of the lungs, the nerves of the trunk and the limbs and the spinal cord come from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) and were moved to fit that body.
+<!-- audit:start -->
+3,021 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. 1,658 are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. 1,331 are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): what it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. Not taken from it: its ear and kidney, the inside of its brain, nails and eyelashes; the audit says why. 32 are drawn by hand.
 
-Where no open data exists, parts are drawn by hand and marked as schematic in the app: so far the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube). They show a typical shape and place, not this body.
+**The model is not complete.** An [audit](docs/audit/README.md) compares it, structure by structure, with all of Z-Anatomy and with the standard list of anatomy, Terminologia Anatomica. Of the 2,975 structures that the list names and a model could show as a part, 1407 are missing; 442 of these are named branches of nerves and vessels, which neither source has in full. 17 more are in the model as a stretch of another part, such as the caecum in the ascending colon; the search finds them. Missing, by chapter of the list:
 
-Nobody with anatomical training has reviewed the hand-made parts or the fit of the Z-Anatomy parts. Treat both as a careful sketch.
+- Bones: 15
+- Joints: 84
+- Muscular system: 102
+- Digestive system: 22
+- Respiratory system and thoracic cavity: 19
+- Urinary system: 9
+- Genital systems: 51
+- Abdominopelvic cavity: 52
+- Endocrine glands: 1
+- Cardiovascular system: 535
+- Lymphoid system: 20
+- Nervous system: 440
+- Eye: 15
+- Ear: 23
+- The integument: 19
 
-**The model is not complete.** Known to be missing, checked in the model's own index on 2026-12-01:
+Among them: anything of a female body; the finer parts of the brain; most of the small nerves of the head and neck; the muscles of the perineum; nails and the glands of the skin; the lining of the belly; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae, joint capsules and the pleura, are in the model and switched off at first.
 
-- the muscles of the face (around the eyes and the mouth, of the cheeks and the forehead) and the muscles of chewing (masseter, temporalis, pterygoids);
-- the nerves of the face: the facial nerve, and of the trigeminal nerve everything but its branch to the eye;
-- the thyroid and parathyroid glands, the parotid gland and the tonsils;
-- most ligaments, joint capsules and menisci, and most tendons;
-- the coverings of the brain and the spinal cord, of the heart and of the lungs;
-- lymph vessels and nodes;
-- the nails;
-- anything of a female body.
+These figures are for the model with revision `e731ab26d628`.
+<!-- audit:end -->
 
-This list is not complete either. A structure-by-structure audit against a standard list of the body is the current goal; see the [roadmap](docs/roadmap.md).
+Where no open data exists, parts are drawn by hand and marked as schematic in the app: the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube) and its nerve, the cartilages of the trachea, the pericardium, the thoracic duct with the cisterna chyli, the phrenic nerves and the patellar ligaments. They show a typical shape and course, placed by this body's own bones and organs; they are not measured from it.
+
+Nobody with anatomical training has reviewed the hand-made parts, the fit of the Z-Anatomy parts or the audit. Treat all three as careful work by someone who is not an anatomist.
 
 This is an educational model. It is not a medical device.
 

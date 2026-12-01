@@ -416,3 +416,117 @@ Kind: Observation.
 
 Two goals were planned, built, reviewed, accepted, closed, merged and released, with one human and three kinds of agent session, in what the human experienced as five messages. The documents stayed true through all of it: nothing had to be corrected after a merge or a release, and a new session can start from the repository. The cost was reading (note 14), the stop at the first acceptance (notes 1, 17, 19) and several small ceremonies for small things (notes 21, 27, 43).
 
+## Session 1 continued, 2026-12-01: the accepted goal was not complete
+
+Framework files used: `plan.md`, `publish.md`, `close.md` (from the session's context; the session was restarted and the start steps repeated).
+
+What happened: the human opened the released model and saw a face without muscles and almost without nerves. The owner session withdrew nothing but said its acceptance came too early, postponed the next goal and ordered a second pass with an audit.
+
+### 45. Acceptance against the builder's own list of gaps
+
+File: `plan.md`, step 4 (criteria); `close.md`, step 1; `evidence.md` ("Expected results come from requirements, not from the implementation's own values").
+Kind: Blocked a true result; the most important note of this field test.
+
+Goal 2 was called "Complete body". Its criteria were the builder's: the four gaps the builder had found while building goal 1 (nerves, cord, lungs, ear). The builder met them, two reviews checked the work against them, the owner session accepted against them, and the release went out with a README that named three more gaps. Nobody had asked whether the body is complete, which was the goal's name. One look by the human at the face found it.
+
+Every step followed the framework. The criteria were observable, the checks passed, the limits were written down, even "nobody with anatomical training has looked". The failure sits before all that: the criteria came from what the builder happened to know was missing, not from the requirement. The framework's rule on expected results is in `evidence.md`, a file to open "only when you need the exact form of a label"; the plan playbook does not carry it.
+
+Change proposed, in `plan.md`, step 4: for a goal that claims a whole ("complete", "all", "every"), the plan must name the outside yardstick that defines the whole, and the first package is the comparison with it. And in `close.md`, step 1: the acceptor checks the result against the goal as the human worded it, not only against the listed criteria.
+
+### 46. A released statement that was wrong
+
+File: `release.md`; `checkpoint.md`.
+Kind: Open question.
+
+The README on the public repository said what the model lacks, and that list was wrong for a day. The framework has "failed release" for a release that does not work. It has no word for a release that works and says something untrue. The owner session ordered a documents-only correction with a word to merge in advance, which took one small pull request. Nothing was rolled back, and no receipt changed.
+
+### 47. A restarted session
+
+File: `AGENTS.md`, "Every session".
+Kind: Worked.
+
+The session was restarted between two messages. The start steps (inspect, read the record and the agreement) took one command and matched what the record said. The section "For the session that takes the next goal" was written for a stranger and served its own author.
+
+
+## 2026-12-01, the second pass of the complete body (same session, after a compaction)
+
+Framework files used: `AGENTS.md`, `checkpoint.md` (read anew); `build.md`, `publish.md`, `plan.md` from the summary of the session's earlier context.
+
+What happened: the audit was built, 1,332 parts were taken from Z-Anatomy by its list, five parts were drawn by hand, and the result went to an independent review before the handover.
+
+### 48. The start steps after a compaction, and a record that had stood still
+
+File: `AGENTS.md`, "Every session", last line.
+Kind: Slowed down; partly not followed.
+
+The context was compacted in the middle of the implementation. The summary said exactly where the work stood, so the agent went on from it and read the work record only much later, for a criterion's wording. The record then still said "Next action: package 1", although packages 1 to 3 were done: the framework asks for a record update at a review point, a decision or a handoff, and a long implementation has none of these. So the rule "after a compaction, repeat these steps" would have given the agent older news than its own summary.
+
+Change proposed, in `build.md`: when a package of the plan is finished and committed, tick it in the record and rewrite the "Next action" line in the same commit. Then the start steps are worth repeating.
+
+### 49. A measuring tool that was wrong under earlier decisions
+
+File: `evidence.md`.
+Kind: Open question.
+
+The audit decides by the boxes of objects. Blender's own boxes turned out to be up to ten times too wide for objects that lie askew; a test on the side of parts found it by accident. Every decision made on those boxes before was "verified" in the framework's sense: observed, tied to a revision. The framework has no word for evidence whose instrument later proves faulty. The agent re-ran everything, which was cheap here. Where it is not cheap, the record would need a line such as "Evidence withdrawn: reason, what it touched".
+
+### 50. Tests passed, and the nails were under the skin
+
+File: `build.md`, checks.
+Kind: Worked, by luck.
+
+Nails from Z-Anatomy passed every check: in the plan, exported, built, counted by the audit, tests green. In the app they lay under the model's skin, all but one thumb. Only a look at the picture showed it. The agent dropped them and wrote the reason into the audit. The playbook says to verify; it does not say that for a thing meant to be seen, one check must be a look. For this project every "taken now" claim is of that kind, and the owner's region-by-region walk is the real check.
+
+### 51. Acceptance by a document that the builder's tool writes
+
+File: `plan.md`, step 4; note 45.
+Kind: Open question.
+
+Note 45 asked for an outside yardstick. This goal has two: all of Z-Anatomy and Terminologia Anatomica. Both are read by rules the builder wrote, and the rules decide what counts as a structure and what counts as present. The count of "missing" fell from 832 to 785 in one step by changing rules, not the model. The audit says so in its own text, and the reviewer was asked to attack the rules first. Still, a yardstick read through the builder's rules is partly the builder's list again. The framework could ask that the reading rules be reviewed apart from the result.
+
+### 52. Small things
+
+- `AGENTS.md`, "Records never state what Git tracks": the audit documents state the model's revision hash on purpose, so that a test can tell a stale audit. That is a fact of the content, not host status; the rule's wording does not make the difference clear.
+- `documents.md`, the 6,000 bytes: `docs/context.md` is at 5,992. Each new durable fact now costs the removal of another.
+- The task list of the app and the plan's packages in the record are two lists of the same work. The framework knows only its own.
+
+## 2026-12-01, two reviews of the second pass
+
+Framework files used: `AGENTS.md`, `checkpoint.md`.
+
+What happened: before the handover the owner session reviewed the branch on its own, with its own list of 641 structures, and a sub-agent reviewed it for the builder. Both found that the audit counted as present what the model lacks. The builder closed their findings and handed over.
+
+### 53. A review by the one who will accept, before the handover
+
+File: `close.md`; `collaboration.md`.
+Kind: Worked; the framework does not have it.
+
+The owner session did not wait for "Ready for user validation". It read the pairs and tried its own sample while the builder was still working, and sent six points. That saved a round: a handover that would have been refused. The framework knows review by a sub-agent during the build and acceptance after it. An early look by the acceptor, with no decision attached, sits between the two and has no name. It should have one, and a rule: findings, not acceptance; the builder may answer a point with a reason instead of a change.
+
+### 54. The reviewer's ground moved
+
+File: `collaboration.md`; `build.md`.
+Kind: Slowed down.
+
+The sub-agent reviewed the working directory while the builder went on committing in it. Its report says so and names the commit it means. Half of its findings were closed by the time it reported; it could not know. A review needs a fixed thing to look at: a commit, in a copy of its own. The playbook could say: give a reviewer a revision, not a directory.
+
+### 55. Thirty findings and a record of 6,000 bytes
+
+File: `documents.md`; `build.md`.
+Kind: Open question.
+
+The two reviews came to more than thirty findings with evidence. The work record cannot hold them; it holds nine lines that point at them. The findings themselves lived in the session's context and in a scratch folder outside the repository. A compaction or a new session would have had the nine lines only. The verification file is for results, not for open findings. A place is missing: a file beside the verification, for findings that are open, struck out as they close.
+
+### 56. Two reviewers, one question, two answers
+
+File: `authority.md`.
+Kind: Worked.
+
+Z-Anatomy has the nerve of hearing as a curve among its cranial nerves and does not say whether it comes from the ear model that allows no commercial use. The owner session said: draw it by hand. The sub-agent said: the refusal has no evidence, take it. The rule "another agent's report is not authority" settled it without a message: the builder followed the owner and wrote the other view into the handover.
+
+### 57. The count that grew when the work got better
+
+File: `checkpoint.md`; `evidence.md`.
+Kind: Open question.
+
+The README said 785 structures were missing. After the reviews it says 1,407. The model gained parts in between; the list was read more strictly and now counts named branches. A reader who compares the two briefings sees the project falling back. The briefing has to say that the yardstick changed, and the framework has no place that asks for it: a figure in a briefing should name what it is measured against, and say when that changed.

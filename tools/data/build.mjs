@@ -14,7 +14,7 @@
 // positions, simplify within an error bound, compute smooth normals. Each
 // layer is then written as a quantized, meshopt-compressed .glb file.
 import { createHash } from 'node:crypto';
-import { copyFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { copyFileSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Document, NodeIO } from '@gltf-transform/core';
@@ -24,10 +24,11 @@ import { strFromU8, unzipSync } from 'fflate';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
+import { bodyParts } from './schematic/body.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
 import { ORGAN_ANCHORS, buildFit, changeAxes, modelNamesOf } from './zanatomy/fit.mjs';
-import { readZAnatomy } from './zanatomy/parts.mjs';
+import { NOT_A_SET, nameOf, readZAnatomy, slug } from './zanatomy/parts.mjs';
 import { ancestors, deriveParts, readTables } from './tables.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -268,7 +269,7 @@ const SOURCES = {
   bodyparts3d: describe(SOURCE, 'The meshes were merged into named parts, simplified and given new normals.'),
   'z-anatomy': describe(
     Z_ANATOMY,
-    'Lungs, nerves and spinal cord were taken, moved to fit the BodyParts3D skeleton of this model, and simplified. Share-alike: what is made from these files keeps this licence.',
+    'Everything Z-Anatomy has and BodyParts3D lacks was taken: muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, lungs, spinal cord, coverings and more; docs/audit lists each one. The parts were moved to fit the BodyParts3D body of this model and simplified. Share-alike: what is made from these files keeps this licence.',
   ),
   schematic: describe(HAND_MADE, 'Drawn by hand from textbook anatomy; typical shapes, not measured from a body.'),
 };
@@ -307,6 +308,29 @@ async function main() {
   }
   const handMadeSets = earSets();
   for (const part of earParts()) parts.push({ ...part, files: [], source: 'schematic', schematic: true });
+  // The hand-made parts of the trunk take their place from parts of this body.
+  const pointsOf = (list) => {
+    const clouds = list.map((part) => mergeAndConvert(readObjFiles(part.files)).positions);
+    const all = new Float32Array(clouds.reduce((n, c) => n + c.length, 0));
+    let offset = 0;
+    for (const c of clouds) {
+      all.set(c, offset);
+      offset += c.length;
+    }
+    return all;
+  };
+  const byName = new Map(parts.map((p) => [p.name, p]));
+  const trunk = bodyParts(
+    (name) => {
+      if (!byName.has(name)) throw new Error(`the hand-made parts need "${name}", and the model has no such part`);
+      // A hand-made part, such as the ear, is given as it was drawn.
+      if (byName.get(name).mesh) return byName.get(name).mesh.positions;
+      return pointsOf([byName.get(name)]);
+    },
+    pointsOf(parts.filter((p) => p.group === 'heart')),
+  );
+  handMadeSets.push(...trunk.sets);
+  for (const part of trunk.parts) parts.push({ ...part, files: [], source: 'schematic', schematic: true });
   // Z-Anatomy: what BodyParts3D lacks. A part whose name the model has already is left out.
   const zAnatomy = readZAnatomy(zExportDir, new Set(parts.map((p) => p.name)));
   for (const part of zAnatomy.parts) parts.push({ ...part, side: part.side ?? sideOf(part.name), files: [], source: 'z-anatomy' });
@@ -415,7 +439,7 @@ async function main() {
         part.triangles = triangles;
         fileTriangles += triangles;
         // Kept for the report on the fit, below.
-        if (part.source !== 'bodyparts3d' || part.group === 'bone' || part.group === 'cartilage' || part.group === 'heart') part.final = mesh;
+        part.final = mesh;
         if (statsOnly) continue;
 
         let material = materials.get(part.group);
@@ -488,14 +512,104 @@ async function main() {
     if (members.length < 2 || members.length > MAX_SET_PARTS) continue;
     sets.push({ id, name: tables.names.get(id), parts: members });
   }
-  for (const set of [...handMadeSets, ...zAnatomy.sets]) {
+  for (const set of handMadeSets) {
     const members = set.parts.map((id) => partIndexOfId.get(id));
     if (members.some((m) => m === undefined) || partIndexOfId.has(set.id)) fail(`the set ${set.id} is broken`);
-    // A set the model has already under this name takes the new members in.
-    const existing = sets.find((s) => s.name === set.name);
-    if (existing) existing.parts = [...new Set([...existing.parts, ...members])].sort((a, b) => a - b);
-    else sets.push({ id: set.id, name: set.name, parts: members.sort((a, b) => a - b) });
+    sets.push({ id: set.id, name: set.name, parts: members.sort((a, b) => a - b) });
   }
+
+  // Names: the part or the parts that a name of the model stands for.
+  const partIndexOfName = new Map(parts.map((p, i) => [p.name, i]));
+  const resolve = (name) => {
+    if (partIndexOfName.has(name)) return [partIndexOfName.get(name)];
+    const set = sets.find((s) => s.name === name);
+    if (set) return set.parts;
+    const sided = ['left', 'right'].map((side) => partIndexOfName.get(`${side} ${name}`)).filter((i) => i !== undefined);
+    return sided;
+  };
+
+  // Sets from the atlas's collections. The plan of the audit says who
+  // belongs to each, taken from Z-Anatomy or in the model before, so a set
+  // is whole. A collection of the atlas can hold what a structure supplies,
+  // not only what it is: its "Facial nerve" holds the muscles of the face.
+  // So a set keeps the parts of one layer only, the one its name says.
+  const zNames = JSON.parse(readFileSync(join(root, 'tools', 'data', 'zanatomy', 'names.json'), 'utf8'));
+  const LAYER_OF_WORD = [
+    [/\b(nerves?|plexus|ganglia?|ganglion|rami|ramus)\b|\btrunk of\b/, 'nervous'],
+    [/\b(artery|arteries|veins?|vessels|nodes?|sinus(es)?|aorta)\b/, 'vessels'],
+    [/\b(muscles?|fascia|fasciae|aponeurosis)\b/, 'muscles'],
+    [/\b(joints?|ligaments?|bones?|skeleton|vertebrae)\b/, 'skeleton'],
+  ];
+  const SLIPS = [[/\bpulonary\b/, 'pulmonary'], [/\barythenoid\b/, 'arytenoid']];
+  const setNames = new Set(sets.map((s) => s.name));
+  for (const [collection, who] of Object.entries(zNames.collections)) {
+    if (NOT_A_SET.test(collection.toLowerCase())) continue;
+    let name = nameOf(collection).name;
+    for (const [slip, right] of SLIPS) name = name.replace(slip, right);
+    // The model has a part or a set of this name already: it stays as it is.
+    if (partIndexOfName.has(name) || setNames.has(name)) continue;
+    let members = [...new Set([...who.taken.map((id) => partIndexOfId.get(id)), ...who.model.flatMap(resolve)])].filter((i) => i !== undefined);
+    let layer = LAYER_OF_WORD.find(([word]) => word.test(name))?.[1];
+    if (!layer) {
+      const count = new Map();
+      for (const i of members) count.set(parts[i].layer, (count.get(parts[i].layer) ?? 0) + 1);
+      const [most, n] = [...count].sort((a, b) => b[1] - a[1])[0] ?? [];
+      if (n >= members.length * 0.8) layer = most;
+    }
+    if (!layer) continue;
+    members = members.filter((i) => parts[i].layer === layer).sort((a, b) => a - b);
+    if (members.length < 2) continue;
+    // A set must hold the part it is named after, if the model has one.
+    const namesake = ['', 'left ', 'right '].map((side) => partIndexOfName.get(side + name)).filter((i) => i !== undefined);
+    if (namesake.some((i) => !members.includes(i))) continue;
+    // A nerve or a vessel with all that comes off it is more than its name says.
+    const tree = namesake.length > 0 && members.length > namesake.length && (layer === 'nervous' || layer === 'vessels');
+    const setName = tree ? `${name} and its branches` : name;
+    if (setNames.has(setName)) continue;
+    setNames.add(setName);
+    sets.push({ id: `ZA-set-${slug(setName)}`, name: setName, parts: members });
+  }
+  {
+    const cord = parts.map((p, i) => (p.group === 'cord' && p.source === 'z-anatomy' ? i : -1)).filter((i) => i >= 0);
+    if (cord.length >= 2 && !setNames.has('spinal cord and roots')) sets.push({ id: 'ZA-set-spinal-cord-and-roots', name: 'spinal cord and roots', parts: cord });
+  }
+
+  // Other names, written by hand: wholes that the model has as parts, and
+  // the names under which the search shall find a part.
+  const otherNames = JSON.parse(readFileSync(join(root, 'tools', 'data', 'other-names.json'), 'utf8'));
+  for (const [name, memberNames] of Object.entries(otherNames.sets)) {
+    const members = [...new Set(memberNames.flatMap(resolve))].sort((a, b) => a - b);
+    if (members.length < 2) fail(`tools/data/other-names.json: the set "${name}" finds fewer than two parts`);
+    if (partIndexOfName.has(name) || sets.some((s) => s.name === name)) continue;
+    sets.push({ id: `OHB-set-${slug(name)}`, name, parts: members });
+  }
+  const aliases = [];
+  const knownNames = new Set([...parts.map((p) => p.name), ...sets.map((s) => s.name)]);
+  const addAlias = (name, target, inside) => {
+    const set = sets.find((s) => s.name === target);
+    const exact = partIndexOfName.get(target);
+    if (exact !== undefined) {
+      if (!knownNames.has(name)) aliases.push({ name, id: parts[exact].id, ...(inside ? { inside: true } : {}) });
+    } else if (set) {
+      if (!knownNames.has(name)) aliases.push({ name, id: set.id, ...(inside ? { inside: true } : {}) });
+    } else {
+      const sides = ['left', 'right'].filter((side) => partIndexOfName.has(`${side} ${target}`));
+      if (sides.length === 0) return false;
+      for (const side of sides) {
+        if (!knownNames.has(`${side} ${name}`)) aliases.push({ name: `${side} ${name}`, id: parts[partIndexOfName.get(`${side} ${target}`)].id, ...(inside ? { inside: true } : {}) });
+      }
+    }
+    return true;
+  };
+  for (const [name, target] of Object.entries(otherNames.inside)) {
+    if (!addAlias(name, target, true)) fail(`tools/data/other-names.json: "${name}" is said to lie inside "${target}", and the model has no such part or set`);
+  }
+  for (const [name, target] of Object.entries(otherNames.also)) {
+    if (!addAlias(name, target, false)) fail(`tools/data/other-names.json: "${name}" is another name of "${target}", and the model has no such part or set`);
+  }
+  // The atlas's names of the structures that the model has under another name.
+  for (const { name, target } of zNames.otherNames) addAlias(name, target, false);
+  aliases.sort((a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1));
   // The lobes of the lungs join the model's sets of each lung.
   for (const [index, part] of parts.entries()) {
     if (part.kind !== 'lobe of lung') continue;
@@ -520,7 +634,7 @@ async function main() {
     return tested === 0 ? 0 : inside / tested;
   };
   const solid = (part) => ({ ...part.final, ...extent(part.final.positions) });
-  const bones = parts.filter((p) => p.final && p.source === 'bodyparts3d' && p.group !== 'heart').map(solid);
+  const bones = parts.filter((p) => p.final && p.source === 'bodyparts3d' && (p.group === 'bone' || p.group === 'cartilage')).map(solid);
   const heart = parts.filter((p) => p.final && p.source === 'bodyparts3d' && p.group === 'heart' && /^wall of/.test(p.name)).map(solid);
   const taken = parts.filter((p) => p.source === 'z-anatomy');
   // The same question asked of Z-Anatomy itself, before the fit: some nerves
@@ -530,7 +644,9 @@ async function main() {
     .filter((a) => a.kind === 'bone')
     .map((a) => a.load())
     .map((mesh) => ({ ...mesh, ...extent(mesh.positions) }));
-  const theirNerves = zAnatomy.parts.filter((p) => p.group !== 'respiratory').map((p) => p.load().positions);
+  const isNerve = (p) => p.group === 'nerve' || p.group === 'cord';
+  const isLung = (p) => p.kind === 'lobe of lung';
+  const theirNerves = zAnatomy.parts.filter(isNerve).map((p) => p.load().positions);
   const fitReport = {
     anchors: fit.stats.anchors,
     landmarks: fit.stats.landmarks,
@@ -540,15 +656,53 @@ async function main() {
     apartAfterMedianMm: round(fit.stats.leaveOneOutMedianMm, 1),
     apartAfterWorstMm: round(fit.stats.leaveOneOutWorstMm, 1),
     nervePointsInsideBoneInZAnatomy: round(share(theirNerves, theirBones), 3),
-    nervePointsInsideBone: round(share(taken.filter((p) => p.group !== 'respiratory').map((p) => p.final.positions), bones), 3),
-    lungPointsInsideBone: round(share(taken.filter((p) => p.group === 'respiratory').map((p) => p.final.positions), bones), 3),
-    lungPointsInsideHeartWall: round(share(taken.filter((p) => p.group === 'respiratory').map((p) => p.final.positions), heart), 3),
+    nervePointsInsideBone: round(share(taken.filter(isNerve).map((p) => p.final.positions), bones), 3),
+    lungPointsInsideBone: round(share(taken.filter(isLung).map((p) => p.final.positions), bones), 3),
+    lungPointsInsideHeartWall: round(share(taken.filter(isLung).map((p) => p.final.positions), heart), 3),
   };
+
+  // Taken twice? A part from Z-Anatomy that lies mostly inside one part of
+  // BodyParts3D of the same kind is probably that part under another name,
+  // which the audit's rules did not see. The list is for a person to look at.
+  const FAMILY = {
+    bone: 'hard', cartilage: 'hard', tooth: 'hard', ligament: 'ligament', capsule: 'ligament', muscle: 'muscle', fascia: 'fascia', artery: 'vessel', vein: 'vessel',
+    heart: 'heart', lymph: 'lymph', nerve: 'nerve', cord: 'nerve', brain: 'brain', meninges: 'meninges', respiratory: 'organ', digestive: 'organ',
+    urogenital: 'organ', gland: 'organ', eye: 'organ', ear: 'organ', covering: 'covering', otherOrgan: 'organ', skin: 'skin', hair: 'skin',
+  };
+  const ownSolids = parts.filter((p) => p.final && p.source === 'bodyparts3d').map((p) => ({ part: p, ...solid(p) }));
+  const takenTwice = [];
+  for (const part of taken) {
+    const candidates = ownSolids.filter(
+      (o) => FAMILY[o.part.group] === FAMILY[part.group] && [0, 1, 2].every((k) => o.min[k] <= part.max[k] && o.max[k] >= part.min[k]),
+    );
+    if (candidates.length === 0) continue;
+    const positions = part.final.positions;
+    const step = Math.max(1, Math.floor(positions.length / 3 / 60)) * 3;
+    const hits = new Map();
+    let tested = 0;
+    for (let i = 0; i < positions.length; i += step) {
+      tested++;
+      for (const o of candidates) {
+        if (isInside(positions[i], positions[i + 1], positions[i + 2], o)) hits.set(o.part.name, (hits.get(o.part.name) ?? 0) + 1);
+      }
+    }
+    const [name, count] = [...hits].sort((a, b) => b[1] - a[1])[0] ?? [];
+    if (name && count / tested >= 0.6) takenTwice.push({ id: part.id, name: part.name, inside: round(count / tested, 2), of: name });
+  }
+  console.log(`taken twice? ${takenTwice.length} parts from Z-Anatomy lie mostly inside one BodyParts3D part of the same kind`);
   console.log(`z-anatomy fit report: ${JSON.stringify(fitReport)}`);
   // The hand-made eardrum must close the bony canal, not lie inside the bone.
   const eardrums = parts.filter((p) => p.id.endsWith('tympanic-membrane')).map((p) => p.final.positions);
   const earReport = { eardrumPointsInsideBone: round(share(eardrums.map((cloud) => cloud.filter(() => true)), bones), 3) };
   console.log(`ear report: ${JSON.stringify(earReport)}`);
+  // The hand-made duct and nerves run beside the bones, not through them.
+  const handMade = (id) => parts.filter((p) => p.id === id).map((p) => p.final.positions);
+  const handMadeReport = {
+    ...trunk.report,
+    thoracicDuctPointsInsideBone: round(share(handMade('OHB-thoracic-duct'), bones), 3),
+    phrenicNervePointsInsideBone: round(share([...handMade('OHB-left-phrenic-nerve'), ...handMade('OHB-right-phrenic-nerve')], bones), 3),
+  };
+  console.log(`hand-made report: ${JSON.stringify(handMadeReport)}`);
 
   // 5. The index: everything the app needs before it loads any geometry.
   const index = {
@@ -558,7 +712,9 @@ async function main() {
     sources: SOURCES,
     units: 'metres; x to the body\'s left, y up, z to the front; the floor is y = 0',
     layers: layerInfo,
-    groups: Object.fromEntries(Object.entries(GROUPS).map(([id, g]) => [id, { layer: g.layer, name: g.name, color: g.color }])),
+    groups: Object.fromEntries(
+      Object.entries(GROUPS).map(([id, g]) => [id, { layer: g.layer, name: g.name, color: g.color, ...(g.hiddenAtFirst ? { hiddenAtFirst: true } : {}) }]),
+    ),
     parts: parts.map((p) => ({
       id: p.id,
       name: p.name,
@@ -573,7 +729,8 @@ async function main() {
       triangles: p.triangles,
     })),
     sets,
-    reports: { zAnatomyFit: fitReport, ear: earReport },
+    aliases,
+    reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(
     join(outDir, 'LICENSE.md'),
@@ -591,6 +748,14 @@ async function main() {
   const body = JSON.stringify(index);
   const revision = createHash('sha256').update(body).digest('hex').slice(0, 12);
   writeFileSync(join(outDir, 'index.json'), JSON.stringify({ revision, ...index }) + '\n');
+  // A layer file of an earlier build that this one did not write is stale.
+  const written = new Set(layerInfo.flatMap((layer) => layer.files.map((f) => f.file)));
+  for (const sourceId of Object.keys(SOURCES)) {
+    if (!existsSync(join(outDir, sourceId))) continue;
+    for (const file of readdirSync(join(outDir, sourceId))) {
+      if (file.endsWith('.glb') && !written.has(`${sourceId}/${file}`)) rmSync(join(outDir, sourceId, file));
+    }
+  }
   console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${revision}`);
 }
 

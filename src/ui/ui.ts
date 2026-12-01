@@ -418,7 +418,14 @@ export class Ui {
           onclick: () => this.choose(hit),
         },
         h('span', { class: 'swatch', style: `background:${group.color}` }),
-        h('span', { class: 'hit-name' }, displayName(this.catalog.nameOf(selection))),
+        // Found under another name: say which, and what it is in this model.
+        h(
+          'span',
+          { class: 'hit-name' },
+          hit.alias
+            ? `${displayName(hit.alias.name)}: ${hit.alias.inside ? 'part of' : 'here called'} ${this.catalog.nameOf(selection)}`
+            : displayName(this.catalog.nameOf(selection)),
+        ),
         h('span', { class: 'hit-note' }, note),
       );
     });

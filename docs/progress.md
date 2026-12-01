@@ -1,7 +1,11 @@
-Version 0.2.0 is live at https://edwardansberg.github.io/open-human-body/: the accepted second goal, the complete body, was merged and released on 2026-12-01, checked on the public address and marked with the receipt `live-2026-12-01.2`. The site now shows the lungs, the nerves of the trunk and the limbs, the spinal cord and a hand-made ear, and names all three sources with their licences. Nobody with anatomical training has looked at the new parts; other browsers, a phone and a weak computer are still untried. This session's work ends here, as the owner session asked; the next goal, Movement, is for a fresh session, and the work record tells it what it needs.
+The second pass of the complete body is closed: you accepted commit `ce4f33a` after the human's look, and the record of the goal is archived. The checks passed on Linux, Windows and macOS on that commit; nobody with anatomical training has looked at the result. The release plan is version 0.3.0 on the public site, on your word of 2026-12-01. Nothing needs your decision now.
 
-One decision is open, for the owner session: the word to merge pull request 4. It is a documents-only change written after this release, as the release playbook asks: the release runbook records both releases, the field notes are complete for this session, and this briefing is saved. It needs no acceptance. Until it is merged, the main version still carries the closing briefing of the second goal.
+What the closeout wrote down:
 
-For the human, nothing to decide. The field notes on the framework, 44 of them with a summary at the top, are in `docs/field-notes.md`.
+- The gaps of the model are an accepted, postponed problem: debt register, TD-001, with the audit as their list and the human's words as the reason. Your notes that did not block are TD-002.
+- The human's decision on Terminologia Anatomica: the list stays as it is, with the source named.
+- The roadmap: Movement is the current goal, with the human's words. After it I propose this order: predefined movements such as walking and running; the body's processes (breathing, the heart, metabolism); the handbook for agents. You confirm the order with the human when movement is handed over.
 
-Source: [work record](/docs/progress-agent.md), closed-2.
+Next from me: the plan for Movement, handed to you before I build, as you asked.
+
+Source: [work record](/docs/progress-agent.md), closed-3; [archive](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md).

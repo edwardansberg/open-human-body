@@ -1,37 +1,20 @@
-# Project work record
+# No active workstream
 
-State revision: closed-2
-Status: No active workstream
-Current gate: None
-Next action: A fresh agent session, started by the owner session: plan roadmap goal 3, "Movement". The owner session confirmed it as the next goal on 2026-12-01.
+State revision: closed-3
+Status: Completed
+Next action: Agent: plan the next goal, Movement, and hand the plan to the owner session before building.
 
-## Last outcome
+Last outcome: the second pass of the complete body. An audit of the model against all of Z-Anatomy and against the standard list; 1,331 parts from Z-Anatomy, among them the muscles of the face and all twelve cranial nerves; 32 parts drawn by hand; a search that finds a structure under its other names. Accepted candidate `ce4f33ae02866de5f1f353a0ab127c5407127004`, accepted by the owner session on 2026-12-01 after the human's look. Archive: [workstream](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md), [verification](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/verification.md).
 
-The complete body, roadmap goal 2: lobes of the lungs, 200 nerves and ganglia and the spinal cord from Z-Anatomy, fitted to the body; a hand-made middle and inner ear, marked as schematic; every source with its own files, licence and credit. Accepted candidate `80234f3375443736b0f1b47f2493b30e18b4038e`, accepted by the owner session on 2026-12-01. Record, evidence and release plan: [archive](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body/workstream.md).
+Release plan of that outcome: the public site, version 0.3.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-01. Release receipts: annotated `live-*` tags; ask Git what is live.
 
-Before it: the explorable body, goal 1, [archive](/docs/workstreams/archive/2026/2026-12-01-feat-explorable-body-viewer/workstream.md).
+## For the next goal
 
-## Scope and authority
+The owner session's request of 2026-12-01, with the human's words in it, defines Movement:
 
-No workstream is active. The [standing agreement](/docs/context.md#standing-working-agreement) holds: the session that starts the agent's session is the owner and accepts results; the agent is the builder; the human kept six kinds of decision.
+- The human: "movement should clearly visualize working and disabled muscles and ligaments. users should be able to move manually body parts and see how muscles work. i think movement should be enabled by toggle as another mode, so that the free fly mode remained usable."
+- The owner session: the plan is a review point, handed over before building. It must say which joints and movements are in, how parts follow a moving bone, where the table of muscles and ligaments for each movement comes from, and how a person without training reads the display. It must name an outside reference for which muscles work and which ligaments tighten; a new download needs the human's word. Movements, limits and roles belong in documented data files that another agent can extend. Typical and measured must be told apart. The owner session accepts with its own sample of movements, written before it reads the table.
 
-## For the session that takes the next goal
+What the model gives to build on: every part is one mesh with a name, a side, a group and a box; no part has a skeleton or weights; bones, muscles, vessels and nerves of a limb are separate meshes that do not know of one another. `docs/dev/architecture.md` and `docs/dev/data-pipeline.md` describe app and data.
 
-Read [AGENTS.md](/AGENTS.md), [context](/docs/context.md) and the [roadmap](/docs/roadmap.md) first; then [architecture](/docs/dev/architecture.md). What the last session learned and a new one cannot see in the code:
-
-- State that Git and the host hold, ask them: `git tag --list "live-*" --sort=-creatordate` for what is released, `gh pr list` for open pull requests. After a release the agent writes a documents-only change on a branch of its own ([release playbook](/docs/framework/release.md), step 3); one may be open and wait for the owner session's word to merge.
-- This project is a field test of the framework. Go on with the [field notes](/docs/field-notes.md): a new dated section for each session.
-- The local Git identity of this clone is set on purpose ([context](/docs/context.md#build-verification-and-release)); a new clone needs it again.
-- Rebuilding the data needs the downloads and Blender in `.cache/`, which Git ignores ([data sources](/docs/data-sources.md), [data pipeline](/docs/dev/data-pipeline.md)). Running and changing the app does not.
-- The agent's browser draws a small picture, and a hidden pane draws few frames. Use the [scripting API](/docs/dev/scripting-api.md) and `whenLoaded()`; measure what a user would see, do not judge fine shape by eye.
-- Have the result reviewed by a sub-agent before the handover. Both reviews so far found real defects that the builder's own checks had missed.
-
-Proposals for "Movement", not decisions:
-
-- Parts are separate meshes with stable ids, and `BodyModel` owns how they look; a pose can be a matrix per part. Bones would move rigidly at joints described as data (pivot, axis, limits, the parts that follow); muscles, vessels, nerves and skin need to follow the bones they lie along, for which the landmark idea of `tools/data/zanatomy/fit.mjs` is a starting point.
-- "Which muscles work and which are stretched" is knowledge, not geometry: a table per joint movement, with a source for each entry, or a measure of each muscle's length between its ends. Say in the app which it is.
-- BodyParts3D splits some muscles into heads and has no tendons for most; check what a joint needs before promising it.
-
-Not checked so far, open as proposals: Firefox, Safari, a weak laptop, a phone with touch, a screen reader; anatomy by a trained person.
-
-[Debt](/docs/techdebt.md). The [briefing](/docs/progress.md) derives from closed-2.
+Open postponed problems: [debt register](/docs/techdebt.md).

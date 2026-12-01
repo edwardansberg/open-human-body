@@ -39,6 +39,8 @@ export interface GroupInfo {
   name: string;
   /** sRGB hex colour, for example "#e8dcc0". */
   color: string;
+  /** True for a group that covers what lies under it: shown only when switched on or when one of its parts is selected. */
+  hiddenAtFirst?: boolean;
 }
 
 /** One selectable piece of the body: one mesh. */
@@ -65,6 +67,15 @@ export interface PartInfo {
 }
 
 /** A named collection of parts, for example "femur" or "muscle of forearm". */
+/** Another name of a part or set, or the name of a structure that is drawn inside a part. */
+export interface AliasInfo {
+  name: string;
+  /** The id of the part or set. */
+  id: string;
+  /** True: the structure is a stretch of that part, with no border of its own. */
+  inside?: boolean;
+}
+
 export interface SetInfo {
   id: string;
   name: string;
@@ -83,8 +94,17 @@ export interface ModelIndex {
   groups: Record<string, GroupInfo>;
   parts: PartInfo[];
   sets: SetInfo[];
+  /** Other names under which the search finds a part or a set. */
+  aliases: AliasInfo[];
   /** Measurements the build made of its own result, for tests and for readers. */
-  reports: { zAnatomyFit: Record<string, number | string[]>; ear: Record<string, number> };
+  reports: {
+    zAnatomyFit: Record<string, number | string[]>;
+    ear: Record<string, number>;
+    /** Measurements of the hand-made parts of the trunk. */
+    handMade: Record<string, number>;
+    /** Parts from Z-Anatomy that lie mostly inside one BodyParts3D part of the same kind: perhaps the same structure. */
+    takenTwice: { id: string; name: string; inside: number; of: string }[];
+  };
 }
 
 /** What the user has selected: one part or one set. */

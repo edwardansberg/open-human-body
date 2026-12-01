@@ -1,17 +1,19 @@
 # Product Roadmap
 
-Status: Confirmed by the owner session, 2026-12-01
-Authority: Direction, not implementation or release authorization. The human described the product and appointed the starting session as the project's owner ([agreement](context.md#standing-working-agreement)). The agent proposed the goals; the owner session confirmed them and their order on 2026-12-01, inserted goal 2 then and goal 6 at the acceptance of goal 2.
+Status: Confirmed by the owner session, 2026-12-01; goals 5 to 7 proposed by the agent
+Authority: Direction, not implementation or release authorization. The human described the product and appointed the starting session as the project's owner ([agreement](context.md#standing-working-agreement)). The owner session confirmed goals and order on 2026-12-01. On the same day the human looked at the second pass, chose movement as the next goal and named the animation of the body's processes for the time after it.
 
 ## Current
 
-3. Movement: a user moves body parts at the joints and sees which muscles work and which are stretched. Exit evidence: moving a joint in the app moves the limb and marks the two muscle groups.
+4. Movement: a mode of its own behind a toggle, beside the fly mode. The user moves body parts by hand at the joints and sees clearly which muscles and ligaments work and which do not: which get tension and which relax. Exit evidence: in the app, moving a joint moves the limb and marks its muscles and ligaments by their role; the roles come from a named outside reference; movements, limits and roles are data files that a document describes. The human's words, 2026-12-01: "movement should clearly visualize working and disabled muscles and ligaments. users should be able to move manually body parts and see how muscles work. i think movement should be enabled by toggle as another mode, so that the free fly mode remained usable."
 
 ## Next
 
-4. Animations: walking and running play on the model and show the active muscles through the cycle. Exit evidence: both play in the app; an animation is one data file described by a document.
-5. Agent handbook: an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new animation by following the documents.
-6. The structures still missing: the coverings of the brain and the spinal cord, the lymph vessels and nodes, and the organs of a female body. From open data where it exists; by hand, marked as schematic, where it does not. Exit evidence: these structures are in the app, searchable and selectable, each with its source. To be done before version 1.0.
+The order of 5 to 7 is the agent's proposal; the owner session confirms it with the human when movement is handed over.
+
+5. Predefined movements: walking and running play on the model and show the active muscles through the cycle. From the human's first request. Exit evidence: both play in the app; an animation is one data file described by a document.
+6. The body's processes, animated: breathing, the work of the heart, metabolism. The human, 2026-12-01: "after movement we can schedule implementation of metabolic, breathing, and heart work processes animation." Exit evidence: each process plays in the app and names the parts that take part.
+7. Agent handbook: an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new movement or animation by following the documents.
 
 ## Later
 
@@ -19,10 +21,11 @@ Version 1.0, on the human's word.
 
 ## Deferred
 
-No commitments recorded.
+The gaps of the model, the organs of a female body among them: accepted and postponed by the human on 2026-12-01; [debt register](techdebt.md), TD-001. The audit is their list.
 
 ## Recently Completed or Parked
 
+3. Complete body, second pass: an audit against all of Z-Anatomy and a standard list; from Z-Anatomy what the model lacked, among it the muscles of the face and the nerves of the head; by hand what no open source has; a search under other names. Completed 2026-12-01: [archive](workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md).
 2. Complete body: lungs, nerves and spinal cord from open data, a hand-made middle and inner ear, every source with its own licence and credit. Completed 2026-12-01: [archive](workstreams/archive/2026/2026-12-01-feat-complete-body/workstream.md).
 1. Explorable body: the whole body from open data in the browser, with layers, search, selection and a camera that flies anywhere. Completed 2026-12-01: [archive](workstreams/archive/2026/2026-12-01-feat-explorable-body-viewer/workstream.md).
 
