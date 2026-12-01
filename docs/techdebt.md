@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Initialized 2026-11-30
+Status: Two items, 2026-12-01
 
-Last substantive update: 2026-11-30, initialized; no items
+Last substantive update: 2026-12-01, TD-001 and TD-002 added at the close of the second pass of the complete body
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -10,8 +10,29 @@ Contract: [Document Contracts](framework/documents.md#techdebtmd)
 
 ## Active Debt
 
-No accepted deferred items yet.
+### TD-001: The model is not complete
 
+State: Deferred
+Area: model data
+Date: 2026-12-01
+Problem and impact: the model lacks structures of the body. The audit counts them against Terminologia Anatomica: at model `e731ab26d628`, 1,407 of 2,975 structures, about 440 of them named branches of nerves and vessels; besides these, everything of a female body, the inside of the kidney and the finer parts of the brain. A user who looks for one of them finds nothing, or finds the part that holds it.
+Accepted remedy: none now. The list is the audit, [docs/audit](audit/README.md), regenerated with every change of the data; the README states the lack with the audit's numbers, and both must be true at every release.
+Reason for postponement: the human, 2026-12-01: "it is enough to keep those small missing pieces noted and their lack communicated"; movement comes first. No third pass by hand now (owner session, 2026-12-01).
+Revisit trigger: a new open source of data; a user who needs a missing structure; before version 1.0.
+Evidence: `docs/audit/standard-list.md`; `tools/data/other-names.json`, section `notDrawn`; [archive](workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md).
+Dependencies and cautions: for about a dozen structures the reason given is only "neither source has it", which says why it was not taken and not why it was not drawn (owner session). The organs of a female body need a second variant of the model. Drawing by hand without a source to follow is a guess; say so on the part.
+
+### TD-002: Doubts about single parts and pairs
+
+State: Deferred
+Area: model data, audit
+Date: 2026-12-01
+Problem and impact: the owner session's notes from its acceptance check, none of which blocked. (1) The inferior papillary muscle of the left ventricle, taken from Z-Anatomy, lies 49 % on the lateral papillary muscle from BodyParts3D and may be the same muscle; `other-names.json` calls the superior one "lateral". (2) Three reviewed pairs are doubted: right superior lobar bronchus = right main bronchus proper; parieto-occipital artery = medial occipital artery; uvula of palate = uvular muscle. (3) The hand-made patellar ligament widens toward the tibia; a real one narrows. (4) The audit prints "Left atrium, left", the side twice.
+Accepted remedy: look at each when the data is next worked on; change the pair, the part or the print.
+Reason for postponement: none changes what a user sees much, and movement comes first (owner session, 2026-12-01).
+Revisit trigger: the next change to `tools/audit/` or `tools/data/`.
+Evidence: the owner session's message of 2026-12-01, quoted in the [archive](workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md); `tools/audit/same-as.json`; `docs/audit/same-place.md`.
+Dependencies and cautions: nobody with anatomical training has read the pairs.
 
 ## Resolved or Closed Debt
 

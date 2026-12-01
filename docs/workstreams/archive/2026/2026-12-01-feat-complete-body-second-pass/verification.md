@@ -1,6 +1,6 @@
 # Verification: feat-complete-body-second-pass
 
-Results for the second pass of the complete body, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/progress-agent.md) carries the summary. Environment "agent browser": the browser pane of the agent's tool on the development machine (Windows 11, Chromium, a strong graphics card), app served by the development server.
+Results for the second pass of the complete body, each as Check, Basis, Scope, Result and Limitations. The [work record](workstream.md) carries the summary. Environment "agent browser": the browser pane of the agent's tool on the development machine (Windows 11, Chromium, a strong graphics card), app served by the development server.
 
 ## The audit
 
@@ -60,5 +60,5 @@ Limitations: one machine; a weak one was not tried.
 
 Check: type check, tests, production build, serving check.
 Basis: `npm run check`, `npm run smoke`; GitHub-hosted runners `ubuntu-latest`, `windows-latest`, `macos-latest`.
-Scope: see the work record for the handover commit.
-Result: see the work record.
+Scope: `ce4f33a`, development machine and run 46727195194.
+Result: Passed on all four. The macOS job was cancelled by the host once and passed when run again.
