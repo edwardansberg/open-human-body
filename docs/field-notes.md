@@ -489,3 +489,44 @@ Note 45 asked for an outside yardstick. This goal has two: all of Z-Anatomy and 
 - `AGENTS.md`, "Records never state what Git tracks": the audit documents state the model's revision hash on purpose, so that a test can tell a stale audit. That is a fact of the content, not host status; the rule's wording does not make the difference clear.
 - `documents.md`, the 6,000 bytes: `docs/context.md` is at 5,992. Each new durable fact now costs the removal of another.
 - The task list of the app and the plan's packages in the record are two lists of the same work. The framework knows only its own.
+
+## 2026-12-01, two reviews of the second pass
+
+Framework files used: `AGENTS.md`, `checkpoint.md`.
+
+What happened: before the handover the owner session reviewed the branch on its own, with its own list of 641 structures, and a sub-agent reviewed it for the builder. Both found that the audit counted as present what the model lacks. The builder closed their findings and handed over.
+
+### 53. A review by the one who will accept, before the handover
+
+File: `close.md`; `collaboration.md`.
+Kind: Worked; the framework does not have it.
+
+The owner session did not wait for "Ready for user validation". It read the pairs and tried its own sample while the builder was still working, and sent six points. That saved a round: a handover that would have been refused. The framework knows review by a sub-agent during the build and acceptance after it. An early look by the acceptor, with no decision attached, sits between the two and has no name. It should have one, and a rule: findings, not acceptance; the builder may answer a point with a reason instead of a change.
+
+### 54. The reviewer's ground moved
+
+File: `collaboration.md`; `build.md`.
+Kind: Slowed down.
+
+The sub-agent reviewed the working directory while the builder went on committing in it. Its report says so and names the commit it means. Half of its findings were closed by the time it reported; it could not know. A review needs a fixed thing to look at: a commit, in a copy of its own. The playbook could say: give a reviewer a revision, not a directory.
+
+### 55. Thirty findings and a record of 6,000 bytes
+
+File: `documents.md`; `build.md`.
+Kind: Open question.
+
+The two reviews came to more than thirty findings with evidence. The work record cannot hold them; it holds nine lines that point at them. The findings themselves lived in the session's context and in a scratch folder outside the repository. A compaction or a new session would have had the nine lines only. The verification file is for results, not for open findings. A place is missing: a file beside the verification, for findings that are open, struck out as they close.
+
+### 56. Two reviewers, one question, two answers
+
+File: `authority.md`.
+Kind: Worked.
+
+Z-Anatomy has the nerve of hearing as a curve among its cranial nerves and does not say whether it comes from the ear model that allows no commercial use. The owner session said: draw it by hand. The sub-agent said: the refusal has no evidence, take it. The rule "another agent's report is not authority" settled it without a message: the builder followed the owner and wrote the other view into the handover.
+
+### 57. The count that grew when the work got better
+
+File: `checkpoint.md`; `evidence.md`.
+Kind: Open question.
+
+The README said 785 structures were missing. After the reviews it says 1,407. The model gained parts in between; the list was read more strictly and now counts named branches. A reader who compares the two briefings sees the project falling back. The briefing has to say that the yardstick changed, and the framework has no place that asks for it: a figure in a briefing should name what it is measured against, and say when that changed.

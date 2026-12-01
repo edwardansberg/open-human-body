@@ -11,7 +11,7 @@ Result: Passed. Z-Anatomy: 3,218 objects with a shape; 1,378 in the model before
 Limitations: the audit is made by rules and by pairs that two readers without anatomical training judged.
 
 Check: no pair made by shape joins two structures.
-Basis: every pair that the first rule had made by shape (209) was read by the owner session and by the agent; 17 structures were found to be counted as present and absent; they are taken now. A match by shape now needs names that agree in type, in every word of place and kind and in the words for the structure; 108 other pairs are in `tools/audit/same-as.json`.
+Basis: every pair that the first rule had made by shape (209) was read by the owner session and by the agent; 17 structures were found to be counted as present and absent; they are taken now. A match by shape now needs names that agree in type, in every word of place and kind and in the words for the structure; 106 pairs are in `tools/audit/same-as.json`.
 Scope: `84dc004` to `7d0ab16`.
 Result: Passed for the pairs read. The remaining matches by shape and by cut are in the system documents under "In the model before", each with its basis.
 Limitations: a reader with anatomical training has not seen the list.
@@ -43,7 +43,7 @@ Result: Failed; not taken, with the reason in the audit.
 ## The app
 
 Check: search by other names.
-Basis: tests and agent browser: "caecum" gives "Caecum: part of ascending colon"; "ductus deferens", "frontal sinus", "infraorbital nerve", "patellar ligament", "pharynx", "coracoacromial", "deep femoral artery", "masseter muscle" all find their part. 837 other names in the index.
+Basis: tests and agent browser: "caecum" gives "Caecum: part of ascending colon"; "ductus deferens", "frontal sinus", "infraorbital nerve", "patellar ligament", "pharynx", "coracoacromial", "deep femoral artery", "masseter muscle" all find their part. 836 other names in the index.
 Scope: `7d0ab16`, agent browser; tests at the handover commit.
 Result: Passed.
 
