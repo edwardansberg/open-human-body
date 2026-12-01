@@ -6,7 +6,7 @@ describe('url state', () => {
     const state: UrlState = {
       layers: ['skeleton', 'organs'],
       opacity: { skin: 0.3 },
-      select: 'FMA24474',
+      select: 'OHB-left-cochlea',
       view: { position: [0.1, 1.5, 0.4], target: [0, 1.5, 0.1] },
       mode: 'fly',
       ghost: true,

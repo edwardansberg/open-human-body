@@ -6,7 +6,7 @@ A place is an entry in the "Places" list: a named camera position, optionally wi
 
 1. Start the app: `npm run dev`, and open the printed address.
 2. Decide which kind of place it is.
-   - It frames a part or a set from outside. Find the id with the search field (the panel shows "FMA id"), then run in the browser console:
+   - It frames a part or a set from outside. Find the id with the search field (the panel shows "Id"), then run in the browser console:
      ```js
      JSON.stringify(ohb.boundsOf('FMA7088'));
      ```

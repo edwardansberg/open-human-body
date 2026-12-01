@@ -79,9 +79,7 @@
 
       <footer class="status">
         <span id="status-text" role="status"></span>
-        <span class="credit">
-          Model data: <a id="credit-link" href="#" target="_blank" rel="noopener">BodyParts3D</a>, © DBCLS, CC BY 4.0
-        </span>
+        <span class="credit" id="credit"></span>
       </footer>
     </div>
 
@@ -123,10 +121,12 @@
           >github.com/edwardansberg/open-human-body</a
         >.
       </p>
-      <p id="about-data"></p>
+      <p>The body model comes from these sources:</p>
+      <ul id="about-data"></ul>
       <p>
         This is an educational model of one adult male body. It is not a medical device and is no basis for diagnosis
-        or treatment. Some structures are missing from the source data; the README lists them.
+        or treatment. Parts marked as schematic are drawn by hand and show a typical shape, not this body. Some
+        structures are still missing; the README lists them.
       </p>
       <form method="dialog"><button type="submit" autofocus>Close</button></form>
     </dialog>

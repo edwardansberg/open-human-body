@@ -3,7 +3,7 @@
 import { SearchIndex, type SearchHit } from './search';
 import type { LayerInfo, ModelIndex, PartInfo, Selection, SetInfo, Vec3 } from './types';
 
-export const SUPPORTED_FORMAT = 1;
+export const SUPPORTED_FORMAT = 2;
 
 export interface Bounds {
   min: Vec3;

@@ -9,45 +9,64 @@ import { MeshoptDecoder } from 'meshoptimizer';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { PLACES } from '../src/content/places';
 import { Catalog } from '../src/model/catalog';
-import type { ModelIndex } from '../src/model/types';
+import type { ModelIndex, PartInfo } from '../src/model/types';
 
 const dataDir = join(__dirname, '..', 'public', 'data');
 const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as ModelIndex;
 const catalog = new Catalog(index);
+const part = (name: string): PartInfo | undefined => index.parts.find((p) => p.name === name);
 
 describe('index.json', () => {
   it('has the six layers in order', () => {
     expect(index.layers.map((l) => l.id)).toEqual(['skeleton', 'muscles', 'nervous', 'vessels', 'organs', 'skin']);
   });
 
-  it('names its source and licence', () => {
-    expect(index.source.name).toBe('BodyParts3D');
-    expect(index.source.licence).toBe('CC BY 4.0');
-    expect(index.source.attribution).toContain('The Database Center for Life Science');
+  it('names every source with its licence and credit', () => {
+    expect(index.sources.bodyparts3d?.name).toBe('BodyParts3D');
+    expect(index.sources.bodyparts3d?.licence).toBe('CC BY 4.0');
+    expect(index.sources.bodyparts3d?.attribution).toContain('The Database Center for Life Science');
+    expect(index.sources.schematic?.licence).toBe('MIT');
+    for (const source of Object.values(index.sources)) {
+      for (const field of ['name', 'url', 'licence', 'licenceUrl', 'attribution', 'note'] as const) {
+        expect(source[field].length, `${source.name}: ${field}`).toBeGreaterThan(0);
+      }
+    }
   });
 
-  it('has unique part ids, known layers and groups, and sane bounds', () => {
+  it('has unique part ids, known layers, groups and sources, and sane bounds', () => {
     const ids = new Set<string>();
     const layers = new Set(index.layers.map((l) => l.id));
-    for (const part of index.parts) {
-      expect(ids.has(part.id), part.id).toBe(false);
-      ids.add(part.id);
-      expect(part.id).toMatch(/^FMA\d+$/);
-      expect(layers.has(part.layer), part.name).toBe(true);
-      expect(index.groups[part.group]?.layer, part.name).toBe(part.layer);
-      expect(part.triangles).toBeGreaterThan(0);
+    for (const p of index.parts) {
+      expect(ids.has(p.id), p.id).toBe(false);
+      ids.add(p.id);
+      expect(p.id).toMatch(/^(FMA\d+|OHB-[a-z-]+)$/);
+      expect(layers.has(p.layer), p.name).toBe(true);
+      expect(index.groups[p.group]?.layer, p.name).toBe(p.layer);
+      expect(index.sources[p.source], p.name).toBeDefined();
+      expect(p.triangles).toBeGreaterThan(0);
       for (let k = 0; k < 3; k++) {
-        expect(part.min[k]!).toBeLessThanOrEqual(part.max[k]!);
-        expect(part.min[k]!).toBeGreaterThan(-0.5);
-        expect(part.max[k]!).toBeLessThan(2);
+        expect(p.min[k]!).toBeLessThanOrEqual(p.max[k]!);
+        expect(p.min[k]!).toBeGreaterThan(-0.5);
+        expect(p.max[k]!).toBeLessThan(2);
       }
     }
     expect(index.parts.length).toBeGreaterThan(1500);
   });
 
-  it('counts parts per layer correctly', () => {
+  it('marks hand-made parts, and only those, as schematic', () => {
+    for (const p of index.parts) {
+      expect(Boolean(p.schematic), p.name).toBe(p.source === 'schematic');
+      expect(p.id.startsWith('OHB-'), p.name).toBe(p.source === 'schematic');
+    }
+  });
+
+  it('counts parts per layer and per file correctly', () => {
     for (const layer of index.layers) {
       expect(index.parts.filter((p) => p.layer === layer.id).length, layer.id).toBe(layer.parts);
+      for (const file of layer.files) {
+        expect(file.file.startsWith(`${file.source}/`), file.file).toBe(true);
+        expect(index.parts.filter((p) => p.layer === layer.id && p.source === file.source).length, file.file).toBe(file.parts);
+      }
     }
   });
 
@@ -55,17 +74,12 @@ describe('index.json', () => {
     const body = catalog.bodyBounds();
     expect(body.min[1]).toBeCloseTo(0, 2);
     expect(body.max[1]).toBeGreaterThan(1.6);
-    const centerX = (name: string) => {
-      const part = index.parts.find((p) => p.name === name)!;
-      return (part.min[0] + part.max[0]) / 2;
-    };
+    const centerX = (name: string) => (part(name)!.min[0] + part(name)!.max[0]) / 2;
     expect(centerX('left femur')).toBeGreaterThan(0);
     expect(centerX('right femur')).toBeLessThan(0);
     expect(centerX('spleen')).toBeGreaterThan(0);
     // The toes point to the front: +z.
-    const toe = index.parts.find((p) => p.name === 'distal phalanx of left big toe')!;
-    const heel = index.parts.find((p) => p.name === 'left calcaneus')!;
-    expect(toe.max[2]).toBeGreaterThan(heel.max[2]);
+    expect(part('distal phalanx of left big toe')!.max[2]).toBeGreaterThan(part('left calcaneus')!.max[2]);
   });
 
   it('has valid sets that are not parts', () => {
@@ -78,18 +92,17 @@ describe('index.json', () => {
   });
 
   it('contains what the product promises', () => {
-    const layerOf = (name: string) => index.parts.find((p) => p.name === name)?.layer;
-    expect(layerOf('left femur')).toBe('skeleton');
-    expect(layerOf('right biceps brachii')).toBeUndefined(); // the source splits it into heads
-    expect(layerOf('long head of right biceps brachii')).toBe('muscles');
-    expect(layerOf('right optic nerve')).toBe('nervous');
-    expect(layerOf('abdominal aorta')).toBe('vessels');
-    expect(layerOf('stomach')).toBe('organs');
-    expect(layerOf('skin')).toBe('skin');
+    expect(part('left femur')?.layer).toBe('skeleton');
+    expect(part('right biceps brachii')).toBeUndefined(); // the source splits it into heads
+    expect(part('long head of right biceps brachii')?.layer).toBe('muscles');
+    expect(part('right optic nerve')?.layer).toBe('nervous');
+    expect(part('abdominal aorta')?.layer).toBe('vessels');
+    expect(part('stomach')?.layer).toBe('organs');
+    expect(part('skin')?.layer).toBe('skin');
     // For the flights into the nose and the ear.
-    expect(layerOf('right inferior nasal concha')).toBe('skeleton');
-    expect(layerOf('left temporal bone')).toBe('skeleton');
-    expect(layerOf('external ear')).toBe('skin');
+    expect(part('right inferior nasal concha')?.layer).toBe('skeleton');
+    expect(part('left temporal bone')?.layer).toBe('skeleton');
+    expect(part('external ear')?.layer).toBe('skin');
   });
 
   it('knows every part or set that a place selects', () => {
@@ -108,6 +121,69 @@ describe('index.json', () => {
   });
 });
 
+describe('the hand-made ear', () => {
+  const names = [
+    'tympanic membrane (eardrum)',
+    'malleus',
+    'incus',
+    'stapes',
+    'auditory tube',
+    'vestibule of ear',
+    'cochlea',
+    'anterior semicircular canal',
+    'posterior semicircular canal',
+    'lateral semicircular canal',
+  ];
+
+  it('has every part on both sides, as mirror images', () => {
+    for (const name of names) {
+      const left = part(`left ${name}`);
+      const right = part(`right ${name}`);
+      expect(left?.schematic, name).toBe(true);
+      expect(right?.schematic, name).toBe(true);
+      expect(left!.min[0]).toBeGreaterThan(0);
+      expect(right!.max[0]).toBeLessThan(0);
+      expect(right!.min[0]).toBeCloseTo(-left!.max[0], 3);
+      expect(right!.max[1]).toBeCloseTo(left!.max[1], 3);
+    }
+  });
+
+  it('puts the ossicles with the bones and the rest with the organs', () => {
+    for (const name of ['malleus', 'incus', 'stapes']) expect(part(`left ${name}`)?.group).toBe('bone');
+    expect(part('left cochlea')?.group).toBe('ear');
+    expect(index.groups.ear?.layer).toBe('organs');
+  });
+
+  it('lies inside the temporal bone of its side, apart from the tube to the throat', () => {
+    for (const side of ['left', 'right']) {
+      const bone = part(`${side} temporal bone`)!;
+      for (const name of names.filter((n) => n !== 'auditory tube')) {
+        const p = part(`${side} ${name}`)!;
+        for (let k = 0; k < 3; k++) {
+          expect(p.min[k]!, `${side} ${name}`).toBeGreaterThanOrEqual(bone.min[k]! - 0.002);
+          expect(p.max[k]!, `${side} ${name}`).toBeLessThanOrEqual(bone.max[k]! + 0.002);
+        }
+      }
+    }
+  });
+
+  it('keeps its real size: a cochlea is about a centimetre, a stapes a few millimetres', () => {
+    const size = (name: string) => Math.max(...part(name)!.max.map((v, k) => v - part(name)!.min[k]!));
+    expect(size('left cochlea')).toBeGreaterThan(0.006);
+    expect(size('left cochlea')).toBeLessThan(0.012);
+    expect(size('left stapes')).toBeGreaterThan(0.002);
+    expect(size('left stapes')).toBeLessThan(0.005);
+  });
+
+  it('is found by search, as parts and as sets', () => {
+    const found = (text: string) => catalog.search(text).map((hit) => catalog.nameOf({ type: hit.type, index: hit.index }));
+    expect(found('eardrum')).toContain('left tympanic membrane (eardrum)');
+    expect(found('cochlea').slice(0, 2)).toEqual(['left cochlea', 'right cochlea']);
+    expect(found('inner ear')[0]).toBe('inner ear');
+    expect(catalog.partsOf(catalog.find('OHB-left-ear')!)).toHaveLength(10);
+  });
+});
+
 describe('layer files', () => {
   let io: NodeIO;
   beforeAll(async () => {
@@ -117,13 +193,15 @@ describe('layer files', () => {
       .registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
   });
 
-  it.each(index.layers.map((l) => [l.id, l] as const))('%s matches the index', async (_id, layer) => {
-    const bytes = readFileSync(join(dataDir, layer.file));
-    expect(bytes.byteLength).toBe(layer.bytes);
-    expect(createHash('sha256').update(bytes).digest('hex')).toBe(layer.sha256);
+  const files = index.layers.flatMap((layer) => layer.files.map((file) => [file.file, layer.id, file] as const));
+
+  it.each(files)('%s matches the index', async (_name, layerId, file) => {
+    const bytes = readFileSync(join(dataDir, file.file));
+    expect(bytes.byteLength).toBe(file.bytes);
+    expect(createHash('sha256').update(bytes).digest('hex')).toBe(file.sha256);
     const doc = await io.readBinary(new Uint8Array(bytes));
     const nodes = doc.getRoot().listNodes().filter((n) => n.getMesh());
-    const expected = index.parts.filter((p) => p.layer === layer.id);
+    const expected = index.parts.filter((p) => p.layer === layerId && p.source === file.source);
     expect(nodes.map((n) => n.getName()).sort()).toEqual(expected.map((p) => p.id).sort());
     let triangles = 0;
     for (const node of nodes) {
@@ -131,6 +209,6 @@ describe('layer files', () => {
       expect(primitive.getAttribute('NORMAL'), node.getName()).not.toBeNull();
       triangles += primitive.getIndices()!.getCount() / 3;
     }
-    expect(triangles).toBe(layer.triangles);
+    expect(triangles).toBe(file.triangles);
   });
 });

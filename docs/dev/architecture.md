@@ -43,12 +43,13 @@ docs/dev/                these documents
 
 ## The model data
 
-`public/data/index.json` lists layers, groups, parts and sets. One `.glb` file per layer holds the meshes; a mesh node's name is the part's id. Details and the build: [data-pipeline.md](data-pipeline.md).
+`public/data/index.json` lists sources, layers, groups, parts and sets. Each source of data has a directory of its own with one `.glb` file per layer, so a layer can consist of several files; a mesh node's name is the part's id. Details and the build: [data-pipeline.md](data-pipeline.md).
 
-- Part: one selectable mesh, for example "left femur". Its id is its id in the Foundational Model of Anatomy, for example `FMA24475`.
+- Part: one selectable mesh, for example "left femur". Its id is its id in the Foundational Model of Anatomy, for example `FMA24475`; a hand-made part has an id that starts with `OHB-`. Each part names its source, and a hand-made one is marked schematic.
+- Source: where data comes from, with its licence and credit, for example BodyParts3D. The app lists all sources in the About dialog and the status line.
 - Set: a named collection of parts, for example "femur" (both), "muscle of forearm", "heart".
 - Group: a tissue class inside a layer with one colour, for example "Arteries".
-- Layer: skeleton, muscles, nervous, vessels, organs, skin. A layer is one file and loads the first time it is shown.
+- Layer: skeleton, muscles, nervous, vessels, organs, skin. A layer loads all its files the first time it is shown.
 
 Coordinates everywhere: metres; x to the body's left, y up from the floor, z to the front.
 

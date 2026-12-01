@@ -35,6 +35,7 @@ export const GROUPS = {
   urogenital: { layer: 'organs', name: 'Urinary and genital organs', color: '#b0764e' },
   eye: { layer: 'organs', name: 'Eyes', color: '#dfe6ea' },
   gland: { layer: 'organs', name: 'Glands', color: '#c9a25a' },
+  ear: { layer: 'organs', name: 'Ear, middle and inner', color: '#d9b45f' },
   otherOrgan: { layer: 'organs', name: 'Other organs', color: '#b99a8a' },
   skin: { layer: 'skin', name: 'Skin', color: '#e0b79a' },
   hair: { layer: 'skin', name: 'Hair', color: '#3b2a20' },

@@ -9,16 +9,29 @@ export interface SourceInfo {
   licence: string;
   licenceUrl: string;
   attribution: string;
+  /** What this project did to the data, in one sentence. */
+  note: string;
+}
+
+/** One file of a layer: the layer's parts that come from one source. */
+export interface LayerFile {
+  /** Path below the data directory, for example "bodyparts3d/skeleton.glb". */
+  file: string;
+  /** Key into ModelIndex.sources. */
+  source: string;
+  parts: number;
+  triangles: number;
+  bytes: number;
+  sha256: string;
 }
 
 export interface LayerInfo {
   id: string;
   name: string;
-  file: string;
   parts: number;
   triangles: number;
-  bytes: number;
-  sha256: string;
+  /** A layer has one file per source that contributes to it. */
+  files: LayerFile[];
 }
 
 export interface GroupInfo {
@@ -30,11 +43,18 @@ export interface GroupInfo {
 
 /** One selectable piece of the body: one mesh. */
 export interface PartInfo {
-  /** Foundational Model of Anatomy id, for example "FMA24474". */
+  /**
+   * Foundational Model of Anatomy id, for example "FMA24474"; hand-made
+   * parts have ids that start with "OHB-".
+   */
   id: string;
   name: string;
   layer: string;
   group: string;
+  /** Key into ModelIndex.sources. */
+  source: string;
+  /** True for a part drawn by hand: a typical shape, not measured from a body. */
+  schematic?: boolean;
   side?: 'left' | 'right';
   /** The nearest class in the FMA is-a tree, for example "femur". */
   kind?: string;
@@ -55,7 +75,7 @@ export interface SetInfo {
 export interface ModelIndex {
   revision: string;
   formatVersion: number;
-  source: SourceInfo;
+  sources: Record<string, SourceInfo>;
   units: string;
   layers: LayerInfo[];
   groups: Record<string, GroupInfo>;

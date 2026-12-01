@@ -118,7 +118,7 @@ export class BodyModel {
     this.onChange();
   }
 
-  /** Loads a layer file. Safe to call again: retries after an error. */
+  /** Loads a layer's files. Safe to call again: retries after an error. */
   loadLayer(id: string): Promise<void> {
     const state = this.layerState(id);
     if (state.status === 'ready') return Promise.resolve();
@@ -129,57 +129,58 @@ export class BodyModel {
     state.progress = 0;
     state.error = null;
     this.onChange();
-    const url = `${this.dataUrl}${info.file}?v=${this.catalog.index.revision}`;
-    const promise = new Promise<void>((resolve) => {
-      this.loader.load(
-        url,
-        (gltf) => {
-          this.adoptLayer(id, gltf.scene);
-          state.status = 'ready';
-          state.progress = 1;
-          this.loading.delete(id);
-          this.applyVisibility();
+    const totalBytes = info.files.reduce((n, f) => n + f.bytes, 0);
+    const loaded = info.files.map(() => 0);
+    const promise = Promise.all(
+      info.files.map((file, i) =>
+        this.loader.loadAsync(`${this.dataUrl}${file.file}?v=${this.catalog.index.revision}`, (event) => {
+          loaded[i] = Math.min(event.loaded, file.bytes);
+          state.progress = Math.min(0.99, loaded.reduce((n, b) => n + b, 0) / totalBytes);
           this.onChange();
-          resolve();
-        },
-        (event) => {
-          state.progress = Math.min(0.99, event.loaded / (event.total || info.bytes));
-          this.onChange();
-        },
-        (error) => {
-          state.status = 'error';
-          state.error = error instanceof Error ? error.message : 'The layer file could not be loaded.';
-          this.loading.delete(id);
-          this.onChange();
-          resolve();
-        },
-      );
-    });
+        }),
+      ),
+    )
+      .then((gltfs) => {
+        this.adoptLayer(id, gltfs.map((gltf) => gltf.scene));
+        state.status = 'ready';
+        state.progress = 1;
+        this.applyVisibility();
+      })
+      .catch((error: unknown) => {
+        state.status = 'error';
+        state.error = error instanceof Error ? error.message : 'A file of the layer could not be loaded.';
+      })
+      .finally(() => {
+        this.loading.delete(id);
+        this.onChange();
+      });
     this.loading.set(id, promise);
     return promise;
   }
 
-  private adoptLayer(id: string, scene: THREE.Group): void {
+  private adoptLayer(id: string, scenes: THREE.Group[]): void {
     const node = new THREE.Group();
     node.name = `layer:${id}`;
-    const found: THREE.Mesh[] = [];
-    scene.traverse((object) => {
-      if ((object as THREE.Mesh).isMesh) found.push(object as THREE.Mesh);
-    });
-    scene.updateMatrixWorld(true);
-    for (const mesh of found) {
-      const selection = this.catalog.find(mesh.name);
-      if (!selection || selection.type !== 'part') continue;
-      const part = this.catalog.parts[selection.index]!;
-      // Keep the world transform: the files store quantized positions and put
-      // the scale and offset on the node.
-      mesh.matrix.copy(mesh.matrixWorld);
-      mesh.matrixAutoUpdate = false;
-      (mesh.material as THREE.Material).dispose();
-      mesh.material = this.materials.get(part.group)!.base;
-      mesh.userData.partIndex = selection.index;
-      this.meshes[selection.index] = mesh;
-      node.add(mesh);
+    for (const scene of scenes) {
+      const found: THREE.Mesh[] = [];
+      scene.traverse((object) => {
+        if ((object as THREE.Mesh).isMesh) found.push(object as THREE.Mesh);
+      });
+      scene.updateMatrixWorld(true);
+      for (const mesh of found) {
+        const selection = this.catalog.find(mesh.name);
+        if (!selection || selection.type !== 'part') continue;
+        const part = this.catalog.parts[selection.index]!;
+        // Keep the world transform: the files store quantized positions and
+        // put the scale and offset on the node.
+        mesh.matrix.copy(mesh.matrixWorld);
+        mesh.matrixAutoUpdate = false;
+        (mesh.material as THREE.Material).dispose();
+        mesh.material = this.materials.get(part.group)!.base;
+        mesh.userData.partIndex = selection.index;
+        this.meshes[selection.index] = mesh;
+        node.add(mesh);
+      }
     }
     node.updateMatrixWorld(true);
     this.layerNodes.set(id, node);

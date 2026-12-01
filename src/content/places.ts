@@ -25,7 +25,7 @@ export interface PlaceDefinition {
   layers: string[];
   /** Layers that are switched off, because they would block the view. */
   hide?: string[];
-  /** FMA id of a part or set to select, with everything else see-through. */
+  /** Id of a part or set to select, with everything else see-through. */
   select?: string;
   /** The navigation mode to switch to. Inside a cavity, fly mode fits. */
   mode: NavigationMode;
@@ -59,11 +59,12 @@ export const PLACES: PlaceDefinition[] = [
   {
     id: 'ear-inside',
     name: 'Inside the ear',
-    about: 'The bony canal of the left ear; the source has no eardrum or inner ear',
-    view: { position: [0.073, 1.5865, 0.081], target: [0.043, 1.582, 0.0855] },
-    layers: ['skeleton'],
+    about: 'Eardrum, ossicles, cochlea and canals of the left ear; drawn by hand, schematic',
+    fit: { min: [0.029, 1.578, 0.075], max: [0.045, 1.593, 0.092], direction: [1, 0.3, 0.75] },
+    layers: ['skeleton', 'organs'],
     hide: ['skin'],
-    mode: 'fly',
+    select: 'OHB-left-ear',
+    mode: 'orbit',
   },
   {
     id: 'heart',

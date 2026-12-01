@@ -3,8 +3,10 @@
 //   node tools/data/build.mjs            build everything
 //   node tools/data/build.mjs --stats    print counts only, write nothing
 //
-// Input:  .cache/bodyparts3d/ (see tools/data/fetch.mjs)
-// Output: public/data/index.json and one binary glTF file per layer.
+// Input:  .cache/bodyparts3d/ (see tools/data/fetch.mjs) and the hand-made
+//         parts of tools/data/schematic/.
+// Output: public/data/index.json and, for each source, one binary glTF file
+//         per layer in a directory of its own: public/data/<source>/.
 //
 // The steps for each part: read its OBJ files, merge them, convert millimetres
 // (x left, y back, z up) to glTF metres (x left, y up, z front), weld equal
@@ -21,7 +23,8 @@ import { strFromU8, unzipSync } from 'fflate';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
-import { SOURCE } from './source.mjs';
+import { earParts, earSets } from './schematic/ear.mjs';
+import { HAND_MADE, SOURCE } from './source.mjs';
 import { ancestors, deriveParts, readTables } from './tables.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -215,123 +218,161 @@ function hexToLinear(hex) {
   return [channel(0), channel(1), channel(2), 1];
 }
 
+/** What the index says about a source: id -> description. */
+const describe = (source, note) => ({
+  name: source.name,
+  release: source.release,
+  url: source.homepage,
+  licence: source.licence,
+  licenceUrl: source.licenceUrl,
+  attribution: source.attribution,
+  note,
+});
+const SOURCES = {
+  bodyparts3d: describe(SOURCE, 'The meshes were merged into named parts, simplified and given new normals.'),
+  schematic: describe(HAND_MADE, 'Drawn by hand from textbook anatomy; typical shapes, not measured from a body.'),
+};
+
 async function main() {
   await MeshoptSimplifier.ready;
   await MeshoptEncoder.ready;
 
-  // 1. Describe every part.
+  // 1. Describe every part: those of BodyParts3D, then the hand-made ones.
   const parts = [];
   for (const [id, files] of partFiles) {
     const name = tables.names.get(id);
     const chain = [name, ...ancestors(id, tables.isaParent).map((a) => tables.names.get(a))];
     const { group, layer } = classify(chain);
-    parts.push({ id, name, files, group, layer, side: sideOf(name), kind: chain[1] ?? null });
+    parts.push({ id, name, files, group, layer, side: sideOf(name), kind: chain[1] ?? null, source: 'bodyparts3d' });
+  }
+  const handMadeSets = earSets();
+  for (const part of earParts()) parts.push({ ...part, files: [], source: 'schematic', schematic: true });
+  const seen = new Set();
+  for (const part of parts) {
+    if (seen.has(part.id)) fail(`two parts share the id ${part.id}`);
+    seen.add(part.id);
+    if (GROUPS[part.group]?.layer !== part.layer) fail(`${part.id}: group ${part.group} is not in layer ${part.layer}`);
   }
   const layerOrder = new Map(LAYERS.map((l, i) => [l.id, i]));
   parts.sort(
     (a, b) => layerOrder.get(a.layer) - layerOrder.get(b.layer) || a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1),
   );
 
-  // 2. Convert the meshes, layer by layer.
+  // 2. Convert the meshes: one file per layer and source.
   let sourceTriangles = 0;
   let builtTriangles = 0;
   const layerInfo = [];
   const io = new NodeIO()
     .registerExtensions([EXTMeshoptCompression, KHRMeshQuantization])
     .registerDependencies({ 'meshopt.encoder': MeshoptEncoder });
-  if (!statsOnly) mkdirSync(outDir, { recursive: true });
 
   for (const layer of LAYERS) {
-    const layerParts = parts.filter((p) => p.layer === layer.id);
-    const doc = new Document();
-    doc.getRoot().getAsset().generator = 'open-human-body data:build';
-    doc.getRoot().getAsset().copyright = SOURCE.attribution;
-    const buffer = doc.createBuffer();
-    const scene = doc.createScene(layer.id);
-    const materials = new Map();
-    let layerTriangles = 0;
+    const files = [];
+    for (const sourceId of Object.keys(SOURCES)) {
+      const fileParts = parts.filter((p) => p.layer === layer.id && p.source === sourceId);
+      if (fileParts.length === 0) continue;
+      const doc = new Document();
+      doc.getRoot().getAsset().generator = 'open-human-body data:build';
+      doc.getRoot().getAsset().copyright = SOURCES[sourceId].attribution;
+      const buffer = doc.createBuffer();
+      const scene = doc.createScene(layer.id);
+      const materials = new Map();
+      let fileTriangles = 0;
 
-    for (const part of layerParts) {
-      const merged = mergeAndConvert(readObjFiles(part.files));
-      sourceTriangles += merged.indices.length / 3;
-      const welded = weld(merged.positions, merged.indices);
-      const mesh = simplifyMesh(welded.positions, welded.indices, layer.id);
-      const triangles = mesh.indices.length / 3;
-      if (triangles === 0) fail(`${part.id} ${part.name} has no triangles after conversion`);
-      const { min, max } = extent(mesh.positions);
-      part.min = min.map((v) => round(v));
-      part.max = max.map((v) => round(v));
-      part.triangles = triangles;
-      layerTriangles += triangles;
-      if (statsOnly) continue;
+      for (const part of fileParts) {
+        let mesh;
+        if (part.mesh) {
+          // Hand-made: already in model coordinates and as coarse as it should be.
+          mesh = compact(part.mesh.positions, part.mesh.indices);
+        } else {
+          const merged = mergeAndConvert(readObjFiles(part.files));
+          sourceTriangles += merged.indices.length / 3;
+          const welded = weld(merged.positions, merged.indices);
+          mesh = simplifyMesh(welded.positions, welded.indices, layer.id);
+        }
+        const triangles = mesh.indices.length / 3;
+        if (triangles === 0) fail(`${part.id} ${part.name} has no triangles after conversion`);
+        const { min, max } = extent(mesh.positions);
+        part.min = min.map((v) => round(v));
+        part.max = max.map((v) => round(v));
+        part.triangles = triangles;
+        fileTriangles += triangles;
+        if (statsOnly) continue;
 
-      let material = materials.get(part.group);
-      if (!material) {
-        material = doc
-          .createMaterial(part.group)
-          .setBaseColorFactor(hexToLinear(GROUPS[part.group].color))
-          .setRoughnessFactor(0.7)
-          .setMetallicFactor(0)
-          .setDoubleSided(true);
-        materials.set(part.group, material);
+        let material = materials.get(part.group);
+        if (!material) {
+          material = doc
+            .createMaterial(part.group)
+            .setBaseColorFactor(hexToLinear(GROUPS[part.group].color))
+            .setRoughnessFactor(0.7)
+            .setMetallicFactor(0)
+            .setDoubleSided(true);
+          materials.set(part.group, material);
+        }
+        const vertexCount = mesh.positions.length / 3;
+        const indexArray = vertexCount <= 65535 ? new Uint16Array(mesh.indices) : mesh.indices;
+        const primitive = doc
+          .createPrimitive()
+          .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(mesh.positions).setBuffer(buffer))
+          .setAttribute(
+            'NORMAL',
+            doc.createAccessor().setType('VEC3').setArray(computeNormals(mesh.positions, mesh.indices)).setBuffer(buffer),
+          )
+          .setIndices(doc.createAccessor().setType('SCALAR').setArray(indexArray).setBuffer(buffer))
+          .setMaterial(material);
+        scene.addChild(doc.createNode(part.id).setMesh(doc.createMesh(part.id).addPrimitive(primitive)));
       }
-      const vertexCount = mesh.positions.length / 3;
-      const indexArray = vertexCount <= 65535 ? new Uint16Array(mesh.indices) : mesh.indices;
-      const primitive = doc
-        .createPrimitive()
-        .setAttribute('POSITION', doc.createAccessor().setType('VEC3').setArray(mesh.positions).setBuffer(buffer))
-        .setAttribute(
-          'NORMAL',
-          doc.createAccessor().setType('VEC3').setArray(computeNormals(mesh.positions, mesh.indices)).setBuffer(buffer),
-        )
-        .setIndices(doc.createAccessor().setType('SCALAR').setArray(indexArray).setBuffer(buffer))
-        .setMaterial(material);
-      scene.addChild(doc.createNode(part.id).setMesh(doc.createMesh(part.id).addPrimitive(primitive)));
-    }
 
-    builtTriangles += layerTriangles;
-    const info = { id: layer.id, name: layer.name, file: `${layer.id}.glb`, parts: layerParts.length, triangles: layerTriangles };
-    if (!statsOnly) {
-      await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14, quantizeNormal: 8 }));
-      const glb = await io.writeBinary(doc);
-      writeFileSync(join(outDir, info.file), glb);
-      info.bytes = glb.byteLength;
-      info.sha256 = createHash('sha256').update(glb).digest('hex');
+      builtTriangles += fileTriangles;
+      const info = { file: `${sourceId}/${layer.id}.glb`, source: sourceId, parts: fileParts.length, triangles: fileTriangles };
+      if (!statsOnly) {
+        await doc.transform(meshopt({ encoder: MeshoptEncoder, level: 'medium', quantizePosition: 14, quantizeNormal: 8 }));
+        const glb = await io.writeBinary(doc);
+        mkdirSync(join(outDir, sourceId), { recursive: true });
+        writeFileSync(join(outDir, info.file), glb);
+        info.bytes = glb.byteLength;
+        info.sha256 = createHash('sha256').update(glb).digest('hex');
+      }
+      files.push(info);
+      console.log(
+        `${info.file.padEnd(28)} ${String(info.parts).padStart(5)} parts ${String(info.triangles).padStart(9)} triangles` +
+          (info.bytes ? ` ${(info.bytes / 1e6).toFixed(2)} MB` : ''),
+      );
     }
-    layerInfo.push(info);
-    console.log(
-      `${layer.id.padEnd(9)} ${String(layerParts.length).padStart(5)} parts ${String(layerTriangles).padStart(9)} triangles` +
-        (info.bytes ? ` ${(info.bytes / 1e6).toFixed(2)} MB` : ''),
-    );
+    layerInfo.push({
+      id: layer.id,
+      name: layer.name,
+      parts: files.reduce((n, f) => n + f.parts, 0),
+      triangles: files.reduce((n, f) => n + f.triangles, 0),
+      files,
+    });
   }
-  console.log(`total     ${String(parts.length).padStart(5)} parts ${String(builtTriangles).padStart(9)} triangles (source: ${sourceTriangles})`);
+  console.log(`total ${parts.length} parts, ${builtTriangles} triangles (BodyParts3D source: ${sourceTriangles})`);
   if (statsOnly) return;
 
   // 3. Sets: concepts that are made of several parts, such as "femur",
-  // "muscle of forearm" or "respiratory system".
+  // "muscle of forearm" or "respiratory system", and the hand-made sets.
   const partIndexOfFile = new Map();
   parts.forEach((part, index) => part.files.forEach((file) => partIndexOfFile.set(file, index)));
-  const partIds = new Set(parts.map((p) => p.id));
+  const partIndexOfId = new Map(parts.map((part, index) => [part.id, index]));
   const sets = [];
   for (const [id, files] of tables.filesOf) {
-    if (partIds.has(id)) continue;
+    if (partIndexOfId.has(id)) continue;
     const members = [...new Set([...files].map((file) => partIndexOfFile.get(file)))].sort((a, b) => a - b);
     if (members.length < 2 || members.length > MAX_SET_PARTS) continue;
     sets.push({ id, name: tables.names.get(id), parts: members });
+  }
+  for (const set of handMadeSets) {
+    const members = set.parts.map((id) => partIndexOfId.get(id));
+    if (members.some((m) => m === undefined) || partIndexOfId.has(set.id)) fail(`the hand-made set ${set.id} is broken`);
+    sets.push({ id: set.id, name: set.name, parts: members.sort((a, b) => a - b) });
   }
   sets.sort((a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1));
 
   // 4. The index: everything the app needs before it loads any geometry.
   const index = {
-    formatVersion: 1,
-    source: {
-      name: SOURCE.name,
-      release: SOURCE.release,
-      url: SOURCE.homepage,
-      licence: SOURCE.licence,
-      licenceUrl: SOURCE.licenceUrl,
-      attribution: SOURCE.attribution,
-    },
+    formatVersion: 2,
+    sources: SOURCES,
     units: 'metres; x to the body\'s left, y up, z to the front; the floor is y = 0',
     layers: layerInfo,
     groups: Object.fromEntries(Object.entries(GROUPS).map(([id, g]) => [id, { layer: g.layer, name: g.name, color: g.color }])),
@@ -340,6 +381,8 @@ async function main() {
       name: p.name,
       layer: p.layer,
       group: p.group,
+      source: p.source,
+      ...(p.schematic ? { schematic: true } : {}),
       ...(p.side ? { side: p.side } : {}),
       ...(p.kind ? { kind: p.kind } : {}),
       min: p.min,
@@ -349,7 +392,7 @@ async function main() {
     sets,
   };
   const body = JSON.stringify(index);
-  const revision = createHash('sha256').update(body).update(layerInfo.map((l) => l.sha256).join('')).digest('hex').slice(0, 12);
+  const revision = createHash('sha256').update(body).digest('hex').slice(0, 12);
   writeFileSync(join(outDir, 'index.json'), JSON.stringify({ revision, ...index }) + '\n');
   console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${revision}`);
 }

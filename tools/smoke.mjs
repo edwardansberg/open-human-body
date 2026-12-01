@@ -40,10 +40,10 @@ try {
   const indexResponse = await fetch(new URL('data/index.json', base));
   const index = indexResponse.status === 200 ? await indexResponse.json() : null;
   check(index?.revision === localIndex.revision, `the model index is served with revision ${localIndex.revision}`);
-  for (const layer of localIndex.layers) {
-    const response = await fetch(new URL(`data/${layer.file}?v=${localIndex.revision}`, base));
+  for (const file of localIndex.layers.flatMap((layer) => layer.files)) {
+    const response = await fetch(new URL(`data/${file.file}?v=${localIndex.revision}`, base));
     const bytes = response.status === 200 ? (await response.arrayBuffer()).byteLength : 0;
-    check(bytes === layer.bytes, `${layer.file} is served complete (${layer.bytes} bytes)`);
+    check(bytes === file.bytes, `${file.file} is served complete (${file.bytes} bytes)`);
   }
 } catch (error) {
   failures.push(String(error));
