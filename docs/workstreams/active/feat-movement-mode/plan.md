@@ -12,7 +12,7 @@ A switch "Move" beside "Fly mode". With it on, the body can be moved at its join
 
 A legend with these words is always on screen in Move mode. The panel lists the marked parts by name, each with a short line on what it does here; a click selects one. "Rest position" puts the joint, or the whole body, back.
 
-On "disabled": the human's first request was "see which muscles work and which are stretched", the later one "working and disabled muscles and ligaments". The plan reads both as the three kinds above. Open for the owner session if it reads it otherwise.
+On "disabled": the human wrote on 2026-11-30 "users should be able to move body parts and see what muscles get tension and what muscle relaxes", and on 2026-12-01 "working and disabled muscles and ligaments". The plan reads both as the three kinds above; the owner session reads it the same way (2026-12-02).
 
 ## Which joints and movements are in
 
