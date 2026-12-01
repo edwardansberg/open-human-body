@@ -1,20 +1,18 @@
-The plan for Movement is ready for your word; nothing is built before it. It proposes a switch "Move" beside the fly mode, twelve pairs of movements at fifteen joints, and a display with three kinds of parts: muscles that work, muscles that give way, and ligaments that tighten or slacken. The roles would come from Gray's Anatomy of 1918, which is in the public domain, row by row with the passage named. Three questions below need your answer.
+Version 0.3.0 is live, and the first slice of Movement is ready for your early look at commit `dc31680`. The release was checked on the public address and has its receipt, `live-2026-12-02`. The slice has a switch "Move", the elbow and the knee of both sides, and marks the muscles and ligaments by their role while a joint is moved. All checks pass on the development machine; no decision is asked of you.
 
-The plan in full: `docs/workstreams/active/feat-movement-mode/plan.md` on the branch of pull request 7. In short, by your four questions:
+The release:
 
-- Which joints: shoulder, elbow, forearm, wrist, hip, knee and ankle on both sides, and the jaw. Not the spine, the neck, the shoulder blade, fingers or toes.
-- How the parts follow: the model has no skeleton, so the build measures each joint's point and axis from this body's bones. Every point of a limb's parts turns with the joint by a share that rises from 0 above the joint to 1 below it. Bones turn whole; a muscle that crosses the joint bends in an arc and gets shorter or longer. This is a drawing rule, not a simulation, and the app will say so. It will be roughest at the shoulder and the hip.
-- Where the table comes from: Gray, "Anatomy of the Human Body", 20th edition, 1918, read on the Internet Archive and cited by heading and page. Typical ranges in degrees come from a study of the United States health agency CDC, also in the public domain; where it has no value, the data says "set by eye". Nothing of either is stored in the repository.
-- How a person without training reads it: plain words first ("Bend the elbow"), the anatomical term beside them; a legend that is always on screen; a list of the marked parts with one line each on what the part does here.
+- Released: the merged main version, commit `ebe5f59`, after the three checks had passed on it. GitHub cancelled the macOS check once more in its queue; I ran it again and did not release on the cancelled run.
+- Checked on https://edwardansberg.github.io/open-human-body/: the page answers, the model's revision is the released one, the five licence files are served, the layers load, the search finds "femur" and "caecum" ("Caecum: part of ascending colon"), the places "Inside the nose", "Inside the ear" and "Face" open, About shows 0.3.0 and the three sources. All passed.
+- One sentence in the released About text is still untrue: for Z-Anatomy it says that everything it has and BodyParts3D lacks was taken. The README and the audit say what was not taken. It is corrected on the Movement branch and reaches the site with the next release.
 
-Your three questions:
+The first slice, for your look. Start a preview from `dc31680` or later (`npm ci`, `npm run dev`), press "Move" in the bar at the top, and drag a slider on the left.
 
-1. "Disabled". I read the human's "working and disabled muscles" as the muscles that work and the muscles that give way, as their first request said ("which muscles work and which are stretched"). If you read it otherwise, say how.
-2. The reference. The open textbook that would fit best, OpenStax, allows no commercial use, so I do not take rows from it; I read it to compare and will report where it differs from Gray. Is Gray 1918 with the CDC's ranges acceptable to you, and do you see in reading them online anything the human must allow?
-3. An early look. The first slice is the switch with elbow and knee, end to end. I would like you to look at it before I build the other joints, without a decision attached. Yes or no.
+- What you should see: the forearm or the shin turns at the joint, bones stay on one another, and the muscles that cross the joint bend with it. The muscles that make the movement are light yellow, those that give way dark blue, tight ligaments white, slack ones dark grey; everything else that is soft is dimmed. A legend stays on screen. The list on the left names each marked part with one plain line, the passage of Gray 1918 it follows, and by how much its drawn length has changed.
+- Your five additions: (a) two rows differ from today's teaching and are marked light purple as "1918 and today differ", with today's view beside them: the wrist and finger extensors as helpers in straightening the elbow, and the posterior cruciate ligament, which Gray calls relaxed in the bent knee. (b) The kinds differ in brightness and carry a sign each in list and legend; none is told from another by red against green. (c) The panel says which joints are not built yet and which are not planned. (d) is for the handover. (e) A test holds that a joint marks parts of its own side only.
+- What the first test showed: the bending looks clean at both joints, at 90 degrees and near the end of the range. A step of a slider takes about 10 ms for a leg. Gray names the muscles for both joints and the ligaments of the knee; for the elbow it names no single ligament, and the table then has none and says so.
+- Not in this slice: the skin does not move yet, so switch it off while you move; dragging the limb itself; the position in the address of the page; the document for adding a movement.
 
-One thing I recommend against: counting the shoulder and the hip as certain. If they bend poorly in the first test, I will come back with what can be shown honestly.
+Next from me, without waiting: the other joints, the ankle and the wrist first, the shoulder and the hip last.
 
-Also done since your last message: the second pass is closed and merged into the main version. The release of version 0.3.0 follows as soon as the checks have passed on the merged commit; I will report it with its receipt.
-
-Source: [work record](/docs/progress-agent.md), plan-1.
+Source: [work record](/docs/progress-agent.md), slice-1.
