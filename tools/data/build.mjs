@@ -28,7 +28,7 @@ import { bodyParts } from './schematic/body.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
 import { ORGAN_ANCHORS, buildFit, changeAxes, modelNamesOf } from './zanatomy/fit.mjs';
-import { readZAnatomy } from './zanatomy/parts.mjs';
+import { NOT_A_SET, nameOf, readZAnatomy, slug } from './zanatomy/parts.mjs';
 import { ancestors, deriveParts, readTables } from './tables.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -323,6 +323,8 @@ async function main() {
   const trunk = bodyParts(
     (name) => {
       if (!byName.has(name)) throw new Error(`the hand-made parts need "${name}", and the model has no such part`);
+      // A hand-made part, such as the ear, is given as it was drawn.
+      if (byName.get(name).mesh) return byName.get(name).mesh.positions;
       return pointsOf([byName.get(name)]);
     },
     pointsOf(parts.filter((p) => p.group === 'heart')),
@@ -510,14 +512,104 @@ async function main() {
     if (members.length < 2 || members.length > MAX_SET_PARTS) continue;
     sets.push({ id, name: tables.names.get(id), parts: members });
   }
-  for (const set of [...handMadeSets, ...zAnatomy.sets]) {
+  for (const set of handMadeSets) {
     const members = set.parts.map((id) => partIndexOfId.get(id));
     if (members.some((m) => m === undefined) || partIndexOfId.has(set.id)) fail(`the set ${set.id} is broken`);
-    // A set the model has already under this name takes the new members in.
-    const existing = sets.find((s) => s.name === set.name);
-    if (existing) existing.parts = [...new Set([...existing.parts, ...members])].sort((a, b) => a - b);
-    else sets.push({ id: set.id, name: set.name, parts: members.sort((a, b) => a - b) });
+    sets.push({ id: set.id, name: set.name, parts: members.sort((a, b) => a - b) });
   }
+
+  // Names: the part or the parts that a name of the model stands for.
+  const partIndexOfName = new Map(parts.map((p, i) => [p.name, i]));
+  const resolve = (name) => {
+    if (partIndexOfName.has(name)) return [partIndexOfName.get(name)];
+    const set = sets.find((s) => s.name === name);
+    if (set) return set.parts;
+    const sided = ['left', 'right'].map((side) => partIndexOfName.get(`${side} ${name}`)).filter((i) => i !== undefined);
+    return sided;
+  };
+
+  // Sets from the atlas's collections. The plan of the audit says who
+  // belongs to each, taken from Z-Anatomy or in the model before, so a set
+  // is whole. A collection of the atlas can hold what a structure supplies,
+  // not only what it is: its "Facial nerve" holds the muscles of the face.
+  // So a set keeps the parts of one layer only, the one its name says.
+  const zNames = JSON.parse(readFileSync(join(root, 'tools', 'data', 'zanatomy', 'names.json'), 'utf8'));
+  const LAYER_OF_WORD = [
+    [/\b(nerves?|plexus|ganglia?|ganglion|rami|ramus)\b|\btrunk of\b/, 'nervous'],
+    [/\b(artery|arteries|veins?|vessels|nodes?|sinus(es)?|aorta)\b/, 'vessels'],
+    [/\b(muscles?|fascia|fasciae|aponeurosis)\b/, 'muscles'],
+    [/\b(joints?|ligaments?|bones?|skeleton|vertebrae)\b/, 'skeleton'],
+  ];
+  const SLIPS = [[/\bpulonary\b/, 'pulmonary'], [/\barythenoid\b/, 'arytenoid']];
+  const setNames = new Set(sets.map((s) => s.name));
+  for (const [collection, who] of Object.entries(zNames.collections)) {
+    if (NOT_A_SET.test(collection.toLowerCase())) continue;
+    let name = nameOf(collection).name;
+    for (const [slip, right] of SLIPS) name = name.replace(slip, right);
+    // The model has a part or a set of this name already: it stays as it is.
+    if (partIndexOfName.has(name) || setNames.has(name)) continue;
+    let members = [...new Set([...who.taken.map((id) => partIndexOfId.get(id)), ...who.model.flatMap(resolve)])].filter((i) => i !== undefined);
+    let layer = LAYER_OF_WORD.find(([word]) => word.test(name))?.[1];
+    if (!layer) {
+      const count = new Map();
+      for (const i of members) count.set(parts[i].layer, (count.get(parts[i].layer) ?? 0) + 1);
+      const [most, n] = [...count].sort((a, b) => b[1] - a[1])[0] ?? [];
+      if (n >= members.length * 0.8) layer = most;
+    }
+    if (!layer) continue;
+    members = members.filter((i) => parts[i].layer === layer).sort((a, b) => a - b);
+    if (members.length < 2) continue;
+    // A set must hold the part it is named after, if the model has one.
+    const namesake = ['', 'left ', 'right '].map((side) => partIndexOfName.get(side + name)).filter((i) => i !== undefined);
+    if (namesake.some((i) => !members.includes(i))) continue;
+    // A nerve or a vessel with all that comes off it is more than its name says.
+    const tree = namesake.length > 0 && members.length > namesake.length && (layer === 'nervous' || layer === 'vessels');
+    const setName = tree ? `${name} and its branches` : name;
+    if (setNames.has(setName)) continue;
+    setNames.add(setName);
+    sets.push({ id: `ZA-set-${slug(setName)}`, name: setName, parts: members });
+  }
+  {
+    const cord = parts.map((p, i) => (p.group === 'cord' && p.source === 'z-anatomy' ? i : -1)).filter((i) => i >= 0);
+    if (cord.length >= 2 && !setNames.has('spinal cord and roots')) sets.push({ id: 'ZA-set-spinal-cord-and-roots', name: 'spinal cord and roots', parts: cord });
+  }
+
+  // Other names, written by hand: wholes that the model has as parts, and
+  // the names under which the search shall find a part.
+  const otherNames = JSON.parse(readFileSync(join(root, 'tools', 'data', 'other-names.json'), 'utf8'));
+  for (const [name, memberNames] of Object.entries(otherNames.sets)) {
+    const members = [...new Set(memberNames.flatMap(resolve))].sort((a, b) => a - b);
+    if (members.length < 2) fail(`tools/data/other-names.json: the set "${name}" finds fewer than two parts`);
+    if (partIndexOfName.has(name) || sets.some((s) => s.name === name)) continue;
+    sets.push({ id: `OHB-set-${slug(name)}`, name, parts: members });
+  }
+  const aliases = [];
+  const knownNames = new Set([...parts.map((p) => p.name), ...sets.map((s) => s.name)]);
+  const addAlias = (name, target, inside) => {
+    const set = sets.find((s) => s.name === target);
+    const exact = partIndexOfName.get(target);
+    if (exact !== undefined) {
+      if (!knownNames.has(name)) aliases.push({ name, id: parts[exact].id, ...(inside ? { inside: true } : {}) });
+    } else if (set) {
+      if (!knownNames.has(name)) aliases.push({ name, id: set.id, ...(inside ? { inside: true } : {}) });
+    } else {
+      const sides = ['left', 'right'].filter((side) => partIndexOfName.has(`${side} ${target}`));
+      if (sides.length === 0) return false;
+      for (const side of sides) {
+        if (!knownNames.has(`${side} ${name}`)) aliases.push({ name: `${side} ${name}`, id: parts[partIndexOfName.get(`${side} ${target}`)].id, ...(inside ? { inside: true } : {}) });
+      }
+    }
+    return true;
+  };
+  for (const [name, target] of Object.entries(otherNames.inside)) {
+    if (!addAlias(name, target, true)) fail(`tools/data/other-names.json: "${name}" is said to lie inside "${target}", and the model has no such part or set`);
+  }
+  for (const [name, target] of Object.entries(otherNames.also)) {
+    if (!addAlias(name, target, false)) fail(`tools/data/other-names.json: "${name}" is another name of "${target}", and the model has no such part or set`);
+  }
+  // The atlas's names of the structures that the model has under another name.
+  for (const { name, target } of zNames.otherNames) addAlias(name, target, false);
+  aliases.sort((a, b) => a.name.localeCompare(b.name, 'en') || (a.id < b.id ? -1 : 1));
   // The lobes of the lungs join the model's sets of each lung.
   for (const [index, part] of parts.entries()) {
     if (part.kind !== 'lobe of lung') continue;
@@ -637,6 +729,7 @@ async function main() {
       triangles: p.triangles,
     })),
     sets,
+    aliases,
     reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(

@@ -67,6 +67,15 @@ export interface PartInfo {
 }
 
 /** A named collection of parts, for example "femur" or "muscle of forearm". */
+/** Another name of a part or set, or the name of a structure that is drawn inside a part. */
+export interface AliasInfo {
+  name: string;
+  /** The id of the part or set. */
+  id: string;
+  /** True: the structure is a stretch of that part, with no border of its own. */
+  inside?: boolean;
+}
+
 export interface SetInfo {
   id: string;
   name: string;
@@ -85,6 +94,8 @@ export interface ModelIndex {
   groups: Record<string, GroupInfo>;
   parts: PartInfo[];
   sets: SetInfo[];
+  /** Other names under which the search finds a part or a set. */
+  aliases: AliasInfo[];
   /** Measurements the build made of its own result, for tests and for readers. */
   reports: {
     zAnatomyFit: Record<string, number | string[]>;

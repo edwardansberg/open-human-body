@@ -10,12 +10,26 @@ export interface SearchHit {
   /** Index into the list the hit came from. */
   index: number;
   score: number;
+  /** Set when the hit was found under another name than the part's or set's own. */
+  alias?: { name: string; inside: boolean };
+}
+
+/** Another name of a part or set: `type` and `index` say whose. */
+export interface SearchAlias {
+  name: string;
+  type: 'part' | 'set';
+  index: number;
+  inside: boolean;
 }
 
 /** Lower case, punctuation to spaces, single spaces. */
 export function normalize(text: string): string {
   return text
     .toLowerCase()
+    // "coraco-acromial" and "coracoacromial", "oesophagus" and "esophagus", "caecum" and "cecum"
+    .replace(/([a-z])-([a-z])/g, '$1$2')
+    .replace(/oe/g, 'e')
+    .replace(/ae/g, 'e')
     .replace(/[^a-z0-9]+/g, ' ')
     .trim();
 }
@@ -48,13 +62,16 @@ export function scoreName(name: string, query: string): number {
 export class SearchIndex {
   private readonly partNames: string[];
   private readonly setNames: string[];
+  private readonly aliasNames: string[];
 
   constructor(
     private readonly parts: readonly Searchable[],
     private readonly sets: readonly Searchable[],
+    private readonly aliases: readonly SearchAlias[] = [],
   ) {
     this.partNames = parts.map((p) => normalize(p.name));
     this.setNames = sets.map((s) => normalize(s.name));
+    this.aliasNames = aliases.map((a) => normalize(a.name));
   }
 
   search(text: string, limit = 30): SearchHit[] {
@@ -73,6 +90,20 @@ export class SearchIndex {
     };
     collect('set', this.setNames, this.sets);
     collect('part', this.partNames, this.parts);
+    // Other names: a part or set that its own name did not find, or found worse.
+    const found = new Map(hits.map((hit) => [`${hit.type} ${hit.index}`, hit]));
+    for (let i = 0; i < this.aliasNames.length; i++) {
+      const score = scoreName(this.aliasNames[i]!, query);
+      if (score === 0) continue;
+      const alias = this.aliases[i]!;
+      const key = `${alias.type} ${alias.index}`;
+      const earlier = found.get(key);
+      if (earlier && earlier.score >= score) continue;
+      const hit: SearchHit = { type: alias.type, index: alias.index, score, alias: { name: alias.name, inside: alias.inside } };
+      if (earlier) hits.splice(hits.indexOf(earlier), 1);
+      hits.push(hit);
+      found.set(key, hit);
+    }
     hits.sort((a, b) => b.score - a.score || this.nameOf(a).localeCompare(this.nameOf(b), 'en'));
     return hits.slice(0, limit);
   }

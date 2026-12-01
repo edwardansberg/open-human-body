@@ -48,22 +48,6 @@
   "group": "nerve"
  },
  {
-  "name": "(Deep branch of transverse cervical artery).l",
-  "id": "ZA-left-deep-branch-of-transverse-cervical-artery",
-  "part": "left deep branch of transverse cervical artery",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "(Deep branch of transverse cervical artery).r",
-  "id": "ZA-right-deep-branch-of-transverse-cervical-artery",
-  "part": "right deep branch of transverse cervical artery",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "(Fibular node).l",
   "id": "ZA-left-fibular-node",
   "part": "left fibular node",
@@ -288,6 +272,22 @@
   "group": "ligament"
  },
  {
+  "name": "Ampulla of lacrimal canaliculus.l",
+  "id": "ZA-left-ampulla-of-lacrimal-canaliculus",
+  "part": "left ampulla of lacrimal canaliculus",
+  "side": "left",
+  "layer": "organs",
+  "group": "eye"
+ },
+ {
+  "name": "Ampulla of lacrimal canaliculus.r",
+  "id": "ZA-right-ampulla-of-lacrimal-canaliculus",
+  "part": "right ampulla of lacrimal canaliculus",
+  "side": "right",
+  "layer": "organs",
+  "group": "eye"
+ },
+ {
   "name": "Angular artery.l",
   "id": "ZA-left-angular-artery",
   "part": "left angular artery",
@@ -384,14 +384,6 @@
   "group": "lymph"
  },
  {
-  "name": "Anterior basal segmental bronchus of right lung (BVIII)",
-  "id": "ZA-anterior-basal-segmental-bronchus-of-right-lung-bviii",
-  "part": "anterior basal segmental bronchus of right lung bviii",
-  "side": null,
-  "layer": "organs",
-  "group": "respiratory"
- },
- {
   "name": "Anterior branch of medial antebrachial cutaneous nerve.l",
   "id": "ZA-left-anterior-branch-of-medial-antebrachial-cutaneous-nerve",
   "part": "left anterior branch of medial antebrachial cutaneous nerve",
@@ -422,6 +414,22 @@
   "side": "right",
   "layer": "nervous",
   "group": "nerve"
+ },
+ {
+  "name": "Anterior cells of ethmoid bone.l",
+  "id": "ZA-left-anterior-cells-of-ethmoid-bone",
+  "part": "left anterior cells of ethmoid bone",
+  "side": "left",
+  "layer": "organs",
+  "group": "respiratory"
+ },
+ {
+  "name": "Anterior cells of ethmoid bone.r",
+  "id": "ZA-right-anterior-cells-of-ethmoid-bone",
+  "part": "right anterior cells of ethmoid bone",
+  "side": "right",
+  "layer": "organs",
+  "group": "respiratory"
  },
  {
   "name": "Anterior cruciate ligament.l",
@@ -824,22 +832,6 @@
   "group": "ligament"
  },
  {
-  "name": "Anterior temporal branch.l",
-  "id": "ZA-left-anterior-temporal-branch",
-  "part": "left anterior temporal branch",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Anterior temporal branch.r",
-  "id": "ZA-right-anterior-temporal-branch",
-  "part": "right anterior temporal branch",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "Anterior tibiofibular ligament.l",
   "id": "ZA-left-anterior-tibiofibular-ligament",
   "part": "left anterior tibiofibular ligament",
@@ -856,22 +848,6 @@
   "group": "ligament"
  },
  {
-  "name": "Anterior vein of left lung",
-  "id": "ZA-anterior-vein-of-left-lung",
-  "part": "anterior vein of left lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
-  "name": "Anterior vein of right lung",
-  "id": "ZA-anterior-vein-of-right-lung",
-  "part": "anterior vein of right lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
   "name": "Apical axillary nodes.l",
   "id": "ZA-left-apical-axillary-nodes",
   "part": "left apical axillary nodes",
@@ -886,22 +862,6 @@
   "side": "right",
   "layer": "vessels",
   "group": "lymph"
- },
- {
-  "name": "Apical vein of right lung",
-  "id": "ZA-apical-vein-of-right-lung",
-  "part": "apical vein of right lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
-  "name": "Apicoposterior vein of left lung",
-  "id": "ZA-apicoposterior-vein-of-left-lung",
-  "part": "apicoposterior vein of left lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
  },
  {
   "name": "Appendicular nodes",
@@ -1264,22 +1224,6 @@
   "group": "ligament"
  },
  {
-  "name": "Ary-epiglottic part of oblique arytenoid muscle.l",
-  "id": "ZA-left-ary-epiglottic-part-of-oblique-arytenoid-muscle",
-  "part": "left ary-epiglottic part of oblique arytenoid muscle",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Ary-epiglottic part of oblique arytenoid muscle.r",
-  "id": "ZA-right-ary-epiglottic-part-of-oblique-arytenoid-muscle",
-  "part": "right ary-epiglottic part of oblique arytenoid muscle",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
   "name": "Ascending pharyngeal artery.l",
   "id": "ZA-left-ascending-pharyngeal-artery",
   "part": "left ascending pharyngeal artery",
@@ -1334,22 +1278,6 @@
   "side": "right",
   "layer": "muscles",
   "group": "fascia"
- },
- {
-  "name": "Bifurcation of pulmonary trunk",
-  "id": "ZA-bifurcation-of-pulmonary-trunk",
-  "part": "bifurcation of pulmonary trunk",
-  "side": null,
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Bile duct",
-  "id": "ZA-bile-duct",
-  "part": "bile duct",
-  "side": null,
-  "layer": "organs",
-  "group": "digestive"
  },
  {
   "name": "Brachial fascia.l",
@@ -1499,22 +1427,6 @@
   "name": "Calcaneal branches of fibular artery.r",
   "id": "ZA-right-calcaneal-branches-of-fibular-artery",
   "part": "right calcaneal branches of fibular artery",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Calcaneal branches of posterior tibial artery.l",
-  "id": "ZA-left-calcaneal-branches-of-posterior-tibial-artery",
-  "part": "left calcaneal branches of posterior tibial artery",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Calcaneal branches of posterior tibial artery.r",
-  "id": "ZA-right-calcaneal-branches-of-posterior-tibial-artery",
-  "part": "right calcaneal branches of posterior tibial artery",
   "side": "right",
   "layer": "vessels",
   "group": "artery"
@@ -1678,14 +1590,6 @@
   "side": null,
   "layer": "vessels",
   "group": "lymph"
- },
- {
-  "name": "Colic branch of ileocolic artery",
-  "id": "ZA-colic-branch-of-ileocolic-artery",
-  "part": "colic branch of ileocolic artery",
-  "side": null,
-  "layer": "vessels",
-  "group": "artery"
  },
  {
   "name": "Collateral interphalangeal ligaments of foot.l",
@@ -3352,14 +3256,6 @@
   "group": "nerve"
  },
  {
-  "name": "Ileal branch of ileocolic artery",
-  "id": "ZA-ileal-branch-of-ileocolic-artery",
-  "part": "ileal branch of ileocolic artery",
-  "side": null,
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "Ileocolic nodes",
   "id": "ZA-ileocolic-nodes",
   "part": "ileocolic nodes",
@@ -3510,14 +3406,6 @@
   "side": "right",
   "layer": "nervous",
   "group": "nerve"
- },
- {
-  "name": "Inferior basal vein of left lung",
-  "id": "ZA-inferior-basal-vein-of-left-lung",
-  "part": "inferior basal vein of left lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
  },
  {
   "name": "Inferior deep lateral cervical nodes.l",
@@ -3854,22 +3742,6 @@
   "side": "right",
   "layer": "vessels",
   "group": "lymph"
- },
- {
-  "name": "Inferior tarsus.l",
-  "id": "ZA-left-inferior-tarsus",
-  "part": "left inferior tarsus",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Inferior tarsus.r",
-  "id": "ZA-right-inferior-tarsus",
-  "part": "right inferior tarsus",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
  },
  {
   "name": "Inferior tracheobronchial nodes",
@@ -4304,38 +4176,6 @@
   "group": "ligament"
  },
  {
-  "name": "Interspinales colli muscles.l",
-  "id": "ZA-left-interspinales-colli-muscles",
-  "part": "left interspinales colli muscles",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Interspinales colli muscles.r",
-  "id": "ZA-right-interspinales-colli-muscles",
-  "part": "right interspinales colli muscles",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Interspinales lumborum muscles.l",
-  "id": "ZA-left-interspinales-lumborum-muscles",
-  "part": "left interspinales lumborum muscles",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Interspinales lumborum muscles.r",
-  "id": "ZA-right-interspinales-lumborum-muscles",
-  "part": "right interspinales lumborum muscles",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
   "name": "Interspinous ligaments",
   "id": "ZA-interspinous-ligaments",
   "part": "interspinous ligaments",
@@ -4752,14 +4592,6 @@
   "group": "ligament"
  },
  {
-  "name": "Lateral vein of right lung",
-  "id": "ZA-lateral-vein-of-right-lung",
-  "part": "lateral vein of right lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
   "name": "Lateral vesical nodes.l",
   "id": "ZA-left-lateral-vesical-nodes",
   "part": "left lateral vesical nodes",
@@ -4798,14 +4630,6 @@
   "side": null,
   "layer": "vessels",
   "group": "lymph"
- },
- {
-  "name": "Left gastro-omental vein",
-  "id": "ZA-left-gastro-omental-vein",
-  "part": "left gastro-omental vein",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
  },
  {
   "name": "Left inferior lobar bronchus",
@@ -5120,22 +4944,6 @@
   "group": "artery"
  },
  {
-  "name": "Medial basal segmental bronchus of left lung (BVII)",
-  "id": "ZA-medial-basal-segmental-bronchus-of-left-lung-bvii",
-  "part": "medial basal segmental bronchus of left lung bvii",
-  "side": null,
-  "layer": "organs",
-  "group": "respiratory"
- },
- {
-  "name": "Medial basal segmental bronchus of right lung (BVII)",
-  "id": "ZA-medial-basal-segmental-bronchus-of-right-lung-bvii",
-  "part": "medial basal segmental bronchus of right lung bvii",
-  "side": null,
-  "layer": "organs",
-  "group": "respiratory"
- },
- {
   "name": "Medial brachial cutaneous nerve.l",
   "id": "ZA-left-medial-brachial-cutaneous-nerve",
   "part": "left medial brachial cutaneous nerve",
@@ -5400,14 +5208,6 @@
   "group": "ligament"
  },
  {
-  "name": "Medial vein of right lung",
-  "id": "ZA-medial-vein-of-right-lung",
-  "part": "medial vein of right lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
   "name": "Median nerve.l",
   "id": "ZA-left-median-nerve",
   "part": "left median nerve",
@@ -5512,22 +5312,6 @@
   "group": "muscle"
  },
  {
-  "name": "Meso-appendix",
-  "id": "ZA-meso-appendix",
-  "part": "meso-appendix",
-  "side": null,
-  "layer": "organs",
-  "group": "covering"
- },
- {
-  "name": "Mesocolon",
-  "id": "ZA-mesocolon",
-  "part": "mesocolon",
-  "side": null,
-  "layer": "organs",
-  "group": "covering"
- },
- {
   "name": "Metatarsal interosseous ligaments.l",
   "id": "ZA-left-metatarsal-interosseous-ligaments",
   "part": "left metatarsal interosseous ligaments",
@@ -5544,6 +5328,22 @@
   "group": "ligament"
  },
  {
+  "name": "Middle cells of ethmoid bone.l",
+  "id": "ZA-left-middle-cells-of-ethmoid-bone",
+  "part": "left middle cells of ethmoid bone",
+  "side": "left",
+  "layer": "organs",
+  "group": "respiratory"
+ },
+ {
+  "name": "Middle cells of ethmoid bone.r",
+  "id": "ZA-right-middle-cells-of-ethmoid-bone",
+  "part": "right middle cells of ethmoid bone",
+  "side": "right",
+  "layer": "organs",
+  "group": "respiratory"
+ },
+ {
   "name": "Middle cerebral artery (M3 segment).l",
   "id": "ZA-left-middle-cerebral-artery-m3-segment",
   "part": "left middle cerebral artery m3 segment",
@@ -5554,7 +5354,7 @@
  {
   "name": "Middle cerebral artery (M3-segment).r",
   "id": "ZA-right-middle-cerebral-artery-m3-segment",
-  "part": "right middle cerebral artery m3-segment",
+  "part": "right middle cerebral artery m3 segment",
   "side": "right",
   "layer": "vessels",
   "group": "artery"
@@ -6384,22 +6184,6 @@
   "group": "muscle"
  },
  {
-  "name": "Orbitofrontal branches of anterior cerebral artery.l",
-  "id": "ZA-left-orbitofrontal-branches-of-anterior-cerebral-artery",
-  "part": "left orbitofrontal branches of anterior cerebral artery",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Orbitofrontal branches of anterior cerebral artery.r",
-  "id": "ZA-right-orbitofrontal-branches-of-anterior-cerebral-artery",
-  "part": "right orbitofrontal branches of anterior cerebral artery",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "Oropharynx",
   "id": "ZA-oropharynx",
   "part": "oropharynx",
@@ -6664,22 +6448,6 @@
   "group": "lymph"
  },
  {
-  "name": "Parieto-occipital artery.l",
-  "id": "ZA-left-parieto-occipital-artery",
-  "part": "left parieto-occipital artery",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Parieto-occipital artery.r",
-  "id": "ZA-right-parieto-occipital-artery",
-  "part": "right parieto-occipital artery",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "Parotid duct.l",
   "id": "ZA-left-parotid-duct",
   "part": "left parotid duct",
@@ -6742,38 +6510,6 @@
   "side": "right",
   "layer": "muscles",
   "group": "fascia"
- },
- {
-  "name": "Perforating femoral arteries.l",
-  "id": "ZA-left-perforating-femoral-arteries",
-  "part": "left perforating femoral arteries",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Perforating femoral arteries.r",
-  "id": "ZA-right-perforating-femoral-arteries",
-  "part": "right perforating femoral arteries",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Perforating veins.l",
-  "id": "ZA-left-perforating-veins",
-  "part": "left perforating veins",
-  "side": "left",
-  "layer": "vessels",
-  "group": "vein"
- },
- {
-  "name": "Perforating veins.r",
-  "id": "ZA-right-perforating-veins",
-  "part": "right perforating veins",
-  "side": "right",
-  "layer": "vessels",
-  "group": "vein"
  },
  {
   "name": "Piriformis fascia.l",
@@ -7168,6 +6904,22 @@
   "group": "nerve"
  },
  {
+  "name": "Posterior cells of ethmoid bone.l",
+  "id": "ZA-left-posterior-cells-of-ethmoid-bone",
+  "part": "left posterior cells of ethmoid bone",
+  "side": "left",
+  "layer": "organs",
+  "group": "respiratory"
+ },
+ {
+  "name": "Posterior cells of ethmoid bone.r",
+  "id": "ZA-right-posterior-cells-of-ethmoid-bone",
+  "part": "right posterior cells of ethmoid bone",
+  "side": "right",
+  "layer": "organs",
+  "group": "respiratory"
+ },
+ {
   "name": "Posterior circumflex humeral vein.l",
   "id": "ZA-left-posterior-circumflex-humeral-vein",
   "part": "left posterior circumflex humeral vein",
@@ -7402,7 +7154,7 @@
  {
   "name": "Posterior lateral nasal branches of sphenopalatine artery..l",
   "id": "ZA-left-posterior-lateral-nasal-branches-of-sphenopalatine-artery",
-  "part": "left posterior lateral nasal branches of sphenopalatine artery.",
+  "part": "left posterior lateral nasal branches of sphenopalatine artery",
   "side": "left",
   "layer": "vessels",
   "group": "artery"
@@ -7410,7 +7162,7 @@
  {
   "name": "Posterior lateral nasal branches of sphenopalatine artery..r",
   "id": "ZA-right-posterior-lateral-nasal-branches-of-sphenopalatine-artery",
-  "part": "right posterior lateral nasal branches of sphenopalatine artery.",
+  "part": "right posterior lateral nasal branches of sphenopalatine artery",
   "side": "right",
   "layer": "vessels",
   "group": "artery"
@@ -7616,22 +7368,6 @@
   "group": "ligament"
  },
  {
-  "name": "Posterior temporal branch.l",
-  "id": "ZA-left-posterior-temporal-branch",
-  "part": "left posterior temporal branch",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Posterior temporal branch.r",
-  "id": "ZA-right-posterior-temporal-branch",
-  "part": "right posterior temporal branch",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "Posterior tibiofibular ligament.l",
   "id": "ZA-left-posterior-tibiofibular-ligament",
   "part": "left posterior tibiofibular ligament",
@@ -7662,14 +7398,6 @@
   "side": "right",
   "layer": "skeleton",
   "group": "ligament"
- },
- {
-  "name": "Posterior vein of right lung",
-  "id": "ZA-posterior-vein-of-right-lung",
-  "part": "posterior vein of right lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
  },
  {
   "name": "Postvesical nodes",
@@ -7806,14 +7534,6 @@
   "side": "right",
   "layer": "nervous",
   "group": "nerve"
- },
- {
-  "name": "Proper plantar digital arteries.l",
-  "id": "ZA-left-proper-plantar-digital-arteries",
-  "part": "left proper plantar digital arteries",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
  },
  {
   "name": "Proper plantar digital branches of lateral plantar nerve.l",
@@ -7995,22 +7715,6 @@
   "name": "Quadratus lumborum muscle.r",
   "id": "ZA-right-quadratus-lumborum-muscle",
   "part": "right quadratus lumborum muscle",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Quadratus plantae muscle.l",
-  "id": "ZA-left-quadratus-plantae-muscle",
-  "part": "left quadratus plantae muscle",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Quadratus plantae muscle.r",
-  "id": "ZA-right-quadratus-plantae-muscle",
-  "part": "right quadratus plantae muscle",
   "side": "right",
   "layer": "muscles",
   "group": "muscle"
@@ -8224,28 +7928,12 @@
   "group": "lymph"
  },
  {
-  "name": "Right gastro-omental vein",
-  "id": "ZA-right-gastro-omental-vein",
-  "part": "right gastro-omental vein",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
   "name": "Right inferior lobar bronchus",
   "id": "ZA-right-inferior-lobar-bronchus",
   "part": "right inferior lobar bronchus",
   "side": null,
   "layer": "organs",
   "group": "respiratory"
- },
- {
-  "name": "Right inferolateral branch of right coronary artery",
-  "id": "ZA-right-inferolateral-branch-of-right-coronary-artery",
-  "part": "right inferolateral branch of right coronary artery",
-  "side": null,
-  "layer": "vessels",
-  "group": "artery"
  },
  {
   "name": "Risorius muscle.l",
@@ -8448,22 +8136,6 @@
   "group": "fascia"
  },
  {
-  "name": "Seminal gland.l",
-  "id": "ZA-left-seminal-gland",
-  "part": "left seminal gland",
-  "side": "left",
-  "layer": "organs",
-  "group": "urogenital"
- },
- {
-  "name": "Seminal gland.r",
-  "id": "ZA-right-seminal-gland",
-  "part": "right seminal gland",
-  "side": "right",
-  "layer": "organs",
-  "group": "urogenital"
- },
- {
   "name": "Sensory root of trigeminal nerve.l",
   "id": "ZA-left-sensory-root-of-trigeminal-nerve",
   "part": "left sensory root of trigeminal nerve",
@@ -8478,14 +8150,6 @@
   "side": "right",
   "layer": "nervous",
   "group": "nerve"
- },
- {
-  "name": "Septal branches of anterior interventricular artery",
-  "id": "ZA-septal-branches-of-anterior-interventricular-artery",
-  "part": "septal branches of anterior interventricular artery",
-  "side": null,
-  "layer": "vessels",
-  "group": "artery"
  },
  {
   "name": "Septal branches of posterior ethmoidal artery.l",
@@ -8520,14 +8184,6 @@
   "group": "artery"
  },
  {
-  "name": "Sigmoid colon",
-  "id": "ZA-sigmoid-colon",
-  "part": "sigmoid colon",
-  "side": null,
-  "layer": "organs",
-  "group": "digestive"
- },
- {
   "name": "Sigmoid nodes",
   "id": "ZA-sigmoid-nodes",
   "part": "sigmoid nodes",
@@ -8550,6 +8206,22 @@
   "side": "right",
   "layer": "vessels",
   "group": "vein"
+ },
+ {
+  "name": "Sinus of frontal bone",
+  "id": "ZA-sinus-of-frontal-bone",
+  "part": "sinus of frontal bone",
+  "side": null,
+  "layer": "organs",
+  "group": "respiratory"
+ },
+ {
+  "name": "Sinus of sphenoid bone",
+  "id": "ZA-sinus-of-sphenoid-bone",
+  "part": "sinus of sphenoid bone",
+  "side": null,
+  "layer": "organs",
+  "group": "respiratory"
  },
  {
   "name": "Soft palate",
@@ -8865,16 +8537,16 @@
  },
  {
   "name": "Subfacial prepatellar bursa.l",
-  "id": "ZA-left-subfacial-prepatellar-bursa",
-  "part": "left subfacial prepatellar bursa",
+  "id": "ZA-left-subfascial-prepatellar-bursa",
+  "part": "left subfascial prepatellar bursa",
   "side": "left",
   "layer": "muscles",
   "group": "fascia"
  },
  {
   "name": "Subfacial prepatellar bursa.r",
-  "id": "ZA-right-subfacial-prepatellar-bursa",
-  "part": "right subfacial prepatellar bursa",
+  "id": "ZA-right-subfascial-prepatellar-bursa",
+  "part": "right subfascial prepatellar bursa",
   "side": "right",
   "layer": "muscles",
   "group": "fascia"
@@ -9368,22 +9040,6 @@
   "group": "fascia"
  },
  {
-  "name": "Superior anorectal artery",
-  "id": "ZA-superior-anorectal-artery",
-  "part": "superior anorectal artery",
-  "side": null,
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Superior basal vein of right lung",
-  "id": "ZA-superior-basal-vein-of-right-lung",
-  "part": "superior basal vein of right lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
   "name": "Superior bursa of biceps femoris muscle.l",
   "id": "ZA-left-superior-bursa-of-biceps-femoris-muscle",
   "part": "left superior bursa of biceps femoris muscle",
@@ -9568,14 +9224,6 @@
   "group": "nerve"
  },
  {
-  "name": "Superior lingular vein of left lung",
-  "id": "ZA-superior-lingular-vein-of-left-lung",
-  "part": "superior lingular vein of left lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
   "name": "Superior lobe of left lung",
   "id": "ZA-superior-lobe-of-left-lung",
   "part": "superior lobe of left lung",
@@ -9680,22 +9328,6 @@
   "group": "vein"
  },
  {
-  "name": "Superior segmental bronchus of left lung (BVI)",
-  "id": "ZA-superior-segmental-bronchus-of-left-lung-bvi",
-  "part": "superior segmental bronchus of left lung bvi",
-  "side": null,
-  "layer": "organs",
-  "group": "respiratory"
- },
- {
-  "name": "Superior segmental bronchus of right lung (BVI)",
-  "id": "ZA-superior-segmental-bronchus-of-right-lung-bvi",
-  "part": "superior segmental bronchus of right lung bvi",
-  "side": null,
-  "layer": "organs",
-  "group": "respiratory"
- },
- {
   "name": "Superior subscapular nerve.l",
   "id": "ZA-left-superior-subscapular-nerve",
   "part": "left superior subscapular nerve",
@@ -9710,22 +9342,6 @@
   "side": "right",
   "layer": "nervous",
   "group": "nerve"
- },
- {
-  "name": "Superior tarsus.l",
-  "id": "ZA-left-superior-tarsus",
-  "part": "left superior tarsus",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Superior tarsus.r",
-  "id": "ZA-right-superior-tarsus",
-  "part": "right superior tarsus",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
  },
  {
   "name": "Superior thyroid vein.l",
@@ -9787,14 +9403,6 @@
   "name": "Superior vein of left lung",
   "id": "ZA-superior-vein-of-left-lung",
   "part": "superior vein of left lung",
-  "side": null,
-  "layer": "vessels",
-  "group": "vein"
- },
- {
-  "name": "Superior vein of right lung",
-  "id": "ZA-superior-vein-of-right-lung",
-  "part": "superior vein of right lung",
   "side": null,
   "layer": "vessels",
   "group": "vein"
@@ -10096,22 +9704,6 @@
   "group": "muscle"
  },
  {
-  "name": "Temporo-occipital branch.l",
-  "id": "ZA-left-temporo-occipital-branch",
-  "part": "left temporo-occipital branch",
-  "side": "left",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
-  "name": "Temporo-occipital branch.r",
-  "id": "ZA-right-temporo-occipital-branch",
-  "part": "right temporo-occipital branch",
-  "side": "right",
-  "layer": "vessels",
-  "group": "artery"
- },
- {
   "name": "Temporoparietalis muscle.l",
   "id": "ZA-left-temporoparietalis-muscle",
   "part": "left temporoparietalis muscle",
@@ -10145,16 +9737,16 @@
  },
  {
   "name": "Tendon sheath - abd. pollicis longus - ext. pollicis brevis.l",
-  "id": "ZA-left-tendon-sheath-abd-pollicis-longus-ext-pollicis-brevis",
-  "part": "left tendon sheath - abd. pollicis longus - ext. pollicis brevis",
+  "id": "ZA-left-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
+  "part": "left tendon sheath of abductor pollicis longus and extensor pollicis brevis",
   "side": "left",
   "layer": "muscles",
   "group": "fascia"
  },
  {
   "name": "Tendon sheath - abd. pollicis longus - ext. pollicis brevis.r",
-  "id": "ZA-right-tendon-sheath-abd-pollicis-longus-ext-pollicis-brevis",
-  "part": "right tendon sheath - abd. pollicis longus - ext. pollicis brevis",
+  "id": "ZA-right-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
+  "part": "right tendon sheath of abductor pollicis longus and extensor pollicis brevis",
   "side": "right",
   "layer": "muscles",
   "group": "fascia"
@@ -10704,22 +10296,6 @@
   "group": "ligament"
  },
  {
-  "name": "Ulnar head of extensor carpi ulnaris.l",
-  "id": "ZA-left-ulnar-head-of-extensor-carpi-ulnaris",
-  "part": "left ulnar head of extensor carpi ulnaris",
-  "side": "left",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
-  "name": "Ulnar head of extensor carpi ulnaris.r",
-  "id": "ZA-right-ulnar-head-of-extensor-carpi-ulnaris",
-  "part": "right ulnar head of extensor carpi ulnaris",
-  "side": "right",
-  "layer": "muscles",
-  "group": "muscle"
- },
- {
   "name": "Ulnar nerve.l",
   "id": "ZA-left-ulnar-nerve",
   "part": "left ulnar nerve",
@@ -10798,14 +10374,6 @@
   "side": "right",
   "layer": "skeleton",
   "group": "ligament"
- },
- {
-  "name": "Uvula of palate",
-  "id": "ZA-uvula-of-palate",
-  "part": "uvula of palate",
-  "side": null,
-  "layer": "organs",
-  "group": "digestive"
  },
  {
   "name": "Vagus nerve (X).l",

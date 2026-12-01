@@ -1,10 +1,12 @@
 // Parts of the trunk that no open source has, drawn by hand.
 //
-// Neither BodyParts3D nor Z-Anatomy has the rings of the trachea, the sac
-// around the heart, the thoracic duct or the phrenic nerves. This script
-// draws them from textbook anatomy around parts that the model does have:
-// each shape takes its place and size from the model's own trachea, heart,
-// spine and veins, so that it sits where it belongs in this body. The
+// Neither BodyParts3D nor Z-Anatomy has, as parts that may be used, the
+// rings of the trachea, the sac around the heart, the thoracic duct with its
+// cisterna chyli, the phrenic nerves, the nerve of hearing and balance or a
+// patellar ligament of its own. This script draws them from textbook anatomy
+// around parts that the model does have: each shape takes its place and size
+// from the model's own trachea, heart, spine, veins, ear and knee, so that
+// it sits where it belongs in this body. The
 // courses are typical ones, not those of the person the model was made of.
 // The app marks every part from here as schematic.
 //
@@ -39,13 +41,15 @@ function slab(positions, y, halfHeight) {
  * The cartilages of the trachea: C-shaped rings around its front and sides,
  * open at the back, where the wall is muscle. A real trachea has 16 to 20.
  * @param {Float32Array} trachea the model's trachea
+ * @param {Float32Array} cricoid the cartilage of the larynx that the trachea hangs from
  */
-function trachealCartilages(trachea) {
+function trachealCartilages(trachea, cricoid) {
   const { min, max } = boxOf(trachea);
+  const below = boxOf(cricoid).min[1];
   const spacing = 5.6 * MM; // a ring of 4 mm and the gap to the next
   const rings = [];
   // From below the cricoid cartilage to above the division into the bronchi.
-  for (let y = max[1] - 5 * MM; y > min[1] + 9 * MM; y -= spacing) {
+  for (let y = Math.min(max[1] - 5 * MM, below - 3.5 * MM); y > min[1] + 9 * MM; y -= spacing) {
     const cut = boxOf(slab(trachea, y, 2.5 * MM));
     if (!Number.isFinite(cut.min[0])) continue;
     const radiusX = (cut.max[0] - cut.min[0]) / 2 + 0.5 * MM;
@@ -172,9 +176,9 @@ function nearestPair(a, b) {
 const ORDINALS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
 
 /**
- * The thoracic duct, the body's largest lymph vessel. It begins as a small
- * sac, the cisterna chyli, in front of the first and second lumbar vertebra,
- * climbs in front of the spine a little right of the middle, crosses to the
+ * The thoracic duct, the body's largest lymph vessel, and the cisterna
+ * chyli, the small sac in front of the first and second lumbar vertebra from
+ * which it begins. The duct climbs in front of the spine a little right of the middle, crosses to the
  * left at the fifth thoracic vertebra, climbs on into the neck, arches at
  * the seventh cervical vertebra and ends where the left subclavian vein and
  * the left internal jugular vein meet.
@@ -207,9 +211,12 @@ function thoracicDuct(cloud) {
     points.push([x + sideways * MM, y, z + (radius + 1.5) * MM]);
     radii.push(radius * MM);
   };
-  push('second lumbar', -6, 2.6); // cisterna chyli
+  push('second lumbar', -6, 2.2); // cisterna chyli
   push('first lumbar', -6, 3.0);
   push('twelfth thoracic', -5, 1.6);
+  const sac = smoothPath(points.slice(), radii.slice(), 6);
+  points.splice(0, 2);
+  radii.splice(0, 2);
   for (let n = 11; n >= 7; n--) push(`${ORDINALS[n - 1]} thoracic`, -5, 1.4);
   push('sixth thoracic', -3, 1.4);
   push('fifth thoracic', 1, 1.4); // the crossing
@@ -227,7 +234,7 @@ function thoracicDuct(cloud) {
   points.push(end);
   radii.push(1.4 * MM);
   const path = smoothPath(points, radii, 6);
-  return { mesh: tube(path.points, path.radii, 8), end };
+  return { mesh: tube(path.points, path.radii, 8), cisterna: tube(sac.points, sac.radii, 10), end };
 }
 
 /**
@@ -241,12 +248,13 @@ function thoracicDuct(cloud) {
  * @param {Float32Array} heart
  */
 function phrenicNerve(side, cloud, heart) {
+  const diaphragm = cloud('diaphragm');
   const sign = side === 'left' ? 1 : -1;
   const points = [];
   // In the neck: from the side of the fourth cervical vertebra down the
   // front of the anterior scalene muscle.
   const c4 = boxOf(cloud('fourth cervical vertebra'));
-  points.push([sign * (c4.max[0] - 2 * MM), c4.middle[1], c4.middle[2] + 4 * MM]);
+  points.push([side === 'left' ? c4.max[0] + 2 * MM : c4.min[0] - 2 * MM, c4.middle[1], c4.middle[2] + 4 * MM]);
   const scalene = cloud(`${side} scalenus anterior`);
   const muscle = boxOf(scalene);
   for (const share of [0.75, 0.45, 0.15]) {
@@ -268,8 +276,78 @@ function phrenicNerve(side, cloud, heart) {
   const to = onHeart[0];
   points.push([from[0] + (to[0] - from[0]) * 0.4, (from[1] + to[1]) / 2, from[2] + (to[2] - from[2]) * 0.6]);
   points.push(...onHeart);
+  // The end: straight down onto the diaphragm, where the nerve spreads out.
+  const last = onHeart[onHeart.length - 1];
+  let top = -Infinity;
+  for (let i = 0; i < diaphragm.length; i += 3) {
+    if (Math.hypot(diaphragm[i] - last[0], diaphragm[i + 2] - last[2]) < 12 * MM && diaphragm[i + 1] > top && diaphragm[i + 1] < last[1] + 5 * MM) top = diaphragm[i + 1];
+  }
+  if (Number.isFinite(top) && top < last[1]) points.push([last[0], top, last[2]]);
   const path = smoothPath(points, points.map(() => 1 * MM), 6);
   return tube(path.points, path.radii, 8);
+}
+
+/**
+ * The nerve of hearing and balance, the eighth cranial nerve. Its two roots
+ * come from the cochlea and from the vestibule of the inner ear, join in the
+ * internal acoustic meatus of the temporal bone and reach the brainstem at
+ * the lower edge of the pons, on its side.
+ * @param {'left' | 'right'} side
+ * @param {(name: string) => Float32Array} cloud
+ */
+function vestibulocochlearNerve(side, cloud) {
+  const sign = side === 'left' ? 1 : -1;
+  const cochlea = boxOf(cloud(`${side} cochlea`)).middle;
+  const vestibule = boxOf(cloud(`${side} vestibule of ear`)).middle;
+  const pons = boxOf(cloud('pons'));
+  const brainstem = [sign * (pons.max[0] - pons.middle[0] - 3 * MM) + pons.middle[0], pons.min[1] + 2 * MM, pons.middle[2] - 4 * MM];
+  const fromEar = [(cochlea[0] + vestibule[0]) / 2, (cochlea[1] + vestibule[1]) / 2, (cochlea[2] + vestibule[2]) / 2];
+  const join = [0, 1, 2].map((k) => fromEar[k] + (brainstem[k] - fromEar[k]) * 0.35);
+  const trunk = smoothPath([cochlea, join, brainstem], [0.7 * MM, 1.1 * MM, 1.3 * MM], 6);
+  const root = smoothPath([vestibule, join], [0.7 * MM, 0.9 * MM], 6);
+  return merge(tube(trunk.points, trunk.radii, 8), tube(root.points, root.radii, 8));
+}
+
+/**
+ * The patellar ligament: the strong band from the lower end of the kneecap
+ * to the tibia. In BodyParts3D it is the lowest stretch of the mesh of the
+ * rectus femoris. This draws a band of its own around that stretch, a
+ * little outside it, so that the ligament can be seen and selected.
+ * @param {'left' | 'right'} side
+ * @param {(name: string) => Float32Array} cloud
+ */
+function patellarLigament(side, cloud) {
+  const muscle = cloud(`${side} rectus femoris`);
+  const patella = boxOf(cloud(`${side} patella`));
+  const lowest = boxOf(muscle).min[1];
+  const sections = [];
+  for (let y = patella.min[1] + 2 * MM; y >= lowest + 1 * MM; y -= 3 * MM) {
+    const cut = boxOf(slab(muscle, y, 2 * MM));
+    if (!Number.isFinite(cut.min[0])) continue;
+    sections.push({ y, x: cut.middle[0], z: cut.middle[2], rx: (cut.max[0] - cut.min[0]) / 2 + 0.5 * MM, rz: (cut.max[2] - cut.min[2]) / 2 + 0.5 * MM });
+  }
+  const sides = 14;
+  const positions = [];
+  const indices = [];
+  for (const section of sections) {
+    for (let k = 0; k < sides; k++) {
+      const angle = (k / sides) * Math.PI * 2;
+      positions.push(section.x + Math.cos(angle) * section.rx, section.y, section.z + Math.sin(angle) * section.rz);
+    }
+  }
+  for (let i = 0; i < sections.length - 1; i++) {
+    for (let k = 0; k < sides; k++) {
+      const a = i * sides + k;
+      const b = i * sides + ((k + 1) % sides);
+      indices.push(a, b, a + sides, b, b + sides, a + sides);
+    }
+  }
+  const lastRing = (sections.length - 1) * sides;
+  for (let k = 1; k < sides - 1; k++) {
+    indices.push(0, k + 1, k);
+    indices.push(lastRing, lastRing + k, lastRing + k + 1);
+  }
+  return { mesh: { positions, indices }, lengthMm: (sections[0].y - sections[sections.length - 1].y) / MM };
 }
 
 /**
@@ -279,7 +357,8 @@ function phrenicNerve(side, cloud, heart) {
  */
 export function bodyParts(cloud, heart) {
   const typed = (mesh) => ({ positions: new Float32Array(mesh.positions), indices: new Uint32Array(mesh.indices) });
-  const rings = trachealCartilages(cloud('trachea'));
+  const rings = trachealCartilages(cloud('trachea'), cloud('cricoid cartilage'));
+  const knees = { left: patellarLigament('left', cloud), right: patellarLigament('right', cloud) };
   const duct = thoracicDuct(cloud);
   const part = (id, name, layer, group, kind, mesh, side = null) => ({ id: `OHB-${id}`, name, layer, group, side, kind, mesh: typed(mesh) });
   return {
@@ -287,10 +366,19 @@ export function bodyParts(cloud, heart) {
       part('tracheal-cartilages', 'tracheal cartilages', 'skeleton', 'cartilage', 'cartilage of airway', rings.mesh),
       part('pericardium', 'pericardium', 'organs', 'covering', 'covering of an organ', pericardium(heart)),
       part('thoracic-duct', 'thoracic duct', 'vessels', 'lymph', 'lymph vessel', duct.mesh),
+      part('cisterna-chyli', 'cisterna chyli', 'vessels', 'lymph', 'lymph vessel', duct.cisterna),
+      part('left-vestibulocochlear-nerve', 'left vestibulocochlear nerve', 'nervous', 'nerve', 'nerve', vestibulocochlearNerve('left', cloud), 'left'),
+      part('right-vestibulocochlear-nerve', 'right vestibulocochlear nerve', 'nervous', 'nerve', 'nerve', vestibulocochlearNerve('right', cloud), 'right'),
+      part('left-patellar-ligament', 'left patellar ligament', 'skeleton', 'ligament', 'joint or ligament', knees.left.mesh, 'left'),
+      part('right-patellar-ligament', 'right patellar ligament', 'skeleton', 'ligament', 'joint or ligament', knees.right.mesh, 'right'),
       part('left-phrenic-nerve', 'left phrenic nerve', 'nervous', 'nerve', 'nerve', phrenicNerve('left', cloud, heart), 'left'),
       part('right-phrenic-nerve', 'right phrenic nerve', 'nervous', 'nerve', 'nerve', phrenicNerve('right', cloud, heart), 'right'),
     ],
-    sets: [{ id: 'OHB-phrenic-nerves', name: 'phrenic nerve', parts: ['OHB-left-phrenic-nerve', 'OHB-right-phrenic-nerve'] }],
-    report: { trachealRings: rings.rings },
+    sets: [
+      { id: 'OHB-phrenic-nerves', name: 'phrenic nerve', parts: ['OHB-left-phrenic-nerve', 'OHB-right-phrenic-nerve'] },
+      { id: 'OHB-vestibulocochlear-nerves', name: 'vestibulocochlear nerve', parts: ['OHB-left-vestibulocochlear-nerve', 'OHB-right-vestibulocochlear-nerve'] },
+      { id: 'OHB-patellar-ligaments', name: 'patellar ligament', parts: ['OHB-left-patellar-ligament', 'OHB-right-patellar-ligament'] },
+    ],
+    report: { trachealRings: rings.rings, patellarLigamentMm: Math.round(knees.left.lengthMm) },
   };
 }

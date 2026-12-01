@@ -6,29 +6,35 @@ import { join } from 'node:path';
 import { parseObj } from '../obj.mjs';
 
 /** Collections of the atlas that say where something is, not what it is. */
-const NOT_A_SET =
+export const NOT_A_SET =
   /^(\d+: .*|bonus collection|nerves|peripheral nervous system|central nervous system|meninges|spinal dura|respiratory system|head|neck|trunk|thorax|abdomen|pelvis|back|(left|right) (upper|lower) limb|cranial nerves|cervical nerves|muscles|bones|joints|ligaments|systemic arteries|systemic veins|right side|left side|sense organs|appendicular (skeleton|insertions)|axial skeleton)$/;
 
 /** What to call a part's kind when the atlas gives no narrower collection. */
 const KIND_OF_GROUP = {
   ligament: 'joint or ligament', fascia: 'fascia, bursa or tendon sheath', lymph: 'lymph node', meninges: 'covering of brain or spinal cord',
   covering: 'covering of an organ', respiratory: 'airway', digestive: 'digestive organ', urogenital: 'urinary or genital organ',
+  muscle: 'muscle', nerve: 'nerve', artery: 'artery', vein: 'vein', bone: 'bone', cartilage: 'cartilage', gland: 'gland', eye: 'part of the eye', heart: 'part of the heart',
 };
 
-const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+export const slug = (text) => text.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** "Median nerve.l" -> { name: "left median nerve", side: "left" } */
 export function nameOf(zName) {
   const match = /^(.*?)(?:\.([lr]))?$/.exec(zName);
   const side = match[2] === 'l' ? 'left' : match[2] === 'r' ? 'right' : null;
   const base = match[1]
-    .replace(/\s*\((?:[IVX]+|[A-Z]{1,2}\d*(?:\+[A-Z]{1,2}\d*)?)\)/g, '') // "(X)", "(L4)", "(BI+BII)"
+    .replace(/\s*\((?:[IVX]+|B[IVX]+(?:\+B[IVX]+)?|[A-Z]{1,2}\d*(?:\+[A-Z]{1,2}\d*)?)\)/g, '') // "(X)", "(L4)", "(BI+BII)"
     .replace(/[()'*]/g, '')
     .replace(/\s+/g, ' ')
     .trim()
     .toLowerCase()
     // Terminologia Anatomica writes "bucinator"; people search for "buccinator".
-    .replace(/\bbucinator\b/, 'buccinator');
+    .replace(/\bbucinator\b/, 'buccinator')
+    // Slips of the atlas: a dot at the end, "M3-segment" beside "M3 segment", a typing error.
+    .replace(/\.$/, '')
+    .replace(/\b(m\d)-segment\b/, '$1 segment')
+    .replace(/\bsubfacial\b/, 'subfascial')
+    .replace(/^tendon sheath - abd\. pollicis longus - ext\. pollicis brevis$/, 'tendon sheath of abductor pollicis longus and extensor pollicis brevis');
   return { name: side ? `${side} ${base}` : base, side };
 }
 
@@ -111,7 +117,7 @@ export function classifyTaken(object) {
  * Reads the export of tools/data/zanatomy/export.py.
  * @param {string} exportDir
  * @param {Set<string>} takenNames names the model already has; such parts are left out
- * @returns {{ parts: object[], sets: object[], anchors: object[], leftOut: string[] }} `parts[].load()` reads the mesh
+ * @returns {{ parts: object[], anchors: object[], leftOut: string[] }} `parts[].load()` reads the mesh
  */
 export function readZAnatomy(exportDir, takenNames) {
   const manifestPath = join(exportDir, 'manifest.json');
@@ -121,7 +127,6 @@ export function readZAnatomy(exportDir, takenNames) {
   const manifest = JSON.parse(readFileSync(manifestPath, 'utf8'));
   const parts = [];
   const leftOut = [...(manifest.empty ?? []).map((n) => `${n} (no geometry)`), ...(manifest.absent ?? []).map((n) => `${n} (not in the file)`)];
-  const setMembers = new Map();
   const seen = new Set();
   for (const entry of manifest.parts) {
     // As the audit's plan named it.
@@ -131,41 +136,20 @@ export function readZAnatomy(exportDir, takenNames) {
       continue;
     }
     seen.add(name);
-    const collections = entry.collections.filter((c) => !NOT_A_SET.test(c.toLowerCase()));
     parts.push({
       id,
       name,
       side,
       layer: entry.layer,
       group: entry.group,
-      kind:
-        entry.group === 'cord'
-          ? 'spinal cord'
-          : /lobe of (left|right) lung/.test(name)
-            ? 'lobe of lung'
-            : (collections.find((c) => /nerve|plexus|trunk|muscle|joint|ligament|nodes|artery|vein/i.test(c)) ?? KIND_OF_GROUP[entry.group] ?? entry.group).replace(/'/g, '').toLowerCase(),
+      kind: entry.group === 'cord' ? 'spinal cord' : /lobe of (left|right) lung/.test(name) ? 'lobe of lung' : (KIND_OF_GROUP[entry.group] ?? entry.group),
       load: () => parseObj(readFileSync(join(exportDir, entry.file), 'utf8')),
     });
-    for (const collection of collections) {
-      const key = nameOf(collection).name;
-      if (!setMembers.has(key)) setMembers.set(key, []);
-      setMembers.get(key).push(id);
-    }
-    if (entry.group === 'cord') {
-      if (!setMembers.has('spinal cord and roots')) setMembers.set('spinal cord and roots', []);
-      setMembers.get('spinal cord and roots').push(id);
-    }
-  }
-  const names = new Set(parts.map((p) => p.name));
-  const sets = [];
-  for (const [name, ids] of setMembers) {
-    if (ids.length < 2 || names.has(name) || takenNames.has(name)) continue;
-    sets.push({ id: `ZA-set-${slug(name)}`, name, parts: ids });
   }
   const anchors = manifest.anchors.map((a) => ({
     name: a.name,
     kind: a.kind,
     load: () => parseObj(readFileSync(join(exportDir, a.file), 'utf8')),
   }));
-  return { parts, sets, anchors, leftOut };
+  return { parts, anchors, leftOut };
 }

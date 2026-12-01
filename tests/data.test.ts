@@ -208,7 +208,7 @@ describe('the hand-made ear', () => {
   it('is found by search, as parts and as sets', () => {
     const found = (text: string) => catalog.search(text).map((hit) => catalog.nameOf({ type: hit.type, index: hit.index }));
     expect(found('eardrum')).toContain('left tympanic membrane (eardrum)');
-    expect(found('cochlea').slice(0, 2)).toEqual(['left cochlea', 'right cochlea']);
+    expect(found('cochlea')).toEqual(expect.arrayContaining(['left cochlea', 'right cochlea']));
     expect(found('inner ear')[0]).toBe('inner ear');
     expect(catalog.partsOf(catalog.find('OHB-left-ear')!)).toHaveLength(11);
   });
@@ -369,6 +369,9 @@ describe('the hand-made parts of the trunk', () => {
       ['tracheal cartilages', 'cartilage'],
       ['pericardium', 'covering'],
       ['thoracic duct', 'lymph'],
+      ['cisterna chyli', 'lymph'],
+      ['left vestibulocochlear nerve', 'nerve'],
+      ['right patellar ligament', 'ligament'],
       ['left phrenic nerve', 'nerve'],
       ['right phrenic nerve', 'nerve'],
     ] as const) {
@@ -390,19 +393,143 @@ describe('the hand-made parts of the trunk', () => {
     // The rings lie around the trachea; the sac lies around the heart.
     inside('tracheal cartilages', 'trachea', 0.003);
     inside('cavity of left ventricle', 'pericardium', 0.001);
-    // The duct runs from the first lumbar vertebrae to the root of the neck, left of the middle at its end.
+    // The sac lies before the first lumbar vertebrae; the duct runs from it to the root of the neck.
     const duct = part('thoracic duct')!;
-    expect(duct.min[1]).toBeLessThan(part('first lumbar vertebra')!.max[1]);
+    const sac = part('cisterna chyli')!;
+    expect(sac.min[1]).toBeLessThan(part('first lumbar vertebra')!.max[1]);
+    expect(sac.max[1]).toBeGreaterThan(duct.min[1] - 0.002);
     expect(duct.max[1]).toBeGreaterThan(part('first thoracic vertebra')!.min[1]);
-    // A phrenic nerve runs from the neck to the diaphragm.
-    const nerve = part('left phrenic nerve')!;
-    expect(nerve.max[1]).toBeGreaterThan(part('fifth cervical vertebra')!.min[1]);
-    expect(nerve.min[1]).toBeLessThan(part('diaphragm')!.max[1] + 0.01);
+    // The first ring lies below the cricoid cartilage, not in it.
+    expect(part('tracheal cartilages')!.max[1]).toBeLessThan(part('cricoid cartilage')!.min[1]);
+    // Both phrenic nerves run from the neck down onto the diaphragm, each on its side.
+    for (const side of ['left', 'right']) {
+      const nerve = part(`${side} phrenic nerve`)!;
+      expect(nerve.max[1], side).toBeGreaterThan(part('fifth cervical vertebra')!.min[1]);
+      expect(nerve.min[1], side).toBeLessThan(part('diaphragm')!.max[1]);
+      expect(nerve.min[1], side).toBeGreaterThan(part('diaphragm')!.min[1]);
+      expect(side === 'left' ? nerve.min[0] : -nerve.max[0], side).toBeGreaterThan(0.015);
+    }
+    // The patellar ligament hangs from the kneecap and ends on the tibia.
+    for (const side of ['left', 'right']) {
+      const ligament = part(`${side} patellar ligament`)!;
+      const patella = part(`${side} patella`)!;
+      expect(ligament.group).toBe('ligament');
+      expect(ligament.schematic).toBe(true);
+      expect(ligament.max[1]).toBeGreaterThan(patella.min[1] - 0.002);
+      expect(ligament.max[1]).toBeLessThan(patella.max[1]);
+      expect(ligament.min[1]).toBeLessThan(part(`${side} tibia`)!.max[1]);
+    }
+    expect(index.reports.handMade.patellarLigamentMm).toBeGreaterThan(30);
+    expect(index.reports.handMade.patellarLigamentMm).toBeLessThan(70);
+    // The eighth cranial nerve runs from the hand-made inner ear to the pons.
+    for (const side of ['left', 'right']) {
+      const nerve = part(`${side} vestibulocochlear nerve`)!;
+      const cochlea = part(`${side} cochlea`)!;
+      const pons = part('pons')!;
+      expect(nerve.schematic).toBe(true);
+      for (const k of [0, 1, 2]) {
+        expect(nerve.min[k]!, side).toBeLessThan(Math.max(cochlea.max[k]!, pons.max[k]!) + 0.002);
+        expect(nerve.max[k]!, side).toBeGreaterThan(Math.min(cochlea.min[k]!, pons.min[k]!) - 0.002);
+      }
+      expect(Math.abs(nerve.max[0] - nerve.min[0]), side).toBeGreaterThan(0.008);
+    }
     const report = index.reports.handMade;
     expect(report.trachealRings).toBeGreaterThanOrEqual(16);
     expect(report.trachealRings).toBeLessThanOrEqual(20);
     expect(report.thoracicDuctPointsInsideBone).toBeLessThan(0.02);
-    expect(report.phrenicNervePointsInsideBone).toBeLessThan(0.1);
+    expect(report.phrenicNervePointsInsideBone).toBeLessThan(0.03);
+  });
+});
+
+describe('the head, as the owner asked for it', () => {
+  it('has all twelve cranial nerves on both sides', () => {
+    for (const name of ['olfactory', 'optic', 'oculomotor', 'trochlear', 'trigeminal', 'abducens', 'facial', 'vestibulocochlear', 'glossopharyngeal', 'vagus', 'accessory', 'hypoglossal']) {
+      for (const side of ['left', 'right']) expect(part(`${side} ${name} nerve`)?.layer, `${side} ${name} nerve`).toBe('nervous');
+    }
+    // The oculomotor nerve is its trunk from the midbrain, not only its branches in the orbit.
+    const trunk = part('left oculomotor nerve')!;
+    expect(trunk.max[2] - trunk.min[2]).toBeGreaterThan(0.05);
+  });
+
+  it('has what an early audit took for something else', () => {
+    for (const name of [
+      'left internal abdominal oblique muscle',
+      'left multifidus thoracis muscle',
+      'left superficial temporal artery',
+      'left deep femoral artery',
+      'left quadrangular membrane',
+      'left plantar calcaneocuboid ligament',
+      'sinus of frontal bone',
+    ]) {
+      expect(part(name)?.source, name).toBe('z-anatomy');
+    }
+  });
+
+  it('has no part from Z-Anatomy that the model had under another name', () => {
+    // Pairs that were taken twice until a person read them; see tools/audit/same-as.json.
+    for (const name of ['sigmoid colon', 'left quadratus plantae muscle', 'left seminal gland', 'uvula of palate', 'left superior tarsus', 'meso-appendix', 'left gastro-omental vein']) {
+      expect(part(name), name).toBeUndefined();
+    }
+  });
+});
+
+describe('other names', () => {
+  const found = (text: string) => catalog.search(text);
+  const nameOfHit = (text: string) => {
+    const [hit] = found(text);
+    return hit ? { name: catalog.nameOf({ type: hit.type, index: hit.index }), alias: hit.alias } : null;
+  };
+
+  it('point to parts and sets that exist', () => {
+    expect(index.aliases.length).toBeGreaterThan(500);
+    const names = new Set([...index.parts.map((p) => p.name), ...index.sets.map((s) => s.name)]);
+    for (const alias of index.aliases) {
+      expect(catalog.find(alias.id), alias.name).not.toBeNull();
+      expect(names.has(alias.name), alias.name).toBe(false);
+    }
+  });
+
+  it('find a structure that is drawn inside another part, and say so', () => {
+    expect(nameOfHit('caecum')).toEqual({ name: 'ascending colon', alias: { name: 'caecum', inside: true } });
+    expect(nameOfHit('cecum')?.name).toBe('ascending colon');
+    expect(nameOfHit('anal canal')?.name).toBe('rectum');
+    expect(nameOfHit('left infraorbital nerve')).toEqual({ name: 'left maxillary nerve', alias: { name: 'left infra-orbital nerve', inside: true } });
+  });
+
+  it('find a part under the name of the other vocabulary', () => {
+    expect(nameOfHit('ductus deferens')?.alias?.inside).toBe(false);
+    expect(nameOfHit('external abdominal oblique')?.name).toMatch(/external oblique/);
+    expect(nameOfHit('frontal sinus')?.name).toBe('sinus of frontal bone');
+    expect(nameOfHit('quadratus plantae')?.name).toMatch(/flexor accessorius/);
+    expect(nameOfHit('kneecap')?.name).toBe('patella');
+  });
+
+  it('find what the owner looked for in vain', () => {
+    for (const text of ['patellar ligament', 'caecum', 'pharynx', 'ductus deferens', 'frontal sinus', 'deep femoral artery', 'coracoacromial ligament', 'internal oblique', 'vestibulocochlear nerve']) {
+      expect(found(text).length, text).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe('sets made from collections of Z-Anatomy', () => {
+  const zSets = index.sets.filter((s) => s.id.startsWith('ZA-set-'));
+
+  it('hold parts of one layer, and the part they are named after', () => {
+    expect(zSets.length).toBeGreaterThan(100);
+    for (const set of zSets) {
+      expect(new Set(set.parts.map((i) => index.parts[i]!.layer)).size, set.name).toBe(1);
+      for (const side of ['', 'left ', 'right ']) {
+        const namesake = index.parts.findIndex((p) => p.name === side + set.name);
+        if (namesake >= 0) expect(set.parts, set.name).toContain(namesake);
+      }
+    }
+  });
+
+  it('do not fill a nerve with the muscles it supplies, nor a set of BodyParts3D with other parts', () => {
+    const facial = index.sets.find((s) => s.name === 'facial nerve')!;
+    expect(facial.parts.map((i) => index.parts[i]!.group)).toEqual(['nerve', 'nerve']);
+    expect(index.sets.find((s) => s.name === 'common carotid artery')!.parts).toHaveLength(2);
+    expect(index.sets.find((s) => s.name === 'facial muscles')!.parts.every((i) => index.parts[i]!.layer === 'muscles')).toBe(true);
   });
 });
 

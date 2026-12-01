@@ -32,6 +32,9 @@ const PHRASES = [
   // the lungs: "posterior basal segmental artery of right lung" and "right posterior basal segmental artery"
   [/\b(segmental|lobar) (artery|bronchus) of (left|right) lung\b/g, '$1 $2'],
   [/\bsegmental bronchus\b/g, 'segmental bronchial tree'],
+  // "medial vein of right lung" and "medial segmental vein"
+  [/\blingular vein of left lung\b/g, 'lingular vein'],
+  [/\b(apical|anterior|posterior|medial|lateral|superior|apicoposterior) vein of (left|right) lung\b/g, '$1 segmental vein'],
   [/\bupper (lobar|lobe)\b/g, 'superior $1'],
   [/\blower (lobar|lobe)\b/g, 'inferior $1'],
   // the model is one male body
@@ -52,10 +55,21 @@ const PHRASES = [
   [/\bbile duct\b/g, 'common bile duct'],
   [/\bcrico-arytenoid\b/g, 'cricoarytenoid'],
   [/\bcrico-thyroid\b/g, 'cricothyroid'],
+  [/\bgastro-?omental\b/g, 'gastroepiploic'],
+  [/\bseminal gland\b/g, 'seminal vesicle'],
+  [/\banorectal\b/g, 'rectal'],
+  [/\bcolli\b/g, 'cervicis'],
+  // Latin plurals: "interspinales" and "interspinalis", "levatores" and "levator"
+  [/([a-z])ales\b/g, '$1alis'],
+  [/([a-z])ores\b/g, '$1or'],
+  [/\binterosse(i|us|ous)\b/g, 'interosseous'],
+  [/\bintertransversari(i|us)\b/g, 'intertransversarius'],
+  // "meso-appendix" and "mesoappendix"
+  [/([a-z])-([a-z])/g, '$1$2'],
 ];
 
 /** Words that carry no meaning for the comparison. */
-const DROP = new Set(['left', 'right', 'muscle', 'muscles', 'bone', 'bones', 'of', 'the', 'and', 'proper']);
+const DROP = new Set(['left', 'right', 'muscle', 'muscles', 'bone', 'bones', 'of', 'the', 'and', 'proper', 'set', 'sets']);
 
 /** "left" | "right" | null, from a Z-Anatomy suffix or from the words. */
 export function sideOfName(name) {
@@ -70,7 +84,7 @@ export function sideOfName(name) {
 export function baseName(name) {
   return name
     .replace(/\.[lr]$/, '')
-    .replace(/\s*\((?:[IVX]+|[A-Z]{1,2}\d*(?:\+[A-Z]{1,2}\d*)?)\)/g, '')
+    .replace(/\s*\((?:[IVX]+|B[IVX]+(?:\+B[IVX]+)?|[A-Z]{1,2}\d*(?:\+[A-Z]{1,2}\d*)?)\)/g, '')
     .replace(/[()'*]/g, '')
     .replace(/\s+/g, ' ')
     .trim();
@@ -87,7 +101,7 @@ export function keyOf(name) {
   const words = text
     .split(/[^a-z0-9]+/)
     .filter((w) => w && !DROP.has(w))
-    .map((w) => (w.length > 4 ? w.replace(/(ies)$/, 'y').replace(/([^s])s$/, '$1') : w));
+    .map((w) => (w.length > 4 ? w.replace(/(ies)$/, 'y').replace(/(ch|sh|x|ss)es$/, '$1').replace(/([^s])s$/, '$1') : w));
   return words.sort().join(' ');
 }
 
