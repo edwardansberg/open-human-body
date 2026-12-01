@@ -541,6 +541,14 @@ describe('the audit', () => {
     expect(audit.modelRevision).toBe(index.revision);
   });
 
+  it('prints the reason for every structure that was considered for drawing by hand and not drawn', () => {
+    const names = JSON.parse(readFileSync(join(__dirname, '..', 'tools', 'data', 'other-names.json'), 'utf8')) as { notDrawn: Record<string, string>; inside: Record<string, string> };
+    const list = readFileSync(join(__dirname, '..', 'docs', 'audit', 'standard-list.md'), 'utf8').toLowerCase();
+    for (const name of Object.keys(names.notDrawn)) expect(list, name).toContain(`${name.toLowerCase()} [`);
+    // What is drawn inside another part is findable in the app under its own name.
+    for (const name of Object.keys(names.inside)) expect(catalog.search(name).length, name).toBeGreaterThan(0);
+  });
+
   it('is what the README reports', () => {
     const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
     const block = readme.slice(readme.indexOf('<!-- audit:start -->'), readme.indexOf('<!-- audit:end -->'));

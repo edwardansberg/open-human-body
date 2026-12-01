@@ -493,6 +493,9 @@ function decideTerm({ id, term }) {
     const basis = own.schematic ? 'drawn by hand, schematic' : 'same name';
     return { level: 'structure', status: own.source === 'z-anatomy' ? 'taken' : 'in the model', basis, as: own.name };
   }
+  // A structure that was considered for drawing by hand and not drawn is
+  // listed with its reason, whatever the rules below make of its name.
+  if (NOT_DRAWN.has(key)) return { level: 'structure', status: 'missing', basis: NOT_DRAWN.get(key) };
   // 4. Headings and kinds of things.
   if (GENERAL.test(term)) return { level: 'not a structure', status: 'not counted', basis: 'a heading, a kind of thing, or a structure that only some bodies have' };
   if (labelKeys.has(key)) return { level: 'feature', status: 'not counted', basis: 'Z-Anatomy labels it on a part; it is no part of its own' };

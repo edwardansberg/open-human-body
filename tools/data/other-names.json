@@ -48,6 +48,12 @@
   "occipitofrontalis muscle": [
    "frontalis muscle",
    "occipitalis muscle"
+  ],
+  "palmar digital nerves": [
+   "common palmar digital branches of median nerve",
+   "common palmar digital branches of ulnar nerve",
+   "proper palmar digital branches of median nerve",
+   "proper palmar digital branches of ulnar nerve"
   ]
  },
  "notDrawn": {
@@ -75,19 +81,22 @@
   "ischiocavernosus muscle": "neither source has it; a small muscle of the perineum whose shape cannot be taken from the bones",
   "superficial transverse perineal muscle": "neither source has it; a small muscle of the perineum whose shape cannot be taken from the bones",
   "deep transverse perineal muscle": "neither source has it; a small muscle of the perineum whose shape cannot be taken from the bones",
-  "external urethral sphincter": "neither source has it",
   "scrotum": "the skin of the model shows it; neither source has it as a part of its own",
   "bulbo-urethral gland": "neither source has it",
   "styloglossus muscle": "neither source has it",
   "palatoglossus muscle": "neither source has it",
   "palmaris brevis muscle": "neither source has it",
   "transverse ligament of atlas": "neither source has it",
-  "filum terminale": "neither source has it",
   "subcutaneous olecranon bursa": "neither source has it",
   "cranial arachnoid": "neither source has it; a film between dura and brain, thinner than this model can show",
   "spinal arachnoid": "neither source has it; a film between dura and cord, thinner than this model can show",
   "cranial pia": "neither source has it; it lies on the surface of the brain, which the model shows",
   "spinal pia": "neither source has it; it lies on the surface of the cord, which the model shows",
-  "parietal peritoneum": "neither source has it; a lining of the whole belly, which would hide the organs; the mesenteries and omenta are in the model"
+  "parietal peritoneum": "neither source has it; a lining of the whole belly, which would hide the organs; the mesenteries and omenta are in the model",
+  "male external urethral sphincter": "neither source has it",
+  "filum terminale internum": "neither source has it; a thread at the end of the spinal cord, thinner than the roots around it",
+  "filum terminale externum": "neither source has it; a thread at the end of the spinal cord, thinner than the roots around it",
+  "internal iliac nodes": "neither source has it; Z-Anatomy has the common and the external iliac nodes, which are in the model",
+  "mediastinal lymph nodes": "neither source has them under this name; Z-Anatomy has the paratracheal, tracheobronchial and pericardial nodes, which are in the model"
  }
 }

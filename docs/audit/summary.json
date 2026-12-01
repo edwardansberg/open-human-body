@@ -1,5 +1,5 @@
 {
- "modelRevision": "f1a019b8ee68",
+ "modelRevision": "e731ab26d628",
  "zAnatomy": {
   "objects": 7184,
   "labelsAndHelpers": 3948,
@@ -85,11 +85,11 @@
  },
  "standardList": {
   "terms": 7191,
-  "structures": 2967,
+  "structures": 2975,
   "inTheModel": 856,
   "taken": 695,
   "drawnInside": 17,
-  "missing": 1399
+  "missing": 1407
  },
  "takenIds": [
   "ZA-accessory-pancreatic-duct",
