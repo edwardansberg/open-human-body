@@ -299,3 +299,64 @@ Kind: Worked.
 
 Planning the second goal took minutes: the scaffold, the context and the first archive gave the shape. Note 24's lesson was applied (no live check among the criteria). The rule to build what does not depend on an open decision gave a useful first slice.
 
+## Session 1 continued, 2026-12-01: the human's word, and the share-alike import
+
+Framework files used: `build.md`, `publish.md`, `collaboration.md`, `evidence.md` (from the session's context). None new.
+
+What happened: the human wrote the approval of share-alike data in the agent's session. The agent downloaded Z-Anatomy and Blender, imported lungs, nerves and spinal cord, and fitted them onto the model's skeleton.
+
+### 33. Context forces out its own template fields
+
+File: `documents.md` (6,000 bytes).
+Kind: Slowed.
+
+One more durable fact, that share-alike data from two named sources is allowed, put context at exactly 6,000 bytes. To get under the limit the agent removed the starter's line "Organizational controls: none recorded" and shortened two others. Each new fact now costs an old one. See notes 5 and 20.
+
+### 34. Where a long list of downloads belongs
+
+File: `documents.md`; the agreement ("write each source, size and licence into the record").
+Kind: Open question.
+
+The human asked for every download in "the record". The work record has 6,000 bytes and is archived with each goal; the list is durable and grows. The agent keeps it in `docs/data-sources.md` and links it from context and the record. The framework names no home for an inventory of third-party material; `docs/security/` is the nearest, for access inventories.
+
+### 35. From Blocked back to work without ceremony
+
+File: `statuses.md`; `build.md`.
+Kind: Worked.
+
+When the human's word came, the record went from Blocked to Implementing in one edit, and the plan written before the wait was still right. Writing the plan for the blocked package in advance, with its assumptions and the test for each, paid off: the first assumption (same coordinates) was false, its test showed that within minutes, and the plan already named the alternative (a measured fit).
+
+### 36. Evidence for a judgment nobody here can make
+
+File: `evidence.md`; `close.md` ("Human checks need human evidence").
+Kind: Open question.
+
+Whether hand-made and fitted anatomy is right is a question for someone trained in anatomy. Neither the builder nor the owner session is. The agent recorded what it could measure (bones agree within 1.5 mm, lobes inside the rib cage, cord inside the vertebrae) and wrote "nobody with anatomical training has looked" into the limits. The framework has specialist review for security and data; it has no word for a domain check that the team cannot perform at all.
+
+Change proposed: let a record carry "Not checkable by this team" as a named limit that the briefing must repeat, so that it reaches the human each time.
+
+### 37. The second review found the real weakness, and proved note 36 half wrong
+
+File: `collaboration.md`, "Sub-agents and review"; `evidence.md`.
+Kind: Worked; one change proposed.
+
+The agent had measured the fit by a figure that flattered it (bone middles within 1.5 mm) and judged the rest by eye in a small picture. The reviewer measured what matters: a tenth of the nerve points lay inside bones, one wrongly paired bone bent the right chest, and the hand-made eardrum sat inside the bone and faced the wrong way. Every one of these was checkable without an anatomist. The agent then built the reviewer's measurements into the build, so that tests watch them.
+
+What note 36 calls "not checkable by this team" was partly checkable after all; the agent had not looked for the measurement. The lesson for the framework: "Expected results come from requirements, not from the implementation's own values" (`evidence.md`) was the rule the agent broke without noticing, by reporting the number its own method optimized.
+
+Change proposed: in `build.md`, step 3, one sentence: a figure of merit that the implementation itself minimizes is not evidence; measure the outcome a user would see.
+
+### 38. A review costs a wait, twice
+
+File: `collaboration.md`.
+Kind: Slowed.
+
+Each of the two reviews ran eight to twelve minutes. The agent's tool gives no way to wait inside a turn, so the agent ended its turn each time, which sends a report to the owner session that is not a handover. The owner session answered one of those with a decision on another matter, correctly. It works, and it is noise.
+
+### 39. A word to merge that arrived between two reports
+
+File: `checkpoint.md`; the corrected agreement.
+Kind: Worked.
+
+The owner session's word to merge the documents branch came while the review ran. It was one bounded action with its own evidence stated in the message, and took one step. Separate words for separate actions (note 21) cost little here.
+
