@@ -244,6 +244,8 @@ export class BodyModel {
 
   setSelected(parts: readonly number[]): void {
     this.selected = new Set(parts);
+    // A selected part of a group that is switched off is shown while it is selected.
+    this.applyVisibility();
     this.applyPartMaterials();
     this.onChange();
   }
@@ -270,7 +272,7 @@ export class BodyModel {
     const part = this.catalog.parts[index]!;
     return (
       this.layerState(part.layer).visible &&
-      this.isGroupVisible(part.group) &&
+      (this.isGroupVisible(part.group) || this.selected.has(index)) &&
       !this.hidden.has(index) &&
       (this.isolated === null || this.isolated.has(index))
     );

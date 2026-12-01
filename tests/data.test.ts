@@ -270,11 +270,13 @@ describe('the parts from Z-Anatomy', () => {
     expect(part('falx cerebri')?.group).toBe('meninges');
     expect(part('pleura')?.group).toBe('covering');
     expect(zParts.filter((p) => p.group === 'lymph').length).toBeGreaterThan(100);
-    expect(zParts.filter((p) => p.group === 'ligament').length).toBeGreaterThan(300);
+    expect(zParts.filter((p) => p.group === 'ligament').length).toBeGreaterThan(250);
+    expect(part('left articular capsule of knee joint')?.group).toBe('capsule');
+    expect(part('left inguinal ligament')?.group).toBe('ligament');
   });
 
   it('keep what covers other things switched off at first', () => {
-    for (const group of ['fascia', 'meninges', 'covering']) expect(index.groups[group]?.hiddenAtFirst, group).toBe(true);
+    for (const group of ['fascia', 'meninges', 'covering', 'capsule']) expect(index.groups[group]?.hiddenAtFirst, group).toBe(true);
     for (const group of ['muscle', 'nerve', 'ligament', 'lymph', 'bone']) expect(index.groups[group]?.hiddenAtFirst, group).toBeUndefined();
   });
 

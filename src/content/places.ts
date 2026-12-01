@@ -60,7 +60,7 @@ export const PLACES: PlaceDefinition[] = [
     id: 'left-knee',
     name: 'Left knee',
     about: 'Ligaments and menisci of the joint',
-    fit: { min: [0.04, 0.42, 0.0], max: [0.15, 0.56, 0.13], direction: [0.5, 0.1, 1] },
+    fit: { min: [0.03, 0.4, 0.0], max: [0.15, 0.56, 0.13], direction: [0.5, 0.1, 1] },
     layers: ['skeleton'],
     hide: ['muscles', 'nervous', 'vessels', 'organs', 'skin'],
     mode: 'orbit',

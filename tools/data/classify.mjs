@@ -27,6 +27,7 @@ export const GROUPS = {
   tooth: { layer: 'skeleton', name: 'Teeth', color: '#f5f2e8' },
   cartilage: { layer: 'skeleton', name: 'Cartilage', color: '#b9d3d6' },
   ligament: { layer: 'skeleton', name: 'Joints, ligaments and membranes', color: '#8fa9bd' },
+  capsule: { layer: 'skeleton', name: 'Joint capsules', color: '#a9bccb', hiddenAtFirst: true },
   muscle: { layer: 'muscles', name: 'Muscles', color: '#a8443c' },
   fascia: { layer: 'muscles', name: 'Fasciae, bursae and tendon sheaths', color: '#d8cdb8', hiddenAtFirst: true },
   brain: { layer: 'nervous', name: 'Brain', color: '#e3b9a8' },

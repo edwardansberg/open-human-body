@@ -96,6 +96,22 @@
   "group": "lymph"
  },
  {
+  "name": "(Intermediate lacunar node).l",
+  "id": "ZA-left-intermediate-lacunar-node",
+  "part": "left intermediate lacunar node",
+  "side": "left",
+  "layer": "vessels",
+  "group": "lymph"
+ },
+ {
+  "name": "(Intermediate lacunar node).r",
+  "id": "ZA-right-intermediate-lacunar-node",
+  "part": "right intermediate lacunar node",
+  "side": "right",
+  "layer": "vessels",
+  "group": "lymph"
+ },
+ {
   "name": "(Lateral lacunar node).l",
   "id": "ZA-left-lateral-lacunar-node",
   "part": "left lateral lacunar node",
@@ -107,6 +123,22 @@
   "name": "(Lateral lacunar node).r",
   "id": "ZA-right-lateral-lacunar-node",
   "part": "right lateral lacunar node",
+  "side": "right",
+  "layer": "vessels",
+  "group": "lymph"
+ },
+ {
+  "name": "(Medial lacunar node).l",
+  "id": "ZA-left-medial-lacunar-node",
+  "part": "left medial lacunar node",
+  "side": "left",
+  "layer": "vessels",
+  "group": "lymph"
+ },
+ {
+  "name": "(Medial lacunar node).r",
+  "id": "ZA-right-medial-lacunar-node",
+  "part": "right medial lacunar node",
   "side": "right",
   "layer": "vessels",
   "group": "lymph"
@@ -909,7 +941,7 @@
   "part": "left articular capsule of acromioclavicular joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of acromioclavicular joint.r",
@@ -917,7 +949,7 @@
   "part": "right articular capsule of acromioclavicular joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of elbow joint.l",
@@ -925,7 +957,7 @@
   "part": "left articular capsule of elbow joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of elbow joint.r",
@@ -933,7 +965,7 @@
   "part": "right articular capsule of elbow joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of glenohumeral joint.l",
@@ -941,7 +973,7 @@
   "part": "left articular capsule of glenohumeral joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of glenohumeral joint.r",
@@ -949,7 +981,7 @@
   "part": "right articular capsule of glenohumeral joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of hip joint.l",
@@ -957,7 +989,7 @@
   "part": "left articular capsule of hip joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of hip joint.r",
@@ -965,7 +997,7 @@
   "part": "right articular capsule of hip joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of interphalangeal joint of great toe.l",
@@ -973,7 +1005,7 @@
   "part": "left articular capsule of interphalangeal joint of great toe",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of interphalangeal joint of great toe.r",
@@ -981,7 +1013,7 @@
   "part": "right articular capsule of interphalangeal joint of great toe",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of knee joint.l",
@@ -989,7 +1021,7 @@
   "part": "left articular capsule of knee joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of knee joint.r",
@@ -997,7 +1029,7 @@
   "part": "right articular capsule of knee joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of radiocarpal joint.l",
@@ -1005,7 +1037,7 @@
   "part": "left articular capsule of radiocarpal joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of radiocarpal joint.r",
@@ -1013,7 +1045,7 @@
   "part": "right articular capsule of radiocarpal joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of sternoclavicular joint.l",
@@ -1021,7 +1053,7 @@
   "part": "left articular capsule of sternoclavicular joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of sternoclavicular joint.r",
@@ -1029,7 +1061,7 @@
   "part": "right articular capsule of sternoclavicular joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of superior tibiofibular joint.l",
@@ -1037,7 +1069,7 @@
   "part": "left articular capsule of superior tibiofibular joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of superior tibiofibular joint.r",
@@ -1045,7 +1077,7 @@
   "part": "right articular capsule of superior tibiofibular joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of temporomandibular joint.l",
@@ -1053,7 +1085,7 @@
   "part": "left articular capsule of temporomandibular joint",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsule of temporomandibular joint.r",
@@ -1061,7 +1093,7 @@
   "part": "right articular capsule of temporomandibular joint",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of distal interphalangeal joints of foot.l",
@@ -1069,7 +1101,7 @@
   "part": "left articular capsules of distal interphalangeal joints of foot",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of distal interphalangeal joints of foot.r",
@@ -1077,7 +1109,7 @@
   "part": "right articular capsules of distal interphalangeal joints of foot",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of distal interphalangeal joints.l",
@@ -1085,7 +1117,7 @@
   "part": "left articular capsules of distal interphalangeal joints",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of distal interphalangeal joints.r",
@@ -1093,7 +1125,7 @@
   "part": "right articular capsules of distal interphalangeal joints",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of metacarpophalangeal joints.l",
@@ -1101,7 +1133,7 @@
   "part": "left articular capsules of metacarpophalangeal joints",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of metacarpophalangeal joints.r",
@@ -1109,7 +1141,7 @@
   "part": "right articular capsules of metacarpophalangeal joints",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of metatarsophalangeal joints.l",
@@ -1117,7 +1149,7 @@
   "part": "left articular capsules of metatarsophalangeal joints",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of metatarsophalangeal joints.r",
@@ -1125,7 +1157,7 @@
   "part": "right articular capsules of metatarsophalangeal joints",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of proximal interphalangeal joints of foot.l",
@@ -1133,7 +1165,7 @@
   "part": "left articular capsules of proximal interphalangeal joints of foot",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of proximal interphalangeal joints of foot.r",
@@ -1141,7 +1173,7 @@
   "part": "right articular capsules of proximal interphalangeal joints of foot",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of proximal interphalangeal joints.l",
@@ -1149,7 +1181,7 @@
   "part": "left articular capsules of proximal interphalangeal joints",
   "side": "left",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular capsules of proximal interphalangeal joints.r",
@@ -1157,7 +1189,7 @@
   "part": "right articular capsules of proximal interphalangeal joints",
   "side": "right",
   "layer": "skeleton",
-  "group": "ligament"
+  "group": "capsule"
  },
  {
   "name": "Articular disc of acromioclavicular joint.l",
@@ -3868,16 +3900,16 @@
   "id": "ZA-left-inguinal-ligament",
   "part": "left inguinal ligament",
   "side": "left",
-  "layer": "muscles",
-  "group": "fascia"
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Inguinal ligament.r",
   "id": "ZA-right-inguinal-ligament",
   "part": "right inguinal ligament",
   "side": "right",
-  "layer": "muscles",
-  "group": "fascia"
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Intercapitular veins of foot.l",
@@ -4182,6 +4214,38 @@
   "side": null,
   "layer": "skeleton",
   "group": "ligament"
+ },
+ {
+  "name": "Intertransverse ligaments.l",
+  "id": "ZA-left-intertransverse-ligaments",
+  "part": "left intertransverse ligaments",
+  "side": "left",
+  "layer": "skeleton",
+  "group": "ligament"
+ },
+ {
+  "name": "Intertransverse ligaments.r",
+  "id": "ZA-right-intertransverse-ligaments",
+  "part": "right intertransverse ligaments",
+  "side": "right",
+  "layer": "skeleton",
+  "group": "ligament"
+ },
+ {
+  "name": "Intertubercular tendon sheath.l",
+  "id": "ZA-left-intertubercular-tendon-sheath",
+  "part": "left intertubercular tendon sheath",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Intertubercular tendon sheath.r",
+  "id": "ZA-right-intertubercular-tendon-sheath",
+  "part": "right intertubercular tendon sheath",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
  },
  {
   "name": "Intra-articular ligament of head of rib",
@@ -5230,6 +5294,14 @@
   "side": null,
   "layer": "vessels",
   "group": "artery"
+ },
+ {
+  "name": "Median sacral nodes",
+  "id": "ZA-median-sacral-nodes",
+  "part": "median sacral nodes",
+  "side": null,
+  "layer": "vessels",
+  "group": "lymph"
  },
  {
   "name": "Meningeal branch of maxillary nerve.l",
@@ -9012,32 +9084,32 @@
   "id": "ZA-left-superficial-transverse-metacarpal-ligament",
   "part": "left superficial transverse metacarpal ligament",
   "side": "left",
-  "layer": "muscles",
-  "group": "fascia"
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Superficial transverse metacarpal ligament.r",
   "id": "ZA-right-superficial-transverse-metacarpal-ligament",
   "part": "right superficial transverse metacarpal ligament",
   "side": "right",
-  "layer": "muscles",
-  "group": "fascia"
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Superficial transverse metatarsal ligament.l",
   "id": "ZA-left-superficial-transverse-metatarsal-ligament",
   "part": "left superficial transverse metatarsal ligament",
   "side": "left",
-  "layer": "muscles",
-  "group": "fascia"
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Superficial transverse metatarsal ligament.r",
   "id": "ZA-right-superficial-transverse-metatarsal-ligament",
   "part": "right superficial transverse metatarsal ligament",
   "side": "right",
-  "layer": "muscles",
-  "group": "fascia"
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Superior bursa of biceps femoris muscle.l",
@@ -9752,6 +9824,38 @@
   "group": "fascia"
  },
  {
+  "name": "Tendon sheath of extensor carpi ulnaris.l",
+  "id": "ZA-left-tendon-sheath-of-extensor-carpi-ulnaris",
+  "part": "left tendon sheath of extensor carpi ulnaris",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of extensor carpi ulnaris.r",
+  "id": "ZA-right-tendon-sheath-of-extensor-carpi-ulnaris",
+  "part": "right tendon sheath of extensor carpi ulnaris",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of extensor digiti minimi manus.l",
+  "id": "ZA-left-tendon-sheath-of-extensor-digiti-minimi-manus",
+  "part": "left tendon sheath of extensor digiti minimi manus",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of extensor digiti minimi manus.r",
+  "id": "ZA-right-tendon-sheath-of-extensor-digiti-minimi-manus",
+  "part": "right tendon sheath of extensor digiti minimi manus",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
   "name": "Tendon sheath of extensor digitorum and extensor indicis.l",
   "id": "ZA-left-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
   "part": "left tendon sheath of extensor digitorum and extensor indicis",
@@ -9784,6 +9888,38 @@
   "group": "fascia"
  },
  {
+  "name": "Tendon sheath of extensor hallucis longus.l",
+  "id": "ZA-left-tendon-sheath-of-extensor-hallucis-longus",
+  "part": "left tendon sheath of extensor hallucis longus",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of extensor hallucis longus.r",
+  "id": "ZA-right-tendon-sheath-of-extensor-hallucis-longus",
+  "part": "right tendon sheath of extensor hallucis longus",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of extensor pollicis longus.l",
+  "id": "ZA-left-tendon-sheath-of-extensor-pollicis-longus",
+  "part": "left tendon sheath of extensor pollicis longus",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of extensor pollicis longus.r",
+  "id": "ZA-right-tendon-sheath-of-extensor-pollicis-longus",
+  "part": "right tendon sheath of extensor pollicis longus",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
   "name": "Tendon sheath of extensors carpi radialis.l",
   "id": "ZA-left-tendon-sheath-of-extensors-carpi-radialis",
   "part": "left tendon sheath of extensors carpi radialis",
@@ -9795,6 +9931,22 @@
   "name": "Tendon sheath of extensors carpi radialis.r",
   "id": "ZA-right-tendon-sheath-of-extensors-carpi-radialis",
   "part": "right tendon sheath of extensors carpi radialis",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of flexor carpi radialis.l",
+  "id": "ZA-left-tendon-sheath-of-flexor-carpi-radialis",
+  "part": "left tendon sheath of flexor carpi radialis",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of flexor carpi radialis.r",
+  "id": "ZA-right-tendon-sheath-of-flexor-carpi-radialis",
+  "part": "right tendon sheath of flexor carpi radialis",
   "side": "right",
   "layer": "muscles",
   "group": "fascia"
@@ -9827,6 +9979,22 @@
   "name": "Tendon sheath of flexor hallucis longus.r",
   "id": "ZA-right-tendon-sheath-of-flexor-hallucis-longus",
   "part": "right tendon sheath of flexor hallucis longus",
+  "side": "right",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of flexor pollicis longus.l",
+  "id": "ZA-left-tendon-sheath-of-flexor-pollicis-longus",
+  "part": "left tendon sheath of flexor pollicis longus",
+  "side": "left",
+  "layer": "muscles",
+  "group": "fascia"
+ },
+ {
+  "name": "Tendon sheath of flexor pollicis longus.r",
+  "id": "ZA-right-tendon-sheath-of-flexor-pollicis-longus",
+  "part": "right tendon sheath of flexor pollicis longus",
   "side": "right",
   "layer": "muscles",
   "group": "fascia"
@@ -10430,6 +10598,22 @@
   "side": null,
   "layer": "nervous",
   "group": "cord"
+ },
+ {
+  "name": "Zona orbicularis.l",
+  "id": "ZA-left-zona-orbicularis",
+  "part": "left zona orbicularis",
+  "side": "left",
+  "layer": "skeleton",
+  "group": "ligament"
+ },
+ {
+  "name": "Zona orbicularis.r",
+  "id": "ZA-right-zona-orbicularis",
+  "part": "right zona orbicularis",
+  "side": "right",
+  "layer": "skeleton",
+  "group": "ligament"
  },
  {
   "name": "Zygomaticus major muscle.l",

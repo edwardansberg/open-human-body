@@ -665,7 +665,7 @@ async function main() {
   // BodyParts3D of the same kind is probably that part under another name,
   // which the audit's rules did not see. The list is for a person to look at.
   const FAMILY = {
-    bone: 'hard', cartilage: 'hard', tooth: 'hard', ligament: 'ligament', muscle: 'muscle', fascia: 'fascia', artery: 'vessel', vein: 'vessel',
+    bone: 'hard', cartilage: 'hard', tooth: 'hard', ligament: 'ligament', capsule: 'ligament', muscle: 'muscle', fascia: 'fascia', artery: 'vessel', vein: 'vessel',
     heart: 'heart', lymph: 'lymph', nerve: 'nerve', cord: 'nerve', brain: 'brain', meninges: 'meninges', respiratory: 'organ', digestive: 'organ',
     urogenital: 'organ', gland: 'organ', eye: 'organ', ear: 'organ', covering: 'covering', otherOrgan: 'organ', skin: 'skin', hair: 'skin',
   };

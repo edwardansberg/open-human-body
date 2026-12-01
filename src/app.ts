@@ -124,13 +124,10 @@ export class App {
     if (selection) {
       const parts = this.catalog.partsOf(selection);
       // Selecting from the search must show the thing, also when its layer
-      // or group is switched off.
+      // is switched off. A group that is switched off stays off: the model
+      // shows the selected parts of it, and no more, while they are selected.
       for (const layer of this.catalog.layersOf(selection)) {
         if (!this.model.layerState(layer).visible) void this.model.setLayerVisible(layer, true);
-      }
-      for (const index of parts) {
-        const group = this.catalog.parts[index]!.group;
-        if (!this.model.isGroupVisible(group)) this.model.setGroupVisible(group, true);
       }
       // ... and when "Hide" or "Show only this" had removed it.
       this.model.unhide(parts);

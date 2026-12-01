@@ -84,9 +84,13 @@ export function classifyTaken(object) {
       if (/cartilage/.test(name)) return at('skeleton', 'cartilage');
       return at('skeleton', 'bone');
     case '3':
+      // A capsule wraps its joint and hides the ligaments and menisci in it.
+      if (/capsule/.test(name)) return at('skeleton', 'capsule');
       return at('skeleton', 'ligament');
     case '4':
-      if (/fascia|aponeurosis|retinaculum|septum|sheath|bursa|membrane|tract\b|band|expansion|ligament|arch\b|raphe|ring|linea|trochlea|vincul|chiasm/.test(name)) return at('muscles', 'fascia');
+      // The atlas files a few ligaments with the muscles.
+      if (/ligament/.test(name)) return at('skeleton', 'ligament');
+      if (/fascia|aponeurosis|retinaculum|septum|sheath|bursa|membrane|tract\b|band|expansion|arch\b|raphe|ring|linea|trochlea|vincul|chiasm/.test(name)) return at('muscles', 'fascia');
       return at('muscles', 'muscle');
     case '5':
       if (has('Heart') || /ventricle|atrium|valve|leaflet|papillary|septum/.test(name)) return at('organs', 'heart');

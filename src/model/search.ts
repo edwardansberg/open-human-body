@@ -75,8 +75,12 @@ export class SearchIndex {
   }
 
   search(text: string, limit = 30): SearchHit[] {
-    const query = normalize(text);
+    let query = normalize(text);
     if (query.length === 0) return [];
+    // "masseter muscle", "frontal bone": the names of one vocabulary carry
+    // these words and those of the other do not.
+    const telling = query.split(' ').filter((word) => !/^(muscle|muscles|bone|bones)$/.test(word));
+    if (telling.length > 0) query = telling.join(' ');
     const hits: SearchHit[] = [];
     const idQuery = /^(fma)? ?\d+$/.test(query) ? 'FMA' + query.replace(/\D/g, '') : null;
     const collect = (type: 'part' | 'set', names: string[], items: readonly Searchable[]) => {

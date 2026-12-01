@@ -105,6 +105,10 @@
    "target": "brachiocephalic artery"
   },
   {
+   "name": "central canal",
+   "target": "central canal of spinal cord"
+  },
+  {
    "name": "circumflex artery of heart",
    "target": "circumflex branch of left coronary artery"
   },
@@ -1647,6 +1651,10 @@
   {
    "name": "mesocolon",
    "target": "transverse mesocolon"
+  },
+  {
+   "name": "mucosa of stomach",
+   "target": "stomach"
   },
   {
    "name": "nasal septal cartilage",
@@ -3295,6 +3303,8 @@
     "ZA-right-intermuscular-gluteal-bursae",
     "ZA-left-internal-abdominal-oblique-muscle",
     "ZA-right-internal-abdominal-oblique-muscle",
+    "ZA-left-intertubercular-tendon-sheath",
+    "ZA-right-intertubercular-tendon-sheath",
     "ZA-left-investing-abdominal-fascia",
     "ZA-right-investing-abdominal-fascia",
     "ZA-left-lateral-femoral-intermuscular-septum",
@@ -3455,16 +3465,28 @@
     "ZA-right-tendon-of-extensor-digitorum-longus",
     "ZA-left-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
     "ZA-right-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
+    "ZA-left-tendon-sheath-of-extensor-carpi-ulnaris",
+    "ZA-right-tendon-sheath-of-extensor-carpi-ulnaris",
+    "ZA-left-tendon-sheath-of-extensor-digiti-minimi-manus",
+    "ZA-right-tendon-sheath-of-extensor-digiti-minimi-manus",
     "ZA-left-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
     "ZA-right-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
     "ZA-left-tendon-sheath-of-extensor-digitorum-longus",
     "ZA-right-tendon-sheath-of-extensor-digitorum-longus",
+    "ZA-left-tendon-sheath-of-extensor-hallucis-longus",
+    "ZA-right-tendon-sheath-of-extensor-hallucis-longus",
+    "ZA-left-tendon-sheath-of-extensor-pollicis-longus",
+    "ZA-right-tendon-sheath-of-extensor-pollicis-longus",
     "ZA-left-tendon-sheath-of-extensors-carpi-radialis",
     "ZA-right-tendon-sheath-of-extensors-carpi-radialis",
+    "ZA-left-tendon-sheath-of-flexor-carpi-radialis",
+    "ZA-right-tendon-sheath-of-flexor-carpi-radialis",
     "ZA-left-tendon-sheath-of-flexor-digitorum-longus",
     "ZA-right-tendon-sheath-of-flexor-digitorum-longus",
     "ZA-left-tendon-sheath-of-flexor-hallucis-longus",
     "ZA-right-tendon-sheath-of-flexor-hallucis-longus",
+    "ZA-left-tendon-sheath-of-flexor-pollicis-longus",
+    "ZA-right-tendon-sheath-of-flexor-pollicis-longus",
     "ZA-left-tendon-sheath-of-tibialis-anterior",
     "ZA-right-tendon-sheath-of-tibialis-anterior",
     "ZA-left-tendon-sheath-of-tibialis-posterior-muscle",
@@ -4509,6 +4531,8 @@
     "ZA-left-interpectoral-nodes",
     "ZA-right-interpectoral-nodes",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-left-intra-articular-ligament-of-head-of-rib",
     "ZA-right-intra-articular-ligament-of-head-of-rib",
     "ZA-left-investing-abdominal-fascia",
@@ -4544,6 +4568,7 @@
     "ZA-left-medial-pectoral-nerve",
     "ZA-right-medial-pectoral-nerve",
     "ZA-median-sacral-artery",
+    "ZA-median-sacral-nodes",
     "ZA-middle-colic-nodes",
     "ZA-left-middle-layer-of-thoracolumbar-fascia",
     "ZA-right-middle-layer-of-thoracolumbar-fascia",
@@ -4971,6 +4996,7 @@
     "taenia mesocolica",
     "transverse mesocolon",
     "middle colic artery",
+    "stomach",
     "left musculophrenic artery",
     "right musculophrenic artery",
     "left musculophrenic vein",
@@ -5120,7 +5146,6 @@
     "right sternohyoid",
     "left sternothyroid",
     "right sternothyroid",
-    "stomach",
     "straight part of left cricothyroid",
     "straight part of right cricothyroid",
     "left stylohyoid",
@@ -5308,6 +5333,7 @@
     "mesoappendix",
     "taenia mesocolica",
     "transverse mesocolon",
+    "stomach",
     "left posterior basal segmental bronchial tree",
     "esophagus",
     "taenia omentalis",
@@ -5324,7 +5350,6 @@
     "right main bronchus proper",
     "left seminal vesicle",
     "right seminal vesicle",
-    "stomach",
     "left sublingual gland",
     "right sublingual gland",
     "left submandibular gland",
@@ -5391,6 +5416,7 @@
     "left lower second secondary premolar tooth",
     "right lower second secondary premolar tooth",
     "taenia mesocolica",
+    "stomach",
     "esophagus",
     "taenia omentalis",
     "pancreas",
@@ -5398,7 +5424,6 @@
     "hepatovenous segment vii",
     "hepatovenous segment viii",
     "caudate lobe of liver",
-    "stomach",
     "left sublingual gland",
     "right sublingual gland",
     "left submandibular gland",
@@ -5628,6 +5653,7 @@
     "ZA-left-talonavicular-ligament",
     "ZA-left-tendon-of-extensor-digitorum-longus",
     "ZA-left-tendon-sheath-of-extensor-digitorum-longus",
+    "ZA-left-tendon-sheath-of-extensor-hallucis-longus",
     "ZA-left-tendon-sheath-of-flexor-digitorum-longus",
     "ZA-left-tendon-sheath-of-flexor-hallucis-longus",
     "ZA-left-tendon-sheath-of-tibialis-anterior",
@@ -5643,7 +5669,8 @@
     "ZA-left-triradiate-cartilage",
     "ZA-left-trochanteric-bursa-of-gluteus-maximus-muscle",
     "ZA-left-trochanteric-bursa-of-gluteus-medius-muscle",
-    "ZA-left-trochanteric-bursa-of-gluteus-minimus-muscle"
+    "ZA-left-trochanteric-bursa-of-gluteus-minimus-muscle",
+    "ZA-left-zona-orbicularis"
    ],
    "model": [
     "left adductor minimus",
@@ -6124,6 +6151,7 @@
     "ZA-right-talonavicular-ligament",
     "ZA-right-tendon-of-extensor-digitorum-longus",
     "ZA-right-tendon-sheath-of-extensor-digitorum-longus",
+    "ZA-right-tendon-sheath-of-extensor-hallucis-longus",
     "ZA-right-tendon-sheath-of-flexor-digitorum-longus",
     "ZA-right-tendon-sheath-of-flexor-hallucis-longus",
     "ZA-right-tendon-sheath-of-tibialis-anterior",
@@ -6139,7 +6167,8 @@
     "ZA-right-triradiate-cartilage",
     "ZA-right-trochanteric-bursa-of-gluteus-maximus-muscle",
     "ZA-right-trochanteric-bursa-of-gluteus-medius-muscle",
-    "ZA-right-trochanteric-bursa-of-gluteus-minimus-muscle"
+    "ZA-right-trochanteric-bursa-of-gluteus-minimus-muscle",
+    "ZA-right-zona-orbicularis"
    ],
    "model": [
     "right adductor minimus",
@@ -6286,8 +6315,12 @@
     "ZA-right-fibular-node",
     "ZA-left-intermediate-deep-inguinal-node",
     "ZA-right-intermediate-deep-inguinal-node",
+    "ZA-left-intermediate-lacunar-node",
+    "ZA-right-intermediate-lacunar-node",
     "ZA-left-lateral-lacunar-node",
     "ZA-right-lateral-lacunar-node",
+    "ZA-left-medial-lacunar-node",
+    "ZA-right-medial-lacunar-node",
     "ZA-left-posterior-tibial-node",
     "ZA-right-posterior-tibial-node",
     "ZA-left-proximal-deep-inguinal-node",
@@ -6367,6 +6400,7 @@
     "ZA-medial-common-iliac-nodes",
     "ZA-left-medial-external-iliac-nodes",
     "ZA-right-medial-external-iliac-nodes",
+    "ZA-median-sacral-nodes",
     "ZA-middle-colic-nodes",
     "ZA-left-nasolabial-node",
     "ZA-right-nasolabial-node",
@@ -6595,6 +6629,8 @@
     "ZA-left-internal-intercostal-membrane",
     "ZA-right-internal-intercostal-membrane",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-left-intra-articular-ligament-of-head-of-rib",
     "ZA-right-intra-articular-ligament-of-head-of-rib",
     "ZA-left-inferior-lobar-bronchus",
@@ -6965,6 +7001,7 @@
     "right auditory tube",
     "left caudate nucleus",
     "right caudate nucleus",
+    "central canal of spinal cord",
     "choroid plexus of cerebral hemisphere",
     "left cingulate gyrus",
     "right cingulate gyrus",
@@ -7057,6 +7094,8 @@
     "right tympanic membrane (eardrum)",
     "left vestibule of ear",
     "right vestibule of ear",
+    "left vestibulocochlear nerve",
+    "right vestibulocochlear nerve",
     "left vitreous body",
     "right vitreous body",
     "white matter of left cerebral hemisphere",
@@ -7130,6 +7169,7 @@
     "ZA-left-inferior-trunk-of-brachial-plexus",
     "ZA-left-interclavicular-ligament",
     "ZA-left-interosseous-metacarpal-ligaments",
+    "ZA-left-intertubercular-tendon-sheath",
     "ZA-left-lateral-antebrachial-cutaneous-nerve",
     "ZA-left-lateral-intermuscular-septum-of-arm",
     "ZA-left-lateral-pectoral-nerve",
@@ -7206,8 +7246,13 @@
     "ZA-left-supratrochlear-nodes",
     "ZA-left-synovial-sheaths-of-digits-of-hand",
     "ZA-left-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
+    "ZA-left-tendon-sheath-of-extensor-carpi-ulnaris",
+    "ZA-left-tendon-sheath-of-extensor-digiti-minimi-manus",
     "ZA-left-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
+    "ZA-left-tendon-sheath-of-extensor-pollicis-longus",
     "ZA-left-tendon-sheath-of-extensors-carpi-radialis",
+    "ZA-left-tendon-sheath-of-flexor-carpi-radialis",
+    "ZA-left-tendon-sheath-of-flexor-pollicis-longus",
     "ZA-left-thoracodorsal-nerve",
     "ZA-left-transverse-humeral-ligament",
     "ZA-left-trapeziotrapezoidal-interosseous-ligament",
@@ -7636,7 +7681,9 @@
     "left optic nerve",
     "right optic nerve",
     "left trochlear nerve",
-    "right trochlear nerve"
+    "right trochlear nerve",
+    "left vestibulocochlear nerve",
+    "right vestibulocochlear nerve"
    ]
   },
   "Peripheral nervous system": {
@@ -7877,7 +7924,9 @@
     "left optic nerve",
     "right optic nerve",
     "left trochlear nerve",
-    "right trochlear nerve"
+    "right trochlear nerve",
+    "left vestibulocochlear nerve",
+    "right vestibulocochlear nerve"
    ]
   },
   "Right upper limb": {
@@ -7947,6 +7996,7 @@
     "ZA-right-inferior-trunk-of-brachial-plexus",
     "ZA-right-interclavicular-ligament",
     "ZA-right-interosseous-metacarpal-ligaments",
+    "ZA-right-intertubercular-tendon-sheath",
     "ZA-right-lateral-antebrachial-cutaneous-nerve",
     "ZA-right-lateral-intermuscular-septum-of-arm",
     "ZA-right-lateral-pectoral-nerve",
@@ -8023,8 +8073,13 @@
     "ZA-right-supratrochlear-nodes",
     "ZA-right-synovial-sheaths-of-digits-of-hand",
     "ZA-right-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
+    "ZA-right-tendon-sheath-of-extensor-carpi-ulnaris",
+    "ZA-right-tendon-sheath-of-extensor-digiti-minimi-manus",
     "ZA-right-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
+    "ZA-right-tendon-sheath-of-extensor-pollicis-longus",
     "ZA-right-tendon-sheath-of-extensors-carpi-radialis",
+    "ZA-right-tendon-sheath-of-flexor-carpi-radialis",
+    "ZA-right-tendon-sheath-of-flexor-pollicis-longus",
     "ZA-right-thoracodorsal-nerve",
     "ZA-right-transverse-humeral-ligament",
     "ZA-right-trapeziotrapezoidal-interosseous-ligament",
@@ -9659,7 +9714,9 @@
     "left optic nerve",
     "right optic nerve",
     "left trochlear nerve",
-    "right trochlear nerve"
+    "right trochlear nerve",
+    "left vestibulocochlear nerve",
+    "right vestibulocochlear nerve"
    ]
   },
   "Head": {
@@ -9965,6 +10022,7 @@
     "right callosomarginal artery",
     "left caudate nucleus",
     "right caudate nucleus",
+    "central canal of spinal cord",
     "choroid plexus of cerebral hemisphere",
     "left cingulate gyrus",
     "right cingulate gyrus",
@@ -10192,6 +10250,8 @@
     "right vertebral artery",
     "left vestibule of ear",
     "right vestibule of ear",
+    "left vestibulocochlear nerve",
+    "right vestibulocochlear nerve",
     "left vitreous body",
     "right vitreous body",
     "vomer",
@@ -10840,6 +10900,8 @@
     "ZA-left-inferior-deep-lateral-cervical-nodes",
     "ZA-right-inferior-deep-lateral-cervical-nodes",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-left-jugulodigastric-node",
     "ZA-right-jugulodigastric-node",
     "ZA-left-lateral-superior-jugular-node",
@@ -11022,6 +11084,8 @@
     "ZA-left-interosseous-sacro-iliac-ligament",
     "ZA-right-interosseous-sacro-iliac-ligament",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-lesser-omentum",
     "ZA-ligamenta-flava",
     "ZA-nucleus-pulposus-l1-l2",
@@ -11070,6 +11134,7 @@
     "mesoappendix",
     "taenia mesocolica",
     "transverse mesocolon",
+    "stomach",
     "taenia omentalis",
     "pancreas",
     "pancreatic duct",
@@ -11078,7 +11143,6 @@
     "caudate lobe of liver",
     "ureter",
     "sacrum",
-    "stomach",
     "left adrenal gland",
     "right adrenal gland",
     "transverse colon",
@@ -11262,6 +11326,8 @@
     "ZA-left-intersesamoid-ligament",
     "ZA-right-intersesamoid-ligament",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-left-intra-articular-ligament-of-head-of-rib",
     "ZA-right-intra-articular-ligament-of-head-of-rib",
     "ZA-left-ischiofemoral-ligament",
@@ -11467,7 +11533,9 @@
     "ZA-right-ulnopisiform-ligament",
     "ZA-left-ulnopisiform-ligament",
     "ZA-left-ulnotriquetral-ligament",
-    "ZA-right-ulnotriquetral-ligament"
+    "ZA-right-ulnotriquetral-ligament",
+    "ZA-left-zona-orbicularis",
+    "ZA-right-zona-orbicularis"
    ],
    "model": [
     "interosseous membrane of left leg",
@@ -11522,7 +11590,9 @@
     "ZA-left-pubofemoral-ligament",
     "ZA-right-pubofemoral-ligament",
     "ZA-left-transverse-acetabular-ligament",
-    "ZA-right-transverse-acetabular-ligament"
+    "ZA-right-transverse-acetabular-ligament",
+    "ZA-left-zona-orbicularis",
+    "ZA-right-zona-orbicularis"
    ],
    "model": []
   },
@@ -11940,6 +12010,7 @@
     "midbrain",
     "left caudate nucleus",
     "right caudate nucleus",
+    "central canal of spinal cord",
     "choroid plexus of cerebral hemisphere",
     "left cingulate gyrus",
     "left insula",
@@ -13001,6 +13072,8 @@
     "ZA-left-dorsal-parts-of-lateral-intertransversarii-lumborum-muscles",
     "ZA-right-dorsal-parts-of-lateral-intertransversarii-lumborum-muscles",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-left-latissimus-dorsi-muscle",
     "ZA-right-latissimus-dorsi-muscle",
     "ZA-ligamenta-flava",
@@ -13166,6 +13239,8 @@
     "ZA-left-intercornual-ligament",
     "ZA-right-intercornual-ligament",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-ligamenta-flava",
     "ZA-nuchal-ligament",
     "ZA-posterior-longitudinal-ligament",
@@ -13178,6 +13253,8 @@
     "ZA-anterior-longitudinal-ligament",
     "ZA-coccyx",
     "ZA-interspinous-ligaments",
+    "ZA-left-intertransverse-ligaments",
+    "ZA-right-intertransverse-ligaments",
     "ZA-left-intra-articular-ligament-of-head-of-rib",
     "ZA-right-intra-articular-ligament-of-head-of-rib",
     "ZA-ligamenta-flava",
@@ -15084,6 +15161,12 @@
     "right caudate nucleus"
    ]
   },
+  "Central structures of spinal cord": {
+   "taken": [],
+   "model": [
+    "central canal of spinal cord"
+   ]
+  },
   "Cranial pia": {
    "taken": [],
    "model": [
@@ -15190,7 +15273,9 @@
   "Vestibulocochlear nerve (VIII)": {
    "taken": [],
    "model": [
-    "vestibulocochlear nerve"
+    "vestibulocochlear nerve",
+    "left vestibulocochlear nerve",
+    "right vestibulocochlear nerve"
    ]
   },
   "Common fibular nerve": {
@@ -15211,22 +15296,36 @@
     "ZA-right-common-flexor-tendon-sheath",
     "ZA-left-common-tendon-sheath-of-fibularis-muscles",
     "ZA-right-common-tendon-sheath-of-fibularis-muscles",
+    "ZA-left-intertubercular-tendon-sheath",
+    "ZA-right-intertubercular-tendon-sheath",
     "ZA-left-plantar-tendon-sheath-of-fibularis-longus-muscle",
     "ZA-right-plantar-tendon-sheath-of-fibularis-longus-muscle",
     "ZA-left-synovial-sheaths-of-digits-of-hand",
     "ZA-right-synovial-sheaths-of-digits-of-hand",
     "ZA-left-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
     "ZA-right-tendon-sheath-of-abductor-pollicis-longus-and-extensor-pollicis-brevis",
+    "ZA-left-tendon-sheath-of-extensor-carpi-ulnaris",
+    "ZA-right-tendon-sheath-of-extensor-carpi-ulnaris",
+    "ZA-left-tendon-sheath-of-extensor-digiti-minimi-manus",
+    "ZA-right-tendon-sheath-of-extensor-digiti-minimi-manus",
     "ZA-left-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
     "ZA-right-tendon-sheath-of-extensor-digitorum-and-extensor-indicis",
     "ZA-left-tendon-sheath-of-extensor-digitorum-longus",
     "ZA-right-tendon-sheath-of-extensor-digitorum-longus",
+    "ZA-left-tendon-sheath-of-extensor-hallucis-longus",
+    "ZA-right-tendon-sheath-of-extensor-hallucis-longus",
+    "ZA-left-tendon-sheath-of-extensor-pollicis-longus",
+    "ZA-right-tendon-sheath-of-extensor-pollicis-longus",
     "ZA-left-tendon-sheath-of-extensors-carpi-radialis",
     "ZA-right-tendon-sheath-of-extensors-carpi-radialis",
+    "ZA-left-tendon-sheath-of-flexor-carpi-radialis",
+    "ZA-right-tendon-sheath-of-flexor-carpi-radialis",
     "ZA-left-tendon-sheath-of-flexor-digitorum-longus",
     "ZA-right-tendon-sheath-of-flexor-digitorum-longus",
     "ZA-left-tendon-sheath-of-flexor-hallucis-longus",
     "ZA-right-tendon-sheath-of-flexor-hallucis-longus",
+    "ZA-left-tendon-sheath-of-flexor-pollicis-longus",
+    "ZA-right-tendon-sheath-of-flexor-pollicis-longus",
     "ZA-left-tendon-sheath-of-tibialis-anterior",
     "ZA-right-tendon-sheath-of-tibialis-anterior",
     "ZA-left-tendon-sheath-of-tibialis-posterior-muscle",
