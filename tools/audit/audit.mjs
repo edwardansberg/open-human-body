@@ -753,6 +753,7 @@ const overview = [
   '',
   '- The shape test compares boxes, not surfaces. Two different things in the same place can be taken for one, and then a structure the model lacks is reported as present.',
   '- The standard list, as Z-Anatomy ships it, has typing errors and headings of Z-Anatomy among its terms; a misspelt term is reported as missing.',
+  '- Terminologia Anatomica is the work of the Federative International Programme for Anatomical Terminology (FIPAT), which publishes it at https://fipat.library.dal.ca/ta2/ under the licence CC BY-ND 4.0. This audit cites its English terms with the running numbers of Z-Anatomy\'s file, not FIPAT\'s own identifiers.',
   '- Terminologia Anatomica is the work of the Federative International Programme for Anatomical Terminology. This audit cites its terms and numbers as Z-Anatomy ships them.',
   '',
 ];
@@ -765,18 +766,19 @@ writeFileSync(join(outDir, 'README.md'), overview.join('\n'));
   const end = '<!-- audit:end -->';
   if (!readme.includes(start) || !readme.includes(end)) fail('README.md has lost its audit marks');
   const bySource = (id) => index.parts.filter((p) => p.source === id).length;
+  const missingBranches = terms.filter((t) => t.level === 'structure' && t.status === 'missing' && BRANCH.test(t.term)).length;
   const missingByChapter = CHAPTERS.map(([, id, title]) => [title, terms.filter((t) => t.chapter === id && t.level === 'structure' && t.status === 'missing').length]).filter(
     ([, n]) => n > 0,
   );
   const block = [
     start,
-    `${index.parts.length.toLocaleString('en')} named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. ${bySource('bodyparts3d').toLocaleString('en')} are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. ${bySource('z-anatomy').toLocaleString('en')} are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): everything it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. ${bySource('schematic')} are drawn by hand.`,
+    `${index.parts.length.toLocaleString('en')} named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. ${bySource('bodyparts3d').toLocaleString('en')} are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. ${bySource('z-anatomy').toLocaleString('en')} are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): what it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. Not taken from it: its ear and kidney, the inside of its brain, nails and eyelashes; the audit says why. ${bySource('schematic')} are drawn by hand.`,
     '',
-    `**The model is not complete.** An [audit](docs/audit/README.md) compares it, structure by structure, with all of Z-Anatomy and with the standard list of anatomy, Terminologia Anatomica. Of the ${summary.standardList.structures.toLocaleString('en')} structures that the list names and a model could show as a part, ${summary.standardList.missing} are missing:`,
+    `**The model is not complete.** An [audit](docs/audit/README.md) compares it, structure by structure, with all of Z-Anatomy and with the standard list of anatomy, Terminologia Anatomica. Of the ${summary.standardList.structures.toLocaleString('en')} structures that the list names and a model could show as a part, ${summary.standardList.missing} are missing; ${missingBranches} of these are named branches of nerves and vessels, which neither source has in full. ${summary.standardList.drawnInside} more are in the model as a stretch of another part, such as the caecum in the ascending colon; the search finds them. Missing, by chapter of the list:`,
     '',
     ...missingByChapter.map(([title, n]) => `- ${title}: ${n}`),
     '',
-    'Among them: anything of a female body; the inside of the kidney; the finer parts of the brain; nails and the glands of the skin; the membranes inside the belly; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae and the dura, are in the model and switched off at first.',
+    'Among them: anything of a female body; the finer parts of the brain; most of the small nerves of the head and neck; the muscles of the perineum; nails and the glands of the skin; the lining of the belly; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae, joint capsules and the pleura, are in the model and switched off at first.',
     '',
     `These figures are for the model with revision \`${index.revision}\`.`,
     end,

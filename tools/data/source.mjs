@@ -51,7 +51,7 @@ export const Z_ANATOMY = {
   licence: 'CC BY-SA 4.0',
   licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
   attribution:
-    'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; BodyParts3D - The Database Center for Life Science; used as reference/included and adapted in Z-Anatomy: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"',
+    'Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; used as reference/included and adapted in Z-Anatomy: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"',
   // The licence text of the source, kept word for word beside the files.
   licenceText: {
     url: 'https://raw.githubusercontent.com/Z-Anatomy/Models-of-human-anatomy/42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6/License.txt',

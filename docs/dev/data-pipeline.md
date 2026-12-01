@@ -33,7 +33,7 @@ The build is repeatable: the same input and the same package versions give byte-
 - `tools/data/obj.mjs`: reads the source's mesh files.
 - `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender: with `inspect.py`, which lists every object of the atlas, or with `export.py`, which writes one OBJ file for each object named in `take.json` plus the anchors for the fit. `parts.mjs` names the parts (name, side, id), sorts them into layers and groups, and reads the export; `fit.mjs` moves the parts onto this model's body.
 - `tools/audit/`: the audit. `audit.mjs` compares the model with Z-Anatomy and with the standard list and writes the plan or the documents; `names.mjs` brings the names of both vocabularies to one form; `same-as.json` holds the pairs a person has looked at.
-- `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear; `body.mjs` draws the parts of the trunk around parts of this body.
+- `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear; `body.mjs` draws the other hand-made parts around parts of this body.
 - `tools/data/build.mjs`: converts the meshes and writes the output.
 
 ## What the build does
@@ -69,13 +69,17 @@ The build measures the result and writes it into `index.json` under `reports.zAn
 
 ## The audit decides what is taken
 
-`tools/audit/audit.mjs` goes through every object of Z-Anatomy that has a shape of its own and decides, in this order: is it a structure at all; has a person said what it is in the model (`same-as.json`); does the model have it under the same name once both names are brought to one form (`names.mjs`); does it lie on a part of the same kind (the boxes of the fitted object and the part overlap); is it the same thing cut into other pieces; is it excluded (the ear and the kidney, which Z-Anatomy adapted from models that allow no commercial use; the inside of the brain; nails and eyelashes). What is left is taken. `npm run data:plan` writes that list, with the name, id, layer and group of each part, to `take.json`; the export and the build carry it out and name nothing anew.
+`tools/audit/audit.mjs` goes through every object of Z-Anatomy that has a shape of its own and decides, in this order: is it a structure at all; has a person said what it is in the model (`same-as.json`); does the model have it under the same name once both names are brought to one form (`names.mjs`); does it lie on a part of the same kind (the boxes of the fitted object and the part overlap); is it the same thing cut into other pieces; is it a stretch of another part (`tools/data/other-names.json`); is it excluded (the atlas's collections of the ear and the names of the kidney, which Z-Anatomy adapted from models that allow no commercial use; the inside of the brain; nails and eyelashes). What is left is taken. A match by shape needs names that agree in type, in every word of place and kind and in the words for the structure itself; anything looser belongs in `same-as.json`. `npm run data:plan` writes that list, with the name, id, layer and group of each part, to `take.json`; the export and the build carry it out and name nothing anew. It also writes `names.json`: the atlas's name of every structure that the model has under another name, and the members of each collection of the atlas. The build turns the first into other names for the search (`aliases` in the index) and the second into sets.
 
 To ask why an object was decided as it was: `OHB_WHY="thyroid|pleura" node tools/audit/audit.mjs --plan`. When the audit is wrong about a pair, add the pair to `same-as.json` rather than a special case to the code.
 
 The audit also reads Terminologia Anatomica (`TA2.csv`) and says for each term whether it names a structure a model shows as a part, and whether the model has it. The rules for that (`FEATURE`, `STRUCTURE`, `GENERAL` in `audit.mjs`) are rough; the document says so.
 
 A group that covers what lies under it (fasciae, the dura, the pleura) has `hiddenAtFirst` in `classify.mjs`: the app shows it only when the user switches it on or selects one of its parts.
+
+`tools/data/other-names.json` is written by hand: structures drawn inside another part, other names, wholes that the model has as parts, and the reasons for what was considered for drawing by hand and not drawn. The build fails when a name in it finds no part.
+
+The audit writes `docs/audit/same-place.md`: every taken part that lies on a part the model had. Read it after a change of the rules; a pair that is one structure belongs in `same-as.json`.
 
 The build lists under `reports.takenTwice` the parts from Z-Anatomy that lie mostly inside one BodyParts3D part of the same kind: candidates for a pair the audit missed. The kidney is not used as an anchor for the fit.
 

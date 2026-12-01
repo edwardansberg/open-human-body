@@ -2,7 +2,7 @@
 
 The model files in this directory come from this source and are under its licence: CC BY-SA 4.0, https://creativecommons.org/licenses/by-sa/4.0/
 
-Credit: Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; BodyParts3D - The Database Center for Life Science; used as reference/included and adapted in Z-Anatomy: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
+Credit: Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0; BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan; used as reference/included and adapted in Z-Anatomy: "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0"
 
 Source: https://github.com/Z-Anatomy/Models-of-human-anatomy
 
