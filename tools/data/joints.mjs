@@ -14,8 +14,8 @@
 //   to the axis. A point of a part turns with the joint by a share that
 //   rises from 0 above the joint to 1 below it, across a zone on both sides
 //   of the joint; the zone is set here, by eye.
-// - A part belongs to a limb when most of it lies nearer to a bone of that
-//   limb than to any other bone of its side of the body.
+// - A point belongs to the limb of the bone it lies nearest to. Bones are
+//   taken as lines for this: the two ends of each bone along its length.
 //
 // What is not measured: how a real joint moves. A real knee's axis shifts
 // as it bends, and a kneecap slides. Here every joint is a pin.
@@ -52,6 +52,9 @@ export const JOINT_SPECS = [
     measured: 'the middle and the widest direction of the lowest 7 % of the femur: the line through its two condyles',
   },
 ];
+
+/** A part with at least this share of its points in a limb is in it whole. */
+const WHOLE_SHARE = 0.97;
 
 /** Bones of each limb, by a word of their name. Everything else is trunk or head. */
 const LIMB_BONES = {
@@ -125,7 +128,7 @@ export function turn(p, origin, axis, angle) {
 /**
  * Measures the joints and sorts the parts into limbs.
  * @param {{ id: string, name: string, side?: string, group: string, positions: Float32Array }[]} parts the built parts, in model metres
- * @returns {{ joints: object[], chains: Record<string, { side: string, parts: string[] }> }}
+ * @returns {{ joints: object[], chains: Record<string, { side: string, parts: string[], mixed: string[] }>, bones: object[] }}
  */
 export function measureJoints(parts) {
   const byName = new Map(parts.map((p) => [p.name, p]));
@@ -177,38 +180,56 @@ export function measureJoints(parts) {
     }
   }
 
-  // Limbs: every part with a side goes where most of it lies.
-  const bones = parts.filter((p) => p.group === 'bone').map((p) => ({
-    side: p.side ?? null,
-    limb: LIMB_BONES.arm.test(p.name) ? 'arm' : LIMB_BONES.leg.test(p.name) ? 'leg' : null,
-    line: lineOf(p.positions),
-  }));
+  // Limbs. Every bone is a line with the limb it belongs to. A point of
+  // any part belongs to the limb of the bone it lies nearest to, whatever
+  // the part's name says: BodyParts3D has parts that span both hands and
+  // both feet, and the skin is one mesh. A part that lies in one limb with
+  // nearly all its points is listed whole; one that lies there in part is
+  // listed as mixed, and the app decides for each of its points.
+  const bones = parts
+    .filter((p) => p.group === 'bone')
+    .map((p) => {
+      const limb = LIMB_BONES.arm.test(p.name) ? 'arm' : LIMB_BONES.leg.test(p.name) ? 'leg' : null;
+      return { line: lineOf(p.positions), chain: limb && p.side ? `${p.side}-${limb}` : null };
+    });
   const chains = {};
   for (const side of ['left', 'right']) {
-    chains[`${side}-arm`] = { side, parts: [] };
-    chains[`${side}-leg`] = { side, parts: [] };
-    const near = bones.filter((b) => b.side === side || b.side === null);
-    for (const part of parts) {
-      if (part.side !== side) continue;
-      const count = { arm: 0, leg: 0, none: 0 };
-      const step = Math.max(1, Math.floor(part.positions.length / 3 / 120)) * 3;
-      for (let i = 0; i < part.positions.length; i += step) {
-        const p = [part.positions[i], part.positions[i + 1], part.positions[i + 2]];
-        let best = Infinity;
-        let limb = null;
-        for (const bone of near) {
-          const d = distanceToLine(p, bone.line);
-          if (d < best) {
-            best = d;
-            limb = bone.limb;
-          }
+    for (const limb of ['arm', 'leg']) chains[`${side}-${limb}`] = { side, parts: [], mixed: [] };
+  }
+  for (const part of parts) {
+    // A bone is in a limb or not, by what it is: it does not bend.
+    if (part.group === 'bone') {
+      const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;
+      if (limb && part.side) chains[`${part.side}-${limb}`].parts.push(part.id);
+      continue;
+    }
+    const hard = part.group === 'cartilage' || part.group === 'tooth';
+    const count = new Map();
+    let total = 0;
+    const step = Math.max(1, Math.floor(part.positions.length / 3 / 150)) * 3;
+    for (let i = 0; i < part.positions.length; i += step) {
+      const p = [part.positions[i], part.positions[i + 1], part.positions[i + 2]];
+      let best = Infinity;
+      let chain = null;
+      for (const bone of bones) {
+        const d = distanceToLine(p, bone.line);
+        if (d < best) {
+          best = d;
+          chain = bone.chain;
         }
-        count[limb ?? 'none']++;
       }
-      const total = count.arm + count.leg + count.none;
-      if (count.arm > total / 2) chains[`${side}-arm`].parts.push(part.id);
-      else if (count.leg > total / 2) chains[`${side}-leg`].parts.push(part.id);
+      total++;
+      if (chain) count.set(chain, (count.get(chain) ?? 0) + 1);
+    }
+    for (const [chain, n] of count) {
+      // Cartilage is hard as well: it goes where most of it lies, whole.
+      if (n >= total * (hard ? 0.5 : WHOLE_SHARE)) chains[chain].parts.push(part.id);
+      else if (!hard && n >= total * (1 - WHOLE_SHARE)) chains[chain].mixed.push(part.id);
     }
   }
-  return { joints, chains };
+  return {
+    joints,
+    chains,
+    bones: bones.map((bone) => ({ a: round(bone.line.a, 4), b: round(bone.line.b, 4), chain: bone.chain })),
+  };
 }

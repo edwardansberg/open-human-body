@@ -8,8 +8,12 @@ import knee from './movements/knee.json';
 
 /** What a part does in a movement. */
 export type Role = 'works' | 'gives way' | 'tight' | 'slack';
-/** How a part is shown: its role, or "differs" where today's teaching does not agree with the reference. */
-export type Mark = Role | 'differs';
+/**
+ * How a part is shown: its role; for a ligament, on the way "tightens" or
+ * "slackens" and only near the end of the movement "tight" or "slack"; or
+ * "differs" where today's teaching does not agree with the reference.
+ */
+export type Mark = Role | 'tightens' | 'slackens' | 'differs';
 
 export interface RoleRow {
   /** The name of the muscle, ligament or group as the list shows it. */
@@ -65,6 +69,12 @@ export const NOT_YET = {
   later: ['spine and neck', 'shoulder blade', 'fingers and toes', 'turning the sole in and out'],
 };
 
+/** Is a joint near the end of a movement? Within the last eighth of the pair's whole range. */
+export function nearEndOf(pair: MovementPair, direction: 'forth' | 'back', degrees: number): boolean {
+  const margin = (pair.forth.limit + pair.back.limit) / 8;
+  return direction === 'forth' ? degrees >= pair.forth.limit - margin : degrees <= -pair.back.limit + margin;
+}
+
 /** A part's name without its side: "long head of left biceps brachii" -> "long head of biceps brachii". */
 export function plainName(name: string): string {
   return name.replace(/\b(left|right) /, '');
@@ -82,9 +92,11 @@ export interface MarkedRow {
  * The parts to mark while a movement is made on one side of the body.
  * Muscles that work come from the movement's own rows. Muscles that give
  * way are those that work in the opposite movement: this is the app's rule,
- * not a statement of the reference. Ligaments come from the rows.
+ * not a statement of the reference. Ligaments come from the rows; the
+ * reference speaks of the end of a movement, so a ligament is "tight" or
+ * "slack" only when `nearEnd` is true and "tightens" or "slackens" before.
  */
-export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[]): MarkedRow[] {
+export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[], nearEnd = true): MarkedRow[] {
   const find = (names: readonly string[]) => {
     const wanted = new Set(names);
     const found: number[] = [];
@@ -97,7 +109,8 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
   const opposite = direction === 'forth' ? pair.back : pair.forth;
   const rows: MarkedRow[] = [];
   for (const row of made.roles) {
-    rows.push({ row, mark: row.today?.differs ? 'differs' : row.role, parts: find(row.parts) });
+    const onTheWay = row.role === 'tight' ? 'tightens' : row.role === 'slack' ? 'slackens' : row.role;
+    rows.push({ row, mark: row.today?.differs ? 'differs' : nearEnd ? row.role : onTheWay, parts: find(row.parts) });
   }
   for (const row of opposite.roles) {
     if (row.role !== 'works' || row.today?.differs) continue;

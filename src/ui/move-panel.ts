@@ -11,8 +11,10 @@ import { byId, h } from './dom';
 export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: string }> = {
   works: { sign: '▲', label: 'Works', meaning: 'a muscle that makes this movement: it shortens and pulls' },
   'gives way': { sign: '▽', label: 'Gives way', meaning: 'a muscle that makes the opposite movement: it is lengthened' },
-  tight: { sign: '●', label: 'Ligament tight', meaning: 'a ligament that this movement stretches' },
-  slack: { sign: '○', label: 'Ligament slack', meaning: 'a ligament that this movement loosens' },
+  tight: { sign: '●', label: 'Ligament tight', meaning: 'a ligament that is stretched at the end of this movement' },
+  tightens: { sign: '●', label: 'Ligament tightening', meaning: 'a ligament that this movement stretches; it is tight at the end' },
+  slack: { sign: '○', label: 'Ligament slack', meaning: 'a ligament that is loose at the end of this movement' },
+  slackens: { sign: '○', label: 'Ligament slackening', meaning: 'a ligament that this movement loosens; it is slack at the end' },
   differs: { sign: '◆', label: '1918 and today differ', meaning: 'the textbook of 1918 says one thing, textbooks of today another' },
 };
 
@@ -39,6 +41,8 @@ export interface MoveRow {
   today?: string;
   /** Longer or shorter than at rest in this drawing: 0.1 is ten per cent longer. Null if not measured. */
   change: number | null;
+  /** Getting longer (positive) or shorter (negative) with the last step of the joint; null if not measured. */
+  trend: number | null;
   parts: number[];
 }
 
@@ -84,13 +88,16 @@ export class MovePanel {
       h(
         'ul',
         {},
-        ...(Object.keys(MARK_LABELS) as Mark[]).map((mark) =>
-          h(
-            'li',
-            { title: MARK_LABELS[mark].meaning },
-            h('span', { class: 'mark-sign', style: `color:${colors[mark].color}` }, MARK_LABELS[mark].sign),
-            ` ${MARK_LABELS[mark].label}`,
-          ),
+        ...(
+          [
+            ['works', 'Works: makes the movement'],
+            ['gives way', 'Gives way: is lengthened'],
+            ['tight', 'Ligament tightens; tight at the end'],
+            ['slack', 'Ligament slackens; slack at the end'],
+            ['differs', '1918 and today differ'],
+          ] as [Mark, string][]
+        ).map(([mark, text]) =>
+          h('li', { title: MARK_LABELS[mark].meaning }, h('span', { class: 'mark-sign', style: `color:${colors[mark].color}` }, MARK_LABELS[mark].sign), ` ${text}`),
         ),
       ),
       h('small', {}, 'Roles: from a textbook. The bending is a drawing, not a simulation.'),
@@ -158,7 +165,7 @@ export class MovePanel {
 
   private renderActive(active: MoveView['active']): void {
     const key = active
-      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}`).join(',')}`
+      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}`
       : '';
     if (key === this.activeKey) return;
     this.activeKey = key;
@@ -166,11 +173,19 @@ export class MovePanel {
       this.activeBox.replaceChildren(h('p', { class: 'move-hint' }, 'At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.'));
       return;
     }
-    const changeText = (change: number | null) => {
-      if (change === null) return '';
-      const percent = Math.round(change * 100);
-      if (percent === 0) return ' In this drawing its length is unchanged.';
-      return ` In this drawing it is ${Math.abs(percent)} % ${percent < 0 ? 'shorter' : 'longer'}.`;
+    // What the drawing shows of a muscle: whether it is getting shorter or
+    // longer as the joint moves this way, and where it stands against rest.
+    // Where the drawing runs against the role, the line says why.
+    const changeText = (row: MoveRow) => {
+      if (row.change === null || row.trend === null || row.trend === 0) return '';
+      const percent = Math.round(row.change * 100);
+      const against = percent === 0 ? 'as long as at rest' : `${Math.abs(percent)} % ${percent < 0 ? 'shorter' : 'longer'} than at rest`;
+      const shortening = row.trend < 0;
+      const expected = row.mark === 'works' ? shortening : !shortening;
+      return (
+        ` In this drawing it is getting ${shortening ? 'shorter' : 'longer'}; it is now ${against}.` +
+        (expected ? '' : ' That runs against its role: the drawing turns every part around one pin and does not show how this muscle really runs past the joint.')
+      );
     };
     this.activeBox.replaceChildren(
       h('h3', {}, active.name),
@@ -195,7 +210,7 @@ export class MovePanel {
               ` ${displayName(row.name)}`,
             ),
             h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' ? ', as a helper' : ''}`),
-            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'gives way' ? changeText(row.change) : ''}`),
+            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'gives way' ? changeText(row) : ''}`),
             row.today ? h('p', { class: 'move-today' }, row.today) : '',
             h('small', {}, row.source),
           ),
@@ -205,7 +220,7 @@ export class MovePanel {
       h(
         'p',
         { class: 'move-note' },
-        `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`,
+        `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. The textbook speaks of ligaments at the end of a movement; "tightening" and "slackening" on the way there is this app's reading. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`,
       ),
     );
   }

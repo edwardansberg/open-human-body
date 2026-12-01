@@ -655,7 +655,12 @@ dialog form {
   color: #ffffff;
 }
 
-.mark-slack .mark-sign {
+.mark-tightens .mark-sign {
+  color: #d3d7de;
+}
+
+.mark-slack .mark-sign,
+.mark-slackens .mark-sign {
   color: #9a9aa8;
 }
 
@@ -685,4 +690,28 @@ dialog form {
 
 .move-legend small {
   color: var(--muted);
+}
+
+/* On a narrow window the legend is one strip along the lower edge, so that it does not cover the body. */
+@media (max-width: 760px) {
+  .move-legend {
+    right: 6px;
+    left: 6px;
+    bottom: 6px;
+    max-width: none;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  .move-legend strong,
+  .move-legend small {
+    display: none;
+  }
+
+  .move-legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 12px;
+    margin: 0;
+  }
 }

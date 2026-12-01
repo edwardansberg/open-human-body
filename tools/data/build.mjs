@@ -713,15 +713,16 @@ async function main() {
       {
         formatVersion: 1,
         about:
-          'Joints of the Move mode. Points and axes are measured by the build from the bones of this model, in its units and axes; "measured" says how. A positive angle around an axis is the movement the axis is named after. "zone" is the stretch on both sides of the joint over which a part bends, set by eye. "chains" lists the parts of each limb. See docs/dev/add-a-movement.md.',
+          'Joints of the Move mode. Points and axes are measured by the build from the bones of this model, in its units and axes; "measured" says how. A positive angle around an axis is the movement the axis is named after. "zone" is the stretch on both sides of the joint over which a part bends, set by eye. "chains" lists the parts of each limb: "parts" lie in it whole, "mixed" in part. "bones" are the bones as lines with their limb; a point of a mixed part belongs to the limb of the nearest one. See docs/dev/add-a-movement.md.',
         joints: movement.joints,
         chains: movement.chains,
+        bones: movement.bones,
       },
       null,
       1,
     ) + '\n';
   writeFileSync(join(outDir, 'joints.json'), jointsFile);
-  console.log(`joints.json: ${movement.joints.length} joints; ${Object.entries(movement.chains).map(([id, c]) => `${id} ${c.parts.length} parts`).join(', ')}`);
+  console.log(`joints.json: ${movement.joints.length} joints; ${Object.entries(movement.chains).map(([id, c]) => `${id} ${c.parts.length} whole and ${c.mixed.length} mixed`).join(', ')}`);
   const index = {
     formatVersion: 2,
     licenceNote:

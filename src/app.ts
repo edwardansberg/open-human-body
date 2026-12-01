@@ -1,7 +1,7 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
-import { MOVEMENTS, NOT_YET, marksFor, type JointMovements, type Mark, type MovementPair } from './content/movements';
+import { MOVEMENTS, NOT_YET, marksFor, nearEndOf, type JointMovements, type Mark, type MovementPair } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import type { Joint, JointsFile } from './model/movement';
@@ -37,7 +37,9 @@ export class App {
   /** Degrees of every joint that was moved: key "joint axis". */
   private readonly jointDegrees = new Map<string, number>();
   /** The movement that is being made, for the marks and the list. */
-  private activeMove: { joint: Joint; movements: JointMovements; pair: MovementPair; direction: 'forth' | 'back' } | null = null;
+  private activeMove: { joint: Joint; movements: JointMovements; pair: MovementPair; direction: 'forth' | 'back'; degrees: number } | null = null;
+  /** By how much each marked part got longer with the last step of a joint, in metres. */
+  private readonly trend = new Map<number, number>();
   private readyLayers = '';
 
   private constructor(
@@ -171,7 +173,10 @@ export class App {
 
   focusSelection(): void {
     if (!this.selection) return;
-    const bounds = this.catalog.boundsOf(this.catalog.partsOf(this.selection));
+    // Where the parts are now: a moved limb is not where the index has it.
+    const parts = this.catalog.partsOf(this.selection);
+    const moved = this.mover && !this.mover.atRest() ? this.mover.boundsNow(parts) : null;
+    const bounds = moved ?? this.catalog.boundsOf(parts);
     this.navigation.flyTo(this.navigation.viewOfBox(bounds.min, bounds.max, 0.55));
   }
 
@@ -295,9 +300,18 @@ export class App {
     if (held === before) return;
     if (held === 0) this.jointDegrees.delete(key);
     else this.jointDegrees.set(key, held);
+    const direction = held > before ? 'forth' : 'back';
+    // The lengths of the parts that will be marked, before and after the step: is each getting longer or shorter?
+    const marked = marksFor(pair, direction, joint.side, this.catalog.parts).flatMap((row) => row.parts);
+    const lengths = new Map(marked.map((index) => [index, this.mover!.lengthNow(index, joint)]));
     this.mover.setAngle(jointId, axis, (held * Math.PI) / 180);
+    this.trend.clear();
+    for (const [index, earlier] of lengths) {
+      const now = this.mover.lengthNow(index, joint);
+      if (earlier !== null && now !== null) this.trend.set(index, now - earlier);
+    }
     // At rest nothing is made and nothing is marked.
-    this.activeMove = this.jointDegrees.size === 0 ? null : { joint, movements, pair, direction: held > before ? 'forth' : 'back' };
+    this.activeMove = this.jointDegrees.size === 0 ? null : { joint, movements, pair, direction, degrees: held };
     this.applyMarks();
     this.queueUi();
   }
@@ -306,6 +320,7 @@ export class App {
   restJoints(): void {
     this.mover?.rest();
     this.jointDegrees.clear();
+    this.trend.clear();
     this.activeMove = null;
     this.model.setMarks(null);
     this.queueUi();
@@ -315,7 +330,8 @@ export class App {
     const active = this.activeMove;
     if (!active) return this.model.setMarks(null);
     const marks = new Map<number, Mark>();
-    for (const { mark, parts } of marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts)) {
+    const nearEnd = nearEndOf(active.pair, active.direction, active.degrees);
+    for (const { mark, parts } of marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEnd)) {
       for (const index of parts) if (!marks.has(index)) marks.set(index, mark);
     }
     this.model.setMarks(marks);
@@ -346,8 +362,9 @@ export class App {
           ? {
               name: `${made.name}: ${active.joint.side} side`,
               term: made.term,
-              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts).map(({ row, mark, parts }) => {
+              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees)).map(({ row, mark, parts }) => {
                 const changes = parts.map((index) => this.mover!.lengthChange(index, active.joint)).filter((c): c is number => c !== null);
+                const steps = parts.map((index) => this.trend.get(index)).filter((c): c is number => c !== undefined);
                 return {
                   name: row.name,
                   mark,
@@ -356,6 +373,7 @@ export class App {
                   source: row.source,
                   today: row.today?.differs ? `${row.today.says} (${row.today.source})` : undefined,
                   change: changes.length > 0 ? changes.reduce((sum, c) => sum + c, 0) / changes.length : null,
+                  trend: steps.length > 0 ? steps.reduce((sum, c) => sum + c, 0) : null,
                   parts,
                 };
               }),

@@ -1,6 +1,6 @@
 {
  "formatVersion": 1,
- "about": "Joints of the Move mode. Points and axes are measured by the build from the bones of this model, in its units and axes; \"measured\" says how. A positive angle around an axis is the movement the axis is named after. \"zone\" is the stretch on both sides of the joint over which a part bends, set by eye. \"chains\" lists the parts of each limb. See docs/dev/add-a-movement.md.",
+ "about": "Joints of the Move mode. Points and axes are measured by the build from the bones of this model, in its units and axes; \"measured\" says how. A positive angle around an axis is the movement the axis is named after. \"zone\" is the stretch on both sides of the joint over which a part bends, set by eye. \"chains\" lists the parts of each limb: \"parts\" lie in it whole, \"mixed\" in part. \"bones\" are the bones as lines with their limb; a point of a mixed part belongs to the limb of the nearest one. See docs/dev/add-a-movement.md.",
  "joints": [
   {
    "id": "left-elbow",
@@ -128,7 +128,6 @@
     "FMA23708",
     "ZA-left-annular-ligament-of-radius",
     "ZA-left-articular-capsule-of-elbow-joint",
-    "ZA-left-articular-capsule-of-glenohumeral-joint",
     "ZA-left-articular-capsule-of-radiocarpal-joint",
     "ZA-left-articular-capsules-of-distal-interphalangeal-joints",
     "ZA-left-articular-capsules-of-metacarpophalangeal-joints",
@@ -138,7 +137,6 @@
     "ZA-left-capitohamate-interosseous-ligament",
     "ZA-left-collateral-interphalangeal-ligaments-of-hand",
     "ZA-left-collateral-metacarpophalangeal-ligaments",
-    "ZA-left-coracohumeral-ligament",
     "ZA-left-deep-transverse-metacarpal-ligament",
     "ZA-left-dorsal-carpometacarpal-ligaments",
     "ZA-left-dorsal-intercarpal-ligaments",
@@ -152,11 +150,9 @@
     "FMA24471",
     "FMA24449",
     "FMA23131",
-    "ZA-left-inferior-glenohumeral-ligament",
     "ZA-left-interosseous-metacarpal-ligaments",
     "FMA24438",
     "ZA-left-lunotriquetral-interosseous-ligament",
-    "ZA-left-middle-glenohumeral-ligament",
     "ZA-left-oblique-cord",
     "ZA-left-palmar-capitohamate-ligament",
     "ZA-left-palmar-carpometacarpal-ligaments",
@@ -209,7 +205,6 @@
     "FMA71916",
     "FMA65470",
     "FMA37397",
-    "FMA34683",
     "FMA37399",
     "FMA38618",
     "FMA38561",
@@ -223,11 +218,8 @@
     "FMA37669",
     "FMA38487",
     "ZA-left-common-flexor-tendon-sheath",
-    "ZA-left-coracobrachial-bursa",
-    "FMA37666",
     "ZA-left-cruciform-part-of-fibrous-sheath-of-digit-of-hand",
     "ZA-left-deep-head-of-flexor-pollicis-brevis",
-    "ZA-left-deltoid-fascia",
     "ZA-left-dorsal-fascia-of-hand",
     "FMA38499",
     "FMA38496",
@@ -249,7 +241,6 @@
     "ZA-left-palmar-aponeurosis",
     "FMA38464",
     "FMA38455",
-    "ZA-left-subacromial-bursa",
     "ZA-left-subdeltoid-bursa",
     "ZA-left-subtendinous-bursa-of-infraspinatus-muscle",
     "ZA-left-subtendinous-bursa-of-teres-major-muscle",
@@ -264,17 +255,15 @@
     "ZA-left-tendon-sheath-of-extensors-carpi-radialis",
     "ZA-left-tendon-sheath-of-flexor-carpi-radialis",
     "ZA-left-tendon-sheath-of-flexor-pollicis-longus",
-    "FMA32552",
     "FMA37687",
-    "FMA37700",
     "FMA37696",
     "FMA46122",
     "FMA37401",
+    "FMA37388",
     "FMA42405",
     "FMA42399",
     "FMA42403",
     "FMA37685",
-    "FMA34685",
     "FMA65199",
     "FMA46124",
     "FMA38620",
@@ -291,9 +280,6 @@
     "ZA-left-dorsal-digital-branches-of-ulnar-nerve",
     "ZA-left-inferior-lateral-brachial-cutaneous-nerve",
     "ZA-left-lateral-antebrachial-cutaneous-nerve",
-    "ZA-left-medial-antebrachial-cutaneous-nerve",
-    "ZA-left-medial-brachial-cutaneous-nerve",
-    "ZA-left-median-nerve",
     "ZA-left-muscular-branches-of-axillary-nerve",
     "ZA-left-muscular-branches-of-median-nerve",
     "ZA-left-muscular-branches-of-radial-nerve",
@@ -306,12 +292,9 @@
     "ZA-left-posterior-interosseous-nerve-of-forearm",
     "ZA-left-proper-palmar-digital-branches-of-median-nerve",
     "ZA-left-proper-palmar-digital-branches-of-ulnar-nerve",
-    "ZA-left-radial-nerve",
     "ZA-left-superficial-branch-of-radial-nerve",
     "ZA-left-superficial-branch-of-ulnar-nerve",
     "ZA-left-superior-lateral-brachial-cutaneous-nerve",
-    "ZA-left-ulnar-nerve",
-    "FMA23073",
     "FMA22773",
     "FMA62507",
     "FMA23055",
@@ -328,8 +311,6 @@
     "FMA22692",
     "ZA-left-brachial-nodes",
     "ZA-left-central-axillary-nodes",
-    "FMA13326",
-    "FMA77950",
     "FMA22808",
     "ZA-left-cubital-nodes",
     "FMA22697",
@@ -359,7 +340,6 @@
     "FMA268669",
     "FMA85120",
     "FMA22679",
-    "FMA23115",
     "FMA22837",
     "FMA22916",
     "FMA22708",
@@ -375,6 +355,58 @@
     "FMA85099",
     "FMA85101",
     "FMA23127"
+   ],
+   "mixed": [
+    "ZA-left-articular-capsule-of-glenohumeral-joint",
+    "ZA-left-coraco-acromial-ligament",
+    "ZA-left-coracohumeral-ligament",
+    "ZA-left-glenoid-labrum",
+    "ZA-left-inferior-glenohumeral-ligament",
+    "ZA-left-middle-glenohumeral-ligament",
+    "ZA-left-superior-glenohumeral-ligament",
+    "FMA45875",
+    "FMA34683",
+    "FMA34681",
+    "FMA34691",
+    "ZA-left-clavipectoral-fascia",
+    "ZA-left-coracobrachial-bursa",
+    "FMA37666",
+    "ZA-left-deltoid-fascia",
+    "FMA32548",
+    "ZA-left-investing-abdominal-fascia",
+    "ZA-left-latissimus-dorsi-muscle",
+    "ZA-left-pectoral-fascia",
+    "FMA13399",
+    "ZA-left-subacromial-bursa",
+    "ZA-left-subcutaneous-acromial-bursa",
+    "FMA13415",
+    "FMA32545",
+    "FMA32552",
+    "FMA32554",
+    "FMA37700",
+    "FMA34685",
+    "FMA79980",
+    "ZA-left-axillary-nerve",
+    "ZA-left-lateral-femoral-cutaneous-nerve",
+    "ZA-left-long-thoracic-nerve",
+    "ZA-left-medial-antebrachial-cutaneous-nerve",
+    "ZA-left-medial-brachial-cutaneous-nerve",
+    "ZA-left-median-nerve",
+    "ZA-left-radial-nerve",
+    "ZA-left-thoracodorsal-nerve",
+    "ZA-left-ulnar-nerve",
+    "FMA22923",
+    "FMA23073",
+    "FMA22656",
+    "FMA13331",
+    "FMA13326",
+    "FMA23181",
+    "FMA77950",
+    "FMA23115",
+    "FMA71215",
+    "FMA70801",
+    "FMA70800",
+    "FMA7163"
    ]
   },
   "left-leg": {
@@ -386,7 +418,6 @@
     "FMA32653",
     "FMA32655",
     "FMA35193",
-    "ZA-left-acetabular-labrum",
     "ZA-left-anterior-cruciate-ligament",
     "ZA-left-anterior-ligament-of-fibular-head",
     "ZA-left-anterior-meniscotibial-ligament-lateral-meniscus",
@@ -395,7 +426,6 @@
     "ZA-left-anterior-talofibular-ligament",
     "ZA-left-anterior-tibiofibular-ligament",
     "ZA-left-arcuate-popliteal-ligament",
-    "ZA-left-articular-capsule-of-hip-joint",
     "ZA-left-articular-capsule-of-interphalangeal-joint-of-great-toe",
     "ZA-left-articular-capsule-of-knee-joint",
     "ZA-left-articular-capsule-of-superior-tibiofibular-joint",
@@ -429,7 +459,6 @@
     "FMA24508",
     "FMA24514",
     "ZA-left-frenula-capsulae",
-    "FMA58777",
     "ZA-left-infrapatellar-fat-pad",
     "ZA-left-intercuneiform-interosseous-ligaments",
     "FMA24524",
@@ -499,10 +528,6 @@
     "FMA45974",
     "FMA45961",
     "FMA37460",
-    "FMA22454",
-    "FMA22457",
-    "FMA22460",
-    "FMA43887",
     "ZA-left-anserine-bursa",
     "ZA-left-anterior-intermuscular-septum-of-leg",
     "ZA-left-bursa-of-piriformis-muscle",
@@ -514,7 +539,6 @@
     "FMA22549",
     "FMA51145",
     "FMA22547",
-    "ZA-left-fascia-lata",
     "FMA22555",
     "FMA22553",
     "FMA22551",
@@ -523,9 +547,6 @@
     "FMA65017",
     "FMA65015",
     "ZA-left-flexor-retinaculum-of-ankle",
-    "FMA22333",
-    "FMA43884",
-    "ZA-left-iliopectineal-bursa",
     "ZA-left-inferior-extensor-retinaculum-of-ankle",
     "ZA-left-inferior-fibular-retinaculum",
     "ZA-left-inferior-subtendinous-bursa-of-biceps-femoris-muscle",
@@ -533,7 +554,6 @@
     "ZA-left-lateral-femoral-intermuscular-septum",
     "ZA-left-lateral-patellar-retinaculum",
     "ZA-left-lateral-subtendinous-bursa-of-gastrocnemius-muscle",
-    "ZA-left-medial-femoral-intermuscular-septum",
     "ZA-left-medial-patellar-retinaculum",
     "ZA-left-medial-subtendinous-bursa-of-gastrocnemius-muscle",
     "ZA-left-plantar-aponeurosis",
@@ -542,12 +562,8 @@
     "ZA-left-popliteal-fascia",
     "FMA22592",
     "ZA-left-posterior-intermuscular-septum-of-leg",
-    "FMA22339",
     "FMA38929",
-    "FMA22355",
-    "FMA22449",
     "ZA-left-semimembranosus-bursa",
-    "FMA22359",
     "FMA22559",
     "ZA-left-subcutaneous-bursa-of-lateral-malleolus",
     "ZA-left-subcutaneous-bursa-of-medial-malleolus",
@@ -563,7 +579,6 @@
     "ZA-left-subtendinous-bursa-of-tibialis-anterior",
     "ZA-left-subtendinous-calcaneal-bursa",
     "ZA-left-subtendinous-prepatellar-bursa",
-    "ZA-left-superior-bursa-of-biceps-femoris-muscle",
     "ZA-left-superior-extensor-retinaculum-of-ankle",
     "ZA-left-superior-fibular-retinaculum",
     "ZA-left-suprapatellar-bursa",
@@ -574,7 +589,6 @@
     "ZA-left-tendon-sheath-of-flexor-hallucis-longus",
     "ZA-left-tendon-sheath-of-tibialis-anterior",
     "ZA-left-tendon-sheath-of-tibialis-posterior-muscle",
-    "FMA22426",
     "FMA22545",
     "FMA65019",
     "ZA-left-transverse-intermuscular-septum-of-leg",
@@ -584,7 +598,6 @@
     "FMA38935",
     "FMA38931",
     "FMA38933",
-    "FMA45889",
     "FMA45972",
     "FMA45958",
     "FMA46019",
@@ -595,8 +608,6 @@
     "FMA37486",
     "FMA37742",
     "FMA46021",
-    "ZA-left-anterior-branch-of-obturator-nerve",
-    "ZA-left-anterior-cutaneous-branches-of-femoral-nerve",
     "ZA-left-common-fibular-nerve",
     "ZA-left-common-plantar-digital-branches-of-lateral-plantar-nerve",
     "ZA-left-common-plantar-digital-branches-of-medial-plantar-nerve",
@@ -605,7 +616,6 @@
     "ZA-left-dorsal-digital-branches-of-superficial-fibular-nerve",
     "ZA-left-infrapatellar-branch-of-saphenous-nerve",
     "ZA-left-intermediate-dorsal-cutaneous-nerve-of-foot",
-    "ZA-left-lateral-femoral-cutaneous-nerve",
     "ZA-left-lateral-plantar-nerve",
     "ZA-left-medial-dorsal-cutaneous-nerve-of-foot",
     "ZA-left-medial-plantar-nerve",
@@ -613,7 +623,6 @@
     "ZA-left-muscular-branches-of-deep-fibular-nerve",
     "ZA-left-proper-plantar-digital-branches-of-lateral-plantar-nerve",
     "ZA-left-proper-plantar-digital-branches-of-medial-plantar-nerve",
-    "ZA-left-saphenous-nerve",
     "ZA-left-superficial-fibular-nerve",
     "ZA-left-sural-communicating-branch-of-common-fibular-nerve",
     "ZA-left-sural-nerve",
@@ -626,31 +635,23 @@
     "FMA44337",
     "FMA69495",
     "ZA-left-calcaneal-branches-of-fibular-artery",
-    "ZA-left-deep-femoral-artery",
-    "FMA51043",
     "FMA69515",
     "ZA-left-deep-popliteal-nodes",
     "FMA22508",
     "ZA-left-dorsal-metatarsal-arteries",
     "ZA-left-dorsal-metatarsal-veins",
     "FMA43917",
-    "FMA70250",
     "ZA-left-fibular-artery",
     "ZA-left-fibular-node",
     "FMA44886",
     "FMA44888",
-    "FMA21380",
     "FMA43893",
     "FMA43891",
     "ZA-left-intercapitular-veins-of-foot",
-    "FMA20802",
-    "FMA44922",
     "FMA43932",
     "ZA-left-lateral-plantar-veins",
     "FMA22589",
     "FMA69491",
-    "ZA-left-medial-circumflex-femoral-artery",
-    "FMA44919",
     "FMA43930",
     "ZA-left-medial-plantar-veins",
     "FMA22587",
@@ -666,6 +667,79 @@
     "FMA43938",
     "ZA-left-superficial-popliteal-nodes",
     "FMA44884"
+   ],
+   "mixed": [
+    "ZA-left-acetabular-labrum",
+    "ZA-left-articular-capsule-of-hip-joint",
+    "FMA58777",
+    "ZA-left-inguinal-ligament",
+    "ZA-left-pubofemoral-ligament",
+    "ZA-left-triradiate-cartilage",
+    "FMA22454",
+    "FMA22457",
+    "FMA22460",
+    "FMA43887",
+    "ZA-left-fascia-lata",
+    "FMA22337",
+    "FMA22335",
+    "FMA22329",
+    "FMA22331",
+    "FMA22333",
+    "FMA43884",
+    "FMA22323",
+    "ZA-left-iliopectineal-bursa",
+    "ZA-left-iliopsoas-fascia",
+    "ZA-left-medial-femoral-intermuscular-septum",
+    "FMA22327",
+    "FMA22325",
+    "FMA22451",
+    "FMA22341",
+    "ZA-left-piriformis-fascia",
+    "FMA22343",
+    "FMA22339",
+    "FMA22355",
+    "ZA-left-sciatic-bursa-of-gluteus-maximus-muscle",
+    "FMA22449",
+    "FMA22359",
+    "ZA-left-superior-bursa-of-biceps-femoris-muscle",
+    "FMA22426",
+    "FMA45889",
+    "ZA-left-anterior-branch-of-obturator-nerve",
+    "ZA-left-anterior-cutaneous-branches-of-femoral-nerve",
+    "ZA-left-femoral-nerve",
+    "ZA-left-ilio-inguinal-nerve",
+    "ZA-left-lateral-femoral-cutaneous-nerve",
+    "ZA-left-nerve-to-quadratus-femoris-muscle",
+    "ZA-left-posterior-branch-of-obturator-nerve",
+    "ZA-left-posterior-femoral-cutaneous-nerve",
+    "ZA-left-saphenous-nerve",
+    "ZA-left-sciatic-nerve",
+    "FMA69517",
+    "FMA44660",
+    "FMA22954",
+    "ZA-left-deep-femoral-artery",
+    "FMA51043",
+    "FMA70250",
+    "FMA21189",
+    "FMA21380",
+    "FMA20802",
+    "FMA44922",
+    "ZA-left-medial-circumflex-femoral-artery",
+    "FMA44919",
+    "FMA43956",
+    "FMA44504",
+    "FMA44885",
+    "FMA71562",
+    "FMA70821",
+    "FMA70801",
+    "FMA70917",
+    "FMA70815",
+    "FMA70922",
+    "FMA71564",
+    "FMA70919",
+    "FMA44499",
+    "FMA19236",
+    "FMA7163"
    ]
   },
   "right-arm": {
@@ -689,7 +763,6 @@
     "FMA24450",
     "ZA-right-annular-ligament-of-radius",
     "ZA-right-articular-capsule-of-elbow-joint",
-    "ZA-right-articular-capsule-of-glenohumeral-joint",
     "ZA-right-articular-capsule-of-radiocarpal-joint",
     "ZA-right-articular-capsules-of-distal-interphalangeal-joints",
     "ZA-right-articular-capsules-of-metacarpophalangeal-joints",
@@ -699,7 +772,6 @@
     "ZA-right-capitohamate-interosseous-ligament",
     "ZA-right-collateral-interphalangeal-ligaments-of-hand",
     "ZA-right-collateral-metacarpophalangeal-ligaments",
-    "ZA-right-coracohumeral-ligament",
     "ZA-right-deep-transverse-metacarpal-ligament",
     "ZA-right-dorsal-carpometacarpal-ligaments",
     "ZA-right-dorsal-intercarpal-ligaments",
@@ -713,11 +785,9 @@
     "FMA24470",
     "FMA24448",
     "FMA23130",
-    "ZA-right-inferior-glenohumeral-ligament",
     "ZA-right-interosseous-metacarpal-ligaments",
     "FMA24437",
     "ZA-right-lunotriquetral-interosseous-ligament",
-    "ZA-right-middle-glenohumeral-ligament",
     "ZA-right-oblique-cord",
     "ZA-right-palmar-capitohamate-ligament",
     "ZA-right-palmar-carpometacarpal-ligaments",
@@ -761,13 +831,12 @@
     "ZA-right-ulnopisiform-ligament",
     "ZA-right-ulnotriquetral-ligament",
     "FMA37396",
-    "FMA34682",
     "FMA37398",
     "FMA38617",
     "FMA38560",
     "FMA37697",
+    "FMA37389",
     "FMA37686",
-    "FMA37699",
     "FMA37695",
     "FMA46121",
     "FMA37400",
@@ -780,11 +849,8 @@
     "FMA37668",
     "FMA38486",
     "ZA-right-common-flexor-tendon-sheath",
-    "ZA-right-coracobrachial-bursa",
-    "FMA37665",
     "ZA-right-cruciform-part-of-fibrous-sheath-of-digit-of-hand",
     "ZA-right-deep-head-of-flexor-pollicis-brevis",
-    "ZA-right-deltoid-fascia",
     "ZA-right-dorsal-fascia-of-hand",
     "FMA38498",
     "FMA38495",
@@ -806,7 +872,6 @@
     "ZA-right-palmar-aponeurosis",
     "FMA38463",
     "FMA38454",
-    "ZA-right-subacromial-bursa",
     "ZA-right-subdeltoid-bursa",
     "ZA-right-subtendinous-bursa-of-infraspinatus-muscle",
     "ZA-right-subtendinous-bursa-of-teres-major-muscle",
@@ -821,12 +886,10 @@
     "ZA-right-tendon-sheath-of-extensors-carpi-radialis",
     "ZA-right-tendon-sheath-of-flexor-carpi-radialis",
     "ZA-right-tendon-sheath-of-flexor-pollicis-longus",
-    "FMA32551",
     "FMA42404",
     "FMA42398",
     "FMA42402",
     "FMA37684",
-    "FMA34684",
     "FMA65198",
     "FMA46123",
     "FMA38619",
@@ -843,9 +906,6 @@
     "ZA-right-dorsal-digital-branches-of-ulnar-nerve",
     "ZA-right-inferior-lateral-brachial-cutaneous-nerve",
     "ZA-right-lateral-antebrachial-cutaneous-nerve",
-    "ZA-right-medial-antebrachial-cutaneous-nerve",
-    "ZA-right-medial-brachial-cutaneous-nerve",
-    "ZA-right-median-nerve",
     "ZA-right-muscular-branches-of-axillary-nerve",
     "ZA-right-muscular-branches-of-median-nerve",
     "ZA-right-muscular-branches-of-radial-nerve",
@@ -858,12 +918,9 @@
     "ZA-right-posterior-interosseous-nerve-of-forearm",
     "ZA-right-proper-palmar-digital-branches-of-median-nerve",
     "ZA-right-proper-palmar-digital-branches-of-ulnar-nerve",
-    "ZA-right-radial-nerve",
     "ZA-right-superficial-branch-of-radial-nerve",
     "ZA-right-superficial-branch-of-ulnar-nerve",
     "ZA-right-superior-lateral-brachial-cutaneous-nerve",
-    "ZA-right-ulnar-nerve",
-    "FMA23072",
     "FMA22772",
     "FMA62506",
     "FMA23054",
@@ -889,8 +946,6 @@
     "FMA22691",
     "ZA-right-brachial-nodes",
     "ZA-right-central-axillary-nodes",
-    "FMA13325",
-    "FMA77949",
     "FMA22807",
     "ZA-right-cubital-nodes",
     "FMA22696",
@@ -920,7 +975,6 @@
     "FMA268667",
     "FMA85119",
     "FMA22678",
-    "FMA23114",
     "FMA22835",
     "FMA22915",
     "FMA22707",
@@ -929,6 +983,58 @@
     "FMA66321",
     "FMA22797",
     "FMA22951"
+   ],
+   "mixed": [
+    "ZA-right-articular-capsule-of-glenohumeral-joint",
+    "ZA-right-coraco-acromial-ligament",
+    "ZA-right-coracohumeral-ligament",
+    "ZA-right-glenoid-labrum",
+    "ZA-right-inferior-glenohumeral-ligament",
+    "ZA-right-middle-glenohumeral-ligament",
+    "ZA-right-superior-glenohumeral-ligament",
+    "FMA45874",
+    "FMA34682",
+    "FMA34680",
+    "FMA34690",
+    "FMA37699",
+    "ZA-right-clavipectoral-fascia",
+    "ZA-right-coracobrachial-bursa",
+    "FMA37665",
+    "ZA-right-deltoid-fascia",
+    "FMA32547",
+    "ZA-right-investing-abdominal-fascia",
+    "ZA-right-latissimus-dorsi-muscle",
+    "ZA-right-pectoral-fascia",
+    "FMA13398",
+    "ZA-right-subacromial-bursa",
+    "ZA-right-subcutaneous-acromial-bursa",
+    "FMA13414",
+    "FMA32544",
+    "FMA32551",
+    "FMA32553",
+    "FMA34684",
+    "FMA79979",
+    "ZA-right-axillary-nerve",
+    "ZA-right-lateral-femoral-cutaneous-nerve",
+    "ZA-right-long-thoracic-nerve",
+    "ZA-right-medial-antebrachial-cutaneous-nerve",
+    "ZA-right-medial-brachial-cutaneous-nerve",
+    "ZA-right-median-nerve",
+    "ZA-right-radial-nerve",
+    "ZA-right-thoracodorsal-nerve",
+    "ZA-right-ulnar-nerve",
+    "FMA22923",
+    "FMA23072",
+    "FMA22655",
+    "FMA13330",
+    "FMA13325",
+    "FMA23180",
+    "FMA77949",
+    "FMA23114",
+    "FMA71214",
+    "FMA70801",
+    "FMA70800",
+    "FMA7163"
    ]
   },
   "right-leg": {
@@ -950,7 +1056,6 @@
     "FMA32640",
     "FMA32634",
     "FMA32636",
-    "ZA-right-acetabular-labrum",
     "ZA-right-anterior-cruciate-ligament",
     "ZA-right-anterior-ligament-of-fibular-head",
     "ZA-right-anterior-meniscotibial-ligament-lateral-meniscus",
@@ -959,7 +1064,6 @@
     "ZA-right-anterior-talofibular-ligament",
     "ZA-right-anterior-tibiofibular-ligament",
     "ZA-right-arcuate-popliteal-ligament",
-    "ZA-right-articular-capsule-of-hip-joint",
     "ZA-right-articular-capsule-of-interphalangeal-joint-of-great-toe",
     "ZA-right-articular-capsule-of-knee-joint",
     "ZA-right-articular-capsule-of-superior-tibiofibular-joint",
@@ -993,7 +1097,6 @@
     "FMA24507",
     "FMA24513",
     "ZA-right-frenula-capsulae",
-    "FMA58776",
     "ZA-right-infrapatellar-fat-pad",
     "ZA-right-intercuneiform-interosseous-ligaments",
     "FMA24523",
@@ -1052,16 +1155,11 @@
     "FMA37483",
     "FMA45973",
     "FMA45960",
-    "FMA45888",
     "FMA45971",
     "FMA45957",
     "FMA46018",
     "FMA86034",
     "FMA37459",
-    "FMA22452",
-    "FMA22456",
-    "FMA22459",
-    "FMA43886",
     "ZA-right-anserine-bursa",
     "ZA-right-anterior-intermuscular-septum-of-leg",
     "ZA-right-bursa-of-piriformis-muscle",
@@ -1073,7 +1171,6 @@
     "FMA22548",
     "FMA51144",
     "FMA22546",
-    "ZA-right-fascia-lata",
     "FMA22554",
     "FMA22552",
     "FMA22550",
@@ -1082,8 +1179,6 @@
     "FMA65016",
     "FMA65014",
     "ZA-right-flexor-retinaculum-of-ankle",
-    "FMA43883",
-    "ZA-right-iliopectineal-bursa",
     "ZA-right-inferior-extensor-retinaculum-of-ankle",
     "ZA-right-inferior-fibular-retinaculum",
     "ZA-right-inferior-subtendinous-bursa-of-biceps-femoris-muscle",
@@ -1100,12 +1195,8 @@
     "ZA-right-popliteal-fascia",
     "FMA22591",
     "ZA-right-posterior-intermuscular-septum-of-leg",
-    "FMA22338",
     "FMA38928",
-    "FMA22354",
-    "FMA22448",
     "ZA-right-semimembranosus-bursa",
-    "FMA22358",
     "FMA22558",
     "ZA-right-subcutaneous-bursa-of-lateral-malleolus",
     "ZA-right-subcutaneous-bursa-of-medial-malleolus",
@@ -1121,7 +1212,6 @@
     "ZA-right-subtendinous-bursa-of-tibialis-anterior",
     "ZA-right-subtendinous-calcaneal-bursa",
     "ZA-right-subtendinous-prepatellar-bursa",
-    "ZA-right-superior-bursa-of-biceps-femoris-muscle",
     "ZA-right-superior-extensor-retinaculum-of-ankle",
     "ZA-right-superior-fibular-retinaculum",
     "ZA-right-suprapatellar-bursa",
@@ -1132,7 +1222,6 @@
     "ZA-right-tendon-sheath-of-flexor-hallucis-longus",
     "ZA-right-tendon-sheath-of-tibialis-anterior",
     "ZA-right-tendon-sheath-of-tibialis-posterior-muscle",
-    "FMA22425",
     "FMA22544",
     "FMA65018",
     "ZA-right-transverse-intermuscular-septum-of-leg",
@@ -1148,8 +1237,6 @@
     "FMA37485",
     "FMA37741",
     "FMA46020",
-    "ZA-right-anterior-branch-of-obturator-nerve",
-    "ZA-right-anterior-cutaneous-branches-of-femoral-nerve",
     "ZA-right-common-fibular-nerve",
     "ZA-right-common-plantar-digital-branches-of-lateral-plantar-nerve",
     "ZA-right-common-plantar-digital-branches-of-medial-plantar-nerve",
@@ -1158,7 +1245,6 @@
     "ZA-right-dorsal-digital-branches-of-superficial-fibular-nerve",
     "ZA-right-infrapatellar-branch-of-saphenous-nerve",
     "ZA-right-intermediate-dorsal-cutaneous-nerve-of-foot",
-    "ZA-right-lateral-femoral-cutaneous-nerve",
     "ZA-right-lateral-plantar-nerve",
     "ZA-right-medial-dorsal-cutaneous-nerve-of-foot",
     "ZA-right-medial-plantar-nerve",
@@ -1166,7 +1252,6 @@
     "ZA-right-muscular-branches-of-deep-fibular-nerve",
     "ZA-right-proper-plantar-digital-branches-of-lateral-plantar-nerve",
     "ZA-right-proper-plantar-digital-branches-of-medial-plantar-nerve",
-    "ZA-right-saphenous-nerve",
     "ZA-right-superficial-fibular-nerve",
     "ZA-right-sural-communicating-branch-of-common-fibular-nerve",
     "ZA-right-sural-nerve",
@@ -1180,31 +1265,22 @@
     "FMA44336",
     "FMA69494",
     "ZA-right-calcaneal-branches-of-fibular-artery",
-    "ZA-right-deep-femoral-artery",
-    "FMA51042",
     "FMA69514",
     "ZA-right-deep-popliteal-nodes",
     "FMA22507",
     "ZA-right-dorsal-metatarsal-arteries",
     "ZA-right-dorsal-metatarsal-veins",
     "FMA43916",
-    "FMA70249",
     "ZA-right-fibular-artery",
     "ZA-right-fibular-node",
-    "FMA44885",
     "FMA44887",
-    "FMA21379",
     "FMA43892",
     "FMA43890",
     "ZA-right-intercapitular-veins-of-foot",
-    "FMA20801",
-    "FMA44920",
     "FMA43931",
     "ZA-right-lateral-plantar-veins",
     "FMA22588",
     "FMA69490",
-    "ZA-right-medial-circumflex-femoral-artery",
-    "FMA44918",
     "FMA43929",
     "ZA-right-medial-plantar-veins",
     "FMA22586",
@@ -1219,7 +1295,2810 @@
     "FMA44334",
     "FMA43937",
     "ZA-right-superficial-popliteal-nodes"
+   ],
+   "mixed": [
+    "ZA-right-acetabular-labrum",
+    "ZA-right-articular-capsule-of-hip-joint",
+    "FMA58776",
+    "ZA-right-inguinal-ligament",
+    "ZA-right-pubofemoral-ligament",
+    "ZA-right-triradiate-cartilage",
+    "FMA45888",
+    "FMA22452",
+    "FMA22456",
+    "FMA22459",
+    "FMA43886",
+    "ZA-right-fascia-lata",
+    "FMA22336",
+    "FMA22334",
+    "FMA22328",
+    "FMA22330",
+    "FMA22332",
+    "FMA43883",
+    "FMA22322",
+    "ZA-right-iliopectineal-bursa",
+    "ZA-right-iliopsoas-fascia",
+    "FMA22326",
+    "FMA22324",
+    "FMA22450",
+    "FMA22340",
+    "ZA-right-piriformis-fascia",
+    "FMA22342",
+    "FMA22338",
+    "FMA22354",
+    "ZA-right-sciatic-bursa-of-gluteus-maximus-muscle",
+    "FMA22448",
+    "FMA22358",
+    "ZA-right-superior-bursa-of-biceps-femoris-muscle",
+    "FMA22425",
+    "ZA-right-anterior-branch-of-obturator-nerve",
+    "ZA-right-anterior-cutaneous-branches-of-femoral-nerve",
+    "ZA-right-femoral-nerve",
+    "ZA-right-ilio-inguinal-nerve",
+    "ZA-right-lateral-femoral-cutaneous-nerve",
+    "ZA-right-nerve-to-quadratus-femoris-muscle",
+    "ZA-right-posterior-branch-of-obturator-nerve",
+    "ZA-right-posterior-femoral-cutaneous-nerve",
+    "ZA-right-saphenous-nerve",
+    "ZA-right-sciatic-nerve",
+    "FMA69517",
+    "FMA44660",
+    "FMA22954",
+    "FMA43956",
+    "FMA44504",
+    "ZA-right-deep-femoral-artery",
+    "FMA51042",
+    "FMA70249",
+    "FMA21188",
+    "FMA44885",
+    "FMA21379",
+    "FMA20801",
+    "FMA44920",
+    "ZA-right-medial-circumflex-femoral-artery",
+    "FMA44918",
+    "FMA71562",
+    "FMA70821",
+    "FMA70801",
+    "FMA70917",
+    "FMA70815",
+    "FMA70922",
+    "FMA71564",
+    "FMA70919",
+    "FMA44499",
+    "FMA7163"
    ]
   }
- }
+ },
+ "bones": [
+  {
+   "a": [
+    -0.0414,
+    1.5494,
+    0.0682
+   ],
+   "b": [
+    0.0402,
+    1.5496,
+    0.0686
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0259,
+    1.5289,
+    0.0667
+   ],
+   "b": [
+    0.0243,
+    1.5322,
+    0.0697
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0003,
+    1.2586,
+    0.2083
+   ],
+   "b": [
+    0.0005,
+    1.3654,
+    0.1718
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0188,
+    0.8632,
+    0.0166
+   ],
+   "b": [
+    0.0179,
+    0.8625,
+    0.0178
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1087,
+    0.0131,
+    0.213
+   ],
+   "b": [
+    0.1221,
+    0.0112,
+    0.2347
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1588,
+    0.0121,
+    0.1964
+   ],
+   "b": [
+    0.1623,
+    0.009,
+    0.2063
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.3056,
+    0.7521,
+    0.1712
+   ],
+   "b": [
+    0.3085,
+    0.741,
+    0.1863
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2216,
+    0.7557,
+    0.1818
+   ],
+   "b": [
+    0.2235,
+    0.7663,
+    0.1696
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.165,
+    0.0108,
+    0.1764
+   ],
+   "b": [
+    0.1673,
+    0.0094,
+    0.1863
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.276,
+    0.7424,
+    0.1796
+   ],
+   "b": [
+    0.2773,
+    0.7329,
+    0.1951
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2485,
+    0.7503,
+    0.18
+   ],
+   "b": [
+    0.2511,
+    0.744,
+    0.194
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.1362,
+    0.0112,
+    0.2214
+   ],
+   "b": [
+    0.1394,
+    0.0101,
+    0.2338
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1494,
+    0.0117,
+    0.2131
+   ],
+   "b": [
+    0.1533,
+    0.0095,
+    0.2232
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.3131,
+    0.8189,
+    0.162
+   ],
+   "b": [
+    0.3227,
+    0.798,
+    0.1717
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    -0.122,
+    0.0114,
+    0.2349
+   ],
+   "b": [
+    -0.1076,
+    0.013,
+    0.2134
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1621,
+    0.0083,
+    0.2061
+   ],
+   "b": [
+    -0.1585,
+    0.0121,
+    0.1965
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.3084,
+    0.741,
+    0.1864
+   ],
+   "b": [
+    -0.3056,
+    0.7523,
+    0.1712
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2238,
+    0.7666,
+    0.1697
+   ],
+   "b": [
+    -0.2218,
+    0.7556,
+    0.1814
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.167,
+    0.0098,
+    0.1865
+   ],
+   "b": [
+    -0.1644,
+    0.0108,
+    0.1765
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.2774,
+    0.7326,
+    0.195
+   ],
+   "b": [
+    -0.2757,
+    0.743,
+    0.1799
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2506,
+    0.744,
+    0.1942
+   ],
+   "b": [
+    -0.249,
+    0.7502,
+    0.1796
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1402,
+    0.0098,
+    0.2336
+   ],
+   "b": [
+    -0.1368,
+    0.0119,
+    0.2212
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1523,
+    0.0099,
+    0.2237
+   ],
+   "b": [
+    -0.1498,
+    0.0114,
+    0.2127
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.3228,
+    0.7981,
+    0.172
+   ],
+   "b": [
+    -0.3126,
+    0.8179,
+    0.161
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    0,
+    1.2455,
+    -0.0045
+   ],
+   "b": [
+    -0.003,
+    1.2905,
+    0.0648
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0012,
+    1.1652,
+    0.0088
+   ],
+   "b": [
+    -0.0017,
+    1.2079,
+    0.0869
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.001,
+    1.5854,
+    0.1198
+   ],
+   "b": [
+    -0.0002,
+    1.5957,
+    0.165
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0276,
+    1.4827,
+    0.066
+   ],
+   "b": [
+    0.0288,
+    1.4846,
+    0.0755
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0511,
+    1.0119,
+    0.0552
+   ],
+   "b": [
+    0.0495,
+    1.0113,
+    0.0542
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.002,
+    1.3237,
+    -0.0033
+   ],
+   "b": [
+    -0.0038,
+    1.373,
+    0.0509
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0005,
+    1.1054,
+    0.0264
+   ],
+   "b": [
+    -0.0013,
+    1.1471,
+    0.1062
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0374,
+    1.4409,
+    0.0636
+   ],
+   "b": [
+    0.0351,
+    1.4392,
+    0.056
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0275,
+    1.4987,
+    0.0706
+   ],
+   "b": [
+    0.0265,
+    1.5,
+    0.0725
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0425,
+    1.0401,
+    0.0628
+   ],
+   "b": [
+    0.0415,
+    1.0432,
+    0.0654
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0333,
+    1.3782,
+    0.0403
+   ],
+   "b": [
+    0.035,
+    1.379,
+    0.0299
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.01,
+    1.598,
+    0.1574
+   ],
+   "b": [
+    0.0145,
+    1.7068,
+    0.1079
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0188,
+    1.51,
+    0.1151
+   ],
+   "b": [
+    0.019,
+    1.5104,
+    0.1137
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0539,
+    0.027,
+    0.0285
+   ],
+   "b": [
+    0.0917,
+    0.0503,
+    0.0924
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2547,
+    0.8597,
+    0.1154
+   ],
+   "b": [
+    0.256,
+    0.8825,
+    0.1222
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.015,
+    1.3978,
+    0.1428
+   ],
+   "b": [
+    0.1383,
+    1.4285,
+    0.0591
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0857,
+    0.0436,
+    0.0888
+   ],
+   "b": [
+    0.1129,
+    0.0387,
+    0.1104
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0399,
+    1.2768,
+    0.0066
+   ],
+   "b": [
+    0.1429,
+    1.1592,
+    0.142
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0254,
+    1.1943,
+    0.0275
+   ],
+   "b": [
+    0.1153,
+    1.0872,
+    0.0759
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0732,
+    0.4446,
+    0.0782
+   ],
+   "b": [
+    0.1075,
+    0.9109,
+    0.0753
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0945,
+    0.053,
+    0.0592
+   ],
+   "b": [
+    0.107,
+    0.4372,
+    0.0632
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2304,
+    0.8104,
+    0.1398
+   ],
+   "b": [
+    0.2413,
+    0.8634,
+    0.1237
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.109,
+    0.0303,
+    0.0935
+   ],
+   "b": [
+    0.1483,
+    0.0141,
+    0.1535
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.051,
+    1.3619,
+    0.0138
+   ],
+   "b": [
+    0.1196,
+    1.2553,
+    0.1825
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.2759,
+    0.8721,
+    0.1274
+   ],
+   "b": [
+    0.3059,
+    0.8423,
+    0.1498
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0847,
+    0.0455,
+    0.1346
+   ],
+   "b": [
+    0.096,
+    0.0164,
+    0.1891
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0278,
+    1.4451,
+    0.0654
+   ],
+   "b": [
+    0.0622,
+    1.3906,
+    0.1264
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.2475,
+    0.803,
+    0.1357
+   ],
+   "b": [
+    0.2497,
+    0.8617,
+    0.1192
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.1075,
+    0.0394,
+    0.1111
+   ],
+   "b": [
+    0.139,
+    0.0141,
+    0.167
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0507,
+    1.3903,
+    0.021
+   ],
+   "b": [
+    0.0991,
+    1.2933,
+    0.1809
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.2467,
+    0.8683,
+    0.1108
+   ],
+   "b": [
+    0.2435,
+    0.8674,
+    0.1336
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0335,
+    0.8342,
+    0.0834
+   ],
+   "b": [
+    0.1123,
+    1.0345,
+    0.0577
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.2149,
+    1.1101,
+    0.0666
+   ],
+   "b": [
+    0.1614,
+    1.4148,
+    0.0784
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0429,
+    1.5843,
+    0.0842
+   ],
+   "b": [
+    0.0443,
+    1.5911,
+    0.0821
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0084,
+    1.5683,
+    0.1337
+   ],
+   "b": [
+    0.0116,
+    1.5686,
+    0.1694
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0893,
+    0.0439,
+    0.1203
+   ],
+   "b": [
+    0.0914,
+    0.0672,
+    0.1179
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0144,
+    1.5757,
+    0.1569
+   ],
+   "b": [
+    0.008,
+    1.6046,
+    0.158
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0889,
+    0.0423,
+    0.1065
+   ],
+   "b": [
+    0.109,
+    0.0564,
+    0.1208
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2481,
+    0.8775,
+    0.1106
+   ],
+   "b": [
+    0.244,
+    0.8829,
+    0.1264
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0455,
+    1.5826,
+    0.0857
+   ],
+   "b": [
+    0.0441,
+    1.5916,
+    0.0859
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0188,
+    1.5405,
+    0.1573
+   ],
+   "b": [
+    0.015,
+    1.6098,
+    0.1497
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0682,
+    0.0389,
+    0.1181
+   ],
+   "b": [
+    0.0936,
+    0.0584,
+    0.1373
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.003,
+    1.581,
+    0.1863
+   ],
+   "b": [
+    -0.0004,
+    1.6119,
+    0.1707
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0318,
+    1.2531,
+    0.011
+   ],
+   "b": [
+    0.1436,
+    1.1317,
+    0.1069
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0147,
+    1.5508,
+    0.1414
+   ],
+   "b": [
+    0.0104,
+    1.5929,
+    0.1149
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0165,
+    1.6534,
+    -0.0173
+   ],
+   "b": [
+    0.0313,
+    1.6887,
+    0.1192
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0655,
+    0.4484,
+    0.1068
+   ],
+   "b": [
+    0.0991,
+    0.4708,
+    0.1156
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2345,
+    0.8781,
+    0.1285
+   ],
+   "b": [
+    0.2364,
+    0.8689,
+    0.1362
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2631,
+    0.8817,
+    0.1155
+   ],
+   "b": [
+    0.2296,
+    1.1128,
+    0.0723
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2504,
+    0.8829,
+    0.1127
+   ],
+   "b": [
+    0.2733,
+    0.881,
+    0.1228
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0682,
+    1.2851,
+    -0.0128
+   ],
+   "b": [
+    0.1458,
+    1.4326,
+    0.0769
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.268,
+    0.8647,
+    0.1233
+   ],
+   "b": [
+    0.2866,
+    0.7977,
+    0.1379
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0975,
+    0.0542,
+    0.1226
+   ],
+   "b": [
+    0.1173,
+    0.0153,
+    0.1865
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0412,
+    1.4355,
+    0.0503
+   ],
+   "b": [
+    0.078,
+    1.3548,
+    0.1578
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0446,
+    1.3067,
+    0.0034
+   ],
+   "b": [
+    0.1414,
+    1.1912,
+    0.1593
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0514,
+    1.334,
+    0.0046
+   ],
+   "b": [
+    0.1319,
+    1.2213,
+    0.1755
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0392,
+    1.5845,
+    0.0838
+   ],
+   "b": [
+    0.0426,
+    1.5845,
+    0.0838
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0642,
+    0.0565,
+    0.0495
+   ],
+   "b": [
+    0.0765,
+    0.0666,
+    0.1058
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0477,
+    1.5787,
+    0.0376
+   ],
+   "b": [
+    0.0454,
+    1.5976,
+    0.1307
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0262,
+    1.2268,
+    0.0183
+   ],
+   "b": [
+    0.1336,
+    1.1046,
+    0.0902
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.2662,
+    0.7988,
+    0.1368
+   ],
+   "b": [
+    0.2576,
+    0.8634,
+    0.1168
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.1056,
+    0.0469,
+    0.1205
+   ],
+   "b": [
+    0.1294,
+    0.0158,
+    0.1791
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0473,
+    1.4126,
+    0.0343
+   ],
+   "b": [
+    0.0853,
+    1.327,
+    0.1708
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0715,
+    0.0721,
+    0.0763
+   ],
+   "b": [
+    0.0733,
+    0.4519,
+    0.0812
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2763,
+    0.8645,
+    0.1217
+   ],
+   "b": [
+    0.2688,
+    0.882,
+    0.1339
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2691,
+    0.862,
+    0.1142
+   ],
+   "b": [
+    0.2652,
+    0.8729,
+    0.1267
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2352,
+    0.8682,
+    0.1289
+   ],
+   "b": [
+    0.2396,
+    0.8771,
+    0.1153
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0162,
+    1.1663,
+    0.053
+   ],
+   "b": [
+    0.0864,
+    1.095,
+    0.042
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.2395,
+    0.8841,
+    0.1155
+   ],
+   "b": [
+    0.2092,
+    1.1314,
+    0.0596
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.0459,
+    1.5587,
+    0.144
+   ],
+   "b": [
+    0.046,
+    1.6145,
+    0.1423
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0322,
+    1.5213,
+    0.154
+   ],
+   "b": [
+    0.0566,
+    1.5716,
+    0.0955
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0015,
+    1.3589,
+    0.174
+   ],
+   "b": [
+    0.0017,
+    1.3982,
+    0.1314
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1521,
+    0.0111,
+    0.1858
+   ],
+   "b": [
+    0.1584,
+    0.0127,
+    0.1981
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2984,
+    0.7667,
+    0.1534
+   ],
+   "b": [
+    0.3053,
+    0.7507,
+    0.1719
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2221,
+    0.7661,
+    0.1707
+   ],
+   "b": [
+    0.2254,
+    0.7839,
+    0.1579
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.1581,
+    0.0105,
+    0.1751
+   ],
+   "b": [
+    0.1667,
+    0.0107,
+    0.1749
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2728,
+    0.7641,
+    0.16
+   ],
+   "b": [
+    0.2756,
+    0.7414,
+    0.1801
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2488,
+    0.7487,
+    0.1799
+   ],
+   "b": [
+    0.2484,
+    0.7699,
+    0.1593
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.1294,
+    0.0137,
+    0.2085
+   ],
+   "b": [
+    0.1354,
+    0.012,
+    0.2234
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1427,
+    0.0129,
+    0.1997
+   ],
+   "b": [
+    0.1486,
+    0.0117,
+    0.2148
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    -0.1586,
+    0.0123,
+    0.1978
+   ],
+   "b": [
+    -0.1517,
+    0.0114,
+    0.1861
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.3063,
+    0.7507,
+    0.1716
+   ],
+   "b": [
+    -0.299,
+    0.7671,
+    0.1538
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2266,
+    0.7835,
+    0.1576
+   ],
+   "b": [
+    -0.2207,
+    0.7661,
+    0.1709
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1668,
+    0.0106,
+    0.1747
+   ],
+   "b": [
+    -0.1581,
+    0.0108,
+    0.1741
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.2758,
+    0.7414,
+    0.1799
+   ],
+   "b": [
+    -0.2719,
+    0.7649,
+    0.161
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2502,
+    0.7483,
+    0.18
+   ],
+   "b": [
+    -0.2474,
+    0.7703,
+    0.1595
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1361,
+    0.0122,
+    0.2229
+   ],
+   "b": [
+    -0.1297,
+    0.0148,
+    0.2086
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1478,
+    0.0119,
+    0.2152
+   ],
+   "b": [
+    -0.1431,
+    0.0131,
+    0.1994
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    0.0594,
+    0.0555,
+    0.1133
+   ],
+   "b": [
+    0.0965,
+    0.0603,
+    0.1014
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    -0.0964,
+    0.0618,
+    0.1006
+   ],
+   "b": [
+    -0.0611,
+    0.0591,
+    0.1168
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    0.0082,
+    1.2218,
+    0.0001
+   ],
+   "b": [
+    -0.0097,
+    1.2638,
+    0.069
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0031,
+    1.5536,
+    0.0765
+   ],
+   "b": [
+    0.0036,
+    1.6482,
+    -0.0221
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0959,
+    0.0177,
+    0.187
+   ],
+   "b": [
+    0.1094,
+    0.0146,
+    0.2169
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1385,
+    0.016,
+    0.1662
+   ],
+   "b": [
+    0.1536,
+    0.0118,
+    0.1872
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2866,
+    0.7996,
+    0.1386
+   ],
+   "b": [
+    0.2987,
+    0.7652,
+    0.1548
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.226,
+    0.7823,
+    0.1578
+   ],
+   "b": [
+    0.2317,
+    0.8116,
+    0.1415
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.1482,
+    0.013,
+    0.1513
+   ],
+   "b": [
+    0.1616,
+    0.0102,
+    0.1732
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.2722,
+    0.7631,
+    0.1622
+   ],
+   "b": [
+    0.2658,
+    0.8007,
+    0.1387
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.2486,
+    0.769,
+    0.1602
+   ],
+   "b": [
+    0.2475,
+    0.8053,
+    0.1393
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    0.118,
+    0.0193,
+    0.1847
+   ],
+   "b": [
+    0.129,
+    0.0147,
+    0.2102
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1284,
+    0.0171,
+    0.1773
+   ],
+   "b": [
+    0.1428,
+    0.013,
+    0.2013
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.3045,
+    0.843,
+    0.1484
+   ],
+   "b": [
+    0.3148,
+    0.8162,
+    0.1612
+   ],
+   "chain": "left-arm"
+  },
+  {
+   "a": [
+    -0.1123,
+    0.0133,
+    0.2151
+   ],
+   "b": [
+    -0.0925,
+    0.0198,
+    0.1878
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1534,
+    0.0121,
+    0.1873
+   ],
+   "b": [
+    -0.1384,
+    0.0163,
+    0.1663
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.2996,
+    0.7655,
+    0.1548
+   ],
+   "b": [
+    -0.2875,
+    0.7998,
+    0.1381
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2257,
+    0.7819,
+    0.157
+   ],
+   "b": [
+    -0.2294,
+    0.8128,
+    0.1424
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.161,
+    0.011,
+    0.1736
+   ],
+   "b": [
+    -0.1478,
+    0.0124,
+    0.1514
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.2727,
+    0.7633,
+    0.1623
+   ],
+   "b": [
+    -0.2669,
+    0.8011,
+    0.1386
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2488,
+    0.7686,
+    0.1595
+   ],
+   "b": [
+    -0.2472,
+    0.8057,
+    0.1401
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1295,
+    0.0139,
+    0.2102
+   ],
+   "b": [
+    -0.1151,
+    0.0196,
+    0.1854
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1427,
+    0.0133,
+    0.2014
+   ],
+   "b": [
+    -0.13,
+    0.0162,
+    0.1759
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.3155,
+    0.8158,
+    0.1603
+   ],
+   "b": [
+    -0.3036,
+    0.8422,
+    0.1482
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.0891,
+    0.0522,
+    0.0933
+   ],
+   "b": [
+    -0.0565,
+    0.0241,
+    0.0278
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.256,
+    0.8596,
+    0.1159
+   ],
+   "b": [
+    -0.2564,
+    0.8823,
+    0.1229
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1405,
+    1.4288,
+    0.0602
+   ],
+   "b": [
+    -0.0161,
+    1.3991,
+    0.1429
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1085,
+    0.046,
+    0.1148
+   ],
+   "b": [
+    -0.0905,
+    0.0348,
+    0.086
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1438,
+    1.1593,
+    0.1426
+   ],
+   "b": [
+    -0.0419,
+    1.2766,
+    0.0063
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1167,
+    1.0872,
+    0.0757
+   ],
+   "b": [
+    -0.0268,
+    1.1943,
+    0.0275
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0714,
+    0.4445,
+    0.0779
+   ],
+   "b": [
+    -0.1101,
+    0.9104,
+    0.0748
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0944,
+    0.0529,
+    0.0587
+   ],
+   "b": [
+    -0.1077,
+    0.4371,
+    0.0634
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.2303,
+    0.8106,
+    0.1404
+   ],
+   "b": [
+    -0.2406,
+    0.8639,
+    0.1242
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1474,
+    0.0135,
+    0.1539
+   ],
+   "b": [
+    -0.1088,
+    0.0309,
+    0.0939
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1213,
+    1.2552,
+    0.1822
+   ],
+   "b": [
+    -0.0524,
+    1.3618,
+    0.0137
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.3052,
+    0.841,
+    0.1486
+   ],
+   "b": [
+    -0.2751,
+    0.8719,
+    0.129
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.0958,
+    0.0162,
+    0.1889
+   ],
+   "b": [
+    -0.0853,
+    0.0465,
+    0.1348
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0648,
+    1.3908,
+    0.1256
+   ],
+   "b": [
+    -0.0289,
+    1.4451,
+    0.0657
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.247,
+    0.8029,
+    0.1359
+   ],
+   "b": [
+    -0.2499,
+    0.8619,
+    0.1198
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1382,
+    0.0155,
+    0.1682
+   ],
+   "b": [
+    -0.108,
+    0.0393,
+    0.1106
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1009,
+    1.2933,
+    0.1809
+   ],
+   "b": [
+    -0.053,
+    1.3901,
+    0.0207
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.2474,
+    0.8668,
+    0.1111
+   ],
+   "b": [
+    -0.2431,
+    0.8678,
+    0.1335
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1147,
+    1.0342,
+    0.0613
+   ],
+   "b": [
+    -0.0331,
+    0.834,
+    0.0809
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.2149,
+    1.1101,
+    0.0664
+   ],
+   "b": [
+    -0.1615,
+    1.4147,
+    0.0797
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.0429,
+    1.5843,
+    0.0842
+   ],
+   "b": [
+    -0.0443,
+    1.5911,
+    0.0821
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0134,
+    1.5602,
+    0.1292
+   ],
+   "b": [
+    -0.0108,
+    1.5708,
+    0.1644
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0906,
+    0.044,
+    0.1185
+   ],
+   "b": [
+    -0.0912,
+    0.0662,
+    0.1208
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0136,
+    1.58,
+    0.156
+   ],
+   "b": [
+    -0.0096,
+    1.6056,
+    0.1604
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1099,
+    0.0523,
+    0.123
+   ],
+   "b": [
+    -0.0889,
+    0.0455,
+    0.1058
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.25,
+    0.8774,
+    0.1106
+   ],
+   "b": [
+    -0.2404,
+    0.884,
+    0.1239
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.0455,
+    1.5826,
+    0.0857
+   ],
+   "b": [
+    -0.0441,
+    1.5916,
+    0.0859
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0266,
+    1.5434,
+    0.1466
+   ],
+   "b": [
+    -0.003,
+    1.6077,
+    0.1741
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0927,
+    0.0573,
+    0.1394
+   ],
+   "b": [
+    -0.0691,
+    0.0399,
+    0.1158
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0061,
+    1.5808,
+    0.1884
+   ],
+   "b": [
+    -0.0025,
+    1.6108,
+    0.1698
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1449,
+    1.132,
+    0.1071
+   ],
+   "b": [
+    -0.0329,
+    1.2532,
+    0.0113
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0162,
+    1.5513,
+    0.1426
+   ],
+   "b": [
+    -0.0113,
+    1.5928,
+    0.1139
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0187,
+    1.653,
+    -0.0166
+   ],
+   "b": [
+    -0.0368,
+    1.6855,
+    0.1191
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0979,
+    0.4721,
+    0.1157
+   ],
+   "b": [
+    -0.0675,
+    0.4464,
+    0.1079
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.236,
+    0.8681,
+    0.1347
+   ],
+   "b": [
+    -0.237,
+    0.8793,
+    0.1321
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2656,
+    0.8819,
+    0.1167
+   ],
+   "b": [
+    -0.2296,
+    1.1124,
+    0.0715
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2732,
+    0.8833,
+    0.1242
+   ],
+   "b": [
+    -0.2507,
+    0.8832,
+    0.1122
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1464,
+    1.4325,
+    0.0768
+   ],
+   "b": [
+    -0.0681,
+    1.2852,
+    -0.0127
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.2862,
+    0.7976,
+    0.1386
+   ],
+   "b": [
+    -0.268,
+    0.8648,
+    0.1236
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1167,
+    0.0157,
+    0.1868
+   ],
+   "b": [
+    -0.0973,
+    0.0543,
+    0.1227
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0781,
+    1.3544,
+    0.1587
+   ],
+   "b": [
+    -0.0436,
+    1.4353,
+    0.05
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1422,
+    1.1911,
+    0.1599
+   ],
+   "b": [
+    -0.0467,
+    1.3064,
+    0.003
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1327,
+    1.2213,
+    0.1764
+   ],
+   "b": [
+    -0.0544,
+    1.3332,
+    0.0036
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0426,
+    1.5845,
+    0.0838
+   ],
+   "b": [
+    -0.0392,
+    1.5845,
+    0.0838
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0676,
+    0.055,
+    0.0494
+   ],
+   "b": [
+    -0.0737,
+    0.0681,
+    0.1057
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0599,
+    1.5926,
+    0.0343
+   ],
+   "b": [
+    -0.0374,
+    1.5842,
+    0.129
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1352,
+    1.1047,
+    0.0895
+   ],
+   "b": [
+    -0.0275,
+    1.227,
+    0.0185
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.266,
+    0.7991,
+    0.1376
+   ],
+   "b": [
+    -0.2579,
+    0.8637,
+    0.1172
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.1299,
+    0.0158,
+    0.179
+   ],
+   "b": [
+    -0.1048,
+    0.046,
+    0.1205
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0871,
+    1.3271,
+    0.1705
+   ],
+   "b": [
+    -0.0482,
+    1.4126,
+    0.0343
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0704,
+    0.0721,
+    0.0762
+   ],
+   "b": [
+    -0.0717,
+    0.452,
+    0.081
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.2768,
+    0.8645,
+    0.1232
+   ],
+   "b": [
+    -0.2689,
+    0.8832,
+    0.1324
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2688,
+    0.8619,
+    0.1143
+   ],
+   "b": [
+    -0.2644,
+    0.8725,
+    0.1266
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.2407,
+    0.8766,
+    0.1155
+   ],
+   "b": [
+    -0.2344,
+    0.8691,
+    0.1295
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.0878,
+    1.095,
+    0.0421
+   ],
+   "b": [
+    -0.0176,
+    1.1664,
+    0.0529
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.2407,
+    0.8846,
+    0.116
+   ],
+   "b": [
+    -0.2079,
+    1.1313,
+    0.0593
+   ],
+   "chain": "right-arm"
+  },
+  {
+   "a": [
+    -0.0444,
+    1.5593,
+    0.1473
+   ],
+   "b": [
+    -0.0499,
+    1.6132,
+    0.1397
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0023,
+    0.8687,
+    -0.0059
+   ],
+   "b": [
+    0.0011,
+    1.0038,
+    0.0534
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0347,
+    1.0911,
+    0.0515
+   ],
+   "b": [
+    0.0287,
+    1.1016,
+    0.0831
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0359,
+    1.425,
+    0.055
+   ],
+   "b": [
+    0.0345,
+    1.4243,
+    0.0543
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0891,
+    0.013,
+    0.1844
+   ],
+   "b": [
+    0.1022,
+    0.0119,
+    0.173
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    -0.1028,
+    0.013,
+    0.1744
+   ],
+   "b": [
+    -0.0875,
+    0.0131,
+    0.1825
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0333,
+    1.4567,
+    0.066
+   ],
+   "b": [
+    0.0318,
+    1.457,
+    0.0647
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0374,
+    1.2926,
+    0.0216
+   ],
+   "b": [
+    0.0346,
+    1.3002,
+    0.0299
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0313,
+    1.4705,
+    0.0718
+   ],
+   "b": [
+    0.0298,
+    1.4697,
+    0.0707
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0374,
+    1.3322,
+    0.024
+   ],
+   "b": [
+    0.0323,
+    1.3188,
+    0.0267
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0556,
+    1.5939,
+    0.114
+   ],
+   "b": [
+    0.0555,
+    1.5952,
+    0.1195
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0014,
+    1.1836,
+    0.0054
+   ],
+   "b": [
+    -0.001,
+    1.2405,
+    0.0724
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0295,
+    1.5118,
+    0.0664
+   ],
+   "b": [
+    0.0288,
+    1.5131,
+    0.0683
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0381,
+    1.0645,
+    0.0593
+   ],
+   "b": [
+    0.0368,
+    1.0729,
+    0.0758
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0331,
+    1.4011,
+    0.0408
+   ],
+   "b": [
+    0.0313,
+    1.4044,
+    0.0456
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0025,
+    1.1389,
+    0.0197
+   ],
+   "b": [
+    -0.0012,
+    1.1786,
+    0.0972
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0007,
+    1.5516,
+    0.1641
+   ],
+   "b": [
+    -0.0007,
+    1.5884,
+    0.1137
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0039,
+    1.2429,
+    0.2068
+   ],
+   "b": [
+    0.003,
+    1.263,
+    0.2067
+   ],
+   "chain": null
+  }
+ ]
 }

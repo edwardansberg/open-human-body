@@ -35,8 +35,10 @@ export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'carti
 export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
   works: { color: '#ffc21a', glow: 0.45 },
   'gives way': { color: '#2440a8', glow: 0 },
-  tight: { color: '#ffffff', glow: 0.6 },
+  tight: { color: '#ffffff', glow: 0.7 },
+  tightens: { color: '#d3d7de', glow: 0.15 },
   slack: { color: '#4a4a55', glow: 0 },
+  slackens: { color: '#74747f', glow: 0 },
   differs: { color: '#b58fd9', glow: 0.15 },
 };
 const DIM_OPACITY = 0.1;

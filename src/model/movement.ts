@@ -32,11 +32,20 @@ export interface Joint {
   measured: string;
 }
 
+/** A bone as a line between its two ends, with the limb it belongs to; null for trunk and head. */
+export interface BoneLine {
+  a: Vec3;
+  b: Vec3;
+  chain: string | null;
+}
+
 export interface JointsFile {
   formatVersion: number;
   about: string;
   joints: Joint[];
-  chains: Record<string, { side: string; parts: string[] }>;
+  /** The parts of each limb: `parts` lie in it whole, `mixed` only with some of their points. */
+  chains: Record<string, { side: string; parts: string[]; mixed: string[] }>;
+  bones: BoneLine[];
 }
 
 /** Angles in radians: joint id, then axis id. */
@@ -66,6 +75,53 @@ export function turnInPlace(out: Float32Array, offset: number, origin: Vec3, axi
   out[offset] = vx * cos + kx * sin + axis[0] * along + (direction ? 0 : origin[0]);
   out[offset + 1] = vy * cos + ky * sin + axis[1] * along + (direction ? 0 : origin[1]);
   out[offset + 2] = vz * cos + kz * sin + axis[2] * along + (direction ? 0 : origin[2]);
+}
+
+/**
+ * How much each point of a part belongs to a limb: 1 where a bone of the
+ * limb is the nearest bone, 0 where another bone is nearer, and a smooth
+ * step in between, `band` metres wide, so that a part that reaches from the
+ * trunk into a limb does not tear. Returns one number if all points agree.
+ */
+export function membership(points: Float32Array, bones: readonly BoneLine[], chain: string, band = 0.015): Shares {
+  const out = new Float32Array(points.length / 3);
+  let allIn = true;
+  let allOut = true;
+  for (let i = 0, k = 0; i < points.length; i += 3, k++) {
+    const px = points[i]!;
+    const py = points[i + 1]!;
+    const pz = points[i + 2]!;
+    let own = Infinity;
+    let other = Infinity;
+    for (const bone of bones) {
+      const abx = bone.b[0] - bone.a[0];
+      const aby = bone.b[1] - bone.a[1];
+      const abz = bone.b[2] - bone.a[2];
+      const length2 = abx * abx + aby * aby + abz * abz || 1;
+      const t = Math.min(1, Math.max(0, ((px - bone.a[0]) * abx + (py - bone.a[1]) * aby + (pz - bone.a[2]) * abz) / length2));
+      const dx = px - (bone.a[0] + abx * t);
+      const dy = py - (bone.a[1] + aby * t);
+      const dz = pz - (bone.a[2] + abz * t);
+      const d = dx * dx + dy * dy + dz * dz;
+      if (bone.chain === chain) {
+        if (d < own) own = d;
+      } else if (d < other) other = d;
+    }
+    const t = Math.min(1, Math.max(0, 0.5 + (Math.sqrt(other) - Math.sqrt(own)) / (2 * band)));
+    const share = t * t * (3 - 2 * t);
+    out[k] = share;
+    if (share < 1) allIn = false;
+    if (share > 0) allOut = false;
+  }
+  return allIn ? 1 : allOut ? 0 : out;
+}
+
+/** Two sets of shares for the same points, multiplied. */
+export function timesShares(a: Shares, b: Shares): Shares {
+  if (typeof a === 'number' && typeof b === 'number') return a * b;
+  if (typeof a === 'number') return a === 1 ? b : a === 0 ? 0 : (b as Float32Array).map((v) => v * a);
+  if (typeof b === 'number') return timesShares(b, a);
+  return a.map((v, i) => v * b[i]!);
 }
 
 /** The shares of one part for one joint: one number per point, or one for the whole part if it is rigid. */

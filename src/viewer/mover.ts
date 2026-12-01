@@ -2,15 +2,17 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { bend, pathLength, sharesOf, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
+import { bend, membership, pathLength, sharesOf, timesShares, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
 export class Mover {
   readonly joints: readonly Joint[];
   /** Angles in radians, by joint and axis. A joint that is not in here is at rest. */
   private readonly pose: Pose = {};
-  /** Part indices of each limb. */
+  /** Part indices of each limb: those that lie in it whole and those that lie in it in part. */
   private readonly chainParts = new Map<string, number[]>();
+  private readonly mixed = new Set<string>();
+  private readonly bones: readonly BoneLine[];
   /** Shares of a part for a joint, computed once: key "part joint". */
   private readonly shares = new Map<string, Shares>();
   /** Limbs whose drawn points are not at rest. */
@@ -22,11 +24,14 @@ export class Mover {
     file: JointsFile,
   ) {
     this.joints = file.joints;
-    for (const [chain, { parts }] of Object.entries(file.chains)) {
+    this.bones = file.bones;
+    for (const [chain, { parts, mixed }] of Object.entries(file.chains)) {
       const indices: number[] = [];
-      for (const id of parts) {
+      for (const id of [...parts, ...mixed]) {
         const found = catalog.find(id);
-        if (found?.type === 'part') indices.push(found.index);
+        if (found?.type !== 'part') continue;
+        indices.push(found.index);
+        if (mixed.includes(id)) this.mixed.add(`${found.index} ${chain}`);
       }
       this.chainParts.set(chain, indices);
     }
@@ -86,6 +91,30 @@ export class Mover {
     return before > 0 ? after / before - 1 : null;
   }
 
+  /** The drawn length of a part as it is now, in metres; null if the part is not loaded. */
+  lengthNow(partIndex: number, joint: Joint): number | null {
+    const buffers = this.model.poseBuffers(partIndex);
+    return buffers ? pathLength(buffers.rest, buffers.positions, joint.along) : null;
+  }
+
+  /** The box around parts as they are drawn now; null if none of them is loaded. */
+  boundsNow(parts: readonly number[]): { min: [number, number, number]; max: [number, number, number] } | null {
+    const min: [number, number, number] = [Infinity, Infinity, Infinity];
+    const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
+    for (const index of parts) {
+      const points = this.model.poseBuffers(index)?.positions;
+      if (!points) continue;
+      for (let i = 0; i < points.length; i += 3) {
+        for (let k = 0; k < 3; k++) {
+          const v = points[i + k]!;
+          if (v < min[k]!) min[k] = v;
+          if (v > max[k]!) max[k] = v;
+        }
+      }
+    }
+    return Number.isFinite(min[0]) ? { min, max } : null;
+  }
+
   /** The joints of a limb that are turned, from the far end towards the trunk. */
   private turnsOf(chain: string): { joint: Joint; axis: string; angle: number }[] {
     const turns: { joint: Joint; axis: string; angle: number }[] = [];
@@ -110,6 +139,11 @@ export class Mover {
         let shares = this.shares.get(key);
         if (shares === undefined) {
           shares = sharesOf(joint, buffers.rest, HARD_GROUPS.has(part.group), joint.carries.includes(part.id));
+          // A part that lies in the limb only in part: each point by the bone it is nearest to.
+          // A bone does not bend: it goes by its middle alone.
+          if (shares !== 0 && !HARD_GROUPS.has(part.group) && this.mixed.has(`${index} ${chain}`)) {
+            shares = timesShares(shares, membership(buffers.rest, this.bones, chain));
+          }
           this.shares.set(key, shares);
         }
         return { joint, axis: joint.axes[axis]!, angle, shares };

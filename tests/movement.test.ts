@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MOVEMENTS, marksFor, plainName } from '../src/content/movements';
-import { bend, pathLength, shareAt, sharesOf, turnInPlace, type Joint, type JointsFile } from '../src/model/movement';
+import { MOVEMENTS, marksFor, nearEndOf, plainName } from '../src/content/movements';
+import { bend, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, type Joint, type JointsFile } from '../src/model/movement';
 import type { ModelIndex } from '../src/model/types';
 
 const dataDir = join(__dirname, '..', 'public', 'data');
@@ -119,7 +119,7 @@ describe('the joints measured by the build', () => {
   });
 
   it('sort the parts of the limbs: an arm has its bones and muscles, and nothing of the trunk or the other side', () => {
-    const ids = (chain: string) => new Set(joints.chains[chain]!.parts);
+    const ids = (chain: string) => new Set([...joints.chains[chain]!.parts, ...joints.chains[chain]!.mixed]);
     const arm = ids('left-arm');
     const leg = ids('left-leg');
     for (const name of ['left humerus', 'left ulna', 'left radius', 'left brachialis', 'long head of left biceps brachii', 'left median nerve']) {
@@ -128,14 +128,45 @@ describe('the joints measured by the build', () => {
     for (const name of ['left femur', 'left tibia', 'left patella', 'left vastus lateralis', 'left semitendinosus', 'left patellar ligament', 'left anterior cruciate ligament']) {
       expect(leg.has(part(name)!.id), name).toBe(true);
     }
-    for (const name of ['left scapula', 'left hip bone', 'left kidney', 'left twelfth rib', 'left external oblique', 'right humerus', 'right femur', 'skin', 'manubrium']) {
+    // Bones are whole: in their limb, never in part.
+    for (const name of ['left humerus', 'left femur']) expect(joints.chains[name.includes('humerus') ? 'left-arm' : 'left-leg']!.parts, name).toContain(part(name)!.id);
+    for (const name of ['left scapula', 'left hip bone', 'left kidney', 'left twelfth rib', 'right humerus', 'right femur', 'manubrium']) {
       expect(arm.has(part(name)!.id) || leg.has(part(name)!.id), name).toBe(false);
     }
+    // A part that spans both hands and both feet is in all four limbs, in part; so is the skin.
+    for (const name of ['set of dorsal digital arteries', 'skin']) {
+      for (const chain of Object.values(joints.chains)) expect(chain.mixed, name).toContain(part(name)!.id);
+    }
+    expect(joints.chains['left-leg']!.mixed).toContain(part('set of perforating veins')!.id);
+    expect(joints.chains['left-arm']!.mixed).toContain(part('common palmar digital vein')!.id);
     for (const chain of Object.values(joints.chains)) {
-      for (const id of chain.parts) expect(index.parts.find((p) => p.id === id)?.side, id).toBe(chain.side);
+      expect(new Set([...chain.parts, ...chain.mixed]).size).toBe(chain.parts.length + chain.mixed.length);
     }
     // The kneecap goes with the shin.
     expect(joints.joints.find((j) => j.id === 'left-knee')!.carries).toEqual([part('left patella')!.id]);
+  });
+});
+
+describe('the limb a point belongs to', () => {
+  const bones = joints.bones;
+
+  it('is the limb of the nearest bone, with a smooth step where two are equally near', () => {
+    const elbow = joints.joints.find((j) => j.id === 'left-elbow')!;
+    const hand = part('left capitate')!;
+    const middleOfHand = [(hand.min[0] + hand.max[0]) / 2, (hand.min[1] + hand.max[1]) / 2, (hand.min[2] + hand.max[2]) / 2];
+    const mirrored = [-middleOfHand[0]!, middleOfHand[1]!, middleOfHand[2]!];
+    const points = new Float32Array([...middleOfHand, ...mirrored, 0, 1.2, 0.05, elbow.point[0], elbow.point[1] - 0.1, elbow.point[2]]);
+    const shares = membership(points, bones, 'left-arm') as Float32Array;
+    expect([...shares]).toEqual([1, 0, 0, 1]);
+    expect(membership(points.slice(3, 9), bones, 'left-arm')).toBe(0);
+    expect(membership(points.slice(0, 3), bones, 'left-arm')).toBe(1);
+  });
+
+  it('multiplies with the share at the joint', () => {
+    expect(timesShares(1, 0.5)).toBe(0.5);
+    expect([...(timesShares(new Float32Array([1, 0.5]), new Float32Array([0.5, 0.5])) as Float32Array)]).toEqual([0.5, 0.25]);
+    expect(timesShares(0, new Float32Array([1, 1]))).toBe(0);
+    expect([...(timesShares(new Float32Array([0.2, 1]), 1) as Float32Array)]).toEqual([expect.closeTo(0.2), 1]);
   });
 });
 
@@ -202,5 +233,20 @@ describe('the table of movements', () => {
     const knee = MOVEMENTS.find((m) => m.joint === 'knee')!.pairs[0]!;
     const kneeMarks = Object.fromEntries(marksFor(knee, 'forth', 'right', index.parts).map((r) => [r.row.name, r.mark]));
     expect(kneeMarks).toMatchObject({ 'patellar ligament': 'tight', 'collateral ligaments': 'slack', 'posterior cruciate ligament': 'differs', 'quadriceps femoris': 'gives way' });
+  });
+
+  it('calls a ligament tight or slack only near the end of the movement, and tightening or slackening before', () => {
+    const knee = MOVEMENTS.find((m) => m.joint === 'knee')!.pairs[0]!;
+    // Bending: 138 degrees is the end; straightening: the end is at rest.
+    expect(nearEndOf(knee, 'forth', 60)).toBe(false);
+    expect(nearEndOf(knee, 'forth', 130)).toBe(true);
+    expect(nearEndOf(knee, 'back', 99)).toBe(false);
+    expect(nearEndOf(knee, 'back', 8)).toBe(true);
+    const onTheWay = Object.fromEntries(marksFor(knee, 'back', 'left', index.parts, false).map((r) => [r.row.name, r.mark]));
+    expect(onTheWay).toMatchObject({ 'collateral ligaments': 'tightens', 'cruciate ligaments': 'tightens', 'quadriceps femoris': 'works' });
+    const atTheEnd = Object.fromEntries(marksFor(knee, 'back', 'left', index.parts, true).map((r) => [r.row.name, r.mark]));
+    expect(atTheEnd).toMatchObject({ 'collateral ligaments': 'tight', 'cruciate ligaments': 'tight' });
+    const bending = Object.fromEntries(marksFor(knee, 'forth', 'left', index.parts, false).map((r) => [r.row.name, r.mark]));
+    expect(bending).toMatchObject({ 'patellar ligament': 'tightens', 'collateral ligaments': 'slackens' });
   });
 });
