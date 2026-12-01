@@ -392,3 +392,27 @@ Kind: Worked.
 
 With one closeout done, the second took the same seven steps without a question. The archive of the first goal served as the model.
 
+## Session 1 continued, 2026-12-01: the second release, and the end of the session
+
+Framework files used: `release.md`, `checkpoint.md` (from the session's context).
+
+### 42. The second release
+
+File: `release.md`.
+Kind: Worked.
+
+Merge, checks on the main version, release, checks on the public address, receipt: the runbook written for the first release needed no change. The second receipt of the day took the suffix `.2` as the playbook says, and the first receipt was the named rollback target. `git tag --list "live-*" --sort=-creatordate` lists them in the right order.
+
+### 43. The session ends with one word outstanding
+
+File: `release.md`, step 3 (note 27).
+Kind: Slowed.
+
+The owner session asked for the release and its documents and then the end of this session. The documents change after the release is on its own branch, as the playbook wants, and its merge needs the owner session's word, which can only come after this session's last report. So the session that made the change will not be the one that merges it; the next session finds an open pull request with a runbook line, these notes and the saved briefing. The reset record tells it where to look.
+
+### 44. What the framework cost and gave over one long session
+
+Kind: Observation.
+
+Two goals were planned, built, reviewed, accepted, closed, merged and released, with one human and three kinds of agent session, in what the human experienced as five messages. The documents stayed true through all of it: nothing had to be corrected after a merge or a release, and a new session can start from the repository. The cost was reading (note 14), the stop at the first acceptance (notes 1, 17, 19) and several small ceremonies for small things (notes 21, 27, 43).
+
