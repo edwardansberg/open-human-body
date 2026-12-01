@@ -2,6 +2,18 @@
 
 This project is a field test of the Progress-Driven SDLC framework, version 0.9.0. The agent is the tester and keeps these notes from the first session on ([why](context.md#framework-provenance-and-local-decisions)). Each note has a date, the framework file concerned and a kind: Blocked, Slowed, Open question, Unsure, or Change proposed. The notes are observations, not rules, and grant nothing.
 
+## Summary for the framework's author
+
+Written at the end of the first session, 2026-12-01, after two goals, two closeouts and one release. The notes below are in the order things happened; these are the ones that cost or taught most.
+
+1. Who may accept, merge and release, and through which channel (notes 1, 18, 19, 28). The relay rule stopped a run that the human wanted unattended, until the human wrote once in the agent's session; then an agent session became the owner, a role the framework does not have. A short part on delegates in `authority.md` would settle both.
+2. The size limit of context (notes 5, 20, 33). Two quoted agreements take 2,300 of 6,000 bytes; every new durable fact now pushes an old one out. Keep quoted agreements outside the limit or in a file of their own.
+3. Evidence that flatters (notes 16, 36, 37). Twice the builder's own checks passed and an independent review found real defects; once the builder reported a figure its own method minimized. Ask for a review before acceptance when the builder's work cannot be judged by the owner, and say that a figure the implementation optimizes is not evidence.
+4. The documents change after a release (notes 12, 27). A separate branch and one more word to merge, for a few lines, while the next goal already runs.
+5. Small gaps that each cost a decision: how to verify the template version (2), the copyright holder (3), the committer's address in a public repository (4), where developer documents and download lists live (13, 34), a live check as a criterion (24), the merge method and the accepted commit (25), a check the host cancelled (22), one status for half-blocked work (30).
+
+What worked without friction is in notes 15, 23, 32, 35 and 39.
+
 ## Session 1, 2026-11-30
 
 Framework files read: `AGENTS.md`, `start.md`, `plan.md`, `workstreams.md`, `workstream-template.md`, `documents.md`, `build.md`, `publish.md`, `checkpoint.md`, `close.md`, `release.md`, `authority.md`, `statuses.md`, `evidence.md`, `collaboration.md`. Not read: `adopt.md`, `guide.md`, `examples.md`, `optional/`.
@@ -359,4 +371,24 @@ File: `checkpoint.md`; the corrected agreement.
 Kind: Worked.
 
 The owner session's word to merge the documents branch came while the review ran. It was one bounded action with its own evidence stated in the message, and took one step. Separate words for separate actions (note 21) cost little here.
+
+## Session 1 continued, 2026-12-01: acceptance and closeout of the second goal
+
+Framework files used: `close.md`, `release.md`, `workstreams.md` (from the session's context). None new in the whole session after the first day: `adopt.md`, `guide.md`, `examples.md` and `optional/` were never needed.
+
+### 40. Leaving the project for a session that knows nothing
+
+File: `collaboration.md`, "Handoff and resumption"; `close.md`, step 2.6.
+Kind: Unsure.
+
+The owner session asked for the record to be left so that a fresh session can take the next goal from the repository alone. `close.md` resets the record to the last outcome and the archive link; `collaboration.md` lists what a handoff holds for work in progress. Neither says where a closing session puts what it learned that is in no document: how to check in a small browser picture, that reviews paid off, where the local tools are. The agent wrote a section "For the session that takes the next goal" into the reset record, with proposals marked as proposals.
+
+Change proposed: let the reset record carry such a section by name, with the rule that it holds observations and proposals, never authority.
+
+### 41. The second closeout was mechanical
+
+File: `close.md`.
+Kind: Worked.
+
+With one closeout done, the second took the same seven steps without a question. The archive of the first goal served as the model.
 

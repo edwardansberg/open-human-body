@@ -1,6 +1,6 @@
 # Verification: feat-complete-body
 
-Results for the complete body, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/progress-agent.md) carries the summary. Environment "agent browser": as in goal 1, the browser pane of the agent's tool on the development machine (Windows 11, Chromium, a strong graphics card), app served by `npm run dev`.
+Results for the complete body, each as Check, Basis, Scope, Result and Limitations. The [work record](workstream.md) carries the summary. Environment "agent browser": as in goal 1, the browser pane of the agent's tool on the development machine (Windows 11, Chromium, a strong graphics card), app served by `npm run dev`.
 
 ## Packages 1 and 2: several sources, hand-made ear
 
