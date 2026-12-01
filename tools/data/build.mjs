@@ -268,7 +268,7 @@ const SOURCES = {
   bodyparts3d: describe(SOURCE, 'The meshes were merged into named parts, simplified and given new normals.'),
   'z-anatomy': describe(
     Z_ANATOMY,
-    'Lungs, nerves and spinal cord were taken, moved to fit the BodyParts3D skeleton of this model, and simplified. Share-alike: what is made from these files keeps this licence.',
+    'Everything Z-Anatomy has and BodyParts3D lacks was taken: muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, lungs, spinal cord, coverings and more; docs/audit lists each one. The parts were moved to fit the BodyParts3D body of this model and simplified. Share-alike: what is made from these files keeps this licence.',
   ),
   schematic: describe(HAND_MADE, 'Drawn by hand from textbook anatomy; typical shapes, not measured from a body.'),
 };
@@ -415,7 +415,7 @@ async function main() {
         part.triangles = triangles;
         fileTriangles += triangles;
         // Kept for the report on the fit, below.
-        if (part.source !== 'bodyparts3d' || part.group === 'bone' || part.group === 'cartilage' || part.group === 'heart') part.final = mesh;
+        part.final = mesh;
         if (statsOnly) continue;
 
         let material = materials.get(part.group);
@@ -520,7 +520,7 @@ async function main() {
     return tested === 0 ? 0 : inside / tested;
   };
   const solid = (part) => ({ ...part.final, ...extent(part.final.positions) });
-  const bones = parts.filter((p) => p.final && p.source === 'bodyparts3d' && p.group !== 'heart').map(solid);
+  const bones = parts.filter((p) => p.final && p.source === 'bodyparts3d' && (p.group === 'bone' || p.group === 'cartilage')).map(solid);
   const heart = parts.filter((p) => p.final && p.source === 'bodyparts3d' && p.group === 'heart' && /^wall of/.test(p.name)).map(solid);
   const taken = parts.filter((p) => p.source === 'z-anatomy');
   // The same question asked of Z-Anatomy itself, before the fit: some nerves
@@ -530,7 +530,9 @@ async function main() {
     .filter((a) => a.kind === 'bone')
     .map((a) => a.load())
     .map((mesh) => ({ ...mesh, ...extent(mesh.positions) }));
-  const theirNerves = zAnatomy.parts.filter((p) => p.group !== 'respiratory').map((p) => p.load().positions);
+  const isNerve = (p) => p.group === 'nerve' || p.group === 'cord';
+  const isLung = (p) => p.kind === 'lobe of lung';
+  const theirNerves = zAnatomy.parts.filter(isNerve).map((p) => p.load().positions);
   const fitReport = {
     anchors: fit.stats.anchors,
     landmarks: fit.stats.landmarks,
@@ -540,10 +542,40 @@ async function main() {
     apartAfterMedianMm: round(fit.stats.leaveOneOutMedianMm, 1),
     apartAfterWorstMm: round(fit.stats.leaveOneOutWorstMm, 1),
     nervePointsInsideBoneInZAnatomy: round(share(theirNerves, theirBones), 3),
-    nervePointsInsideBone: round(share(taken.filter((p) => p.group !== 'respiratory').map((p) => p.final.positions), bones), 3),
-    lungPointsInsideBone: round(share(taken.filter((p) => p.group === 'respiratory').map((p) => p.final.positions), bones), 3),
-    lungPointsInsideHeartWall: round(share(taken.filter((p) => p.group === 'respiratory').map((p) => p.final.positions), heart), 3),
+    nervePointsInsideBone: round(share(taken.filter(isNerve).map((p) => p.final.positions), bones), 3),
+    lungPointsInsideBone: round(share(taken.filter(isLung).map((p) => p.final.positions), bones), 3),
+    lungPointsInsideHeartWall: round(share(taken.filter(isLung).map((p) => p.final.positions), heart), 3),
   };
+
+  // Taken twice? A part from Z-Anatomy that lies mostly inside one part of
+  // BodyParts3D of the same kind is probably that part under another name,
+  // which the audit's rules did not see. The list is for a person to look at.
+  const FAMILY = {
+    bone: 'hard', cartilage: 'hard', tooth: 'hard', ligament: 'ligament', muscle: 'muscle', fascia: 'fascia', artery: 'vessel', vein: 'vessel',
+    heart: 'heart', lymph: 'lymph', nerve: 'nerve', cord: 'nerve', brain: 'brain', meninges: 'meninges', respiratory: 'organ', digestive: 'organ',
+    urogenital: 'organ', gland: 'organ', eye: 'organ', ear: 'organ', covering: 'covering', otherOrgan: 'organ', skin: 'skin', hair: 'skin',
+  };
+  const ownSolids = parts.filter((p) => p.final && p.source === 'bodyparts3d').map((p) => ({ part: p, ...solid(p) }));
+  const takenTwice = [];
+  for (const part of taken) {
+    const candidates = ownSolids.filter(
+      (o) => FAMILY[o.part.group] === FAMILY[part.group] && [0, 1, 2].every((k) => o.min[k] <= part.max[k] && o.max[k] >= part.min[k]),
+    );
+    if (candidates.length === 0) continue;
+    const positions = part.final.positions;
+    const step = Math.max(1, Math.floor(positions.length / 3 / 60)) * 3;
+    const hits = new Map();
+    let tested = 0;
+    for (let i = 0; i < positions.length; i += step) {
+      tested++;
+      for (const o of candidates) {
+        if (isInside(positions[i], positions[i + 1], positions[i + 2], o)) hits.set(o.part.name, (hits.get(o.part.name) ?? 0) + 1);
+      }
+    }
+    const [name, count] = [...hits].sort((a, b) => b[1] - a[1])[0] ?? [];
+    if (name && count / tested >= 0.6) takenTwice.push({ id: part.id, name: part.name, inside: round(count / tested, 2), of: name });
+  }
+  console.log(`taken twice? ${takenTwice.length} parts from Z-Anatomy lie mostly inside one BodyParts3D part of the same kind`);
   console.log(`z-anatomy fit report: ${JSON.stringify(fitReport)}`);
   // The hand-made eardrum must close the bony canal, not lie inside the bone.
   const eardrums = parts.filter((p) => p.id.endsWith('tympanic-membrane')).map((p) => p.final.positions);
@@ -558,7 +590,9 @@ async function main() {
     sources: SOURCES,
     units: 'metres; x to the body\'s left, y up, z to the front; the floor is y = 0',
     layers: layerInfo,
-    groups: Object.fromEntries(Object.entries(GROUPS).map(([id, g]) => [id, { layer: g.layer, name: g.name, color: g.color }])),
+    groups: Object.fromEntries(
+      Object.entries(GROUPS).map(([id, g]) => [id, { layer: g.layer, name: g.name, color: g.color, ...(g.hiddenAtFirst ? { hiddenAtFirst: true } : {}) }]),
+    ),
     parts: parts.map((p) => ({
       id: p.id,
       name: p.name,
@@ -573,7 +607,7 @@ async function main() {
       triangles: p.triangles,
     })),
     sets,
-    reports: { zAnatomyFit: fitReport, ear: earReport },
+    reports: { zAnatomyFit: fitReport, ear: earReport, takenTwice },
   };
   writeFileSync(
     join(outDir, 'LICENSE.md'),

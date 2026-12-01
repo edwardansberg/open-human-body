@@ -1,0 +1,616 @@
+// The audit: what does the model have, structure by structure, of what
+// Z-Anatomy has and of what the standard list of anatomy names?
+//
+//   node tools/audit/audit.mjs --plan   decide what to take from Z-Anatomy;
+//                                       writes tools/data/zanatomy/take.json
+//   node tools/audit/audit.mjs          report on the built model;
+//                                       writes docs/audit/
+//
+// Inputs: .cache/z-anatomy/inventory.json (every object of Z-Anatomy, from
+// tools/data/zanatomy/inspect.py), .cache/z-anatomy/TA2.csv (Terminologia
+// Anatomica 2 as Z-Anatomy ships it) and public/data/index.json.
+//
+// "In the model" is decided for a Z-Anatomy object in this order:
+//   1. by name: its name and a part's name have the same key (names.mjs);
+//   2. by shape: after the move onto this body, its box lies on the box of a
+//      part, with an overlap of at least half of their union, and the names
+//      share a word that says what it is; or the boxes are nearly equal
+//      (85 %) and both are of the same kind;
+//   3. cut differently: one lies inside the other, and one name is the other
+//      with words added ("long head of biceps brachii", "biceps brachii").
+// Two names that say different types (a fascia and its muscle, a gland and a
+// cartilage) never match. Pairs that no rule finds are in same-as.json.
+// The rules lean towards "not in the model": a structure taken twice shows
+// up in the build's report on overlaps; a gap passed over shows up nowhere.
+// Everything else the model lacks. It is taken, unless a stated reason
+// forbids it.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { baseName, distinctiveWords, keyOf, oneNameInsideTheOther, sameType, sideOfName } from './names.mjs';
+import { classifyTaken, identityOf } from '../data/zanatomy/parts.mjs';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const cache = join(root, '.cache', 'z-anatomy');
+const planOnly = process.argv.includes('--plan');
+const takePath = join(root, 'tools', 'data', 'zanatomy', 'take.json');
+const outDir = join(root, 'docs', 'audit');
+
+function fail(message) {
+  console.error(`audit failed: ${message}`);
+  process.exit(1);
+}
+for (const file of ['inventory.json', 'TA2.csv']) {
+  if (!existsSync(join(cache, file))) fail(`${join(cache, file)} is missing. Run "npm run data:fetch" and "npm run data:inventory" first.`);
+}
+
+const inventory = JSON.parse(readFileSync(join(cache, 'inventory.json'), 'utf8'));
+/** Pairs that no rule finds: name in Z-Anatomy (without side) -> name in the model (without side). Each was looked at. */
+const SAME_AS = JSON.parse(readFileSync(join(root, 'tools', 'audit', 'same-as.json'), 'utf8')).pairs;
+const index = JSON.parse(readFileSync(join(root, 'public', 'data', 'index.json'), 'utf8'));
+
+// ---- Z-Anatomy's objects ----------------------------------------------------
+
+/** Systems of Z-Anatomy, by its numbered top collections. */
+const SYSTEMS = {
+  1: { id: 'bones', name: 'Bones and cartilages', kind: 'skeleton' },
+  3: { id: 'joints', name: 'Joints and ligaments', kind: 'ligament' },
+  4: { id: 'muscles', name: 'Muscles, fasciae, bursae and tendon sheaths', kind: 'muscle' },
+  5: { id: 'cardiovascular', name: 'Heart and vessels', kind: 'vessel' },
+  6: { id: 'lymphoid', name: 'Lymphoid organs and lymph nodes', kind: 'lymph' },
+  7: { id: 'nervous', name: 'Nervous system and sense organs', kind: 'nervous' },
+  8: { id: 'viscera', name: 'Organs of digestion, breathing, urine, reproduction and the glands', kind: 'organ' },
+};
+/** What kind of thing a model part is, for the shape test. */
+const KIND_OF_GROUP = {
+  bone: 'skeleton', tooth: 'skeleton', cartilage: 'skeleton', ligament: 'ligament', muscle: 'muscle', fascia: 'muscle',
+  artery: 'vessel', vein: 'vessel', heart: 'vessel', lymph: 'lymph', brain: 'nervous', nerve: 'nervous', cord: 'nervous', meninges: 'nervous',
+  respiratory: 'organ', digestive: 'organ', urogenital: 'organ', eye: 'organ', ear: 'organ', gland: 'organ', otherOrgan: 'organ', covering: 'organ',
+  skin: 'skin', hair: 'skin',
+};
+/** Kinds that may be the same thing under another name. */
+const COMPATIBLE = {
+  skeleton: ['skeleton', 'ligament', 'organ'],
+  ligament: ['ligament', 'skeleton', 'muscle'],
+  muscle: ['muscle', 'ligament'],
+  vessel: ['vessel'],
+  lymph: ['lymph', 'organ'],
+  nervous: ['nervous', 'organ'],
+  organ: ['organ', 'skeleton', 'nervous', 'vessel', 'muscle'],
+};
+
+/** Labels, lines, areas of muscle attachment and groups of the atlas: not structures. */
+const HELPER = /\.(j|i|t|g|o\d*[lr]?|e\d*[lr]?)$/;
+/** Why some objects are not taken although the model lacks them. */
+const NOT_TAKEN = [
+  [/cochlea|vestibul|semicircular|ampulla|saccul|utric|labyrinth|incus|malleus|stapes|tympan|auditory tube|pharyngotympanic/i,
+    'not taken: Z-Anatomy adapted its ear from a model that allows no commercial use; this model draws the ear by hand'],
+  [/kidney|renal (pelvis|pyramid|column|cortex|medulla|sinus|papilla|calyx|calix)|calices/i,
+    'not taken: Z-Anatomy adapted its kidney from a model that allows no commercial use'],
+];
+const BRAIN_INSIDE = /gyrus|gyri|sulcus|sulci|nucleus|nuclei|tract|fascicul|lobule|lobe\b|commissure|capsule|peduncle|colliculus|vermis|substance|matter|horn of spinal|canal|fissure|operculum|insula|cuneus|uncus|thalam|striat|pallid|putamen|caudate|amygdal|hippocamp|cerebell|pons|medulla oblongata|midbrain|ventricle|aqueduct|callosum|fornix|septum pellucidum|septal|pineal|mamillary|infundibulum|chiasm|pyramid|olive|tonsil of cerebellum|flocculus|radiation|lemniscus|corona|claustrum|hypophysis|plexus\.|choroid plexus|body\b|area\b|part\)|\(.*part/i;
+
+const allNames = new Set(inventory.objects.map((o) => o.name));
+function describe(object) {
+  const top = object.collections.map((c) => /^(\d): /.exec(c)).find(Boolean);
+  const system = top ? SYSTEMS[top[1]] : null;
+  // Paired: the atlas has this name with a suffix of a side as well.
+  const paired = allNames.has(`${object.name}.l`) || allNames.has(`${object.name}.r`);
+  const identity = identityOf({ ...object, paired });
+  // The side by the object's place where the atlas's suffix contradicts it.
+  return { ...object, paired, identity, system, base: baseName(object.name), side: identity.side ?? sideOfName(object.name), key: keyOf(object.name) };
+}
+
+const real = inventory.objects
+  .filter((o) => (o.type === 'MESH' && o.polygons > 0) || o.type === 'CURVE')
+  .filter((o) => !HELPER.test(o.name))
+  .map(describe);
+const helpers = inventory.objects.filter((o) => HELPER.test(o.name) || o.type === 'FONT').length;
+
+// ---- the model ---------------------------------------------------------------
+
+const ownParts = index.parts.filter((p) => p.source !== 'z-anatomy');
+const takenIds = new Set(index.parts.filter((p) => p.source === 'z-anatomy').map((p) => p.id));
+const byKey = new Map();
+for (const part of ownParts) {
+  const key = `${keyOf(part.name)}|${part.side ?? ''}`;
+  if (!byKey.has(key)) byKey.set(key, part);
+}
+for (const set of index.sets) {
+  const members = set.parts.map((i) => index.parts[i]).filter((p) => p.source !== 'z-anatomy');
+  if (members.length === 0) continue;
+  const key = `${keyOf(set.name)}|`;
+  if (!byKey.has(key)) byKey.set(key, { name: set.name, set: true, members, source: members[0].source, schematic: members.every((p) => p.schematic) });
+}
+
+// ---- the move onto this body, from boxes alone --------------------------------
+// Enough for comparing boxes: the bones that both have, by name; each gives
+// the shift of its middle; a point takes the average shift of the bones
+// nearest to it.
+
+const axes = (p) => [p[0], p[2], -p[1]];
+function modelBox(object) {
+  const a = axes(object.min);
+  const b = axes(object.max);
+  return { min: a.map((v, k) => Math.min(v, b[k])), max: a.map((v, k) => Math.max(v, b[k])) };
+}
+const middle = (box) => box.min.map((v, k) => (v + box.max[k]) / 2);
+const landmarks = [];
+for (const object of real) {
+  if (object.system?.id !== 'bones') continue;
+  const own = byKey.get(`${object.key}|${object.side ?? ''}`);
+  if (!own || own.set || own.layer !== 'skeleton') continue;
+  const from = middle(modelBox(object));
+  const to = middle(own);
+  landmarks.push({ from, shift: to.map((v, k) => v - from[k]) });
+}
+function shiftAt(p) {
+  const near = landmarks
+    .map((l) => [(l.from[0] - p[0]) ** 2 + (l.from[1] - p[1]) ** 2 + (l.from[2] - p[2]) ** 2, l])
+    .sort((a, b) => a[0] - b[0])
+    .slice(0, 6);
+  let total = 0;
+  const shift = [0, 0, 0];
+  for (const [d2, l] of near) {
+    const w = 1 / (d2 + 1e-5);
+    total += w;
+    for (let k = 0; k < 3; k++) shift[k] += w * l.shift[k];
+  }
+  return shift.map((v) => v / total);
+}
+function fittedBox(object) {
+  const box = modelBox(object);
+  const shift = shiftAt(middle(box));
+  return { min: box.min.map((v, k) => v + shift[k]), max: box.max.map((v, k) => v + shift[k]) };
+}
+const volume = (box) => box.max.reduce((v, m, k) => v * Math.max(1e-4, m - box.min[k]), 1);
+function overlap(a, b) {
+  let v = 1;
+  for (let k = 0; k < 3; k++) {
+    // Thin things (a membrane, a curve in a plane) get a millimetre of thickness.
+    const lo = Math.max(a.min[k], b.min[k]);
+    const hi = Math.min(Math.max(a.max[k], a.min[k] + 1e-3), Math.max(b.max[k], b.min[k] + 1e-3));
+    if (hi <= lo) return 0;
+    v *= hi - lo;
+  }
+  return v;
+}
+
+// ---- decide each object --------------------------------------------------------
+
+const ownByKind = new Map();
+for (const part of ownParts) {
+  const kind = KIND_OF_GROUP[part.group];
+  if (!ownByKind.has(kind)) ownByKind.set(kind, []);
+  ownByKind.get(kind).push(part);
+}
+
+function decide(object) {
+  if (!/[a-z]{3}/i.test(object.name) || /segment of eyeball/i.test(object.name)) {
+    return { status: 'not a structure', basis: 'an object of the atlas without a name of its own, or a division whose parts are listed' };
+  }
+  if (!object.system) {
+    return { status: 'not a structure', basis: 'a region of the surface, a reference line or a term of movement in the atlas' };
+  }
+  // A person has looked at these and said what they are in the model.
+  const told = SAME_AS[object.base];
+  if (told) {
+    const own =
+      ownParts.find((p) => p.name === (object.side ? `${object.side} ${told}` : told)) ??
+      ownParts.find((p) => p.name === told) ??
+      ownParts.find((p) => p.name.endsWith(` ${told}`) && (!object.side || p.side === object.side)) ??
+      index.sets.find((x) => x.name === told);
+    if (!own) fail(`tools/audit/same-as.json names "${told}" for "${object.base}", but the model has no such part or set`);
+    return { status: 'in the model', basis: 'same structure under another name, by the reviewed list', as: own.name, source: own.source ?? 'bodyparts3d' };
+  }
+  let byName = byKey.get(`${object.key}|${object.side ?? ''}`) ?? byKey.get(`${object.key}|`);
+  // A set of BodyParts3D under this name proves the structure only if one of
+  // its parts is named after it. "Lower lobe of left lung" is a set of
+  // airways and vessels there, with no lung tissue in it.
+  if (byName?.set) {
+    const words = distinctiveWords(object.name);
+    const named = byName.members.some((member) => {
+      const other = new Set(keyOf(member.name).split(' '));
+      return words.every((w) => other.has(w));
+    });
+    if (!named) byName = null;
+  }
+  if (byName) {
+    return { status: 'in the model', basis: byName.set ? 'same name as a set of parts' : 'same name', as: byName.name, source: byName.source, schematic: Boolean(byName.schematic) };
+  }
+  const box = fittedBox(object);
+  const words = new Set(distinctiveWords(object.name));
+  const agrees = (part) => sameType(object.name, part.name) && distinctiveWords(part.name).some((w) => words.has(w));
+  const sameKind = ownByKind.get(object.system.kind) ?? [];
+  const candidates = (COMPATIBLE[object.system.kind] ?? []).flatMap((kind) => ownByKind.get(kind) ?? []);
+  // By shape. A box alone proves little: either the names also agree on
+  // what the thing is, or the boxes are nearly equal and the kind is the same.
+  let best = null;
+  for (const part of candidates) {
+    const shared = overlap(box, part);
+    if (shared === 0) continue;
+    const score = shared / (volume(box) + volume(part) - shared);
+    const accepted = (score >= 0.5 && agrees(part)) || (score >= 0.85 && sameKind.includes(part) && sameType(object.name, part.name));
+    if (accepted && (!best || score > best.score)) best = { part, score };
+  }
+  if (best) return { status: 'in the model', basis: 'same place and size', as: best.part.name, source: best.part.source };
+  // The same thing cut differently: one lies inside the other, and the names agree on what it is.
+  for (const part of candidates) {
+    const shared = overlap(box, part);
+    if (shared === 0) continue;
+    const inside = Math.max(shared / volume(part), shared / volume(box));
+    if (inside >= 0.7 && sameType(object.name, part.name) && oneNameInsideTheOther(object.name, part.name)) {
+      return { status: 'in the model', basis: 'same thing, cut differently', as: part.name, source: part.source };
+    }
+  }
+  for (const [pattern, reason] of NOT_TAKEN) {
+    if (pattern.test(object.name)) return { status: 'missing', basis: reason };
+  }
+  const where = classifyTaken(object);
+  if (where?.group === 'cord') return { status: 'taken', basis: 'the model has nothing of this name, place or kind', ...where };
+  const collections = new Set(object.collections);
+  const inBrain = ['Brain', 'Cerebrum', 'Cerebellum', 'Brainstem', 'Telencephalon', 'Diencephalon', 'Neo-cortex'].some((c) => collections.has(c));
+  if (object.system.id === 'nervous' && !collections.has('Meninges') && (inBrain || (BRAIN_INSIDE.test(object.name) && !collections.has('Nerves')))) {
+    return {
+      status: 'missing',
+      basis: 'not taken: Z-Anatomy built the inside of its brain on two models whose licence it does not state ("Brainder", "White matter")',
+    };
+  }
+  if (!where) return { status: 'missing', basis: 'not taken: the audit has no layer for it' };
+  return { status: 'taken', basis: 'the model has nothing of this name, place or kind', ...where };
+}
+
+const decided = real.map((object) => ({ object, ...decide(object) }));
+
+// Two objects of the atlas that would become the same part: keep the first.
+const seenIdentity = new Set();
+for (const d of decided) {
+  if (d.status !== 'taken') continue;
+  const identity = d.object.identity.id;
+  if (seenIdentity.has(identity)) {
+    d.status = 'not a structure';
+    d.basis = 'a second object of the atlas for a structure that is taken already';
+    continue;
+  }
+  seenIdentity.add(identity);
+  d.id = identity;
+}
+
+const count = (status) => decided.filter((d) => d.status === status).length;
+
+// To ask why: OHB_WHY="thyroid|pleura" node tools/audit/audit.mjs --plan
+if (process.env.OHB_WHY) {
+  const pattern = new RegExp(process.env.OHB_WHY, 'i');
+  for (const d of decided) {
+    if (pattern.test(d.object.name)) console.log(`why: ${d.object.name} [${d.object.system?.id ?? 'no system'}] -> ${d.status}; ${d.basis}${d.as ? `; as "${d.as}"` : ''}`);
+  }
+}
+console.log(
+  `Z-Anatomy: ${inventory.objects.length} objects, ${helpers} labels and helpers, ${real.length} with a shape of their own: ` +
+    `${count('in the model')} in the model, ${count('taken')} to take, ${count('missing')} not taken, ${count('not a structure')} not structures`,
+);
+
+if (planOnly) {
+  const take = decided
+    .filter((d) => d.status === 'taken')
+    .map((d) => ({ name: d.object.name, id: d.id, part: d.object.identity.name, side: d.object.identity.side, layer: d.layer, group: d.group }))
+    .sort((a, b) => (a.name < b.name ? -1 : 1));
+  writeFileSync(takePath, JSON.stringify(take, null, 1) + '\n');
+  const perGroup = {};
+  for (const t of take) perGroup[t.group] = (perGroup[t.group] ?? 0) + 1;
+  console.log(`take.json: ${take.length} objects`, perGroup);
+  process.exit(0);
+}
+
+// ---- the standard list ---------------------------------------------------------
+
+const CHAPTERS = [
+  [1, 'general', 'General terms, parts and regions of the body'],
+  [352, 'bones', 'Bones'],
+  [1515, 'joints', 'Joints'],
+  [1974, 'muscles', 'Muscular system'],
+  [2773, 'digestive', 'Digestive system'],
+  [3133, 'respiratory', 'Respiratory system and thoracic cavity'],
+  [3357, 'urinary', 'Urinary system'],
+  [3467, 'genital', 'Genital systems'],
+  [3699, 'abdominopelvic', 'Abdominopelvic cavity'],
+  [3852, 'endocrine', 'Endocrine glands'],
+  [3891, 'cardiovascular', 'Cardiovascular system'],
+  [5149, 'lymphoid', 'Lymphoid system'],
+  [5363, 'nervous', 'Nervous system'],
+  [6734, 'eye', 'Eye'],
+  [6861, 'ear', 'Ear'],
+  [7040, 'integument', 'The integument'],
+  [7135, 'atlas', "Headings of Z-Anatomy's own collections"],
+];
+const chapterOf = (id) => [...CHAPTERS].reverse().find(([from]) => id >= from);
+
+/** Words that mark a term as a feature, layer, part or space of something, not a structure of its own. */
+const FEATURE =
+  /\b(surface|surfaces|border|margin|angle|fossa|fossae|fovea|foramen|foramina|groove|sulcus|sulci|notch|incisure|tubercle|tuberosity|process|processes|crest|line|lines|spine|head|neck|body|base|apex|shaft|layer|layers|tunica|tela|mucosa|submucosa|serosa|subserosa|adventitia|part|parts|zone|zones|region|regions|branch|branches|tributary|tributaries|lobule|lobules|segment|segments|wall|floor|roof|cavity|cavities|space|spaces|recess|recesses|canal|canals|opening|orifice|hiatus|aperture|fissure|cortex|medulla|hilum|pole|extremity|end|crypts|pits|papilla|papillae|fibres|nucleus|nuclei|tract|tracts|fasciculus|fasciculi|gyrus|gyri|column|columns|horn|limb|crus|crura|root|roots|fold|folds|area|areas|eminence|impression|facet|condyle|epicondyle|trochanter|malleolus|ramus|arch|lamina|pedicle|isthmus|fundus|curvature|flexure|ampulla|vestibule|septum|trabeculae|pulp|plexus of|villi|glands of|ridge|ridges|plane|planes|axis|pupil|chamber|radii|corona|fornix|pillar|tegmentum|tectum|velum|stria|striae|genu|splenium|rostrum|operculum|pyramid|decussation|lemniscus|commissure|peduncle|raphe|zona|stratum|substance|matter|lobe|lobes|cusp|leaflet|valve|ostium|sinus of|trigone|triangle|ring|sheath of|capsule of|fat body|fat pad)\b/i;
+/** Words that mark a term as a structure a body model shows as a part. */
+const STRUCTURE =
+  /\b(muscle|muscles|bone|bones|vertebra|rib|cartilage|cartilages|tooth|ligament|ligaments|joint|joints|meniscus|labrum|disc|membrane|artery|arteries|vein|veins|nerve|nerves|ganglion|ganglia|trunk|duct|ducts|gland|glands|node|nodes|tonsil|tonsils|tendon|bursa|bursae|fascia|aponeurosis|retinaculum|omentum|mesentery|mesocolon|peritoneum|pleura|pericardium|dura|arachnoid|pia|falx|tentorium|nail|breast|heart|lung|liver|stomach|oesophagus|duodenum|jejunum|ileum|caecum|colon|rectum|pancreas|gallbladder|spleen|thymus|kidney|ureter|bladder|urethra|prostate|testis|epididymis|penis|scrotum|ovary|uterus|vagina|clitoris|tongue|pharynx|larynx|trachea|bronchus|eyeball|lens|cornea|sclera|iris|retina|cochlea|malleus|incus|stapes|skin|hair)\b/i;
+/** Terms that are headings, kinds of things or inconstant: not one structure. */
+const GENERAL =
+  /^(\(.*\)|.* (system|systems)|.*\(.*(system|part of).*\)|skeletal muscle|.*pennate muscle|.*fusiform muscle|.*-headed muscle|.*-bellied muscle|striated .*|smooth .*|joint|ligament|nerve|artery|vein|bone|muscle|gland|lymph node|.* joints|.* muscles|.* bones|.* ligaments|.* nodes|.* nerves|.* arteries|.* veins|.* glands|(membranous|endochondral|pneumatised|compact|spongy|cortical|trabecular|long|short|flat|irregular|sesamoid) bone|.*bone marrow|(articular|epiphysial) cartilage|intermediate tendon|nutrient artery|nerve fascicle|nerve plexuses|capsular ligament|(extra|intra)capsular ligament|extraperitoneal ligament|(fibrous|cartilaginous|synovial|bony) joint|.* (fibres|fibers))$/i;
+
+const ta2 = readFileSync(join(cache, 'TA2.csv'), 'utf8')
+  .replace(/^﻿/, '')
+  .split(/\r?\n/)
+  .map((line) => line.trim().replace(/^"|"$/g, '').split(';'))
+  .filter((fields) => /^\d+$/.test(fields[0]))
+  .map(([id, english]) => ({ id: Number(id), term: (english ?? '').trim() }))
+  .filter((t) => t.id >= 1 && t.term.length > 0);
+
+const objectsByKey = new Map();
+for (const d of decided) {
+  if (!objectsByKey.has(d.object.key)) objectsByKey.set(d.object.key, []);
+  objectsByKey.get(d.object.key).push(d);
+}
+const labelKeys = new Set(inventory.objects.filter((o) => HELPER.test(o.name)).map((o) => keyOf(o.name.replace(/\.[a-z0-9]+$/, ''))));
+
+function decideTerm({ id, term }) {
+  const [, chapter] = chapterOf(id);
+  const key = keyOf(term);
+  if (chapter === 'general' || chapter === 'atlas') return { level: 'not a structure', status: 'not counted', basis: 'a general term, a part or a region of the body' };
+  const objects = objectsByKey.get(key);
+  if (objects) {
+    const statuses = new Set(objects.map((o) => o.status));
+    const status = statuses.has('taken') ? 'taken' : statuses.has('in the model') ? 'in the model' : statuses.has('missing') ? 'missing' : 'not counted';
+    const first = objects.find((o) => o.status === status);
+    if (!first) return { level: 'not a structure', status: 'not counted', basis: objects[0].basis };
+    return { level: 'structure', status, basis: `Z-Anatomy has it as an object: ${first.basis}`, as: first.as };
+  }
+  const own = byKey.get(`${key}|`) ?? byKey.get(`${key}|left`);
+  if (own) return { level: 'structure', status: 'in the model', basis: own.schematic ? 'drawn by hand, schematic' : 'same name', as: own.name };
+  // The term names a whole whose parts the model has: "orbicularis oculi"
+  // and its orbital and palpebral part; "male urethra" and "urethra".
+  const words = distinctiveWords(term);
+  if (words.length > 0 && !GENERAL.test(term)) {
+    const holds = (name) => {
+      const other = new Set(keyOf(name).split(' '));
+      return words.every((w) => other.has(w)) && sameType(term, name);
+    };
+    const takenPart = decided.find((d) => d.status === 'taken' && holds(d.object.name));
+    if (takenPart) return { level: 'structure', status: 'taken', basis: 'taken as its parts', as: takenPart.object.base };
+    const ownPart = ownParts.find((p) => holds(p.name));
+    if (ownPart) return { level: 'structure', status: 'in the model', basis: ownPart.schematic ? 'drawn by hand, schematic' : 'the model has it as its parts or under a longer name', as: ownPart.name };
+  }
+  if (GENERAL.test(term)) return { level: 'not a structure', status: 'not counted', basis: 'a heading, a kind of thing, or a structure that only some bodies have' };
+  if (labelKeys.has(key)) return { level: 'feature', status: 'not counted', basis: 'Z-Anatomy labels it on a part; it is no part of its own' };
+  if (FEATURE.test(term) || !STRUCTURE.test(term)) return { level: 'feature', status: 'not counted', basis: 'by its name a feature, layer, part or space of a structure, or finer than a part' };
+  if (chapter === 'genital' && id >= 3468 && id < 3574) return { level: 'structure', status: 'missing', basis: 'the model is one male body; a female body needs a variant of the model' };
+  if (/\b(female|uterus|uterine|vagina|ovary|ovarian|clitoris|breast|mammary|labium|labia)\b/i.test(term)) {
+    return { level: 'structure', status: 'missing', basis: 'the model is one male body; a female body needs a variant of the model' };
+  }
+  return { level: 'structure', status: 'missing', basis: 'neither BodyParts3D nor Z-Anatomy has it as a part' };
+}
+const terms = ta2.map((t) => ({ ...t, chapter: chapterOf(t.id)[1], ...decideTerm(t) }));
+
+// ---- the documents ---------------------------------------------------------------
+
+const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
+const shown = (d) => (d.object.side ? `${cap(d.object.base)}, ${d.object.side}` : cap(d.object.base));
+
+// Check: what the plan took must be in the built model.
+const notBuilt = decided.filter((d) => d.status === 'taken' && !takenIds.has(d.id));
+if (notBuilt.length > 0) {
+  fail(`${notBuilt.length} objects are to be taken but are not in the built model, for example "${notBuilt[0].object.name}". Run the plan, the export and the build first.`);
+}
+// Only now, with nothing left that can fail, the old documents go.
+rmSync(outDir, { recursive: true, force: true });
+mkdirSync(outDir, { recursive: true });
+
+const systemFiles = [];
+for (const system of Object.values(SYSTEMS)) {
+  const mine = decided.filter((d) => d.object.system === system);
+  const group = (status) => mine.filter((d) => d.status === status).sort((a, b) => (shown(a) < shown(b) ? -1 : 1));
+  const lines = [
+    `# Audit: ${system.name}`,
+    '',
+    `What Z-Anatomy has in this system, object by object, and what became of each. Generated by \`npm run data:audit\` from the model with revision \`${index.revision}\`; do not edit. The rules are in the [audit's overview](README.md).`,
+    '',
+    `Objects with a shape of their own: ${mine.length}. In the model before: ${group('in the model').length}. Taken now: ${group('taken').length}. Not taken: ${group('missing').length}. Not structures: ${group('not a structure').length}.`,
+    '',
+    '## Taken now from Z-Anatomy',
+    '',
+    ...(group('taken').length ? group('taken').map((d) => `- ${shown(d)}`) : ['None.']),
+    '',
+    '## Not taken, and not in the model',
+    '',
+    ...(group('missing').length ? group('missing').map((d) => `- ${shown(d)}: ${d.basis}`) : ['None.']),
+    '',
+    '## In the model before',
+    '',
+    'Each line: the object of Z-Anatomy, the part of the model that is the same structure, and how that was decided.',
+    '',
+    ...group('in the model').map((d) => `- ${shown(d)}: "${d.as}" (${d.basis})`),
+    '',
+  ];
+  writeFileSync(join(outDir, `${system.id}.md`), lines.join('\n'));
+  systemFiles.push(system);
+}
+
+// By region, for the acceptance walk.
+const REGIONS = [
+  ['Head', 'Head and face'],
+  ['Neck', 'Neck'],
+  ['Thorax', 'Chest'],
+  ['Abdomen', 'Abdomen'],
+  ['Pelvis', 'Pelvis'],
+  ['Back', 'Back'],
+  ['Trunk', 'Trunk, where Z-Anatomy names no narrower region'],
+  ['Left upper limb', 'Left upper limb'],
+  ['Right upper limb', 'Right upper limb'],
+  ['Left lower limb', 'Left lower limb'],
+  ['Right lower limb', 'Right lower limb'],
+];
+{
+  const lines = [
+    '# Audit: what was taken, region by region',
+    '',
+    `For the walk through the app. Each region lists the structures taken now from Z-Anatomy, by system. Z-Anatomy files an object under the regions it lies in; an object with no region is listed at the end. Generated by \`npm run data:audit\` from the model with revision \`${index.revision}\`; do not edit.`,
+    '',
+  ];
+  const listed = new Set();
+  const narrow = new Set(['Thorax', 'Abdomen', 'Pelvis', 'Back', 'Head', 'Neck']);
+  for (const [collection, title] of REGIONS) {
+    const mine = decided.filter(
+      (d) => d.status === 'taken' && d.object.collections.includes(collection) && !(collection === 'Trunk' && d.object.collections.some((c) => narrow.has(c))),
+    );
+    lines.push(`## ${title}`, '', `Taken: ${mine.length}.`, '');
+    for (const system of Object.values(SYSTEMS)) {
+      const part = mine.filter((d) => d.object.system === system).sort((a, b) => (shown(a) < shown(b) ? -1 : 1));
+      if (part.length === 0) continue;
+      lines.push(`${system.name} (${part.length}):`, '', ...part.map((d) => `- ${shown(d)}`), '');
+      for (const d of part) listed.add(d);
+    }
+  }
+  const rest = decided.filter((d) => d.status === 'taken' && !listed.has(d)).sort((a, b) => (shown(a) < shown(b) ? -1 : 1));
+  lines.push('## No region named by Z-Anatomy', '', `Taken: ${rest.length}.`, '', ...rest.map((d) => `- ${shown(d)} (${d.object.system.name})`), '');
+  writeFileSync(join(outDir, 'by-region.md'), lines.join('\n'));
+}
+
+// The standard list.
+{
+  const lines = [
+    '# Audit: the standard list',
+    '',
+    `Terminologia Anatomica, second edition, as Z-Anatomy ships it (${ta2.length} terms), compared with the model. The list names everything, down to the layers of a wall and the grooves of a bone. Only terms for a structure that a body model shows as a part of its own are counted; the [overview](README.md) says how that is decided. Generated by \`npm run data:audit\` from the model with revision \`${index.revision}\`; do not edit.`,
+    '',
+  ];
+  for (const [, id, title] of CHAPTERS) {
+    const mine = terms.filter((t) => t.chapter === id);
+    const structures = mine.filter((t) => t.level === 'structure');
+    const n = (status) => structures.filter((t) => t.status === status).length;
+    lines.push(`## ${title}`, '');
+    lines.push(
+      `Terms: ${mine.length}. Structures: ${structures.length}: in the model before ${n('in the model')}, taken now ${n('taken')}, missing ${n('missing')}. Not counted: ${mine.length - structures.length} (features, layers, parts, spaces, headings).`,
+      '',
+    );
+    const missing = structures.filter((t) => t.status === 'missing');
+    if (missing.length > 0) {
+      lines.push('Missing:', '');
+      const byReason = new Map();
+      for (const t of missing) {
+        const reason = t.basis.replace(/^Z-Anatomy has it as an object: /, '');
+        if (!byReason.has(reason)) byReason.set(reason, []);
+        byReason.get(reason).push(t);
+      }
+      for (const [reason, list] of byReason) {
+        lines.push(`- ${cap(reason)} (${list.length}): ${list.map((t) => `${t.term} [${t.id}]`).join('; ')}.`);
+      }
+      lines.push('');
+    }
+  }
+  writeFileSync(join(outDir, 'standard-list.md'), lines.join('\n'));
+}
+
+// The overview and the machine-readable summary.
+const perSystem = Object.values(SYSTEMS).map((system) => {
+  const mine = decided.filter((d) => d.object.system === system);
+  const n = (status) => mine.filter((d) => d.status === status).length;
+  return { id: system.id, name: system.name, objects: mine.length, inTheModel: n('in the model'), taken: n('taken'), missing: n('missing'), notStructures: n('not a structure') };
+});
+const structureTerms = terms.filter((t) => t.level === 'structure');
+const summary = {
+  modelRevision: index.revision,
+  zAnatomy: {
+    objects: inventory.objects.length,
+    labelsAndHelpers: helpers,
+    withShape: real.length,
+    inTheModel: count('in the model'),
+    taken: count('taken'),
+    missing: count('missing'),
+    notStructures: count('not a structure'),
+    perSystem,
+  },
+  standardList: {
+    terms: ta2.length,
+    structures: structureTerms.length,
+    inTheModel: structureTerms.filter((t) => t.status === 'in the model').length,
+    taken: structureTerms.filter((t) => t.status === 'taken').length,
+    missing: structureTerms.filter((t) => t.status === 'missing').length,
+  },
+  takenIds: decided.filter((d) => d.status === 'taken').map((d) => d.id).sort(),
+};
+writeFileSync(join(outDir, 'summary.json'), JSON.stringify(summary, null, 1) + '\n');
+
+const basisCount = (basis) => decided.filter((d) => d.status === 'in the model' && d.basis === basis).length;
+const overview = [
+  '# Audit of the model',
+  '',
+  `What the model has, structure by structure, of what Z-Anatomy has and of what the standard list of anatomy names. Generated by \`npm run data:audit\` from the model with revision \`${index.revision}\`; do not edit these files, run the command.`,
+  '',
+  'Nobody with anatomical training made or checked this audit. It compares names and boxes by rule; where a rule is wrong, the audit is wrong.',
+  '',
+  '## Result',
+  '',
+  `Z-Anatomy has ${inventory.objects.length} objects. ${helpers} are labels, lines and areas where muscles attach. ${real.length} have a shape of their own:`,
+  '',
+  `- ${count('in the model')} the model had already: ${basisCount('same name')} under the same name, ${basisCount('same place and size')} under another name in the same place, ${basisCount('same thing, cut differently')} cut differently.`,
+  `- ${count('taken')} are taken now.`,
+  `- ${count('missing')} are not taken although the model lacks them; each has its reason.`,
+  `- ${count('not a structure')} are not structures: regions of the surface, reference lines, terms of movement, or a second object for the same structure.`,
+  '',
+  'By system:',
+  '',
+  ...perSystem.map((s) => `- [${s.name}](${s.id}.md): ${s.objects} objects; in the model before ${s.inTheModel}, taken now ${s.taken}, not taken ${s.missing}.`),
+  '',
+  `The standard list has ${ta2.length} terms. ${structureTerms.length} of them name a structure that a model shows as a part of its own: ${summary.standardList.inTheModel} the model had, ${summary.standardList.taken} are taken now, ${summary.standardList.missing} are missing. The missing ones, with their reasons: [standard list](standard-list.md).`,
+  '',
+  'For the walk through the app: [what was taken, region by region](by-region.md).',
+  '',
+  '## How "in the model" is decided',
+  '',
+  'For an object of Z-Anatomy, in this order:',
+  '',
+  '1. By name. BodyParts3D uses the names of the Foundational Model of Anatomy, Z-Anatomy those of Terminologia Anatomica. `tools/audit/names.mjs` brings both to one form: sides and filler words dropped, digits and vertebrae and teeth renamed, spellings aligned. Equal forms mean the same structure.',
+  '2. By shape. The object is moved onto this body by the bones both models have. If its box then lies on the box of a part of the same kind, with an overlap of at least half of their union, it is that part under another name.',
+  '3. Cut differently. If one lies inside the other for at least 70 % and their names share a word that says what it is, it is the same thing cut into other pieces: a muscle and its heads, a vessel and its segments.',
+  '',
+  'Anything else the model lacks. It is taken, unless:',
+  '',
+  '- Z-Anatomy adapted it from a model that allows no commercial use: its ear and its kidney. The model draws the ear by hand; the kidney it has from BodyParts3D.',
+  '- It is the inside of the brain. Z-Anatomy built it on two models whose licence it does not state. The model has the brain of BodyParts3D.',
+  '',
+  '## How the standard list is read',
+  '',
+  'Terminologia Anatomica names every surface, border, layer and opening. A term counts as a structure when Z-Anatomy or the model has it as an object, or when its name is that of a muscle, bone, joint, ligament, vessel, nerve, gland, node, covering or organ and holds no word of a feature (surface, part, layer, branch, and the like). Headings, kinds of things and structures in brackets, which only some bodies have, are not counted. The rule is in `tools/audit/audit.mjs`. It errs: a real structure with a feature word in its name is not counted, and a term that only names a class may be counted as missing.',
+  '',
+  '## Limits',
+  '',
+  '- The shape test compares boxes, not surfaces. Two different things in the same place can be taken for one, and then a structure the model lacks is reported as present.',
+  '- Branches of vessels and nerves are not counted in the standard list. Z-Anatomy and BodyParts3D have many; neither has all.',
+  '- Terminologia Anatomica is the work of the Federative International Programme for Anatomical Terminology. This audit cites its terms and numbers as Z-Anatomy ships them.',
+  '',
+];
+writeFileSync(join(outDir, 'README.md'), overview.join('\n'));
+// The README's own account of what the model has and lacks, between two marks.
+{
+  const readmePath = join(root, 'README.md');
+  const readme = readFileSync(readmePath, 'utf8');
+  const start = '<!-- audit:start -->';
+  const end = '<!-- audit:end -->';
+  if (!readme.includes(start) || !readme.includes(end)) fail('README.md has lost its audit marks');
+  const bySource = (id) => index.parts.filter((p) => p.source === id).length;
+  const missingByChapter = CHAPTERS.map(([, id, title]) => [title, terms.filter((t) => t.chapter === id && t.level === 'structure' && t.status === 'missing').length]).filter(
+    ([, n]) => n > 0,
+  );
+  const block = [
+    start,
+    `${index.parts.length.toLocaleString('en')} named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. ${bySource('bodyparts3d').toLocaleString('en')} are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. ${bySource('z-anatomy').toLocaleString('en')} are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): everything it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. ${bySource('schematic')} are drawn by hand.`,
+    '',
+    `**The model is not complete.** An [audit](docs/audit/README.md) compares it, structure by structure, with all of Z-Anatomy and with the standard list of anatomy, Terminologia Anatomica. Of the ${summary.standardList.structures.toLocaleString('en')} structures that the list names and a model could show as a part, ${summary.standardList.missing} are missing:`,
+    '',
+    ...missingByChapter.map(([title, n]) => `- ${title}: ${n}`),
+    '',
+    'Among them: anything of a female body; the inside of the kidney; the finer parts of the brain; the coverings of the heart; nails and the glands of the skin; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae and the dura, are in the model and switched off at first.',
+    '',
+    `These figures are for the model with revision \`${index.revision}\`.`,
+    end,
+  ].join('\n');
+  writeFileSync(readmePath, readme.slice(0, readme.indexOf(start)) + block + readme.slice(readme.indexOf(end) + end.length));
+}
+console.log(`docs/audit: ${systemFiles.length} systems, by-region, standard list; standard list: ${summary.standardList.structures} structures, ${summary.standardList.missing} missing`);

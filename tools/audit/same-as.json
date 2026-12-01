@@ -1,0 +1,28 @@
+{
+ "about": "Structures that Z-Anatomy and the model both have under names that no rule brings together. Key: the name in Z-Anatomy without its side suffix. Value: the name of the part or set in the model, without its side. Add a pair only after looking at both.",
+ "pairs": {
+  "Brachiocephalic trunk": "brachiocephalic artery",
+  "Gastroduodenal artery": "trunk of gastroduodenal artery",
+  "Adenohypophysis": "pituitary gland",
+  "Neurohypophysis": "pituitary gland",
+  "Pineal gland": "pineal body",
+  "Inferior vein of left ventricle": "posterior vein of left ventricle",
+  "Inferior vein of left ventricle //Posterior": "posterior vein of left ventricle",
+  "Left coronary leaflet": "cusp of aortic valve",
+  "Right coronary leaflet": "cusp of aortic valve",
+  "Non-coronary leaflet": "cusp of aortic valve",
+  "Anterior semilunar leaflet of pulmonary valve": "cusp of pulmonary valve",
+  "Left semilunar leaflet of pulmonary valve": "cusp of pulmonary valve",
+  "Right semilunar leaflet of pulmonary valve": "cusp of pulmonary valve",
+  "Posterior segment of liver": "caudate lobe of liver",
+  "Middle cerebral artery M1-segment": "sphenoid part of middle cerebral artery",
+  "Inferior vena cava thoracic part": "inferior vena cava",
+  "Rotatores": "rotator muscle",
+  "Plantar interossei muscles": "plantar interosseous of foot",
+  "Anterior belly of digastric muscle": "digastric",
+  "Posterior belly of digastric muscle": "digastric",
+  "Intermediate tendon of digastric muscle": "digastric",
+  "Right superior lobar bronchus": "right main bronchus proper",
+  "Aortic arch": "arch of aorta"
+ }
+}

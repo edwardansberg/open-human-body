@@ -39,6 +39,8 @@ export interface GroupInfo {
   name: string;
   /** sRGB hex colour, for example "#e8dcc0". */
   color: string;
+  /** True for a group that covers what lies under it: shown only when switched on or when one of its parts is selected. */
+  hiddenAtFirst?: boolean;
 }
 
 /** One selectable piece of the body: one mesh. */
@@ -84,7 +86,12 @@ export interface ModelIndex {
   parts: PartInfo[];
   sets: SetInfo[];
   /** Measurements the build made of its own result, for tests and for readers. */
-  reports: { zAnatomyFit: Record<string, number | string[]>; ear: Record<string, number> };
+  reports: {
+    zAnatomyFit: Record<string, number | string[]>;
+    ear: Record<string, number>;
+    /** Parts from Z-Anatomy that lie mostly inside one BodyParts3D part of the same kind: perhaps the same structure. */
+    takenTwice: { id: string; name: string; inside: number; of: string }[];
+  };
 }
 
 /** What the user has selected: one part or one set. */

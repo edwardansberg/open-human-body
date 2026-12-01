@@ -10,16 +10,41 @@ import json
 import sys
 
 import bpy
+import numpy as np
 from mathutils import Vector
 
 out_path = sys.argv[sys.argv.index("--") + 1]
 
 
 def world_box(obj):
-    corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
-    lo = [min(c[k] for c in corners) for k in range(3)]
-    hi = [max(c[k] for c in corners) for k in range(3)]
-    return [round(v, 5) for v in lo], [round(v, 5) for v in hi]
+    # The box of the points themselves. Blender's own bound_box is a box in
+    # the object's frame: turned into the world's frame it grows, for a long
+    # thin object that lies askew to ten times its true width.
+    points = None
+    if obj.type == "MESH" and len(obj.data.vertices) > 0:
+        flat = np.empty(len(obj.data.vertices) * 3, dtype=np.float64)
+        obj.data.vertices.foreach_get("co", flat)
+        points = flat.reshape(-1, 3)
+        margin = 0.0
+    elif obj.type == "CURVE":
+        rows = []
+        for spline in obj.data.splines:
+            rows.extend(tuple(point.co)[:3] for point in spline.bezier_points)
+            rows.extend(tuple(point.co)[:3] for point in spline.points)
+        if rows:
+            points = np.array(rows, dtype=np.float64)
+        margin = obj.data.bevel_depth
+    if points is None:
+        corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+        lo = [min(c[k] for c in corners) for k in range(3)]
+        hi = [max(c[k] for c in corners) for k in range(3)]
+        return [round(v, 5) for v in lo], [round(v, 5) for v in hi]
+    matrix = np.array(obj.matrix_world)
+    world = points @ matrix[:3, :3].T + matrix[:3, 3]
+    scale = float(np.abs(np.linalg.det(matrix[:3, :3])) ** (1 / 3))
+    lo = world.min(axis=0) - margin * scale
+    hi = world.max(axis=0) + margin * scale
+    return [round(float(v), 5) for v in lo], [round(float(v), 5) for v in hi]
 
 
 objects = []

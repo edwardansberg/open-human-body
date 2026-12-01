@@ -1,15 +1,15 @@
 # Exports the parts this project takes from Z-Anatomy. Run by Blender:
 #
 #   blender --background --factory-startup --disable-autoexec <Startup.blend> \
-#       --python tools/data/zanatomy/export.py -- <output directory>
+#       --python tools/data/zanatomy/export.py -- <take.json> <output directory>
 #
-# Taken: the lobes of the lungs, the nerves that leave the head or lie outside
-# it, and the spinal cord with its roots and ganglia. Not taken: anything of
-# the inner ear and the kidney, which Z-Anatomy adapted from models that allow
-# no commercial use; and everything BodyParts3D already has.
+# What is taken is not decided here. The audit (tools/audit/audit.mjs --plan)
+# compares Z-Anatomy with the model and writes the list, take.json: every
+# object the model lacks, with its layer and group, and nothing from the
+# models that Z-Anatomy adapted under non-commercial licences.
 #
 # Output: one OBJ file per part, in Z-Anatomy's own coordinates (metres, z
-# up); for the fit onto the BodyParts3D body, the points of every bone and of
+# up); for the fit onto the BodyParts3D body, the meshes of every bone and of
 # a few organs as "anchors" (they are measured, not published); and
 # manifest.json, which lists both. Scripts inside the .blend file are not run.
 import json
@@ -18,57 +18,21 @@ import re
 import sys
 
 import bpy
-from mathutils import Vector
 
-out_dir = sys.argv[sys.argv.index("--") + 1]
+take_path, out_dir = sys.argv[sys.argv.index("--") + 1 : sys.argv.index("--") + 3]
 os.makedirs(out_dir, exist_ok=True)
+with open(take_path, encoding="utf-8") as handle:
+    TAKE = {entry["name"]: entry for entry in json.load(handle)}
 
-OUTSIDE_HEAD = {"Neck", "Trunk", "Thorax", "Abdomen", "Pelvis", "Back", "Left upper limb", "Right upper limb", "Left lower limb", "Right lower limb"}
-NERVE_COLLECTIONS = {"Nerves", "Peripheral nervous system"}
-# Names that belong to the inner ear model, whose licence allows no commercial use.
-NOT_TAKEN = re.compile(r"cochlea|vestibul|semicircular|ampulla|saccul|utric|kidney|renal", re.I)
 # Labels, lines and insertion areas of the atlas carry these suffixes.
-HELPER_SUFFIX = re.compile(r"\.(j|i|t|o\d*[lr]?|e\d*[lr]?)$")
+HELPER_SUFFIX = re.compile(r"\.(j|i|t|g|o\d*[lr]?|e\d*[lr]?)$")
 # Organs whose position helps to place the lungs. Not the kidney: it comes
 # from a model that allows no commercial use.
 ORGAN_ANCHORS = {"Left ventricle", "Right ventricle", "Left atrium", "Right atrium", "Diaphragm", "Trachea", "Stomach", "Spleen", "Urinary bladder"}
-SPINAL = {
-    "White matter of spinal cord": "cord",
-    "Spinal ganglion.l": "cord",
-    "Spinal ganglion.r": "cord",
-}
 
 
-def category_of(obj):
-    name = obj.name
-    if obj.type not in {"MESH", "CURVE"} or HELPER_SUFFIX.search(name) or NOT_TAKEN.search(name):
-        return None
-    if obj.type == "MESH" and len(obj.data.polygons) == 0:
-        return None
-    collections = {c.name for c in obj.users_collection}
-    if name in SPINAL:
-        return SPINAL[name]
-    if "Lungs" in collections and obj.type == "MESH" and "lobe" in name.lower():
-        return "lung"
-    if collections & NERVE_COLLECTIONS:
-        if re.search(r"root of spinal nerve|cauda equina", name, re.I):
-            return "cord"
-        if "Head" in collections and not (collections & OUTSIDE_HEAD):
-            return None  # a nerve that stays inside the head
-        return "nerve"
-    return None
-
-
-def world_box(obj):
-    corners = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
-    return (
-        [round(min(c[k] for c in corners), 6) for k in range(3)],
-        [round(max(c[k] for c in corners), 6) for k in range(3)],
-    )
-
-
-selected = [(obj, category_of(obj)) for obj in bpy.data.objects]
-selected = [(obj, category) for obj, category in selected if category]
+selected = [(obj, TAKE[obj.name]) for obj in bpy.data.objects if obj.name in TAKE and obj.type in {"MESH", "CURVE"}]
+absent = sorted(set(TAKE) - {obj.name for obj, _ in selected})
 
 # Evaluation (curve bevels, modifiers) needs the objects in the view layer;
 # many collections of the atlas are switched off.
@@ -87,7 +51,7 @@ depsgraph = bpy.context.evaluated_depsgraph_get()
 parts = []
 empty = []
 used = set()
-for obj, category in sorted(selected, key=lambda item: item[0].name):
+for obj, entry in sorted(selected, key=lambda item: item[0].name):
     evaluated = obj.evaluated_get(depsgraph)
     mesh = bpy.data.meshes.new_from_object(evaluated, preserve_all_data_layers=False, depsgraph=depsgraph)
     mesh.calc_loop_triangles()
@@ -100,15 +64,23 @@ for obj, category in sorted(selected, key=lambda item: item[0].name):
         slug += "-x"
     used.add(slug)
     matrix = obj.matrix_world
+    # The box of the written points, not Blender's bound_box: that one is a
+    # box in the object's own frame and too large for an object that lies askew.
+    lo = [float("inf")] * 3
+    hi = [float("-inf")] * 3
     with open(os.path.join(out_dir, slug + ".obj"), "w", encoding="utf-8") as handle:
         handle.write("# from Z-Anatomy, CC BY-SA 4.0: " + obj.name + "\n")
         for vertex in mesh.vertices:
             p = matrix @ vertex.co
+            for k in range(3):
+                lo[k] = min(lo[k], p[k])
+                hi[k] = max(hi[k], p[k])
             handle.write("v %.6f %.6f %.6f\n" % (p.x, p.y, p.z))
         for triangle in mesh.loop_triangles:
             a, b, c = triangle.vertices
             handle.write("f %d %d %d\n" % (a + 1, b + 1, c + 1))
-    lo, hi = world_box(obj)
+    lo = [round(v, 6) for v in lo]
+    hi = [round(v, 6) for v in hi]
     parts.append(
         {
             "file": slug + ".obj",
@@ -116,7 +88,11 @@ for obj, category in sorted(selected, key=lambda item: item[0].name):
             "min": lo,
             "max": hi,
             "type": obj.type,
-            "category": category,
+            "id": entry["id"],
+            "part": entry["part"],
+            "side": entry["side"],
+            "layer": entry["layer"],
+            "group": entry["group"],
             "collections": sorted(c.name for c in obj.users_collection if c.name != "OHB export"),
             "vertices": len(mesh.vertices),
             "triangles": len(mesh.loop_triangles),
@@ -151,9 +127,12 @@ manifest = {
     "parts": parts,
     "anchors": anchors,
     "empty": empty,
+    "absent": absent,
 }
 with open(os.path.join(out_dir, "manifest.json"), "w", encoding="utf-8") as handle:
     json.dump(manifest, handle, indent=1)
 if empty:
     print("export: left out, no geometry: " + ", ".join(empty))
+if absent:
+    print("export: in the list but not in the file: " + ", ".join(absent))
 print("export: %d parts, %d anchors written to %s" % (len(parts), len(anchors), out_dir))

@@ -21,24 +21,35 @@ Then open the address that the last command prints, normally http://localhost:51
 
 ## What is in the model
 
-1,893 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. Most of it is [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. The lobes of the lungs, the nerves of the trunk and the limbs and the spinal cord come from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy) and were moved to fit that body.
+<!-- audit:start -->
+3,012 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. 1,658 are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. 1,332 are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): everything it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. 22 are drawn by hand.
+
+**The model is not complete.** An [audit](docs/audit/README.md) compares it, structure by structure, with all of Z-Anatomy and with the standard list of anatomy, Terminologia Anatomica. Of the 2,710 structures that the list names and a model could show as a part, 832 are missing:
+
+- Bones: 14
+- Joints: 73
+- Muscular system: 111
+- Digestive system: 22
+- Respiratory system and thoracic cavity: 18
+- Urinary system: 11
+- Genital systems: 51
+- Abdominopelvic cavity: 52
+- Endocrine glands: 1
+- Cardiovascular system: 205
+- Lymphoid system: 4
+- Nervous system: 218
+- Eye: 14
+- Ear: 23
+- The integument: 15
+
+Among them: anything of a female body; the inside of the kidney; the finer parts of the brain; the coverings of the heart; nails and the glands of the skin; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae and the dura, are in the model and switched off at first.
+
+These figures are for the model with revision `4086b98fe0bd`.
+<!-- audit:end -->
 
 Where no open data exists, parts are drawn by hand and marked as schematic in the app: so far the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube). They show a typical shape and place, not this body.
 
-Nobody with anatomical training has reviewed the hand-made parts or the fit of the Z-Anatomy parts. Treat both as a careful sketch.
-
-**The model is not complete.** Known to be missing, checked in the model's own index on 2026-12-01:
-
-- the muscles of the face (around the eyes and the mouth, of the cheeks and the forehead) and the muscles of chewing (masseter, temporalis, pterygoids);
-- the nerves of the face: the facial nerve, and of the trigeminal nerve everything but its branch to the eye;
-- the thyroid and parathyroid glands, the parotid gland and the tonsils;
-- most ligaments, joint capsules and menisci, and most tendons;
-- the coverings of the brain and the spinal cord, of the heart and of the lungs;
-- lymph vessels and nodes;
-- the nails;
-- anything of a female body.
-
-This list is not complete either. A structure-by-structure audit against a standard list of the body is the current goal; see the [roadmap](docs/roadmap.md).
+Nobody with anatomical training has reviewed the hand-made parts, the fit of the Z-Anatomy parts or the audit. Treat all three as careful work by someone who is not an anatomist.
 
 This is an educational model. It is not a medical device.
 

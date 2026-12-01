@@ -17,19 +17,25 @@ export const LAYERS = [
 
 /**
  * Groups: a finer class inside a layer. `color` is the base colour of the
- * group's parts as sRGB hex.
+ * group's parts as sRGB hex. A group with `hiddenAtFirst` covers what lies
+ * under it (a fascia over its muscles, the dura over the brain): it is in
+ * the model, and the app shows it only when the user switches it on or
+ * selects one of its parts.
  */
 export const GROUPS = {
   bone: { layer: 'skeleton', name: 'Bones', color: '#e8dcc0' },
   tooth: { layer: 'skeleton', name: 'Teeth', color: '#f5f2e8' },
   cartilage: { layer: 'skeleton', name: 'Cartilage', color: '#b9d3d6' },
-  ligament: { layer: 'skeleton', name: 'Ligaments and membranes', color: '#d9cfa3' },
+  ligament: { layer: 'skeleton', name: 'Joints, ligaments and membranes', color: '#d9cfa3' },
   muscle: { layer: 'muscles', name: 'Muscles', color: '#a8443c' },
+  fascia: { layer: 'muscles', name: 'Fasciae, bursae and tendon sheaths', color: '#d8cdb8', hiddenAtFirst: true },
   brain: { layer: 'nervous', name: 'Brain', color: '#e3b9a8' },
   nerve: { layer: 'nervous', name: 'Nerves', color: '#e8c93a' },
   cord: { layer: 'nervous', name: 'Spinal cord and roots', color: '#f0dc9a' },
+  meninges: { layer: 'nervous', name: 'Coverings of brain and spinal cord', color: '#c9c3d6', hiddenAtFirst: true },
   artery: { layer: 'vessels', name: 'Arteries', color: '#c8242b' },
   vein: { layer: 'vessels', name: 'Veins', color: '#2f55a8' },
+  lymph: { layer: 'vessels', name: 'Lymph nodes', color: '#7fae5a' },
   heart: { layer: 'organs', name: 'Heart', color: '#b03a48' },
   respiratory: { layer: 'organs', name: 'Airways and lungs', color: '#d9a3a8' },
   digestive: { layer: 'organs', name: 'Digestive organs', color: '#c98a5e' },
@@ -37,6 +43,7 @@ export const GROUPS = {
   eye: { layer: 'organs', name: 'Eyes', color: '#dfe6ea' },
   gland: { layer: 'organs', name: 'Glands', color: '#c9a25a' },
   ear: { layer: 'organs', name: 'Ear, middle and inner', color: '#d9b45f' },
+  covering: { layer: 'organs', name: 'Coverings of the organs', color: '#d6c9c0', hiddenAtFirst: true },
   otherOrgan: { layer: 'organs', name: 'Other organs', color: '#b99a8a' },
   skin: { layer: 'skin', name: 'Skin', color: '#e0b79a' },
   hair: { layer: 'skin', name: 'Hair', color: '#3b2a20' },

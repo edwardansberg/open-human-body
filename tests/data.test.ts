@@ -14,6 +14,11 @@ import type { ModelIndex, PartInfo } from '../src/model/types';
 const dataDir = join(__dirname, '..', 'public', 'data');
 const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as ModelIndex;
 const catalog = new Catalog(index);
+const audit = JSON.parse(readFileSync(join(__dirname, '..', 'docs', 'audit', 'summary.json'), 'utf8')) as {
+  modelRevision: string;
+  takenIds: string[];
+  standardList: { structures: number; missing: number };
+};
 const part = (name: string): PartInfo | undefined => index.parts.find((p) => p.name === name);
 
 describe('index.json', () => {
@@ -215,36 +220,89 @@ describe('the parts from Z-Anatomy', () => {
   const inside = (p: PartInfo, outer: ReturnType<typeof box>, slack: number) =>
     [0, 1, 2].every((k) => p.min[k]! >= outer.min[k]! - slack && p.max[k]! <= outer.max[k]! + slack);
 
-  it('are nerves, spinal cord and lungs, with ids of their own and no name the model had', () => {
-    // 213 objects are taken by tools/data/zanatomy/export.py; none may be lost on the way.
-    expect(zParts).toHaveLength(213);
-    expect(zParts.filter((p) => p.group === 'nerve')).toHaveLength(200);
-    expect(zParts.filter((p) => p.group === 'cord')).toHaveLength(8);
+  it('are exactly what the audit says was taken, with ids of their own and no name the model had', () => {
+    // Nothing may be lost between the audit's list, the export and the build.
+    expect(zParts.map((p) => p.id).sort()).toEqual(audit.takenIds);
     const others = new Set(index.parts.filter((p) => p.source !== 'z-anatomy').map((p) => p.name));
     for (const p of zParts) {
       expect(p.id.startsWith('ZA-'), p.name).toBe(true);
       expect(p.schematic, p.name).toBeUndefined();
-      expect(['nerve', 'cord', 'respiratory'], p.name).toContain(p.group);
       expect(others.has(p.name), p.name).toBe(false);
     }
   });
 
-  it('have no part whose name points to the inner ear or the kidney', () => {
-    // The same words that export.py excludes. This reads names only: it
-    // cannot prove where Z-Anatomy took an object from.
-    for (const p of zParts) expect(p.name, p.name).not.toMatch(/cochlea|vestibul|semicircular|ampulla|saccul|utric|kidney|renal/);
+  it('have no part whose name points to the ear or the kidney', () => {
+    // The words that the audit excludes. This reads names only: it cannot
+    // prove where Z-Anatomy took an object from.
+    for (const p of zParts) expect(p.name, p.name).not.toMatch(/cochlea|vestibul|semicircular|saccul|utric|labyrinth|incus|malleus|stapes|tympan|kidney|renal pelvis/);
+  });
+
+  it('give the face its muscles and its nerves', () => {
+    for (const name of [
+      'left superficial part of masseter',
+      'left temporalis muscle',
+      'left medial pterygoid muscle',
+      'left buccinator',
+      'left orbicularis oris muscle',
+      'left orbital part of orbicularis oculi',
+      'left zygomaticus major muscle',
+      'left frontalis muscle',
+    ]) {
+      expect(part(name)?.group, name).toBe('muscle');
+      expect(part(name.replace('left', 'right'))?.group, name).toBe('muscle');
+    }
+    for (const name of ['left facial nerve', 'left maxillary nerve', 'left inferior alveolar nerve', 'left lingual nerve', 'left buccal nerve']) {
+      expect(part(name)?.group, name).toBe('nerve');
+    }
+    // The head of the model: everything of the face lies above the shoulders.
+    expect(part('left superficial part of masseter')!.min[1]).toBeGreaterThan(1.45);
+    expect(catalog.search('buccinator').length).toBeGreaterThan(0);
+  });
+
+  it('fill gaps nobody had listed: back, belly, joints, glands, nodes, coverings', () => {
+    expect(part('left latissimus dorsi muscle')?.group).toBe('muscle');
+    expect(part('left rectus abdominis muscle')?.group).toBe('muscle');
+    expect(part('coccyx')?.group).toBe('bone');
+    expect(part('left anterior cruciate ligament')?.group).toBe('ligament');
+    expect(part('left medial meniscus')?.group).toBe('ligament');
+    expect(part('thyroid gland')?.group).toBe('gland');
+    expect(part('left parotid gland')?.group).toBe('gland');
+    expect(part('falx cerebri')?.group).toBe('meninges');
+    expect(part('pleura')?.group).toBe('covering');
+    expect(zParts.filter((p) => p.group === 'lymph').length).toBeGreaterThan(100);
+    expect(zParts.filter((p) => p.group === 'ligament').length).toBeGreaterThan(300);
+  });
+
+  it('keep what covers other things switched off at first', () => {
+    for (const group of ['fascia', 'meninges', 'covering']) expect(index.groups[group]?.hiddenAtFirst, group).toBe(true);
+    for (const group of ['muscle', 'nerve', 'ligament', 'lymph', 'bone']) expect(index.groups[group]?.hiddenAtFirst, group).toBeUndefined();
+  });
+
+  it('are not taken twice, by the measurement of the build', () => {
+    // A part that lies mostly inside one BodyParts3D part of the same kind may be that part under another
+    // name. A few are right as they are (a duct inside its gland); many would mean the audit's rules fail.
+    expect(index.reports.takenTwice.length).toBeLessThan(10);
   });
 
   it('say on which side they lie, in the name and in the data', () => {
     for (const p of zParts) {
-      // A part that lies wholly on one side must say that side. A few, such
-      // as the right vagus nerve, cross the middle on their way; those only
-      // have to carry their side in the name.
-      if (p.min[0] > 0.004) expect(p.side, p.name).toBe('left');
-      if (p.max[0] < -0.004) expect(p.side, p.name).toBe('right');
-      if (p.side) expect(p.name, p.name).toContain(p.side);
+      if (p.side) {
+        expect(p.name, p.name).toContain(p.side);
+        // No part lies wholly on the other side than its name says. The heart
+        // is the exception: its right side reaches left of the middle.
+        const wrongSide = p.side === 'left' ? p.max[0] < -0.004 : p.min[0] > 0.004;
+        if (wrongSide) expect(p.name, p.name).toMatch(/coronary|ventric|atri|cardiac/);
+      } else {
+        // A part without a side is a single structure, even if it lies off
+        // the middle as the bile duct does: it has no twin under a side's name.
+        expect(part(`left ${p.name}`), p.name).toBeUndefined();
+        expect(part(`right ${p.name}`), p.name).toBeUndefined();
+      }
     }
+    // The atlas names these without the ".r" of their side, or with the wrong one.
     expect(part('right common plantar digital branches of medial plantar nerve')?.side).toBe('right');
+    expect(part('left lateral temporomandibular ligament')!.min[0]).toBeGreaterThan(0);
+    expect(part('bile duct')?.side).toBeUndefined();
   });
 
   it('fit this body, by the measurements of the build', () => {
@@ -302,6 +360,21 @@ describe('the parts from Z-Anatomy', () => {
     expect(sciatic.min[1]).toBeLessThan(femur.max[1]);
     expect(sciatic.max[1]).toBeGreaterThan(femur.min[1]);
     expect(Math.abs((sciatic.min[0] + sciatic.max[0]) / 2 - (femur.min[0] + femur.max[0]) / 2)).toBeLessThan(0.06);
+  });
+});
+
+describe('the audit', () => {
+  it('was made from this very model', () => {
+    // Regenerate with "npm run data:audit" after every change of the data.
+    expect(audit.modelRevision).toBe(index.revision);
+  });
+
+  it('is what the README reports', () => {
+    const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
+    const block = readme.slice(readme.indexOf('<!-- audit:start -->'), readme.indexOf('<!-- audit:end -->'));
+    expect(block).toContain(`revision \`${index.revision}\``);
+    expect(block).toContain(`${audit.standardList.missing} are missing`);
+    expect(block).toContain(index.parts.length.toLocaleString('en'));
   });
 });
 

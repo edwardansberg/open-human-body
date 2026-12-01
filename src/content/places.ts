@@ -49,6 +49,23 @@ export const PLACES: PlaceDefinition[] = [
     mode: 'orbit',
   },
   {
+    id: 'face',
+    name: 'Face',
+    about: 'Muscles of the face and of chewing, with nerves and vessels',
+    fit: { min: [-0.075, 1.5, 0.05], max: [0.075, 1.7, 0.2], direction: [0.45, 0.05, 1] },
+    layers: ['skeleton', 'muscles', 'nervous', 'vessels'],
+    mode: 'orbit',
+  },
+  {
+    id: 'left-knee',
+    name: 'Left knee',
+    about: 'Ligaments and menisci of the joint',
+    fit: { min: [0.04, 0.42, 0.0], max: [0.15, 0.56, 0.13], direction: [0.5, 0.1, 1] },
+    layers: ['skeleton'],
+    hide: ['muscles', 'skin'],
+    mode: 'orbit',
+  },
+  {
     id: 'nose-inside',
     name: 'Inside the nose',
     about: 'In the right nasal passage, looking back to the throat',

@@ -21,8 +21,11 @@
     "check": "npm run typecheck && npm run test && npm run build",
     "smoke": "node tools/smoke.mjs",
     "data:fetch": "node tools/data/fetch.mjs",
+    "data:inventory": "node tools/data/zanatomy/export.mjs --inventory",
+    "data:plan": "node tools/audit/audit.mjs --plan",
     "data:export": "node tools/data/zanatomy/export.mjs",
-    "data:build": "node tools/data/build.mjs"
+    "data:build": "node tools/data/build.mjs",
+    "data:audit": "node tools/audit/audit.mjs"
   },
   "dependencies": {
     "three": "^0.187.0"
