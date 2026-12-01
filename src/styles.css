@@ -365,6 +365,22 @@ input[type='checkbox'] {
   font-size: 12px;
 }
 
+.note.schematic {
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #d9b45f;
+  border-radius: 4px;
+  color: var(--text);
+}
+
+#about-data {
+  padding-left: 18px;
+}
+
+#about-data li + li {
+  margin-top: 6px;
+}
+
 /* ---- view ---- */
 
 main {

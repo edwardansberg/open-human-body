@@ -24,11 +24,32 @@ Files used by the build; sizes in bytes; checksums in [`tools/data/source.mjs`](
 
 Also downloaded on 2026-11-30 and not used: `partof_BP3D_4.0_obj_99.zip`, 64,785,437 bytes (its 1,258 mesh files are all contained in the is-a archive), and `README_e.html`, 19,263 bytes.
 
-Where it lives: the download stays in `.cache/bodyparts3d/`, which Git ignores. The repository holds the derived web model in `public/data/` (about 14 MB), under the same licence; see [DATA-LICENSE.md](../DATA-LICENSE.md).
+Where it lives: the download stays in `.cache/bodyparts3d/`, which Git ignores. The repository holds the derived web model in `public/data/bodyparts3d/` (about 14 MB), under the same licence; see [DATA-LICENSE.md](../DATA-LICENSE.md).
 
 What the build changes: files that belong to one named part are merged; coordinates are converted from millimetres to metres with the y axis up; equal vertices are welded; dense meshes are thinned to a common density per layer, staying within 0.3 mm of the source surface; normals are recomputed; positions are stored with 14 bits per axis.
 
 Known gaps of the source, verified in the name tables on 2026-11-30: no peripheral nerves, no spinal cord, no lung tissue, no middle or inner ear. One adult male body.
+
+### Hand-made parts
+
+Not a download. The middle and inner ear are drawn by the scripts in `tools/data/schematic/` from textbook anatomy, because no open data with a usable licence has them (Z-Anatomy's inner ear allows no commercial use). Output: `public/data/schematic/`, about 90 KB, MIT like the code. The app marks these parts as schematic.
+
+### Z-Anatomy
+
+Publisher: the Z-Anatomy project (Gauthier Kervyn and others), https://github.com/Z-Anatomy/Models-of-human-anatomy
+Licence: Creative Commons Attribution-ShareAlike 4.0 International, share-alike. Allowed for this project by the human on 2026-12-01 ([context](context.md#purpose-and-boundaries)).
+Required credit: its licence file, `License.txt` at commit `42cdefa`, 2,754 bytes, is kept word for word as `public/data/z-anatomy/LICENSE-Z-Anatomy.txt`, with its checksum in `tools/data/source.mjs`. It asks for the credits "Z-Anatomy - The libre 3D atlas of anatomy - CC-BY-SA 4.0" and "BodyParts3D - The Database Center for Life Science - CC-BY-SA 2.1 Japan" (BodyParts3D has since changed to CC BY 4.0). It also says: "The following models have been used as reference/included and adapted", among them "Cranial Nerves and Foramina - by University of Dundee, CAHID - CC-BY 4.0", which is credited here because six of the taken nerves are cranial nerves; and an inner ear (CC BY-NC-SA 4.0) and a kidney (CC BY-NC 4.0), from which nothing was taken.
+Downloaded: 2026-12-01, `Z-Anatomy.zip` at commit `42cdefa6acc55e5ca8f47cc46be8ebc30c64f3f6` (the repository's state of 2026-11-29; the files inside the archive are older), 86,734,957 bytes; checksum in [`tools/data/source.mjs`](../tools/data/source.mjs). It unpacks to 294 MB: a Blender file and the template's scripts, which this project does not run.
+
+Taken, 213 objects: 5 lobes of the lungs, 200 nerves and ganglia that leave the head or lie outside it, and 8 parts of the spinal cord (white matter, roots, ganglia, cauda equina). Not taken: everything BodyParts3D already has, the coverings of the cord, and the text labels and helper objects of the atlas.
+
+Where it lives: the download stays in `.cache/z-anatomy/`, which Git ignores. The repository holds the derived parts in `public/data/z-anatomy/` (1.4 MB) with a `LICENSE.md` and the source's licence text, under the same licence.
+
+What the build changes: Z-Anatomy's body is straighter and symmetric, so the same bone lies 15 mm away at the median, and up to 44 mm, once the two bodies are laid over each other. The build moves every point by the shift of the nearest landmarks on 218 structures that both models have: 212 bones and cartilages and 6 organs (heart, diaphragm, trachea, stomach, spleen, bladder). Measured by predicting each of them from the others, the fit is within 3.1 mm at the median and 18 mm at worst. 7.0 % of the nerve points end up inside a bone of this model; in Z-Anatomy itself 5.1 % already are, because its sacrum is solid and its nerves hug the ribs. 3 % of the lung points lie inside the wall of the heart. The build writes these figures into `index.json` and a test watches them.
+
+### The Open 3D Model (not downloaded)
+
+Also allowed by the human on 2026-12-01, as a second source of share-alike data. Not needed so far: Z-Anatomy had every structure that was wanted.
 
 ## Software
 
@@ -43,6 +64,6 @@ Installed with `npm install` from the npm registry, https://registry.npmjs.org; 
 - `meshoptimizer`: MIT. Mesh simplification and compression in the data build; its decoder ships inside `three`.
 - `fflate`: MIT. Reading the source archive in the data build.
 
-Already on the development machine, not installed by the project: Node.js 24, Git, GitHub CLI, Python 3 (used only for one-off inspection of the download, not by the project).
+Already on the development machine, not installed by the project: Node.js 24, Git, GitHub CLI, Python 3 (used only for one-off inspection of the downloads, not by the project).
 
-Blender: not installed; not needed so far.
+Blender 4.5.17 LTS: downloaded on 2026-12-01 from https://download.blender.org/release/Blender4.5/, `blender-4.5.17-windows-x64.zip`, 398,351,060 bytes, 893 MB unpacked; licence GPL-3.0-or-later. Its SHA-256 equals the one blender.org publishes beside it. It is unpacked in `.cache/blender/`, not installed into the system and not part of the app or the repository; it only reads the Z-Anatomy file during `npm run data:export`.

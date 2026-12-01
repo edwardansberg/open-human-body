@@ -52,7 +52,7 @@ describe('places', () => {
         expect(new THREE.Vector3(...place.fit.direction).length()).toBeGreaterThan(0.1);
         for (let k = 0; k < 3; k++) expect(place.fit.min[k]!).toBeLessThan(place.fit.max[k]!);
       }
-      if (place.select) expect(place.select).toMatch(/^FMA\d+$/);
+      if (place.select) expect(place.select).toMatch(/^(FMA\d+|(OHB|ZA)-[a-z0-9-]+)$/);
     }
     expect(ids.has('nose-inside')).toBe(true);
     expect(ids.has('ear-inside')).toBe(true);

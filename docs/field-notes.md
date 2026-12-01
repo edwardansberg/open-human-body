@@ -2,6 +2,18 @@
 
 This project is a field test of the Progress-Driven SDLC framework, version 0.9.0. The agent is the tester and keeps these notes from the first session on ([why](context.md#framework-provenance-and-local-decisions)). Each note has a date, the framework file concerned and a kind: Blocked, Slowed, Open question, Unsure, or Change proposed. The notes are observations, not rules, and grant nothing.
 
+## Summary for the framework's author
+
+Written at the end of the first session, 2026-12-01, after two goals, two closeouts and one release. The notes below are in the order things happened; these are the ones that cost or taught most.
+
+1. Who may accept, merge and release, and through which channel (notes 1, 18, 19, 28). The relay rule stopped a run that the human wanted unattended, until the human wrote once in the agent's session; then an agent session became the owner, a role the framework does not have. A short part on delegates in `authority.md` would settle both.
+2. The size limit of context (notes 5, 20, 33). Two quoted agreements take 2,300 of 6,000 bytes; every new durable fact now pushes an old one out. Keep quoted agreements outside the limit or in a file of their own.
+3. Evidence that flatters (notes 16, 36, 37). Twice the builder's own checks passed and an independent review found real defects; once the builder reported a figure its own method minimized. Ask for a review before acceptance when the builder's work cannot be judged by the owner, and say that a figure the implementation optimizes is not evidence.
+4. The documents change after a release (notes 12, 27). A separate branch and one more word to merge, for a few lines, while the next goal already runs.
+5. Small gaps that each cost a decision: how to verify the template version (2), the copyright holder (3), the committer's address in a public repository (4), where developer documents and download lists live (13, 34), a live check as a criterion (24), the merge method and the accepted commit (25), a check the host cancelled (22), one status for half-blocked work (30).
+
+What worked without friction is in notes 15, 23, 32, 35 and 39.
+
 ## Session 1, 2026-11-30
 
 Framework files read: `AGENTS.md`, `start.md`, `plan.md`, `workstreams.md`, `workstream-template.md`, `documents.md`, `build.md`, `publish.md`, `checkpoint.md`, `close.md`, `release.md`, `authority.md`, `statuses.md`, `evidence.md`, `collaboration.md`. Not read: `adopt.md`, `guide.md`, `examples.md`, `optional/`.
@@ -271,4 +283,112 @@ File: `evidence.md` ("tied to the revision, environment and date").
 Kind: Unsure.
 
 The merge happened on 2026-12-01 local time; the host reports it as 2026-11-30 in UTC. Records here use the local date of the session. The framework does not say which clock a date refers to.
+
+## Session 1 continued, 2026-12-01: the second goal starts
+
+Framework files used: `plan.md`, `build.md`, `publish.md`, `statuses.md` (from the session's context). None new.
+
+### 30. One status for a goal that is half built and half waiting
+
+File: `statuses.md`; `build.md`, step 2 ("continue the independent authorized work").
+Kind: Unsure.
+
+Two of five packages are built and checked; the third waits for the human's word and the others depend on it. The status is one word for the whole goal. "Implementing" would hide the wait, "Blocked" hides the finished part, and "Ready for user validation" is wrong because the result is not the goal. The agent chose Blocked and put the finished packages into the gate line.
+
+Change proposed: let the gate line carry this ("built so far, waiting for"), and say so in `statuses.md`.
+
+### 31. A briefing for two readers
+
+File: `checkpoint.md`.
+Kind: Unsure.
+
+With an owner session and a human who kept some decisions, one briefing now carries a decision for each: the human's word on share-alike data, the owner session's word to merge a documents change. The playbook assumes one reader. The agent labelled each decision with its reader.
+
+### 32. The second plan was quick
+
+File: `plan.md`.
+Kind: Worked.
+
+Planning the second goal took minutes: the scaffold, the context and the first archive gave the shape. Note 24's lesson was applied (no live check among the criteria). The rule to build what does not depend on an open decision gave a useful first slice.
+
+## Session 1 continued, 2026-12-01: the human's word, and the share-alike import
+
+Framework files used: `build.md`, `publish.md`, `collaboration.md`, `evidence.md` (from the session's context). None new.
+
+What happened: the human wrote the approval of share-alike data in the agent's session. The agent downloaded Z-Anatomy and Blender, imported lungs, nerves and spinal cord, and fitted them onto the model's skeleton.
+
+### 33. Context forces out its own template fields
+
+File: `documents.md` (6,000 bytes).
+Kind: Slowed.
+
+One more durable fact, that share-alike data from two named sources is allowed, put context at exactly 6,000 bytes. To get under the limit the agent removed the starter's line "Organizational controls: none recorded" and shortened two others. Each new fact now costs an old one. See notes 5 and 20.
+
+### 34. Where a long list of downloads belongs
+
+File: `documents.md`; the agreement ("write each source, size and licence into the record").
+Kind: Open question.
+
+The human asked for every download in "the record". The work record has 6,000 bytes and is archived with each goal; the list is durable and grows. The agent keeps it in `docs/data-sources.md` and links it from context and the record. The framework names no home for an inventory of third-party material; `docs/security/` is the nearest, for access inventories.
+
+### 35. From Blocked back to work without ceremony
+
+File: `statuses.md`; `build.md`.
+Kind: Worked.
+
+When the human's word came, the record went from Blocked to Implementing in one edit, and the plan written before the wait was still right. Writing the plan for the blocked package in advance, with its assumptions and the test for each, paid off: the first assumption (same coordinates) was false, its test showed that within minutes, and the plan already named the alternative (a measured fit).
+
+### 36. Evidence for a judgment nobody here can make
+
+File: `evidence.md`; `close.md` ("Human checks need human evidence").
+Kind: Open question.
+
+Whether hand-made and fitted anatomy is right is a question for someone trained in anatomy. Neither the builder nor the owner session is. The agent recorded what it could measure (bones agree within 1.5 mm, lobes inside the rib cage, cord inside the vertebrae) and wrote "nobody with anatomical training has looked" into the limits. The framework has specialist review for security and data; it has no word for a domain check that the team cannot perform at all.
+
+Change proposed: let a record carry "Not checkable by this team" as a named limit that the briefing must repeat, so that it reaches the human each time.
+
+### 37. The second review found the real weakness, and proved note 36 half wrong
+
+File: `collaboration.md`, "Sub-agents and review"; `evidence.md`.
+Kind: Worked; one change proposed.
+
+The agent had measured the fit by a figure that flattered it (bone middles within 1.5 mm) and judged the rest by eye in a small picture. The reviewer measured what matters: a tenth of the nerve points lay inside bones, one wrongly paired bone bent the right chest, and the hand-made eardrum sat inside the bone and faced the wrong way. Every one of these was checkable without an anatomist. The agent then built the reviewer's measurements into the build, so that tests watch them.
+
+What note 36 calls "not checkable by this team" was partly checkable after all; the agent had not looked for the measurement. The lesson for the framework: "Expected results come from requirements, not from the implementation's own values" (`evidence.md`) was the rule the agent broke without noticing, by reporting the number its own method optimized.
+
+Change proposed: in `build.md`, step 3, one sentence: a figure of merit that the implementation itself minimizes is not evidence; measure the outcome a user would see.
+
+### 38. A review costs a wait, twice
+
+File: `collaboration.md`.
+Kind: Slowed.
+
+Each of the two reviews ran eight to twelve minutes. The agent's tool gives no way to wait inside a turn, so the agent ended its turn each time, which sends a report to the owner session that is not a handover. The owner session answered one of those with a decision on another matter, correctly. It works, and it is noise.
+
+### 39. A word to merge that arrived between two reports
+
+File: `checkpoint.md`; the corrected agreement.
+Kind: Worked.
+
+The owner session's word to merge the documents branch came while the review ran. It was one bounded action with its own evidence stated in the message, and took one step. Separate words for separate actions (note 21) cost little here.
+
+## Session 1 continued, 2026-12-01: acceptance and closeout of the second goal
+
+Framework files used: `close.md`, `release.md`, `workstreams.md` (from the session's context). None new in the whole session after the first day: `adopt.md`, `guide.md`, `examples.md` and `optional/` were never needed.
+
+### 40. Leaving the project for a session that knows nothing
+
+File: `collaboration.md`, "Handoff and resumption"; `close.md`, step 2.6.
+Kind: Unsure.
+
+The owner session asked for the record to be left so that a fresh session can take the next goal from the repository alone. `close.md` resets the record to the last outcome and the archive link; `collaboration.md` lists what a handoff holds for work in progress. Neither says where a closing session puts what it learned that is in no document: how to check in a small browser picture, that reviews paid off, where the local tools are. The agent wrote a section "For the session that takes the next goal" into the reset record, with proposals marked as proposals.
+
+Change proposed: let the reset record carry such a section by name, with the rule that it holds observations and proposals, never authority.
+
+### 41. The second closeout was mechanical
+
+File: `close.md`.
+Kind: Worked.
+
+With one closeout done, the second took the same seven steps without a question. The archive of the first goal served as the model.
 

@@ -6,7 +6,7 @@ Status: Initialized 2026-11-30; agreement corrected 2026-12-01
 
 Open Human Body is an open-source 3D model of the human body that runs in a web browser. The owner's description, 2026-11-30: complete and explorable, with skeleton, muscles, nervous system, vessels and organs. A user can switch layers, search for parts and select them, and fly the camera anywhere, also inside the nose or the ear. A user can move body parts and see which muscles work and which are stretched. A few predefined animations, such as walking and running, show the active muscles. An AI agent must be able to extend the app from its own documents, for example to add an animation, and to install and run it on any operating system from the repository link alone.
 
-Licences: the code is MIT. The body data may keep its source's licence with credit. Prefer credit-only data; share-alike data needs the owner's word first.
+Licences: the code is MIT. The body data may keep its source's licence with credit. Prefer credit-only data. Share-alike data from Z-Anatomy and the Open 3D Model is allowed (the human, 2026-12-01); any other needs the human's word.
 
 ## Architecture and repository map
 
@@ -14,16 +14,15 @@ A static web app in TypeScript with three.js, built by Vite. `src/app.ts` joins 
 
 ## Runtime, data and trust boundaries
 
-No server, accounts, user data or secrets. Third-party data and tools with source, size and licence: [data sources](data-sources.md).
+No server, accounts, user data or secrets. Data and tools with source, size and licence: [data sources](data-sources.md).
 
 ## Build, verification and release
 
-Commands: `npm install`, `npm run dev`. Required checks: `npm run check` (type check, tests, build) and `npm run smoke`; the Checks workflow runs both on Linux, Windows and macOS for each pull request. Node.js 22.12 or newer.
+Commands: `npm install`, `npm run dev`. Required checks: `npm run check` (type check, tests, build) and `npm run smoke`; the Checks workflow runs both on Linux, Windows and macOS for each pull request. Node.js 22.12+.
 Review path: the agent tries the result in its own browser and hands it to the owner session; the public site shows it after a release.
 Environments: no test environment. Live: GitHub Pages, https://edwardansberg.github.io/open-human-body/, released only by the manually started workflow of the [release runbook](ops/release.md).
 Release receipts: annotated `live-<YYYY-MM-DD>` tags; the message names the product version. Version 1.0 needs the human's word.
 Commit attribution: the GitHub no-reply identity of the first commit, set in the local Git configuration, keeps personal addresses out of the public history (agent's choice, 2026-11-30); plus the agent tool's co-author line.
-Organizational controls: none recorded.
 
 ## Constraints and open decisions
 

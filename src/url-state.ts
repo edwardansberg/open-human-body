@@ -8,7 +8,7 @@ export interface UrlState {
   layers?: string[];
   /** Layer opacities that differ from 1. */
   opacity?: Record<string, number>;
-  /** FMA id of the selected part or set. */
+  /** Id of the selected part or set, for example "FMA7088" or "OHB-left-cochlea". */
   select?: string;
   view?: View;
   mode?: NavigationMode;
@@ -46,7 +46,7 @@ export function decodeState(hash: string): UrlState {
     }
   }
   const select = params.get('select');
-  if (select && /^FMA\d+$/.test(select)) state.select = select;
+  if (select && /^[A-Za-z][A-Za-z0-9-]{1,80}$/.test(select)) state.select = select;
   const view = params.get('view');
   if (view) {
     const numbers = view.split(',').map(Number);

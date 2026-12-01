@@ -75,15 +75,27 @@ export class Ui {
         h('li', {}, h('button', { type: 'button', onclick: () => actions.goToPlace(place.id) }, place.name, h('small', {}, place.about))),
       );
     }
-    const source = catalog.index.source;
     byId('about-version').textContent = version;
-    byId<HTMLAnchorElement>('credit-link').href = source.url;
-    byId('about-data').append(
-      'The body model is made from ',
-      h('a', { href: source.url, target: '_blank', rel: 'noopener' }, `${source.name} ${source.release}`),
-      `. ${source.attribution}. `,
-      h('a', { href: source.licenceUrl, target: '_blank', rel: 'noopener' }, 'Licence of the data'),
-      '. The meshes were simplified and regrouped for the web.',
+    // Every source of the model, with its licence: in the status line in
+    // short, in the About dialog in full.
+    const sources = Object.values(catalog.index.sources);
+    const credit = byId('credit');
+    credit.append('Model data: ');
+    sources.forEach((source, i) => {
+      if (i > 0) credit.append('; ');
+      credit.append(h('a', { href: source.url, target: '_blank', rel: 'noopener' }, source.name.split(',')[0]!), ` (${source.licence})`);
+    });
+    byId('about-data').replaceChildren(
+      ...sources.map((source) =>
+        h(
+          'li',
+          {},
+          h('a', { href: source.url, target: '_blank', rel: 'noopener' }, `${source.name} ${source.release}`.trim()),
+          `. ${source.attribution}. `,
+          h('a', { href: source.licenceUrl, target: '_blank', rel: 'noopener' }, `Licence: ${source.licence}`),
+          `. ${source.note}`,
+        ),
+      ),
     );
   }
 
@@ -268,7 +280,29 @@ export class Ui {
       facts.push(['Layers', catalog.layersOf(selection).map((id) => catalog.layers.find((l) => l.id === id)!.name).join(', ')]);
     }
     facts.push(['Size', `${size[0]} × ${size[1]} × ${size[2]} mm`]);
-    facts.push(['FMA id', catalog.idOf(selection)]);
+    const sourceIds = [...new Set(partIndices.map((i) => catalog.parts[i]!.source))];
+    facts.push([
+      sourceIds.length === 1 ? 'Source' : 'Sources',
+      sourceIds
+        .map((id) => {
+          const source = catalog.index.sources[id]!;
+          return `${`${source.name} ${source.release}`.trim()} (${source.licence})`;
+        })
+        .join('; '),
+    ]);
+    facts.push(['Id', catalog.idOf(selection)]);
+    const schematicCount = partIndices.filter((i) => catalog.parts[i]!.schematic).length;
+    const schematicNote =
+      schematicCount === 0
+        ? null
+        : h(
+            'p',
+            { class: 'note schematic' },
+            h('strong', {}, 'Schematic. '),
+            schematicCount === partIndices.length
+              ? 'Drawn by hand from textbook anatomy: a typical shape and place, not measured from a body.'
+              : `${schematicCount} of these parts are drawn by hand from textbook anatomy, not measured from a body.`,
+          );
 
     const members =
       selection.type === 'set'
@@ -293,6 +327,7 @@ export class Ui {
       h('h2', {}, selection.type === 'part' ? 'Selected part' : 'Selected set'),
       h('h3', { class: 'info-name' }, displayName(catalog.nameOf(selection))),
       h('dl', { class: 'facts' }, ...facts.flatMap(([term, value]) => [h('dt', {}, term), h('dd', {}, value)])),
+      schematicNote,
       h(
         'div',
         { class: 'actions' },
@@ -371,10 +406,9 @@ export class Ui {
       const selection: Selection = { type: hit.type, index: hit.index };
       const partIndices = this.catalog.partsOf(selection);
       const group = this.catalog.index.groups[this.catalog.parts[partIndices[0]!]!.group]!;
+      const schematic = partIndices.every((i) => this.catalog.parts[i]!.schematic) ? ', schematic' : '';
       const note =
-        hit.type === 'set'
-          ? `${partIndices.length} parts`
-          : this.catalog.layers.find((l) => l.id === group.layer)!.name;
+        (hit.type === 'set' ? `${partIndices.length} parts` : this.catalog.layers.find((l) => l.id === group.layer)!.name) + schematic;
       return h(
         'li',
         {

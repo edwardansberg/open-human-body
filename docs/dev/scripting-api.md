@@ -19,7 +19,7 @@ The page keeps its shareable state in the hash and reads it on load:
 
 - `layers`: visible layer ids. Without it, the default layers are shown.
 - `opacity`: `layer:value` pairs for layers that are see-through.
-- `select`: FMA id of a part or a set.
+- `select`: id of a part or a set, for example `FMA7088` or `OHB-left-cochlea`.
 - `view`: camera position x,y,z and target x,y,z in metres.
 - `mode`: `fly`, or absent for orbit.
 - `ghost`: `1` when see-through mode is on.
@@ -29,7 +29,7 @@ Changing only the hash does not reload the page. Call `location.reload()` afterw
 ## Methods
 
 - `app.catalog.search(text, limit?)`: hits as `{ type: 'part' | 'set', index, score }`.
-- `app.catalog.find(id)`: a selection for an FMA id, or null. `app.catalog.nameOf(selection)`, `partsOf(selection)`, `boundsOf(partIndices)`.
+- `app.catalog.find(id)`: a selection for an id, or null. `app.catalog.nameOf(selection)`, `partsOf(selection)`, `boundsOf(partIndices)`.
 - `app.selectById(id, focus = true, reveal = focus)`: select a part or a set. `focus` flies the camera to it; `reveal` makes everything else see-through. Returns false for an unknown id.
 - `app.select(null)`: clear the selection.
 - `app.setLayerVisible(id, visible)`: returns a promise that resolves when the layer has loaded or has failed to load; `app.state().layers` shows which.
