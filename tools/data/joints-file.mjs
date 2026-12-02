@@ -98,5 +98,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       .map(([id, chain]) => `${id} ${chain.parts.length} whole and ${chain.mixed.length} mixed`)
       .join(', ')}`,
   );
-  console.log(`index.json: revision ${result.revision}. Run "npm run data:audit" now: the audit and the README carry the revision.`);
+  console.log(`index.json: revision ${result.revision}`);
 }
