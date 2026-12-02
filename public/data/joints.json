@@ -85,11 +85,16 @@
      -0.98573,
      -0.16254,
      -0.0438
+    ],
+    "abduction": [
+     -0.07595,
+     0.19721,
+     0.97742
     ]
    },
    "carries": [],
    "stays": [],
-   "measured": "the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes"
+   "measured": "the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes; the axis of the sideways movements runs from front to back, at a right angle to that line and to the forearm"
   },
   {
    "id": "left-knee",
@@ -308,11 +313,16 @@
      -0.97852,
      0.19524,
      0.06614
+    ],
+    "abduction": [
+     -0.10514,
+     -0.19668,
+     -0.97481
     ]
    },
    "carries": [],
    "stays": [],
-   "measured": "the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes"
+   "measured": "the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes; the axis of the sideways movements runs from front to back, at a right angle to that line and to the forearm"
   },
   {
    "id": "right-knee",

@@ -78,10 +78,12 @@ export const JOINT_SPECS = [
     endShare: 0.05,
     zone: 0.02,
     // Bending carries the hand towards the palm, which faces forwards at rest.
-    axes: { flexion: 'forwards' },
+    // Abduction carries it towards the thumb's side, which lies outwards at rest.
+    axes: { flexion: 'forwards', abduction: 'outwards' },
     carries: [],
     alongTheBoneAbove: true,
-    measured: 'the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes',
+    measured:
+      'the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes; the axis of the sideways movements runs from front to back, at a right angle to that line and to the forearm',
   },
   {
     id: 'hip',

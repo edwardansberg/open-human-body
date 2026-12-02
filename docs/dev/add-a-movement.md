@@ -4,6 +4,8 @@ The Move mode turns the body at its joints and marks the muscles and ligaments b
 
 Read first what the mode is and is not: a rule for drawing, not a simulation. Every joint is a pin. The roles are what a textbook says, not what the model computes.
 
+Which of the two ways below is yours depends on the joint's axes. See them in `public/data/joints.json`, under `axes` of the joint, or in `JOINT_SPECS`: the elbow has `flexion` only, the shoulder `flexion`, `abduction` and `medial rotation`. A movement around an axis that the joint has needs a table entry only. A movement around another axis needs the axis first.
+
 ## The pieces
 
 - `tools/data/joints.mjs`: the list of joints, `JOINT_SPECS`, and how each is measured from the bones. `npm run data:joints` measures them on the built model in `public/data` and writes the result to `public/data/joints.json`: for each joint its point, its axes and the stretch over which parts bend; for each limb its parts; and the bones as lines and points.
@@ -14,15 +16,15 @@ Read first what the mode is and is not: a rule for drawing, not a simulation. Ev
 
 ## The reference
 
-Roles come from one book, cited row by row: Gray, "Anatomy of the Human Body", 20th edition, 1918, in the public domain. Its full text is on the Internet Archive as `anatomyofhumanbo1918gray`. The chapter Syndesmology has, for each joint, a paragraph "Movements" that names the muscles of each movement and often the ligaments that limit it. Passages already read are in `docs/workstreams/` under the Movement goal, in `gray-passages.md` (after the goal is closed: in its archive).
+Roles come from one book, cited row by row: Gray, "Anatomy of the Human Body", 20th edition, 1918, in the public domain. Its full text is on the Internet Archive as `anatomyofhumanbo1918gray`. The chapter Syndesmology has, for each joint, a paragraph "Movements" that names the muscles of each movement and often the ligaments that limit it. Passages already read are in `gray-passages.md`: while the Movement goal is open in `docs/workstreams/active/feat-movement-mode/`, after its close in `docs/workstreams/archive/` under the goal's date and name.
 
 Rules for a row:
 
 - Write only what the passage says. If it names no ligament, the table has none, and `notMarked` says so.
-- `source` starts with `Gray 1918, p. <page>: ` and goes on with the words of the passage, shortened if need be. Do not cite from memory: read the passage.
+- `source` starts with `Gray 1918, p. <page>: ` and goes on with the words of the passage, shortened if need be. Do not cite from memory: read the passage. If you cannot reach the book and the passage is in `gray-passages.md`, cite it from there and say in your handover that you did not read the book yourself.
 - Gray's words differ from today's in places ("extension of the foot" is plantar flexion, "Peronaeus" is fibularis, "Pterygoideus internus" is the medial pterygoid). The table uses the model's names and today's terms; `does` and `notMarked` may explain.
-- Compare each row with a textbook of today. Where the two disagree, add `today` with `differs: true`, what today's book says and where. The app then marks the part as "1918 and today differ", not as a fact. Do not correct Gray silently, and do not leave an outdated view standing as today's knowledge. OpenStax "Anatomy and Physiology 2e" may be read for this; it is under a non-commercial licence, so no row is taken from it.
-- Ranges in degrees are typical values. Use the reference values of the CDC's Normal Joint Range of Motion Study where it has the movement (hip, knee, ankle, shoulder flexion, elbow, forearm), Gray where he gives one, and otherwise your own judgement, said as such: `limitSource` then reads "set by eye".
+- Compare each row with a textbook of today. Where the two disagree, add `today` with `differs: true`, what today's book says and where. The app then marks the part as "1918 and today differ", not as a fact. Do not correct Gray silently, and do not leave an outdated view standing as today's knowledge. OpenStax "Anatomy and Physiology 2e" may be read for this; it is under a non-commercial licence, so no row is taken from it. If you cannot read a textbook of today, add no `today` from memory: say in your handover which rows were not compared.
+- Ranges in degrees are typical values. Use the reference values of the CDC's Normal Joint Range of Motion Study where it has the movement (hip, knee, ankle, shoulder flexion, elbow, forearm), Gray where he gives one, and otherwise your own judgement, said as such: `limitSource` then reads "set by eye". Choose the figure so that in the app the bones still lie on one another at the end of the range, and prefer too little to too much.
 
 Another reference needs the owner's word, like any new source ([context](../context.md#standing-working-agreement)).
 
@@ -63,10 +65,10 @@ Another reference needs the owner's word, like any new source ([context](../cont
 }
 ```
 
-- `axis` is an axis of the joint in `joints.json`. A positive angle around it is `forth`; `back` is the opposite movement.
+- `axis` is an axis of the joint in `joints.json`. A positive angle around it is `forth`; `back` is the opposite movement. The axis carries the name of the `forth` movement, and `forth.id` is that name: axis `flexion`, movements `flexion` and `extension`. The slider's title is made of the two ids.
 - `name` is what a person without training reads on the slider: "Bend the elbow". `term` is the anatomical term.
 - `limit` is how far the movement goes from the rest position, in degrees. The rest position is the anatomical position: standing, arms at the sides, palms forwards. A movement that only leads back to rest has `limit` 0 ("Close the mouth").
-- `parts` are names of the model's parts without their side: "long head of biceps brachii", not "long head of left biceps brachii". Each must be exactly one part on each side. Find names with the search of the app.
+- `parts` are names of the model's parts without their side: "long head of biceps brachii", not "long head of left biceps brachii". Each must be exactly one part on each side. Find names with the search of the app, or without it: `node -e "const i=require('./public/data/index.json');console.log(i.parts.filter(p=>/carpi/.test(p.name)).map(p=>p.name).join('\n'))"`.
 - `role` is `works` for a muscle that makes the movement, `tight` for a ligament that the movement stretches, `slack` for one it loosens. A muscle that works has a `share`: `main`, or `assists` where the book says "assisted by".
 - The muscles that give way are not written down. They are the muscles that work in the opposite movement; the app says that this is its own rule.
 - `does` is one plain line for the list in the panel, lower case, without a full stop.
@@ -76,14 +78,14 @@ Another reference needs the owner's word, like any new source ([context](../cont
 1. Read the passage and write the rows into the joint's table: a new pair, or more rows of an existing movement.
 2. `npm test`. Fix what the tests name.
 3. `npm run dev`, switch on "Move", choose the joint, and move the slider through its whole range. Look at the body from two sides. Read the list: every line, every passage, every length.
-4. If you added a row with `today`, add it to the list in the test "lists the rows where the textbook of 1918 and textbooks of today differ". That list goes into every handover.
+4. If you added a row with `today`, add it to the list in the test "lists the rows where the textbook of 1918 and textbooks of today differ", and correct the number of such rows in the README's section "Moving the body". That list goes into every handover.
 
 ## Add an axis to a joint, or a joint
 
 A new axis or a new joint changes `public/data/joints.json`, so the model gets a new revision.
 
 1. In `tools/data/joints.mjs`, add to `JOINT_SPECS`. The kinds:
-   - `hinge`: `above` are the bones whose lower end is measured, `below` the bones that turn; `endShare` is how much of the bone's length counts as its end; `zone` the stretch in metres on both sides of the joint over which a part bends. `axes` names each axis and says which way a positive angle goes: `'forwards'` or `'backwards'` for the limb below the joint, `'toes up'` for the ankle, or `'outwards'` for a second axis from front to back, around which the limb goes sideways away from the body. `carries` are bones that lie at the joint and go with the lower part, like the kneecap.
+   - `hinge`: `above` are the bones whose lower end is measured, `below` the bones that turn; `endShare` is how much of the bone's length counts as its end; `zone` the stretch in metres on both sides of the joint over which a part bends. `axes` names each axis and says which way a positive angle goes: `'forwards'` or `'backwards'` for the limb below the joint, `'toes up'` for the ankle, or `'outwards'` for a second axis from front to back, around which the limb goes sideways away from the body. `carries` are bones that lie at the joint and go with the lower part, like the kneecap. A second axis is one more entry in `axes` of the same joint; say in `measured` how it lies as well.
    - `ball`: `bone` is the bone with the ball at its upper end, `next` the joint further down the limb. It gets three axes: `flexion`, `abduction`, `medial rotation`.
    - `turn`: the forearm, around the line from the upper end of `from` to the lower end of `to`.
    The jaw is measured in a block of its own in the same file, with the list of parts that go with the lower jaw.
@@ -94,9 +96,11 @@ A new axis or a new joint changes `public/data/joints.json`, so the model gets a
    ```
    It reads the model that is in `public/data`, so it needs no download and no Blender. It prints the joints and how many parts each limb has, writes `public/data/joints.json` and gives the model a new revision in `public/data/index.json`. The audit in `docs/audit` is about the parts and stays as it is.
 3. Write the table `src/content/movements/<joint>.json`, with one pair for every axis, and add it to `MOVEMENTS` in `src/content/movements.ts`.
-4. In `tests/movement.test.ts`, add the joint to the test that every joint lies in its bone and to the test that each limb turns the way the movement is named. Run `npm run check`.
+4. In `tests/movement.test.ts`, add a new joint to the test that every joint lies in its bone, and every new axis to the test that each limb turns the way the movement is named: one line that a point below the joint goes the way the name says, on both sides. Run `npm run check`.
 5. Look at it in the app as above, at the end of the range as well: do the bones stay on one another, does anything stay behind, does anything tear?
 6. Commit the script, the table, the tests and `public/data/joints.json` and `public/data/index.json` together.
+
+The wrist's sideways movements were added this way, by an agent that had this page and nothing else: the entry `abduction: 'outwards'` in the wrist's `axes`, the second pair in `src/content/movements/wrist.json`, and two lines in the test.
 
 ## From a script
 

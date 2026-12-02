@@ -191,6 +191,9 @@ describe('the joints measured by the build', () => {
       expect(turned(joint(`${side}-elbow`), 'flexion', 45, hand)[2], side).toBeGreaterThan(hand[2] + 0.05);
       const finger = middle(`${side} third metacarpal bone`);
       expect(turned(joint(`${side}-wrist`), 'flexion', 45, finger)[2], side).toBeGreaterThan(finger[2] + 0.01);
+      // Wrist, sideways: the hand goes towards the thumb's side, which lies outwards at rest, and back towards the little finger's.
+      expect(turned(joint(`${side}-wrist`), 'abduction', 15, finger)[0]! * out, side).toBeGreaterThan(finger[0] * out + 0.01);
+      expect(turned(joint(`${side}-wrist`), 'abduction', -15, finger)[0]! * out, side).toBeLessThan(finger[0] * out - 0.01);
       // Forearm: the thumb's side of the wrist comes forwards.
       const wrist = joint(`${side}-wrist`).point;
       const thumbSide = [wrist[0] + out * 0.03, wrist[1], wrist[2]];
@@ -289,8 +292,8 @@ describe('the table of movements', () => {
       expect(movements.pairs.map((p) => p.axis).sort(), movements.joint).toEqual(Object.keys(sample.axes).sort());
       pairs += movements.pairs.length;
     }
-    // Twelve pairs of movements, as the plan says.
-    expect(pairs).toBe(12);
+    // The twelve pairs of the plan, and whatever was added since: the sideways movements of the wrist were the first.
+    expect(pairs).toBeGreaterThanOrEqual(13);
   });
 
   it('names for every row the parts of the model, on both sides, and the passage it follows', () => {

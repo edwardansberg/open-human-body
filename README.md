@@ -55,7 +55,7 @@ This is an educational model. It is not a medical device.
 
 ## Moving the body
 
-"Move" turns shoulder, elbow, forearm, wrist, hip, knee and ankle on both sides and opens the jaw: drag a limb, or choose a joint and use its sliders. While a joint moves, the muscles that make the movement, the muscles that give way and the ligaments that tighten or loosen are marked, and a list names each with the passage it follows.
+"Move" turns shoulder, elbow, forearm, wrist, hip, knee and ankle on both sides and opens the jaw, thirteen pairs of movements in all: drag a limb, or choose a joint and use its sliders. While a joint moves, the muscles that make the movement, the muscles that give way and the ligaments that tighten or loosen are marked, and a list names each with the passage it follows.
 
 What this is and is not:
 

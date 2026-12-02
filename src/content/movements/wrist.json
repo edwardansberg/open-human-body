@@ -105,6 +105,99 @@
           "Gray names no single ligament for bending or straightening the wrist."
         ]
       }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Tilt the hand towards the thumb",
+        "term": "abduction of the hand at the wrist, also called radial deviation",
+        "limit": 20,
+        "limitSource": "set by eye; the CDC's study did not measure the wrist, and Gray gives no figure",
+        "roles": [
+          {
+            "name": "abductor pollicis longus",
+            "parts": [
+              "abductor pollicis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the back of the forearm over the thumb side of the wrist to the thumb",
+            "source": "Gray 1918, p. 330: abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis"
+          },
+          {
+            "name": "extensors of the thumb",
+            "parts": [
+              "extensor pollicis longus",
+              "extensor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "muscles of the back of the forearm that straighten the thumb",
+            "source": "Gray 1918, p. 330: abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis"
+          },
+          {
+            "name": "extensor carpi radialis longus and brevis",
+            "parts": [
+              "extensor carpi radialis longus",
+              "extensor carpi radialis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "run down the thumb side of the back of the forearm",
+            "source": "Gray 1918, p. 330: abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis"
+          },
+          {
+            "name": "flexor carpi radialis",
+            "parts": [
+              "flexor carpi radialis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs down the thumb side of the forearm to the palm",
+            "source": "Gray 1918, p. 330: abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis"
+          }
+        ],
+        "notMarked": [
+          "Gray calls this movement \"abduction (radial flexion)\".",
+          "Gray: it is \"soon limited by the contact of the styloid process of the radius with the greater multangular\", the bone called trapezium today (p. 330). A bone that meets a bone is not marked, and in this drawing the bones do not stop one another.",
+          "The passage read for this table names no ligament for moving the hand sideways."
+        ]
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Tilt the hand towards the little finger",
+        "term": "adduction of the hand at the wrist, also called ulnar deviation",
+        "limit": 30,
+        "limitSource": "set by eye; the CDC's study did not measure the wrist, and Gray gives no figure",
+        "roles": [
+          {
+            "name": "flexor carpi ulnaris",
+            "parts": [
+              "humeral head of flexor carpi ulnaris",
+              "ulnar head of flexor carpi ulnaris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs down the little-finger side of the forearm",
+            "source": "Gray 1918, p. 330: adduction (ulnar flexion) by the Flexor carpi ulnaris and the Extensor carpi ulnaris"
+          },
+          {
+            "name": "extensor carpi ulnaris",
+            "parts": [
+              "extensor carpi ulnaris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs down the little-finger side of the back of the forearm",
+            "source": "Gray 1918, p. 330: adduction (ulnar flexion) by the Flexor carpi ulnaris and the Extensor carpi ulnaris"
+          }
+        ],
+        "notMarked": [
+          "Gray calls this movement \"adduction (ulnar flexion)\".",
+          "The passage read for this table names no ligament for moving the hand sideways."
+        ]
+      }
     }
   ]
 }
