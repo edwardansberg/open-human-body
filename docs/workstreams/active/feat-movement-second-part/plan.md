@@ -1,0 +1,94 @@
+# Plan: Movement, second part
+
+The detailed plan for the goal `feat-movement-second-part`. The [work record](/docs/progress-agent.md) carries the summary, the criteria and the state. This file says what the user gets, how it is done, what can be done well and what would be left, and how the work is cut.
+
+## What the user gets
+
+The Move mode of version 0.4.0, with these changes:
+
+- A muscle that runs from the trunk to an arm or a leg is no longer torn where the limb leaves the trunk. It runs as a band from where it starts to where it ends.
+- The shoulder blade and the collarbone move, so that the arm rises above the shoulder.
+- The trunk and the neck bend forwards, backwards and sideways and turn; the head, the arms and the ribs go with them.
+- The fingers and the toes bend, stretch and spread; the thumb and the big toe have movements of their own.
+- The sole turns in and out.
+- Every joint that is away from its rest position is marked, not only the one turned last.
+- On a narrow window the sliders and the body are seen together.
+
+As before: every row of roles cites its passage in Gray 1918, is compared with OpenStax and StatPearls, and is marked as differing where they say otherwise. The comparison runs in both directions: a row that Gray has and today's books deny, and a row that today's books have and Gray does not name.
+
+## What is in, in the owner session's order of weight
+
+1. The stretched muscles between trunk and limbs, at shoulder and hip. The same fault at the jaw, where the muscles under the tongue leave the hyoid bone.
+2. The shoulder blade: raising, lowering, drawing forwards and back, and its turn upwards that lifts the arm above the shoulder.
+3. The spine: the trunk and the neck, each with bending forwards and backwards, bending sideways and turning.
+4. Fingers and toes: the four fingers together (bend, stretch, spread), the thumb, the four small toes together, the big toe.
+5. The sole: turning in and out.
+6. The smaller points: marks for all moved joints; rows that hold only "when the fingers are bent" and the like, now that fingers move; rows on some fibres of a muscle, where the model has the muscle in parts (the deltoid and the trapezius have three each); the narrow window; the two pairs of colours with the same brightness.
+
+Kept for the trial of the document, as in the first part: turning the bent knee. A sub-agent with the document alone adds it at the end.
+
+## How it is done
+
+The model has what is needed as separate parts: every vertebra and disc, the shoulder blade and the collarbone, all bones of the fingers and toes, the bones of the foot. Three changes to the mechanism carry the whole goal.
+
+A part that spans a joint takes the turn gradually. Today a point follows the limb if a bone of the limb is nearest, and the change from "stays" to "follows" is 1.5 cm wide; a muscle from the trunk to the arm is cut there. For a part with points on both sides, the share will rise along the part's own run, from none at its end on the trunk to all at its end on the limb. The mechanism already turns a point by a share of the angle, so the muscle fans out between its two ends. The skin gets a wider change at shoulder and hip.
+
+Limbs hang on one another. Today each limb is a row of joints of its own. The arm will hang on the shoulder blade, the fingers on the hand, and the arms and the head on the spine. A joint nearer the trunk carries what hangs on it; the order "far joints first" stays.
+
+One slider may turn several pins in fixed shares. Bending the trunk turns each joint between two vertebrae a little; bending the fingers turns three joints of four fingers. A movement in the table names the pins and the share of each. The roles and their passages stay one list per movement.
+
+## What can be done well, and what I would leave
+
+Well, by this mechanism:
+
+- The sole; the fingers and toes as groups; the thumb as a pin with two axes; marks for all moved joints; the narrow window.
+- The trunk and the neck as a smooth bend with the head and the arms following.
+- The shoulder blade's turn, with trapezius and serratus anterior marked, and the arm above the shoulder.
+
+Better than now, and still a drawing:
+
+- The muscles between trunk and limb. They will not tear, and they will run from origin to insertion. They will not wrap around bone, not bulge and not slide: at the end of a range a band may pass through a rib or the head of the humerus. The app keeps saying that the bending is a drawing.
+- The shoulder blade is pinned at the collarbone's two ends. It will not glide exactly on the ribs; by some millimetres it may sink in or stand off.
+- The ribs follow their vertebrae as whole bones; the chest does not change its shape.
+
+Left, and said in the app's list of what cannot be moved:
+
+- Single fingers and single toes; the thumb's opposition as the saddle joint really makes it.
+- The jaw's gliding forwards and its movement sideways: both are slides, and the mechanism has pins only.
+- The single joints between two vertebrae as joints of their own, the pelvis tilting, the ribs in breathing (breathing is goal 7).
+- Forces, loads and injured joints, as in the first part.
+- A row on some fibres of a muscle that the model has only whole (gluteus medius, for one): the list names the fibres, the picture marks the muscle. I would not draw half a muscle by a line of my own.
+- A touch screen stays untried unless the owner session can try one.
+
+## References and ranges
+
+Roles: Gray 1918, cited row by row; passages read go into `docs/dev/gray-passages.md`. To compare: OpenStax and StatPearls, read online, never a source of rows. The owner session's sample of 2026-12-01 holds the head and neck, the trunk, the shoulder blade, the fingers and the sole; it is read against the tables at the handover, not before.
+
+Ranges: the CDC's study has none for the spine, the shoulder blade, the fingers, the toes and the sole. Two ways:
+
+1. A second source of ranges: the United States' schedule for rating disabilities, 38 CFR 4.71 and 4.71a with its plates, a federal regulation and so in the public domain. It gives the normal range of the neck, of the trunk, of the shoulder to 180 degrees and of the finger joints. Read online at the government's site; cited as "38 CFR 4.71a, Plate V" and the like. Where it has no figure (the shoulder blade alone, the toes, the sole), the range is set by eye and says so.
+2. Set every new range by eye and say so.
+
+Recommended: the first. A named figure is better than my eye, and the text costs nothing and is stored nowhere. If the site cannot be read, the second applies and the handover says so. This is the one choice in the plan that is the owner session's.
+
+## Assumptions and their early tests
+
+- A share that rises along the part's run removes the tear. Test in slice 1: the longest stretch of an edge in the muscles between trunk and limb, with the arm raised sideways and the hip bent to their limits, measured before and after. Alternative, if the fan passes through the chest badly: straight bands between the fixed and the moved end (a blend of places, not of angles). I choose by the numbers and by the picture and report both.
+- The count of muscles whose measured length runs against their role falls (42 of 248 at the first part's review).
+- Bending the trunk moves about two thirds of the body's points. Test at the start of slice 3: time per frame with the default layers. If it is too slow on this machine, the trunk's turns are joined into one step per point before any other remedy; moving the bend into the graphics card is the remedy after that, and a change I would report before making.
+- The joints between vertebrae can be measured from the discs, as the limb joints were from the bones. Test: the vertebrae stay on one another through the range.
+
+## How it is cut
+
+1. The stretched muscles at shoulder and hip, and the muscles under the tongue. Measured before and after. Early look by the owner session.
+2. Limbs hang on one another; the shoulder blade, with its table.
+3. The spine: trunk and neck, with their tables; time per frame.
+4. Fingers and toes, the thumb and the big toe, with their tables.
+5. The sole; marks for all moved joints; the conditions; the fibres; the narrow window; the colours.
+6. The document for other agents, with the new kinds of joint; the trial (turning the bent knee) and an independent review by sub-agents; fixes; handover.
+
+After each slice: `npm run check`, a look in the agent's browser, save and upload, the record's next action exact. The usage limit has cut turns before; a slice is built so that a cut leaves the last upload whole.
+
+## How the result is tried
+
+As in the first part: the owner session starts the branch in its preview and tries it; the human looks there. The address carries a pose, so a fault can be passed on as a link.

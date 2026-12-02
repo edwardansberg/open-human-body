@@ -1,23 +1,60 @@
-# No active workstream
+# Active workstream: feat-movement-second-part
 
-State revision: closed-4
-Status: Completed
-Next action: Agent: plan the next goal, Movement, second part, and hand the plan to the owner session before building.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: The owner session's word on the plan, and its choice of where the new ranges come from
+Next action: Owner session: approve or change the plan. Agent: when the host has run the three checks on pull request 7, merge it and release 0.4.0 (ask Git and the host what is done); after the approval, slice 1, measured before and after.
+Repository / branch: `open-human-body`, `dev/feat-movement-second-part`
+Implementation base: `dbb45f3` (the closeout of Movement, version 0.4.0)
+Snapshot observation: 2026-12-02, agent, local checkout.
 
-Last outcome: Movement. A mode "Move" behind a switch, beside the fly mode. Shoulder, elbow, forearm, wrist, hip, knee and ankle of both sides and the jaw move by sliders and by dragging, 13 pairs of movements. The muscles that work, help or give way and the ligaments that tighten or slacken are marked from Gray 1918, row by row; twenty rows where a textbook of today says otherwise are marked as that. Accepted candidate: `6fcf353`, by the owner session on 2026-12-02 after the human's own try. [Archive](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/workstream.md).
+## Goal and scope
 
-Release plan of that outcome: the public site, version 0.4.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-02. Release receipts: annotated `live-*` tags; ask Git what is live.
+Movement, second part. What the first part left out and what it draws poorly.
 
-## For the next goal
+The owner session, 2026-12-02: "Plan first and hand the plan to me before you build"; scope "what your roadmap lists", in its order of weight: "the stretched muscles between trunk and limbs at shoulder and hip, which is what a person sees first; the shoulder blade, so that the arm rises above the shoulder; the spine and the neck; fingers and toes; turning the sole in and out; then the smaller points of your review. Say in the plan what you can do well and what you would leave." The human, 2026-12-02, on the order of goals: "proceed with whatever order you prefer. i can move arms, legs and jaw in move mode."
 
-The owner session's message of 2026-12-02 defines Movement, second part:
+Included: muscles between trunk and limb that no longer tear; the shoulder blade and collarbone; the trunk and the neck; fingers and toes as groups, the thumb, the big toe; the sole; marks for every moved joint; the narrow window; the document for other agents with the new kinds of joint.
 
-- Plan first, handed to the owner session before building. An early look at the first slice again.
-- Scope: what the [roadmap](/docs/roadmap.md) lists. The owner's order of weight: the stretched muscles between trunk and limbs at shoulder and hip, "which is what a person sees first"; the shoulder blade, so that the arm rises above the shoulder; the spine and the neck; fingers and toes; turning the sole in and out; then the smaller points of the review. The plan says what can be done well and what would be left.
-- The reference stays: Gray 1918 for the rows; the two books of today, OpenStax and StatPearls, to compare, in both directions.
-- The owner's sample of movements already holds the head and neck, the trunk, the shoulder blade, the fingers and the sole. It was written on 2026-12-01, before any table.
-- The allowance is tight: small turns, save and upload after each package, the next action exact.
+Excluded: single fingers and toes; the jaw's gliding and its movement sideways; single joints between vertebrae; the ribs in breathing; muscles that wrap, bulge or slide; forces, loads, injured joints; walking and running (goal 6); a release decision.
 
-To build on: `docs/dev/architecture.md`, `docs/dev/add-a-movement.md`, `docs/dev/gray-passages.md`, and the [review](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/review.md) with its open points.
+## Decisions and authorization
 
-Open postponed problems: [debt register](/docs/techdebt.md).
+- Request: the owner session's message of 2026-12-02. Agreement: [context](/docs/context.md#standing-working-agreement). Direct execution is not requested: the plan is a review point.
+- Owner session, 2026-12-02, on the first part: merge pull request 7 "when the three checks have passed on the commit that you merge"; release the merged commit as version 0.4.0 with its receipt, naming what is known to be poor.
+- The reference stays (owner session, 2026-12-02): Gray 1918 for the rows; OpenStax and StatPearls to compare, in both directions, never a source of rows.
+- Open, the owner session's: ranges that the CDC's study lacks, from 38 CFR 4.71a (a federal regulation of the United States, public domain, read online) or set by eye. Recommended: the regulation.
+- Decided by the agent, reversible: the branch starts from `dbb45f3`, because the host could run no check and the main version does not hold Movement yet; the draft pull request is opened when it does. Turning the bent knee is kept for the trial of the document.
+
+## Acceptance criteria and plan
+
+Details: [plan](/docs/workstreams/active/feat-movement-second-part/plan.md).
+
+1. With the arm raised sideways and the hip bent to their limits, no muscle between trunk and limb is torn: the longest stretch of an edge in these muscles is measured before and after and reported.
+2. The shoulder blade moves, and with it the arm rises above the shoulder.
+3. The trunk and the neck bend forwards, backwards and sideways and turn; head, arms and ribs go with them; the vertebrae stay on one another.
+4. Fingers and toes bend, stretch and spread as groups; the thumb and the big toe move by themselves; the sole turns in and out.
+5. Every joint away from rest is marked, and the list says which joint a part's role belongs to.
+6. Every new row names its passage in Gray and is compared with the two textbooks of today; differing rows are marked and listed by a test. Every new range names its source or says "set by eye".
+7. At 375 pixels of width the sliders and the body are seen together.
+8. The app's list of what cannot be moved names what this goal leaves.
+9. A sub-agent with `docs/dev/add-a-movement.md` alone adds turning the bent knee.
+10. `npm run check` and `npm run smoke` pass on Linux, Windows and macOS; time per frame while the trunk bends is measured.
+
+- [ ] 1. The stretched muscles at shoulder and hip, the muscles under the tongue. Early look by the owner session.
+- [ ] 2. Limbs hang on one another; the shoulder blade.
+- [ ] 3. The spine: trunk and neck.
+- [ ] 4. Fingers and toes, thumb and big toe.
+- [ ] 5. The sole; marks for all moved joints; conditions and fibres; narrow window; colours.
+- [ ] 6. Document, trial, independent review, fixes, handover.
+
+## Evidence and unresolved risks
+
+- Verified, model at `dbb45f3`: the parts needed are there as parts of their own: 24 vertebrae with sacrum and coccyx, 23 discs, shoulder blade and collarbone, 56 bones of fingers and toes, the bones of the foot, the trapezius and the deltoid in three parts each.
+- Read in the code: a point is already turned by a share of the angle, far joints first; a part in several limbs takes the turns of all of them.
+- Risks: a fan of a muscle may pass through the chest; bending the trunk moves most of the body and may be slow; the shoulder blade on pins will not lie exactly on the ribs. Each has its early test in the plan.
+- Nothing is built or measured yet.
+
+## Human review and next gate
+
+Next review: the owner session, on the plan; then its early look after slice 1.
