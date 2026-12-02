@@ -259,16 +259,40 @@ describe('the limb a point belongs to', () => {
     const hand = middle('left capitate');
     const mirrored = [-hand[0], hand[1], hand[2]];
     const points = new Float32Array([...hand, ...mirrored, 0, 1.2, 0.05, elbow.point[0], elbow.point[1] - 0.1, elbow.point[2]]);
-    const shares = membership(points, bones, 'left-arm') as Float32Array;
+    const shares = membership(points, bones, 'left-arm', joints.beyond) as Float32Array;
     expect([...shares]).toEqual([1, 0, 0, 1]);
-    expect(membership(points.slice(3, 9), bones, 'left-arm')).toBe(0);
-    expect(membership(points.slice(0, 3), bones, 'left-arm')).toBe(1);
+    expect(membership(points.slice(3, 9), bones, 'left-arm', joints.beyond)).toBe(0);
+    expect(membership(points.slice(0, 3), bones, 'left-arm', joints.beyond)).toBe(1);
+  });
+
+  it('leaves the thigh to the leg although the hand hangs nearer: a bone has no claim beyond its reach', () => {
+    // A point of the skin on the front of the left thigh, behind the hanging fingers, read from the skin's mesh:
+    // 8 cm from the nearest bone of the hand and 10 cm from the thigh bone. And its mirror image on the right.
+    for (const [side, x] of [['left', 0.153], ['right', -0.153]] as const) {
+      const thigh = new Float32Array([x, 0.719, 0.153]);
+      expect(membership(thigh, bones, `${side}-arm`, joints.beyond), side).toBe(0);
+      expect(membership(thigh, bones, `${side}-leg`, joints.beyond), side).toBe(1);
+      // Without the rule the point would be the hand's.
+      const without = membership(thigh, bones, `${side}-arm`, 0);
+      expect(typeof without === 'number' ? without : without[0], side).toBeGreaterThan(0.9);
+    }
+    // The hand's own flesh, a centimetre from its bone to either side, stays the hand's.
+    const hand = middle('left fifth metacarpal bone');
+    expect(membership(new Float32Array([hand[0] - 0.01, hand[1], hand[2], hand[0] + 0.01, hand[1], hand[2]]), bones, 'left-arm', joints.beyond)).toBe(1);
+    // The nerve of the thigh's skin runs past the hand and is not the arm's on either side.
+    for (const side of ['left', 'right']) {
+      const nerve = part(`${side} lateral femoral cutaneous nerve`)!.id;
+      expect([...joints.chains[`${side}-arm`]!.parts, ...joints.chains[`${side}-arm`]!.mixed]).not.toContain(nerve);
+    }
+    // Every bone has a reach.
+    for (const bone of bones) expect(bone.reach).toBeGreaterThan(0);
+    expect(joints.beyond).toBeGreaterThan(0);
   });
 
   it('keeps the trunk out of a limb: a point on the hip bone or the shoulder blade is not of the leg or the arm', () => {
     const points = new Float32Array([...middle('left hip bone'), ...middle('left scapula'), ...middle('sacrum')]);
-    expect(membership(points, bones, 'left-leg')).toBe(0);
-    expect(membership(points, bones, 'left-arm')).toBe(0);
+    expect(membership(points, bones, 'left-leg', joints.beyond)).toBe(0);
+    expect(membership(points, bones, 'left-arm', joints.beyond)).toBe(0);
   });
 
   it('multiplies with the share at the joint', () => {

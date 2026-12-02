@@ -14,6 +14,7 @@ export class Mover {
   private readonly chainParts = new Map<string, number[]>();
   private readonly mixed = new Set<string>();
   private readonly bones: readonly BoneLine[];
+  private readonly beyond: number;
   private readonly nearBones = new Map<string, readonly BoneLine[]>();
   private readonly directions = new Map<number, Vec3>();
   /** Shares of a part for a joint, computed once: key "part joint". */
@@ -28,6 +29,7 @@ export class Mover {
   ) {
     this.joints = file.joints;
     this.bones = file.bones;
+    this.beyond = file.beyond;
     for (const [chain, { parts, mixed }] of Object.entries(file.chains)) {
       const indices: number[] = [];
       for (const id of [...parts, ...mixed]) {
@@ -102,7 +104,7 @@ export class Mover {
       shares = sharesOf(joint, rest, HARD_GROUPS.has(group), joint.carries.includes(id), joint.stays.includes(id));
       // A part that lies in the limb only in part: each point by the bone it is nearest to. A bone does not bend: it goes by its middle alone.
       if (shares !== 0 && !HARD_GROUPS.has(group) && this.mixed.has(`${index} ${joint.chain}`)) {
-        shares = timesShares(shares, membership(rest, this.bonesNear(joint.chain), joint.chain));
+        shares = timesShares(shares, membership(rest, this.bonesNear(joint.chain), joint.chain, this.beyond));
       }
       this.shares.set(key, shares);
     }

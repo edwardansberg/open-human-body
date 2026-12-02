@@ -140,6 +140,32 @@ const LIMB_BONES = {
 const LONG_BONES = /humerus|radius|ulna|metacarpal|phalanx|femur|tibia|fibula|metatarsal|clavicle|rib$/;
 
 /**
+ * How far the flesh around a bone reaches, in metres, set by eye: a little
+ * more than the distance from the bone to the skin over it. A point belongs
+ * to the nearest bone, but beyond its reach a bone counts as much farther
+ * away than it is (BEYOND times the excess). So skin of the thigh, two
+ * fingers from the hand that hangs beside it and a hand's breadth from the
+ * femur, is the thigh's and not the hand's. Only thin limbs beside thick
+ * ones need it; the reach of the trunk's bones is wide and changes nothing.
+ * The first entry that fits the name counts.
+ */
+const REACH = [
+  [/femur/, 0.12],
+  [/tibia|fibula|patella/, 0.08],
+  [/talus|calcaneus|navicular|cuboid|cuneiform|metatarsal/, 0.05],
+  [/(phalanx|sesamoid).*(toe|foot)/, 0.03],
+  [/humerus/, 0.08],
+  [/radius|ulna/, 0.055],
+  [/scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal/, 0.03],
+  [/phalanx|sesamoid/, 0.02],
+];
+const REACH_OTHERWISE = 0.12;
+export const BEYOND = 4;
+const reachOf = (name) => REACH.find(([words]) => words.test(name))?.[1] ?? REACH_OTHERWISE;
+/** The distance to a bone as it counts for belonging: longer beyond the bone's reach. */
+const counted = (d, reach) => (d > reach ? d + BEYOND * (d - reach) : d);
+
+/**
  * The parts that go with the lower jaw. A point's nearest bone does not
  * tell them apart, so they are named: what is fixed to the mandible turns
  * with it whole, what runs from the skull to the mandible bends.
@@ -458,6 +484,7 @@ export function measureJoints(parts) {
   // as a handful of its points. A point of any part belongs to the limb of
   // the bone it lies nearest to, whatever the part's name says: BodyParts3D
   // has parts that span both hands and both feet, and the skin is one mesh.
+  // Beyond its reach (REACH) a bone counts as farther away than it is.
   // A part that lies in one limb with nearly all its points is listed
   // whole; one that lies there in part is listed as mixed, and the app
   // decides for each of its points.
@@ -467,8 +494,9 @@ export function measureJoints(parts) {
     const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;
     const chain = limb && part.side ? `${part.side}-${limb}` : null;
     const line = lineOf(part.positions);
-    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain });
-    else for (const p of spreadPoints(part.positions, line.length > 0.12 ? 28 : 10)) bones.push({ a: p, b: p, chain });
+    const reach = reachOf(part.name);
+    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach });
+    else for (const p of spreadPoints(part.positions, line.length > 0.12 ? 28 : 10)) bones.push({ a: p, b: p, chain, reach });
   }
   const chains = { jaw: { side: 'both', parts: [], mixed: [] } };
   for (const side of ['left', 'right']) {
@@ -491,7 +519,7 @@ export function measureJoints(parts) {
       let best = Infinity;
       let chain = null;
       for (const bone of bones) {
-        const d = distanceToLine(p, bone.a, bone.b);
+        const d = counted(distanceToLine(p, bone.a, bone.b), bone.reach);
         if (d < best) {
           best = d;
           chain = bone.chain;
@@ -509,6 +537,7 @@ export function measureJoints(parts) {
   return {
     joints,
     chains,
-    bones: bones.map((bone) => ({ a: round(bone.a, 4), b: round(bone.b, 4), chain: bone.chain })),
+    beyond: BEYOND,
+    bones: bones.map((bone) => ({ a: round(bone.a, 4), b: round(bone.b, 4), chain: bone.chain, reach: bone.reach })),
   };
 }

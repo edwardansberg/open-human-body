@@ -48,6 +48,8 @@ export interface BoneLine {
   a: Vec3;
   b: Vec3;
   chain: string | null;
+  /** How far the flesh around the bone reaches, in metres: beyond it the bone counts as farther away than it is. */
+  reach: number;
 }
 
 export interface JointsFile {
@@ -57,6 +59,8 @@ export interface JointsFile {
   /** The parts of each limb: `parts` lie in it whole, `mixed` only with some of their points. */
   chains: Record<string, { side: string; parts: string[]; mixed: string[] }>;
   bones: BoneLine[];
+  /** Beyond a bone's reach, each metre counts as one and this many more. */
+  beyond: number;
 }
 
 /** Angles in radians: joint id, then axis id. */
@@ -93,9 +97,12 @@ export function turnInPlace(out: Float32Array, offset: number, origin: Vec3, axi
  * How much each point of a part belongs to a limb: 1 where a bone of the
  * limb is the nearest bone, 0 where another bone is nearer, and a smooth
  * step in between, `band` metres wide, so that a part that reaches from the
- * trunk into a limb does not tear. Returns one number if all points agree.
+ * trunk into a limb does not tear. Beyond its reach a bone counts as
+ * farther away than it is, by `beyond` times the excess: the hand is thin,
+ * so skin of the thigh beside the hanging hand is the thigh's although the
+ * hand's bones are nearer. Returns one number if all points agree.
  */
-export function membership(points: Float32Array, bones: readonly BoneLine[], chain: string, band = 0.015): Shares {
+export function membership(points: Float32Array, bones: readonly BoneLine[], chain: string, beyond: number, band = 0.015): Shares {
   const out = new Float32Array(points.length / 3);
   let allIn = true;
   let allOut = true;
@@ -114,7 +121,12 @@ export function membership(points: Float32Array, bones: readonly BoneLine[], cha
       const dx = px - (bone.a[0] + abx * t);
       const dy = py - (bone.a[1] + aby * t);
       const dz = pz - (bone.a[2] + abz * t);
-      const d = dx * dx + dy * dy + dz * dz;
+      let d = dx * dx + dy * dy + dz * dz;
+      if (d > bone.reach * bone.reach) {
+        const metres = Math.sqrt(d);
+        const counted = metres + beyond * (metres - bone.reach);
+        d = counted * counted;
+      }
       if (bone.chain === chain) {
         if (d < own) own = d;
       } else if (d < other) other = d;
