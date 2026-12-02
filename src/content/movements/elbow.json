@@ -38,10 +38,23 @@
             "share": "assists",
             "does": "helps to bend the elbow",
             "source": "Gray 1918, p. 323: assisted by the Brachioradialis"
+          },
+          {
+            "name": "pronator teres",
+            "parts": ["humeral head of pronator teres", "ulnar head of pronator teres"],
+            "role": "works",
+            "share": "assists",
+            "does": "runs from the inner side of the elbow across to the radius; its first work is turning the palm down",
+            "source": "Gray 1918, p. 323: does not name it for this movement; flexion is produced by the Biceps brachii and Brachialis",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the pronator teres as a small helper in bending the elbow. Gray speaks of \"the muscles arising from the medial condyle of the humerus\" as helpers and names none of them.",
+              "source": "StatPearls, \"Anatomy, Shoulder and Upper Limb, Pronator Teres\", Structure and Function"
+            }
           }
         ],
         "notMarked": [
-          "Gray adds as helpers \"the muscles arising from the medial condyle of the humerus\" without naming them here; they are not marked.",
+          "Gray adds as helpers \"the muscles arising from the medial condyle of the humerus\" without naming them here. Of these only the pronator teres is in the list, as a row that today's books name; the others are not marked.",
           "Gray names no single ligament: bending is limited \"by the tension of the structures on the front and back of the joint\" and by the soft parts of arm and forearm meeting (p. 324)."
         ]
       },

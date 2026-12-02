@@ -376,7 +376,7 @@ describe('the table of movements', () => {
             }
             if (row.today) {
               expect(row.today.says.length, row.name).toBeGreaterThan(20);
-              expect(row.today.source, row.name).toMatch(/OpenStax/);
+              expect(row.today.source, row.name).toMatch(/^(OpenStax|StatPearls), /);
             }
           }
         }
@@ -424,27 +424,41 @@ describe('the table of movements', () => {
     const differing = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => r.today?.differs).map((r) => `${m.joint} ${mv.id}: ${r.name}`))));
     // For the handover: every one of them is shown as "1918 and today differ", not as a fact.
     expect(differing.sort()).toEqual([
+      'ankle plantar flexion: flexor digitorum longus and flexor hallucis longus',
+      'ankle plantar flexion: tibialis posterior',
       'elbow extension: extensor digitorum and extensor digiti minimi',
       'elbow extension: extensors of the wrist',
+      'elbow flexion: pronator teres',
       'forearm supination: extensors of the thumb',
       'hip abduction: sartorius',
       'hip abduction: tensor fasciae latae',
       'hip extension: ischiofemoral ligament',
       'hip extension: pubofemoral ligament',
       'hip flexion: tensor fasciae latae',
+      'hip lateral rotation: adductor longus, brevis and magnus',
       'hip medial rotation: iliacus and psoas major',
       'jaw opening: lateral pterygoid',
+      'knee extension: posterior cruciate ligament',
       'knee flexion: posterior cruciate ligament',
       'shoulder adduction: subscapularis',
+      'shoulder flexion: pectoralis major, sternocostal and abdominal parts',
       'shoulder lateral rotation: deltoid, hinder fibres',
       'wrist abduction: extensors of the thumb',
     ]);
     // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.
     const added = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => /does not name it for this movement/.test(r.source)))));
-    expect(added.length).toBe(6);
+    expect(added.length).toBe(7);
     for (const row of added) expect(row.today?.differs, row.name).toBe(true);
     expect(named('hip', 'flexion', 'back')).toMatchObject({ 'iliofemoral ligament': 'tight', 'pubofemoral ligament': 'differs', 'ischiofemoral ligament': 'differs' });
     expect(named('hip', 'flexion', 'back')['tensor fasciae latae']).toBeUndefined();
+    // Where a second textbook of today parts a row of Gray's, the part they agree on stays a fact.
+    expect(named('shoulder', 'flexion', 'forth')).toMatchObject({ 'pectoralis major, clavicular part': 'works', 'pectoralis major, sternocostal and abdominal parts': 'differs' });
+    expect(named('shoulder', 'flexion', 'back')['pectoralis major, sternocostal and abdominal parts']).toBeUndefined();
+    expect(named('shoulder', 'flexion', 'back')['pectoralis major, clavicular part']).toBe('gives way');
+    expect(named('hip', 'medial rotation', 'back')).toMatchObject({ 'pectineus and sartorius': 'works', 'adductor longus, brevis and magnus': 'differs' });
+    expect(named('ankle', 'dorsiflexion', 'back')).toMatchObject({ gastrocnemius: 'works', 'fibularis longus and brevis': 'works', 'tibialis posterior': 'differs' });
+    expect(named('elbow', 'flexion', 'forth')['pronator teres']).toBe('differs');
+    expect(named('elbow', 'flexion', 'back')['pronator teres']).toBeUndefined();
   });
 
   it('marks a muscle that the textbook names as a helper more faintly than one that works', () => {
@@ -463,9 +477,9 @@ describe('the table of movements', () => {
     expect(nearEndOf(knee, 'back', 99)).toBe(false);
     expect(nearEndOf(knee, 'back', 8)).toBe(true);
     const onTheWay = Object.fromEntries(marksFor(knee, 'back', 'left', index.parts, false).map((r) => [r.row.name, r.mark]));
-    expect(onTheWay).toMatchObject({ 'collateral ligaments': 'tightens', 'cruciate ligaments': 'tightens', 'quadriceps femoris': 'works' });
+    expect(onTheWay).toMatchObject({ 'collateral ligaments': 'tightens', 'anterior cruciate ligament': 'tightens', 'posterior cruciate ligament': 'differs', 'quadriceps femoris': 'works' });
     const atTheEnd = Object.fromEntries(marksFor(knee, 'back', 'left', index.parts, true).map((r) => [r.row.name, r.mark]));
-    expect(atTheEnd).toMatchObject({ 'collateral ligaments': 'tight', 'cruciate ligaments': 'tight' });
+    expect(atTheEnd).toMatchObject({ 'collateral ligaments': 'tight', 'anterior cruciate ligament': 'tight', 'posterior cruciate ligament': 'differs' });
     const bending = Object.fromEntries(marksFor(knee, 'forth', 'left', index.parts, false).map((r) => [r.row.name, r.mark]));
     expect(bending).toMatchObject({ 'patellar ligament': 'tightens', 'collateral ligaments': 'slackens' });
   });

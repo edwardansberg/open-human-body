@@ -145,11 +145,23 @@
             "source": "Gray 1918, p. 347: when the knee-joint is fully extended the oblique popliteal and collateral ligaments, the anterior cruciate ligament, and the posterior cruciate ligament, are rendered tense"
           },
           {
-            "name": "cruciate ligaments",
-            "parts": ["anterior cruciate ligament", "posterior cruciate ligament"],
+            "name": "anterior cruciate ligament",
+            "parts": ["anterior cruciate ligament"],
             "role": "tight",
-            "does": "the two crossed bands inside the knee; tight when the knee is straight",
+            "does": "the front one of the two crossed bands inside the knee",
             "source": "Gray 1918, p. 347: when the knee-joint is fully extended the oblique popliteal and collateral ligaments, the anterior cruciate ligament, and the posterior cruciate ligament, are rendered tense"
+          },
+          {
+            "name": "posterior cruciate ligament",
+            "parts": ["posterior cruciate ligament"],
+            "role": "tight",
+            "does": "the hinder one of the two crossed bands inside the knee",
+            "source": "Gray 1918, p. 347: when the knee-joint is fully extended the oblique popliteal and collateral ligaments, the anterior cruciate ligament, and the posterior cruciate ligament, are rendered tense",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that the posterior cruciate ligament is in general lax in the fully straightened knee and taut in the bent one; only its smaller hinder bundle is taut when the knee is straight. Gray calls both crossed ligaments tight here.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Knee Posterior Cruciate Ligament\", Structure and Function"
+            }
           }
         ],
         "notMarked": []

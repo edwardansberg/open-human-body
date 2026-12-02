@@ -1,9 +1,9 @@
 # Active workstream: feat-movement-mode
 
-State revision: handover-1-statpearls
+State revision: handover-1-rows
 Status: Ready for user validation
 Current gate: The owner session's acceptance, with its own sample, its try of the mode, and the human's word
-Next action: Agent: change the five rows as `statpearls-notes.md` in the workspace lists (read, not yet changed: cut by a usage limit), then tell the owner session the commit.
+Next action: Human: look at Move mode. Owner session: read the rows changed after `a01875b` (`statpearls-notes.md` in the workspace).
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
 Snapshot observation: 2026-12-02, agent, local checkout.
@@ -51,7 +51,7 @@ Details: [verification](/docs/workstreams/active/feat-movement-mode/verification
 
 - Passed, `5db2348`, development machine: `npm run check` (146 tests) and `npm run smoke`. GitHub, three systems: passed at `5db2348`; later commits Pending.
 - Verified in the agent's browser, `5db2348`: with the skin on, no point of the thigh follows the arm (603 did); the colon stays when the mouth opens; the skin keeps its arm bent when a leg moves; two links with the same joints in another order give the same pose; drags from the front and the side; the chooser follows a drag.
-- Fourteen rows differ from the one textbook of today they were compared with, and are marked as that; a test lists them by name.
+- Twenty rows differ from a textbook of today and are marked as that, six of them from StatPearls; a test lists them by name.
 - Not fixed, on the roadmap as the second part: muscles between trunk and limb stretched across the gap; a muscle marked whole where the book means some fibres; marks for one joint at a time; the panel on a narrow window.
 - Not verified: a touch screen; a weak machine; anatomical correctness beyond the comparison; the review's lesser points listed as open in its file.
 

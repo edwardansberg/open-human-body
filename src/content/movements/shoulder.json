@@ -16,16 +16,30 @@
         "limitSource": "set by eye at a right angle, as for raising the arm sideways, where Gray 1918, p. 320 has: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which does not move here; the CDC gives 168.8 degrees with the shoulder blade",
         "roles": [
           {
-            "name": "pectoralis major",
+            "name": "pectoralis major, clavicular part",
             "parts": [
-              "clavicular part of pectoralis major",
-              "sternocostal part of pectoralis major",
-              "abdominal part of pectoralis major"
+              "clavicular part of pectoralis major"
             ],
             "role": "works",
             "share": "main",
             "does": "the large muscle of the chest",
             "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii"
+          },
+          {
+            "name": "pectoralis major, sternocostal and abdominal parts",
+            "parts": [
+              "sternocostal part of pectoralis major",
+              "abdominal part of pectoralis major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the larger, lower part of the chest muscle, from the breastbone, the ribs and the sheath of the belly muscles",
+            "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that only the part from the collarbone raises the arm forwards; the part from the breastbone and the ribs brings the raised arm back down. Gray names the whole muscle.",
+              "source": "StatPearls, \"Anatomy, Thorax, Pectoralis Major Major\", Structure and Function"
+            }
           },
           {
             "name": "deltoid, front fibres",

@@ -10,13 +10,14 @@ Allowed by the owner session on 2026-12-02 as a second textbook of today: to com
 - Plantar flexion, "Tibialis Posterior Muscle", NBK539913: gastrocnemius and soleus are the primary plantar flexors; plantaris and tibialis posterior secondary; flexor digitorum longus and flexor hallucis longus flex the toes "with some plantar flexion"; the lateral compartment assists. "Calf Peroneus Longus Muscle", NBK546650, calls plantar flexion and eversion that muscle's primary functions: StatPearls does not agree with itself here.
 - Pronator teres, "Anatomy, Shoulder and Upper Limb, Pronator Teres", NBK580564: a small role in bending the elbow, beside biceps brachii, brachioradialis and brachialis as the primary flexors. Gray speaks of "the muscles arising from the medial condyle" as helpers without naming them.
 
-## Half done: the rows are not changed yet
+## What was changed (2026-12-02)
 
-To do, rows and their tests only, then tell the owner session the commit:
+Rows, their tests and the two sentences that count them; nothing else.
 
-1. Shoulder flexion: keep the clavicular part of pectoralis major as it is; make the sternocostal and abdominal parts a row of their own with `today.differs` (today: extends the flexed arm).
-2. Knee extension: split "cruciate ligaments"; the posterior cruciate ligament gets `today.differs` (today: lax in full extension).
-3. Hip lateral rotation: take the three adductors out of "adductors, pectineus and sartorius" into a row with `today.differs`; say in the handover that the pectineus was not compared.
-4. Ankle plantar flexion: tibialis posterior, the fibulares and the long toe flexors from `main` to rows with `today.differs` or a note; StatPearls contradicts itself on the fibularis longus, so say that.
-5. Elbow flexion: a row for the pronator teres, `assists`, `today.differs`, source "Gray 1918, p. 323: does not name it for this movement; ...".
-6. Update the list of differing rows in `tests/movement.test.ts`, the count of rows without a passage, and "fourteen" in the README; `npm run check`; one commit.
+- Shoulder flexion: the clavicular part of pectoralis major stays as it was; the sternocostal and abdominal parts are a row of their own, marked as differing.
+- Knee extension: "cruciate ligaments" is two rows; the posterior one is marked as differing.
+- Hip lateral rotation: adductor longus, brevis and magnus are a row of their own, marked as differing. The pectineus and the sartorius stay as Gray has them; no article on the pectineus was found, so it was not compared.
+- Ankle plantar flexion: tibialis posterior and the two long toe flexors are marked as differing. The fibulares stay as Gray has them: StatPearls calls them helpers in one article and plantar flexion a primary function of the fibularis longus in another.
+- Elbow flexion: a row for the pronator teres, a helper, marked as differing; Gray does not name it for this movement.
+- A part marked as differing no longer counts as giving way in the opposite movement; that is the app's rule for such rows, not a new one.
+- Twenty rows differ now, fourteen from OpenStax and six from StatPearls. The README and the Help say that more than one textbook of today was read.

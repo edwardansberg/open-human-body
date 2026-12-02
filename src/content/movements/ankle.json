@@ -97,7 +97,12 @@
             "role": "works",
             "share": "main",
             "does": "a deep muscle behind the shin",
-            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus"
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today call the gastrocnemius and the soleus the main muscles of this movement and the tibialis posterior a secondary one; its first work is turning the sole inwards. Gray names it in one row with them.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle\", Structure and Function and Muscles"
+            }
           },
           {
             "name": "fibularis longus and brevis",
@@ -119,7 +124,12 @@
             "role": "works",
             "share": "main",
             "does": "the long muscles that curl the toes; they point the foot as well",
-            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus"
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today call the gastrocnemius and the soleus the main muscles of this movement; the two long flexors bend the toes, \"with some plantar flexion\". Gray names them in one row with the calf muscles.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle\", Structure and Function and Muscles"
+            }
           },
           {
             "name": "tibionavicular ligament",

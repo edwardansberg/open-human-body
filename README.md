@@ -59,7 +59,7 @@ This is an educational model. It is not a medical device.
 
 What this is and is not:
 
-- Which part has which role comes from a textbook: Gray, "Anatomy of the Human Body", 1918, cited row by row. The rows were compared with one textbook of today, OpenStax "Anatomy and Physiology 2e"; fourteen were found to differ, and the app marks those as "1918 and today differ" and says what today's books say.
+- Which part has which role comes from a textbook: Gray, "Anatomy of the Human Body", 1918, cited row by row. The rows were compared with one textbook of today, OpenStax "Anatomy and Physiology 2e", and some of them with a second, StatPearls; twenty were found to differ, and the app marks those as "1918 and today differ" and says what today's books say.
 - How far a joint goes is a typical value, from a study of the United States health agency CDC where it has one; otherwise it is set by eye, and the app says so.
 - The bending is a drawing, not a simulation. Every joint is a pin; nothing bulges or slides; the shoulder blade and the skin of the face stay where they are; a muscle that runs from the trunk to a limb is stretched across the gap where the limb leaves the trunk. The spine, the neck, fingers and toes cannot be moved yet.
 - Nobody with anatomical training has checked the tables or the bending.

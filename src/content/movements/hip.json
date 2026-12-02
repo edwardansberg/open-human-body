@@ -398,18 +398,32 @@
             "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius"
           },
           {
-            "name": "adductors, pectineus and sartorius",
+            "name": "pectineus and sartorius",
             "parts": [
-              "adductor longus",
-              "adductor brevis",
-              "adductor magnus",
               "pectineus",
               "sartorius"
             ],
             "role": "works",
             "share": "main",
-            "does": "the muscles of the inner side of the thigh and the long strap across its front",
+            "does": "a short muscle at the top of the inner thigh, and the long strap that crosses the front of the thigh",
             "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius"
+          },
+          {
+            "name": "adductor longus, brevis and magnus",
+            "parts": [
+              "adductor longus",
+              "adductor brevis",
+              "adductor magnus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscles of the inner thigh that bring the legs together",
+            "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today give the adductors no plain turn outwards: one part of the adductor magnus turns the thigh inwards and another outwards, and adductor longus and brevis are given a slight turn inwards in standing.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Thigh Adductor Magnus Muscle\", Structure and Function and Clinical Significance"
+            }
           },
           {
             "name": "iliofemoral ligament, lateral band",
