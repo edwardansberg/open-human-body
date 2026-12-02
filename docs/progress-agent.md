@@ -1,9 +1,9 @@
 # Active workstream: feat-movement-mode
 
-State revision: review-pending
-Status: Implementing
-Current gate: None before the handover; the owner session's early look is done
-Next action: Agent: read the two sub-agents' reports (the trial of `add-a-movement.md` and the review, both at `413d19d`), fix what they find, look once more in the app, hand over.
+State revision: handover-1
+Status: Ready for user validation
+Current gate: The owner session's acceptance, with its own sample, its try of the mode, and the human's word
+Next action: Owner session: review the handover; decide the one open question (a second textbook of today for the pectoralis major).
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
 Snapshot observation: 2026-12-02, agent, local checkout.
@@ -14,47 +14,47 @@ Movement. The user moves body parts at the joints by hand and sees clearly which
 
 The human, 2026-12-01: "movement should clearly visualize working and disabled muscles and ligaments. users should be able to move manually body parts and see how muscles work. i think movement should be enabled by toggle as another mode, so that the free fly mode remained usable."
 
-Included: a mode "Move" behind a switch, beside the fly mode; shoulder, elbow, forearm, wrist, hip, knee, ankle of both sides and the jaw, 12 pairs of movements; the parts of a limb follow its bones; for each movement the muscles that work, those that give way and the ligaments that tighten or slacken, from a named outside reference; data files and a document from which another agent adds a movement.
+Included: a mode "Move" behind a switch, beside the fly mode; shoulder, elbow, forearm, wrist, hip, knee, ankle of both sides and the jaw, 13 pairs of movements; the parts of a limb follow its bones; for each movement the muscles that work, help or give way and the ligaments that tighten or slacken, from a named outside reference; data files and a document from which another agent adds a movement.
 
 Excluded: spine, neck, shoulder blade, fingers and toes; combined movements such as walking (next goal); forces and loads; injured joints; a release decision.
 
 ## Decisions and authorization
 
-- Request: the owner session's message of 2026-12-01 with the human's words; the plan is a review point, handed over before building. Agreement: [context](/docs/context.md#standing-working-agreement).
-- Owner session, 2026-12-02: the plan at `af315ba` is approved: scope, method, reference, criteria, packages. "Disabled" means the muscles that give way. Gray 1918 for roles and the CDC's study for ranges are acceptable; reading them online is research. Additions: (a) where 1918 and today's teaching differ, say so in the row and the panel and list the rows in the handover; (b) no kind told from another by red against green; (c) the mode says which joints cannot be moved yet; (d) what is left out goes on the roadmap as a second part of movement; (e) one side's joint marks that side only.
-- Decided by the agent, reversible: a point belongs to the limb of the nearest bone; "gives way" is the app's rule, said so; marks follow the direction of the joint's last change; a row where today differs is marked as that; the shoulder stops at a right angle because the shoulder blade does not move (Gray, p. 320); the jaw turns on a pin and its parts are named; a drag turns a ball joint around the axis that points most nearly at the viewer; the audit follows a revision of the parts alone.
+- Request: the owner session's message of 2026-12-01 with the human's words. Agreement: [context](/docs/context.md#standing-working-agreement).
+- Owner session, 2026-12-02: the plan at `af315ba` is approved. "Disabled" means the muscles that give way. Gray 1918 for roles and the CDC's study for ranges; reading them online is research. Additions: (a) where 1918 and today differ, say so in the row and the panel and list the rows in the handover; (b) no kind told from another by red against green; (c) the mode says which joints cannot be moved; (d) what is left out goes on the roadmap as a second part of movement; (e) one side's joint marks that side only.
+- Owner session, 2026-12-02, early look at `77b5d84`: the arm must not take the thigh; look up its four differences; the chooser follows a drag; helpers fainter. Done, see the briefing.
+- Decided by the agent, reversible: a point belongs to the limb of the nearest bone, and a bone has no claim beyond its reach; the turns of one joint have a fixed order; "gives way" is the app's rule, said so; marks follow the joint's last change; the shoulder stops at a right angle (Gray, p. 320); a drag turns the axis that faces the viewer, and a hinge seen from the front bends when pulled up the screen; ranges count from where the model stands (its elbows are bent 14 degrees).
 - Not a source: OpenStax "Anatomy and Physiology 2e" (CC BY-NC-SA 4.0); read to compare only.
+- Open, the owner's to decide: whether a second textbook of today may be read to compare. OpenStax does not split the pectoralis major into heads; the owner's sample and the reviewer both say only the clavicular part flexes the arm.
 
 ## Acceptance criteria and plan
 
-Details, the four answers the owner session asked for, assumptions and risks: [plan](/docs/workstreams/active/feat-movement-mode/plan.md).
+Details: [plan](/docs/workstreams/active/feat-movement-mode/plan.md).
 
 1. A switch turns Move mode on and off; with it on, orbit and fly mode work as before.
-2. Each of the 12 pairs of movements can be made by a slider and by dragging the limb, within a typical range, and undone by "Rest position"; the bones of the limb stay on one another through the whole range.
+2. Each pair of movements can be made by a slider and by dragging the limb, within a typical range, and undone by "Rest position"; the bones of the limb stay on one another through the whole range.
 3. While a joint is moved, the parts are marked by role, everything else is dimmed, a legend in plain words is on screen, and the panel lists the marked parts with a line each.
 4. Every role in the table names the passage of the reference it follows; every range names its source or says "set by eye"; tests fail otherwise.
 5. The app says what is typical, what is measured in this model, and that the bending is a drawing and no simulation.
 6. A sub-agent with no other context adds a movement by following `docs/dev/add-a-movement.md`.
 7. `npm run check` and `npm run smoke` pass on Linux, Windows and macOS; time per frame while moving is measured.
 
-The owner session accepts with its own sample, written before it reads the table, by trying the mode, and by asking the human.
-
-- [x] 1. First slice: switch, elbow and knee, slider, bending, roles with passages, legend (`dc31680`); the three fixes after the early look (`d00ca08`).
-- [x] 2. The other joints and their rows: shoulder, forearm, wrist, hip, ankle, jaw; a chooser for the joint (`cebf7ab`).
-- [x] 3. Dragging the limb, position in the address; sliders and chooser work with the keyboard (`6826cd2`).
-- [ ] 4. Documents (`cf6a881`); joints measurable alone, `npm run data:joints` (`ad650e1`); the sub-agent's trial is running.
-- [ ] 5. Review by a sub-agent on the fixed commit `413d19d`, running; then fixes and handover.
+- [x] 1. First slice and its three fixes (`dc31680`, `d00ca08`).
+- [x] 2. The other joints, a chooser (`cebf7ab`).
+- [x] 3. Dragging, the address, keyboard (`6826cd2`).
+- [x] 4. Documents; `npm run data:joints`; the sub-agent's trial added the wrist's sideways movements from the document alone (`8f94b3a`).
+- [x] 5. Review by a sub-agent at `413d19d`; its findings and what was done: [review](/docs/workstreams/active/feat-movement-mode/review.md). The owner's early look and the review, fixed in `48c763c` to `5db2348`.
 
 ## Evidence and unresolved risks
 
 Details: [verification](/docs/workstreams/active/feat-movement-mode/verification.md).
 
-- Passed, `413d19d`, development machine: `npm run check` (132 tests) and `npm run smoke`. GitHub: passed at `2301a82` (read by the owner session); later commits not read.
-- Verified in the agent's browser: all 12 pairs of movements and the jaw; dragging a limb; a link that restores the joints; nothing left behind at elbow and knee.
-- Owner session's early look at `dc31680`: its three findings are fixed in `d00ca08`.
-- Seven rows differ from today's teaching and are marked as that; a test lists them by name.
-- Not verified: the rotations of hip and shoulder by picture; a touch screen; a weak machine; anatomical correctness.
+- Passed, `5db2348`, development machine: `npm run check` (146 tests) and `npm run smoke`. GitHub, three systems: passed at `5db2348`; the handover commit after it is Pending.
+- Verified in the agent's browser, `5db2348`: with the skin on, no point of the thigh follows the arm (603 did); the colon stays when the mouth opens; the skin keeps its arm bent when a leg moves; two links with the same joints in another order give the same pose; drags from the front and the side; the chooser follows a drag.
+- Fourteen rows differ from the one textbook of today they were compared with, and are marked as that; a test lists them by name.
+- Not fixed, on the roadmap as the second part: muscles between trunk and limb stretched across the gap; a muscle marked whole where the book means some fibres; marks for one joint at a time; the panel on a narrow window.
+- Not verified: a touch screen; a weak machine; anatomical correctness beyond the comparison; the review's lesser points listed as open in its file.
 
 ## Human review and next gate
 
-Next review: the owner session, at the handover.
+Next review: the owner session, now.

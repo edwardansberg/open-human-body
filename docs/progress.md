@@ -1,18 +1,28 @@
-Version 0.3.0 is live, and the first slice of Movement is ready for your early look at commit `dc31680`. The release was checked on the public address and has its receipt, `live-2026-12-02`. The slice has a switch "Move", the elbow and the knee of both sides, and marks the muscles and ligaments by their role while a joint is moved. All checks pass on the development machine; no decision is asked of you.
+Movement is ready for your acceptance review. All fifteen joints move by slider and by dragging, the fault you found is fixed, and the independent review's real faults are fixed too. The checks pass on the development machine and on the three systems at `5db2348`; what the mode still draws poorly is named below and on the roadmap. One question is yours: whether a second textbook of today may be read to compare.
 
-The release:
+Your early look:
 
-- Released: the merged main version, commit `ebe5f59`, after the three checks had passed on it. GitHub cancelled the macOS check once more in its queue; I ran it again and did not release on the cancelled run.
-- Checked on https://edwardansberg.github.io/open-human-body/: the page answers, the model's revision is the released one, the five licence files are served, the layers load, the search finds "femur" and "caecum" ("Caecum: part of ascending colon"), the places "Inside the nose", "Inside the ear" and "Face" open, About shows 0.3.0 and the three sources. All passed.
-- One sentence in the released About text is still untrue: for Z-Anatomy it says that everything it has and BodyParts3D lacks was taken. The README and the audit say what was not taken. It is corrected on the Movement branch and reaches the site with the next release.
+- The arm no longer takes the thigh. A bone now has no claim beyond its reach, about the distance to the skin over it. With the skin on and the left arm raised sideways to 90 degrees, 603 points of the thigh's skin followed before and none does now; the thigh nerve left the arm's list.
+- The joint box follows a drag. Helpers have a mark of their own, "Helps": a duller yellow without glow and a hollow triangle in list and legend.
+- Your four differences, looked up in OpenStax. Tensor fasciae latae in hip flexion and abduction: it agrees with you; two rows added. The deltoid in lateral rotation of the arm: it names the deltoid, in one breath with extension, without saying which fibres; a row added for the hinder fibres, and the row says that this choice is the app's. All three ligaments tight in hip extension: it agrees with you; two rows added. The pectoralis major in shoulder flexion: it does not split the muscle into heads, so by your rule your sample is wrong there against this book. The reviewer says what you say. I added nothing from memory; see the question.
 
-The first slice, for your look. Start a preview from `dc31680` or later (`npm ci`, `npm run dev`), press "Move" in the bar at the top, and drag a slider on the left.
+Rows marked "1918 and today differ", fourteen: elbow extension (extensors of the wrist; extensor digitorum and extensor digiti minimi); forearm supination (extensors of the thumb); wrist abduction (extensors of the thumb); shoulder adduction (subscapularis); shoulder lateral rotation (deltoid, hinder fibres); hip flexion (tensor fasciae latae); hip abduction (tensor fasciae latae; sartorius); hip extension (pubofemoral ligament; ischiofemoral ligament); hip medial rotation (iliacus and psoas major); knee flexion (posterior cruciate ligament); jaw opening (lateral pterygoid). The sartorius is one more than you asked for: the same page says it.
 
-- What you should see: the forearm or the shin turns at the joint, bones stay on one another, and the muscles that cross the joint bend with it. The muscles that make the movement are light yellow, those that give way dark blue, tight ligaments white, slack ones dark grey; everything else that is soft is dimmed. A legend stays on screen. The list on the left names each marked part with one plain line, the passage of Gray 1918 it follows, and by how much its drawn length has changed.
-- Your five additions: (a) two rows differ from today's teaching and are marked light purple as "1918 and today differ", with today's view beside them: the wrist and finger extensors as helpers in straightening the elbow, and the posterior cruciate ligament, which Gray calls relaxed in the bent knee. (b) The kinds differ in brightness and carry a sign each in list and legend; none is told from another by red against green. (c) The panel says which joints are not built yet and which are not planned. (d) is for the handover. (e) A test holds that a joint marks parts of its own side only.
-- What the first test showed: the bending looks clean at both joints, at 90 degrees and near the end of the range. A step of a slider takes about 10 ms for a leg. Gray names the muscles for both joints and the ligaments of the knee; for the elbow it names no single ligament, and the table then has none and says so.
-- Not in this slice: the skin does not move yet, so switch it off while you move; dragging the limb itself; the position in the address of the page; the document for adding a movement.
+The two sub-agents, in full with a verdict for each finding: [review](/docs/workstreams/active/feat-movement-mode/review.md).
 
-Next from me: the other joints, the ankle and the wrist first, the shoulder and the hip last. I start on them when you have looked, because what you see may change how all of them are built; tell me if I should not wait.
+- The trial of the document passed: an agent with the page alone added the wrist's sideways movements, which makes thirteen pairs.
+- The review found faults that I confirmed and fixed. Opening the mouth moved a band of the colon. The skin and some vessels lost one limb's bend when another limb moved. The same slider values gave different poses by which slider was touched first, so a link did not restore a pose. A drag often turned another joint than the one grabbed. The two knees turned around lines 8 degrees apart. The elbows of the model are bent 14 degrees at rest, so the arm could not be straightened; the ranges count from there now.
+- From the front, pulling a forearm or a shin up the screen now bends it, the same on both sides.
 
-Source: [work record](/docs/progress-agent.md), slice-1.
+Not fixed, and said in the help, the README and the roadmap's second part of movement: a muscle that runs from the trunk to a limb is stretched across the gap where the limb leaves the trunk; a muscle is marked whole where the book means some of its fibres; only the joint turned last is marked; on a narrow window the sliders and the body are not seen together.
+
+Not verified: a touch screen; a weak machine; anatomy beyond the comparison with one textbook, whose tables contradict its text in places.
+
+Your decision, one question:
+
+1. Allow a second textbook of today for comparison. I would read StatPearls on the NCBI Bookshelf online, as I read OpenStax: to compare, never as a source of rows. The pectoralis major and four smaller rows the reviewer named could then be settled.
+2. Leave it. The rows stay as Gray has them, and the review file lists them as open.
+
+I recommend the first: two voices from memory are not a source, and one more book costs nothing.
+
+Source: [work record](/docs/progress-agent.md), handover-1.

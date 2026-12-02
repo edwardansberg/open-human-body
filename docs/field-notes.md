@@ -605,3 +605,28 @@ File: `plan.md`, criterion of the goal; `collaboration.md`.
 Kind: Worked.
 
 The goal has the criterion that a sub-agent with no other context adds a movement from the document. Writing the brief for that sub-agent ("you know nothing else, you cannot download anything") showed two faults before it ran: the document told the reader to run a build that needs 230 MB of downloads and another program, and a rebuild of the joints made the audit stale. Both were fixed in the product, not in the document: the joints got a step of their own that reads the built model, and the audit follows a revision of the parts alone. A criterion of the form "a stranger can do X from the documents" pays for itself at the moment one imagines the stranger.
+
+## 2026-12-02, Movement: the owner's early look, the review, the handover
+
+What happened: the owner session looked at all joints and found one fault and four differences from its own sample. The independent review arrived with fifteen findings. Both were worked through before the handover.
+
+### 67. A reviewer without the builder's eyes
+
+File: `build.md`; `evidence.md`; `collaboration.md`.
+Kind: Worked.
+
+The review found what none of the builder's checks could: a band of the colon that moved with the jaw, a pose that depended on the order of two sliders, skin that lost its bend. It had no browser and worked by simulation; the builder had a browser and had looked at pictures. The rule "another agent's report is not your own check" was applied the other way round as well: each finding was reproduced before it was fixed, and one of the reviewer's proposed fixes (the knee's axis through the sides of the bone's end) made the fault worse as first written. Proposal: none for the text. An example in `collaboration.md` could say that a reviewer's proposed fix is a hypothesis like any other.
+
+### 68. A rule about sources that leaves a likely truth unsaid
+
+File: `evidence.md`; the project's own `docs/dev/add-a-movement.md`.
+Kind: Open question.
+
+The project's rule is to add no statement of today's teaching from memory. The textbook compared with does not say which head of the pectoralis major raises the arm. The owner's sample says it and the reviewer says it, both from what they know. The builder left the row as the 1918 book has it and made the question a decision for the owner: may a second textbook be read? The framework has "Pending" for a check without a result; it has no word for a statement that several agents hold true and no allowed source supports. Proposal: in `evidence.md`, one sentence that agreement among agents is not a source, and that the way out is a decision about sources, not a vote.
+
+### 69. A handover with a long list behind it
+
+File: `checkpoint.md`; `documents.md`.
+Kind: Worked, with friction.
+
+The record has 6,000 bytes, and the review alone had fifteen findings with sub-points. They went into a file in the goal's workspace, with a verdict for each: fixed, answered, open on the roadmap, open and small. The record links to it and the briefing names only what the owner has to know or decide. The friction: the briefing's form asks for the present situation in a paragraph, and the owner had asked for four specific answers and two reports; the answers went below the paragraph as a list. The form allowed it ("a short cover may accompany such material").
