@@ -211,12 +211,96 @@ export function sharesOf(joint: Joint, rest: Float32Array, rigid: boolean, carri
   return any ? shares : 0;
 }
 
+/**
+ * A muscle that runs from the trunk into a limb, as the bending needs it:
+ * how far each point is along the muscle's run, and the two ends of the run.
+ */
+export interface Span {
+  /** For each point: 0 where the muscle still lies on the trunk, 1 at its far end, rising evenly in between. */
+  run: Float32Array;
+  /** The middle of the muscle where it leaves the trunk, at rest. */
+  from: Vec3;
+  /** The middle of its far end, at rest. */
+  to: Vec3;
+}
+
+/**
+ * The run of a part that lies in a limb only in part. `member` says for each
+ * point whether the limb's bones are nearest (1) or others (0). The run is
+ * measured along the line from the middle of the trunk's points to the
+ * middle of the limb's, from the place where the two meet to the far end.
+ * Null if the part does not reach from the one into the other.
+ */
+export function spanOf(rest: Float32Array, member: Shares): Span | null {
+  if (typeof member === 'number') return null;
+  const n = member.length;
+  const trunk = [0, 0, 0, 0];
+  const limb = [0, 0, 0, 0];
+  for (let k = 0; k < n; k++) {
+    const sum = member[k]! >= 0.5 ? limb : trunk;
+    sum[0]! += rest[k * 3]!;
+    sum[1]! += rest[k * 3 + 1]!;
+    sum[2]! += rest[k * 3 + 2]!;
+    sum[3]! += 1;
+  }
+  if (trunk[3]! < 3 || limb[3]! < 3) return null;
+  const direction: Vec3 = [limb[0]! / limb[3]! - trunk[0]! / trunk[3]!, limb[1]! / limb[3]! - trunk[1]! / trunk[3]!, limb[2]! / limb[3]! - trunk[2]! / trunk[3]!];
+  const length = Math.hypot(direction[0], direction[1], direction[2]);
+  if (length < 1e-6) return null;
+  for (let k = 0; k < 3; k++) direction[k]! /= length;
+  // Along the line: where the trunk's points end, where the limb's begin, and the far end.
+  const along = new Float32Array(n);
+  let far = -Infinity;
+  let meetSum = 0;
+  let meetCount = 0;
+  let trunkMost = -Infinity;
+  let limbLeast = Infinity;
+  for (let k = 0; k < n; k++) {
+    const r = rest[k * 3]! * direction[0] + rest[k * 3 + 1]! * direction[1] + rest[k * 3 + 2]! * direction[2];
+    along[k] = r;
+    if (r > far) far = r;
+    const m = member[k]!;
+    if (m > 0.05 && m < 0.95) {
+      meetSum += r;
+      meetCount++;
+    }
+    if (m < 0.5) trunkMost = Math.max(trunkMost, r);
+    else limbLeast = Math.min(limbLeast, r);
+  }
+  const start = meetCount > 0 ? meetSum / meetCount : (Math.min(trunkMost, far) + limbLeast) / 2;
+  if (far - start < 0.01) return null;
+  const run = new Float32Array(n);
+  const from = [0, 0, 0, 0];
+  const to = [0, 0, 0, 0];
+  const slice = Math.min(0.015, (far - start) / 4);
+  for (let k = 0; k < n; k++) {
+    const r = along[k]!;
+    run[k] = Math.min(1, Math.max(0, (r - start) / (far - start)));
+    const end = Math.abs(r - start) <= slice ? from : r >= far - slice ? to : null;
+    if (!end) continue;
+    end[0]! += rest[k * 3]!;
+    end[1]! += rest[k * 3 + 1]!;
+    end[2]! += rest[k * 3 + 2]!;
+    end[3]! += 1;
+  }
+  if (from[3] === 0 || to[3] === 0) return null;
+  return { run, from: [from[0]! / from[3]!, from[1]! / from[3]!, from[2]! / from[3]!], to: [to[0]! / to[3]!, to[1]! / to[3]!, to[2]! / to[3]!] };
+}
+
 /** One joint's turn, as the bending needs it. */
 export interface Turn {
   joint: Joint;
   axis: Vec3;
   angle: number;
   shares: Shares;
+  /**
+   * Set where the part is a muscle between the trunk and this joint's limb:
+   * it is then drawn as a band from where it leaves the trunk to its far end,
+   * and `shares` is not used.
+   */
+  span?: Span;
+  /** For a joint farther down the same limb: the span whose far end this joint carries, and by which share. */
+  carriesEnd?: { span: Span; share: number };
 }
 
 /**
@@ -234,8 +318,41 @@ export function bend(
 ): void {
   out.set(rest);
   if (restNormals && outNormals) outNormals.set(restNormals);
-  for (const { joint, axis, angle, shares } of turns) {
-    if (angle === 0 || shares === 0) continue;
+  // Where the far end of each band is now: the turns move it.
+  const ends = new Map<Span, Float32Array>();
+  const endOf = (span: Span) => {
+    let end = ends.get(span);
+    if (!end) ends.set(span, (end = new Float32Array(span.to)));
+    return end;
+  };
+  const offset = new Float32Array(3);
+  for (const { joint, axis, angle, shares, span, carriesEnd } of turns) {
+    if (angle === 0) continue;
+    const origin = joint.pivot ?? joint.point;
+    if (carriesEnd && carriesEnd.share !== 0) turnInPlace(endOf(carriesEnd.span), 0, origin, axis, angle * carriesEnd.share);
+    if (span) {
+      // A band between two ends: each point keeps its place along the line from the one end to the other, and its place beside the line turns by its share of the angle.
+      const end = endOf(span);
+      const ex = end[0]!;
+      const ey = end[1]!;
+      const ez = end[2]!;
+      turnInPlace(end, 0, origin, axis, angle);
+      const [fx, fy, fz] = span.from;
+      for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
+        const f = span.run[k]!;
+        if (f === 0) continue;
+        offset[0] = out[i]! - (fx + f * (ex - fx));
+        offset[1] = out[i + 1]! - (fy + f * (ey - fy));
+        offset[2] = out[i + 2]! - (fz + f * (ez - fz));
+        turnInPlace(offset, 0, origin, axis, angle * f, true);
+        out[i] = fx + f * (end[0]! - fx) + offset[0]!;
+        out[i + 1] = fy + f * (end[1]! - fy) + offset[1]!;
+        out[i + 2] = fz + f * (end[2]! - fz) + offset[2]!;
+        if (restNormals && outNormals) turnInPlace(outNormals, i, origin, axis, angle * f, true);
+      }
+      continue;
+    }
+    if (shares === 0) continue;
     for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
       const share = typeof shares === 'number' ? shares : shares[k]!;
       if (share === 0) continue;

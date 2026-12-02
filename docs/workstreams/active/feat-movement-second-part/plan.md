@@ -80,11 +80,11 @@ Recommended: the first. A named figure is better than my eye, and the text costs
 
 ## How it is cut
 
-1. The stretched muscles at shoulder and hip, and the muscles under the tongue. Measured before and after. Early look by the owner session.
+1. The stretched muscles at shoulder and hip. Measured before and after. Early look by the owner session. Done on 2026-12-02; the muscles under the tongue, the skin and the fasciae at shoulder and hip moved to slice 5, because they need another rule than the band.
 2. Limbs hang on one another; the shoulder blade, with its table.
 3. The spine: trunk and neck, with their tables; time per frame.
 4. Fingers and toes, the thumb and the big toe, with their tables.
-5. The sole; marks for all moved joints; the conditions; the fibres; the narrow window; the colours.
+5. The sole; marks for all moved joints; the conditions; the fibres; the narrow window; the colours; the muscles under the tongue; skin and fasciae at shoulder and hip.
 6. The document for other agents, with the new kinds of joint; the trial (turning the bent knee) and an independent review by sub-agents; fixes; handover.
 
 After each slice: `npm run check`, a look in the agent's browser, save and upload, the record's next action exact. The usage limit has cut turns before; a slice is built so that a cut leaves the last upload whole.

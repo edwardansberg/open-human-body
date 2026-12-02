@@ -1,9 +1,9 @@
 # Active workstream: feat-movement-second-part
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session's word on the plan, and its choice of where the new ranges come from
-Next action: Owner session: approve or change the plan. Agent: when the host has run the three checks on pull request 7, merge it and release 0.4.0 (ask Git and the host what is done); after the approval, slice 1, measured before and after.
+State revision: slice-1
+Status: Implementing
+Current gate: The owner session's early look at slice 1; it does not hold up slice 2
+Next action: Agent: slice 2, limbs hang on one another and the shoulder blade; one slice a turn. When the host has run the three checks on pull request 7, merge it and release 0.4.0 (ask Git and the host what is done).
 Repository / branch: `open-human-body`, `dev/feat-movement-second-part`
 Implementation base: `dbb45f3` (the closeout of Movement, version 0.4.0)
 Snapshot observation: 2026-12-02, agent, local checkout.
@@ -20,10 +20,10 @@ Excluded: single fingers and toes; the jaw's gliding and its movement sideways; 
 
 ## Decisions and authorization
 
-- Request: the owner session's message of 2026-12-02. Agreement: [context](/docs/context.md#standing-working-agreement). Direct execution is not requested: the plan is a review point.
+- Request: the owner session's message of 2026-12-02. Agreement: [context](/docs/context.md#standing-working-agreement).
+- Owner session, 2026-12-02: the plan at `6abe7fb` is approved. Ranges that the CDC's study lacks come from 38 CFR 4.71 and 4.71a with their plates, read online and cited by plate; set by eye where it has no figure. The early look gets two addresses with the pose and the numbers. Its sample stays out of the tables until the handover. One slice a turn. After the spine the agent may propose a handover in two parts.
 - Owner session, 2026-12-02, on the first part: merge pull request 7 "when the three checks have passed on the commit that you merge"; release the merged commit as version 0.4.0 with its receipt, naming what is known to be poor.
 - The reference stays (owner session, 2026-12-02): Gray 1918 for the rows; OpenStax and StatPearls to compare, in both directions, never a source of rows.
-- Open, the owner session's: ranges that the CDC's study lacks, from 38 CFR 4.71a (a federal regulation of the United States, public domain, read online) or set by eye. Recommended: the regulation.
 - Decided by the agent, reversible: the branch starts from `dbb45f3`, because the host could run no check and the main version does not hold Movement yet; the draft pull request is opened when it does. Turning the bent knee is kept for the trial of the document.
 
 ## Acceptance criteria and plan
@@ -41,20 +41,22 @@ Details: [plan](/docs/workstreams/active/feat-movement-second-part/plan.md).
 9. A sub-agent with `docs/dev/add-a-movement.md` alone adds turning the bent knee.
 10. `npm run check` and `npm run smoke` pass on Linux, Windows and macOS; time per frame while the trunk bends is measured.
 
-- [ ] 1. The stretched muscles at shoulder and hip, the muscles under the tongue. Early look by the owner session.
+- [x] 1. The stretched muscles at shoulder and hip, as bands between two ends. The muscles under the tongue, skin and fasciae moved to 5.
 - [ ] 2. Limbs hang on one another; the shoulder blade.
 - [ ] 3. The spine: trunk and neck.
 - [ ] 4. Fingers and toes, thumb and big toe.
-- [ ] 5. The sole; marks for all moved joints; conditions and fibres; narrow window; colours.
+- [ ] 5. The sole; marks for all moved joints; conditions and fibres; narrow window; colours; muscles under the tongue; skin and fasciae at shoulder and hip.
 - [ ] 6. Document, trial, independent review, fixes, handover.
 
 ## Evidence and unresolved risks
 
+Details: [verification](/docs/workstreams/active/feat-movement-second-part/verification.md).
+
 - Verified, model at `dbb45f3`: the parts needed are there as parts of their own: 24 vertebrae with sacrum and coccyx, 23 discs, shoulder blade and collarbone, 56 bones of fingers and toes, the bones of the foot, the trapezius and the deltoid in three parts each.
-- Read in the code: a point is already turned by a share of the angle, far joints first; a part in several limbs takes the turns of all of them.
-- Risks: a fan of a muscle may pass through the chest; bending the trunk moves most of the body and may be slow; the shoulder blade on pins will not lie exactly on the ribs. Each has its early test in the plan.
-- Nothing is built or measured yet.
+- Risks, each with its early test in the plan: bending the trunk may be slow; the shoulder blade on pins will not lie exactly on the ribs.
+- Slice 1, development machine: `npm run check` passed (151 tests). The longest edge of a muscle between trunk and limb against its rest length: 22.0 times before and 4.5 after with the arm raised sideways; 19.2 and 4.7 with the hip bent. Seen in the agent's browser. The count of muscles whose length runs against their role fell only from 32 to 28 of 282.
+- Not verified: the three systems (the host's checks are out); the right side by measurement; the skin.
 
 ## Human review and next gate
 
-Next review: the owner session, on the plan; then its early look after slice 1.
+Next review: the owner session's early look at slice 1.

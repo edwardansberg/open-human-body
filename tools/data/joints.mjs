@@ -41,6 +41,8 @@ export const JOINT_SPECS = [
     bone: 'humerus',
     next: 'elbow',
     zone: 0.05,
+    // It runs from the ribs to the shoulder blade and passes close under the arm without holding on to it.
+    stays: ['serratus anterior'],
     measured: 'the middle of a sphere fitted to the upper end of the humerus where it faces the trunk; axes across the body, front to back, and down to the elbow',
   },
   {
@@ -460,7 +462,7 @@ export function measureJoints(parts) {
             'medial rotation': round(sensed(along, point, add(down, [0, 0, 0.05]), (p) => (p[0] - down[0]) * outwards < 0)),
           },
           carries: [],
-          stays: [],
+          stays: idsOf(spec.stays ?? [], side),
           measured: text,
         };
         measured.set(spec.id, joint);

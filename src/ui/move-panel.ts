@@ -251,7 +251,7 @@ export class MovePanel {
       const expected = row.mark === 'gives way' ? !shortening : shortening;
       return (
         ` In this drawing it is getting ${shortening ? 'shorter' : 'longer'}; it is now ${against}.` +
-        (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it stretches a muscle across the gap where a limb leaves the trunk: its lengths are not those of a body.')
+        (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it draws a muscle between trunk and limb as a straight band that does not wrap around the bones: its lengths are not those of a body.')
       );
     };
     this.activeBox.replaceChildren(

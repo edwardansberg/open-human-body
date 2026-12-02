@@ -1,0 +1,155 @@
+// How far the Move mode pulls a muscle apart where a limb leaves the trunk:
+// the real meshes of the muscles between trunk and limb, bent by the real
+// mover at the limits of the two movements that show it most.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { NodeIO } from '@gltf-transform/core';
+import { EXTMeshoptCompression, KHRMeshQuantization } from '@gltf-transform/extensions';
+import { MeshoptDecoder } from 'meshoptimizer';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { Catalog } from '../src/model/catalog';
+import type { JointsFile } from '../src/model/movement';
+import type { ModelIndex } from '../src/model/types';
+import type { BodyModel, PoseBuffers } from '../src/viewer/body-model';
+import { Mover } from '../src/viewer/mover';
+
+const dataDir = join(__dirname, '..', 'public', 'data');
+const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as ModelIndex;
+const joints = JSON.parse(readFileSync(join(dataDir, 'joints.json'), 'utf8')) as JointsFile;
+const catalog = new Catalog(index);
+
+interface Mesh {
+  buffers: PoseBuffers;
+  /** Three point numbers for each triangle. */
+  triangles: Uint32Array;
+}
+
+/** The muscles that lie in a limb only in part: they run between trunk and limb. */
+function spanning(chain: string): number[] {
+  return joints.chains[chain]!.mixed.map((id) => index.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0 && index.parts[i]!.group === 'muscle');
+}
+
+const meshes = new Map<number, Mesh>();
+
+beforeAll(async () => {
+  await MeshoptDecoder.ready;
+  const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
+  const wanted = new Map([...spanning('left-arm'), ...spanning('left-leg')].map((i) => [index.parts[i]!.id, i]));
+  const layer = index.layers.find((l) => l.id === 'muscles')!;
+  for (const file of layer.files) {
+    const doc = await io.readBinary(new Uint8Array(readFileSync(join(dataDir, file.file))));
+    for (const node of doc.getRoot().listNodes()) {
+      const partIndex = wanted.get(node.getName());
+      const primitive = node.getMesh()?.listPrimitives()[0];
+      if (partIndex === undefined || !primitive) continue;
+      const m = node.getWorldMatrix();
+      const local = primitive.getAttribute('POSITION')!;
+      const rest = new Float32Array(local.getCount() * 3);
+      const p = [0, 0, 0];
+      for (let i = 0; i < local.getCount(); i++) {
+        local.getElement(i, p);
+        rest[i * 3] = m[0]! * p[0]! + m[4]! * p[1]! + m[8]! * p[2]! + m[12]!;
+        rest[i * 3 + 1] = m[1]! * p[0]! + m[5]! * p[1]! + m[9]! * p[2]! + m[13]!;
+        rest[i * 3 + 2] = m[2]! * p[0]! + m[6]! * p[1]! + m[10]! * p[2]! + m[14]!;
+      }
+      meshes.set(partIndex, {
+        buffers: { rest, positions: new Float32Array(rest), restNormals: null, normals: null, changed: () => {} },
+        triangles: new Uint32Array(primitive.getIndices()!.getArray()!),
+      });
+    }
+  }
+});
+
+const model = { poseBuffers: (i: number) => meshes.get(i)?.buffers ?? null, posed: (i: number) => meshes.get(i)?.buffers } as unknown as BodyModel;
+
+/** By how many times the edges of the given parts are longer than at rest: the longest, and the one that only a thousandth exceed. */
+function stretch(parts: readonly number[]): { longest: number; thousandth: number; worst: string } {
+  const all: number[] = [];
+  let longest = 0;
+  let worst = '';
+  for (const partIndex of parts) {
+    const mesh = meshes.get(partIndex);
+    if (!mesh) continue;
+    const { rest, positions } = mesh.buffers;
+    const length = (points: Float32Array, a: number, b: number) => Math.hypot(points[a * 3]! - points[b * 3]!, points[a * 3 + 1]! - points[b * 3 + 1]!, points[a * 3 + 2]! - points[b * 3 + 2]!);
+    for (let t = 0; t < mesh.triangles.length; t += 3) {
+      for (let e = 0; e < 3; e++) {
+        const a = mesh.triangles[t + e]!;
+        const b = mesh.triangles[t + ((e + 1) % 3)]!;
+        const before = length(rest, a, b);
+        if (before < 1e-5) continue;
+        const ratio = length(positions, a, b) / before;
+        all.push(ratio);
+        if (ratio > longest) {
+          longest = ratio;
+          worst = index.parts[partIndex]!.name;
+        }
+      }
+    }
+  }
+  all.sort((x, y) => x - y);
+  return { longest, thousandth: all[Math.floor(all.length * 0.999)] ?? 0, worst };
+}
+
+describe('the muscles between trunk and limb', () => {
+  it('are found in the layer files', () => {
+    expect(spanning('left-arm').length).toBeGreaterThan(10);
+    expect(spanning('left-leg').length).toBeGreaterThan(15);
+    for (const i of [...spanning('left-arm'), ...spanning('left-leg')]) expect(meshes.has(i), index.parts[i]!.name).toBe(true);
+  });
+
+  // Before the muscles were drawn as bands (version 0.4.0) the longest edge was 22.0 times its rest length at the
+  // shoulder and 19.2 at the hip, and one edge in a thousand was beyond 13.5 and 13.9 times. A muscle that is cut
+  // where the limb leaves the trunk shows as a few edges of this kind.
+  it('are not torn when the arm is raised sideways to its limit', () => {
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-shoulder', 'abduction', (90 * Math.PI) / 180);
+    const found = stretch(spanning('left-arm'));
+    expect(found.longest, found.worst).toBeLessThan(6);
+    expect(found.thousandth).toBeLessThan(4.5);
+    // The broad muscle of the back, the worst before: 16.3 times.
+    expect(stretch([index.parts.findIndex((p) => p.name === 'left latissimus dorsi muscle')]).thousandth).toBeLessThan(2.5);
+  });
+
+  it('are not torn when the hip is bent to its limit', () => {
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-hip', 'flexion', (130 * Math.PI) / 180);
+    const found = stretch(spanning('left-leg'));
+    expect(found.longest, found.worst).toBeLessThan(6);
+    expect(found.thousandth).toBeLessThan(4.5);
+    // A muscle of the back of the thigh, the worst before: 18.3 times.
+    expect(stretch([index.parts.findIndex((p) => p.name === 'left semitendinosus')]).thousandth).toBeLessThan(2.5);
+  });
+
+  it('keep the end on the trunk where it is and take the far end with the limb', () => {
+    const hip = joints.joints.find((j) => j.id === 'left-hip')!;
+    const part = index.parts.findIndex((p) => p.name === 'left semitendinosus');
+    const { rest, positions } = meshes.get(part)!.buffers;
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-hip', 'flexion', Math.PI / 2);
+    // The highest point lies at the pelvis and stays; the lowest lies below the knee and turns a right angle around the hip.
+    let top = 0;
+    let bottom = 0;
+    for (let k = 0; k < rest.length / 3; k++) {
+      if (rest[k * 3 + 1]! > rest[top * 3 + 1]!) top = k;
+      if (rest[k * 3 + 1]! < rest[bottom * 3 + 1]!) bottom = k;
+    }
+    const moved = (k: number) => Math.hypot(positions[k * 3]! - rest[k * 3]!, positions[k * 3 + 1]! - rest[k * 3 + 1]!, positions[k * 3 + 2]! - rest[k * 3 + 2]!);
+    expect(moved(top)).toBeLessThan(0.001);
+    const radius = Math.hypot(rest[bottom * 3]! - hip.point[0], rest[bottom * 3 + 1]! - hip.point[1], rest[bottom * 3 + 2]! - hip.point[2]);
+    const now = Math.hypot(positions[bottom * 3]! - hip.point[0], positions[bottom * 3 + 1]! - hip.point[1], positions[bottom * 3 + 2]! - hip.point[2]);
+    expect(Math.abs(now - radius)).toBeLessThan(0.001);
+    expect(moved(bottom)).toBeGreaterThan(radius);
+    // Back at rest every point is where it was.
+    mover.rest();
+    for (let i = 0; i < rest.length; i++) expect(Math.abs(positions[i]! - rest[i]!)).toBeLessThan(1e-6);
+  });
+
+  it('take the knee with them when both joints are bent', () => {
+    const part = index.parts.findIndex((p) => p.name === 'left semitendinosus');
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-knee', 'flexion', Math.PI / 2);
+    mover.setAngle('left-hip', 'flexion', Math.PI / 3);
+    expect(stretch([part]).thousandth).toBeLessThan(3);
+  });
+});

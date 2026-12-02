@@ -2,7 +2,7 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { bend, inOrder, longestDirection, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
+import { bend, inOrder, longestDirection, membership, pathLength, shareAt, sharesOf, spanOf, timesShares, turnInPlace, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Span, type Turn } from '../model/movement';
 import type { Vec3 } from '../model/types';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
@@ -23,6 +23,10 @@ export class Mover {
   private readonly directions = new Map<number, Vec3>();
   /** Shares of a part for a joint, computed once: key "part joint". */
   private readonly shares = new Map<string, Shares>();
+  /** The run of a muscle between the trunk and a limb, computed once: key "part limb"; null if the part has none. */
+  private readonly spans = new Map<string, Span | null>();
+  /** The first joint of each limb, counted from the trunk. */
+  private readonly roots = new Map<string, Joint>();
   /** Limbs whose drawn points are not at rest. */
   private readonly bent = new Set<string>();
 
@@ -34,6 +38,10 @@ export class Mover {
     this.joints = file.joints;
     this.bones = file.bones;
     this.beyond = file.beyond;
+    for (const joint of file.joints) {
+      const root = this.roots.get(joint.chain);
+      if (!root || joint.order < root.order) this.roots.set(joint.chain, joint);
+    }
     for (const [chain, { parts, mixed }] of Object.entries(file.chains)) {
       const indices: number[] = [];
       for (const id of [...parts, ...mixed]) {
@@ -143,11 +151,22 @@ export class Mover {
           member = membership(rest, this.bonesNear(joint.chain), joint.chain, this.beyond);
           this.members.set(memberKey, member);
         }
-        shares = timesShares(shares, member);
+        const span = this.roots.get(joint.chain) === joint ? this.spanFor(index, joint.chain, rest, group, member) : null;
+        // A muscle between trunk and limb follows the limb's first joint by its run, from where it leaves the trunk to its far end.
+        shares = span ? span.run : timesShares(shares, member);
       }
       this.shares.set(key, shares);
     }
     return shares;
+  }
+
+  /** The run of a muscle that lies in a limb only in part; null for any other part. */
+  private spanFor(index: number, chain: string, rest: Float32Array, group: string, member: Shares): Span | null {
+    if (group !== 'muscle') return null;
+    const key = `${index} ${chain}`;
+    let span = this.spans.get(key);
+    if (span === undefined) this.spans.set(key, (span = spanOf(rest, member)));
+    return span;
   }
 
   /** Puts one joint, or every joint, back to rest. */
@@ -277,12 +296,14 @@ export class Mover {
         if (!turns) turnedIn.set(other, (turns = this.turnsOf(other)));
         return turns;
       });
-      const turns: Turn[] = turned.map(({ joint, axis, angle }) => ({
-        joint,
-        axis: joint.axes[axis]!,
-        angle,
-        shares: this.sharesFor(index, joint, buffers.rest, part.group, part.id),
-      }));
+      const turns: Turn[] = turned.map(({ joint, axis, angle }) => {
+        const shares = this.sharesFor(index, joint, buffers.rest, part.group, part.id);
+        const span = this.spans.get(`${index} ${joint.chain}`) ?? undefined;
+        const turn: Turn = { joint, axis: joint.axes[axis]!, angle, shares };
+        if (span && this.roots.get(joint.chain) === joint) turn.span = span;
+        else if (span) turn.carriesEnd = { span, share: shareAt(joint, span.to[0], span.to[1], span.to[2]) };
+        return turn;
+      });
       bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined);
       buffers.changed();
     }

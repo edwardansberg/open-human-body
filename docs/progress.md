@@ -1,21 +1,24 @@
-The plan for the second part of movement is ready for your word; nothing is built. Movement itself is closed out at commit `dbb45f3` with version 0.4.0, but GitHub reports an outage of its checks, so no check has run on it; I merge and release when the three have passed. One choice in the plan is yours: where the new ranges come from.
+Slice 1 of the second part is built: a muscle between trunk and limb is no longer torn. It is drawn as a band from where it leaves the trunk to its far end. `npm run check` passes on this machine (151 tests); the host's checks are still out, so nothing is verified on the three systems, and Movement is still unmerged and unreleased for the same reason. Nothing needs your decision; these are the two addresses for your early look.
 
-The plan, in short ([plan](/docs/workstreams/active/feat-movement-second-part/plan.md)):
+Add each to the address of your preview of the branch `dev/feat-movement-second-part`:
 
-- In, in your order of weight: the stretched muscles at shoulder and hip; the shoulder blade, so that the arm rises above the shoulder; the trunk and the neck; fingers and toes as groups, the thumb, the big toe; the sole; then marks for every moved joint, the narrow window and the smaller points.
-- Three changes carry it. A part that spans a joint takes the turn gradually along its own run. Limbs hang on one another: the arm on the shoulder blade, the arms and the head on the spine. One slider may turn several pins in fixed shares, as bending the trunk needs.
-- What I can do well: the sole, fingers and toes as groups, the trunk and the neck as a smooth bend, the shoulder blade's turn, the marks, the narrow window.
-- Better than now and still a drawing: the muscles between trunk and limb. They will not tear and will run from origin to insertion; they will not wrap around bone, bulge or slide, and at the end of a range a band may pass through a rib.
-- What I would leave, and say in the app: single fingers and toes; the thumb's opposition as it really is; the jaw's gliding and its movement sideways; single joints between vertebrae; the ribs in breathing; half a muscle drawn where the model has it only whole.
-- Six slices. The first is the stretched muscles, measured before and after, with your early look. Turning the bent knee is kept for the trial of the document by a sub-agent.
+- The arm raised sideways to its limit, seen from behind: `#layers=skeleton,muscles&view=0.3,1.35,-1,0.2,1.25,0.07&move=left-shoulder.abduction:90`. From the front: `#layers=skeleton,muscles&view=0.3,1.42,1,0.22,1.33,0.07&move=left-shoulder.abduction:90`.
+- The hip bent to its limit, seen from the side: `#layers=skeleton,muscles&view=1.5,1,0.12,0.1,1,0.12&move=left-hip.flexion:130`.
 
-Verified: the model has the parts needed as parts of their own. Not verified: everything else; the plan names an early test for each assumption.
+The numbers, measured on the real meshes of the 39 muscles between the trunk and the left limbs, as a test (`tests/tear.test.ts`). An edge of a muscle against its length at rest, the longest and the one that only a thousandth exceed:
 
-Your decision, ranges that the CDC's study lacks (spine, shoulder above a right angle, fingers):
+- Arm raised sideways 90 degrees: 22.0 and 13.5 times before; 4.5 and 3.7 after. Latissimus dorsi alone: 16.3 before, 2.0 after.
+- Hip bent 130 degrees: 19.2 and 13.9 times before; 4.7 and 3.5 after. Semitendinosus alone: 18.3 before, 1.8 after.
 
-1. Take them from the United States' schedule for rating disabilities, 38 CFR 4.71a with its plates: a federal regulation, in the public domain, read online and cited by plate. Where it has no figure, the range is set by eye and says so.
-2. Set every new range by eye and say so.
+What you will see: the pectoralis major and the latissimus dorsi run unbroken from the chest and the back to the raised arm. The hamstrings run straight from the pelvis to the knee, some centimetres off the thigh bone: a band does not wrap around a bone. The gluteus maximus still looks like a lump at 130 degrees.
 
-I recommend the first: a named figure is better than my eye, and nothing is downloaded or stored.
+What did not come out as planned:
 
-Source: [work record](/docs/progress-agent.md), plan-1.
+- The count of muscles whose drawn length runs against their role fell only from 32 to 28 of 282 rows. The tear was not the main reason for those; a muscle such as the adductor longus is 41 per cent longer at 130 degrees of hip bending in this drawing either way.
+- The serratus anterior counted as a muscle of the arm, because it passes close under it. It stays on the trunk now.
+- I tried a wider change from trunk to limb first; it only halved the tear. The alternative named in the plan, a band between two ends, is what is built.
+- Moved to slice 5: the muscles under the tongue, and the skin and the fasciae at shoulder and hip. They need another rule than the band.
+
+Next from me: slice 2, limbs that hang on one another and the shoulder blade.
+
+Source: [work record](/docs/progress-agent.md), slice-1.

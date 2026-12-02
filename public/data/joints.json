@@ -195,7 +195,9 @@
     ]
    },
    "carries": [],
-   "stays": [],
+   "stays": [
+    "FMA13399"
+   ],
    "measured": "the middle of a sphere fitted to the upper end of the left humerus where it faces the trunk; axes across the body, front to back, and down to the elbow"
   },
   {
@@ -429,7 +431,9 @@
     ]
    },
    "carries": [],
-   "stays": [],
+   "stays": [
+    "FMA13398"
+   ],
    "measured": "the middle of a sphere fitted to the upper end of the right humerus where it faces the trunk; axes across the body, front to back, and down to the elbow"
   },
   {
