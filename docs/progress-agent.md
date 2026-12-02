@@ -2,7 +2,7 @@
 
 State revision: slice-2
 Status: Implementing
-Current gate: The owner session's early look at the first slice; no decision attached
+Current gate: None before the handover; the owner session's early look is done
 Next action: Agent: package 2. Gray's passages for the six other joints are read and noted in `gray-passages.md` beside the plan; next the joint specs, tables and tests: ankle, wrist, forearm, jaw, hip, shoulder.
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
@@ -39,7 +39,7 @@ Details, the four answers the owner session asked for, assumptions and risks: [p
 
 The owner session accepts with its own sample, written before it reads the table, by trying the mode, and by asking the human.
 
-- [x] 1. First slice: switch, elbow and knee, slider, bending, roles with passages, legend (this commit). The owner session's early look is asked for here.
+- [x] 1. First slice: switch, elbow and knee, slider, bending, roles with passages, legend (`dc31680`); the three fixes after the early look (`d00ca08`).
 - [ ] 2. The other joints and their rows.
 - [ ] 3. Dragging the limb, keyboard, position in the address.
 - [ ] 4. Documents; a sub-agent adds a movement from them.
@@ -47,12 +47,14 @@ The owner session accepts with its own sample, written before it reads the table
 
 ## Evidence and unresolved risks
 
-- Verified, 2026-12-02, first slice, development machine: `npm run check` (123 tests) and `npm run smoke` pass; tests cover the geometry of bending, the joints in their bones, every row resolving to one part a side with its passage, marks on the moved side only. In the agent's browser elbow (90, 140 degrees) and knee (90, 135) bend with the bones staying on one another; a step of the knee slider takes about 10 ms. Gray names the muscles for elbow (p. 323) and knee (p. 347) and the knee's ligaments; for the elbow no single ligament.
+Details: [verification](/docs/workstreams/active/feat-movement-mode/verification.md).
+
+- Passed, `2301a82`: `npm run check` (126 tests) and `npm run smoke` on the development machine; the three checks on GitHub (read by the owner session).
+- Verified in the agent's browser, `d00ca08`: elbow and knee bend with the bones staying on one another; no point of any part, the skin included, stays behind; a step of the knee slider takes about 10 ms.
+- Owner session's early look at `dc31680`, 2026-12-02, no decision attached: bending, direction, kinds and its sample for elbow and knee hold; its three findings are fixed in `d00ca08`.
 - Rows where 1918 and today differ so far: the wrist and finger extensors as helpers in straightening the elbow; the posterior cruciate ligament in the bent knee.
-- Owner session's early look at `dc31680`, 2026-12-02, no decision attached: bending, direction, kinds and its sample hold. Fixed since: a point belongs to the limb of the nearest bone, so two-sided parts and the skin follow; the length line says "getting shorter or longer" and "than at rest"; a ligament is "tightening" or "slackening" until the last eighth of the range; "Go to" finds a moved part; the legend is a strip on a narrow window. Not reproduced: the panel keeping "Bend" after a jump of the slider.
-- Not yet: dragging the limb; the position in the address; `add-a-movement.md`. Data error seen by the owner session: "right flexor pollicis brevis" lies in the left hand.
-- Risk: shoulder and hip, where muscles come from the trunk, may bend poorly. Open postponed problems of the data: [debt register](/docs/techdebt.md).
+- Risk: shoulder and hip, where muscles come from the trunk, may bend poorly. Postponed problems of the data: [debt register](/docs/techdebt.md).
 
 ## Human review and next gate
 
-Next review: the owner session, on this plan.
+Next review: the owner session, at the handover.
