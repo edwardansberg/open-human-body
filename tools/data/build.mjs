@@ -731,6 +731,8 @@ async function main() {
     })),
     sets,
     aliases,
+    // What the audit describes: parts and sets. The joints of the Move mode do not change it.
+    partsRevision: createHash('sha256').update(JSON.stringify([parts.map((p) => [p.id, p.name, p.layer, p.group, p.source, p.min, p.max, p.triangles]), sets])).digest('hex').slice(0, 12),
     reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(

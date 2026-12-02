@@ -17,7 +17,7 @@ npm run data:audit      # writes docs/audit/ and the README's figures from the b
 npm test                # checks the model against its index and against the audit
 ```
 
-The order matters: the plan reads the model that is there and decides what Z-Anatomy adds to it; the audit then describes the model that was built. After any change of the data, run the build and the audit; a test fails when the audit is of another model.
+The order matters: the plan reads the model that is there and decides what Z-Anatomy adds to it; the audit then describes the model that was built. After any change of the parts, run the build and the audit; a test fails when the audit is of other parts. The index carries two hashes: `revision` of everything, which the app puts on the addresses of the files, and `partsRevision` of parts and sets alone, which the audit and the README name. `npm run data:joints` changes the first and not the second.
 
 `data:inventory` and `data:export` need Blender from https://www.blender.org/download/ (checked with 4.5 LTS). Set the environment variable `BLENDER` to its program file, or have `blender` on the PATH. Blender runs without a window and with the scripts inside the Z-Anatomy file disabled.
 

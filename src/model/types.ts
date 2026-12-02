@@ -96,6 +96,8 @@ export interface ModelIndex {
   sets: SetInfo[];
   /** Other names under which the search finds a part or a set. */
   aliases: AliasInfo[];
+  /** A hash of the parts and the sets alone: what the audit in docs/audit describes. `revision` changes with the joints as well. */
+  partsRevision: string;
   /** The file with the joints of the Move mode, beside the index. */
   movement: { file: string; bytes: number; sha256: string };
   /** Measurements the build made of its own result, for tests and for readers. */

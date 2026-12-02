@@ -538,7 +538,8 @@ describe('sets made from collections of Z-Anatomy', () => {
 describe('the audit', () => {
   it('was made from this very model', () => {
     // Regenerate with "npm run data:audit" after every change of the data.
-    expect(audit.modelRevision).toBe(index.revision);
+    // The audit describes the parts and the sets; the joints of the Move mode do not touch it.
+    expect(audit.modelRevision).toBe(index.partsRevision);
   });
 
   it('prints the reason for every structure that was considered for drawing by hand and not drawn', () => {
@@ -552,7 +553,7 @@ describe('the audit', () => {
   it('is what the README reports', () => {
     const readme = readFileSync(join(__dirname, '..', 'README.md'), 'utf8');
     const block = readme.slice(readme.indexOf('<!-- audit:start -->'), readme.indexOf('<!-- audit:end -->'));
-    expect(block).toContain(`revision \`${index.revision}\``);
+    expect(block).toContain(`revision \`${index.partsRevision}\``);
     expect(block).toContain(`${audit.standardList.missing} are missing`);
     expect(block).toContain(index.parts.length.toLocaleString('en'));
   });

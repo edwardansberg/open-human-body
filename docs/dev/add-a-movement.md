@@ -80,7 +80,7 @@ Another reference needs the owner's word, like any new source ([context](../cont
 
 ## Add an axis to a joint, or a joint
 
-A new axis or a new joint changes the data, so the model gets a new revision.
+A new axis or a new joint changes `public/data/joints.json`, so the model gets a new revision.
 
 1. In `tools/data/joints.mjs`, add to `JOINT_SPECS`. The kinds:
    - `hinge`: `above` are the bones whose lower end is measured, `below` the bones that turn; `endShare` is how much of the bone's length counts as its end; `zone` the stretch in metres on both sides of the joint over which a part bends. `axes` names each axis and says which way a positive angle goes: `'forwards'` or `'backwards'` for the limb below the joint, `'toes up'` for the ankle, or `'outwards'` for a second axis from front to back, around which the limb goes sideways away from the body. `carries` are bones that lie at the joint and go with the lower part, like the kneecap.
@@ -88,16 +88,15 @@ A new axis or a new joint changes the data, so the model gets a new revision.
    - `turn`: the forearm, around the line from the upper end of `from` to the lower end of `to`.
    The jaw is measured in a block of its own in the same file, with the list of parts that go with the lower jaw.
    `order` is the joint's place in its limb, counted from the trunk. Give `measured` one sentence on how the point and the axis are found; the app and the file show it.
-2. Measure the joints anew and bring the audit to the new revision:
+2. Measure the joints anew:
    ```
    npm run data:joints
-   npm run data:audit
    ```
-   `data:joints` reads the model that is in `public/data`; it needs no download and no Blender. It prints the joints and how many parts each limb has. `data:audit` needs the list of Z-Anatomy's objects and the list of terms in `.cache/`; in a fresh copy of the repository, run `npm run data:fetch` and `npm run data:inventory` first (the second needs Blender; see [data-pipeline.md](data-pipeline.md)). Without them, the test "the audit was made from this very model" fails and names the reason; say so in your handover instead of editing the audit's files by hand.
+   It reads the model that is in `public/data`, so it needs no download and no Blender. It prints the joints and how many parts each limb has, writes `public/data/joints.json` and gives the model a new revision in `public/data/index.json`. The audit in `docs/audit` is about the parts and stays as it is.
 3. Write the table `src/content/movements/<joint>.json`, with one pair for every axis, and add it to `MOVEMENTS` in `src/content/movements.ts`.
 4. In `tests/movement.test.ts`, add the joint to the test that every joint lies in its bone and to the test that each limb turns the way the movement is named. Run `npm run check`.
 5. Look at it in the app as above, at the end of the range as well: do the bones stay on one another, does anything stay behind, does anything tear?
-6. Commit the scripts, `public/data/`, `docs/audit/` and `README.md` together: the last two carry the model's revision.
+6. Commit the script, the table, the tests and `public/data/joints.json` and `public/data/index.json` together.
 
 ## From a script
 
