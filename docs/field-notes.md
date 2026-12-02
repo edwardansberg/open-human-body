@@ -571,3 +571,37 @@ File: `authority.md`; the project's agreement on licences.
 Kind: Open question.
 
 The obvious reference, an open textbook of today, is under a non-commercial licence and adds terms of its own on some uses. The agreement speaks of data that goes into the product. A reference that only informs a table of facts is not that, yet the same care seemed right. The agent took a public-domain book for the rows and reads the modern one only to compare. The framework has no category for a source that is consulted but not included.
+
+## 2026-12-02, Movement: all joints, dragging, the document
+
+Framework files used: `AGENTS.md` (start steps, twice, after two turns that a usage limit cut), `build.md` and `publish.md` from memory.
+
+What happened: after the owner session's early look, the three things it found were fixed, six more joints were built with their tables, dragging and the address followed, and a document for adding a movement was written and given to a sub-agent to try. A second sub-agent reviewed a fixed commit.
+
+### 63. A turn that is cut off
+
+File: `AGENTS.md`, "Every session"; `checkpoint.md`.
+Kind: Worked, with one gap.
+
+A usage limit ended two turns in the middle of work. Each time the agent had a few steps left to save state: it wrote what it had just read into a file beside the plan, set the record's "Next action" to what was half done, committed and pushed. The next turn started from the record and lost nothing. The framework's start steps carried this. The gap: the framework speaks of a session's end and of compaction, not of a turn that the tool cuts with a minute's warning. One line would do: when the tool announces a cut, save, record what is half done, and stop; do not start the next piece.
+
+### 64. Notes that are not evidence and not a plan
+
+File: `documents.md`; `plan.md`, step 3 (workspace).
+Kind: Open question.
+
+The passages read from the reference were needed for six tables, across a cut turn. They are no result of a check and no part of the plan. They went into the goal's workspace as `gray-passages.md`. The workspace is described as a place for "investigations, evidence or one-off helpers"; reading notes fit "investigations", and it worked. After the close they sit in an archive, while the document for adding a movement points to them. The close playbook says to promote such a file to a maintained home; the agent will have to remember that at the close, and nothing in the record's form reminds it.
+
+### 65. A commit that swept up the reviewers
+
+File: `publish.md`.
+Kind: Slowed down; the agent's own slip.
+
+Two sub-agents worked in their own copies of the repository, which the tool keeps in a folder inside it. "Stage everything" then staged the two copies as entries of the main repository, and the agent pushed that. The next commit took them out and made Git ignore the folder. The playbook says to inspect what is staged before committing; the agent had stopped looking because every commit before was its own files only. A habit worth keeping in the playbook's words: read the list of staged paths, every time, also when it is always the same.
+
+### 66. The trial of a document starts when its brief is written
+
+File: `plan.md`, criterion of the goal; `collaboration.md`.
+Kind: Worked.
+
+The goal has the criterion that a sub-agent with no other context adds a movement from the document. Writing the brief for that sub-agent ("you know nothing else, you cannot download anything") showed two faults before it ran: the document told the reader to run a build that needs 230 MB of downloads and another program, and a rebuild of the joints made the audit stale. Both were fixed in the product, not in the document: the joints got a step of their own that reads the built model, and the audit follows a revision of the parts alone. A criterion of the form "a stranger can do X from the documents" pays for itself at the moment one imagines the stranger.
