@@ -2,7 +2,7 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { bend, longestDirection, membership, pathLength, sharesOf, timesShares, turnInPlace, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
+import { bend, inOrder, longestDirection, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
 import type { Vec3 } from '../model/types';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
@@ -12,7 +12,11 @@ export class Mover {
   private readonly pose: Pose = {};
   /** Part indices of each limb: those that lie in it whole and those that lie in it in part. */
   private readonly chainParts = new Map<string, number[]>();
+  /** The limbs of each part: one for most, four for the skin and for vessels drawn as one part for both hands and feet. */
+  private readonly partChains = new Map<number, string[]>();
   private readonly mixed = new Set<string>();
+  /** How much each point of a mixed part belongs to a limb, computed once: key "part limb". */
+  private readonly members = new Map<string, Shares>();
   private readonly bones: readonly BoneLine[];
   private readonly beyond: number;
   private readonly nearBones = new Map<string, readonly BoneLine[]>();
@@ -36,6 +40,7 @@ export class Mover {
         const found = catalog.find(id);
         if (found?.type !== 'part') continue;
         indices.push(found.index);
+        this.partChains.set(found.index, [...(this.partChains.get(found.index) ?? []), chain]);
         if (mixed.includes(id)) this.mixed.add(`${found.index} ${chain}`);
       }
       this.chainParts.set(chain, indices);
@@ -69,12 +74,40 @@ export class Mover {
     const buffers = this.model.poseBuffers(partIndex);
     if (!buffers) return null;
     const part = this.catalog.parts[partIndex]!;
-    const chains = [...this.chainParts].filter(([, parts]) => parts.includes(partIndex)).map(([chain]) => chain);
+    const chains = this.partChains.get(partIndex) ?? [];
     const candidates = this.joints.filter((joint) => chains.includes(joint.chain) && !joint.span).sort((a, b) => b.order - a.order);
     for (const joint of candidates) {
       const shares = this.sharesFor(partIndex, joint, buffers.rest, part.group, part.id);
       const mean = typeof shares === 'number' ? shares : shares.reduce((sum, v) => sum + v, 0) / shares.length;
       if (mean >= 0.5) return joint;
+    }
+    return null;
+  }
+
+  /**
+   * The joint that the grabbed place hangs on. A bone, a tooth or a cartilage
+   * goes as a whole, so the part decides. Of anything soft the place decides:
+   * the limb whose bone is nearest to it, and in that limb the farthest joint
+   * below which it lies. So a nerve that runs down the whole arm turns the
+   * elbow when it is grabbed at the forearm, and the skin can be grabbed like
+   * anything else. `vertex` is a point of the part near the place, `point`
+   * the place as it is drawn; the rule is about the rest position.
+   */
+  jointAt(partIndex: number, vertex: number | null, point: Vec3): Joint | null {
+    const part = this.catalog.parts[partIndex];
+    const chains = this.partChains.get(partIndex) ?? [];
+    if (!part || chains.length === 0) return null;
+    if (HARD_GROUPS.has(part.group) || chains.includes('jaw')) return this.jointOf(partIndex);
+    const posed = this.model.posed(partIndex);
+    const at: Vec3 = posed && vertex !== null && vertex * 3 + 2 < posed.rest.length ? [posed.rest[vertex * 3]!, posed.rest[vertex * 3 + 1]!, posed.rest[vertex * 3 + 2]!] : point;
+    const one = new Float32Array(at);
+    for (const chain of chains) {
+      if (this.mixed.has(`${partIndex} ${chain}`)) {
+        const inLimb = membership(one, this.bonesNear(chain), chain, this.beyond);
+        if ((typeof inLimb === 'number' ? inLimb : inLimb[0]!) < 0.5) continue;
+      }
+      const candidates = this.joints.filter((joint) => joint.chain === chain && !joint.span).sort((a, b) => b.order - a.order);
+      return candidates.find((joint) => shareAt(joint, at[0], at[1], at[2]) >= 0.5) ?? null;
     }
     return null;
   }
@@ -104,7 +137,13 @@ export class Mover {
       shares = sharesOf(joint, rest, HARD_GROUPS.has(group), joint.carries.includes(id), joint.stays.includes(id));
       // A part that lies in the limb only in part: each point by the bone it is nearest to. A bone does not bend: it goes by its middle alone.
       if (shares !== 0 && !HARD_GROUPS.has(group) && this.mixed.has(`${index} ${joint.chain}`)) {
-        shares = timesShares(shares, membership(rest, this.bonesNear(joint.chain), joint.chain, this.beyond));
+        const memberKey = `${index} ${joint.chain}`;
+        let member = this.members.get(memberKey);
+        if (member === undefined) {
+          member = membership(rest, this.bonesNear(joint.chain), joint.chain, this.beyond);
+          this.members.set(memberKey, member);
+        }
+        shares = timesShares(shares, member);
       }
       this.shares.set(key, shares);
     }
@@ -209,7 +248,10 @@ export class Mover {
     return near;
   }
 
-  /** The joints of a limb that are turned, from the far end towards the trunk. */
+  /**
+   * The joints of a limb that are turned, from the far end towards the
+   * trunk; the turns of one joint in a fixed order, whichever was made first.
+   */
   private turnsOf(chain: string): { joint: Joint; axis: string; angle: number }[] {
     const turns: { joint: Joint; axis: string; angle: number }[] = [];
     for (const joint of this.joints) {
@@ -218,16 +260,23 @@ export class Mover {
         if (angle !== 0) turns.push({ joint, axis, angle });
       }
     }
-    return turns.sort((a, b) => b.joint.order - a.joint.order);
+    return inOrder(turns);
   }
 
   private apply(chain: string): void {
-    const turned = this.turnsOf(chain);
-    if (turned.length === 0 && !this.bent.has(chain)) return;
+    const turnedHere = this.turnsOf(chain);
+    if (turnedHere.length === 0 && !this.bent.has(chain)) return;
+    const turnedIn = new Map<string, { joint: Joint; axis: string; angle: number }[]>([[chain, turnedHere]]);
     for (const index of this.chainParts.get(chain) ?? []) {
       const buffers = this.model.poseBuffers(index);
       if (!buffers) continue;
       const part = this.catalog.parts[index]!;
+      // A part is bent from rest each time, so it needs the turns of every limb it lies in: the skin's arm stays bent when a leg moves.
+      const turned = (this.partChains.get(index) ?? [chain]).flatMap((other) => {
+        let turns = turnedIn.get(other);
+        if (!turns) turnedIn.set(other, (turns = this.turnsOf(other)));
+        return turns;
+      });
       const turns: Turn[] = turned.map(({ joint, axis, angle }) => ({
         joint,
         axis: joint.axes[axis]!,
@@ -237,7 +286,7 @@ export class Mover {
       bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined);
       buffers.changed();
     }
-    if (turned.length > 0) this.bent.add(chain);
+    if (turnedHere.length > 0) this.bent.add(chain);
     else this.bent.delete(chain);
   }
 }

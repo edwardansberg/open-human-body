@@ -480,6 +480,10 @@
     0
    ],
    "zone": 0.025,
+   "fade": [
+    0.0619,
+    0.0969
+   ],
    "axes": {
     "opening": [
      1,
@@ -527,8 +531,7 @@
     "ZA-right-mylohyoid-branch-of-inferior-alveolar-artery",
     "FMA59764",
     "FMA59805",
-    "FMA59804",
-    "FMA15043"
+    "FMA59804"
    ],
    "stays": [],
    "measured": "the line through the two heads of the mandible, each the highest part of the hinder third of the bone on its side"
@@ -612,7 +615,6 @@
     "ZA-left-facial-artery",
     "ZA-left-facial-vein",
     "ZA-left-inferior-alveolar-artery",
-    "ZA-left-jugulodigastric-node",
     "ZA-left-mental-branch-of-inferior-alveolar-artery",
     "ZA-left-mylohyoid-branch-of-inferior-alveolar-artery",
     "ZA-left-transverse-facial-artery",
@@ -621,14 +623,12 @@
     "ZA-right-facial-artery",
     "ZA-right-facial-vein",
     "ZA-right-inferior-alveolar-artery",
-    "ZA-right-jugulodigastric-node",
     "ZA-right-mental-branch-of-inferior-alveolar-artery",
     "ZA-right-mylohyoid-branch-of-inferior-alveolar-artery",
     "ZA-right-transverse-facial-artery",
     "FMA59764",
     "FMA59805",
-    "FMA59804",
-    "FMA15043"
+    "FMA59804"
    ],
    "mixed": []
   },

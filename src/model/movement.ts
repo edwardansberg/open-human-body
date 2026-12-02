@@ -34,6 +34,8 @@ export interface Joint {
   span?: number;
   /** The point that the axes pass through, if it is not `point`: the jaw turns at its heads and bends lower down. */
   pivot?: Vec3;
+  /** Two distances below the joint between which the share falls back to nothing: what hangs below the chin does not follow the jaw. */
+  fade?: [number, number];
   /** Unit axis for each movement the joint has; a positive angle is the movement the axis is named after. */
   axes: Record<string, Vec3>;
   /** Ids of parts that turn with the joint whole, wherever they lie: the kneecap, the radius, the teeth of the lower jaw. */
@@ -71,7 +73,10 @@ export function shareAt(joint: Joint, x: number, y: number, z: number): number {
   const s = (x - joint.point[0]) * joint.along[0] + (y - joint.point[1]) * joint.along[1] + (z - joint.point[2]) * joint.along[2];
   if (joint.span) return Math.min(1, Math.max(0, s / joint.span));
   const t = Math.min(1, Math.max(0, (s + joint.zone) / (2 * joint.zone)));
-  return t * t * (3 - 2 * t);
+  const share = t * t * (3 - 2 * t);
+  if (!joint.fade) return share;
+  const f = Math.min(1, Math.max(0, (joint.fade[1] - s) / (joint.fade[1] - joint.fade[0])));
+  return share * f * f * (3 - 2 * f);
 }
 
 /**
@@ -138,6 +143,26 @@ export function membership(points: Float32Array, bones: readonly BoneLine[], cha
     if (share > 0) allOut = false;
   }
   return allIn ? 1 : allOut ? 0 : out;
+}
+
+/**
+ * The place of a turn among the turns of one joint. All turns go around
+ * the axes as they lie at rest, one after the other, so their order
+ * decides the pose; it is fixed, and the same slider values always give the
+ * same pose. First the turn of the limb around itself, then the movement
+ * sideways, then the others: so the arm that is raised forwards and then
+ * turned inwards turns around its own length, not across the body.
+ */
+export function turnRank(joint: Joint, axis: string): number {
+  const direction = joint.axes[axis];
+  if (!direction) return 3;
+  const around = Math.abs(direction[0] * joint.along[0] + direction[1] * joint.along[1] + direction[2] * joint.along[2]);
+  return around > 0.7 ? 0 : axis === 'abduction' ? 1 : 2;
+}
+
+/** Turns in the order in which they are made: the far joints first, and within a joint by `turnRank`. */
+export function inOrder<T extends { joint: Joint; axis: string }>(turns: T[]): T[] {
+  return turns.sort((a, b) => b.joint.order - a.joint.order || turnRank(a.joint, a.axis) - turnRank(b.joint, b.axis) || (a.axis < b.axis ? -1 : a.axis > b.axis ? 1 : 0));
 }
 
 /** Two sets of shares for the same points, multiplied. */

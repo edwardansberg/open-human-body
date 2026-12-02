@@ -296,6 +296,7 @@ export class App {
     const movements = this.movementsOf(jointId);
     const pair = movements?.pairs.find((p) => p.axis === axis);
     if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
+    if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
     const held = Math.min(pair.forth.limit, Math.max(-pair.back.limit, degrees));
     const key = `${jointId} ${axis}`;
     const before = this.jointDegrees.get(key) ?? 0;
@@ -330,7 +331,7 @@ export class App {
     const mover = this.mover;
     if (!this.moveOn || !mover) return null;
     const hit = this.viewer.pick(clientX, clientY);
-    const joint = hit ? mover.jointOf(hit.partIndex) : null;
+    const joint = hit ? mover.jointAt(hit.partIndex, hit.vertex, [hit.point.x, hit.point.y, hit.point.z]) : null;
     const pairs = joint ? (this.movementsOf(joint.id)?.pairs ?? []) : [];
     if (!joint || pairs.length === 0) return null;
     const camera = this.viewer.camera;

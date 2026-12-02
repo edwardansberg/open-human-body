@@ -171,8 +171,8 @@ const counted = (d, reach) => (d > reach ? d + BEYOND * (d - reach) : d);
  * with it whole, what runs from the skull to the mandible bends.
  */
 const JAW = {
-  whole: /^mandible$|^(left|right) lower .*(incisor|canine|premolar|molar)|gingiva of lower jaw|inferior alveolar|\bmental (nerve|artery|vein|branch)|mentalis|depressor labii inferioris|genioglossus|geniohyoid|mylohyoid|anterior belly of digastric|sublingual/,
-  bends: /masseter|temporalis|pterygoid muscle|pterygoid$|platysma|buccinator|depressor anguli oris|orbicularis oris|digastric|sphenomandibular|stylomandibular|temporomandibular|lingual nerve|buccal nerve|facial artery|facial vein/,
+  whole: /^mandible$|^(left|right) lower .*(incisor|canine|premolar|molar)|gingiva of lower jaw|inferior alveolar|\bmental (nerve|artery|vein|branch)|\bmentalis|depressor labii inferioris|genioglossus|geniohyoid|mylohyoid|anterior belly of digastric|sublingual/,
+  bends: /masseter|temporalis|pterygoid muscle|pterygoid$|platysma|buccinator|depressor anguli oris|orbicularis oris|\bdigastric|sphenomandibular|stylomandibular|temporomandibular|lingual nerve|buccal nerve|facial artery|facial vein/,
 };
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
@@ -394,7 +394,6 @@ export function measureJoints(parts) {
       } else if (spec.kind === 'ball') {
         const bone = need(`${side} ${spec.bone}`);
         const end = endOf(bone, lineOf(bone), 'upper', 0.12);
-        const middle = centroid(end.points);
         // The ball faces the trunk: the part of the upper end that lies nearest the middle of the body.
         let inner = Infinity;
         let outer = -Infinity;
@@ -406,7 +405,6 @@ export function measureJoints(parts) {
         for (let i = 0; i < end.points.length; i += 3) {
           if (end.points[i] * outwards <= inner + (outer - inner) * 0.4) facing.push(end.points[i], end.points[i + 1], end.points[i + 2]);
         }
-        void middle;
         const point = sphereMiddle(facing);
         const along = normalize(sub(measured.get(spec.next).point, point));
         const down = add(point, scale(along, 0.2));
@@ -456,6 +454,8 @@ export function measureJoints(parts) {
     };
     const left = head(1);
     const right = head(-1);
+    let lowest = Infinity;
+    for (let i = 1; i < bone.length; i += 3) lowest = Math.min(lowest, bone[i]);
     const point = scale(add(left, right), 0.5);
     let axis = normalize(sub(left, right));
     // Opening carries the chin down.
@@ -472,6 +472,8 @@ export function measureJoints(parts) {
       pivot: round(point),
       along: [0, -1, 0],
       zone: 0.025,
+      // Below the chin nothing follows the jaw: the platysma and the vessels of the face run on down the neck and stay there.
+      fade: [Number((point[1] - 0.025 - lowest + 0.005).toFixed(4)), Number((point[1] - 0.025 - lowest + 0.04).toFixed(4))],
       axes: { opening: round(axis) },
       // What is fixed to the mandible turns with it whole.
       carries: parts.filter((p) => JAW.whole.test(p.name)).map((p) => p.id),

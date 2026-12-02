@@ -325,6 +325,11 @@ export class BodyModel {
    * call turns them into plain numbers once. Null while the part's layer is
    * not loaded.
    */
+  /** The pose buffers of a part if it has been bent before; a part without them is at rest. */
+  posed(index: number): PoseBuffers | undefined {
+    return this.poses.get(index);
+  }
+
   poseBuffers(index: number): PoseBuffers | null {
     const known = this.poses.get(index);
     if (known) return known;
