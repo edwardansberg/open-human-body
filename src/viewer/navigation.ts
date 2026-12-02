@@ -27,6 +27,12 @@ export interface NavigationHost {
   onDoubleTap(clientX: number, clientY: number): void;
   onHover(clientX: number, clientY: number): void;
   onHoverEnd(): void;
+  /**
+   * Asked when a drag with the main button starts. If the host takes the
+   * drag, it returns what to do with every further position of the pointer,
+   * and the camera stays where it is: the Move mode drags a limb this way.
+   */
+  grab?(clientX: number, clientY: number): ((clientX: number, clientY: number) => void) | null;
   /** Called whenever the camera moved or the mode changed. */
   onChange(): void;
 }
@@ -79,6 +85,8 @@ export class Navigation {
   private dragButton = 0;
   private dragStart = { x: 0, y: 0, time: 0 };
   private dragMoved = false;
+  /** Set while the host has taken the drag. */
+  private grabbed: ((clientX: number, clientY: number) => void) | null = null;
   private pinchDistance = 0;
   private lastTap = { x: 0, y: 0, time: 0 };
   private flight: Flight | null = null;
@@ -383,12 +391,14 @@ export class Navigation {
       this.dragButton = event.button;
       this.dragStart = { x: event.clientX, y: event.clientY, time: performance.now() };
       this.dragMoved = false;
+      this.grabbed = event.button === 0 && !event.shiftKey ? (this.host.grab?.(event.clientX, event.clientY) ?? null) : null;
       if (this.mode === 'orbit' && event.button === 0 && !event.shiftKey) {
         const surface = this.host.surfaceAt(event.clientX, event.clientY);
         if (surface) this.pivot.copy(surface);
       }
     } else if (this.pointers.size === 2) {
       this.dragMoved = true;
+      this.grabbed = null;
       this.pinchDistance = this.pointerSpread();
     }
   };
@@ -408,6 +418,10 @@ export class Navigation {
         const total = Math.hypot(event.clientX - this.dragStart.x, event.clientY - this.dragStart.y);
         if (total < TAP_DISTANCE) return;
         this.dragMoved = true;
+      }
+      if (this.grabbed) {
+        this.grabbed(event.clientX, event.clientY);
+        return;
       }
       const panning = this.dragButton === 2 || this.dragButton === 1 || event.shiftKey;
       // Orbit: the body follows the hand. Fly: the view follows the hand, as
@@ -436,6 +450,7 @@ export class Navigation {
 
   private readonly onPointerUp = (event: PointerEvent): void => {
     if (!this.pointers.delete(event.pointerId)) return;
+    if (this.pointers.size === 0) this.grabbed = null;
     if (this.element.hasPointerCapture(event.pointerId)) this.element.releasePointerCapture(event.pointerId);
     // A third finger lifted: measure the pinch anew from the two that stay.
     if (this.pointers.size === 2) this.pinchDistance = this.pointerSpread();

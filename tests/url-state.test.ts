@@ -30,4 +30,16 @@ describe('url state', () => {
     });
     expect(decodeState('#view=1,2,3,4,5,1e9')).toEqual({});
   });
+
+  it('keeps the Move mode and the degrees of the moved joints', () => {
+    const hash = encodeState({ move: { 'left-elbow flexion': 90, 'left-shoulder medial rotation': -30.25, 'jaw opening': 20 } });
+    expect(hash).toBe('move=left-elbow.flexion:90,left-shoulder.medial_rotation:-30.3,jaw.opening:20');
+    expect(decodeState(`#${hash}`)).toEqual({ move: { 'left-elbow flexion': 90, 'left-shoulder medial rotation': -30.3, 'jaw opening': 20 } });
+    // The mode on with every joint at rest.
+    expect(encodeState({ move: {} })).toBe('move=rest');
+    expect(decodeState('#move=rest')).toEqual({ move: {} });
+    expect(encodeState({})).toBe('');
+    // Broken entries are passed over.
+    expect(decodeState('#move=left-elbow.flexion:abc,<x>.y:3,left-knee.flexion:9999,right-knee.flexion:45')).toEqual({ move: { 'right-knee flexion': 45 } });
+  });
 });

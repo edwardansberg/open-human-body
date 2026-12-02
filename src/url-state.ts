@@ -14,6 +14,8 @@ export interface UrlState {
   mode?: NavigationMode;
   /** See-through mode. */
   ghost?: boolean;
+  /** The Move mode is on; degrees of the joints that are not at rest, by "joint axis". */
+  move?: Record<string, number>;
 }
 
 const round = (n: number): string => String(Number(n.toFixed(4)));
@@ -27,6 +29,11 @@ export function encodeState(state: UrlState): string {
   if (state.view) pairs.push(`view=${[...state.view.position, ...state.view.target].map(round).join(',')}`);
   if (state.mode === 'fly') pairs.push('mode=fly');
   if (state.ghost) pairs.push('ghost=1');
+  if (state.move) {
+    // "left-shoulder medial rotation" 30 becomes left-shoulder.medial_rotation:30
+    const joints = Object.entries(state.move).map(([key, degrees]) => `${key.replace(' ', '.').replace(/ /g, '_')}:${Number(degrees.toFixed(1))}`);
+    pairs.push(`move=${joints.length > 0 ? joints.join(',') : 'rest'}`);
+  }
   return pairs.join('&');
 }
 
@@ -56,5 +63,13 @@ export function decodeState(hash: string): UrlState {
   }
   if (params.get('mode') === 'fly') state.mode = 'fly';
   if (params.get('ghost') === '1') state.ghost = true;
+  const move = params.get('move');
+  if (move) {
+    state.move = {};
+    for (const pair of move === 'rest' ? [] : move.split(',')) {
+      const match = /^([a-z]+(?:-[a-z]+)?)\.([a-z_]+):(-?\d+(?:\.\d+)?)$/.exec(pair);
+      if (match && Math.abs(Number(match[3])) <= 360) state.move[`${match[1]} ${match[2]!.replace(/_/g, ' ')}`] = Number(match[3]);
+    }
+  }
   return state;
 }

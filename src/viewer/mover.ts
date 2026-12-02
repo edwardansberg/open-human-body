@@ -2,7 +2,7 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { bend, longestDirection, membership, pathLength, sharesOf, timesShares, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
+import { bend, longestDirection, membership, pathLength, sharesOf, timesShares, turnInPlace, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
 import type { Vec3 } from '../model/types';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
@@ -55,6 +55,58 @@ export class Mover {
     if (!joint || !joint.axes[axis]) throw new Error(`No joint "${jointId}" with the axis "${axis}".`);
     (this.pose[jointId] ??= {})[axis] = angle;
     this.apply(joint.chain);
+  }
+
+  /**
+   * The joint that a part hangs on: the farthest joint of its limb below
+   * which most of the part lies. Grabbing the forearm gives the elbow, the
+   * hand the wrist, the lower jaw the jaw. The forearm's turn has no handle
+   * of its own; it is made with its slider. Null for a part of no limb.
+   */
+  jointOf(partIndex: number): Joint | null {
+    const buffers = this.model.poseBuffers(partIndex);
+    if (!buffers) return null;
+    const part = this.catalog.parts[partIndex]!;
+    const chains = [...this.chainParts].filter(([, parts]) => parts.includes(partIndex)).map(([chain]) => chain);
+    const candidates = this.joints.filter((joint) => chains.includes(joint.chain) && !joint.span).sort((a, b) => b.order - a.order);
+    for (const joint of candidates) {
+      const shares = this.sharesFor(partIndex, joint, buffers.rest, part.group, part.id);
+      const mean = typeof shares === 'number' ? shares : shares.reduce((sum, v) => sum + v, 0) / shares.length;
+      if (mean >= 0.5) return joint;
+    }
+    return null;
+  }
+
+  /**
+   * Where a joint's point and one of its axes are now: the joints nearer
+   * the trunk carry the farther ones with them.
+   */
+  placeOf(joint: Joint, axis: string): { point: Vec3; axis: Vec3 } {
+    const origin = joint.pivot ?? joint.point;
+    const direction = joint.axes[axis]!;
+    const two = new Float32Array([...origin, origin[0] + direction[0], origin[1] + direction[1], origin[2] + direction[2]]);
+    for (const turn of this.turnsOf(joint.chain)) {
+      if (turn.joint.order >= joint.order) continue;
+      const about = turn.joint.axes[turn.axis]!;
+      turnInPlace(two, 0, turn.joint.pivot ?? turn.joint.point, about, turn.angle);
+      turnInPlace(two, 3, turn.joint.pivot ?? turn.joint.point, about, turn.angle);
+    }
+    return { point: [two[0]!, two[1]!, two[2]!], axis: [two[3]! - two[0]!, two[4]! - two[1]!, two[5]! - two[2]!] };
+  }
+
+  /** The shares of a part for a joint, computed once. */
+  private sharesFor(index: number, joint: Joint, rest: Float32Array, group: string, id: string): Shares {
+    const key = `${index} ${joint.id}`;
+    let shares = this.shares.get(key);
+    if (shares === undefined) {
+      shares = sharesOf(joint, rest, HARD_GROUPS.has(group), joint.carries.includes(id), joint.stays.includes(id));
+      // A part that lies in the limb only in part: each point by the bone it is nearest to. A bone does not bend: it goes by its middle alone.
+      if (shares !== 0 && !HARD_GROUPS.has(group) && this.mixed.has(`${index} ${joint.chain}`)) {
+        shares = timesShares(shares, membership(rest, this.bonesNear(joint.chain), joint.chain));
+      }
+      this.shares.set(key, shares);
+    }
+    return shares;
   }
 
   /** Puts one joint, or every joint, back to rest. */
@@ -174,20 +226,12 @@ export class Mover {
       const buffers = this.model.poseBuffers(index);
       if (!buffers) continue;
       const part = this.catalog.parts[index]!;
-      const turns: Turn[] = turned.map(({ joint, axis, angle }) => {
-        const key = `${index} ${joint.id}`;
-        let shares = this.shares.get(key);
-        if (shares === undefined) {
-          shares = sharesOf(joint, buffers.rest, HARD_GROUPS.has(part.group), joint.carries.includes(part.id), joint.stays.includes(part.id));
-          // A part that lies in the limb only in part: each point by the bone it is nearest to.
-          // A bone does not bend: it goes by its middle alone.
-          if (shares !== 0 && !HARD_GROUPS.has(part.group) && this.mixed.has(`${index} ${chain}`)) {
-            shares = timesShares(shares, membership(buffers.rest, this.bonesNear(chain), chain));
-          }
-          this.shares.set(key, shares);
-        }
-        return { joint, axis: joint.axes[axis]!, angle, shares };
-      });
+      const turns: Turn[] = turned.map(({ joint, axis, angle }) => ({
+        joint,
+        axis: joint.axes[axis]!,
+        angle,
+        shares: this.sharesFor(index, joint, buffers.rest, part.group, part.id),
+      }));
       bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined);
       buffers.changed();
     }

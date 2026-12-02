@@ -692,6 +692,10 @@ dialog form {
   color: var(--muted);
 }
 
+.legend-short {
+  display: none;
+}
+
 /* On a narrow window the legend is one strip along the lower edge, so that it does not cover the body. */
 @media (max-width: 760px) {
   .move-legend {
@@ -711,8 +715,16 @@ dialog form {
   .move-legend ul {
     display: flex;
     flex-wrap: wrap;
-    gap: 0 12px;
+    gap: 0 10px;
     margin: 0;
+  }
+
+  .legend-long {
+    display: none;
+  }
+
+  .legend-short {
+    display: inline;
   }
 }
 

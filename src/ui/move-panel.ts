@@ -101,14 +101,21 @@ export class MovePanel {
         {},
         ...(
           [
-            ['works', 'Works: makes the movement'],
-            ['gives way', 'Gives way: is lengthened'],
-            ['tight', 'Ligament tightens; tight at the end'],
-            ['slack', 'Ligament slackens; slack at the end'],
-            ['differs', '1918 and today differ'],
-          ] as [Mark, string][]
-        ).map(([mark, text]) =>
-          h('li', { title: MARK_LABELS[mark].meaning }, h('span', { class: 'mark-sign', style: `color:${colors[mark].color}` }, MARK_LABELS[mark].sign), ` ${text}`),
+            ['works', 'Works: makes the movement', 'works'],
+            ['gives way', 'Gives way: is lengthened', 'gives way'],
+            ['tight', 'Ligament tightens; tight at the end', 'ligament tight'],
+            ['slack', 'Ligament slackens; slack at the end', 'ligament slack'],
+            ['differs', '1918 and today differ', '1918 and today differ'],
+          ] as [Mark, string, string][]
+        ).map(([mark, text, short]) =>
+          // The short words are for a narrow window, where the legend is one strip.
+          h(
+            'li',
+            { title: MARK_LABELS[mark].meaning },
+            h('span', { class: 'mark-sign', style: `color:${colors[mark].color}` }, MARK_LABELS[mark].sign),
+            h('span', { class: 'legend-long' }, ` ${text}`),
+            h('span', { class: 'legend-short' }, ` ${short}`),
+          ),
         ),
       ),
       h('small', {}, 'Roles: from a textbook. The bending is a drawing, not a simulation.'),
@@ -125,7 +132,7 @@ export class MovePanel {
         ? 'Loading the joints …'
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
-          : 'Move a slider to turn a joint. The camera works as before: drag the view to turn it, switch on fly mode to fly.';
+          : 'Choose a joint and move a slider, or drag an arm, a leg or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
     this.renderSliders(view.sliders);
     this.restButton.hidden = view.status !== 'ready';
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);

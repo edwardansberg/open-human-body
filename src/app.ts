@@ -62,6 +62,7 @@ export class App {
         this.model.setHovered(null);
         this.ui.showHover(null);
       },
+      grab: (x, y) => this.grabLimb(x, y),
       onChange: () => {
         this.viewer.invalidate();
         this.queueUi();
@@ -277,6 +278,7 @@ export class App {
       if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
     }
     this.queueUi();
+    this.queueUrl();
   }
 
   /** The pairs of movements that a joint has, with their limits. */
@@ -314,6 +316,54 @@ export class App {
     this.activeMove = this.jointDegrees.size === 0 ? null : { joint, movements, pair, direction, degrees: held };
     this.applyMarks();
     this.queueUi();
+    this.queueUrl();
+  }
+
+  /**
+   * In the Move mode a drag that starts on a limb turns the joint that the
+   * grabbed part hangs on: the pointer goes around the joint as it is seen
+   * on the screen, and the joint turns with it. A ball joint turns around
+   * the axis that points most nearly at the viewer: seen from the side the
+   * arm goes forwards and back, seen from the front it goes sideways.
+   */
+  private grabLimb(clientX: number, clientY: number): ((x: number, y: number) => void) | null {
+    const mover = this.mover;
+    if (!this.moveOn || !mover) return null;
+    const hit = this.viewer.pick(clientX, clientY);
+    const joint = hit ? mover.jointOf(hit.partIndex) : null;
+    const pairs = joint ? (this.movementsOf(joint.id)?.pairs ?? []) : [];
+    if (!joint || pairs.length === 0) return null;
+    const camera = this.viewer.camera;
+    const rect = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
+    const eye = camera.position;
+    const towardsViewer = (axis: string) => {
+      const place = mover.placeOf(joint, axis);
+      const toEye = [eye.x - place.point[0], eye.y - place.point[1], eye.z - place.point[2]];
+      const length = Math.hypot(...toEye) || 1;
+      return (place.axis[0] * toEye[0]! + place.axis[1] * toEye[1]! + place.axis[2] * toEye[2]!) / length;
+    };
+    // Not the turning of the limb around itself: that has its slider.
+    const candidates = pairs.filter((p) => !/rotation|pronation/.test(p.axis));
+    const pair = (candidates.length > 0 ? candidates : pairs).reduce((best, p) => (Math.abs(towardsViewer(p.axis)) > Math.abs(towardsViewer(best.axis)) ? p : best));
+    const facing = towardsViewer(pair.axis) >= 0 ? 1 : -1;
+    const onScreen = () => {
+      const place = mover.placeOf(joint, pair.axis);
+      const p = camera.position.clone().set(place.point[0], place.point[1], place.point[2]).project(camera);
+      return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+    };
+    let last = Math.atan2(clientY - onScreen().y, clientX - onScreen().x);
+    return (x, y) => {
+      const centre = onScreen();
+      const now = Math.atan2(y - centre.y, x - centre.x);
+      let delta = now - last;
+      if (delta > Math.PI) delta -= 2 * Math.PI;
+      if (delta < -Math.PI) delta += 2 * Math.PI;
+      last = now;
+      // On the screen, y grows downwards: a turn that looks anticlockwise makes the angle smaller.
+      const degrees = (-facing * delta * 180) / Math.PI;
+      const before = this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0;
+      this.setJointAngle(joint.id, pair.axis, Math.round((before + degrees) * 10) / 10);
+    };
   }
 
   /** Puts every joint back to its rest position. */
@@ -324,6 +374,7 @@ export class App {
     this.activeMove = null;
     this.model.setMarks(null);
     this.queueUi();
+    this.queueUrl();
   }
 
   private applyMarks(): void {
@@ -452,6 +503,20 @@ export class App {
     if (state.mode) this.navigation.setMode(state.mode);
     if (state.select) this.selectById(state.select, !state.view, false);
     if (state.ghost) this.model.setGhost(true);
+    if (state.move) {
+      // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
+      const wanted = state.move;
+      void this.setMoveMode(true).then(() => {
+        for (const [key, degrees] of Object.entries(wanted)) {
+          const split = key.indexOf(' ');
+          try {
+            this.setJointAngle(key.slice(0, split), key.slice(split + 1), degrees);
+          } catch {
+            // not a joint of this model
+          }
+        }
+      });
+    }
     this.queueUi();
   }
 
@@ -530,7 +595,7 @@ export class App {
     const failed = states.filter((l) => l.status === 'error');
     if (failed.length > 0) return 'A layer did not load. Check the connection and choose “Try again” in the layer list.';
     if (this.selection) return `Selected: ${displayName(this.catalog.nameOf(this.selection))}`;
-    if (this.moveOn) return 'Move mode: the sliders on the left turn the joints. Drag the view to turn it, as before.';
+    if (this.moveOn) return 'Move mode: drag a limb or use the sliders under "Move". Drag beside the body to turn the view.';
     return this.navigation.mode === 'fly'
       ? 'Fly mode: drag to look around, W A S D Q E to fly, scroll to move.'
       : 'Drag to turn, scroll to move closer, click a part to select it.';
@@ -576,6 +641,7 @@ export class App {
         view: this.getView(),
         mode: this.navigation.mode,
         ghost: this.model.isGhost(),
+        move: this.moveOn ? Object.fromEntries(this.jointDegrees) : undefined,
       });
       history.replaceState(null, '', `#${hash}`);
     }, 500);
