@@ -74,7 +74,7 @@ export const MOVEMENTS: readonly JointMovements[] = [shoulder, elbow, forearm, w
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
   planned: [] as string[],
-  later: ['spine and neck', 'shoulder blade', 'fingers and toes', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
+  later: ['spine and neck', 'shoulder blade and collarbone', 'fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
 };
 
 /**

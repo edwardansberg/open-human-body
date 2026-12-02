@@ -32,6 +32,8 @@ export interface MoveSlider {
   min: number;
   max: number;
   value: number;
+  /** How the joint's point and axes were found on this model. */
+  measured: string;
 }
 
 export interface MoveRow {
@@ -82,6 +84,7 @@ export class MovePanel {
   private jointsKey = '';
   private readonly restButton = byId<HTMLButtonElement>('btn-rest');
   private readonly activeBox = byId('move-active');
+  private readonly announce = byId('move-announce');
   private readonly notYet = byId('move-not-yet');
   private readonly legend = byId('move-legend');
   private slidersKey = '';
@@ -160,6 +163,7 @@ export class MovePanel {
   }
 
   private lastSliders: MoveSlider[] = [];
+  private measuredText: string | undefined;
 
   /** One joint at a time: the chooser lists them all, the sliders are those of the chosen one. */
   private renderSliders(all: MoveSlider[]): void {
@@ -180,6 +184,7 @@ export class MovePanel {
     const key = sliders.map((s) => `${s.jointId} ${s.axis} ${s.min} ${s.max}`).join('|');
     if (key !== this.slidersKey) {
       this.slidersKey = key;
+      this.measuredText = undefined;
       this.inputs.clear();
       this.sliderList.replaceChildren(
         ...sliders.map((slider) => {
@@ -211,6 +216,14 @@ export class MovePanel {
       if (!known) continue;
       if (Number(known.input.value) !== slider.value) known.input.value = String(slider.value);
       known.value.textContent = slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))}°`;
+      // A screen reader hears the movement and not a bare number with a sign.
+      known.input.setAttribute('aria-valuetext', slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))} degrees: ${slider.value > 0 ? slider.forth : slider.back}`);
+    }
+    const measured = sliders[0]?.measured;
+    if (measured !== this.measuredText) {
+      this.measuredText = measured;
+      this.sliderList.querySelector('.move-measured')?.remove();
+      if (measured) this.sliderList.append(h('li', { class: 'move-measured move-note' }, `Where this joint turns is measured on this model: ${measured}.`));
     }
   }
 
@@ -220,6 +233,8 @@ export class MovePanel {
       : '';
     if (key === this.activeKey) return;
     this.activeKey = key;
+    // The list is redrawn at every step; only the name of the movement is said aloud, when it changes.
+    if ((active?.name ?? '') !== this.announce.textContent) this.announce.textContent = active?.name ?? '';
     if (!active) {
       this.activeBox.replaceChildren(h('p', { class: 'move-hint' }, 'At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.'));
       return;
@@ -228,14 +243,15 @@ export class MovePanel {
     // longer as the joint moves this way, and where it stands against rest.
     // Where the drawing runs against the role, the line says why.
     const changeText = (row: MoveRow) => {
-      if (row.change === null || row.trend === null || row.trend === 0) return '';
+      // Under a fifth of a millimetre a step is rounding, not a length.
+      if (row.change === null || row.trend === null || Math.abs(row.trend) < 0.0002) return '';
       const percent = Math.round(row.change * 100);
       const against = percent === 0 ? 'as long as at rest' : `${Math.abs(percent)} % ${percent < 0 ? 'shorter' : 'longer'} than at rest`;
       const shortening = row.trend < 0;
       const expected = row.mark === 'gives way' ? !shortening : shortening;
       return (
         ` In this drawing it is getting ${shortening ? 'shorter' : 'longer'}; it is now ${against}.` +
-        (expected ? '' : ' That runs against its role: the drawing turns every part around one pin and does not show how this muscle really runs past the joint.')
+        (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it stretches a muscle across the gap where a limb leaves the trunk: its lengths are not those of a body.')
       );
     };
     this.activeBox.replaceChildren(

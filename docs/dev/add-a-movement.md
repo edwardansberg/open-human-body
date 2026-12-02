@@ -75,10 +75,10 @@ Another reference needs the owner's word, like any new source ([context](../cont
 
 ## Add a movement to a joint that has its axis
 
-1. Read the passage and write the rows into the joint's table: a new pair, or more rows of an existing movement.
+1. Read the passage and write the rows into the joint's table: more rows of a movement, or the pair of an axis that has none yet. Every axis has exactly one pair, and the test demands it.
 2. `npm test`. Fix what the tests name.
 3. `npm run dev`, switch on "Move", choose the joint, and move the slider through its whole range. Look at the body from two sides. Read the list: every line, every passage, every length.
-4. If you added a row with `today`, add it to the list in the test "lists the rows where the textbook of 1918 and textbooks of today differ", and correct the number of such rows in the README's section "Moving the body". That list goes into every handover.
+4. A row for a muscle or ligament that today's book names and Gray does not is a row like any other, with `today.differs`, and its `source` reads `Gray 1918, p. <page>: does not name it for this movement; ` and then the passage. If you added a row with `today`, add it to the list in the test "lists the rows where the textbook of 1918 and textbooks of today differ", and correct the number of such rows in the README's section "Moving the body". That list goes into every handover.
 
 ## Add an axis to a joint, or a joint
 
@@ -89,6 +89,7 @@ A new axis or a new joint changes `public/data/joints.json`, so the model gets a
    - `ball`: `bone` is the bone with the ball at its upper end, `next` the joint further down the limb. It gets three axes: `flexion`, `abduction`, `medial rotation`.
    - `turn`: the forearm, around the line from the upper end of `from` to the lower end of `to`.
    The jaw is measured in a block of its own in the same file, with the list of parts that go with the lower jaw.
+   A hinge whose widest direction is not its axis can be measured through the outermost points of the bone's end on either side: `throughTheSides`, as at the knee. For a hinge the build also measures how far the joint is bent as the model stands, `bentAtRest`; the app counts the typical ranges, which start at a straight limb, from there.
    `order` is the joint's place in its limb, counted from the trunk. Give `measured` one sentence on how the point and the axis are found; the app and the file show it.
 2. Measure the joints anew:
    ```
@@ -97,8 +98,9 @@ A new axis or a new joint changes `public/data/joints.json`, so the model gets a
    It reads the model that is in `public/data`, so it needs no download and no Blender. It prints the joints and how many parts each limb has, writes `public/data/joints.json` and gives the model a new revision in `public/data/index.json`. The audit in `docs/audit` is about the parts and stays as it is.
 3. Write the table `src/content/movements/<joint>.json`, with one pair for every axis, and add it to `MOVEMENTS` in `src/content/movements.ts`.
 4. In `tests/movement.test.ts`, add a new joint to the test that every joint lies in its bone, and every new axis to the test that each limb turns the way the movement is named: one line that a point below the joint goes the way the name says, on both sides. Run `npm run check`.
-5. Look at it in the app as above, at the end of the range as well: do the bones stay on one another, does anything stay behind, does anything tear?
-6. Commit the script, the table, the tests and `public/data/joints.json` and `public/data/index.json` together.
+5. Look at it in the app as above, at the end of the range as well: do the bones stay on one another, does anything stay behind, does anything tear? Switch the skin on for this. Drag the limb in the view from the front and from the side: a drag turns the axis that points most nearly at the viewer, and never one whose name has "rotation" or "pronation" in it (`grabLimb` in `src/app.ts`); such a turn is made with its slider.
+6. Take the movement out of the list of what cannot be moved, `NOT_YET` in `src/content/movements.ts`, if it stands there, and correct the number of pairs and the names of the joints in the README's section "Moving the body" and in the help text of `index.html`. A joint that belongs to no arm, no leg and not to the jaw needs a new limb in `tools/data/joints.mjs` first (`LIMB_BONES`, the list of chains), which is more than this page covers.
+7. Commit the script, the table, the tests and `public/data/joints.json` and `public/data/index.json` together.
 
 The wrist's sideways movements were added this way, by an agent that had this page and nothing else: the entry `abduction: 'outwards'` in the wrist's `axes`, the second pair in `src/content/movements/wrist.json`, and two lines in the test.
 
@@ -116,4 +118,4 @@ A link keeps the position: `#move=left-elbow.flexion:90,jaw.opening:15`.
 
 ## What the mode cannot do
 
-It has no spine, neck, shoulder blade, fingers or toes; the sole does not turn in or out; the jaw does not glide. The shoulder blade stays when the arm is raised, so the shoulder stops at a right angle. The skin of the face does not follow the jaw. Do not add a movement that needs one of these without saying in `notMarked` what is missing.
+It has no spine, neck, shoulder blade, fingers or toes; the sole does not turn in or out; the jaw does not glide. A muscle that runs from the trunk to a limb is stretched across the gap where the limb leaves the trunk, because each of its points goes with the nearest bone. A muscle is marked whole, also where the book speaks of some of its fibres. Only the joint that was turned last is marked. The shoulder blade stays when the arm is raised, so the shoulder stops at a right angle. The skin of the face does not follow the jaw. Do not add a movement that needs one of these without saying in `notMarked` what is missing.

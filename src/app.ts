@@ -264,14 +264,24 @@ export class App {
     this.moveStatus = this.mover ? 'ready' : 'loading';
     this.queueUi();
     if (!this.mover) {
-      try {
+      // One load, however often the switch is pressed while it runs.
+      this.moverLoading ??= (async () => {
         const response = await fetch(`${this.dataUrl}${this.catalog.index.movement.file}?v=${this.catalog.index.revision}`);
         if (!response.ok) throw new Error(`The server answered ${response.status}.`);
-        this.mover = new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
-        this.moveStatus = 'ready';
+        return new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
+      })();
+      try {
+        this.mover ??= await this.moverLoading;
       } catch (error) {
-        this.moveStatus = 'error';
+        this.moverLoading = null;
         this.moveError = error instanceof Error ? error.message : String(error);
+      }
+      // Switched off while the joints were on their way: stay off.
+      if (!this.moveOn) return;
+      this.moveStatus = this.mover ? 'ready' : 'error';
+      if (!this.mover) {
+        this.queueUi();
+        return;
       }
     }
     for (const layer of ['skeleton', 'muscles']) {
@@ -293,6 +303,7 @@ export class App {
     return movements;
   }
   private readonly fittedMovements = new Map<string, JointMovements>();
+  private moverLoading: Promise<Mover> | null = null;
 
   /**
    * Turns a joint. Degrees count from the rest position: positive is the
@@ -321,11 +332,24 @@ export class App {
       const now = this.mover.lengthNow(index);
       if (earlier !== null && now !== null) this.trend.set(index, now - earlier);
     }
-    // At rest nothing is made and nothing is marked.
-    this.activeMove = this.jointDegrees.size === 0 ? null : { joint, movements, pair, direction, degrees: held };
+    // At rest nothing is made and nothing is marked. A joint that has come back to rest while another is
+    // still turned is not marked either: the marks go to the one that was turned last before it.
+    this.activeMove = held !== 0 ? { joint, movements, pair, direction, degrees: held } : this.lastTurned();
     this.applyMarks();
     this.queueUi();
     this.queueUrl();
+  }
+
+  /** The movement of the joint that was turned last and is still turned, as a link would restore it; null at rest. */
+  private lastTurned(): typeof this.activeMove {
+    const last = [...this.jointDegrees].pop();
+    if (!last) return null;
+    const [key, degrees] = last;
+    const [jointId, ...axis] = key.split(' ');
+    const joint = this.mover?.joint(jointId!);
+    const movements = this.movementsOf(jointId!);
+    const pair = movements?.pairs.find((p) => p.axis === axis.join(' '));
+    return joint && movements && pair ? { joint, movements, pair, direction: degrees > 0 ? 'forth' : 'back', degrees } : null;
   }
 
   /**
@@ -432,6 +456,7 @@ export class App {
         forth: pair.forth.name,
         min: -pair.back.limit,
         max: pair.forth.limit,
+        measured: joint.measured,
         value: this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0,
       })),
     );

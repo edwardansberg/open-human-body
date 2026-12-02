@@ -28,9 +28,11 @@ const HOVER_EMISSIVE = new THREE.Color('#4a4a4a');
 export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'cartilage']);
 
 /**
- * How the Move mode shows the role of a part. The kinds differ in
- * brightness as well as in hue, and none is told from another by red
- * against green: light yellow, dark blue, white, dark grey, light purple.
+ * How the Move mode shows the role of a part. None is told from another
+ * by red against green: light yellow, dark blue, white, dark grey, light
+ * purple. Muscles differ among themselves in brightness as well as in hue,
+ * and so do ligaments; a muscle that gives way and a slack ligament are
+ * equally dark and differ in hue alone.
  * A helper is a duller, darker yellow than a muscle that works, and does
  * not glow.
  */
