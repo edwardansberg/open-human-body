@@ -322,6 +322,12 @@ export function measureJoints(parts) {
         along = normalize(sub(along, scale(axis, dot(along, axis))));
         const axes = {};
         for (const [id, towards] of Object.entries(spec.axes)) {
+          if (towards === 'outwards') {
+            // A second axis of a hinge, from front to back: around it the limb goes sideways, away from the body.
+            const probe = add(point, scale(along, 0.1));
+            axes[id] = round(sensed(normalize(cross(axis, along)), point, probe, (p) => (p[0] - probe[0]) * outwards > 0));
+            continue;
+          }
           if (towards === 'toes up') {
             // A point in front of the joint rises.
             axis = sensed(axis, point, add(point, [0, 0, 0.1]), (p) => p[1] > point[1]);

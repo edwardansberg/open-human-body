@@ -1,6 +1,6 @@
 # Product Roadmap
 
-Status: Confirmed by the owner session, 2026-12-01; goals 5 to 7 proposed by the agent
+Status: Confirmed by the owner session, 2026-12-01; goals 5 to 8 proposed by the agent
 Authority: Direction, not implementation or release authorization. The human described the product and appointed the starting session as the project's owner ([agreement](context.md#standing-working-agreement)). The owner session confirmed goals and order on 2026-12-01. On the same day the human looked at the second pass, chose movement as the next goal and named the animation of the body's processes for the time after it.
 
 ## Current
@@ -9,11 +9,12 @@ Authority: Direction, not implementation or release authorization. The human des
 
 ## Next
 
-The order of 5 to 7 is the agent's proposal; the owner session confirms it with the human when movement is handed over.
+The order of 5 to 8 is the agent's proposal; the owner session confirms it with the human when movement is handed over.
 
-5. Predefined movements: walking and running play on the model and show the active muscles through the cycle. From the human's first request. Exit evidence: both play in the app; an animation is one data file described by a document.
-6. The body's processes, animated: breathing, the work of the heart, metabolism. The human, 2026-12-01: "after movement we can schedule implementation of metabolic, breathing, and heart work processes animation." Exit evidence: each process plays in the app and names the parts that take part.
-7. Agent handbook: an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new movement or animation by following the documents.
+5. Predefined movements: walking and running play on the model and show the active muscles through the cycle. From the human's first request. Exit evidence: both play in the app; an animation is one data file described by a document. They can be built on the joints that goal 4 has; without toes, shoulder blade and spine they will look stiff, and the app has to say so.
+6. Movement, second part: what goal 4 leaves out. The spine and the neck, the shoulder blade (so that the arm rises above the shoulder), fingers and toes, turning the sole in and out, the jaw's gliding and its movement sideways. Exit evidence: each can be moved in the Move mode with its muscles marked from the reference. If walking and running are to look right from the start, this goal goes before goal 5; the agent proposes it after, because the human asked for walking and running first and they show which of these matter most.
+7. The body's processes, animated: breathing, the work of the heart, metabolism. The human, 2026-12-01: "after movement we can schedule implementation of metabolic, breathing, and heart work processes animation." Exit evidence: each process plays in the app and names the parts that take part.
+8. Agent handbook: an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new movement or animation by following the documents.
 
 ## Later
 

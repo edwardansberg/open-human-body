@@ -33,6 +33,7 @@ The build is repeatable: the same input and the same package versions give byte-
 - `tools/data/obj.mjs`: reads the source's mesh files.
 - `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender: with `inspect.py`, which lists every object of the atlas, or with `export.py`, which writes one OBJ file for each object named in `take.json` plus the anchors for the fit. `parts.mjs` names the parts (name, side, id), sorts them into layers and groups, and reads the export; `fit.mjs` moves the parts onto this model's body.
 - `tools/audit/`: the audit. `audit.mjs` compares the model with Z-Anatomy and with the standard list and writes the plan or the documents; `names.mjs` brings the names of both vocabularies to one form; `same-as.json` holds the pairs a person has looked at.
+- `tools/data/joints.mjs`: the joints of the Move mode, measured from the bones, and the parts of each limb; the build writes them to `public/data/joints.json`. See [add-a-movement.md](add-a-movement.md).
 - `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear; `body.mjs` draws the other hand-made parts around parts of this body.
 - `tools/data/build.mjs`: converts the meshes and writes the output.
 

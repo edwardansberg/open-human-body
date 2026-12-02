@@ -39,7 +39,7 @@ Changing only the hash does not reload the page. Call `location.reload()` afterw
 - `app.setMode('orbit' | 'fly')`.
 - `app.getView()`, `app.setView({ position: [x, y, z], target: [x, y, z] })`.
 - `app.goToPlace(id)`: a place from `src/content/places.ts`. `app.resetView()`.
-- `await app.setMoveMode(true | false)`: the Move mode; on, it loads the joints and shows bones and muscles. `app.setJointAngle('left-elbow', 'flexion', 90)`: degrees from the rest position, held within the typical range; a negative number is the opposite movement. `app.restJoints()`. `app.state().move` shows the mode, the degrees of each moved joint and the movement that is marked.
+- `await app.setMoveMode(true | false)`: the Move mode; on, it loads the joints and shows bones and muscles. `app.setJointAngle('left-elbow', 'flexion', 90)`: degrees from the rest position, held within the typical range; a negative number is the opposite movement. `app.restJoints()`. `app.state().move` shows the mode, the degrees of each moved joint and the movement that is marked. Joints are `left-` or `right-` with `shoulder`, `elbow`, `forearm`, `wrist`, `hip`, `knee`, `ankle`, and `jaw`; their axes are in `public/data/joints.json`. More in [add-a-movement.md](add-a-movement.md).
 - `app.boundsOf(id)`: `{ min, max }` in metres for a part or a set, or null.
 - `app.partAt(clientX, clientY)`: the part a click at that screen position would select, or null.
 - `app.state()`: a plain snapshot: layers with status, selection, mode, view, `flying`, counts of hidden and visible parts, frames drawn.

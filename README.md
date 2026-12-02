@@ -1,10 +1,10 @@
 # Open Human Body
 
-An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear.
+An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten.
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
-**Status: early.** The body can be explored, and it has gaps, listed below. Closing them, then moving body parts with muscle activity and animations such as walking, are the next goals; see the [roadmap](docs/roadmap.md).
+**Status: early.** The body can be explored and moved at its large joints, and it has gaps, listed below. Animations such as walking are the next goals; see the [roadmap](docs/roadmap.md).
 
 ## Run it
 
@@ -53,11 +53,23 @@ Nobody with anatomical training has reviewed the hand-made parts, the fit of the
 
 This is an educational model. It is not a medical device.
 
+## Moving the body
+
+"Move" turns shoulder, elbow, forearm, wrist, hip, knee and ankle on both sides and opens the jaw: drag a limb, or choose a joint and use its sliders. While a joint moves, the muscles that make the movement, the muscles that give way and the ligaments that tighten or loosen are marked, and a list names each with the passage it follows.
+
+What this is and is not:
+
+- Which part has which role comes from a textbook: Gray, "Anatomy of the Human Body", 1918, cited row by row. Seven rows differ from what textbooks of today teach; the app marks those as "1918 and today differ" and says what today's books say.
+- How far a joint goes is a typical value, from a study of the United States health agency CDC where it has one; otherwise it is set by eye, and the app says so.
+- The bending is a drawing, not a simulation. Every joint is a pin; nothing bulges or slides; the shoulder blade and the skin of the face stay where they are. The spine, the neck, fingers and toes cannot be moved yet.
+- Nobody with anatomical training has checked the tables or the bending.
+
 ## For developers and AI agents
 
 - `npm run check` runs the type check, the tests and a production build; `npm run smoke` serves that build and fetches every file.
 - [docs/dev/architecture.md](docs/dev/architecture.md): how the app is put together and where to change what.
 - [docs/dev/scripting-api.md](docs/dev/scripting-api.md): drive the running app from the browser console or a script.
+- [docs/dev/add-a-movement.md](docs/dev/add-a-movement.md): add a movement or a joint to the Move mode, from a passage of the reference to the test.
 - [docs/dev/add-a-place.md](docs/dev/add-a-place.md): add an entry to the "Places" list; the smallest complete change, good as a first one.
 - [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md): rebuild the model from the source data.
 - [docs/data-sources.md](docs/data-sources.md): every download and tool with its source, size and licence.

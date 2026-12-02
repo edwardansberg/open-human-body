@@ -11,6 +11,7 @@ What Gray, "Anatomy of the Human Body", 20th edition, 1918 (public domain; full 
 ## Wrist: Syndesmology, Intercarpal Articulations, Movements, p. 330
 
 - "The movement of flexion is performed by the Flexor carpi radialis, the Flexor carpi ulnaris, and the Palmaris longus; extension by the Extensores carpi radiales longus and brevis and the Extensor carpi ulnaris".
+- The same sentence goes on: "adduction (ulnar flexion) by the Flexor carpi ulnaris and the Extensor carpi ulnaris; and abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis." Abduction is "soon limited by the contact of the styloid process of the radius with the greater multangular". These two movements are not in the app.
 - With the fingers flexed, flexion is "aided by the Flexores digitorum sublimis and profundus"; with the fingers extended, extension "is aided by the Extensor digitorum communis".
 - No ligament is named for flexion or extension. Ranges: the CDC's study has no wrist; "set by eye".
 
