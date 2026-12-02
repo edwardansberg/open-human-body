@@ -1,9 +1,9 @@
 # Active workstream: feat-movement-mode
 
-State revision: handover-1
+State revision: handover-1-statpearls
 Status: Ready for user validation
 Current gate: The owner session's acceptance, with its own sample, its try of the mode, and the human's word
-Next action: Owner session: review the handover; decide the one open question (a second textbook of today for the pectoralis major).
+Next action: Agent: change the five rows as `statpearls-notes.md` in the workspace lists (read, not yet changed: cut by a usage limit), then tell the owner session the commit.
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
 Snapshot observation: 2026-12-02, agent, local checkout.
@@ -25,7 +25,7 @@ Excluded: spine, neck, shoulder blade, fingers and toes; combined movements such
 - Owner session, 2026-12-02, early look at `77b5d84`: the arm must not take the thigh; look up its four differences; the chooser follows a drag; helpers fainter. Done, see the briefing.
 - Decided by the agent, reversible: a point belongs to the limb of the nearest bone, and a bone has no claim beyond its reach; the turns of one joint have a fixed order; "gives way" is the app's rule, said so; marks follow the joint's last change; the shoulder stops at a right angle (Gray, p. 320); a drag turns the axis that faces the viewer, and a hinge seen from the front bends when pulled up the screen; ranges count from where the model stands (its elbows are bent 14 degrees).
 - Not a source: OpenStax "Anatomy and Physiology 2e" (CC BY-NC-SA 4.0); read to compare only.
-- Open, the owner's to decide: whether a second textbook of today may be read to compare. OpenStax does not split the pectoralis major into heads; the owner's sample and the reviewer both say only the clavicular part flexes the arm.
+- Owner session, 2026-12-02: the handover at `a01875b` passed its checks; acceptance waits for the human. StatPearls may be read online to compare; change only rows and their tests.
 
 ## Acceptance criteria and plan
 
