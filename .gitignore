@@ -5,3 +5,6 @@ dist/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+
+# Working copies of sub-agents
+.claude/worktrees/
