@@ -647,6 +647,10 @@ dialog form {
   color: #ffc21a;
 }
 
+.mark-helps .mark-sign {
+  color: #c4a048;
+}
+
 .mark-gives-way .mark-sign {
   color: #7f9cff;
 }

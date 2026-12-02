@@ -412,6 +412,7 @@ export class App {
       status: this.moveStatus,
       error: this.moveError,
       sliders,
+      movedJoint: active?.joint.id ?? null,
       active:
         active && made
           ? {

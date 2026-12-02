@@ -134,7 +134,12 @@
             "role": "works",
             "share": "main",
             "does": "muscles of the back of the forearm that straighten the thumb",
-            "source": "Gray 1918, p. 330: abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis"
+            "source": "Gray 1918, p. 330: abduction (radial flexion) by the Abductor pollicis longus, the Extensors of the thumb, and the Extensores carpi radiales longus and brevis and the Flexor carpi radialis",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the two extensors of the thumb for straightening the thumb only. For tilting the hand to the thumb's side they name flexor carpi radialis and the radial extensors of the wrist.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5, table of Figure 11.27"
+            }
           },
           {
             "name": "extensor carpi radialis longus and brevis",

@@ -69,7 +69,7 @@ Another reference needs the owner's word, like any new source ([context](../cont
 - `name` is what a person without training reads on the slider: "Bend the elbow". `term` is the anatomical term.
 - `limit` is how far the movement goes from the rest position, in degrees. The rest position is the anatomical position: standing, arms at the sides, palms forwards. A movement that only leads back to rest has `limit` 0 ("Close the mouth").
 - `parts` are names of the model's parts without their side: "long head of biceps brachii", not "long head of left biceps brachii". Each must be exactly one part on each side. Find names with the search of the app, or without it: `node -e "const i=require('./public/data/index.json');console.log(i.parts.filter(p=>/carpi/.test(p.name)).map(p=>p.name).join('\n'))"`.
-- `role` is `works` for a muscle that makes the movement, `tight` for a ligament that the movement stretches, `slack` for one it loosens. A muscle that works has a `share`: `main`, or `assists` where the book says "assisted by".
+- `role` is `works` for a muscle that makes the movement, `tight` for a ligament that the movement stretches, `slack` for one it loosens. A muscle that works has a `share`: `main`, or `assists` where the book says "assisted by"; the app marks a helper more faintly, as "helps".
 - The muscles that give way are not written down. They are the muscles that work in the opposite movement; the app says that this is its own rule.
 - `does` is one plain line for the list in the panel, lower case, without a full stop.
 

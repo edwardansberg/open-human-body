@@ -364,9 +364,15 @@ describe('the table of movements', () => {
     expect(jaw).toEqual(expect.arrayContaining(['left superficial part of masseter', 'right superficial part of masseter', 'left temporalis muscle', 'right medial pterygoid muscle']));
   });
 
+  /** The marks of one movement by the names of its rows; a row of the movement itself counts before one of its opposite. */
+  const named = (jointName: string, axis: string, direction: 'forth' | 'back', side = 'left') =>
+    Object.fromEntries(
+      marksFor(pairOf(jointName, axis), direction, side, index.parts)
+        .reverse()
+        .map((r) => [r.row.name, r.mark]),
+    );
+
   it('says works for the muscles of the movement and gives way for those of its opposite', () => {
-    const named = (jointName: string, axis: string, direction: 'forth' | 'back', side = 'left') =>
-      Object.fromEntries(marksFor(pairOf(jointName, axis), direction, side, index.parts).map((r) => [r.row.name, r.mark]));
     expect(named('elbow', 'flexion', 'forth')).toMatchObject({ 'biceps brachii': 'works', brachialis: 'works', 'triceps brachii': 'gives way' });
     expect(named('elbow', 'flexion', 'back')).toMatchObject({ 'triceps brachii': 'works', 'biceps brachii': 'gives way' });
     // Where today's teaching differs from the reference, the part is marked as that, not as a fact.
@@ -390,11 +396,32 @@ describe('the table of movements', () => {
       'elbow extension: extensor digitorum and extensor digiti minimi',
       'elbow extension: extensors of the wrist',
       'forearm supination: extensors of the thumb',
+      'hip abduction: sartorius',
+      'hip abduction: tensor fasciae latae',
+      'hip extension: ischiofemoral ligament',
+      'hip extension: pubofemoral ligament',
+      'hip flexion: tensor fasciae latae',
       'hip medial rotation: iliacus and psoas major',
       'jaw opening: lateral pterygoid',
       'knee flexion: posterior cruciate ligament',
       'shoulder adduction: subscapularis',
+      'shoulder lateral rotation: deltoid, hinder fibres',
+      'wrist abduction: extensors of the thumb',
     ]);
+    // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.
+    const added = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => /does not name it for this movement/.test(r.source)))));
+    expect(added.length).toBe(6);
+    for (const row of added) expect(row.today?.differs, row.name).toBe(true);
+    expect(named('hip', 'flexion', 'back')).toMatchObject({ 'iliofemoral ligament': 'tight', 'pubofemoral ligament': 'differs', 'ischiofemoral ligament': 'differs' });
+    expect(named('hip', 'flexion', 'back')['tensor fasciae latae']).toBeUndefined();
+  });
+
+  it('marks a muscle that the textbook names as a helper more faintly than one that works', () => {
+    expect(named('hip', 'flexion', 'back')).toMatchObject({ 'gluteus maximus': 'works', 'hamstring muscles': 'helps', 'adductor magnus': 'helps' });
+    expect(named('jaw', 'opening', 'forth').platysma).toBe('helps');
+    expect(named('shoulder', 'flexion', 'forth')).toMatchObject({ coracobrachialis: 'works', 'biceps brachii': 'helps' });
+    // Giving way is one kind: the app's rule does not tell helpers from the others there.
+    expect(named('hip', 'flexion', 'forth')).toMatchObject({ 'gluteus maximus': 'gives way', 'hamstring muscles': 'gives way' });
   });
 
   it('calls a ligament tight or slack only near the end of the movement, and tightening or slackening before', () => {

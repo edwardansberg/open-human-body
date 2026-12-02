@@ -31,9 +31,12 @@ export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'carti
  * How the Move mode shows the role of a part. The kinds differ in
  * brightness as well as in hue, and none is told from another by red
  * against green: light yellow, dark blue, white, dark grey, light purple.
+ * A helper is a duller, darker yellow than a muscle that works, and does
+ * not glow.
  */
 export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
   works: { color: '#ffc21a', glow: 0.45 },
+  helps: { color: '#a8873a', glow: 0 },
   'gives way': { color: '#2440a8', glow: 0 },
   tight: { color: '#ffffff', glow: 0.7 },
   tightens: { color: '#d3d7de', glow: 0.15 },

@@ -287,6 +287,21 @@
             "share": "main",
             "does": "a small muscle below the infraspinatus",
             "source": "Gray 1918, p. 319: it is rotated outward by the Infraspinatus and Teres minor"
+          },
+          {
+            "name": "deltoid, hinder fibres",
+            "parts": [
+              "spinal part of deltoid"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the part of the shoulder cap that comes from the spine of the shoulder blade",
+            "source": "Gray 1918, p. 319: does not name it for this movement; it is rotated outward by the Infraspinatus and Teres minor",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the deltoid also for turning the arm outwards, in one breath with moving it back, and do not say which fibres. Marked here are the hinder fibres, which Gray names for moving the arm back; that choice is this app's.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5"
+            }
           }
         ],
         "notMarked": [

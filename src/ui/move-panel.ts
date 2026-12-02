@@ -10,6 +10,7 @@ import { byId, h } from './dom';
 /** The kinds of marked parts, as the legend and the list name them. A sign as well as a colour tells them apart. */
 export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: string }> = {
   works: { sign: '▲', label: 'Works', meaning: 'a muscle that makes this movement: it shortens and pulls' },
+  helps: { sign: '△', label: 'Helps', meaning: 'a muscle that the textbook names as a helper in this movement' },
   'gives way': { sign: '▽', label: 'Gives way', meaning: 'a muscle that makes the opposite movement: it is lengthened' },
   tight: { sign: '●', label: 'Ligament tight', meaning: 'a ligament that is stretched at the end of this movement' },
   tightens: { sign: '●', label: 'Ligament tightening', meaning: 'a ligament that this movement stretches; it is tight at the end' },
@@ -53,6 +54,8 @@ export interface MoveView {
   status: 'off' | 'loading' | 'ready' | 'error';
   error: string;
   sliders: MoveSlider[];
+  /** The joint that was moved last, by slider or by a drag in the view; null at rest. */
+  movedJoint: string | null;
   /** The movement that is being made, with its marked parts; null at rest. */
   active: { name: string; term: string; rows: MoveRow[]; notMarked: string[]; rolesSource: string; rangeSource: string } | null;
   /** Joints the mode does not have yet. */
@@ -74,6 +77,8 @@ export class MovePanel {
   private readonly jointSelect = byId<HTMLSelectElement>('move-joint');
   /** The joint whose sliders are shown. */
   private chosen = '';
+  /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
+  private movedKey = '';
   private jointsKey = '';
   private readonly restButton = byId<HTMLButtonElement>('btn-rest');
   private readonly activeBox = byId('move-active');
@@ -102,6 +107,7 @@ export class MovePanel {
         ...(
           [
             ['works', 'Works: makes the movement', 'works'],
+            ['helps', 'Helps: named as a helper', 'helps'],
             ['gives way', 'Gives way: is lengthened', 'gives way'],
             ['tight', 'Ligament tightens; tight at the end', 'ligament tight'],
             ['slack', 'Ligament slackens; slack at the end', 'ligament slack'],
@@ -133,6 +139,16 @@ export class MovePanel {
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
           : 'Choose a joint and move a slider, or drag an arm, a leg or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
+    // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
+    const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
+    if (movedKey !== this.movedKey) {
+      this.movedKey = movedKey;
+      if (view.movedJoint && view.movedJoint !== this.chosen) {
+        this.chosen = view.movedJoint;
+        this.jointSelect.value = this.chosen;
+        this.slidersKey = '';
+      }
+    }
     this.renderSliders(view.sliders);
     this.restButton.hidden = view.status !== 'ready';
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);
@@ -216,7 +232,7 @@ export class MovePanel {
       const percent = Math.round(row.change * 100);
       const against = percent === 0 ? 'as long as at rest' : `${Math.abs(percent)} % ${percent < 0 ? 'shorter' : 'longer'} than at rest`;
       const shortening = row.trend < 0;
-      const expected = row.mark === 'works' ? shortening : !shortening;
+      const expected = row.mark === 'gives way' ? !shortening : shortening;
       return (
         ` In this drawing it is getting ${shortening ? 'shorter' : 'longer'}; it is now ${against}.` +
         (expected ? '' : ' That runs against its role: the drawing turns every part around one pin and does not show how this muscle really runs past the joint.')
@@ -244,8 +260,8 @@ export class MovePanel {
               h('span', { class: 'mark-sign' }, MARK_LABELS[row.mark].sign),
               ` ${displayName(row.name)}`,
             ),
-            h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' ? ', as a helper' : ''}`),
-            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'gives way' ? changeText(row) : ''}`),
+            h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' && row.mark !== 'helps' ? ', as a helper' : ''}`),
+            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way' ? changeText(row) : ''}`),
             row.today ? h('p', { class: 'move-today' }, row.today) : '',
             h('small', {}, row.source),
           ),

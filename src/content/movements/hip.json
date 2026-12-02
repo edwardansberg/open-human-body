@@ -68,6 +68,21 @@
             "share": "assists",
             "does": "the front fibres of the two muscles on the side of the hip",
             "source": "Gray 1918, p. 339: the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus"
+          },
+          {
+            "name": "tensor fasciae latae",
+            "parts": [
+              "tensor fasciae latae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a small muscle at the side of the hip that pulls on the band along the outside of the thigh",
+            "source": "Gray 1918, p. 339: does not name it for this movement; the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the tensor fasciae latae as a helper in lifting the thigh forwards. Gray names it only for turning the thigh inwards.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+            }
           }
         ],
         "notMarked": [
@@ -122,6 +137,34 @@
             "role": "tight",
             "does": "the strong band across the front of the hip; it stops the thigh from going back",
             "source": "Gray 1918, p. 339: extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule"
+          },
+          {
+            "name": "pubofemoral ligament",
+            "parts": [
+              "pubofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the band at the front and below",
+            "source": "Gray 1918, p. 339: does not name it for this movement; extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that all three ligaments of the hip are tightened when the thigh is moved back, as in standing. Gray names the iliofemoral ligament alone for this movement, and this one for moving the thigh sideways.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6"
+            }
+          },
+          {
+            "name": "ischiofemoral ligament",
+            "parts": [
+              "ischiofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the band at the back of the joint",
+            "source": "Gray 1918, p. 339: does not name it for this movement; extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that all three ligaments of the hip are tightened when the thigh is moved back, as in standing. Gray names the iliofemoral ligament alone for this movement, and this one for turning the thigh inwards.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6"
+            }
           }
         ],
         "notMarked": []
@@ -156,6 +199,36 @@
             "share": "assists",
             "does": "the upper part of the large muscle of the buttock",
             "source": "Gray 1918, p. 339: abducted by the Glutaei medius and minimus, and the upper part of the Glutaeus maximus"
+          },
+          {
+            "name": "tensor fasciae latae",
+            "parts": [
+              "tensor fasciae latae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a small muscle at the side of the hip that pulls on the band along the outside of the thigh",
+            "source": "Gray 1918, p. 339: does not name it for this movement; abducted by the Glutaei medius and minimus, and the upper part of the Glutaeus maximus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the tensor fasciae latae as a helper in moving the thigh sideways. Gray names it only for turning the thigh inwards.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+            }
+          },
+          {
+            "name": "sartorius",
+            "parts": [
+              "sartorius"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the long strap that crosses the front of the thigh from the hip to the inside of the knee",
+            "source": "Gray 1918, p. 339: does not name it for this movement; abducted by the Glutaei medius and minimus, and the upper part of the Glutaeus maximus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that the sartorius also moves the thigh sideways. Gray names it for lifting the thigh and for turning it outwards.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+            }
           },
           {
             "name": "iliofemoral ligament, medial band",

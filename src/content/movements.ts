@@ -15,11 +15,12 @@ import wrist from './movements/wrist.json';
 /** What a part does in a movement. */
 export type Role = 'works' | 'gives way' | 'tight' | 'slack';
 /**
- * How a part is shown: its role; for a ligament, on the way "tightens" or
- * "slackens" and only near the end of the movement "tight" or "slack"; or
- * "differs" where today's teaching does not agree with the reference.
+ * How a part is shown: its role; "helps" for a muscle that the reference
+ * names as a helper of the movement; for a ligament, on the way "tightens"
+ * or "slackens" and only near the end of the movement "tight" or "slack";
+ * or "differs" where today's teaching does not agree with the reference.
  */
-export type Mark = Role | 'tightens' | 'slackens' | 'differs';
+export type Mark = Role | 'helps' | 'tightens' | 'slackens' | 'differs';
 
 export interface RoleRow {
   /** The name of the muscle, ligament or group as the list shows it. */
@@ -118,7 +119,8 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
   const rows: MarkedRow[] = [];
   for (const row of made.roles) {
     const onTheWay = row.role === 'tight' ? 'tightens' : row.role === 'slack' ? 'slackens' : row.role;
-    rows.push({ row, mark: row.today?.differs ? 'differs' : nearEnd ? row.role : onTheWay, parts: find(row.parts) });
+    const mark = row.today?.differs ? 'differs' : row.role === 'works' ? (row.share === 'assists' ? 'helps' : 'works') : nearEnd ? row.role : onTheWay;
+    rows.push({ row, mark, parts: find(row.parts) });
   }
   for (const row of opposite.roles) {
     if (row.role !== 'works' || row.today?.differs) continue;
