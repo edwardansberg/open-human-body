@@ -34,6 +34,12 @@ export interface Joint {
   span?: number;
   /** The point that the axes pass through, if it is not `point`: the jaw turns at its heads and bends lower down. */
   pivot?: Vec3;
+  /**
+   * How far the joint is bent around an axis as the model stands, in
+   * degrees: the elbows of this body are a little bent. Typical ranges count
+   * from a straight limb, so the app takes this off them.
+   */
+  bentAtRest?: Record<string, number>;
   /** Two distances below the joint between which the share falls back to nothing: what hangs below the chin does not follow the jaw. */
   fade?: [number, number];
   /** Unit axis for each movement the joint has; a positive angle is the movement the axis is named after. */

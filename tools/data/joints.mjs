@@ -108,7 +108,8 @@ export const JOINT_SPECS = [
     axes: { flexion: 'backwards' },
     // The kneecap is tied to the shin by its ligament and goes with it.
     carries: ['patella'],
-    measured: 'the middle and the widest direction of the lowest 7 % of the femur: the line through its two condyles',
+    throughTheSides: true,
+    measured: 'the middle of the lowest 7 % of the femur, and the line through the outermost tenth of that end on either side: through its two condyles',
   },
   {
     id: 'ankle',
@@ -335,6 +336,27 @@ export function measureJoints(parts) {
         const end = endOf(bone, lineOf(bone), 'lower', spec.endShare);
         let point = centroid(end.points);
         let axis = widestDirection(end.points, point, end.down);
+        if (spec.throughTheSides) {
+          // The widest direction goes by how many points lie where, and the two knees came out 8 degrees apart.
+          // The line through the two sides of the end does not: the middle of the outermost tenth on each side,
+          // outermost across the body.
+          let low = Infinity;
+          let high = -Infinity;
+          const sideways = normalize(sub([1, 0, 0], scale(end.down, end.down[0])));
+          const along = (i) => dot([end.points[i] - point[0], end.points[i + 1] - point[1], end.points[i + 2] - point[2]], sideways);
+          for (let i = 0; i < end.points.length; i += 3) {
+            low = Math.min(low, along(i));
+            high = Math.max(high, along(i));
+          }
+          const sides = [[], []];
+          for (let i = 0; i < end.points.length; i += 3) {
+            const t = along(i);
+            if (t < low + (high - low) * 0.1) sides[0].push(end.points[i], end.points[i + 1], end.points[i + 2]);
+            if (t > high - (high - low) * 0.1) sides[1].push(end.points[i], end.points[i + 1], end.points[i + 2]);
+          }
+          axis = sub(centroid(sides[1]), centroid(sides[0]));
+          axis = normalize(sub(axis, scale(end.down, dot(axis, end.down))));
+        }
         if (spec.between) {
           // The line between the lower ends of two bones: the two malleoli at the ankle.
           const [one, other] = spec.between.map((name) => {
@@ -366,6 +388,22 @@ export function measureJoints(parts) {
           axes[id] = round(axis);
         }
         const joint = { ...common, point: round(point), along: round(along), zone: spec.zone, axes, carries: idsOf(spec.carries, side), stays: [], measured: text };
+        if (!spec.alongTheBoneAbove && !spec.between) {
+          // How far the joint is bent as the model stands: the angle from the line of the bone above to the
+          // line of the bones below, around the axis. The elbows of this model are a little bent, and the
+          // typical ranges count from a straight limb.
+          const lower = joined(spec.below.map((name) => `${side} ${name}`));
+          let down = lineOf(lower).direction;
+          if (dot(down, sub(centroid(lower), point)) < 0) down = scale(down, -1);
+          const bentAtRest = {};
+          for (const [id, axis] of Object.entries(axes)) {
+            const flat = (v) => normalize(sub(v, scale(axis, dot(v, axis))));
+            const from = flat(end.down);
+            const to = flat(down);
+            bentAtRest[id] = Number(((Math.atan2(dot(cross(from, to), axis), dot(from, to)) * 180) / Math.PI).toFixed(1));
+          }
+          joint.bentAtRest = bentAtRest;
+        }
         measured.set(spec.id, joint);
         joints.push(joint);
       } else if (spec.kind === 'turn') {

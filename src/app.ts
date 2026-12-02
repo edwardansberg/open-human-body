@@ -1,7 +1,7 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
-import { MOVEMENTS, NOT_YET, marksFor, nearEndOf, type JointMovements, type Mark, type MovementPair } from './content/movements';
+import { MOVEMENTS, NOT_YET, marksFor, nearEndOf, type JointMovements, type Mark, type MovementPair, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import type { Joint, JointsFile } from './model/movement';
@@ -281,10 +281,18 @@ export class App {
     this.queueUrl();
   }
 
-  /** The pairs of movements that a joint has, with their limits. */
+  /** The pairs of movements that a joint has, with their limits as they count in this model. */
   private movementsOf(jointId: string): JointMovements | undefined {
-    return MOVEMENTS.find((m) => jointId === m.joint || jointId.endsWith(`-${m.joint}`));
+    const known = this.fittedMovements.get(jointId);
+    if (known) return known;
+    const table = MOVEMENTS.find((m) => jointId === m.joint || jointId.endsWith(`-${m.joint}`));
+    const joint = this.mover?.joint(jointId);
+    if (!table || !joint) return table;
+    const movements = fitted(table, joint.bentAtRest);
+    this.fittedMovements.set(jointId, movements);
+    return movements;
   }
+  private readonly fittedMovements = new Map<string, JointMovements>();
 
   /**
    * Turns a joint. Degrees count from the rest position: positive is the
@@ -325,7 +333,10 @@ export class App {
    * grabbed part hangs on: the pointer goes around the joint as it is seen
    * on the screen, and the joint turns with it. A ball joint turns around
    * the axis that points most nearly at the viewer: seen from the side the
-   * arm goes forwards and back, seen from the front it goes sideways.
+   * arm goes forwards and back, seen from the front it goes sideways. A
+   * hinge that is seen along its limb's swing, like the elbow from the
+   * front, has no circle on the screen to follow: there, pulling the limb up
+   * the screen bends the joint and pushing it down straightens it.
    */
   private grabLimb(clientX: number, clientY: number): ((x: number, y: number) => void) | null {
     const mover = this.mover;
@@ -346,24 +357,42 @@ export class App {
     // Not the turning of the limb around itself: that has its slider.
     const candidates = pairs.filter((p) => !/rotation|pronation/.test(p.axis));
     const pair = (candidates.length > 0 ? candidates : pairs).reduce((best, p) => (Math.abs(towardsViewer(p.axis)) > Math.abs(towardsViewer(best.axis)) ? p : best));
-    const facing = towardsViewer(pair.axis) >= 0 ? 1 : -1;
+    const towards = towardsViewer(pair.axis);
+    const facing = towards >= 0 ? 1 : -1;
     const onScreen = () => {
       const place = mover.placeOf(joint, pair.axis);
       const p = camera.position.clone().set(place.point[0], place.point[1], place.point[2]).project(camera);
-      return { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+      // Behind the viewer a point comes out mirrored: no handle there.
+      return p.z > 1 ? null : { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
     };
-    let last = Math.atan2(clientY - onScreen().y, clientX - onScreen().x);
+    const start = onScreen();
+    if (!start) return null;
+    // The angle is kept unrounded while the drag lasts, so that many small steps add up.
+    let wanted = this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0;
+    const turnBy = (degrees: number) => {
+      wanted = Math.min(pair.forth.limit, Math.max(-pair.back.limit, wanted + degrees));
+      this.setJointAngle(joint.id, pair.axis, Math.round(wanted * 10) / 10);
+    };
+    if (Math.abs(towards) < 0.3) {
+      // Seen along the swing: up the screen bends. Pulling the grabbed place up to the height of the joint is a right angle.
+      const radius = Math.max(40, Math.hypot(clientX - start.x, clientY - start.y));
+      let lastY = clientY;
+      return (_x, y) => {
+        turnBy(((lastY - y) / radius) * 90);
+        lastY = y;
+      };
+    }
+    let last = Math.atan2(clientY - start.y, clientX - start.x);
     return (x, y) => {
       const centre = onScreen();
+      if (!centre) return;
       const now = Math.atan2(y - centre.y, x - centre.x);
       let delta = now - last;
       if (delta > Math.PI) delta -= 2 * Math.PI;
       if (delta < -Math.PI) delta += 2 * Math.PI;
       last = now;
       // On the screen, y grows downwards: a turn that looks anticlockwise makes the angle smaller.
-      const degrees = (-facing * delta * 180) / Math.PI;
-      const before = this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0;
-      this.setJointAngle(joint.id, pair.axis, Math.round((before + degrees) * 10) / 10);
+      turnBy((-facing * delta * 180) / Math.PI);
     };
   }
 

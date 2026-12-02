@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MOVEMENTS, marksFor, nearEndOf, plainName } from '../src/content/movements';
+import { MOVEMENTS, fitted, marksFor, nearEndOf, plainName } from '../src/content/movements';
 import { bend, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, type Joint, type JointsFile } from '../src/model/movement';
 import type { ModelIndex } from '../src/model/types';
 
@@ -248,6 +248,37 @@ describe('the joints measured by the build', () => {
       expect(jaw.has(part(name)!.id), name).toBe(true);
     }
     for (const name of ['left maxilla', 'left upper secondary canine tooth', 'left zygomatic bone', 'skin']) expect(jaw.has(part(name)!.id), name).toBe(false);
+  });
+});
+
+describe('how the joints stand at rest', () => {
+  it('has the two knees turn around lines that mirror each other', () => {
+    const left = joint('left-knee').axes.flexion!;
+    const right = joint('right-knee').axes.flexion!;
+    // The mirror image of a turning axis keeps its part across the body and turns the other two around.
+    const angle = (Math.acos(Math.min(1, left[0] * right[0] - left[1] * right[1] - left[2] * right[2])) * 180) / Math.PI;
+    expect(angle).toBeLessThan(4);
+    // And both run across the body, not slanted forwards or back.
+    for (const axis of [left, right]) expect(Math.abs((Math.atan2(axis[2], Math.abs(axis[0])) * 180) / Math.PI)).toBeLessThan(5);
+  });
+
+  it('knows how far the elbow is bent as the model stands, and counts the ranges from there', () => {
+    for (const side of ['left', 'right']) {
+      const bent = joint(`${side}-elbow`).bentAtRest!.flexion!;
+      expect(bent).toBeGreaterThan(10);
+      expect(bent).toBeLessThan(18);
+      expect(Math.abs(joint(`${side}-knee`).bentAtRest!.flexion!)).toBeLessThan(3);
+    }
+    const table = MOVEMENTS.find((m) => m.joint === 'elbow')!;
+    const pair = fitted(table, { flexion: 14.2 }).pairs[0]!;
+    // 145 degrees of bending from straight are 131 from here; straightening has 14 more to go.
+    expect(pair.forth.limit).toBe(table.pairs[0]!.forth.limit - 14);
+    expect(pair.back.limit).toBe(table.pairs[0]!.back.limit + 14);
+    expect(pair.forth.limitSource).toMatch(/14 degrees into "bend the elbow" at rest/);
+    // A knee that is bent a degree or two is left as it is, and the table itself is never changed.
+    expect(fitted(table, { flexion: 1.7 })).toEqual(table);
+    expect(fitted(table, undefined)).toBe(table);
+    expect(table.pairs[0]!.forth.limit).toBe(145);
   });
 });
 

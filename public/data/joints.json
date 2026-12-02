@@ -28,7 +28,10 @@
    },
    "carries": [],
    "stays": [],
-   "measured": "the middle and the widest direction of the lowest 7 % of the left humerus: the line through its two epicondyles"
+   "measured": "the middle and the widest direction of the lowest 7 % of the left humerus: the line through its two epicondyles",
+   "bentAtRest": {
+    "flexion": 14
+   }
   },
   {
    "id": "left-forearm",
@@ -108,23 +111,26 @@
     0.07516
    ],
    "along": [
-    -0.05706,
-    -0.99715,
-    -0.04929
+    -0.07285,
+    -0.99714,
+    -0.02013
    ],
    "zone": 0.05,
    "axes": {
     "flexion": [
-     0.95672,
-     -0.06873,
-     0.28276
+     0.99702,
+     -0.07333,
+     0.02414
     ]
    },
    "carries": [
     "FMA24487"
    ],
    "stays": [],
-   "measured": "the middle and the widest direction of the lowest 7 % of the left femur: the line through its two condyles"
+   "measured": "the middle of the lowest 7 % of the left femur, and the line through the outermost tenth of that end on either side: through its two condyles",
+   "bentAtRest": {
+    "flexion": 1.7
+   }
   },
   {
    "id": "left-ankle",
@@ -256,7 +262,10 @@
    },
    "carries": [],
    "stays": [],
-   "measured": "the middle and the widest direction of the lowest 7 % of the right humerus: the line through its two epicondyles"
+   "measured": "the middle and the widest direction of the lowest 7 % of the right humerus: the line through its two epicondyles",
+   "bentAtRest": {
+    "flexion": 14.8
+   }
   },
   {
    "id": "right-forearm",
@@ -336,23 +345,26 @@
     0.07532
    ],
    "along": [
-    0.0755,
-    -0.99632,
-    -0.04058
+    0.08322,
+    -0.99641,
+    -0.01548
    ],
    "zone": 0.05,
    "axes": {
     "flexion": [
-     0.98557,
-     0.08075,
-     -0.14878
+     0.99619,
+     0.08278,
+     0.02755
     ]
    },
    "carries": [
     "FMA24486"
    ],
    "stays": [],
-   "measured": "the middle and the widest direction of the lowest 7 % of the right femur: the line through its two condyles"
+   "measured": "the middle of the lowest 7 % of the right femur, and the line through the outermost tenth of that end on either side: through its two condyles",
+   "bentAtRest": {
+    "flexion": 1.5
+   }
   },
   {
    "id": "right-ankle",

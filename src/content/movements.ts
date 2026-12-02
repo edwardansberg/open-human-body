@@ -77,6 +77,29 @@ export const NOT_YET = {
   later: ['spine and neck', 'shoulder blade', 'fingers and toes', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
 };
 
+/**
+ * A joint's movements with their ranges counted from where this model
+ * stands. The typical ranges count from a straight limb, and the model's
+ * elbow is bent at rest: bending then has that much less to go and
+ * straightening that much more. A bend under three degrees is left alone.
+ */
+export function fitted(movements: JointMovements, bentAtRest: Record<string, number> | undefined): JointMovements {
+  if (!bentAtRest) return movements;
+  return {
+    ...movements,
+    pairs: movements.pairs.map((pair) => {
+      const bent = Math.round(bentAtRest[pair.axis] ?? 0);
+      if (Math.abs(bent) < 3) return pair;
+      const note = ` The range counts from a straight limb; in this model the joint stands ${Math.abs(bent)} degrees ${bent > 0 ? `into "${pair.forth.name.toLowerCase()}"` : `into "${pair.back.name.toLowerCase()}"`} at rest, and the slider counts from there.`;
+      return {
+        ...pair,
+        forth: { ...pair.forth, limit: Math.max(0, pair.forth.limit - bent), limitSource: pair.forth.limitSource + '.' + note },
+        back: { ...pair.back, limit: Math.max(0, pair.back.limit + bent), limitSource: pair.back.limitSource + '.' + note },
+      };
+    }),
+  };
+}
+
 /** Is a joint near the end of a movement? Within the last eighth of the pair's whole range. */
 export function nearEndOf(pair: MovementPair, direction: 'forth' | 'back', degrees: number): boolean {
   const margin = (pair.forth.limit + pair.back.limit) / 8;
