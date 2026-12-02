@@ -24,7 +24,7 @@ import { strFromU8, unzipSync } from 'fflate';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
-import { measureJoints } from './joints.mjs';
+import { writeJoints } from './joints-file.mjs';
 import { bodyParts } from './schematic/body.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
@@ -706,23 +706,6 @@ async function main() {
   console.log(`hand-made report: ${JSON.stringify(handMadeReport)}`);
 
   // 5. The index: everything the app needs before it loads any geometry.
-  // The joints of the Move mode, measured from the bones, and the parts of each limb.
-  const movement = measureJoints(parts.filter((p) => p.final).map((p) => ({ id: p.id, name: p.name, side: p.side, group: p.group, positions: p.final.positions })));
-  const jointsFile =
-    JSON.stringify(
-      {
-        formatVersion: 1,
-        about:
-          'Joints of the Move mode. Points and axes are measured by the build from the bones of this model, in its units and axes; "measured" says how. A positive angle around an axis is the movement the axis is named after. "zone" is the stretch on both sides of the joint over which a part bends, set by eye. "chains" lists the parts of each limb: "parts" lie in it whole, "mixed" in part. "bones" are the bones as lines with their limb; a point of a mixed part belongs to the limb of the nearest one. See docs/dev/add-a-movement.md.',
-        joints: movement.joints,
-        chains: movement.chains,
-        bones: movement.bones,
-      },
-      null,
-      1,
-    ) + '\n';
-  writeFileSync(join(outDir, 'joints.json'), jointsFile);
-  console.log(`joints.json: ${movement.joints.length} joints; ${Object.entries(movement.chains).map(([id, c]) => `${id} ${c.parts.length} whole and ${c.mixed.length} mixed`).join(', ')}`);
   const index = {
     formatVersion: 2,
     licenceNote:
@@ -748,7 +731,6 @@ async function main() {
     })),
     sets,
     aliases,
-    movement: { file: 'joints.json', bytes: Buffer.byteLength(jointsFile), sha256: createHash('sha256').update(jointsFile).digest('hex') },
     reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(
@@ -775,7 +757,10 @@ async function main() {
       if (file.endsWith('.glb') && !written.has(`${sourceId}/${file}`)) rmSync(join(outDir, sourceId, file));
     }
   }
-  console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${revision}`);
+  // The joints of the Move mode, measured from the files just written; this enters them into the index and sets the revision.
+  const moved = await writeJoints(outDir);
+  console.log(`joints.json: ${moved.joints} joints; ${Object.entries(moved.chains).map(([id, c]) => `${id} ${c.parts.length} whole and ${c.mixed.length} mixed`).join(', ')}`);
+  console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${moved.revision}`);
 }
 
 main().catch((error) => fail(error.stack ?? String(error)));

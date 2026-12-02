@@ -6,7 +6,7 @@ Read first what the mode is and is not: a rule for drawing, not a simulation. Ev
 
 ## The pieces
 
-- `tools/data/joints.mjs`: the list of joints, `JOINT_SPECS`, and how each is measured from the bones. `npm run data:build` writes the result to `public/data/joints.json`: for each joint its point, its axes and the stretch over which parts bend; for each limb its parts; and the bones as lines and points.
+- `tools/data/joints.mjs`: the list of joints, `JOINT_SPECS`, and how each is measured from the bones. `npm run data:joints` measures them on the built model in `public/data` and writes the result to `public/data/joints.json`: for each joint its point, its axes and the stretch over which parts bend; for each limb its parts; and the bones as lines and points.
 - `src/content/movements/<joint>.json`: one table per joint, without its side. Each pair of opposite movements belongs to one axis of the joint.
 - `src/content/movements.ts`: the list of tables, `MOVEMENTS`, in the order of the panel, and the types that the tables follow.
 - `src/model/movement.ts`: the geometry. `src/viewer/mover.ts`: applies it to the meshes. Neither needs a change for a new movement.
@@ -88,12 +88,12 @@ A new axis or a new joint changes the data, so the model gets a new revision.
    - `turn`: the forearm, around the line from the upper end of `from` to the lower end of `to`.
    The jaw is measured in a block of its own in the same file, with the list of parts that go with the lower jaw.
    `order` is the joint's place in its limb, counted from the trunk. Give `measured` one sentence on how the point and the axis are found; the app and the file show it.
-2. Rebuild and bring the audit to the new revision:
+2. Measure the joints anew and bring the audit to the new revision:
    ```
-   npm run data:build
+   npm run data:joints
    npm run data:audit
    ```
-   Neither needs Blender. The build prints the joints and how many parts each limb has.
+   `data:joints` reads the model that is in `public/data`; it needs no download and no Blender. It prints the joints and how many parts each limb has. `data:audit` needs the list of Z-Anatomy's objects and the list of terms in `.cache/`; in a fresh copy of the repository, run `npm run data:fetch` and `npm run data:inventory` first (the second needs Blender; see [data-pipeline.md](data-pipeline.md)). Without them, the test "the audit was made from this very model" fails and names the reason; say so in your handover instead of editing the audit's files by hand.
 3. Write the table `src/content/movements/<joint>.json`, with one pair for every axis, and add it to `MOVEMENTS` in `src/content/movements.ts`.
 4. In `tests/movement.test.ts`, add the joint to the test that every joint lies in its bone and to the test that each limb turns the way the movement is named. Run `npm run check`.
 5. Look at it in the app as above, at the end of the range as well: do the bones stay on one another, does anything stay behind, does anything tear?

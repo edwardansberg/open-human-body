@@ -25,6 +25,7 @@
     "data:plan": "node tools/audit/audit.mjs --plan",
     "data:export": "node tools/data/zanatomy/export.mjs",
     "data:build": "node tools/data/build.mjs",
+    "data:joints": "node tools/data/joints-file.mjs",
     "data:audit": "node tools/audit/audit.mjs"
   },
   "dependencies": {
