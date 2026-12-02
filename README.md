@@ -44,7 +44,7 @@ Then open the address that the last command prints, normally http://localhost:51
 
 Among them: anything of a female body; the finer parts of the brain; most of the small nerves of the head and neck; the muscles of the perineum; nails and the glands of the skin; the lining of the belly; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae, joint capsules and the pleura, are in the model and switched off at first.
 
-These figures are for the model with revision `d9f29d870be4`.
+These figures are for the model with revision `f1e174cb5900`.
 <!-- audit:end -->
 
 Where no open data exists, parts are drawn by hand and marked as schematic in the app: the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube) and its nerve, the cartilages of the trachea, the pericardium, the thoracic duct with the cisterna chyli, the phrenic nerves and the patellar ligaments. They show a typical shape and course, placed by this body's own bones and organs; they are not measured from it.

@@ -15,7 +15,8 @@ import type { Vec3 } from './types';
 export interface Joint {
   id: string;
   name: string;
-  side: 'left' | 'right';
+  /** "both" for the jaw, which has no side. */
+  side: 'left' | 'right' | 'both';
   /** The limb it belongs to, for example "left-arm". */
   chain: string;
   /** Its place in the limb, counted from the trunk: 1 shoulder or hip, 2 elbow or knee, and so on. */
@@ -23,12 +24,22 @@ export interface Joint {
   point: Vec3;
   /** Unit vector from the joint down the limb, at a right angle to its axes. */
   along: Vec3;
-  /** Metres on both sides of the joint over which a part bends. */
+  /** Metres on both sides of `point` over which a part bends. */
   zone: number;
+  /**
+   * For a joint that wrings a part instead of bending it, the forearm's
+   * turn: the share rises evenly from 0 at `point` to 1 this many metres
+   * down the limb.
+   */
+  span?: number;
+  /** The point that the axes pass through, if it is not `point`: the jaw turns at its heads and bends lower down. */
+  pivot?: Vec3;
   /** Unit axis for each movement the joint has; a positive angle is the movement the axis is named after. */
   axes: Record<string, Vec3>;
-  /** Ids of rigid parts that go with the part of the limb below the joint although they lie at it. */
+  /** Ids of parts that turn with the joint whole, wherever they lie: the kneecap, the radius, the teeth of the lower jaw. */
   carries: string[];
+  /** Ids of parts that do not turn with the joint although they lie below it: the ulna when the forearm turns. */
+  stays: string[];
   measured: string;
 }
 
@@ -54,6 +65,7 @@ export type Pose = Record<string, Record<string, number>>;
 /** How much of a joint's turn a point takes: 0 above the joint, 1 below, smooth in between. */
 export function shareAt(joint: Joint, x: number, y: number, z: number): number {
   const s = (x - joint.point[0]) * joint.along[0] + (y - joint.point[1]) * joint.along[1] + (z - joint.point[2]) * joint.along[2];
+  if (joint.span) return Math.min(1, Math.max(0, s / joint.span));
   const t = Math.min(1, Math.max(0, (s + joint.zone) / (2 * joint.zone)));
   return t * t * (3 - 2 * t);
 }
@@ -132,7 +144,8 @@ export type Shares = Float32Array | number;
  * @param rest the part's points in the rest position, x y z each
  * @param rigid a bone turns as a whole: it takes the share of its middle
  */
-export function sharesOf(joint: Joint, rest: Float32Array, rigid: boolean, carried: boolean): Shares {
+export function sharesOf(joint: Joint, rest: Float32Array, rigid: boolean, carried: boolean, stays = false): Shares {
+  if (stays) return 0;
   if (carried) return 1;
   if (rigid) {
     let x = 0;
@@ -183,10 +196,56 @@ export function bend(
     for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
       const share = typeof shares === 'number' ? shares : shares[k]!;
       if (share === 0) continue;
-      turnInPlace(out, i, joint.point, axis, angle * share);
-      if (restNormals && outNormals) turnInPlace(outNormals, i, joint.point, axis, angle * share, true);
+      turnInPlace(out, i, joint.pivot ?? joint.point, axis, angle * share);
+      if (restNormals && outNormals) turnInPlace(outNormals, i, joint.pivot ?? joint.point, axis, angle * share, true);
     }
   }
+}
+
+/**
+ * The direction in which a part is longest: the first principal axis of its
+ * points, by power iteration. A muscle is measured along this, whichever
+ * way it runs: the biceps down the arm, the pectoralis across the chest.
+ */
+export function longestDirection(points: Float32Array): Vec3 {
+  const n = points.length / 3 || 1;
+  let mx = 0;
+  let my = 0;
+  let mz = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    mx += points[i]!;
+    my += points[i + 1]!;
+    mz += points[i + 2]!;
+  }
+  mx /= n;
+  my /= n;
+  mz /= n;
+  let xx = 0;
+  let xy = 0;
+  let xz = 0;
+  let yy = 0;
+  let yz = 0;
+  let zz = 0;
+  for (let i = 0; i < points.length; i += 3) {
+    const x = points[i]! - mx;
+    const y = points[i + 1]! - my;
+    const z = points[i + 2]! - mz;
+    xx += x * x;
+    xy += x * y;
+    xz += x * z;
+    yy += y * y;
+    yz += y * z;
+    zz += z * z;
+  }
+  let v: Vec3 = [0.6, 0.7, 0.4];
+  for (let step = 0; step < 50; step++) {
+    const x = xx * v[0] + xy * v[1] + xz * v[2];
+    const y = xy * v[0] + yy * v[1] + yz * v[2];
+    const z = xz * v[0] + yz * v[1] + zz * v[2];
+    const length = Math.hypot(x, y, z) || 1;
+    v = [x / length, y / length, z / length];
+  }
+  return v;
 }
 
 /** The length of a part along the limb: how far its points reach along a direction, in metres. */

@@ -1,0 +1,355 @@
+{
+  "joint": "hip",
+  "label": "Hip",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Coxal Articulation or Hip-joint, Movements, p. 339",
+    "ranges": "CDC, Normal Joint Range of Motion Study, reference values for males of 20 to 44 years"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Lift the thigh forwards",
+        "term": "flexion of the thigh at the hip",
+        "limit": 130,
+        "limitSource": "CDC: hip flexion 130.4 degrees",
+        "roles": [
+          {
+            "name": "psoas major and iliacus",
+            "parts": [
+              "psoas major",
+              "iliacus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "run from the spine and the inside of the pelvis over the front of the hip to the thigh bone",
+            "source": "Gray 1918, p. 339: the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus"
+          },
+          {
+            "name": "rectus femoris",
+            "parts": [
+              "rectus femoris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the one head of the quadriceps that starts on the pelvis",
+            "source": "Gray 1918, p. 339: the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus"
+          },
+          {
+            "name": "sartorius",
+            "parts": [
+              "sartorius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long strap that crosses the front of the thigh",
+            "source": "Gray 1918, p. 339: the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus"
+          },
+          {
+            "name": "pectineus and adductor longus and brevis",
+            "parts": [
+              "pectineus",
+              "adductor longus",
+              "adductor brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "muscles of the inner side of the thigh",
+            "source": "Gray 1918, p. 339: the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus"
+          },
+          {
+            "name": "gluteus medius and minimus, front fibres",
+            "parts": [
+              "gluteus medius",
+              "gluteus minimus"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the front fibres of the two muscles on the side of the hip",
+            "source": "Gray 1918, p. 339: the muscles which flex the femur on the pelvis are the Psoas major, Iliacus, Rectus femoris, Sartorius, Pectineus, Adductores longus and brevis, and the anterior fibers of the Glutaei medius and minimus"
+          }
+        ],
+        "notMarked": [
+          "Gray: with the knee bent, lifting the thigh is stopped by thigh and belly meeting; with the knee straight, by the hamstring muscles (p. 339). No ligament is named for it."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Move the thigh back",
+        "term": "extension of the thigh at the hip",
+        "limit": 17,
+        "limitSource": "CDC: hip extension 17.4 degrees",
+        "roles": [
+          {
+            "name": "gluteus maximus",
+            "parts": [
+              "gluteus maximus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the large muscle of the buttock",
+            "source": "Gray 1918, p. 339: extension is mainly performed by the Glutaeus maximus, assisted by the hamstring muscles and the ischial head of the Adductor magnus"
+          },
+          {
+            "name": "hamstring muscles",
+            "parts": [
+              "long head of biceps femoris",
+              "semitendinosus",
+              "semimembranosus"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscles on the back of the thigh that start on the sitting bone",
+            "source": "Gray 1918, p. 339: extension is mainly performed by the Glutaeus maximus, assisted by the hamstring muscles and the ischial head of the Adductor magnus"
+          },
+          {
+            "name": "adductor magnus",
+            "parts": [
+              "adductor magnus"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "its hinder part starts on the sitting bone like the hamstrings",
+            "source": "Gray 1918, p. 339: extension is mainly performed by the Glutaeus maximus, assisted by the hamstring muscles and the ischial head of the Adductor magnus"
+          },
+          {
+            "name": "iliofemoral ligament",
+            "parts": [
+              "descending part of iliofemoral ligament",
+              "transverse part of iliofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the strong band across the front of the hip; it stops the thigh from going back",
+            "source": "Gray 1918, p. 339: extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule"
+          }
+        ],
+        "notMarked": []
+      }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Move the leg out sideways",
+        "term": "abduction of the thigh at the hip",
+        "limit": 40,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "gluteus medius and minimus",
+            "parts": [
+              "gluteus medius",
+              "gluteus minimus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the two muscles on the side of the hip",
+            "source": "Gray 1918, p. 339: abducted by the Glutaei medius and minimus, and the upper part of the Glutaeus maximus"
+          },
+          {
+            "name": "gluteus maximus, upper part",
+            "parts": [
+              "gluteus maximus"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the upper part of the large muscle of the buttock",
+            "source": "Gray 1918, p. 339: abducted by the Glutaei medius and minimus, and the upper part of the Glutaeus maximus"
+          },
+          {
+            "name": "iliofemoral ligament, medial band",
+            "parts": [
+              "descending part of iliofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the inner band of the ligament across the front of the hip",
+            "source": "Gray 1918, p. 339: extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule"
+          },
+          {
+            "name": "pubofemoral ligament",
+            "parts": [
+              "pubofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the band from the pubic bone to the thigh bone, under the joint",
+            "source": "Gray 1918, p. 339: extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule"
+          }
+        ],
+        "notMarked": []
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Bring the leg in",
+        "term": "adduction of the thigh at the hip",
+        "limit": 25,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "adductor magnus, longus and brevis",
+            "parts": [
+              "adductor magnus",
+              "adductor longus",
+              "adductor brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the three muscles of the inner side of the thigh",
+            "source": "Gray 1918, p. 339: the thigh is adducted by the Adductores magnus, longus, and brevis, the Pectineus, the Gracilis, and lower part of the Glutaeus maximus"
+          },
+          {
+            "name": "pectineus and gracilis",
+            "parts": [
+              "pectineus",
+              "gracilis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "two more muscles of the inner side of the thigh",
+            "source": "Gray 1918, p. 339: the thigh is adducted by the Adductores magnus, longus, and brevis, the Pectineus, the Gracilis, and lower part of the Glutaeus maximus"
+          },
+          {
+            "name": "gluteus maximus, lower part",
+            "parts": [
+              "gluteus maximus"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the lower part of the large muscle of the buttock",
+            "source": "Gray 1918, p. 339: the thigh is adducted by the Adductores magnus, longus, and brevis, the Pectineus, the Gracilis, and lower part of the Glutaeus maximus"
+          }
+        ],
+        "notMarked": [
+          "Gray: bringing the leg in is stopped by the thighs meeting (p. 339)."
+        ]
+      }
+    },
+    {
+      "axis": "medial rotation",
+      "forth": {
+        "id": "medial rotation",
+        "name": "Turn the leg inwards",
+        "term": "medial rotation of the thigh at the hip",
+        "limit": 35,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "gluteus minimus and medius, front fibres",
+            "parts": [
+              "gluteus minimus",
+              "gluteus medius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the front fibres of the two muscles on the side of the hip",
+            "source": "Gray 1918, p. 339: the muscles which rotate the thigh inward are the Glutaeus minimus and the anterior fibers of the Glutaeus medius, the Tensor fasciae latae and the Iliacus and Psoas major"
+          },
+          {
+            "name": "tensor fasciae latae",
+            "parts": [
+              "tensor fasciae latae"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a small muscle at the front of the hip that pulls on the band down the outer thigh",
+            "source": "Gray 1918, p. 339: the muscles which rotate the thigh inward are the Glutaeus minimus and the anterior fibers of the Glutaeus medius, the Tensor fasciae latae and the Iliacus and Psoas major"
+          },
+          {
+            "name": "iliacus and psoas major",
+            "parts": [
+              "iliacus",
+              "psoas major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscles that lift the thigh",
+            "source": "Gray 1918, p. 339: the muscles which rotate the thigh inward are the Glutaeus minimus and the anterior fibers of the Glutaeus medius, the Tensor fasciae latae and the Iliacus and Psoas major",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the iliacus and the psoas major for lifting the thigh, not for turning it inwards.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+            }
+          },
+          {
+            "name": "ischiofemoral ligament",
+            "parts": [
+              "ischiofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the band behind the joint, from the sitting bone to the thigh bone",
+            "source": "Gray 1918, p. 339: extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule"
+          }
+        ],
+        "notMarked": []
+      },
+      "back": {
+        "id": "lateral rotation",
+        "name": "Turn the leg outwards",
+        "term": "lateral rotation of the thigh at the hip",
+        "limit": 40,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "piriformis, obturators, gemelli and quadratus femoris",
+            "parts": [
+              "piriformis",
+              "obturator externus",
+              "obturator internus",
+              "gemellus superior",
+              "gemellus inferior",
+              "quadratus femoris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the six small muscles deep in the buttock, behind the joint",
+            "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius"
+          },
+          {
+            "name": "gluteus maximus",
+            "parts": [
+              "gluteus maximus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the large muscle of the buttock",
+            "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius"
+          },
+          {
+            "name": "gluteus medius, hinder fibres",
+            "parts": [
+              "gluteus medius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the hinder fibres of the muscle on the side of the hip",
+            "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius"
+          },
+          {
+            "name": "adductors, pectineus and sartorius",
+            "parts": [
+              "adductor longus",
+              "adductor brevis",
+              "adductor magnus",
+              "pectineus",
+              "sartorius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscles of the inner side of the thigh and the long strap across its front",
+            "source": "Gray 1918, p. 339: those which rotate it outward are the posterior fibers of the Glutaeus medius, the Piriformis, Obturatores externus and internus, Gemelli superior and inferior, Quadratus femoris, Glutaeus maximus, the Adductores longus, brevis, and magnus, the Pectineus, and the Sartorius"
+          },
+          {
+            "name": "iliofemoral ligament, lateral band",
+            "parts": [
+              "transverse part of iliofemoral ligament"
+            ],
+            "role": "tight",
+            "does": "the outer band of the ligament across the front of the hip",
+            "source": "Gray 1918, p. 339: extension is checked by the tension of the iliofemoral ligament; ... abduction by the medial band of the iliofemoral ligament and the pubocapsular ligament; rotation outward by the lateral band of the iliofemoral ligament; and rotation inward by the ischiocapsular ligament and the hinder part of the capsule"
+          }
+        ],
+        "notMarked": []
+      }
+    }
+  ]
+}

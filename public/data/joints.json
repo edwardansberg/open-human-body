@@ -14,9 +14,9 @@
     0.06933
    ],
    "along": [
-    0.18233,
-    -0.96858,
-    0.16911
+    0.18222,
+    -0.96931,
+    0.16506
    ],
    "zone": 0.035,
    "axes": {
@@ -27,7 +27,69 @@
     ]
    },
    "carries": [],
+   "stays": [],
    "measured": "the middle and the widest direction of the lowest 7 % of the left humerus: the line through its two epicondyles"
+  },
+  {
+   "id": "left-forearm",
+   "name": "left forearm",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 3,
+   "point": [
+    0.23008,
+    1.10902,
+    0.07281
+   ],
+   "along": [
+    0.03737,
+    -0.98233,
+    0.18338
+   ],
+   "zone": 0,
+   "span": 0.22448,
+   "axes": {
+    "pronation": [
+     0.03737,
+     -0.98233,
+     0.18338
+    ]
+   },
+   "carries": [
+    "FMA23465"
+   ],
+   "stays": [
+    "FMA23468"
+   ],
+   "measured": "the line from the middle of the upper end of the left radius to the middle of the lower end of the left ulna"
+  },
+  {
+   "id": "left-wrist",
+   "name": "left wrist",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 4,
+   "point": [
+    0.25144,
+    0.88875,
+    0.11446
+   ],
+   "along": [
+    0.15024,
+    -0.96679,
+    0.20675
+   ],
+   "zone": 0.02,
+   "axes": {
+    "flexion": [
+     -0.98573,
+     -0.16255,
+     -0.04383
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes"
   },
   {
    "id": "left-knee",
@@ -41,9 +103,9 @@
     0.07516
    ],
    "along": [
-    -0.05353,
-    -0.99669,
-    -0.06115
+    -0.05707,
+    -0.99715,
+    -0.0493
    ],
    "zone": 0.05,
    "axes": {
@@ -56,7 +118,112 @@
    "carries": [
     "FMA24487"
    ],
+   "stays": [],
    "measured": "the middle and the widest direction of the lowest 7 % of the left femur: the line through its two condyles"
+  },
+  {
+   "id": "left-ankle",
+   "name": "left ankle",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 3,
+   "point": [
+    0.08152,
+    0.07036,
+    0.067
+   ],
+   "along": [
+    0.00162,
+    -0.99976,
+    -0.02174
+   ],
+   "zone": 0.025,
+   "axes": {
+    "dorsiflexion": [
+     -0.85268,
+     -0.01274,
+     0.52228
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the line between the middles of the lowest 4 % of the left tibia and of the fibula: between the two malleoli"
+  },
+  {
+   "id": "left-shoulder",
+   "name": "left shoulder",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 1,
+   "point": [
+    0.15974,
+    1.39355,
+    0.07445
+   ],
+   "along": [
+    0.18988,
+    -0.98163,
+    -0.01845
+   ],
+   "zone": 0.05,
+   "axes": {
+    "flexion": [
+     -0.98181,
+     -0.18985,
+     -0.00357
+    ],
+    "abduction": [
+     0,
+     -0.01879,
+     0.99982
+    ],
+    "medial rotation": [
+     0.18988,
+     -0.98163,
+     -0.01845
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the middle of a sphere fitted to the upper end of the left humerus where it faces the trunk; axes across the body, front to back, and down to the elbow"
+  },
+  {
+   "id": "left-hip",
+   "name": "left hip",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 1,
+   "point": [
+    0.08759,
+    0.88914,
+    0.07883
+   ],
+   "along": [
+    -0.03135,
+    -0.99947,
+    -0.00858
+   ],
+   "zone": 0.06,
+   "axes": {
+    "flexion": [
+     -0.99951,
+     0.03135,
+     0.00027
+    ],
+    "abduction": [
+     0,
+     -0.00858,
+     0.99996
+    ],
+    "medial rotation": [
+     -0.03135,
+     -0.99947,
+     -0.00858
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the middle of a sphere fitted to the upper end of the left femur where it faces the trunk; axes across the body, front to back, and down to the knee"
   },
   {
    "id": "right-elbow",
@@ -70,9 +237,9 @@
     0.06897
    ],
    "along": [
-    -0.18844,
-    -0.96692,
-    0.17194
+    -0.18823,
+    -0.96763,
+    0.16813
    ],
    "zone": 0.035,
    "axes": {
@@ -83,7 +250,69 @@
     ]
    },
    "carries": [],
+   "stays": [],
    "measured": "the middle and the widest direction of the lowest 7 % of the right humerus: the line through its two epicondyles"
+  },
+  {
+   "id": "right-forearm",
+   "name": "right forearm",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 3,
+   "point": [
+    -0.2303,
+    1.10799,
+    0.07272
+   ],
+   "along": [
+    -0.0381,
+    -0.98131,
+    0.1886
+   ],
+   "zone": 0,
+   "span": 0.22243,
+   "axes": {
+    "pronation": [
+     0.0381,
+     0.98131,
+     -0.1886
+    ]
+   },
+   "carries": [
+    "FMA23464"
+   ],
+   "stays": [
+    "FMA23467"
+   ],
+   "measured": "the line from the middle of the upper end of the right radius to the middle of the lower end of the right ulna"
+  },
+  {
+   "id": "right-wrist",
+   "name": "right wrist",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 4,
+   "point": [
+    -0.25999,
+    0.8887,
+    0.1154
+   ],
+   "along": [
+    -0.17732,
+    -0.96083,
+    0.213
+   ],
+   "zone": 0.02,
+   "axes": {
+    "flexion": [
+     -0.97852,
+     0.19525,
+     0.06616
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the middle and the widest direction of the lowest 5 % of radius and ulna: the line between their two styloid processes"
   },
   {
    "id": "right-knee",
@@ -97,9 +326,9 @@
     0.07532
    ],
    "along": [
-    0.07399,
-    -0.99598,
-    -0.05047
+    0.07551,
+    -0.99632,
+    -0.04058
    ],
    "zone": 0.05,
    "axes": {
@@ -112,10 +341,287 @@
    "carries": [
     "FMA24486"
    ],
+   "stays": [],
    "measured": "the middle and the widest direction of the lowest 7 % of the right femur: the line through its two condyles"
+  },
+  {
+   "id": "right-ankle",
+   "name": "right ankle",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 3,
+   "point": [
+    -0.08106,
+    0.07036,
+    0.06689
+   ],
+   "along": [
+    -0.00186,
+    -0.99975,
+    -0.0221
+   ],
+   "zone": 0.025,
+   "axes": {
+    "dorsiflexion": [
+     -0.86231,
+     0.01279,
+     -0.50622
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the line between the middles of the lowest 4 % of the right tibia and of the fibula: between the two malleoli"
+  },
+  {
+   "id": "right-shoulder",
+   "name": "right shoulder",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 1,
+   "point": [
+    -0.15986,
+    1.39372,
+    0.0746
+   ],
+   "along": [
+    -0.19056,
+    -0.98147,
+    -0.02024
+   ],
+   "zone": 0.05,
+   "axes": {
+    "flexion": [
+     -0.98168,
+     0.19052,
+     0.00393
+    ],
+    "abduction": [
+     0,
+     0.02062,
+     -0.99979
+    ],
+    "medial rotation": [
+     0.19056,
+     0.98147,
+     0.02024
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the middle of a sphere fitted to the upper end of the right humerus where it faces the trunk; axes across the body, front to back, and down to the elbow"
+  },
+  {
+   "id": "right-hip",
+   "name": "right hip",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 1,
+   "point": [
+    -0.08754,
+    0.88915,
+    0.07883
+   ],
+   "along": [
+    0.03785,
+    -0.99925,
+    -0.00822
+   ],
+   "zone": 0.06,
+   "axes": {
+    "flexion": [
+     -0.99928,
+     -0.03785,
+     -0.00031
+    ],
+    "abduction": [
+     0,
+     0.00822,
+     -0.99997
+    ],
+    "medial rotation": [
+     -0.03785,
+     0.99925,
+     0.00822
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "measured": "the middle of a sphere fitted to the upper end of the right femur where it faces the trunk; axes across the body, front to back, and down to the knee"
+  },
+  {
+   "id": "jaw",
+   "name": "jaw",
+   "side": "both",
+   "chain": "jaw",
+   "order": 1,
+   "point": [
+    -0.00073,
+    1.55661,
+    0.09452
+   ],
+   "pivot": [
+    -0.00073,
+    1.58161,
+    0.09452
+   ],
+   "along": [
+    0,
+    -1,
+    0
+   ],
+   "zone": 0.025,
+   "axes": {
+    "opening": [
+     1,
+     0.00116,
+     -0.0004
+    ]
+   },
+   "carries": [
+    "FMA57143",
+    "FMA55704",
+    "FMA55693",
+    "FMA57141",
+    "FMA55703",
+    "FMA55692",
+    "FMA55687",
+    "FMA52748",
+    "FMA57142",
+    "FMA55705",
+    "FMA55694",
+    "FMA57140",
+    "FMA55706",
+    "FMA55695",
+    "FMA55686",
+    "ZA-left-depressor-labii-inferioris",
+    "FMA46702",
+    "FMA46327",
+    "ZA-left-mentalis-muscle",
+    "FMA46322",
+    "ZA-right-depressor-labii-inferioris",
+    "FMA46698",
+    "FMA46326",
+    "ZA-right-mentalis-muscle",
+    "FMA46321",
+    "ZA-left-inferior-alveolar-nerve",
+    "ZA-left-mental-nerve",
+    "ZA-left-nerve-to-mylohyoid-muscle",
+    "ZA-right-inferior-alveolar-nerve",
+    "ZA-right-mental-nerve",
+    "ZA-right-nerve-to-mylohyoid-muscle",
+    "ZA-left-inferior-alveolar-artery",
+    "ZA-left-mental-branch-of-inferior-alveolar-artery",
+    "ZA-left-mylohyoid-branch-of-inferior-alveolar-artery",
+    "ZA-right-inferior-alveolar-artery",
+    "ZA-right-mental-branch-of-inferior-alveolar-artery",
+    "ZA-right-mylohyoid-branch-of-inferior-alveolar-artery",
+    "FMA59764",
+    "FMA59805",
+    "FMA59804",
+    "FMA15043"
+   ],
+   "stays": [],
+   "measured": "the line through the two heads of the mandible, each the highest part of the hinder third of the bone on its side"
   }
  ],
  "chains": {
+  "jaw": {
+   "side": "both",
+   "parts": [
+    "ZA-left-articular-capsule-of-temporomandibular-joint",
+    "ZA-left-articular-disc-of-temporomandibular-joint",
+    "ZA-left-lateral-temporomandibular-ligament",
+    "FMA57143",
+    "FMA55704",
+    "FMA55693",
+    "FMA57141",
+    "FMA55703",
+    "FMA55692",
+    "FMA55687",
+    "ZA-left-sphenomandibular-ligament",
+    "ZA-left-stylomandibular-ligament",
+    "FMA52748",
+    "ZA-right-articular-capsule-of-temporomandibular-joint",
+    "ZA-right-articular-disc-of-temporomandibular-joint",
+    "ZA-right-lateral-temporomandibular-ligament",
+    "FMA57142",
+    "FMA55705",
+    "FMA55694",
+    "FMA57140",
+    "FMA55706",
+    "FMA55695",
+    "FMA55686",
+    "ZA-right-sphenomandibular-ligament",
+    "ZA-right-stylomandibular-ligament",
+    "ZA-left-buccinator",
+    "ZA-left-deep-part-of-masseter",
+    "ZA-left-depressor-anguli-oris",
+    "ZA-left-depressor-labii-inferioris",
+    "FMA46293",
+    "FMA46702",
+    "FMA46327",
+    "ZA-left-inferior-head-of-lateral-pterygoid-muscle",
+    "ZA-left-masseteric-fascia",
+    "ZA-left-medial-pterygoid-muscle",
+    "ZA-left-mentalis-muscle",
+    "FMA46322",
+    "ZA-left-orbicularis-oris-muscle",
+    "FMA45740",
+    "ZA-left-superficial-part-of-masseter",
+    "ZA-left-superior-head-of-lateral-pterygoid-muscle",
+    "ZA-left-temporalis-muscle",
+    "ZA-right-buccinator",
+    "ZA-right-deep-part-of-masseter",
+    "ZA-right-depressor-anguli-oris",
+    "ZA-right-depressor-labii-inferioris",
+    "FMA46292",
+    "FMA46698",
+    "FMA46326",
+    "ZA-right-inferior-head-of-lateral-pterygoid-muscle",
+    "ZA-right-masseteric-fascia",
+    "ZA-right-medial-pterygoid-muscle",
+    "ZA-right-mentalis-muscle",
+    "FMA46321",
+    "ZA-right-orbicularis-oris-muscle",
+    "FMA45739",
+    "ZA-right-superficial-part-of-masseter",
+    "ZA-right-superior-head-of-lateral-pterygoid-muscle",
+    "ZA-right-temporalis-muscle",
+    "ZA-left-buccal-nerve",
+    "ZA-left-inferior-alveolar-nerve",
+    "ZA-left-lingual-nerve",
+    "ZA-left-mental-nerve",
+    "ZA-left-nerve-to-mylohyoid-muscle",
+    "ZA-right-buccal-nerve",
+    "ZA-right-inferior-alveolar-nerve",
+    "ZA-right-lingual-nerve",
+    "ZA-right-mental-nerve",
+    "ZA-right-nerve-to-mylohyoid-muscle",
+    "ZA-left-buccinator-node",
+    "ZA-left-common-facial-vein",
+    "ZA-left-facial-artery",
+    "ZA-left-facial-vein",
+    "ZA-left-inferior-alveolar-artery",
+    "ZA-left-jugulodigastric-node",
+    "ZA-left-mental-branch-of-inferior-alveolar-artery",
+    "ZA-left-mylohyoid-branch-of-inferior-alveolar-artery",
+    "ZA-left-transverse-facial-artery",
+    "ZA-right-buccinator-node",
+    "ZA-right-common-facial-vein",
+    "ZA-right-facial-artery",
+    "ZA-right-facial-vein",
+    "ZA-right-inferior-alveolar-artery",
+    "ZA-right-jugulodigastric-node",
+    "ZA-right-mental-branch-of-inferior-alveolar-artery",
+    "ZA-right-mylohyoid-branch-of-inferior-alveolar-artery",
+    "ZA-right-transverse-facial-artery",
+    "FMA59764",
+    "FMA59805",
+    "FMA59804",
+    "FMA15043"
+   ],
+   "mixed": []
+  },
   "left-arm": {
    "side": "left",
    "parts": [
@@ -242,7 +748,6 @@
     "FMA38464",
     "FMA38455",
     "ZA-left-subdeltoid-bursa",
-    "ZA-left-subtendinous-bursa-of-infraspinatus-muscle",
     "ZA-left-subtendinous-bursa-of-teres-major-muscle",
     "ZA-left-subtendinous-bursa-of-triceps-brachii-muscle",
     "FMA38514",
@@ -263,7 +768,6 @@
     "FMA42405",
     "FMA42399",
     "FMA42403",
-    "FMA37685",
     "FMA65199",
     "FMA46124",
     "FMA38620",
@@ -280,7 +784,6 @@
     "ZA-left-dorsal-digital-branches-of-ulnar-nerve",
     "ZA-left-inferior-lateral-brachial-cutaneous-nerve",
     "ZA-left-lateral-antebrachial-cutaneous-nerve",
-    "ZA-left-muscular-branches-of-axillary-nerve",
     "ZA-left-muscular-branches-of-median-nerve",
     "ZA-left-muscular-branches-of-radial-nerve",
     "ZA-left-muscular-branches-of-ulnar-nerve",
@@ -294,7 +797,6 @@
     "ZA-left-proper-palmar-digital-branches-of-ulnar-nerve",
     "ZA-left-superficial-branch-of-radial-nerve",
     "ZA-left-superficial-branch-of-ulnar-nerve",
-    "ZA-left-superior-lateral-brachial-cutaneous-nerve",
     "FMA22773",
     "FMA62507",
     "FMA23055",
@@ -304,13 +806,10 @@
     "FMA77955",
     "FMA22813",
     "FMA22802",
-    "ZA-left-apical-axillary-nodes",
     "FMA22907",
     "FMA22778",
     "FMA22910",
     "FMA22692",
-    "ZA-left-brachial-nodes",
-    "ZA-left-central-axillary-nodes",
     "FMA22808",
     "ZA-left-cubital-nodes",
     "FMA22697",
@@ -329,9 +828,6 @@
     "ZA-left-middle-collateral-artery",
     "FMA22865",
     "FMA22921",
-    "ZA-left-posterior-axillary-nodes",
-    "FMA22687",
-    "ZA-left-posterior-circumflex-humeral-vein",
     "ZA-left-posterior-interosseous-artery",
     "FMA22805",
     "FMA22734",
@@ -339,13 +835,11 @@
     "FMA22949",
     "FMA268669",
     "FMA85120",
-    "FMA22679",
     "FMA22837",
     "FMA22916",
     "FMA22708",
     "ZA-left-supratrochlear-nodes",
     "FMA85122",
-    "FMA66322",
     "FMA22798",
     "FMA22952",
     "FMA23051",
@@ -358,9 +852,7 @@
    ],
    "mixed": [
     "ZA-left-articular-capsule-of-glenohumeral-joint",
-    "ZA-left-coraco-acromial-ligament",
     "ZA-left-coracohumeral-ligament",
-    "ZA-left-glenoid-labrum",
     "ZA-left-inferior-glenohumeral-ligament",
     "ZA-left-middle-glenohumeral-ligament",
     "ZA-left-superior-glenohumeral-ligament",
@@ -369,41 +861,41 @@
     "FMA34681",
     "FMA34691",
     "ZA-left-clavipectoral-fascia",
-    "ZA-left-coracobrachial-bursa",
     "FMA37666",
     "ZA-left-deltoid-fascia",
     "FMA32548",
-    "ZA-left-investing-abdominal-fascia",
     "ZA-left-latissimus-dorsi-muscle",
-    "ZA-left-pectoral-fascia",
     "FMA13399",
     "ZA-left-subacromial-bursa",
     "ZA-left-subcutaneous-acromial-bursa",
     "FMA13415",
+    "ZA-left-subtendinous-bursa-of-infraspinatus-muscle",
     "FMA32545",
     "FMA32552",
     "FMA32554",
     "FMA37700",
+    "FMA37685",
     "FMA34685",
     "FMA79980",
-    "ZA-left-axillary-nerve",
     "ZA-left-lateral-femoral-cutaneous-nerve",
     "ZA-left-long-thoracic-nerve",
     "ZA-left-medial-antebrachial-cutaneous-nerve",
     "ZA-left-medial-brachial-cutaneous-nerve",
     "ZA-left-median-nerve",
+    "ZA-left-muscular-branches-of-axillary-nerve",
     "ZA-left-radial-nerve",
-    "ZA-left-thoracodorsal-nerve",
+    "ZA-left-superior-lateral-brachial-cutaneous-nerve",
     "ZA-left-ulnar-nerve",
     "FMA22923",
     "FMA23073",
     "FMA22656",
     "FMA13331",
+    "ZA-left-brachial-nodes",
     "FMA13326",
-    "FMA23181",
-    "FMA77950",
-    "FMA23115",
-    "FMA71215",
+    "ZA-left-posterior-axillary-nodes",
+    "FMA22687",
+    "ZA-left-posterior-circumflex-humeral-vein",
+    "FMA66322",
     "FMA70801",
     "FMA70800",
     "FMA7163"
@@ -444,7 +936,6 @@
     "ZA-left-cuneometatarsal-interosseous-ligaments",
     "ZA-left-deep-part-of-tibial-collateral-ligament",
     "ZA-left-deep-transverse-metatarsal-ligament",
-    "ZA-left-descending-part-of-iliofemoral-ligament",
     "ZA-left-dorsal-calcaneocuboid-ligament",
     "ZA-left-dorsal-cuboideonavicular-ligament",
     "ZA-left-dorsal-cuneocuboid-ligament",
@@ -458,12 +949,10 @@
     "FMA24516",
     "FMA24508",
     "FMA24514",
-    "ZA-left-frenula-capsulae",
     "ZA-left-infrapatellar-fat-pad",
     "ZA-left-intercuneiform-interosseous-ligaments",
     "FMA24524",
     "ZA-left-intersesamoid-ligament",
-    "ZA-left-ischiofemoral-ligament",
     "FMA24526",
     "ZA-left-lateral-meniscus",
     "ZA-left-lateral-talocalcaneal-ligament",
@@ -506,7 +995,6 @@
     "ZA-left-tibiocalcaneal-ligament",
     "ZA-left-tibionavicular-ligament",
     "ZA-left-transverse-ligament-of-knee",
-    "ZA-left-transverse-part-of-iliofemoral-ligament",
     "ZA-left-transverse-tibiofibular-ligament",
     "ZA-left-zona-orbicularis",
     "FMA32647",
@@ -562,7 +1050,6 @@
     "ZA-left-popliteal-fascia",
     "FMA22592",
     "ZA-left-posterior-intermuscular-septum-of-leg",
-    "FMA38929",
     "ZA-left-semimembranosus-bursa",
     "FMA22559",
     "ZA-left-subcutaneous-bursa-of-lateral-malleolus",
@@ -627,7 +1114,6 @@
     "ZA-left-sural-communicating-branch-of-common-fibular-nerve",
     "ZA-left-sural-nerve",
     "ZA-left-tibial-nerve",
-    "FMA21423",
     "FMA44882",
     "FMA43897",
     "ZA-left-anterior-tibial-node",
@@ -671,10 +1157,12 @@
    "mixed": [
     "ZA-left-acetabular-labrum",
     "ZA-left-articular-capsule-of-hip-joint",
+    "ZA-left-descending-part-of-iliofemoral-ligament",
+    "ZA-left-frenula-capsulae",
     "FMA58777",
-    "ZA-left-inguinal-ligament",
+    "ZA-left-ischiofemoral-ligament",
     "ZA-left-pubofemoral-ligament",
-    "ZA-left-triradiate-cartilage",
+    "ZA-left-transverse-part-of-iliofemoral-ligament",
     "FMA22454",
     "FMA22457",
     "FMA22460",
@@ -687,7 +1175,6 @@
     "FMA22333",
     "FMA43884",
     "FMA22323",
-    "ZA-left-iliopectineal-bursa",
     "ZA-left-iliopsoas-fascia",
     "ZA-left-medial-femoral-intermuscular-septum",
     "FMA22327",
@@ -697,23 +1184,22 @@
     "ZA-left-piriformis-fascia",
     "FMA22343",
     "FMA22339",
+    "FMA38929",
     "FMA22355",
-    "ZA-left-sciatic-bursa-of-gluteus-maximus-muscle",
     "FMA22449",
     "FMA22359",
-    "ZA-left-superior-bursa-of-biceps-femoris-muscle",
     "FMA22426",
     "FMA45889",
     "ZA-left-anterior-branch-of-obturator-nerve",
     "ZA-left-anterior-cutaneous-branches-of-femoral-nerve",
     "ZA-left-femoral-nerve",
-    "ZA-left-ilio-inguinal-nerve",
     "ZA-left-lateral-femoral-cutaneous-nerve",
     "ZA-left-nerve-to-quadratus-femoris-muscle",
     "ZA-left-posterior-branch-of-obturator-nerve",
     "ZA-left-posterior-femoral-cutaneous-nerve",
     "ZA-left-saphenous-nerve",
     "ZA-left-sciatic-nerve",
+    "FMA21423",
     "FMA69517",
     "FMA44660",
     "FMA22954",
@@ -738,7 +1224,6 @@
     "FMA71564",
     "FMA70919",
     "FMA44499",
-    "FMA19236",
     "FMA7163"
    ]
   },
@@ -873,7 +1358,6 @@
     "FMA38463",
     "FMA38454",
     "ZA-right-subdeltoid-bursa",
-    "ZA-right-subtendinous-bursa-of-infraspinatus-muscle",
     "ZA-right-subtendinous-bursa-of-teres-major-muscle",
     "ZA-right-subtendinous-bursa-of-triceps-brachii-muscle",
     "FMA38513",
@@ -889,7 +1373,6 @@
     "FMA42404",
     "FMA42398",
     "FMA42402",
-    "FMA37684",
     "FMA65198",
     "FMA46123",
     "FMA38619",
@@ -920,7 +1403,6 @@
     "ZA-right-proper-palmar-digital-branches-of-ulnar-nerve",
     "ZA-right-superficial-branch-of-radial-nerve",
     "ZA-right-superficial-branch-of-ulnar-nerve",
-    "ZA-right-superior-lateral-brachial-cutaneous-nerve",
     "FMA22772",
     "FMA62506",
     "FMA23054",
@@ -939,13 +1421,10 @@
     "FMA77954",
     "FMA22812",
     "FMA22801",
-    "ZA-right-apical-axillary-nodes",
     "FMA22905",
     "FMA22777",
     "FMA22909",
     "FMA22691",
-    "ZA-right-brachial-nodes",
-    "ZA-right-central-axillary-nodes",
     "FMA22807",
     "ZA-right-cubital-nodes",
     "FMA22696",
@@ -964,9 +1443,6 @@
     "ZA-right-middle-collateral-artery",
     "FMA22864",
     "FMA22920",
-    "ZA-right-posterior-axillary-nodes",
-    "FMA22685",
-    "ZA-right-posterior-circumflex-humeral-vein",
     "ZA-right-posterior-interosseous-artery",
     "FMA22804",
     "FMA22733",
@@ -974,21 +1450,17 @@
     "FMA22948",
     "FMA268667",
     "FMA85119",
-    "FMA22678",
     "FMA22835",
     "FMA22915",
     "FMA22707",
     "ZA-right-supratrochlear-nodes",
     "FMA85121",
-    "FMA66321",
     "FMA22797",
     "FMA22951"
    ],
    "mixed": [
     "ZA-right-articular-capsule-of-glenohumeral-joint",
-    "ZA-right-coraco-acromial-ligament",
     "ZA-right-coracohumeral-ligament",
-    "ZA-right-glenoid-labrum",
     "ZA-right-inferior-glenohumeral-ligament",
     "ZA-right-middle-glenohumeral-ligament",
     "ZA-right-superior-glenohumeral-ligament",
@@ -998,20 +1470,17 @@
     "FMA34690",
     "FMA37699",
     "ZA-right-clavipectoral-fascia",
-    "ZA-right-coracobrachial-bursa",
     "FMA37665",
     "ZA-right-deltoid-fascia",
     "FMA32547",
-    "ZA-right-investing-abdominal-fascia",
     "ZA-right-latissimus-dorsi-muscle",
-    "ZA-right-pectoral-fascia",
-    "FMA13398",
     "ZA-right-subacromial-bursa",
-    "ZA-right-subcutaneous-acromial-bursa",
     "FMA13414",
+    "ZA-right-subtendinous-bursa-of-infraspinatus-muscle",
     "FMA32544",
     "FMA32551",
     "FMA32553",
+    "FMA37684",
     "FMA34684",
     "FMA79979",
     "ZA-right-axillary-nerve",
@@ -1021,17 +1490,18 @@
     "ZA-right-medial-brachial-cutaneous-nerve",
     "ZA-right-median-nerve",
     "ZA-right-radial-nerve",
-    "ZA-right-thoracodorsal-nerve",
+    "ZA-right-superior-lateral-brachial-cutaneous-nerve",
     "ZA-right-ulnar-nerve",
     "FMA22923",
     "FMA23072",
     "FMA22655",
     "FMA13330",
+    "ZA-right-brachial-nodes",
     "FMA13325",
-    "FMA23180",
-    "FMA77949",
-    "FMA23114",
-    "FMA71214",
+    "ZA-right-posterior-axillary-nodes",
+    "FMA22685",
+    "ZA-right-posterior-circumflex-humeral-vein",
+    "FMA66321",
     "FMA70801",
     "FMA70800",
     "FMA7163"
@@ -1082,7 +1552,6 @@
     "ZA-right-cuneometatarsal-interosseous-ligaments",
     "ZA-right-deep-part-of-tibial-collateral-ligament",
     "ZA-right-deep-transverse-metatarsal-ligament",
-    "ZA-right-descending-part-of-iliofemoral-ligament",
     "ZA-right-dorsal-calcaneocuboid-ligament",
     "ZA-right-dorsal-cuboideonavicular-ligament",
     "ZA-right-dorsal-cuneocuboid-ligament",
@@ -1096,12 +1565,10 @@
     "FMA24515",
     "FMA24507",
     "FMA24513",
-    "ZA-right-frenula-capsulae",
     "ZA-right-infrapatellar-fat-pad",
     "ZA-right-intercuneiform-interosseous-ligaments",
     "FMA24523",
     "ZA-right-intersesamoid-ligament",
-    "ZA-right-ischiofemoral-ligament",
     "FMA24525",
     "ZA-right-lateral-meniscus",
     "ZA-right-lateral-talocalcaneal-ligament",
@@ -1144,7 +1611,6 @@
     "ZA-right-tibiocalcaneal-ligament",
     "ZA-right-tibionavicular-ligament",
     "ZA-right-transverse-ligament-of-knee",
-    "ZA-right-transverse-part-of-iliofemoral-ligament",
     "ZA-right-transverse-tibiofibular-ligament",
     "ZA-right-zona-orbicularis",
     "FMA45097",
@@ -1186,7 +1652,6 @@
     "ZA-right-lateral-femoral-intermuscular-septum",
     "ZA-right-lateral-patellar-retinaculum",
     "ZA-right-lateral-subtendinous-bursa-of-gastrocnemius-muscle",
-    "ZA-right-medial-femoral-intermuscular-septum",
     "ZA-right-medial-patellar-retinaculum",
     "ZA-right-medial-subtendinous-bursa-of-gastrocnemius-muscle",
     "ZA-right-plantar-aponeurosis",
@@ -1195,7 +1660,6 @@
     "ZA-right-popliteal-fascia",
     "FMA22591",
     "ZA-right-posterior-intermuscular-septum-of-leg",
-    "FMA38928",
     "ZA-right-semimembranosus-bursa",
     "FMA22558",
     "ZA-right-subcutaneous-bursa-of-lateral-malleolus",
@@ -1256,7 +1720,6 @@
     "ZA-right-sural-communicating-branch-of-common-fibular-nerve",
     "ZA-right-sural-nerve",
     "ZA-right-tibial-nerve",
-    "FMA21422",
     "FMA44881",
     "FMA44883",
     "FMA43896",
@@ -1299,10 +1762,12 @@
    "mixed": [
     "ZA-right-acetabular-labrum",
     "ZA-right-articular-capsule-of-hip-joint",
+    "ZA-right-descending-part-of-iliofemoral-ligament",
+    "ZA-right-frenula-capsulae",
     "FMA58776",
-    "ZA-right-inguinal-ligament",
+    "ZA-right-ischiofemoral-ligament",
     "ZA-right-pubofemoral-ligament",
-    "ZA-right-triradiate-cartilage",
+    "ZA-right-transverse-part-of-iliofemoral-ligament",
     "FMA45888",
     "FMA22452",
     "FMA22456",
@@ -1316,8 +1781,8 @@
     "FMA22332",
     "FMA43883",
     "FMA22322",
-    "ZA-right-iliopectineal-bursa",
     "ZA-right-iliopsoas-fascia",
+    "ZA-right-medial-femoral-intermuscular-septum",
     "FMA22326",
     "FMA22324",
     "FMA22450",
@@ -1325,22 +1790,20 @@
     "ZA-right-piriformis-fascia",
     "FMA22342",
     "FMA22338",
+    "FMA38928",
     "FMA22354",
-    "ZA-right-sciatic-bursa-of-gluteus-maximus-muscle",
     "FMA22448",
     "FMA22358",
-    "ZA-right-superior-bursa-of-biceps-femoris-muscle",
     "FMA22425",
     "ZA-right-anterior-branch-of-obturator-nerve",
     "ZA-right-anterior-cutaneous-branches-of-femoral-nerve",
     "ZA-right-femoral-nerve",
-    "ZA-right-ilio-inguinal-nerve",
     "ZA-right-lateral-femoral-cutaneous-nerve",
-    "ZA-right-nerve-to-quadratus-femoris-muscle",
     "ZA-right-posterior-branch-of-obturator-nerve",
     "ZA-right-posterior-femoral-cutaneous-nerve",
     "ZA-right-saphenous-nerve",
     "ZA-right-sciatic-nerve",
+    "FMA21422",
     "FMA69517",
     "FMA44660",
     "FMA22954",
@@ -1372,53 +1835,521 @@
  "bones": [
   {
    "a": [
-    -0.0414,
-    1.5494,
-    0.0682
+    -0.0396,
+    1.5439,
+    0.0739
    ],
    "b": [
-    0.0402,
-    1.5496,
-    0.0686
+    -0.0396,
+    1.5439,
+    0.0739
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0259,
-    1.5289,
-    0.0667
+    0.0402,
+    1.5469,
+    0.0695
    ],
    "b": [
-    0.0243,
-    1.5322,
-    0.0697
+    0.0402,
+    1.5469,
+    0.0695
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0013,
+    1.5462,
+    0.0407
+   ],
+   "b": [
+    -0.0013,
+    1.5462,
+    0.0407
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0008,
+    1.5537,
+    0.0849
+   ],
+   "b": [
+    0.0008,
+    1.5537,
+    0.0849
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0166,
+    1.5557,
+    0.0624
+   ],
+   "b": [
+    -0.0166,
+    1.5557,
+    0.0624
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0154,
+    1.5555,
+    0.0625
+   ],
+   "b": [
+    0.0154,
+    1.5555,
+    0.0625
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0208,
+    1.542,
+    0.0776
+   ],
+   "b": [
+    0.0208,
+    1.542,
+    0.0776
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0204,
+    1.5424,
+    0.0787
+   ],
+   "b": [
+    -0.0204,
+    1.5424,
+    0.0787
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0158,
+    1.5595,
+    0.0798
+   ],
+   "b": [
+    -0.0158,
+    1.5595,
+    0.0798
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.013,
+    1.5428,
+    0.051
+   ],
+   "b": [
+    0.013,
+    1.5428,
+    0.051
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0251,
+    1.5238,
+    0.0749
+   ],
+   "b": [
+    -0.0251,
+    1.5238,
+    0.0749
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0234,
+    1.5236,
+    0.0626
+   ],
+   "b": [
+    0.0234,
+    1.5236,
+    0.0626
    ],
    "chain": null
   },
   {
    "a": [
     0.0003,
-    1.2586,
-    0.2083
+    1.5562,
+    0.0734
    ],
    "b": [
-    0.0005,
-    1.3654,
-    0.1718
+    0.0003,
+    1.5562,
+    0.0734
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0188,
-    0.8632,
-    0.0166
+    -0.0036,
+    1.5128,
+    0.0373
    ],
    "b": [
-    0.0179,
-    0.8625,
-    0.0178
+    -0.0036,
+    1.5128,
+    0.0373
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.001,
+    1.5276,
+    0.0861
+   ],
+   "b": [
+    0.001,
+    1.5276,
+    0.0861
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0087,
+    1.5305,
+    0.0557
+   ],
+   "b": [
+    -0.0087,
+    1.5305,
+    0.0557
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0185,
+    1.5388,
+    0.078
+   ],
+   "b": [
+    0.0185,
+    1.5388,
+    0.078
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0143,
+    1.5407,
+    0.0821
+   ],
+   "b": [
+    -0.0143,
+    1.5407,
+    0.0821
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0065,
+    1.5187,
+    0.0556
+   ],
+   "b": [
+    0.0065,
+    1.5187,
+    0.0556
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0008,
+    1.538,
+    0.0705
+   ],
+   "b": [
+    0.0008,
+    1.538,
+    0.0705
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0225,
+    1.2751,
+    0.2049
+   ],
+   "b": [
+    -0.0225,
+    1.2751,
+    0.2049
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0087,
+    1.3666,
+    0.1779
+   ],
+   "b": [
+    0.0087,
+    1.3666,
+    0.1779
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0203,
+    1.3113,
+    0.1899
+   ],
+   "b": [
+    0.0203,
+    1.3113,
+    0.1899
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0189,
+    1.3309,
+    0.1799
+   ],
+   "b": [
+    -0.0189,
+    1.3309,
+    0.1799
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0205,
+    1.2723,
+    0.2091
+   ],
+   "b": [
+    0.0205,
+    1.2723,
+    0.2091
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0146,
+    1.3045,
+    0.1966
+   ],
+   "b": [
+    -0.0146,
+    1.3045,
+    0.1966
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0107,
+    1.3349,
+    0.1724
+   ],
+   "b": [
+    0.0107,
+    1.3349,
+    0.1724
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0146,
+    1.3553,
+    0.1685
+   ],
+   "b": [
+    -0.0146,
+    1.3553,
+    0.1685
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0008,
+    1.2602,
+    0.1982
+   ],
+   "b": [
+    -0.0008,
+    1.2602,
+    0.1982
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0057,
+    1.2916,
+    0.1887
+   ],
+   "b": [
+    0.0057,
+    1.2916,
+    0.1887
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0187,
+    0.8706,
+    0.0157
+   ],
+   "b": [
+    -0.0187,
+    0.8706,
+    0.0157
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0181,
+    0.8697,
+    0.0162
+   ],
+   "b": [
+    0.0181,
+    0.8697,
+    0.0162
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    0.8655,
+    0.0312
+   ],
+   "b": [
+    -0.0006,
+    0.8655,
+    0.0312
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0004,
+    0.8561,
+    0.01
+   ],
+   "b": [
+    -0.0004,
+    0.8561,
+    0.01
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0063,
+    0.8632,
+    0.0194
+   ],
+   "b": [
+    0.0063,
+    0.8632,
+    0.0194
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.013,
+    0.8592,
+    0.0088
+   ],
+   "b": [
+    -0.013,
+    0.8592,
+    0.0088
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0059,
+    0.8682,
+    0.0196
+   ],
+   "b": [
+    -0.0059,
+    0.8682,
+    0.0196
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0122,
+    0.8586,
+    0.0089
+   ],
+   "b": [
+    0.0122,
+    0.8586,
+    0.0089
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0031,
+    0.8602,
+    0.0237
+   ],
+   "b": [
+    -0.0031,
+    0.8602,
+    0.0237
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0065,
+    0.8624,
+    0.0134
+   ],
+   "b": [
+    -0.0065,
+    0.8624,
+    0.0134
    ],
    "chain": null
   },
@@ -1684,183 +2615,2055 @@
   },
   {
    "a": [
-    0,
-    1.2455,
-    -0.0045
+    0.0315,
+    1.2702,
+    0.0157
    ],
    "b": [
-    -0.003,
-    1.2905,
-    0.0648
+    0.0315,
+    1.2702,
+    0.0157
    ],
    "chain": null
   },
   {
    "a": [
-    0.0012,
-    1.1652,
-    0.0088
+    -0.0108,
+    1.2655,
+    0.0685
    ],
    "b": [
-    -0.0017,
-    1.2079,
-    0.0869
+    -0.0108,
+    1.2655,
+    0.0685
    ],
    "chain": null
   },
   {
    "a": [
-    -0.001,
-    1.5854,
-    0.1198
+    -0.0315,
+    1.2725,
+    0.0136
    ],
    "b": [
-    -0.0002,
-    1.5957,
-    0.165
+    -0.0315,
+    1.2725,
+    0.0136
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0276,
-    1.4827,
-    0.066
+    -0.0012,
+    1.2319,
+    0.005
    ],
    "b": [
-    0.0288,
-    1.4846,
+    -0.0012,
+    1.2319,
+    0.005
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0136,
+    1.2813,
+    0.0466
+   ],
+   "b": [
+    0.0136,
+    1.2813,
+    0.0466
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0024,
+    1.2624,
+    0.0221
+   ],
+   "b": [
+    -0.0024,
+    1.2624,
+    0.0221
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.011,
+    1.2909,
+    0.0233
+   ],
+   "b": [
+    -0.011,
+    1.2909,
+    0.0233
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0169,
+    1.2734,
+    0.0434
+   ],
+   "b": [
+    -0.0169,
+    1.2734,
+    0.0434
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.013,
+    1.2646,
+    0.0635
+   ],
+   "b": [
+    0.013,
+    1.2646,
+    0.0635
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0138,
+    1.2898,
+    0.0245
+   ],
+   "b": [
+    0.0138,
+    1.2898,
+    0.0245
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0248,
+    1.1914,
+    0.037
+   ],
+   "b": [
+    0.0248,
+    1.1914,
+    0.037
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0141,
+    1.1839,
+    0.0876
+   ],
+   "b": [
+    -0.0141,
+    1.1839,
+    0.0876
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0267,
+    1.1876,
+    0.0377
+   ],
+   "b": [
+    -0.0267,
+    1.1876,
+    0.0377
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0009,
+    1.1546,
+    0.0151
+   ],
+   "b": [
+    0.0009,
+    1.1546,
+    0.0151
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0165,
+    1.2036,
+    0.0755
+   ],
+   "b": [
+    0.0165,
+    1.2036,
     0.0755
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0511,
-    1.0119,
-    0.0552
+    0.0028,
+    1.1774,
+    0.0585
    ],
    "b": [
-    0.0495,
-    1.0113,
-    0.0542
+    0.0028,
+    1.1774,
+    0.0585
    ],
    "chain": null
   },
   {
    "a": [
-    0.002,
-    1.3237,
-    -0.0033
+    -0.017,
+    1.2012,
+    0.0639
    ],
    "b": [
-    -0.0038,
-    1.373,
-    0.0509
+    -0.017,
+    1.2012,
+    0.0639
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0012,
+    1.1797,
+    0.0285
+   ],
+   "b": [
+    -0.0012,
+    1.1797,
+    0.0285
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0155,
+    1.1663,
+    0.0432
+   ],
+   "b": [
+    -0.0155,
+    1.1663,
+    0.0432
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0113,
+    1.1837,
+    0.0887
+   ],
+   "b": [
+    0.0113,
+    1.1837,
+    0.0887
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0211,
+    1.586,
+    0.1335
+   ],
+   "b": [
+    -0.0211,
+    1.586,
+    0.1335
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0038,
+    1.5866,
+    0.1667
+   ],
+   "b": [
+    0.0038,
+    1.5866,
+    0.1667
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0162,
+    1.5925,
+    0.1199
+   ],
+   "b": [
+    0.0162,
+    1.5925,
+    0.1199
    ],
    "chain": null
   },
   {
    "a": [
     -0.0005,
-    1.1054,
-    0.0264
+    1.6043,
+    0.1441
    ],
    "b": [
-    -0.0013,
-    1.1471,
-    0.1062
+    -0.0005,
+    1.6043,
+    0.1441
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0046,
+    1.5765,
+    0.1408
+   ],
+   "b": [
+    0.0046,
+    1.5765,
+    0.1408
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0131,
+    1.5851,
+    0.1535
+   ],
+   "b": [
+    -0.0131,
+    1.5851,
+    0.1535
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0063,
+    1.5762,
+    0.122
+   ],
+   "b": [
+    -0.0063,
+    1.5762,
+    0.122
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.005,
+    1.5968,
+    0.1262
+   ],
+   "b": [
+    -0.005,
+    1.5968,
+    0.1262
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0142,
+    1.5937,
+    0.1412
+   ],
+   "b": [
+    0.0142,
+    1.5937,
+    0.1412
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0014,
+    1.604,
+    0.1618
+   ],
+   "b": [
+    0.0014,
+    1.604,
+    0.1618
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0292,
+    1.48,
+    0.0794
+   ],
+   "b": [
+    -0.0292,
+    1.48,
+    0.0794
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0283,
+    1.4822,
+    0.0791
+   ],
+   "b": [
+    0.0283,
+    1.4822,
+    0.0791
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0015,
+    1.4739,
+    0.0366
+   ],
+   "b": [
+    0.0015,
+    1.4739,
+    0.0366
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0007,
+    1.4858,
+    0.0908
+   ],
+   "b": [
+    -0.0007,
+    1.4858,
+    0.0908
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0024,
+    1.4883,
+    0.0622
+   ],
+   "b": [
+    -0.0024,
+    1.4883,
+    0.0622
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.013,
+    1.4951,
+    0.0737
+   ],
+   "b": [
+    0.013,
+    1.4951,
+    0.0737
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0171,
+    1.4959,
+    0.0757
+   ],
+   "b": [
+    -0.0171,
+    1.4959,
+    0.0757
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.017,
+    1.479,
+    0.0637
+   ],
+   "b": [
+    0.017,
+    1.479,
+    0.0637
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0186,
+    1.4792,
+    0.0634
+   ],
+   "b": [
+    -0.0186,
+    1.4792,
+    0.0634
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0034,
+    1.4778,
+    0.0758
+   ],
+   "b": [
+    -0.0034,
+    1.4778,
+    0.0758
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0467,
+    1.0166,
+    0.0622
+   ],
+   "b": [
+    -0.0467,
+    1.0166,
+    0.0622
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0496,
+    1.0222,
+    0.057
+   ],
+   "b": [
+    0.0496,
+    1.0222,
+    0.057
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0043,
+    0.9834,
+    0.0895
+   ],
+   "b": [
+    0.0043,
+    0.9834,
+    0.0895
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0,
+    1.006,
+    0.0185
+   ],
+   "b": [
+    0,
+    1.006,
+    0.0185
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0,
+    1.0214,
+    0.0636
+   ],
+   "b": [
+    0,
+    1.0214,
+    0.0636
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0199,
+    0.9913,
+    0.043
+   ],
+   "b": [
+    -0.0199,
+    0.9913,
+    0.043
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0152,
+    1.0123,
+    0.0936
+   ],
+   "b": [
+    -0.0152,
+    1.0123,
+    0.0936
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0183,
+    0.9917,
+    0.0436
+   ],
+   "b": [
+    0.0183,
+    0.9917,
+    0.0436
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0168,
+    1.0131,
+    0.0905
+   ],
+   "b": [
+    0.0168,
+    1.0131,
+    0.0905
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0241,
+    0.9926,
+    0.0723
+   ],
+   "b": [
+    -0.0241,
+    0.9926,
+    0.0723
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0356,
+    1.3562,
+    0.0216
+   ],
+   "b": [
+    -0.0356,
+    1.3562,
+    0.0216
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0349,
+    1.3604,
+    0.0198
+   ],
+   "b": [
+    0.0349,
+    1.3604,
+    0.0198
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0018,
+    1.3398,
+    0.0641
+   ],
+   "b": [
+    0.0018,
+    1.3398,
+    0.0641
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0005,
+    1.3184,
+    0.0025
+   ],
+   "b": [
+    0.0005,
+    1.3184,
+    0.0025
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0003,
+    1.3499,
+    0.0243
+   ],
+   "b": [
+    0.0003,
+    1.3499,
+    0.0243
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0138,
+    1.3752,
+    0.0338
+   ],
+   "b": [
+    -0.0138,
+    1.3752,
+    0.0338
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0144,
+    1.3719,
+    0.0357
+   ],
+   "b": [
+    0.0144,
+    1.3719,
+    0.0357
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0134,
+    1.3583,
+    0.0538
+   ],
+   "b": [
+    -0.0134,
+    1.3583,
+    0.0538
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0134,
+    1.3412,
+    0.0427
+   ],
+   "b": [
+    0.0134,
+    1.3412,
+    0.0427
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0146,
+    1.3415,
+    0.0397
+   ],
+   "b": [
+    -0.0146,
+    1.3415,
+    0.0397
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0354,
+    1.1275,
+    0.058
+   ],
+   "b": [
+    -0.0354,
+    1.1275,
+    0.058
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0345,
+    1.1286,
+    0.0576
+   ],
+   "b": [
+    0.0345,
+    1.1286,
+    0.0576
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0005,
+    1.149,
+    0.1052
+   ],
+   "b": [
+    -0.0005,
+    1.149,
+    0.1052
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0005,
+    1.0933,
+    0.0342
+   ],
+   "b": [
+    0.0005,
+    1.0933,
+    0.0342
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0005,
+    1.1183,
+    0.0781
+   ],
+   "b": [
+    -0.0005,
+    1.1183,
+    0.0781
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0208,
+    1.1413,
+    0.0819
+   ],
+   "b": [
+    -0.0208,
+    1.1413,
+    0.0819
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0193,
+    1.1417,
+    0.0809
+   ],
+   "b": [
+    0.0193,
+    1.1417,
+    0.0809
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.002,
+    1.122,
+    0.0485
+   ],
+   "b": [
+    -0.002,
+    1.122,
+    0.0485
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0148,
+    1.1228,
+    0.104
+   ],
+   "b": [
+    -0.0148,
+    1.1228,
+    0.104
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0152,
+    1.1231,
+    0.1029
+   ],
+   "b": [
+    0.0152,
+    1.1231,
+    0.1029
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0359,
+    1.4482,
+    0.0629
+   ],
+   "b": [
+    0.0359,
+    1.4482,
+    0.0629
    ],
    "chain": null
   },
   {
    "a": [
     -0.0374,
-    1.4409,
+    1.4488,
+    0.0621
+   ],
+   "b": [
+    -0.0374,
+    1.4488,
+    0.0621
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0003,
+    1.4278,
+    0.0175
+   ],
+   "b": [
+    0.0003,
+    1.4278,
+    0.0175
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0007,
+    1.4258,
+    0.0816
+   ],
+   "b": [
+    -0.0007,
+    1.4258,
+    0.0816
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0001,
+    1.4449,
+    0.0516
+   ],
+   "b": [
+    -0.0001,
+    1.4449,
+    0.0516
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0145,
+    1.4476,
+    0.0726
+   ],
+   "b": [
+    -0.0145,
+    1.4476,
+    0.0726
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0148,
+    1.4451,
+    0.0749
+   ],
+   "b": [
+    0.0148,
+    1.4451,
+    0.0749
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0203,
+    1.4353,
+    0.0544
+   ],
+   "b": [
+    -0.0203,
+    1.4353,
+    0.0544
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0192,
+    1.4355,
+    0.0552
+   ],
+   "b": [
+    0.0192,
+    1.4355,
+    0.0552
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0009,
+    1.4303,
+    0.0377
+   ],
+   "b": [
+    0.0009,
+    1.4303,
+    0.0377
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0278,
+    1.4971,
+    0.0784
+   ],
+   "b": [
+    -0.0278,
+    1.4971,
+    0.0784
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0257,
+    1.5065,
+    0.0698
+   ],
+   "b": [
+    0.0257,
+    1.5065,
+    0.0698
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0027,
+    1.4832,
+    0.0411
+   ],
+   "b": [
+    -0.0027,
+    1.4832,
+    0.0411
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0044,
+    1.4953,
+    0.0891
+   ],
+   "b": [
+    0.0044,
+    1.4953,
+    0.0891
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0063,
+    1.5011,
+    0.0619
+   ],
+   "b": [
+    -0.0063,
+    1.5011,
+    0.0619
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0128,
+    1.4921,
     0.0636
    ],
    "b": [
-    0.0351,
-    1.4392,
-    0.056
+    0.0128,
+    1.4921,
+    0.0636
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0275,
-    1.4987,
-    0.0706
+    -0.0109,
+    1.5077,
+    0.0815
    ],
    "b": [
-    0.0265,
-    1.5,
-    0.0725
+    -0.0109,
+    1.5077,
+    0.0815
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0425,
-    1.0401,
-    0.0628
+    0.009,
+    1.5079,
+    0.0767
    ],
    "b": [
-    0.0415,
-    1.0432,
-    0.0654
+    0.009,
+    1.5079,
+    0.0767
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0333,
-    1.3782,
-    0.0403
+    -0.0215,
+    1.4939,
+    0.0634
    ],
    "b": [
-    0.035,
-    1.379,
-    0.0299
+    -0.0215,
+    1.4939,
+    0.0634
    ],
    "chain": null
   },
   {
    "a": [
-    -0.01,
-    1.598,
-    0.1574
+    0.022,
+    1.496,
+    0.0819
    ],
    "b": [
-    0.0145,
-    1.7068,
-    0.1079
+    0.022,
+    1.496,
+    0.0819
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0188,
+    -0.0423,
+    1.0484,
+    0.0625
+   ],
+   "b": [
+    -0.0423,
+    1.0484,
+    0.0625
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0414,
+    1.0492,
+    0.0617
+   ],
+   "b": [
+    0.0414,
+    1.0492,
+    0.0617
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0,
+    1.019,
+    0.1029
+   ],
+   "b": [
+    0,
+    1.019,
+    0.1029
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0014,
+    1.0273,
+    0.0281
+   ],
+   "b": [
+    -0.0014,
+    1.0273,
+    0.0281
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    1.0523,
+    0.0767
+   ],
+   "b": [
+    -0.0006,
+    1.0523,
+    0.0767
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0218,
+    1.0258,
+    0.0779
+   ],
+   "b": [
+    0.0218,
+    1.0258,
+    0.0779
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0231,
+    1.0266,
+    0.0765
+   ],
+   "b": [
+    -0.0231,
+    1.0266,
+    0.0765
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0176,
+    1.045,
+    0.1022
+   ],
+   "b": [
+    -0.0176,
+    1.045,
+    0.1022
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0232,
+    1.0269,
+    0.0468
+   ],
+   "b": [
+    0.0232,
+    1.0269,
+    0.0468
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0164,
+    1.0449,
+    0.1022
+   ],
+   "b": [
+    0.0164,
+    1.0449,
+    0.1022
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0355,
+    1.385,
+    0.0265
+   ],
+   "b": [
+    -0.0355,
+    1.385,
+    0.0265
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0343,
+    1.3875,
+    0.026
+   ],
+   "b": [
+    0.0343,
+    1.3875,
+    0.026
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0004,
+    1.3628,
+    0.0663
+   ],
+   "b": [
+    -0.0004,
+    1.3628,
+    0.0663
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0004,
+    1.3565,
+    0.0017
+   ],
+   "b": [
+    0.0004,
+    1.3565,
+    0.0017
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    1.3854,
+    0.0303
+   ],
+   "b": [
+    -0.0006,
+    1.3854,
+    0.0303
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0152,
+    1.3801,
+    0.0514
+   ],
+   "b": [
+    -0.0152,
+    1.3801,
+    0.0514
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0136,
+    1.3788,
+    0.0508
+   ],
+   "b": [
+    0.0136,
+    1.3788,
+    0.0508
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0114,
+    1.3994,
+    0.0429
+   ],
+   "b": [
+    0.0114,
+    1.3994,
+    0.0429
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0118,
+    1.3994,
+    0.0426
+   ],
+   "b": [
+    -0.0118,
+    1.3994,
+    0.0426
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0054,
+    1.3674,
+    0.021
+   ],
+   "b": [
+    0.0054,
+    1.3674,
+    0.021
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0622,
+    1.6434,
+    0.1268
+   ],
+   "b": [
+    -0.0622,
+    1.6434,
+    0.1268
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0618,
+    1.6542,
+    0.1222
+   ],
+   "b": [
+    0.0618,
+    1.6542,
+    0.1222
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0054,
+    1.6084,
+    0.1723
+   ],
+   "b": [
+    0.0054,
+    1.6084,
+    0.1723
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0059,
+    1.7078,
+    0.1109
+   ],
+   "b": [
+    -0.0059,
+    1.7078,
+    0.1109
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.018,
+    1.6684,
+    0.1664
+   ],
+   "b": [
+    -0.018,
+    1.6684,
+    0.1664
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0348,
+    1.6516,
+    0.1688
+   ],
+   "b": [
+    0.0348,
+    1.6516,
+    0.1688
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0165,
+    1.6151,
+    0.1264
+   ],
+   "b": [
+    -0.0165,
+    1.6151,
+    0.1264
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0454,
+    1.6107,
+    0.1429
+   ],
+   "b": [
+    0.0454,
+    1.6107,
+    0.1429
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0474,
+    1.6866,
+    0.1156
+   ],
+   "b": [
+    -0.0474,
+    1.6866,
+    0.1156
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0379,
+    1.6936,
+    0.1173
+   ],
+   "b": [
+    0.0379,
+    1.6936,
+    0.1173
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.048,
+    1.6145,
+    0.1592
+   ],
+   "b": [
+    -0.048,
+    1.6145,
+    0.1592
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0118,
+    1.687,
+    0.1448
+   ],
+   "b": [
+    0.0118,
+    1.687,
+    0.1448
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0163,
+    1.6346,
+    0.1718
+   ],
+   "b": [
+    -0.0163,
+    1.6346,
+    0.1718
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0258,
+    1.6907,
+    0.1414
+   ],
+   "b": [
+    -0.0258,
+    1.6907,
+    0.1414
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.048,
+    1.6533,
+    0.1555
+   ],
+   "b": [
+    -0.048,
+    1.6533,
+    0.1555
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0159,
+    1.6124,
+    0.1289
+   ],
+   "b": [
+    0.0159,
+    1.6124,
+    0.1289
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0413,
+    1.6739,
+    0.1457
+   ],
+   "b": [
+    0.0413,
+    1.6739,
+    0.1457
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0232,
+    1.6255,
+    0.1555
+   ],
+   "b": [
+    0.0232,
+    1.6255,
+    0.1555
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0537,
+    1.6379,
+    0.1438
+   ],
+   "b": [
+    0.0537,
+    1.6379,
+    0.1438
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0129,
+    1.6044,
+    0.1519
+   ],
+   "b": [
+    -0.0129,
+    1.6044,
+    0.1519
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0053,
+    1.6514,
+    0.171
+   ],
+   "b": [
+    0.0053,
+    1.6514,
+    0.171
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.049,
+    1.6207,
+    0.133
+   ],
+   "b": [
+    -0.049,
+    1.6207,
+    0.133
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0515,
+    1.6691,
+    0.137
+   ],
+   "b": [
+    -0.0515,
+    1.6691,
+    0.137
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0183,
+    1.7051,
+    0.1098
+   ],
+   "b": [
+    0.0183,
+    1.7051,
+    0.1098
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.029,
+    1.6258,
+    0.1499
+   ],
+   "b": [
+    -0.029,
+    1.6258,
+    0.1499
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0289,
+    1.7009,
+    0.1109
+   ],
+   "b": [
+    -0.0289,
+    1.7009,
+    0.1109
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0513,
+    1.6739,
+    0.116
+   ],
+   "b": [
+    0.0513,
+    1.6739,
+    0.116
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0066,
+    1.6717,
+    0.1623
+   ],
+   "b": [
+    0.0066,
+    1.6717,
+    0.1623
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0182,
+    1.5153,
+    0.0964
+   ],
+   "b": [
+    0.0182,
+    1.5153,
+    0.0964
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0138,
     1.51,
-    0.1151
+    0.1241
    ],
    "b": [
-    0.019,
-    1.5104,
-    0.1137
+    -0.0138,
+    1.51,
+    0.1241
    ],
    "chain": null
   },
   {
    "a": [
-    0.0539,
-    0.027,
-    0.0285
+    -0.0181,
+    1.5185,
+    0.0947
    ],
    "b": [
-    0.0917,
-    0.0503,
-    0.0924
+    -0.0181,
+    1.5185,
+    0.0947
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0134,
+    1.5106,
+    0.1227
+   ],
+   "b": [
+    0.0134,
+    1.5106,
+    0.1227
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0001,
+    1.5012,
+    0.1253
+   ],
+   "b": [
+    -0.0001,
+    1.5012,
+    0.1253
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0166,
+    1.5068,
+    0.1087
+   ],
+   "b": [
+    -0.0166,
+    1.5068,
+    0.1087
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0147,
+    1.507,
+    0.1087
+   ],
+   "b": [
+    0.0147,
+    1.507,
+    0.1087
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0096,
+    1.5009,
+    0.1223
+   ],
+   "b": [
+    -0.0096,
+    1.5009,
+    0.1223
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    1.511,
+    0.1269
+   ],
+   "b": [
+    -0.0006,
+    1.511,
+    0.1269
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0081,
+    1.502,
+    0.1206
+   ],
+   "b": [
+    0.0081,
+    1.502,
+    0.1206
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0487,
+    0.0138,
+    0.0505
+   ],
+   "b": [
+    0.0487,
+    0.0138,
+    0.0505
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0976,
+    0.0535,
+    0.085
+   ],
+   "b": [
+    0.0976,
+    0.0535,
+    0.085
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.069,
+    0.0558,
+    0.0475
+   ],
+   "b": [
+    0.069,
+    0.0558,
+    0.0475
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0593,
+    0.0526,
+    0.0845
+   ],
+   "b": [
+    0.0593,
+    0.0526,
+    0.0845
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0828,
+    0.0238,
+    0.0576
+   ],
+   "b": [
+    0.0828,
+    0.0238,
+    0.0576
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0661,
+    0.0296,
+    0.0242
+   ],
+   "b": [
+    0.0661,
+    0.0296,
+    0.0242
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.079,
+    0.0302,
+    0.0842
+   ],
+   "b": [
+    0.079,
+    0.0302,
+    0.0842
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.049,
+    0.039,
+    0.0444
+   ],
+   "b": [
+    0.049,
+    0.039,
+    0.0444
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0882,
+    0.0466,
+    0.0637
+   ],
+   "b": [
+    0.0882,
+    0.0466,
+    0.0637
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.063,
+    0.0374,
+    0.0662
+   ],
+   "b": [
+    0.063,
+    0.0374,
+    0.0662
    ],
    "chain": "left-leg"
   },
@@ -1892,14 +4695,131 @@
   },
   {
    "a": [
-    0.0857,
-    0.0436,
+    0.0913,
+    0.028,
+    0.0907
+   ],
+   "b": [
+    0.0913,
+    0.028,
+    0.0907
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.112,
+    0.0463,
+    0.1126
+   ],
+   "b": [
+    0.112,
+    0.0463,
+    0.1126
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.095,
+    0.0548,
     0.0888
    ],
    "b": [
-    0.1129,
-    0.0387,
-    0.1104
+    0.095,
+    0.0548,
+    0.0888
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1138,
+    0.031,
+    0.0958
+   ],
+   "b": [
+    0.1138,
+    0.031,
+    0.0958
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0902,
+    0.0429,
+    0.1077
+   ],
+   "b": [
+    0.0902,
+    0.0429,
+    0.1077
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1048,
+    0.0302,
+    0.1117
+   ],
+   "b": [
+    0.1048,
+    0.0302,
+    0.1117
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1035,
+    0.0394,
+    0.085
+   ],
+   "b": [
+    0.1035,
+    0.0394,
+    0.085
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0826,
+    0.0456,
+    0.0934
+   ],
+   "b": [
+    0.0826,
+    0.0456,
+    0.0934
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1027,
+    0.0545,
+    0.103
+   ],
+   "b": [
+    0.1027,
+    0.0545,
+    0.103
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0949,
+    0.0299,
+    0.1039
+   ],
+   "b": [
+    0.0949,
+    0.0299,
+    0.1039
    ],
    "chain": "left-leg"
   },
@@ -2087,14 +5007,365 @@
   },
   {
    "a": [
-    0.0335,
-    0.8342,
-    0.0834
+    0.036,
+    0.8331,
+    0.0529
    ],
    "b": [
-    0.1123,
-    1.0345,
-    0.0577
+    0.036,
+    0.8331,
+    0.0529
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1277,
+    1.0291,
+    0.0838
+   ],
+   "b": [
+    0.1277,
+    1.0291,
+    0.0838
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0367,
+    0.9722,
+    0.0072
+   ],
+   "b": [
+    0.0367,
+    0.9722,
+    0.0072
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1034,
+    0.9158,
+    0.101
+   ],
+   "b": [
+    0.1034,
+    0.9158,
+    0.101
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0144,
+    0.8809,
+    0.1377
+   ],
+   "b": [
+    0.0144,
+    0.8809,
+    0.1377
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1297,
+    0.976,
+    0.1388
+   ],
+   "b": [
+    0.1297,
+    0.976,
+    0.1388
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.052,
+    0.9065,
+    0.0408
+   ],
+   "b": [
+    0.052,
+    0.9065,
+    0.0408
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0798,
+    0.9714,
+    0.0654
+   ],
+   "b": [
+    0.0798,
+    0.9714,
+    0.0654
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.066,
+    1.0254,
+    0.0352
+   ],
+   "b": [
+    0.066,
+    1.0254,
+    0.0352
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0547,
+    0.8836,
+    0.096
+   ],
+   "b": [
+    0.0547,
+    0.8836,
+    0.096
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0161,
+    0.8458,
+    0.0975
+   ],
+   "b": [
+    0.0161,
+    0.8458,
+    0.0975
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0732,
+    0.8595,
+    0.0327
+   ],
+   "b": [
+    0.0732,
+    0.8595,
+    0.0327
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1251,
+    0.9791,
+    0.0911
+   ],
+   "b": [
+    0.1251,
+    0.9791,
+    0.0911
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0974,
+    0.9047,
+    0.0563
+   ],
+   "b": [
+    0.0974,
+    0.9047,
+    0.0563
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0679,
+    0.9329,
+    0.0828
+   ],
+   "b": [
+    0.0679,
+    0.9329,
+    0.0828
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0601,
+    0.9469,
+    0.0319
+   ],
+   "b": [
+    0.0601,
+    0.9469,
+    0.0319
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0975,
+    1.0087,
+    0.0582
+   ],
+   "b": [
+    0.0975,
+    1.0087,
+    0.0582
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.119,
+    0.9473,
+    0.1166
+   ],
+   "b": [
+    0.119,
+    0.9473,
+    0.1166
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0544,
+    0.9895,
+    0.0378
+   ],
+   "b": [
+    0.0544,
+    0.9895,
+    0.0378
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1389,
+    1.0045,
+    0.1149
+   ],
+   "b": [
+    0.1389,
+    1.0045,
+    0.1149
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1039,
+    0.946,
+    0.076
+   ],
+   "b": [
+    0.1039,
+    0.946,
+    0.076
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0577,
+    0.8653,
+    0.0645
+   ],
+   "b": [
+    0.0577,
+    0.8653,
+    0.0645
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0675,
+    0.9026,
+    0.0707
+   ],
+   "b": [
+    0.0675,
+    0.9026,
+    0.0707
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0723,
+    0.9059,
+    0.1091
+   ],
+   "b": [
+    0.0723,
+    0.9059,
+    0.1091
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0812,
+    0.9309,
+    0.0544
+   ],
+   "b": [
+    0.0812,
+    0.9309,
+    0.0544
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0563,
+    0.9986,
+    0.0086
+   ],
+   "b": [
+    0.0563,
+    0.9986,
+    0.0086
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0056,
+    0.8723,
+    0.1103
+   ],
+   "b": [
+    0.0056,
+    0.8723,
+    0.1103
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0379,
+    0.8885,
+    0.1205
+   ],
+   "b": [
+    0.0379,
+    0.8885,
+    0.1205
    ],
    "chain": null
   },
@@ -2126,14 +5397,131 @@
   },
   {
    "a": [
-    0.0084,
-    1.5683,
-    0.1337
+    0.0066,
+    1.5686,
+    0.1613
    ],
    "b": [
-    0.0116,
+    0.0066,
     1.5686,
-    0.1694
+    0.1613
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.006,
+    1.5621,
+    0.134
+   ],
+   "b": [
+    0.006,
+    1.5621,
+    0.134
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0104,
+    1.5747,
+    0.1451
+   ],
+   "b": [
+    0.0104,
+    1.5747,
+    0.1451
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0059,
+    1.5615,
+    0.148
+   ],
+   "b": [
+    0.0059,
+    1.5615,
+    0.148
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0113,
+    1.5621,
+    0.1691
+   ],
+   "b": [
+    0.0113,
+    1.5621,
+    0.1691
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0134,
+    1.5732,
+    0.1552
+   ],
+   "b": [
+    0.0134,
+    1.5732,
+    0.1552
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0086,
+    1.5615,
+    0.1565
+   ],
+   "b": [
+    0.0086,
+    1.5615,
+    0.1565
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0072,
+    1.5673,
+    0.141
+   ],
+   "b": [
+    0.0072,
+    1.5673,
+    0.141
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0098,
+    1.5762,
+    0.1632
+   ],
+   "b": [
+    0.0098,
+    1.5762,
+    0.1632
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0138,
+    1.5681,
+    0.1486
+   ],
+   "b": [
+    0.0138,
+    1.5681,
+    0.1486
    ],
    "chain": null
   },
@@ -2204,40 +5592,391 @@
   },
   {
    "a": [
-    0.0188,
-    1.5405,
-    0.1573
+    -0.0031,
+    1.5537,
+    0.1529
    ],
    "b": [
-    0.015,
-    1.6098,
-    0.1497
+    -0.0031,
+    1.5537,
+    0.1529
    ],
    "chain": null
   },
   {
    "a": [
-    0.0682,
-    0.0389,
-    0.1181
+    0.006,
+    1.6112,
+    0.1697
    ],
    "b": [
-    0.0936,
-    0.0584,
-    0.1373
+    0.006,
+    1.6112,
+    0.1697
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0417,
+    1.5804,
+    0.1457
+   ],
+   "b": [
+    0.0417,
+    1.5804,
+    0.1457
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0101,
+    1.5763,
+    0.1777
+   ],
+   "b": [
+    0.0101,
+    1.5763,
+    0.1777
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0276,
+    1.5492,
+    0.1358
+   ],
+   "b": [
+    0.0276,
+    1.5492,
+    0.1358
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0239,
+    1.5451,
+    0.1667
+   ],
+   "b": [
+    0.0239,
+    1.5451,
+    0.1667
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0122,
+    1.5769,
+    0.1354
+   ],
+   "b": [
+    0.0122,
+    1.5769,
+    0.1354
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0003,
+    1.5451,
+    0.1789
+   ],
+   "b": [
+    -0.0003,
+    1.5451,
+    0.1789
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0258,
+    1.569,
+    0.1601
+   ],
+   "b": [
+    0.0258,
+    1.569,
+    0.1601
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0453,
+    1.5582,
+    0.1466
+   ],
+   "b": [
+    0.0453,
+    1.5582,
+    0.1466
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0699,
+    0.0387,
+    0.1165
+   ],
+   "b": [
+    0.0699,
+    0.0387,
+    0.1165
    ],
    "chain": "left-leg"
   },
   {
    "a": [
-    0.003,
-    1.581,
-    0.1863
+    0.0933,
+    0.0567,
+    0.1394
    ],
    "b": [
-    -0.0004,
-    1.6119,
-    0.1707
+    0.0933,
+    0.0567,
+    0.1394
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0762,
+    0.0621,
+    0.1224
+   ],
+   "b": [
+    0.0762,
+    0.0621,
+    0.1224
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.088,
+    0.0358,
+    0.1305
+   ],
+   "b": [
+    0.088,
+    0.0358,
+    0.1305
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0754,
+    0.0482,
+    0.1393
+   ],
+   "b": [
+    0.0754,
+    0.0482,
+    0.1393
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0822,
+    0.0474,
+    0.1202
+   ],
+   "b": [
+    0.0822,
+    0.0474,
+    0.1202
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0694,
+    0.049,
+    0.1261
+   ],
+   "b": [
+    0.0694,
+    0.049,
+    0.1261
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0886,
+    0.0632,
+    0.127
+   ],
+   "b": [
+    0.0886,
+    0.0632,
+    0.127
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.075,
+    0.036,
+    0.1319
+   ],
+   "b": [
+    0.075,
+    0.036,
+    0.1319
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0886,
+    0.0486,
+    0.1309
+   ],
+   "b": [
+    0.0886,
+    0.0486,
+    0.1309
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    -0.0014,
+    1.5877,
+    0.1887
+   ],
+   "b": [
+    -0.0014,
+    1.5877,
+    0.1887
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0008,
+    1.6115,
+    0.1695
+   ],
+   "b": [
+    0.0008,
+    1.6115,
+    0.1695
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    1.6009,
+    0.1806
+   ],
+   "b": [
+    -0.0006,
+    1.6009,
+    0.1806
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0059,
+    1.5806,
+    0.1806
+   ],
+   "b": [
+    0.0059,
+    1.5806,
+    0.1806
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0058,
+    1.5921,
+    0.18
+   ],
+   "b": [
+    0.0058,
+    1.5921,
+    0.18
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0034,
+    1.6046,
+    0.1734
+   ],
+   "b": [
+    0.0034,
+    1.6046,
+    0.1734
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0022,
+    1.5939,
+    0.184
+   ],
+   "b": [
+    -0.0022,
+    1.5939,
+    0.184
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0036,
+    1.5827,
+    0.1869
+   ],
+   "b": [
+    0.0036,
+    1.5827,
+    0.1869
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0011,
+    1.598,
+    0.1746
+   ],
+   "b": [
+    0.0011,
+    1.598,
+    0.1746
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0009,
+    1.6092,
+    0.1754
+   ],
+   "b": [
+    -0.0009,
+    1.6092,
+    0.1754
    ],
    "chain": null
   },
@@ -2256,40 +5995,625 @@
   },
   {
    "a": [
-    0.0147,
-    1.5508,
-    0.1414
+    -0.0008,
+    1.5548,
+    0.1498
    ],
    "b": [
-    0.0104,
-    1.5929,
-    0.1149
+    -0.0008,
+    1.5548,
+    0.1498
    ],
    "chain": null
   },
   {
    "a": [
-    0.0165,
-    1.6534,
-    -0.0173
+    0.0093,
+    1.5852,
+    0.1035
    ],
    "b": [
-    0.0313,
-    1.6887,
-    0.1192
+    0.0093,
+    1.5852,
+    0.1035
    ],
    "chain": null
   },
   {
    "a": [
-    0.0655,
-    0.4484,
-    0.1068
+    0.026,
+    1.5519,
+    0.1266
    ],
    "b": [
-    0.0991,
-    0.4708,
-    0.1156
+    0.026,
+    1.5519,
+    0.1266
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0105,
+    1.5812,
+    0.1346
+   ],
+   "b": [
+    0.0105,
+    1.5812,
+    0.1346
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0002,
+    1.556,
+    0.1277
+   ],
+   "b": [
+    -0.0002,
+    1.556,
+    0.1277
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0168,
+    1.5606,
+    0.1424
+   ],
+   "b": [
+    0.0168,
+    1.5606,
+    0.1424
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0113,
+    1.5757,
+    0.1184
+   ],
+   "b": [
+    0.0113,
+    1.5757,
+    0.1184
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0175,
+    1.5907,
+    0.1237
+   ],
+   "b": [
+    0.0175,
+    1.5907,
+    0.1237
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0026,
+    1.589,
+    0.1174
+   ],
+   "b": [
+    0.0026,
+    1.589,
+    0.1174
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.018,
+    1.5676,
+    0.1289
+   ],
+   "b": [
+    0.018,
+    1.5676,
+    0.1289
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0066,
+    1.707,
+    0.1006
+   ],
+   "b": [
+    -0.0066,
+    1.707,
+    0.1006
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0566,
+    1.6028,
+    0.019
+   ],
+   "b": [
+    0.0566,
+    1.6028,
+    0.019
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0548,
+    1.6236,
+    0.1228
+   ],
+   "b": [
+    0.0548,
+    1.6236,
+    0.1228
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0017,
+    1.6845,
+    0.0037
+   ],
+   "b": [
+    0.0017,
+    1.6845,
+    0.0037
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0687,
+    1.6747,
+    0.0581
+   ],
+   "b": [
+    0.0687,
+    1.6747,
+    0.0581
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0482,
+    1.6848,
+    0.1157
+   ],
+   "b": [
+    0.0482,
+    1.6848,
+    0.1157
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0317,
+    1.641,
+    -0.0129
+   ],
+   "b": [
+    0.0317,
+    1.641,
+    -0.0129
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0203,
+    1.7099,
+    0.0493
+   ],
+   "b": [
+    0.0203,
+    1.7099,
+    0.0493
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0721,
+    1.6206,
+    0.069
+   ],
+   "b": [
+    0.0721,
+    1.6206,
+    0.069
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.046,
+    1.6812,
+    0.0172
+   ],
+   "b": [
+    0.046,
+    1.6812,
+    0.0172
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0634,
+    1.6527,
+    0.0946
+   ],
+   "b": [
+    0.0634,
+    1.6527,
+    0.0946
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.058,
+    1.6395,
+    0.0212
+   ],
+   "b": [
+    0.058,
+    1.6395,
+    0.0212
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0434,
+    1.6995,
+    0.0737
+   ],
+   "b": [
+    0.0434,
+    1.6995,
+    0.0737
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0232,
+    1.703,
+    0.1105
+   ],
+   "b": [
+    0.0232,
+    1.703,
+    0.1105
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0014,
+    1.7043,
+    0.0277
+   ],
+   "b": [
+    -0.0014,
+    1.7043,
+    0.0277
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0047,
+    1.6552,
+    -0.0071
+   ],
+   "b": [
+    0.0047,
+    1.6552,
+    -0.0071
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0028,
+    1.7106,
+    0.0694
+   ],
+   "b": [
+    -0.0028,
+    1.7106,
+    0.0694
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0616,
+    1.6023,
+    0.0488
+   ],
+   "b": [
+    0.0616,
+    1.6023,
+    0.0488
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0619,
+    1.6533,
+    0.1221
+   ],
+   "b": [
+    0.0619,
+    1.6533,
+    0.1221
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0635,
+    1.6245,
+    0.0949
+   ],
+   "b": [
+    0.0635,
+    1.6245,
+    0.0949
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0485,
+    1.6242,
+    0.0007
+   ],
+   "b": [
+    0.0485,
+    1.6242,
+    0.0007
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0679,
+    1.6457,
+    0.0455
+   ],
+   "b": [
+    0.0679,
+    1.6457,
+    0.0455
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0196,
+    1.7113,
+    0.0839
+   ],
+   "b": [
+    0.0196,
+    1.7113,
+    0.0839
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0225,
+    1.6922,
+    0.0151
+   ],
+   "b": [
+    0.0225,
+    1.6922,
+    0.0151
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0484,
+    1.6963,
+    0.0498
+   ],
+   "b": [
+    0.0484,
+    1.6963,
+    0.0498
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0637,
+    1.6711,
+    0.0345
+   ],
+   "b": [
+    0.0637,
+    1.6711,
+    0.0345
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0694,
+    1.6523,
+    0.072
+   ],
+   "b": [
+    0.0694,
+    1.6523,
+    0.072
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0352,
+    1.6658,
+    0.0045
+   ],
+   "b": [
+    0.0352,
+    1.6658,
+    0.0045
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0606,
+    0.4566,
+    0.1121
+   ],
+   "b": [
+    0.0606,
+    0.4566,
+    0.1121
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.1022,
+    0.4615,
+    0.114
+   ],
+   "b": [
+    0.1022,
+    0.4615,
+    0.114
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0836,
+    0.4396,
+    0.1099
+   ],
+   "b": [
+    0.0836,
+    0.4396,
+    0.1099
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0789,
+    0.4773,
+    0.1083
+   ],
+   "b": [
+    0.0789,
+    0.4773,
+    0.1083
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0791,
+    0.4596,
+    0.1212
+   ],
+   "b": [
+    0.0791,
+    0.4596,
+    0.1212
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0738,
+    0.4516,
+    0.1012
+   ],
+   "b": [
+    0.0738,
+    0.4516,
+    0.1012
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0936,
+    0.475,
+    0.1181
+   ],
+   "b": [
+    0.0936,
+    0.475,
+    0.1181
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0876,
+    0.4561,
+    0.1076
+   ],
+   "b": [
+    0.0876,
+    0.4561,
+    0.1076
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0677,
+    0.4705,
+    0.1165
+   ],
+   "b": [
+    0.0677,
+    0.4705,
+    0.1165
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0766,
+    0.4637,
+    0.1047
+   ],
+   "b": [
+    0.0766,
+    0.4637,
+    0.1047
    ],
    "chain": "left-leg"
   },
@@ -2334,14 +6658,365 @@
   },
   {
    "a": [
-    0.0682,
-    1.2851,
-    -0.0128
+    0.1641,
+    1.4149,
+    0.0392
    ],
    "b": [
-    0.1458,
-    1.4326,
-    0.0769
+    0.1641,
+    1.4149,
+    0.0392
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.092,
+    1.2629,
+    0.0038
+   ],
+   "b": [
+    0.092,
+    1.2629,
+    0.0038
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0572,
+    1.3762,
+    0.0117
+   ],
+   "b": [
+    0.0572,
+    1.3762,
+    0.0117
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1286,
+    1.3367,
+    0.0376
+   ],
+   "b": [
+    0.1286,
+    1.3367,
+    0.0376
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1264,
+    1.403,
+    0.1003
+   ],
+   "b": [
+    0.1264,
+    1.403,
+    0.1003
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0667,
+    1.3177,
+    -0.0011
+   ],
+   "b": [
+    0.0667,
+    1.3177,
+    -0.0011
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0964,
+    1.4038,
+    0.048
+   ],
+   "b": [
+    0.0964,
+    1.4038,
+    0.048
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1507,
+    1.3739,
+    0.0646
+   ],
+   "b": [
+    0.1507,
+    1.3739,
+    0.0646
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1145,
+    1.2989,
+    0.0181
+   ],
+   "b": [
+    0.1145,
+    1.2989,
+    0.0181
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0993,
+    1.3665,
+    0.0253
+   ],
+   "b": [
+    0.0993,
+    1.3665,
+    0.0253
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1552,
+    1.4251,
+    0.0786
+   ],
+   "b": [
+    0.1552,
+    1.4251,
+    0.0786
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1315,
+    1.3947,
+    0.0342
+   ],
+   "b": [
+    0.1315,
+    1.3947,
+    0.0342
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0693,
+    1.4089,
+    0.0238
+   ],
+   "b": [
+    0.0693,
+    1.4089,
+    0.0238
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1052,
+    1.3968,
+    0.0131
+   ],
+   "b": [
+    0.1052,
+    1.3968,
+    0.0131
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0983,
+    1.335,
+    0.0158
+   ],
+   "b": [
+    0.0983,
+    1.335,
+    0.0158
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1167,
+    1.4147,
+    0.0708
+   ],
+   "b": [
+    0.1167,
+    1.4147,
+    0.0708
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0589,
+    1.3454,
+    0.0084
+   ],
+   "b": [
+    0.0589,
+    1.3454,
+    0.0084
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1265,
+    1.3648,
+    0.0477
+   ],
+   "b": [
+    0.1265,
+    1.3648,
+    0.0477
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0771,
+    1.2904,
+    -0.0044
+   ],
+   "b": [
+    0.0771,
+    1.2904,
+    -0.0044
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.142,
+    1.4018,
+    0.0603
+   ],
+   "b": [
+    0.142,
+    1.4018,
+    0.0603
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0836,
+    1.3803,
+    0.0076
+   ],
+   "b": [
+    0.0836,
+    1.3803,
+    0.0076
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1174,
+    1.3915,
+    0.0603
+   ],
+   "b": [
+    0.1174,
+    1.3915,
+    0.0603
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1392,
+    1.419,
+    0.041
+   ],
+   "b": [
+    0.1392,
+    1.419,
+    0.041
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0887,
+    1.3101,
+    0.0082
+   ],
+   "b": [
+    0.0887,
+    1.3101,
+    0.0082
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0882,
+    1.3911,
+    0.0283
+   ],
+   "b": [
+    0.0882,
+    1.3911,
+    0.0283
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1204,
+    1.3215,
+    0.022
+   ],
+   "b": [
+    0.1204,
+    1.3215,
+    0.022
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1088,
+    1.277,
+    0.0133
+   ],
+   "b": [
+    0.1088,
+    1.277,
+    0.0133
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.1366,
+    1.3865,
+    0.0772
+   ],
+   "b": [
+    0.1366,
+    1.3865,
+    0.0772
    ],
    "chain": null
   },
@@ -2425,27 +7100,261 @@
   },
   {
    "a": [
-    0.0642,
-    0.0565,
-    0.0495
+    0.0505,
+    0.0558,
+    0.0668
    ],
    "b": [
-    0.0765,
-    0.0666,
-    0.1058
+    0.0505,
+    0.0558,
+    0.0668
    ],
    "chain": "left-leg"
   },
   {
    "a": [
-    0.0477,
-    1.5787,
-    0.0376
+    0.0847,
+    0.0716,
+    0.1005
    ],
    "b": [
-    0.0454,
-    1.5976,
-    0.1307
+    0.0847,
+    0.0716,
+    0.1005
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0898,
+    0.0536,
+    0.0652
+   ],
+   "b": [
+    0.0898,
+    0.0536,
+    0.0652
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0608,
+    0.0807,
+    0.0815
+   ],
+   "b": [
+    0.0608,
+    0.0807,
+    0.0815
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.065,
+    0.0495,
+    0.0936
+   ],
+   "b": [
+    0.065,
+    0.0495,
+    0.0936
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.079,
+    0.0787,
+    0.0603
+   ],
+   "b": [
+    0.079,
+    0.0787,
+    0.0603
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0681,
+    0.0586,
+    0.049
+   ],
+   "b": [
+    0.0681,
+    0.0586,
+    0.049
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.087,
+    0.074,
+    0.0795
+   ],
+   "b": [
+    0.087,
+    0.074,
+    0.0795
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0705,
+    0.0521,
+    0.073
+   ],
+   "b": [
+    0.0705,
+    0.0521,
+    0.073
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0649,
+    0.0691,
+    0.097
+   ],
+   "b": [
+    0.0649,
+    0.0691,
+    0.097
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0137,
+    1.5811,
+    0.0973
+   ],
+   "b": [
+    0.0137,
+    1.5811,
+    0.0973
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0613,
+    1.5952,
+    0.0352
+   ],
+   "b": [
+    0.0613,
+    1.5952,
+    0.0352
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.067,
+    1.6281,
+    0.0982
+   ],
+   "b": [
+    0.067,
+    1.6281,
+    0.0982
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.06,
+    1.5806,
+    0.1295
+   ],
+   "b": [
+    0.06,
+    1.5806,
+    0.1295
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0564,
+    1.5724,
+    0.0772
+   ],
+   "b": [
+    0.0564,
+    1.5724,
+    0.0772
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0717,
+    1.6108,
+    0.0663
+   ],
+   "b": [
+    0.0717,
+    1.6108,
+    0.0663
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0349,
+    1.5981,
+    0.0766
+   ],
+   "b": [
+    0.0349,
+    1.5981,
+    0.0766
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0419,
+    1.5727,
+    0.0475
+   ],
+   "b": [
+    0.0419,
+    1.5727,
+    0.0475
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0574,
+    1.596,
+    0.0993
+   ],
+   "b": [
+    0.0574,
+    1.596,
+    0.0993
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0537,
+    1.6154,
+    0.121
+   ],
+   "b": [
+    0.0537,
+    1.6154,
+    0.121
    ],
    "chain": null
   },
@@ -2581,40 +7490,391 @@
   },
   {
    "a": [
-    0.0459,
-    1.5587,
-    0.144
+    0.0329,
+    1.5735,
+    0.1608
    ],
    "b": [
-    0.046,
-    1.6145,
-    0.1423
+    0.0329,
+    1.5735,
+    0.1608
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0322,
-    1.5213,
-    0.154
+    0.0622,
+    1.5768,
+    0.1222
    ],
    "b": [
-    0.0566,
-    1.5716,
-    0.0955
+    0.0622,
+    1.5768,
+    0.1222
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0015,
-    1.3589,
-    0.174
+    0.0513,
+    1.6144,
+    0.1517
    ],
    "b": [
-    0.0017,
-    1.3982,
-    0.1314
+    0.0513,
+    1.6144,
+    0.1517
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.034,
+    1.5933,
+    0.1381
+   ],
+   "b": [
+    0.034,
+    1.5933,
+    0.1381
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0477,
+    1.5643,
+    0.1411
+   ],
+   "b": [
+    0.0477,
+    1.5643,
+    0.1411
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0548,
+    1.5858,
+    0.1404
+   ],
+   "b": [
+    0.0548,
+    1.5858,
+    0.1404
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0402,
+    1.5804,
+    0.147
+   ],
+   "b": [
+    0.0402,
+    1.5804,
+    0.147
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0487,
+    1.5973,
+    0.1495
+   ],
+   "b": [
+    0.0487,
+    1.5973,
+    0.1495
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.04,
+    1.6063,
+    0.1419
+   ],
+   "b": [
+    0.04,
+    1.6063,
+    0.1419
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0423,
+    1.5635,
+    0.1534
+   ],
+   "b": [
+    0.0423,
+    1.5635,
+    0.1534
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0535,
+    1.5738,
+    0.0964
+   ],
+   "b": [
+    -0.0535,
+    1.5738,
+    0.0964
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0084,
+    1.5012,
+    0.1665
+   ],
+   "b": [
+    0.0084,
+    1.5012,
+    0.1665
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0526,
+    1.5753,
+    0.0949
+   ],
+   "b": [
+    0.0526,
+    1.5753,
+    0.0949
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0376,
+    1.5171,
+    0.1244
+   ],
+   "b": [
+    -0.0376,
+    1.5171,
+    0.1244
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0376,
+    1.5207,
+    0.1168
+   ],
+   "b": [
+    0.0376,
+    1.5207,
+    0.1168
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0411,
+    1.5635,
+    0.1383
+   ],
+   "b": [
+    0.0411,
+    1.5635,
+    0.1383
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.042,
+    1.5603,
+    0.1379
+   ],
+   "b": [
+    -0.042,
+    1.5603,
+    0.1379
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0228,
+    1.524,
+    0.1599
+   ],
+   "b": [
+    -0.0228,
+    1.524,
+    0.1599
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0225,
+    1.5298,
+    0.1491
+   ],
+   "b": [
+    0.0225,
+    1.5298,
+    0.1491
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0375,
+    1.5428,
+    0.1
+   ],
+   "b": [
+    -0.0375,
+    1.5428,
+    0.1
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0272,
+    1.3749,
+    0.1492
+   ],
+   "b": [
+    -0.0272,
+    1.3749,
+    0.1492
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0247,
+    1.3914,
+    0.142
+   ],
+   "b": [
+    0.0247,
+    1.3914,
+    0.142
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0132,
+    1.3632,
+    0.1771
+   ],
+   "b": [
+    0.0132,
+    1.3632,
+    0.1771
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0113,
+    1.403,
+    0.1371
+   ],
+   "b": [
+    -0.0113,
+    1.403,
+    0.1371
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0016,
+    1.3857,
+    0.1634
+   ],
+   "b": [
+    -0.0016,
+    1.3857,
+    0.1634
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0169,
+    1.3643,
+    0.1735
+   ],
+   "b": [
+    -0.0169,
+    1.3643,
+    0.1735
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.014,
+    1.3691,
+    0.149
+   ],
+   "b": [
+    0.014,
+    1.3691,
+    0.149
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0061,
+    1.3786,
+    0.1363
+   ],
+   "b": [
+    -0.0061,
+    1.3786,
+    0.1363
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0087,
+    1.3671,
+    0.1556
+   ],
+   "b": [
+    -0.0087,
+    1.3671,
+    0.1556
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.007,
+    1.3987,
+    0.1464
+   ],
+   "b": [
+    0.007,
+    1.3987,
+    0.1464
    ],
    "chain": null
   },
@@ -2828,53 +8088,755 @@
   },
   {
    "a": [
-    0.0594,
-    0.0555,
-    0.1133
+    0.0605,
+    0.0504,
+    0.109
    ],
    "b": [
-    0.0965,
-    0.0603,
-    0.1014
+    0.0605,
+    0.0504,
+    0.109
    ],
    "chain": "left-leg"
   },
   {
    "a": [
-    -0.0964,
-    0.0618,
-    0.1006
+    0.0966,
+    0.0582,
+    0.1008
    ],
    "b": [
-    -0.0611,
-    0.0591,
-    0.1168
+    0.0966,
+    0.0582,
+    0.1008
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0799,
+    0.0641,
+    0.1198
+   ],
+   "b": [
+    0.0799,
+    0.0641,
+    0.1198
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0779,
+    0.0485,
+    0.0981
+   ],
+   "b": [
+    0.0779,
+    0.0485,
+    0.0981
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0841,
+    0.0718,
+    0.1023
+   ],
+   "b": [
+    0.0841,
+    0.0718,
+    0.1023
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.07,
+    0.0661,
+    0.1068
+   ],
+   "b": [
+    0.07,
+    0.0661,
+    0.1068
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0822,
+    0.0502,
+    0.1127
+   ],
+   "b": [
+    0.0822,
+    0.0502,
+    0.1127
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0687,
+    0.0544,
+    0.1194
+   ],
+   "b": [
+    0.0687,
+    0.0544,
+    0.1194
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0912,
+    0.067,
+    0.1124
+   ],
+   "b": [
+    0.0912,
+    0.067,
+    0.1124
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    0.0803,
+    0.0594,
+    0.1044
+   ],
+   "b": [
+    0.0803,
+    0.0594,
+    0.1044
+   ],
+   "chain": "left-leg"
+  },
+  {
+   "a": [
+    -0.0939,
+    0.0529,
+    0.1012
+   ],
+   "b": [
+    -0.0939,
+    0.0529,
+    0.1012
    ],
    "chain": "right-leg"
   },
   {
    "a": [
-    0.0082,
-    1.2218,
-    0.0001
+    -0.0588,
+    0.0541,
+    0.1109
    ],
    "b": [
-    -0.0097,
-    1.2638,
-    0.069
+    -0.0588,
+    0.0541,
+    0.1109
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0802,
+    0.0649,
+    0.1195
+   ],
+   "b": [
+    -0.0802,
+    0.0649,
+    0.1195
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0846,
+    0.0707,
+    0.1012
+   ],
+   "b": [
+    -0.0846,
+    0.0707,
+    0.1012
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0779,
+    0.0481,
+    0.1106
+   ],
+   "b": [
+    -0.0779,
+    0.0481,
+    0.1106
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.068,
+    0.0646,
+    0.1063
+   ],
+   "b": [
+    -0.068,
+    0.0646,
+    0.1063
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0923,
+    0.063,
+    0.1111
+   ],
+   "b": [
+    -0.0923,
+    0.063,
+    0.1111
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0808,
+    0.0509,
+    0.0979
+   ],
+   "b": [
+    -0.0808,
+    0.0509,
+    0.0979
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.069,
+    0.0578,
+    0.1197
+   ],
+   "b": [
+    -0.069,
+    0.0578,
+    0.1197
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0808,
+    0.0603,
+    0.1064
+   ],
+   "b": [
+    -0.0808,
+    0.0603,
+    0.1064
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0316,
+    1.2408,
+    0.0261
+   ],
+   "b": [
+    -0.0316,
+    1.2408,
+    0.0261
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0031,
-    1.5536,
+    0.033,
+    1.2429,
+    0.0199
+   ],
+   "b": [
+    0.033,
+    1.2429,
+    0.0199
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0059,
+    1.2408,
     0.0765
    ],
    "b": [
-    0.0036,
-    1.6482,
-    -0.0221
+    0.0059,
+    1.2408,
+    0.0765
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0001,
+    1.2048,
+    0.0091
+   ],
+   "b": [
+    0.0001,
+    1.2048,
+    0.0091
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0026,
+    1.2541,
+    0.041
+   ],
+   "b": [
+    0.0026,
+    1.2541,
+    0.041
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.018,
+    1.2351,
+    0.0558
+   ],
+   "b": [
+    -0.018,
+    1.2351,
+    0.0558
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0028,
+    1.2342,
+    0.0174
+   ],
+   "b": [
+    0.0028,
+    1.2342,
+    0.0174
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0128,
+    1.2587,
+    0.0681
+   ],
+   "b": [
+    -0.0128,
+    1.2587,
+    0.0681
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0156,
+    1.2334,
+    0.051
+   ],
+   "b": [
+    0.0156,
+    1.2334,
+    0.051
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0151,
+    1.2231,
+    0.0299
+   ],
+   "b": [
+    -0.0151,
+    1.2231,
+    0.0299
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0607,
+    1.5882,
+    0.0365
+   ],
+   "b": [
+    -0.0607,
+    1.5882,
+    0.0365
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0607,
+    1.6045,
+    0.0264
+   ],
+   "b": [
+    0.0607,
+    1.6045,
+    0.0264
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0115,
+    1.6555,
+    -0.0115
+   ],
+   "b": [
+    -0.0115,
+    1.6555,
+    -0.0115
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0076,
+    1.5821,
+    0.1001
+   ],
+   "b": [
+    0.0076,
+    1.5821,
+    0.1001
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0012,
+    1.5861,
+    -0.0038
+   ],
+   "b": [
+    0.0012,
+    1.5861,
+    -0.0038
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0251,
+    1.5611,
+    0.0462
+   ],
+   "b": [
+    0.0251,
+    1.5611,
+    0.0462
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0379,
+    1.6343,
+    -0.011
+   ],
+   "b": [
+    0.0379,
+    1.6343,
+    -0.011
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0235,
+    1.5577,
+    0.0648
+   ],
+   "b": [
+    -0.0235,
+    1.5577,
+    0.0648
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0493,
+    1.624,
+    0.0015
+   ],
+   "b": [
+    -0.0493,
+    1.624,
+    0.0015
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0246,
+    1.5655,
+    0.0233
+   ],
+   "b": [
+    -0.0246,
+    1.5655,
+    0.0233
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0034,
+    1.6236,
+    -0.0178
+   ],
+   "b": [
+    0.0034,
+    1.6236,
+    -0.0178
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0327,
+    1.5941,
+    0.008
+   ],
+   "b": [
+    0.0327,
+    1.5941,
+    0.008
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0371,
+    1.573,
+    0.0758
+   ],
+   "b": [
+    0.0371,
+    1.573,
+    0.0758
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0302,
+    1.5965,
+    -0.0051
+   ],
+   "b": [
+    -0.0302,
+    1.5965,
+    -0.0051
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0535,
+    1.5755,
+    0.0412
+   ],
+   "b": [
+    0.0535,
+    1.5755,
+    0.0412
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0108,
+    1.5585,
+    0.0807
+   ],
+   "b": [
+    0.0108,
+    1.5585,
+    0.0807
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.009,
+    1.5686,
+    0.0222
+   ],
+   "b": [
+    0.009,
+    1.5686,
+    0.0222
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0158,
+    1.5804,
+    0.0819
+   ],
+   "b": [
+    -0.0158,
+    1.5804,
+    0.0819
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0456,
+    1.5666,
+    0.0492
+   ],
+   "b": [
+    -0.0456,
+    1.5666,
+    0.0492
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0506,
+    1.6148,
+    0.0031
+   ],
+   "b": [
+    0.0506,
+    1.6148,
+    0.0031
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0151,
+    1.6492,
+    -0.012
+   ],
+   "b": [
+    0.0151,
+    1.6492,
+    -0.012
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0253,
+    1.6208,
+    -0.0159
+   ],
+   "b": [
+    -0.0253,
+    1.6208,
+    -0.0159
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0495,
+    1.607,
+    0.0217
+   ],
+   "b": [
+    -0.0495,
+    1.607,
+    0.0217
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.008,
+    1.5604,
+    0.0423
+   ],
+   "b": [
+    -0.008,
+    1.5604,
+    0.0423
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0338,
+    1.5723,
+    0.0247
+   ],
+   "b": [
+    0.0338,
+    1.5723,
+    0.0247
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.022,
+    1.6038,
+    -0.0115
+   ],
+   "b": [
+    0.022,
+    1.6038,
+    -0.0115
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0392,
+    1.5721,
+    0.0761
+   ],
+   "b": [
+    -0.0392,
+    1.5721,
+    0.0761
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0452,
+    1.5782,
+    0.0225
+   ],
+   "b": [
+    -0.0452,
+    1.5782,
+    0.0225
    ],
    "chain": null
   },
@@ -3140,14 +9102,131 @@
   },
   {
    "a": [
-    -0.0891,
-    0.0522,
-    0.0933
+    -0.0755,
+    0.0118,
+    0.0438
    ],
    "b": [
-    -0.0565,
-    0.0241,
-    0.0278
+    -0.0755,
+    0.0118,
+    0.0438
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0886,
+    0.0535,
+    0.093
+   ],
+   "b": [
+    -0.0886,
+    0.0535,
+    0.093
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0691,
+    0.0584,
+    0.0495
+   ],
+   "b": [
+    -0.0691,
+    0.0584,
+    0.0495
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0459,
+    0.0322,
+    0.0423
+   ],
+   "b": [
+    -0.0459,
+    0.0322,
+    0.0423
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0814,
+    0.024,
+    0.0761
+   ],
+   "b": [
+    -0.0814,
+    0.024,
+    0.0761
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0571,
+    0.0493,
+    0.0817
+   ],
+   "b": [
+    -0.0571,
+    0.0493,
+    0.0817
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0706,
+    0.0369,
+    0.0294
+   ],
+   "b": [
+    -0.0706,
+    0.0369,
+    0.0294
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0879,
+    0.0472,
+    0.0644
+   ],
+   "b": [
+    -0.0879,
+    0.0472,
+    0.0644
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0566,
+    0.0171,
+    0.0598
+   ],
+   "b": [
+    -0.0566,
+    0.0171,
+    0.0598
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1002,
+    0.038,
+    0.0815
+   ],
+   "b": [
+    -0.1002,
+    0.038,
+    0.0815
    ],
    "chain": "right-leg"
   },
@@ -3179,14 +9258,131 @@
   },
   {
    "a": [
-    -0.1085,
-    0.046,
-    0.1148
+    -0.1102,
+    0.0273,
+    0.0959
    ],
    "b": [
-    -0.0905,
-    0.0348,
-    0.086
+    -0.1102,
+    0.0273,
+    0.0959
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0872,
+    0.0529,
+    0.096
+   ],
+   "b": [
+    -0.0872,
+    0.0529,
+    0.096
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1106,
+    0.046,
+    0.1133
+   ],
+   "b": [
+    -0.1106,
+    0.046,
+    0.1133
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0929,
+    0.0339,
+    0.1081
+   ],
+   "b": [
+    -0.0929,
+    0.0339,
+    0.1081
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1015,
+    0.0444,
+    0.0839
+   ],
+   "b": [
+    -0.1015,
+    0.0444,
+    0.0839
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0913,
+    0.028,
+    0.0889
+   ],
+   "b": [
+    -0.0913,
+    0.028,
+    0.0889
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.104,
+    0.053,
+    0.0993
+   ],
+   "b": [
+    -0.104,
+    0.053,
+    0.0993
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1067,
+    0.0303,
+    0.1123
+   ],
+   "b": [
+    -0.1067,
+    0.0303,
+    0.1123
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0855,
+    0.039,
+    0.0949
+   ],
+   "b": [
+    -0.0855,
+    0.039,
+    0.0949
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.1133,
+    0.0401,
+    0.0997
+   ],
+   "b": [
+    -0.1133,
+    0.0401,
+    0.0997
    ],
    "chain": "right-leg"
   },
@@ -3374,14 +9570,365 @@
   },
   {
    "a": [
-    -0.1147,
-    1.0342,
-    0.0613
+    -0.0591,
+    0.8333,
+    0.0451
    ],
    "b": [
-    -0.0331,
-    0.834,
-    0.0809
+    -0.0591,
+    0.8333,
+    0.0451
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1275,
+    1.0292,
+    0.0836
+   ],
+   "b": [
+    -0.1275,
+    1.0292,
+    0.0836
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0361,
+    0.9727,
+    0.0073
+   ],
+   "b": [
+    -0.0361,
+    0.9727,
+    0.0073
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1043,
+    0.9197,
+    0.1095
+   ],
+   "b": [
+    -0.1043,
+    0.9197,
+    0.1095
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0047,
+    0.8782,
+    0.1285
+   ],
+   "b": [
+    -0.0047,
+    0.8782,
+    0.1285
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0522,
+    0.9071,
+    0.0433
+   ],
+   "b": [
+    -0.0522,
+    0.9071,
+    0.0433
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0799,
+    0.9708,
+    0.0658
+   ],
+   "b": [
+    -0.0799,
+    0.9708,
+    0.0658
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1338,
+    0.9793,
+    0.1353
+   ],
+   "b": [
+    -0.1338,
+    0.9793,
+    0.1353
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0667,
+    1.0256,
+    0.0353
+   ],
+   "b": [
+    -0.0667,
+    1.0256,
+    0.0353
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0585,
+    0.8802,
+    0.1045
+   ],
+   "b": [
+    -0.0585,
+    0.8802,
+    0.1045
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0235,
+    0.8394,
+    0.0881
+   ],
+   "b": [
+    -0.0235,
+    0.8394,
+    0.0881
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0998,
+    0.9098,
+    0.06
+   ],
+   "b": [
+    -0.0998,
+    0.9098,
+    0.06
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1208,
+    0.9681,
+    0.0929
+   ],
+   "b": [
+    -0.1208,
+    0.9681,
+    0.0929
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0747,
+    0.8717,
+    0.0626
+   ],
+   "b": [
+    -0.0747,
+    0.8717,
+    0.0626
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0647,
+    0.929,
+    0.0793
+   ],
+   "b": [
+    -0.0647,
+    0.929,
+    0.0793
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0451,
+    0.9514,
+    0.0481
+   ],
+   "b": [
+    -0.0451,
+    0.9514,
+    0.0481
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1449,
+    0.9982,
+    0.103
+   ],
+   "b": [
+    -0.1449,
+    0.9982,
+    0.103
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0982,
+    1.0163,
+    0.0558
+   ],
+   "b": [
+    -0.0982,
+    1.0163,
+    0.0558
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.057,
+    1.0012,
+    0.0105
+   ],
+   "b": [
+    -0.057,
+    1.0012,
+    0.0105
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0575,
+    0.9889,
+    0.0451
+   ],
+   "b": [
+    -0.0575,
+    0.9889,
+    0.0451
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0669,
+    0.866,
+    0.0289
+   ],
+   "b": [
+    -0.0669,
+    0.866,
+    0.0289
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0257,
+    0.8699,
+    0.1015
+   ],
+   "b": [
+    -0.0257,
+    0.8699,
+    0.1015
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1205,
+    0.9525,
+    0.1212
+   ],
+   "b": [
+    -0.1205,
+    0.9525,
+    0.1212
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0387,
+    0.8516,
+    0.0627
+   ],
+   "b": [
+    -0.0387,
+    0.8516,
+    0.0627
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1038,
+    0.948,
+    0.0759
+   ],
+   "b": [
+    -0.1038,
+    0.948,
+    0.0759
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0586,
+    0.8963,
+    0.0733
+   ],
+   "b": [
+    -0.0586,
+    0.8963,
+    0.0733
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1114,
+    0.9978,
+    0.0771
+   ],
+   "b": [
+    -0.1114,
+    0.9978,
+    0.0771
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0695,
+    0.9082,
+    0.1084
+   ],
+   "b": [
+    -0.0695,
+    0.9082,
+    0.1084
    ],
    "chain": null
   },
@@ -3413,14 +9960,131 @@
   },
   {
    "a": [
-    -0.0134,
-    1.5602,
-    0.1292
+    -0.0158,
+    1.5657,
+    0.1487
    ],
    "b": [
-    -0.0108,
+    -0.0158,
+    1.5657,
+    0.1487
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0141,
+    1.5574,
+    0.1302
+   ],
+   "b": [
+    -0.0141,
+    1.5574,
+    0.1302
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0113,
+    1.5641,
+    0.1663
+   ],
+   "b": [
+    -0.0113,
+    1.5641,
+    0.1663
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0122,
+    1.5763,
+    0.1585
+   ],
+   "b": [
+    -0.0122,
+    1.5763,
+    0.1585
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0084,
+    1.56,
+    0.1412
+   ],
+   "b": [
+    -0.0084,
+    1.56,
+    0.1412
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0132,
+    1.5697,
+    0.1391
+   ],
+   "b": [
+    -0.0132,
+    1.5697,
+    0.1391
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0075,
+    1.5613,
+    0.1536
+   ],
+   "b": [
+    -0.0075,
+    1.5613,
+    0.1536
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0082,
     1.5708,
-    0.1644
+    0.1507
+   ],
+   "b": [
+    -0.0082,
+    1.5708,
+    0.1507
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0094,
+    1.5686,
+    0.159
+   ],
+   "b": [
+    -0.0094,
+    1.5686,
+    0.159
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0145,
+    1.5635,
+    0.135
+   ],
+   "b": [
+    -0.0145,
+    1.5635,
+    0.135
    ],
    "chain": null
   },
@@ -3491,40 +10155,391 @@
   },
   {
    "a": [
-    -0.0266,
-    1.5434,
-    0.1466
+    -0.0474,
+    1.559,
+    0.1491
    ],
    "b": [
-    -0.003,
-    1.6077,
-    0.1741
+    -0.0474,
+    1.559,
+    0.1491
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0927,
-    0.0573,
-    0.1394
+    -0.0031,
+    1.6097,
+    0.1689
    ],
    "b": [
-    -0.0691,
-    0.0399,
-    0.1158
+    -0.0031,
+    1.6097,
+    0.1689
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    1.5434,
+    0.1785
+   ],
+   "b": [
+    -0.0006,
+    1.5434,
+    0.1785
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0171,
+    1.5878,
+    0.132
+   ],
+   "b": [
+    -0.0171,
+    1.5878,
+    0.132
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0104,
+    1.5539,
+    0.1447
+   ],
+   "b": [
+    -0.0104,
+    1.5539,
+    0.1447
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0108,
+    1.5768,
+    0.1785
+   ],
+   "b": [
+    -0.0108,
+    1.5768,
+    0.1785
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0254,
+    1.5448,
+    0.1657
+   ],
+   "b": [
+    -0.0254,
+    1.5448,
+    0.1657
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0311,
+    1.5772,
+    0.1582
+   ],
+   "b": [
+    -0.0311,
+    1.5772,
+    0.1582
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0307,
+    1.5628,
+    0.1319
+   ],
+   "b": [
+    -0.0307,
+    1.5628,
+    0.1319
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0021,
+    1.5583,
+    0.1638
+   ],
+   "b": [
+    -0.0021,
+    1.5583,
+    0.1638
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0856,
+    0.0341,
+    0.1293
+   ],
+   "b": [
+    -0.0856,
+    0.0341,
+    0.1293
    ],
    "chain": "right-leg"
   },
   {
    "a": [
-    -0.0061,
-    1.5808,
-    0.1884
+    -0.0784,
+    0.0634,
+    0.1208
    ],
    "b": [
-    -0.0025,
-    1.6108,
-    0.1698
+    -0.0784,
+    0.0634,
+    0.1208
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0935,
+    0.056,
+    0.1396
+   ],
+   "b": [
+    -0.0935,
+    0.056,
+    0.1396
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0688,
+    0.0416,
+    0.1148
+   ],
+   "b": [
+    -0.0688,
+    0.0416,
+    0.1148
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0751,
+    0.0484,
+    0.1383
+   ],
+   "b": [
+    -0.0751,
+    0.0484,
+    0.1383
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0856,
+    0.0505,
+    0.1256
+   ],
+   "b": [
+    -0.0856,
+    0.0505,
+    0.1256
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0694,
+    0.0496,
+    0.1259
+   ],
+   "b": [
+    -0.0694,
+    0.0496,
+    0.1259
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0809,
+    0.0479,
+    0.1131
+   ],
+   "b": [
+    -0.0809,
+    0.0479,
+    0.1131
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0902,
+    0.0627,
+    0.1282
+   ],
+   "b": [
+    -0.0902,
+    0.0627,
+    0.1282
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0722,
+    0.0378,
+    0.1306
+   ],
+   "b": [
+    -0.0722,
+    0.0378,
+    0.1306
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.009,
+    1.5807,
+    0.1857
+   ],
+   "b": [
+    -0.009,
+    1.5807,
+    0.1857
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0037,
+    1.6112,
+    0.1703
+   ],
+   "b": [
+    -0.0037,
+    1.6112,
+    0.1703
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0019,
+    1.5971,
+    0.1809
+   ],
+   "b": [
+    -0.0019,
+    1.5971,
+    0.1809
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0028,
+    1.5894,
+    0.1905
+   ],
+   "b": [
+    -0.0028,
+    1.5894,
+    0.1905
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.006,
+    1.5877,
+    0.1791
+   ],
+   "b": [
+    -0.006,
+    1.5877,
+    0.1791
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0021,
+    1.6015,
+    0.1721
+   ],
+   "b": [
+    -0.0021,
+    1.6015,
+    0.1721
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.007,
+    1.6062,
+    0.1734
+   ],
+   "b": [
+    -0.007,
+    1.6062,
+    0.1734
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0055,
+    1.5939,
+    0.1764
+   ],
+   "b": [
+    -0.0055,
+    1.5939,
+    0.1764
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0073,
+    1.5874,
+    0.1863
+   ],
+   "b": [
+    -0.0073,
+    1.5874,
+    0.1863
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0018,
+    1.6056,
+    0.1767
+   ],
+   "b": [
+    -0.0018,
+    1.6056,
+    0.1767
    ],
    "chain": null
   },
@@ -3543,40 +10558,625 @@
   },
   {
    "a": [
-    -0.0162,
-    1.5513,
-    0.1426
+    -0.0285,
+    1.5518,
+    0.1303
+   ],
+   "b": [
+    -0.0285,
+    1.5518,
+    0.1303
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0048,
+    1.5902,
+    0.1143
+   ],
+   "b": [
+    -0.0048,
+    1.5902,
+    0.1143
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0006,
+    1.5567,
+    0.1496
+   ],
+   "b": [
+    -0.0006,
+    1.5567,
+    0.1496
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0119,
+    1.5782,
+    0.1371
+   ],
+   "b": [
+    -0.0119,
+    1.5782,
+    0.1371
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0017,
+    1.5554,
+    0.1281
+   ],
+   "b": [
+    -0.0017,
+    1.5554,
+    0.1281
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0209,
+    1.5888,
+    0.1243
+   ],
+   "b": [
+    -0.0209,
+    1.5888,
+    0.1243
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0176,
+    1.5612,
+    0.1433
+   ],
+   "b": [
+    -0.0176,
+    1.5612,
+    0.1433
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.013,
+    1.5738,
+    0.1198
+   ],
+   "b": [
+    -0.013,
+    1.5738,
+    0.1198
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0182,
+    1.5619,
+    0.1288
+   ],
+   "b": [
+    -0.0182,
+    1.5619,
+    0.1288
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0113,
+    1.5845,
+    0.1035
    ],
    "b": [
     -0.0113,
-    1.5928,
-    0.1139
+    1.5845,
+    0.1035
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0187,
-    1.653,
-    -0.0166
+    -0.075,
+    1.6411,
+    0.0812
    ],
    "b": [
-    -0.0368,
-    1.6855,
-    0.1191
+    -0.075,
+    1.6411,
+    0.0812
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0979,
-    0.4721,
-    0.1157
+    0.0029,
+    1.6789,
+    -0.0016
    ],
    "b": [
-    -0.0675,
-    0.4464,
-    0.1079
+    0.0029,
+    1.6789,
+    -0.0016
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.001,
+    1.7032,
+    0.1145
+   ],
+   "b": [
+    0.001,
+    1.7032,
+    0.1145
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0536,
+    1.6165,
+    0.0058
+   ],
+   "b": [
+    -0.0536,
+    1.6165,
+    0.0058
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0419,
+    1.6963,
+    0.0485
+   ],
+   "b": [
+    -0.0419,
+    1.6963,
+    0.0485
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0511,
+    1.6795,
+    0.1166
+   ],
+   "b": [
+    -0.0511,
+    1.6795,
+    0.1166
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0556,
+    1.6255,
+    0.1261
+   ],
+   "b": [
+    -0.0556,
+    1.6255,
+    0.1261
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0688,
+    1.5999,
+    0.0515
+   ],
+   "b": [
+    -0.0688,
+    1.5999,
+    0.0515
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0424,
+    1.6664,
+    0.0085
+   ],
+   "b": [
+    -0.0424,
+    1.6664,
+    0.0085
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0023,
+    1.7077,
+    0.0359
+   ],
+   "b": [
+    0.0023,
+    1.7077,
+    0.0359
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0705,
+    1.6669,
+    0.0439
+   ],
+   "b": [
+    -0.0705,
+    1.6669,
+    0.0439
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0001,
+    1.7144,
+    0.076
+   ],
+   "b": [
+    -0.0001,
+    1.7144,
+    0.076
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0181,
+    1.6468,
+    -0.0136
+   ],
+   "b": [
+    -0.0181,
+    1.6468,
+    -0.0136
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0588,
+    1.6782,
+    0.0772
+   ],
+   "b": [
+    -0.0588,
+    1.6782,
+    0.0772
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0298,
+    1.7049,
+    0.0986
+   ],
+   "b": [
+    -0.0298,
+    1.7049,
+    0.0986
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.074,
+    1.6336,
+    0.049
+   ],
+   "b": [
+    -0.074,
+    1.6336,
+    0.049
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0238,
+    1.6895,
+    0.0203
+   ],
+   "b": [
+    -0.0238,
+    1.6895,
+    0.0203
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0661,
+    1.6511,
+    0.1165
+   ],
+   "b": [
+    -0.0661,
+    1.6511,
+    0.1165
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.063,
+    1.6227,
+    0.0987
+   ],
+   "b": [
+    -0.063,
+    1.6227,
+    0.0987
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0253,
+    1.7058,
+    0.0702
+   ],
+   "b": [
+    -0.0253,
+    1.7058,
+    0.0702
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0691,
+    1.6155,
+    0.0733
+   ],
+   "b": [
+    -0.0691,
+    1.6155,
+    0.0733
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0407,
+    1.6349,
+    -0.0104
+   ],
+   "b": [
+    -0.0407,
+    1.6349,
+    -0.0104
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0591,
+    1.6059,
+    0.0284
+   ],
+   "b": [
+    -0.0591,
+    1.6059,
+    0.0284
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0632,
+    1.6474,
+    0.0304
+   ],
+   "b": [
+    -0.0632,
+    1.6474,
+    0.0304
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0562,
+    1.6843,
+    0.0333
+   ],
+   "b": [
+    -0.0562,
+    1.6843,
+    0.0333
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0013,
+    1.6951,
+    0.0152
+   ],
+   "b": [
+    -0.0013,
+    1.6951,
+    0.0152
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0211,
+    1.6681,
+    -0.0044
+   ],
+   "b": [
+    -0.0211,
+    1.6681,
+    -0.0044
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0648,
+    1.6593,
+    0.0908
+   ],
+   "b": [
+    -0.0648,
+    1.6593,
+    0.0908
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1013,
+    0.4556,
+    0.1115
+   ],
+   "b": [
+    -0.1013,
+    0.4556,
+    0.1115
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0606,
+    0.4618,
+    0.1147
+   ],
+   "b": [
+    -0.0606,
+    0.4618,
+    0.1147
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0853,
+    0.4789,
+    0.1127
+   ],
+   "b": [
+    -0.0853,
+    0.4789,
+    0.1127
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.08,
+    0.4404,
+    0.109
+   ],
+   "b": [
+    -0.08,
+    0.4404,
+    0.109
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0782,
+    0.4606,
+    0.1215
+   ],
+   "b": [
+    -0.0782,
+    0.4606,
+    0.1215
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0813,
+    0.458,
+    0.1043
+   ],
+   "b": [
+    -0.0813,
+    0.458,
+    0.1043
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0939,
+    0.468,
+    0.1213
+   ],
+   "b": [
+    -0.0939,
+    0.468,
+    0.1213
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0655,
+    0.4502,
+    0.1064
+   ],
+   "b": [
+    -0.0655,
+    0.4502,
+    0.1064
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0715,
+    0.4731,
+    0.1131
+   ],
+   "b": [
+    -0.0715,
+    0.4731,
+    0.1131
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0915,
+    0.446,
+    0.1136
+   ],
+   "b": [
+    -0.0915,
+    0.446,
+    0.1136
    ],
    "chain": "right-leg"
   },
@@ -3621,14 +11221,365 @@
   },
   {
    "a": [
-    -0.1464,
-    1.4325,
-    0.0768
+    -0.0574,
+    1.3828,
+    0.0128
    ],
    "b": [
-    -0.0681,
-    1.2852,
-    -0.0127
+    -0.0574,
+    1.3828,
+    0.0128
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1598,
+    1.4257,
+    0.0759
+   ],
+   "b": [
+    -0.1598,
+    1.4257,
+    0.0759
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0967,
+    1.2625,
+    0.006
+   ],
+   "b": [
+    -0.0967,
+    1.2625,
+    0.006
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1308,
+    1.3445,
+    0.0428
+   ],
+   "b": [
+    -0.1308,
+    1.3445,
+    0.0428
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1202,
+    1.4072,
+    0.0223
+   ],
+   "b": [
+    -0.1202,
+    1.4072,
+    0.0223
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0646,
+    1.3185,
+    -0.0001
+   ],
+   "b": [
+    -0.0646,
+    1.3185,
+    -0.0001
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1123,
+    1.4009,
+    0.0744
+   ],
+   "b": [
+    -0.1123,
+    1.4009,
+    0.0744
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1125,
+    1.3056,
+    0.0242
+   ],
+   "b": [
+    -0.1125,
+    1.3056,
+    0.0242
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1506,
+    1.3852,
+    0.0549
+   ],
+   "b": [
+    -0.1506,
+    1.3852,
+    0.0549
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0915,
+    1.351,
+    0.0163
+   ],
+   "b": [
+    -0.0915,
+    1.351,
+    0.0163
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0784,
+    1.4162,
+    0.0305
+   ],
+   "b": [
+    -0.0784,
+    1.4162,
+    0.0305
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1605,
+    1.4179,
+    0.0384
+   ],
+   "b": [
+    -0.1605,
+    1.4179,
+    0.0384
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1383,
+    1.4031,
+    0.1001
+   ],
+   "b": [
+    -0.1383,
+    1.4031,
+    0.1001
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.112,
+    1.3749,
+    0.0378
+   ],
+   "b": [
+    -0.112,
+    1.3749,
+    0.0378
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0954,
+    1.3857,
+    0.008
+   ],
+   "b": [
+    -0.0954,
+    1.3857,
+    0.008
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0879,
+    1.2946,
+    0.0016
+   ],
+   "b": [
+    -0.0879,
+    1.2946,
+    0.0016
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0595,
+    1.3506,
+    0.0075
+   ],
+   "b": [
+    -0.0595,
+    1.3506,
+    0.0075
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0958,
+    1.3991,
+    0.0465
+   ],
+   "b": [
+    -0.0958,
+    1.3991,
+    0.0465
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.091,
+    1.322,
+    0.0092
+   ],
+   "b": [
+    -0.091,
+    1.322,
+    0.0092
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1396,
+    1.4051,
+    0.0706
+   ],
+   "b": [
+    -0.1396,
+    1.4051,
+    0.0706
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1321,
+    1.3668,
+    0.0606
+   ],
+   "b": [
+    -0.1321,
+    1.3668,
+    0.0606
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1107,
+    1.3361,
+    0.0286
+   ],
+   "b": [
+    -0.1107,
+    1.3361,
+    0.0286
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1238,
+    1.3933,
+    0.0525
+   ],
+   "b": [
+    -0.1238,
+    1.3933,
+    0.0525
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1104,
+    1.2814,
+    0.0153
+   ],
+   "b": [
+    -0.1104,
+    1.2814,
+    0.0153
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1366,
+    1.4162,
+    0.0386
+   ],
+   "b": [
+    -0.1366,
+    1.4162,
+    0.0386
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.1391,
+    1.3813,
+    0.0771
+   ],
+   "b": [
+    -0.1391,
+    1.3813,
+    0.0771
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0795,
+    1.3729,
+    0.0184
+   ],
+   "b": [
+    -0.0795,
+    1.3729,
+    0.0184
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.147,
+    1.4251,
+    0.0576
+   ],
+   "b": [
+    -0.147,
+    1.4251,
+    0.0576
    ],
    "chain": null
   },
@@ -3712,27 +11663,261 @@
   },
   {
    "a": [
-    -0.0676,
-    0.055,
-    0.0494
+    -0.0883,
+    0.0492,
+    0.0665
    ],
    "b": [
-    -0.0737,
-    0.0681,
-    0.1057
+    -0.0883,
+    0.0492,
+    0.0665
    ],
    "chain": "right-leg"
   },
   {
    "a": [
-    -0.0599,
-    1.5926,
-    0.0343
+    -0.0671,
+    0.067,
+    0.1042
    ],
    "b": [
-    -0.0374,
-    1.5842,
-    0.129
+    -0.0671,
+    0.067,
+    0.1042
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0514,
+    0.0696,
+    0.0653
+   ],
+   "b": [
+    -0.0514,
+    0.0696,
+    0.0653
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0832,
+    0.0803,
+    0.0702
+   ],
+   "b": [
+    -0.0832,
+    0.0803,
+    0.0702
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.067,
+    0.0553,
+    0.0809
+   ],
+   "b": [
+    -0.067,
+    0.0553,
+    0.0809
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0685,
+    0.0583,
+    0.0493
+   ],
+   "b": [
+    -0.0685,
+    0.0583,
+    0.0493
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0628,
+    0.0809,
+    0.0838
+   ],
+   "b": [
+    -0.0628,
+    0.0809,
+    0.0838
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0868,
+    0.066,
+    0.092
+   ],
+   "b": [
+    -0.0868,
+    0.066,
+    0.092
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0566,
+    0.0523,
+    0.0629
+   ],
+   "b": [
+    -0.0566,
+    0.0523,
+    0.0629
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0817,
+    0.0651,
+    0.0596
+   ],
+   "b": [
+    -0.0817,
+    0.0651,
+    0.0596
+   ],
+   "chain": "right-leg"
+  },
+  {
+   "a": [
+    -0.0722,
+    1.6293,
+    0.0885
+   ],
+   "b": [
+    -0.0722,
+    1.6293,
+    0.0885
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0396,
+    1.554,
+    0.0879
+   ],
+   "b": [
+    -0.0396,
+    1.554,
+    0.0879
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0623,
+    1.5903,
+    0.0361
+   ],
+   "b": [
+    -0.0623,
+    1.5903,
+    0.0361
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0607,
+    1.5852,
+    0.1325
+   ],
+   "b": [
+    -0.0607,
+    1.5852,
+    0.1325
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0381,
+    1.5989,
+    0.0758
+   ],
+   "b": [
+    -0.0381,
+    1.5989,
+    0.0758
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0535,
+    1.6191,
+    0.1203
+   ],
+   "b": [
+    -0.0535,
+    1.6191,
+    0.1203
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0155,
+    1.5805,
+    0.0978
+   ],
+   "b": [
+    -0.0155,
+    1.5805,
+    0.0978
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0635,
+    1.5728,
+    0.0674
+   ],
+   "b": [
+    -0.0635,
+    1.5728,
+    0.0674
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.063,
+    1.5912,
+    0.0975
+   ],
+   "b": [
+    -0.063,
+    1.5912,
+    0.0975
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0717,
+    1.6065,
+    0.0636
+   ],
+   "b": [
+    -0.0717,
+    1.6065,
+    0.0636
    ],
    "chain": null
   },
@@ -3868,53 +12053,755 @@
   },
   {
    "a": [
-    -0.0444,
-    1.5593,
-    0.1473
+    -0.0635,
+    1.5761,
+    0.1274
    ],
    "b": [
-    -0.0499,
-    1.6132,
-    0.1397
+    -0.0635,
+    1.5761,
+    0.1274
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0023,
-    0.8687,
-    -0.0059
+    -0.0507,
+    1.6145,
+    0.1538
    ],
    "b": [
-    0.0011,
-    1.0038,
-    0.0534
+    -0.0507,
+    1.6145,
+    0.1538
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0347,
-    1.0911,
-    0.0515
+    -0.0341,
+    1.5738,
+    0.1607
    ],
    "b": [
-    0.0287,
-    1.1016,
-    0.0831
+    -0.0341,
+    1.5738,
+    0.1607
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0359,
-    1.425,
-    0.055
+    -0.0357,
+    1.5935,
+    0.1353
    ],
    "b": [
-    0.0345,
-    1.4243,
+    -0.0357,
+    1.5935,
+    0.1353
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0504,
+    1.5615,
+    0.1448
+   ],
+   "b": [
+    -0.0504,
+    1.5615,
+    0.1448
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0514,
+    1.5875,
+    0.1495
+   ],
+   "b": [
+    -0.0514,
+    1.5875,
+    0.1495
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0486,
+    1.6028,
+    0.1425
+   ],
+   "b": [
+    -0.0486,
+    1.6028,
+    0.1425
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0561,
+    1.5858,
+    0.1356
+   ],
+   "b": [
+    -0.0561,
+    1.5858,
+    0.1356
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0449,
+    1.575,
+    0.1452
+   ],
+   "b": [
+    -0.0449,
+    1.575,
+    0.1452
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0412,
+    1.5654,
+    0.1539
+   ],
+   "b": [
+    -0.0412,
+    1.5654,
+    0.1539
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0568,
+    0.9578,
+    0.0689
+   ],
+   "b": [
+    -0.0568,
+    0.9578,
+    0.0689
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0006,
+    0.8617,
+    0.0111
+   ],
+   "b": [
+    0.0006,
+    0.8617,
+    0.0111
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0557,
+    0.9922,
+    0.0507
+   ],
+   "b": [
+    0.0557,
+    0.9922,
+    0.0507
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0061,
+    0.9448,
+    0.0002
+   ],
+   "b": [
+    0.0061,
+    0.9448,
+    0.0002
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0028,
+    0.9726,
+    0.0802
+   ],
+   "b": [
+    0.0028,
+    0.9726,
+    0.0802
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0285,
+    1.0021,
+    0.0418
+   ],
+   "b": [
+    -0.0285,
+    1.0021,
+    0.0418
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0427,
+    0.9402,
+    0.0203
+   ],
+   "b": [
+    -0.0427,
+    0.9402,
+    0.0203
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0411,
+    0.943,
+    0.0399
+   ],
+   "b": [
+    0.0411,
+    0.943,
+    0.0399
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0131,
+    0.9812,
+    0.0291
+   ],
+   "b": [
+    0.0131,
+    0.9812,
+    0.0291
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0161,
+    0.9035,
+    0.0135
+   ],
+   "b": [
+    -0.0161,
+    0.9035,
+    0.0135
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0245,
+    0.9083,
+    0.0187
+   ],
+   "b": [
+    0.0245,
+    0.9083,
+    0.0187
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0152,
+    0.9569,
+    0.0442
+   ],
+   "b": [
+    -0.0152,
+    0.9569,
+    0.0442
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0566,
+    0.9602,
+    0.0679
+   ],
+   "b": [
+    0.0566,
+    0.9602,
+    0.0679
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0447,
+    0.9734,
+    0.0401
+   ],
+   "b": [
+    -0.0447,
+    0.9734,
+    0.0401
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0204,
+    1.0042,
+    0.0514
+   ],
+   "b": [
+    0.0204,
+    1.0042,
+    0.0514
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0253,
+    0.9807,
+    0.0663
+   ],
+   "b": [
+    -0.0253,
+    0.9807,
+    0.0663
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0224,
+    0.9619,
+    0.0573
+   ],
+   "b": [
+    0.0224,
+    0.9619,
+    0.0573
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0331,
+    0.9602,
+    0.0148
+   ],
+   "b": [
+    0.0331,
+    0.9602,
+    0.0148
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0097,
+    0.9482,
+    0.0301
+   ],
+   "b": [
+    0.0097,
+    0.9482,
+    0.0301
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0097,
+    0.8881,
+    0.0045
+   ],
+   "b": [
+    0.0097,
+    0.8881,
+    0.0045
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0095,
+    0.9221,
+    -0.0065
+   ],
+   "b": [
+    -0.0095,
+    0.9221,
+    -0.0065
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0154,
+    0.9527,
+    0.0167
+   ],
+   "b": [
+    -0.0154,
+    0.9527,
+    0.0167
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0339,
+    0.9335,
+    0.008
+   ],
+   "b": [
+    0.0339,
+    0.9335,
+    0.008
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0143,
+    0.981,
+    0.0289
+   ],
+   "b": [
+    -0.0143,
+    0.981,
+    0.0289
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.044,
+    0.9445,
+    0.0491
+   ],
+   "b": [
+    -0.044,
+    0.9445,
+    0.0491
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0403,
+    0.9742,
+    0.0367
+   ],
+   "b": [
+    0.0403,
+    0.9742,
+    0.0367
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.002,
+    0.9894,
     0.0543
+   ],
+   "b": [
+    -0.002,
+    0.9894,
+    0.0543
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0548,
+    0.9956,
+    0.0485
+   ],
+   "b": [
+    -0.0548,
+    0.9956,
+    0.0485
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0374,
+    1.1053,
+    0.0584
+   ],
+   "b": [
+    0.0374,
+    1.1053,
+    0.0584
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0404,
+    1.1018,
+    0.0592
+   ],
+   "b": [
+    -0.0404,
+    1.1018,
+    0.0592
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0002,
+    1.0903,
+    0.1147
+   ],
+   "b": [
+    0.0002,
+    1.0903,
+    0.1147
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0003,
+    1.0706,
+    0.0371
+   ],
+   "b": [
+    -0.0003,
+    1.0706,
+    0.0371
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0007,
+    1.112,
+    0.0785
+   ],
+   "b": [
+    -0.0007,
+    1.112,
+    0.0785
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0086,
+    1.0803,
+    0.0689
+   ],
+   "b": [
+    -0.0086,
+    1.0803,
+    0.0689
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0205,
+    1.0881,
+    0.0887
+   ],
+   "b": [
+    0.0205,
+    1.0881,
+    0.0887
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0164,
+    1.1157,
+    0.1053
+   ],
+   "b": [
+    -0.0164,
+    1.1157,
+    0.1053
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0151,
+    1.1159,
+    0.1052
+   ],
+   "b": [
+    0.0151,
+    1.1159,
+    0.1052
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0224,
+    1.0903,
+    0.0925
+   ],
+   "b": [
+    -0.0224,
+    1.0903,
+    0.0925
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0341,
+    1.4346,
+    0.0525
+   ],
+   "b": [
+    -0.0341,
+    1.4346,
+    0.0525
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0346,
+    1.4349,
+    0.0475
+   ],
+   "b": [
+    0.0346,
+    1.4349,
+    0.0475
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0022,
+    1.407,
+    0.013
+   ],
+   "b": [
+    -0.0022,
+    1.407,
+    0.013
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0019,
+    1.4049,
+    0.0774
+   ],
+   "b": [
+    0.0019,
+    1.4049,
+    0.0774
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0,
+    1.4271,
+    0.0478
+   ],
+   "b": [
+    0,
+    1.4271,
+    0.0478
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0158,
+    1.4234,
+    0.0698
+   ],
+   "b": [
+    -0.0158,
+    1.4234,
+    0.0698
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.016,
+    1.4381,
+    0.0641
+   ],
+   "b": [
+    0.016,
+    1.4381,
+    0.0641
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0149,
+    1.415,
+    0.0611
+   ],
+   "b": [
+    0.0149,
+    1.415,
+    0.0611
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0033,
+    1.4112,
+    0.0331
+   ],
+   "b": [
+    0.0033,
+    1.4112,
+    0.0331
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0178,
+    1.4155,
+    0.0499
+   ],
+   "b": [
+    -0.0178,
+    1.4155,
+    0.0499
    ],
    "chain": null
   },
@@ -3946,144 +12833,1431 @@
   },
   {
    "a": [
-    -0.0333,
-    1.4567,
-    0.066
+    -0.0327,
+    1.4562,
+    0.0721
+   ],
+   "b": [
+    -0.0327,
+    1.4562,
+    0.0721
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0319,
+    1.4592,
+    0.0717
+   ],
+   "b": [
+    0.0319,
+    1.4592,
+    0.0717
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0004,
+    1.4469,
+    0.0213
+   ],
+   "b": [
+    0.0004,
+    1.4469,
+    0.0213
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0008,
+    1.4455,
+    0.087
+   ],
+   "b": [
+    -0.0008,
+    1.4455,
+    0.087
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.002,
+    1.4621,
+    0.0568
+   ],
+   "b": [
+    0.002,
+    1.4621,
+    0.0568
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0114,
+    1.463,
+    0.0763
+   ],
+   "b": [
+    -0.0114,
+    1.463,
+    0.0763
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0109,
+    1.4637,
+    0.0764
+   ],
+   "b": [
+    0.0109,
+    1.4637,
+    0.0764
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0193,
+    1.4524,
+    0.0558
+   ],
+   "b": [
+    -0.0193,
+    1.4524,
+    0.0558
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0045,
+    1.4485,
+    0.0416
+   ],
+   "b": [
+    -0.0045,
+    1.4485,
+    0.0416
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0191,
+    1.4522,
+    0.0558
+   ],
+   "b": [
+    0.0191,
+    1.4522,
+    0.0558
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0364,
+    1.298,
+    0.0174
+   ],
+   "b": [
+    -0.0364,
+    1.298,
+    0.0174
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0363,
+    1.3016,
+    0.0132
+   ],
+   "b": [
+    0.0363,
+    1.3016,
+    0.0132
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0031,
+    1.2916,
+    0.0665
+   ],
+   "b": [
+    0.0031,
+    1.2916,
+    0.0665
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0004,
+    1.2575,
+    0.0059
+   ],
+   "b": [
+    0.0004,
+    1.2575,
+    0.0059
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0006,
+    1.2925,
+    0.0197
+   ],
+   "b": [
+    0.0006,
+    1.2925,
+    0.0197
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0168,
+    1.3075,
+    0.0451
+   ],
+   "b": [
+    -0.0168,
+    1.3075,
+    0.0451
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0144,
+    1.3193,
+    0.025
+   ],
+   "b": [
+    0.0144,
+    1.3193,
+    0.025
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0149,
+    1.2882,
+    0.0419
+   ],
+   "b": [
+    0.0149,
+    1.2882,
+    0.0419
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.013,
+    1.3189,
+    0.0225
+   ],
+   "b": [
+    -0.013,
+    1.3189,
+    0.0225
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0128,
+    1.3089,
+    0.0536
+   ],
+   "b": [
+    0.0128,
+    1.3089,
+    0.0536
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.031,
+    1.468,
+    0.0779
+   ],
+   "b": [
+    -0.031,
+    1.468,
+    0.0779
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0299,
+    1.4691,
+    0.0772
+   ],
+   "b": [
+    0.0299,
+    1.4691,
+    0.0772
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0009,
+    1.4641,
+    0.0302
+   ],
+   "b": [
+    -0.0009,
+    1.4641,
+    0.0302
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0008,
+    1.4759,
+    0.0634
+   ],
+   "b": [
+    -0.0008,
+    1.4759,
+    0.0634
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0029,
+    1.4614,
+    0.0894
+   ],
+   "b": [
+    0.0029,
+    1.4614,
+    0.0894
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0126,
+    1.4783,
+    0.0829
+   ],
+   "b": [
+    -0.0126,
+    1.4783,
+    0.0829
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0123,
+    1.4789,
+    0.0827
+   ],
+   "b": [
+    0.0123,
+    1.4789,
+    0.0827
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0165,
+    1.4654,
+    0.0623
+   ],
+   "b": [
+    0.0165,
+    1.4654,
+    0.0623
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0188,
+    1.4658,
+    0.0622
+   ],
+   "b": [
+    -0.0188,
+    1.4658,
+    0.0622
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0033,
+    1.4655,
+    0.0482
+   ],
+   "b": [
+    0.0033,
+    1.4655,
+    0.0482
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0348,
+    1.3293,
+    0.0137
+   ],
+   "b": [
+    0.0348,
+    1.3293,
+    0.0137
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0361,
+    1.3366,
+    0.0133
+   ],
+   "b": [
+    -0.0361,
+    1.3366,
+    0.0133
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0011,
+    1.3162,
+    0.0652
+   ],
+   "b": [
+    -0.0011,
+    1.3162,
+    0.0652
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0013,
+    1.2877,
+    0.0041
+   ],
+   "b": [
+    -0.0013,
+    1.2877,
+    0.0041
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0016,
+    1.3235,
+    0.0208
+   ],
+   "b": [
+    -0.0016,
+    1.3235,
+    0.0208
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0121,
+    1.3346,
+    0.0452
+   ],
+   "b": [
+    0.0121,
+    1.3346,
+    0.0452
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0155,
+    1.3317,
+    0.0436
+   ],
+   "b": [
+    -0.0155,
+    1.3317,
+    0.0436
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0102,
+    1.3466,
+    0.0266
+   ],
+   "b": [
+    -0.0102,
+    1.3466,
+    0.0266
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0166,
+    1.3355,
+    0.0232
+   ],
+   "b": [
+    0.0166,
+    1.3355,
+    0.0232
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0142,
+    1.317,
+    0.0335
+   ],
+   "b": [
+    0.0142,
+    1.317,
+    0.0335
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0554,
+    1.6232,
+    0.1242
+   ],
+   "b": [
+    -0.0554,
+    1.6232,
+    0.1242
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.055,
+    1.6217,
+    0.1214
+   ],
+   "b": [
+    0.055,
+    1.6217,
+    0.1214
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.014,
+    1.5571,
+    0.1214
+   ],
+   "b": [
+    -0.014,
+    1.5571,
+    0.1214
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0044,
+    1.6073,
+    0.0946
+   ],
+   "b": [
+    0.0044,
+    1.6073,
+    0.0946
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.03,
+    1.5698,
+    0.111
+   ],
+   "b": [
+    0.03,
+    1.5698,
+    0.111
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0338,
+    1.5837,
+    0.0929
+   ],
+   "b": [
+    -0.0338,
+    1.5837,
+    0.0929
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.015,
+    1.6128,
+    0.1302
+   ],
+   "b": [
+    -0.015,
+    1.6128,
+    0.1302
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0373,
+    1.5937,
+    0.1396
+   ],
+   "b": [
+    0.0373,
+    1.5937,
+    0.1396
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0173,
+    1.6158,
+    0.126
+   ],
+   "b": [
+    0.0173,
+    1.6158,
+    0.126
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0398,
+    1.5935,
+    0.1367
+   ],
+   "b": [
+    -0.0398,
+    1.5935,
+    0.1367
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0329,
+    1.2077,
+    0.029
+   ],
+   "b": [
+    -0.0329,
+    1.2077,
+    0.029
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0125,
+    1.2318,
+    0.0736
+   ],
+   "b": [
+    0.0125,
+    1.2318,
+    0.0736
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0287,
+    1.2073,
+    0.025
+   ],
+   "b": [
+    0.0287,
+    1.2073,
+    0.025
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0033,
+    1.1788,
+    0.0097
+   ],
+   "b": [
+    -0.0033,
+    1.1788,
+    0.0097
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0181,
+    1.2074,
+    0.0689
+   ],
+   "b": [
+    -0.0181,
+    1.2074,
+    0.0689
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0112,
+    1.2349,
+    0.0319
+   ],
+   "b": [
+    -0.0112,
+    1.2349,
+    0.0319
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0136,
+    1.2047,
+    0.0542
+   ],
+   "b": [
+    0.0136,
+    1.2047,
+    0.0542
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0018,
+    1.2059,
+    0.0226
+   ],
+   "b": [
+    -0.0018,
+    1.2059,
+    0.0226
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0177,
+    1.2319,
+    0.0358
+   ],
+   "b": [
+    0.0177,
+    1.2319,
+    0.0358
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.014,
+    1.2323,
+    0.0729
+   ],
+   "b": [
+    -0.014,
+    1.2323,
+    0.0729
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0294,
+    1.5104,
+    0.0766
+   ],
+   "b": [
+    -0.0294,
+    1.5104,
+    0.0766
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0278,
+    1.5074,
+    0.0668
+   ],
+   "b": [
+    0.0278,
+    1.5074,
+    0.0668
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.005,
+    1.4964,
+    0.0386
+   ],
+   "b": [
+    -0.005,
+    1.4964,
+    0.0386
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.001,
+    1.5213,
+    0.0865
+   ],
+   "b": [
+    0.001,
+    1.5213,
+    0.0865
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0093,
+    1.5132,
+    0.0587
+   ],
+   "b": [
+    -0.0093,
+    1.5132,
+    0.0587
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0201,
+    1.5212,
+    0.0794
+   ],
+   "b": [
+    0.0201,
+    1.5212,
+    0.0794
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0103,
+    1.5136,
+    0.0607
+   ],
+   "b": [
+    0.0103,
+    1.5136,
+    0.0607
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0158,
+    1.5231,
+    0.0769
+   ],
+   "b": [
+    -0.0158,
+    1.5231,
+    0.0769
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0035,
+    1.5084,
+    0.075
+   ],
+   "b": [
+    -0.0035,
+    1.5084,
+    0.075
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0219,
+    1.5048,
+    0.0636
+   ],
+   "b": [
+    -0.0219,
+    1.5048,
+    0.0636
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0398,
+    1.0728,
+    0.0661
+   ],
+   "b": [
+    -0.0398,
+    1.0728,
+    0.0661
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0388,
+    1.0731,
+    0.0652
+   ],
+   "b": [
+    0.0388,
+    1.0731,
+    0.0652
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0001,
+    1.0518,
+    0.1117
+   ],
+   "b": [
+    0.0001,
+    1.0518,
+    0.1117
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0011,
+    1.048,
+    0.0311
+   ],
+   "b": [
+    -0.0011,
+    1.048,
+    0.0311
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0009,
+    1.0822,
+    0.0814
+   ],
+   "b": [
+    -0.0009,
+    1.0822,
+    0.0814
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0107,
+    1.0529,
+    0.0626
+   ],
+   "b": [
+    0.0107,
+    1.0529,
+    0.0626
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0145,
+    1.0807,
+    0.1105
+   ],
+   "b": [
+    -0.0145,
+    1.0807,
+    0.1105
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0205,
+    1.056,
+    0.0856
+   ],
+   "b": [
+    -0.0205,
+    1.056,
+    0.0856
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0167,
+    1.0779,
+    0.1063
+   ],
+   "b": [
+    0.0167,
+    1.0779,
+    0.1063
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0183,
+    1.0553,
+    0.0543
+   ],
+   "b": [
+    -0.0183,
+    1.0553,
+    0.0543
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0322,
+    1.4119,
+    0.0393
+   ],
+   "b": [
+    -0.0322,
+    1.4119,
+    0.0393
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0318,
+    1.4053,
+    0.0372
    ],
    "b": [
     0.0318,
-    1.457,
-    0.0647
+    1.4053,
+    0.0372
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0374,
-    1.2926,
-    0.0216
+    -0.002,
+    1.3812,
+    0.0019
    ],
    "b": [
-    0.0346,
-    1.3002,
-    0.0299
+    -0.002,
+    1.3812,
+    0.0019
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0313,
-    1.4705,
-    0.0718
+    -0.0031,
+    1.3843,
+    0.0714
    ],
    "b": [
-    0.0298,
-    1.4697,
-    0.0707
-   ],
-   "chain": null
-  },
-  {
-   "a": [
-    -0.0374,
-    1.3322,
-    0.024
-   ],
-   "b": [
-    0.0323,
-    1.3188,
-    0.0267
-   ],
-   "chain": null
-  },
-  {
-   "a": [
-    -0.0556,
-    1.5939,
-    0.114
-   ],
-   "b": [
-    0.0555,
-    1.5952,
-    0.1195
+    -0.0031,
+    1.3843,
+    0.0714
    ],
    "chain": null
   },
   {
    "a": [
     -0.0014,
-    1.1836,
-    0.0054
+    1.4047,
+    0.0279
+   ],
+   "b": [
+    -0.0014,
+    1.4047,
+    0.0279
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0074,
+    1.4084,
+    0.0567
+   ],
+   "b": [
+    0.0074,
+    1.4084,
+    0.0567
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0145,
+    1.3928,
+    0.0487
+   ],
+   "b": [
+    -0.0145,
+    1.3928,
+    0.0487
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0133,
+    1.4197,
+    0.0519
+   ],
+   "b": [
+    -0.0133,
+    1.4197,
+    0.0519
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0137,
+    1.393,
+    0.0376
+   ],
+   "b": [
+    0.0137,
+    1.393,
+    0.0376
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0124,
+    1.3882,
+    0.0591
+   ],
+   "b": [
+    0.0124,
+    1.3882,
+    0.0591
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0204,
+    1.1604,
+    0.0475
+   ],
+   "b": [
+    0.0204,
+    1.1604,
+    0.0475
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0146,
+    1.1546,
+    0.0967
+   ],
+   "b": [
+    -0.0146,
+    1.1546,
+    0.0967
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0027,
+    1.1296,
+    0.0252
+   ],
+   "b": [
+    -0.0027,
+    1.1296,
+    0.0252
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0212,
+    1.1664,
+    0.0385
+   ],
+   "b": [
+    -0.0212,
+    1.1664,
+    0.0385
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.016,
+    1.1759,
+    0.087
+   ],
+   "b": [
+    0.016,
+    1.1759,
+    0.087
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0074,
+    1.1521,
+    0.0651
+   ],
+   "b": [
+    -0.0074,
+    1.1521,
+    0.0651
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.011,
+    1.1314,
+    0.0524
+   ],
+   "b": [
+    0.011,
+    1.1314,
+    0.0524
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0.0196,
+    1.1482,
+    0.0762
+   ],
+   "b": [
+    0.0196,
+    1.1482,
+    0.0762
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0192,
+    1.1744,
+    0.0785
+   ],
+   "b": [
+    -0.0192,
+    1.1744,
+    0.0785
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0134,
+    1.1353,
+    0.0468
+   ],
+   "b": [
+    -0.0134,
+    1.1353,
+    0.0468
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0057,
+    1.5869,
+    0.1197
+   ],
+   "b": [
+    -0.0057,
+    1.5869,
+    0.1197
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0007,
+    1.5537,
+    0.1656
+   ],
+   "b": [
+    -0.0007,
+    1.5537,
+    0.1656
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0009,
+    1.5556,
+    0.1318
+   ],
+   "b": [
+    -0.0009,
+    1.5556,
+    0.1318
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0004,
+    1.5794,
+    0.1501
+   ],
+   "b": [
+    -0.0004,
+    1.5794,
+    0.1501
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    0,
+    1.5701,
+    0.1213
+   ],
+   "b": [
+    0,
+    1.5701,
+    0.1213
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0004,
+    1.5543,
+    0.1487
+   ],
+   "b": [
+    -0.0004,
+    1.5543,
+    0.1487
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.0002,
+    1.5848,
+    0.1347
+   ],
+   "b": [
+    -0.0002,
+    1.5848,
+    0.1347
+   ],
+   "chain": null
+  },
+  {
+   "a": [
+    -0.001,
+    1.5678,
+    0.1407
    ],
    "b": [
     -0.001,
-    1.2405,
-    0.0724
+    1.5678,
+    0.1407
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0295,
-    1.5118,
-    0.0664
+    -0.001,
+    1.5666,
+    0.158
    ],
    "b": [
-    0.0288,
-    1.5131,
-    0.0683
+    -0.001,
+    1.5666,
+    0.158
    ],
    "chain": null
   },
   {
    "a": [
-    -0.0381,
-    1.0645,
-    0.0593
+    0.0045,
+    1.5846,
+    0.1111
    ],
    "b": [
-    0.0368,
-    1.0729,
-    0.0758
-   ],
-   "chain": null
-  },
-  {
-   "a": [
-    -0.0331,
-    1.4011,
-    0.0408
-   ],
-   "b": [
-    0.0313,
-    1.4044,
-    0.0456
-   ],
-   "chain": null
-  },
-  {
-   "a": [
-    -0.0025,
-    1.1389,
-    0.0197
-   ],
-   "b": [
-    -0.0012,
-    1.1786,
-    0.0972
-   ],
-   "chain": null
-  },
-  {
-   "a": [
-    -0.0007,
-    1.5516,
-    0.1641
-   ],
-   "b": [
-    -0.0007,
-    1.5884,
-    0.1137
+    0.0045,
+    1.5846,
+    0.1111
    ],
    "chain": null
   },

@@ -9,6 +9,17 @@ const dataDir = join(__dirname, '..', 'public', 'data');
 const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as ModelIndex;
 const joints = JSON.parse(readFileSync(join(dataDir, 'joints.json'), 'utf8')) as JointsFile;
 const part = (name: string) => index.parts.find((p) => p.name === name);
+const joint = (id: string) => joints.joints.find((j) => j.id === id)!;
+const middle = (name: string): [number, number, number] => {
+  const p = part(name)!;
+  return [(p.min[0] + p.max[0]) / 2, (p.min[1] + p.max[1]) / 2, (p.min[2] + p.max[2]) / 2];
+};
+/** Where a point is after a joint has turned by an angle around one of its axes, as a rigid part below the joint. */
+const turned = (j: Joint, axis: string, degrees: number, p: readonly number[]) => {
+  const out = new Float32Array(p);
+  turnInPlace(out, 0, j.pivot ?? j.point, j.axes[axis]!, (degrees * Math.PI) / 180);
+  return [...out];
+};
 
 /** A hinge at the origin: its axis is x, the limb hangs down along -y. */
 const hinge: Joint = {
@@ -22,6 +33,7 @@ const hinge: Joint = {
   zone: 0.05,
   axes: { flexion: [1, 0, 0] },
   carries: [],
+  stays: [],
   measured: '',
 };
 
@@ -31,6 +43,14 @@ describe('the geometry of bending', () => {
     expect(shareAt(hinge, 0, -0.2, 0)).toBe(1);
     expect(shareAt(hinge, 0, 0, 0)).toBeCloseTo(0.5);
     expect(shareAt(hinge, 0.3, -0.02, 0.1)).toBeGreaterThan(0.5);
+  });
+
+  it('wrings a part where the joint has a span: the share rises evenly along it', () => {
+    const wring: Joint = { ...hinge, zone: 0, span: 0.2 };
+    expect(shareAt(wring, 0, 0.1, 0)).toBe(0);
+    expect(shareAt(wring, 0, -0.05, 0)).toBeCloseTo(0.25);
+    expect(shareAt(wring, 0, -0.1, 0)).toBeCloseTo(0.5);
+    expect(shareAt(wring, 0, -0.3, 0)).toBe(1);
   });
 
   it('turns a point around an axis and keeps its distance from it', () => {
@@ -46,8 +66,9 @@ describe('the geometry of bending', () => {
     const above = new Float32Array([0, 0.3, 0, 0, 0.01, 0]);
     expect(sharesOf(hinge, below, true, false)).toBe(1);
     expect(sharesOf(hinge, above, true, false)).toBe(0);
-    // The kneecap lies at the joint and goes with the shin.
+    // The kneecap lies at the joint and goes with the shin; the ulna lies below the elbow and stays when the forearm turns.
     expect(sharesOf(hinge, above, true, true)).toBe(1);
+    expect(sharesOf(hinge, below, true, false, true)).toBe(0);
     const out = new Float32Array(6);
     bend(below, out, [{ joint: hinge, axis: hinge.axes.flexion!, angle: Math.PI / 2, shares: 1 }]);
     // Both points stay at their distance from the joint: the bone did not bend.
@@ -75,6 +96,22 @@ describe('the geometry of bending', () => {
     expect(lengths[1]).toBeGreaterThan(1.05);
   });
 
+  it('turns around the pivot where a joint has one, and carries what a farther joint has turned', () => {
+    const lower: Joint = { ...hinge, id: 'lower', point: [0, -0.3, 0], order: 2 };
+    const rest = new Float32Array([0, -0.5, 0]);
+    const out = new Float32Array(3);
+    // The far joint first, then the near one: both a quarter turn, so the point ends above the near joint's level.
+    bend(rest, out, [
+      { joint: lower, axis: lower.axes.flexion!, angle: Math.PI / 2, shares: 1 },
+      { joint: hinge, axis: hinge.axes.flexion!, angle: Math.PI / 2, shares: 1 },
+    ]);
+    expect(out[1]).toBeCloseTo(0.2);
+    expect(out[2]).toBeCloseTo(-0.3);
+    const jawLike: Joint = { ...hinge, point: [0, -0.02, 0], pivot: [0, 0, 0] };
+    bend(rest, out, [{ joint: jawLike, axis: [1, 0, 0], angle: Math.PI / 2, shares: 1 }]);
+    expect(out[2]).toBeCloseTo(-0.5);
+  });
+
   it('puts everything back at an angle of zero', () => {
     const rest = new Float32Array([0, -0.1, 0.02, 0.01, -0.3, 0]);
     const out = new Float32Array(6).fill(9);
@@ -84,33 +121,92 @@ describe('the geometry of bending', () => {
 });
 
 describe('the joints measured by the build', () => {
-  it('are the elbows and the knees so far, each in its bone and on its side', () => {
-    expect(joints.joints.map((j) => j.id).sort()).toEqual(['left-elbow', 'left-knee', 'right-elbow', 'right-knee']);
-    for (const joint of joints.joints) {
-      const bone = part(`${joint.side} ${joint.id.endsWith('elbow') ? 'humerus' : 'femur'}`)!;
-      for (const k of [0, 1, 2]) {
-        expect(joint.point[k]!, joint.id).toBeGreaterThan(bone.min[k]!);
-        expect(joint.point[k]!, joint.id).toBeLessThan(bone.max[k]!);
-      }
-      // At the lower end of the bone, and on the joint's side of the body.
-      expect(joint.point[1]).toBeLessThan(bone.min[1]! + (bone.max[1]! - bone.min[1]!) * 0.1);
-      expect(Math.sign(joint.point[0])).toBe(joint.side === 'left' ? 1 : -1);
-      // The axis runs across the body, the limb hangs down, and the two are at a right angle.
-      const axis = joint.axes.flexion!;
-      expect(Math.abs(axis[0])).toBeGreaterThan(0.9);
-      expect(joint.along[1]).toBeLessThan(-0.9);
-      expect(Math.abs(axis[0] * joint.along[0] + axis[1] * joint.along[1] + axis[2] * joint.along[2])).toBeLessThan(0.01);
+  const kinds = ['shoulder', 'elbow', 'forearm', 'wrist', 'hip', 'knee', 'ankle'];
+
+  it('are seven on each side and the jaw', () => {
+    expect(joints.joints.map((j) => j.id).sort()).toEqual([...kinds.flatMap((k) => [`left-${k}`, `right-${k}`]), 'jaw'].sort());
+    for (const j of joints.joints) {
+      for (const axis of Object.values(j.axes)) expect(Math.hypot(...axis), j.id).toBeCloseTo(1, 3);
+      expect(Math.hypot(...j.along), j.id).toBeCloseTo(1, 3);
+      if (j.side !== 'both') expect(Math.sign(j.point[0]), j.id).toBe(j.side === 'left' ? 1 : -1);
+      expect(j.measured.length, j.id).toBeGreaterThan(30);
     }
   });
 
-  it('bend the elbow forwards and the knee backwards', () => {
-    for (const joint of joints.joints) {
-      const p = new Float32Array([joint.point[0] + joint.along[0] * 0.2, joint.point[1] + joint.along[1] * 0.2, joint.point[2] + joint.along[2] * 0.2]);
-      const before = p[2]!;
-      turnInPlace(p, 0, joint.point, joint.axes.flexion!, Math.PI / 4);
-      if (joint.id.endsWith('elbow')) expect(p[2], joint.id).toBeGreaterThan(before + 0.05);
-      else expect(p[2], joint.id).toBeLessThan(before - 0.05);
+  it('lie in or at the bones they belong to', () => {
+    const within = (id: string, bone: string, slack: number) => {
+      const j = joint(id);
+      const b = part(bone)!;
+      for (const k of [0, 1, 2]) {
+        expect(j.point[k]!, `${id} in ${bone}`).toBeGreaterThan(b.min[k]! - slack);
+        expect(j.point[k]!, `${id} in ${bone}`).toBeLessThan(b.max[k]! + slack);
+      }
+    };
+    for (const side of ['left', 'right']) {
+      within(`${side}-shoulder`, `${side} humerus`, 0);
+      within(`${side}-elbow`, `${side} humerus`, 0);
+      within(`${side}-forearm`, `${side} radius`, 0.002);
+      within(`${side}-wrist`, `${side} radius`, 0.012);
+      within(`${side}-hip`, `${side} femur`, 0);
+      within(`${side}-knee`, `${side} femur`, 0);
+      within(`${side}-ankle`, `${side} tibia`, 0.012);
+      // The balls of shoulder and hip are at the upper ends of their bones, the hinges at the lower ends.
+      const humerus = part(`${side} humerus`)!;
+      expect(joint(`${side}-shoulder`).point[1]).toBeGreaterThan(humerus.max[1] - 0.04);
+      expect(joint(`${side}-elbow`).point[1]).toBeLessThan(humerus.min[1] + 0.03);
+      const femur = part(`${side} femur`)!;
+      expect(joint(`${side}-hip`).point[1]).toBeGreaterThan(femur.max[1] - 0.04);
+      // The forearm's turn runs from the elbow to the wrist.
+      const forearm = joint(`${side}-forearm`);
+      expect(forearm.span).toBeGreaterThan(0.18);
+      expect(forearm.span).toBeLessThan(0.3);
+      expect(forearm.carries).toEqual([part(`${side} radius`)!.id]);
+      expect(forearm.stays).toEqual([part(`${side} ulna`)!.id]);
+      expect(joint(`${side}-knee`).carries).toEqual([part(`${side} patella`)!.id]);
     }
+    const jaw = joint('jaw');
+    const mandible = part('mandible')!;
+    expect(jaw.pivot![1]).toBeGreaterThan(mandible.max[1] - 0.012);
+    expect(Math.abs(jaw.pivot![0])).toBeLessThan(0.004);
+    expect(Math.abs(jaw.axes.opening![0])).toBeGreaterThan(0.99);
+    expect(jaw.carries).toContain(mandible.id);
+    expect(jaw.carries).toContain(part('left lower secondary canine tooth')!.id);
+    expect(jaw.carries).not.toContain(part('left upper secondary canine tooth')!.id);
+  });
+
+  it('turn each limb the way the movement is named', () => {
+    for (const side of ['left', 'right']) {
+      const out = side === 'left' ? 1 : -1;
+      const hand = middle(`${side} capitate`);
+      const foot = middle(`${side} second metatarsal bone`);
+      const shin = middle(`${side} tibia`);
+      const elbowPoint = joint(`${side}-elbow`).point;
+      const kneePoint = joint(`${side}-knee`).point;
+      // Shoulder: forwards, away from the body, and the bent forearm inwards.
+      expect(turned(joint(`${side}-shoulder`), 'flexion', 45, hand)[2], side).toBeGreaterThan(hand[2] + 0.1);
+      expect(turned(joint(`${side}-shoulder`), 'abduction', 45, hand)[0]! * out, side).toBeGreaterThan(hand[0] * out + 0.1);
+      const inFront = [elbowPoint[0], elbowPoint[1], elbowPoint[2] + 0.2];
+      expect(turned(joint(`${side}-shoulder`), 'medial rotation', 45, inFront)[0]! * out, side).toBeLessThan(inFront[0]! * out - 0.05);
+      // Elbow and wrist: forwards.
+      expect(turned(joint(`${side}-elbow`), 'flexion', 45, hand)[2], side).toBeGreaterThan(hand[2] + 0.05);
+      const finger = middle(`${side} third metacarpal bone`);
+      expect(turned(joint(`${side}-wrist`), 'flexion', 45, finger)[2], side).toBeGreaterThan(finger[2] + 0.01);
+      // Forearm: the thumb's side of the wrist comes forwards.
+      const wrist = joint(`${side}-wrist`).point;
+      const thumbSide = [wrist[0] + out * 0.03, wrist[1], wrist[2]];
+      expect(turned(joint(`${side}-forearm`), 'pronation', 90, thumbSide)[2], side).toBeGreaterThan(thumbSide[2]! + 0.01);
+      // Hip: forwards, away from the body, and the front of the knee inwards.
+      expect(turned(joint(`${side}-hip`), 'flexion', 45, shin)[2], side).toBeGreaterThan(shin[2] + 0.15);
+      expect(turned(joint(`${side}-hip`), 'abduction', 30, shin)[0]! * out, side).toBeGreaterThan(shin[0] * out + 0.1);
+      const kneeFront = [kneePoint[0], kneePoint[1], kneePoint[2] + 0.2];
+      expect(turned(joint(`${side}-hip`), 'medial rotation', 45, kneeFront)[0]! * out, side).toBeLessThan(kneeFront[0]! * out - 0.05);
+      // Knee: the shin backwards. Ankle: the front of the foot up.
+      expect(turned(joint(`${side}-knee`), 'flexion', 45, shin)[2], side).toBeLessThan(shin[2] - 0.05);
+      expect(turned(joint(`${side}-ankle`), 'dorsiflexion', 10, foot)[1], side).toBeGreaterThan(foot[1] + 0.005);
+    }
+    // The jaw: the chin goes down.
+    const chin = [0, part('mandible')!.min[1], part('mandible')!.max[2]];
+    expect(turned(joint('jaw'), 'opening', 20, chin)[1]).toBeLessThan(chin[1]! - 0.01);
   });
 
   it('are the file that the index names', () => {
@@ -118,32 +214,37 @@ describe('the joints measured by the build', () => {
     expect(index.movement.bytes).toBe(readFileSync(join(dataDir, 'joints.json')).byteLength);
   });
 
-  it('sort the parts of the limbs: an arm has its bones and muscles, and nothing of the trunk or the other side', () => {
+  it('sort the parts into limbs: an arm has its bones and muscles, and nothing of the trunk or the other side', () => {
     const ids = (chain: string) => new Set([...joints.chains[chain]!.parts, ...joints.chains[chain]!.mixed]);
     const arm = ids('left-arm');
     const leg = ids('left-leg');
-    for (const name of ['left humerus', 'left ulna', 'left radius', 'left brachialis', 'long head of left biceps brachii', 'left median nerve']) {
+    for (const name of ['left humerus', 'left ulna', 'left radius', 'left brachialis', 'long head of left biceps brachii', 'left median nerve', 'clavicular part of left deltoid']) {
       expect(arm.has(part(name)!.id), name).toBe(true);
     }
-    for (const name of ['left femur', 'left tibia', 'left patella', 'left vastus lateralis', 'left semitendinosus', 'left patellar ligament', 'left anterior cruciate ligament']) {
+    for (const name of ['left femur', 'left tibia', 'left patella', 'left vastus lateralis', 'left semitendinosus', 'left patellar ligament', 'left anterior cruciate ligament', 'left gluteus maximus']) {
       expect(leg.has(part(name)!.id), name).toBe(true);
     }
     // Bones are whole: in their limb, never in part.
-    for (const name of ['left humerus', 'left femur']) expect(joints.chains[name.includes('humerus') ? 'left-arm' : 'left-leg']!.parts, name).toContain(part(name)!.id);
+    expect(joints.chains['left-arm']!.parts).toContain(part('left humerus')!.id);
+    expect(joints.chains['left-leg']!.parts).toContain(part('left femur')!.id);
     for (const name of ['left scapula', 'left hip bone', 'left kidney', 'left twelfth rib', 'right humerus', 'right femur', 'manubrium']) {
       expect(arm.has(part(name)!.id) || leg.has(part(name)!.id), name).toBe(false);
     }
     // A part that spans both hands and both feet is in all four limbs, in part; so is the skin.
     for (const name of ['set of dorsal digital arteries', 'skin']) {
-      for (const chain of Object.values(joints.chains)) expect(chain.mixed, name).toContain(part(name)!.id);
+      for (const chain of ['left-arm', 'right-arm', 'left-leg', 'right-leg']) expect(joints.chains[chain]!.mixed, `${name} in ${chain}`).toContain(part(name)!.id);
     }
     expect(joints.chains['left-leg']!.mixed).toContain(part('set of perforating veins')!.id);
     expect(joints.chains['left-arm']!.mixed).toContain(part('common palmar digital vein')!.id);
     for (const chain of Object.values(joints.chains)) {
       expect(new Set([...chain.parts, ...chain.mixed]).size).toBe(chain.parts.length + chain.mixed.length);
     }
-    // The kneecap goes with the shin.
-    expect(joints.joints.find((j) => j.id === 'left-knee')!.carries).toEqual([part('left patella')!.id]);
+    // The jaw: the lower jaw with its teeth and the muscles that close and open it; nothing of the upper jaw.
+    const jaw = ids('jaw');
+    for (const name of ['mandible', 'left lower secondary canine tooth', 'left superficial part of masseter', 'left temporalis muscle', 'left digastric']) {
+      expect(jaw.has(part(name)!.id), name).toBe(true);
+    }
+    for (const name of ['left maxilla', 'left upper secondary canine tooth', 'left zygomatic bone', 'skin']) expect(jaw.has(part(name)!.id), name).toBe(false);
   });
 });
 
@@ -151,15 +252,20 @@ describe('the limb a point belongs to', () => {
   const bones = joints.bones;
 
   it('is the limb of the nearest bone, with a smooth step where two are equally near', () => {
-    const elbow = joints.joints.find((j) => j.id === 'left-elbow')!;
-    const hand = part('left capitate')!;
-    const middleOfHand = [(hand.min[0] + hand.max[0]) / 2, (hand.min[1] + hand.max[1]) / 2, (hand.min[2] + hand.max[2]) / 2];
-    const mirrored = [-middleOfHand[0]!, middleOfHand[1]!, middleOfHand[2]!];
-    const points = new Float32Array([...middleOfHand, ...mirrored, 0, 1.2, 0.05, elbow.point[0], elbow.point[1] - 0.1, elbow.point[2]]);
+    const elbow = joint('left-elbow');
+    const hand = middle('left capitate');
+    const mirrored = [-hand[0], hand[1], hand[2]];
+    const points = new Float32Array([...hand, ...mirrored, 0, 1.2, 0.05, elbow.point[0], elbow.point[1] - 0.1, elbow.point[2]]);
     const shares = membership(points, bones, 'left-arm') as Float32Array;
     expect([...shares]).toEqual([1, 0, 0, 1]);
     expect(membership(points.slice(3, 9), bones, 'left-arm')).toBe(0);
     expect(membership(points.slice(0, 3), bones, 'left-arm')).toBe(1);
+  });
+
+  it('keeps the trunk out of a limb: a point on the hip bone or the shoulder blade is not of the leg or the arm', () => {
+    const points = new Float32Array([...middle('left hip bone'), ...middle('left scapula'), ...middle('sacrum')]);
+    expect(membership(points, bones, 'left-leg')).toBe(0);
+    expect(membership(points, bones, 'left-arm')).toBe(0);
   });
 
   it('multiplies with the share at the joint', () => {
@@ -172,30 +278,38 @@ describe('the limb a point belongs to', () => {
 
 describe('the table of movements', () => {
   const sides = ['left', 'right'] as const;
+  const pairOf = (jointName: string, axis: string) => MOVEMENTS.find((m) => m.joint === jointName)!.pairs.find((p) => p.axis === axis)!;
 
-  it('has, for every joint of the build, its pairs of movements, and no other', () => {
+  it('has, for every joint of the build, a pair of movements for each of its axes, and no other', () => {
     const built = new Set(joints.joints.map((j) => j.id.replace(/^(left|right)-/, '')));
     expect(new Set(MOVEMENTS.map((m) => m.joint))).toEqual(built);
+    let pairs = 0;
     for (const movements of MOVEMENTS) {
-      for (const pair of movements.pairs) {
-        for (const side of sides) expect(joints.joints.find((j) => j.id === `${side}-${movements.joint}`)!.axes[pair.axis], pair.axis).toBeDefined();
-      }
+      const sample = joints.joints.find((j) => j.id === movements.joint || j.id === `left-${movements.joint}`)!;
+      expect(movements.pairs.map((p) => p.axis).sort(), movements.joint).toEqual(Object.keys(sample.axes).sort());
+      pairs += movements.pairs.length;
     }
+    // Twelve pairs of movements, as the plan says.
+    expect(pairs).toBe(12);
   });
 
   it('names for every row the parts of the model, on both sides, and the passage it follows', () => {
     for (const movements of MOVEMENTS) {
-      expect(movements.sources.roles).toMatch(/Gray.*1918/);
+      expect(movements.sources.roles).toMatch(/Gray.*1918.*p+\. \d+/);
       for (const pair of movements.pairs) {
+        expect(pair.forth.limit, pair.forth.id).toBeGreaterThan(0);
+        expect(pair.back.limit, pair.back.id).toBeGreaterThanOrEqual(0);
         for (const movement of [pair.forth, pair.back]) {
           expect(movement.name.length, movement.id).toBeGreaterThan(5);
           expect(movement.term.length, movement.id).toBeGreaterThan(5);
-          expect(movement.limit, movement.id).toBeGreaterThan(0);
-          expect(movement.limitSource, movement.id).toMatch(/CDC|set by eye/);
+          // A range is the CDC's, or Gray's, or said to be set by eye, or the rest position itself.
+          expect(movement.limitSource, movement.id).toMatch(/CDC|Gray 1918, p\. \d+|set by eye|rest position/);
+          expect(movement.roles.length, movement.id).toBeGreaterThan(0);
           for (const row of movement.roles) {
             expect(row.source, row.name).toMatch(/^Gray 1918, p\. \d+: /);
             expect(row.does.length, row.name).toBeGreaterThan(10);
             expect(['works', 'tight', 'slack'], row.name).toContain(row.role);
+            if (row.role === 'works') expect(['main', 'assists'], row.name).toContain(row.share);
             for (const name of row.parts) {
               for (const side of sides) {
                 const found = index.parts.filter((p) => p.side === side && plainName(p.name) === name);
@@ -204,7 +318,7 @@ describe('the table of movements', () => {
             }
             if (row.today) {
               expect(row.today.says.length, row.name).toBeGreaterThan(20);
-              expect(row.today.source.length, row.name).toBeGreaterThan(10);
+              expect(row.today.source, row.name).toMatch(/OpenStax/);
             }
           }
         }
@@ -212,31 +326,52 @@ describe('the table of movements', () => {
     }
   });
 
-  it('marks the parts of the moved side only', () => {
-    const elbow = MOVEMENTS.find((m) => m.joint === 'elbow')!.pairs[0]!;
-    const rows = marksFor(elbow, 'forth', 'left', index.parts);
+  it('marks the parts of the moved side only, and both sides for the jaw', () => {
+    const rows = marksFor(pairOf('elbow', 'flexion'), 'forth', 'left', index.parts);
     const marked = rows.flatMap((r) => r.parts.map((i) => index.parts[i]!));
     expect(marked.length).toBeGreaterThan(5);
     for (const p of marked) expect(p.side, p.name).toBe('left');
     expect(marked.map((p) => p.name)).toContain('left brachialis');
     expect(marked.map((p) => p.name)).not.toContain('right brachialis');
+    const jaw = marksFor(pairOf('jaw', 'opening'), 'back', 'both', index.parts).flatMap((r) => r.parts.map((i) => index.parts[i]!.name));
+    expect(jaw).toEqual(expect.arrayContaining(['left superficial part of masseter', 'right superficial part of masseter', 'left temporalis muscle', 'right medial pterygoid muscle']));
   });
 
   it('says works for the muscles of the movement and gives way for those of its opposite', () => {
-    const elbow = MOVEMENTS.find((m) => m.joint === 'elbow')!.pairs[0]!;
-    const byName = (direction: 'forth' | 'back') => Object.fromEntries(marksFor(elbow, direction, 'left', index.parts).map((r) => [r.row.name, r.mark]));
-    expect(byName('forth')).toMatchObject({ 'biceps brachii': 'works', brachialis: 'works', 'triceps brachii': 'gives way' });
-    expect(byName('back')).toMatchObject({ 'triceps brachii': 'works', 'biceps brachii': 'gives way' });
+    const named = (jointName: string, axis: string, direction: 'forth' | 'back', side = 'left') =>
+      Object.fromEntries(marksFor(pairOf(jointName, axis), direction, side, index.parts).map((r) => [r.row.name, r.mark]));
+    expect(named('elbow', 'flexion', 'forth')).toMatchObject({ 'biceps brachii': 'works', brachialis: 'works', 'triceps brachii': 'gives way' });
+    expect(named('elbow', 'flexion', 'back')).toMatchObject({ 'triceps brachii': 'works', 'biceps brachii': 'gives way' });
     // Where today's teaching differs from the reference, the part is marked as that, not as a fact.
-    expect(byName('back')['extensors of the wrist']).toBe('differs');
-    expect(byName('forth')['extensors of the wrist']).toBeUndefined();
-    const knee = MOVEMENTS.find((m) => m.joint === 'knee')!.pairs[0]!;
-    const kneeMarks = Object.fromEntries(marksFor(knee, 'forth', 'right', index.parts).map((r) => [r.row.name, r.mark]));
-    expect(kneeMarks).toMatchObject({ 'patellar ligament': 'tight', 'collateral ligaments': 'slack', 'posterior cruciate ligament': 'differs', 'quadriceps femoris': 'gives way' });
+    expect(named('elbow', 'flexion', 'back')['extensors of the wrist']).toBe('differs');
+    expect(named('elbow', 'flexion', 'forth')['extensors of the wrist']).toBeUndefined();
+    expect(named('knee', 'flexion', 'forth', 'right')).toMatchObject({ 'patellar ligament': 'tight', 'collateral ligaments': 'slack', 'posterior cruciate ligament': 'differs', 'quadriceps femoris': 'gives way' });
+    expect(named('ankle', 'dorsiflexion', 'forth')).toMatchObject({ 'tibialis anterior': 'works', gastrocnemius: 'gives way', 'posterior tibiotalar ligament': 'tight' });
+    expect(named('ankle', 'dorsiflexion', 'back')).toMatchObject({ gastrocnemius: 'works', 'tibialis anterior': 'gives way', 'anterior talofibular ligament': 'tight' });
+    expect(named('wrist', 'flexion', 'forth')).toMatchObject({ 'flexor carpi radialis': 'works', 'extensor carpi ulnaris': 'gives way' });
+    expect(named('forearm', 'pronation', 'forth')).toMatchObject({ 'pronator teres': 'works', supinator: 'gives way', 'biceps brachii': 'gives way' });
+    expect(named('hip', 'flexion', 'back')).toMatchObject({ 'gluteus maximus': 'works', 'iliofemoral ligament': 'tight', 'psoas major and iliacus': 'gives way' });
+    expect(named('hip', 'abduction', 'forth')).toMatchObject({ 'gluteus medius and minimus': 'works', 'pubofemoral ligament': 'tight' });
+    expect(named('shoulder', 'abduction', 'forth')).toMatchObject({ deltoid: 'works', supraspinatus: 'works', 'pectoralis major': 'gives way' });
+    expect(named('shoulder', 'medial rotation', 'back')).toMatchObject({ infraspinatus: 'works', 'teres minor': 'works', subscapularis: 'gives way' });
+  });
+
+  it('lists the rows where the textbook of 1918 and textbooks of today differ', () => {
+    const differing = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => r.today?.differs).map((r) => `${m.joint} ${mv.id}: ${r.name}`))));
+    // For the handover: every one of them is shown as "1918 and today differ", not as a fact.
+    expect(differing.sort()).toEqual([
+      'elbow extension: extensor digitorum and extensor digiti minimi',
+      'elbow extension: extensors of the wrist',
+      'forearm supination: extensors of the thumb',
+      'hip medial rotation: iliacus and psoas major',
+      'jaw opening: lateral pterygoid',
+      'knee flexion: posterior cruciate ligament',
+      'shoulder adduction: subscapularis',
+    ]);
   });
 
   it('calls a ligament tight or slack only near the end of the movement, and tightening or slackening before', () => {
-    const knee = MOVEMENTS.find((m) => m.joint === 'knee')!.pairs[0]!;
+    const knee = pairOf('knee', 'flexion');
     // Bending: 138 degrees is the end; straightening: the end is at rest.
     expect(nearEndOf(knee, 'forth', 60)).toBe(false);
     expect(nearEndOf(knee, 'forth', 130)).toBe(true);

@@ -3,8 +3,14 @@
 // JSON files in ./movements, one per joint, written by hand from a named
 // reference; docs/dev/add-a-movement.md says how to add one.
 import type { PartInfo } from '../model/types';
+import ankle from './movements/ankle.json';
 import elbow from './movements/elbow.json';
+import forearm from './movements/forearm.json';
+import hip from './movements/hip.json';
+import jaw from './movements/jaw.json';
 import knee from './movements/knee.json';
+import shoulder from './movements/shoulder.json';
+import wrist from './movements/wrist.json';
 
 /** What a part does in a movement. */
 export type Role = 'works' | 'gives way' | 'tight' | 'slack';
@@ -61,12 +67,13 @@ export interface JointMovements {
   pairs: MovementPair[];
 }
 
-export const MOVEMENTS: readonly JointMovements[] = [elbow, knee] as JointMovements[];
+/** In the order of the panel: the arm from the trunk outwards, the leg likewise, the jaw. */
+export const MOVEMENTS: readonly JointMovements[] = [shoulder, elbow, forearm, wrist, hip, knee, ankle, jaw] as JointMovements[];
 
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
-  planned: ['shoulder', 'forearm (palm up and down)', 'wrist', 'hip', 'ankle', 'jaw'],
-  later: ['spine and neck', 'shoulder blade', 'fingers and toes', 'turning the sole in and out'],
+  planned: [] as string[],
+  later: ['spine and neck', 'shoulder blade', 'fingers and toes', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
 };
 
 /** Is a joint near the end of a movement? Within the last eighth of the pair's whole range. */
@@ -101,7 +108,8 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
     const wanted = new Set(names);
     const found: number[] = [];
     parts.forEach((part, index) => {
-      if (part.side === side && wanted.has(plainName(part.name))) found.push(index);
+      // The jaw has no side: its muscles of both sides are meant.
+      if ((side === 'both' || part.side === side) && wanted.has(plainName(part.name))) found.push(index);
     });
     return found;
   };

@@ -2,7 +2,8 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { bend, membership, pathLength, sharesOf, timesShares, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
+import { bend, longestDirection, membership, pathLength, sharesOf, timesShares, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Turn } from '../model/movement';
+import type { Vec3 } from '../model/types';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
 export class Mover {
@@ -13,6 +14,8 @@ export class Mover {
   private readonly chainParts = new Map<string, number[]>();
   private readonly mixed = new Set<string>();
   private readonly bones: readonly BoneLine[];
+  private readonly nearBones = new Map<string, readonly BoneLine[]>();
+  private readonly directions = new Map<number, Vec3>();
   /** Shares of a part for a joint, computed once: key "part joint". */
   private readonly shares = new Map<string, Shares>();
   /** Limbs whose drawn points are not at rest. */
@@ -83,18 +86,29 @@ export class Mover {
    * rest length: 0.1 is ten per cent longer. Measured along the part's own
    * middle line in this drawing. Null if the part is not loaded.
    */
-  lengthChange(partIndex: number, joint: Joint): number | null {
+  lengthChange(partIndex: number): number | null {
     const buffers = this.model.poseBuffers(partIndex);
     if (!buffers) return null;
-    const before = pathLength(buffers.rest, buffers.rest, joint.along);
-    const after = pathLength(buffers.rest, buffers.positions, joint.along);
+    const along = this.directionOf(partIndex, buffers.rest);
+    const before = pathLength(buffers.rest, buffers.rest, along);
+    const after = pathLength(buffers.rest, buffers.positions, along);
     return before > 0 ? after / before - 1 : null;
   }
 
   /** The drawn length of a part as it is now, in metres; null if the part is not loaded. */
-  lengthNow(partIndex: number, joint: Joint): number | null {
+  lengthNow(partIndex: number): number | null {
     const buffers = this.model.poseBuffers(partIndex);
-    return buffers ? pathLength(buffers.rest, buffers.positions, joint.along) : null;
+    return buffers ? pathLength(buffers.rest, buffers.positions, this.directionOf(partIndex, buffers.rest)) : null;
+  }
+
+  /** The direction in which a part is longest at rest: its length is measured along its own middle line that way. */
+  private directionOf(partIndex: number, rest: Float32Array): Vec3 {
+    let direction = this.directions.get(partIndex);
+    if (!direction) {
+      direction = longestDirection(rest);
+      this.directions.set(partIndex, direction);
+    }
+    return direction;
   }
 
   /** The box around parts as they are drawn now; null if none of them is loaded. */
@@ -113,6 +127,32 @@ export class Mover {
       }
     }
     return Number.isFinite(min[0]) ? { min, max } : null;
+  }
+
+  /**
+   * The bones that can decide whether a point belongs to a limb: the limb's
+   * own, and every other within a hand's breadth of them. The rest of the
+   * skeleton is too far to be the nearest bone of a point of this limb.
+   */
+  private bonesNear(chain: string): readonly BoneLine[] {
+    let near = this.nearBones.get(chain);
+    if (near) return near;
+    const own = this.bones.filter((bone) => bone.chain === chain);
+    const min = [Infinity, Infinity, Infinity];
+    const max = [-Infinity, -Infinity, -Infinity];
+    for (const bone of own) {
+      for (const end of [bone.a, bone.b]) {
+        for (let k = 0; k < 3; k++) {
+          min[k] = Math.min(min[k]!, end[k]!);
+          max[k] = Math.max(max[k]!, end[k]!);
+        }
+      }
+    }
+    const reach = 0.25;
+    const inside = (p: readonly number[]) => [0, 1, 2].every((k) => p[k]! >= min[k]! - reach && p[k]! <= max[k]! + reach);
+    near = this.bones.filter((bone) => bone.chain === chain || inside(bone.a) || inside(bone.b));
+    this.nearBones.set(chain, near);
+    return near;
   }
 
   /** The joints of a limb that are turned, from the far end towards the trunk. */
@@ -138,11 +178,11 @@ export class Mover {
         const key = `${index} ${joint.id}`;
         let shares = this.shares.get(key);
         if (shares === undefined) {
-          shares = sharesOf(joint, buffers.rest, HARD_GROUPS.has(part.group), joint.carries.includes(part.id));
+          shares = sharesOf(joint, buffers.rest, HARD_GROUPS.has(part.group), joint.carries.includes(part.id), joint.stays.includes(part.id));
           // A part that lies in the limb only in part: each point by the bone it is nearest to.
           // A bone does not bend: it goes by its middle alone.
           if (shares !== 0 && !HARD_GROUPS.has(part.group) && this.mixed.has(`${index} ${chain}`)) {
-            shares = timesShares(shares, membership(buffers.rest, this.bones, chain));
+            shares = timesShares(shares, membership(buffers.rest, this.bonesNear(chain), chain));
           }
           this.shares.set(key, shares);
         }

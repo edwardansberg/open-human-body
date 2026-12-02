@@ -1,0 +1,114 @@
+{
+  "joint": "jaw",
+  "label": "Jaw",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Articulation of the Mandible, Movements, p. 299",
+    "ranges": "set by eye: the reference gives no figure"
+  },
+  "pairs": [
+    {
+      "axis": "opening",
+      "forth": {
+        "id": "opening",
+        "name": "Open the mouth",
+        "term": "depression of the mandible",
+        "limit": 25,
+        "limitSource": "set by eye",
+        "roles": [
+          {
+            "name": "digastric",
+            "parts": [
+              "digastric"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "runs from behind the ear under the jaw to the chin and pulls the chin down",
+            "source": "Gray 1918, p. 299: the mandible is depressed by its own weight, assisted by the Platysma, the Digastricus, the Mylohyoideus, and the Geniohyoideus"
+          },
+          {
+            "name": "mylohyoid and geniohyoid",
+            "parts": [
+              "mylohyoid",
+              "geniohyoid"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscles of the floor of the mouth, from the jaw to the hyoid bone",
+            "source": "Gray 1918, p. 299: the mandible is depressed by its own weight, assisted by the Platysma, the Digastricus, the Mylohyoideus, and the Geniohyoideus"
+          },
+          {
+            "name": "platysma",
+            "parts": [
+              "platysma"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a thin sheet of muscle under the skin of the neck",
+            "source": "Gray 1918, p. 299: the mandible is depressed by its own weight, assisted by the Platysma, the Digastricus, the Mylohyoideus, and the Geniohyoideus"
+          },
+          {
+            "name": "lateral pterygoid",
+            "parts": [
+              "inferior head of lateral pterygoid muscle",
+              "superior head of lateral pterygoid muscle"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "runs from the base of the skull to the head of the jaw and pulls it forwards",
+            "source": "Gray 1918, p. 299: it is drawn forward by the simultaneous action of the Pterygoidei internus and externus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the lateral pterygoid as a muscle that opens the mouth. Gray gives the opening to the weight of the jaw and to the muscles under the chin, and to this muscle the drawing forward.",
+              "source": "OpenStax, Anatomy and Physiology 2e, Table 11.4"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray: the jaw goes down \"by its own weight\"; the muscles marked here help it.",
+          "A real jaw glides forwards as it opens. Here it turns on a pin through its two heads, and the skin of the face does not follow."
+        ]
+      },
+      "back": {
+        "id": "closing",
+        "name": "Close the mouth",
+        "term": "elevation of the mandible",
+        "limit": 0,
+        "limitSource": "the rest position is the closed mouth",
+        "roles": [
+          {
+            "name": "masseter",
+            "parts": [
+              "superficial part of masseter",
+              "deep part of masseter"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the strong muscle of the cheek, from the cheekbone to the angle of the jaw",
+            "source": "Gray 1918, p. 299: it is elevated by the Masseter, Pterygoideus internus, and the anterior part of the Temporalis"
+          },
+          {
+            "name": "medial pterygoid",
+            "parts": [
+              "medial pterygoid muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "lies on the inner side of the jaw, opposite the masseter",
+            "source": "Gray 1918, p. 299: it is elevated by the Masseter, Pterygoideus internus, and the anterior part of the Temporalis"
+          },
+          {
+            "name": "temporalis",
+            "parts": [
+              "temporalis muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the fan-shaped muscle of the temple; its front part lifts the jaw",
+            "source": "Gray 1918, p. 299: it is elevated by the Masseter, Pterygoideus internus, and the anterior part of the Temporalis"
+          }
+        ],
+        "notMarked": []
+      }
+    }
+  ]
+}

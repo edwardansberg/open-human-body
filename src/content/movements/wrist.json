@@ -1,0 +1,110 @@
+{
+  "joint": "wrist",
+  "label": "Wrist",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Intercarpal Articulations, Movements, p. 330",
+    "ranges": "set by eye: the reference gives no figure"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the wrist",
+        "term": "flexion of the hand at the wrist",
+        "limit": 75,
+        "limitSource": "set by eye; the CDC's study did not measure the wrist",
+        "roles": [
+          {
+            "name": "flexor carpi radialis",
+            "parts": [
+              "flexor carpi radialis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs down the thumb side of the forearm to the palm",
+            "source": "Gray 1918, p. 330: the movement of flexion is performed by the Flexor carpi radialis, the Flexor carpi ulnaris, and the Palmaris longus"
+          },
+          {
+            "name": "flexor carpi ulnaris",
+            "parts": [
+              "humeral head of flexor carpi ulnaris",
+              "ulnar head of flexor carpi ulnaris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs down the little-finger side of the forearm",
+            "source": "Gray 1918, p. 330: the movement of flexion is performed by the Flexor carpi radialis, the Flexor carpi ulnaris, and the Palmaris longus"
+          },
+          {
+            "name": "palmaris longus",
+            "parts": [
+              "palmaris longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a thin muscle in the middle of the forearm; some people have none",
+            "source": "Gray 1918, p. 330: the movement of flexion is performed by the Flexor carpi radialis, the Flexor carpi ulnaris, and the Palmaris longus"
+          },
+          {
+            "name": "flexors of the fingers",
+            "parts": [
+              "flexor digitorum superficialis",
+              "flexor digitorum profundus"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscles that close the fingers; they help when the fingers are bent",
+            "source": "Gray 1918, p. 330: when the fingers are flexed, flexion of the wrist is aided by the Flexores digitorum sublimis and profundus"
+          }
+        ],
+        "notMarked": [
+          "Gray names no single ligament for bending or straightening the wrist."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Bend the wrist back",
+        "term": "extension of the hand at the wrist",
+        "limit": 70,
+        "limitSource": "set by eye; the CDC's study did not measure the wrist",
+        "roles": [
+          {
+            "name": "extensor carpi radialis longus and brevis",
+            "parts": [
+              "extensor carpi radialis longus",
+              "extensor carpi radialis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "run down the thumb side of the back of the forearm",
+            "source": "Gray 1918, p. 330: extension by the Extensores carpi radiales longus and brevis and the Extensor carpi ulnaris"
+          },
+          {
+            "name": "extensor carpi ulnaris",
+            "parts": [
+              "extensor carpi ulnaris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs down the little-finger side of the back of the forearm",
+            "source": "Gray 1918, p. 330: extension by the Extensores carpi radiales longus and brevis and the Extensor carpi ulnaris"
+          },
+          {
+            "name": "extensor digitorum",
+            "parts": [
+              "extensor digitorum"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscle that opens the fingers; it helps when the fingers are straight",
+            "source": "Gray 1918, p. 330: when the fingers are extended ... extension is aided by the Extensor digitorum communis"
+          }
+        ],
+        "notMarked": [
+          "Gray names no single ligament for bending or straightening the wrist."
+        ]
+      }
+    }
+  ]
+}

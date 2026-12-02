@@ -1,9 +1,9 @@
 # Active workstream: feat-movement-mode
 
-State revision: slice-2
+State revision: joints-all
 Status: Implementing
 Current gate: None before the handover; the owner session's early look is done
-Next action: Agent: package 2. Gray's passages for the six other joints are read and noted in `gray-passages.md` beside the plan; next the joint specs, tables and tests: ankle, wrist, forearm, jaw, hip, shoulder.
+Next action: Agent: package 3: dragging the limb itself, the position in the address of the page; then the document and the sub-agent's trial.
 Repository / branch: `open-human-body`, `dev/feat-movement-mode`
 Implementation base: `ebe5f59` (the main version with the second pass of the complete body)
 Snapshot observation: 2026-12-02, agent, local checkout.
@@ -40,7 +40,7 @@ Details, the four answers the owner session asked for, assumptions and risks: [p
 The owner session accepts with its own sample, written before it reads the table, by trying the mode, and by asking the human.
 
 - [x] 1. First slice: switch, elbow and knee, slider, bending, roles with passages, legend (`dc31680`); the three fixes after the early look (`d00ca08`).
-- [ ] 2. The other joints and their rows.
+- [x] 2. The other joints and their rows: shoulder, forearm, wrist, hip, ankle, jaw; a chooser for the joint (this commit).
 - [ ] 3. Dragging the limb, keyboard, position in the address.
 - [ ] 4. Documents; a sub-agent adds a movement from them.
 - [ ] 5. Review by a sub-agent on a fixed commit, fixes, handover.
@@ -52,7 +52,8 @@ Details: [verification](/docs/workstreams/active/feat-movement-mode/verification
 - Passed, `2301a82`: `npm run check` (126 tests) and `npm run smoke` on the development machine; the three checks on GitHub (read by the owner session).
 - Verified in the agent's browser, `d00ca08`: elbow and knee bend with the bones staying on one another; no point of any part, the skin included, stays behind; a step of the knee slider takes about 10 ms.
 - Owner session's early look at `dc31680`, 2026-12-02, no decision attached: bending, direction, kinds and its sample for elbow and knee hold; its three findings are fixed in `d00ca08`.
-- Rows where 1918 and today differ so far: the wrist and finger extensors as helpers in straightening the elbow; the posterior cruciate ligament in the bent knee.
+- Verified in the agent's browser, this commit: all 12 pairs of movements on the left side and the jaw move the right way and mark their muscles; a step of the shoulder takes about 11 ms, the first 170 ms.
+- Rows where 1918 and today differ, seven, each marked as that; a test lists them: wrist extensors and finger extensors in straightening the elbow; thumb extensors in turning the palm up; iliacus and psoas in turning the thigh in; lateral pterygoid in opening the mouth; posterior cruciate ligament in the bent knee; subscapularis in bringing the arm in.
 - Risk: shoulder and hip, where muscles come from the trunk, may bend poorly. Postponed problems of the data: [debt register](/docs/techdebt.md).
 
 ## Human review and next gate

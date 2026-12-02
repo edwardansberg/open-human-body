@@ -1,0 +1,298 @@
+{
+  "joint": "shoulder",
+  "label": "Shoulder",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Humeral Articulation or Shoulder-joint, Movements, pp. 319-320",
+    "ranges": "Gray 1918, p. 320, for raising the arm; otherwise set by eye"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Raise the arm forwards",
+        "term": "flexion of the arm at the shoulder",
+        "limit": 90,
+        "limitSource": "Gray 1918, p. 320: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which does not move here; the CDC gives 168.8 degrees with the shoulder blade",
+        "roles": [
+          {
+            "name": "pectoralis major",
+            "parts": [
+              "clavicular part of pectoralis major",
+              "sternocostal part of pectoralis major",
+              "abdominal part of pectoralis major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the large muscle of the chest",
+            "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii"
+          },
+          {
+            "name": "deltoid, front fibres",
+            "parts": [
+              "clavicular part of deltoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the front part of the muscle that caps the shoulder",
+            "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii"
+          },
+          {
+            "name": "coracobrachialis",
+            "parts": [
+              "coracobrachialis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a slim muscle from the shoulder blade to the inner side of the upper arm",
+            "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii"
+          },
+          {
+            "name": "biceps brachii",
+            "parts": [
+              "long head of biceps brachii",
+              "short head of biceps brachii"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "helps when the elbow is bent",
+            "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii"
+          }
+        ],
+        "notMarked": [
+          "Gray's paragraph on the movements of the shoulder names no ligament."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Move the arm back",
+        "term": "extension of the arm at the shoulder",
+        "limit": 45,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "latissimus dorsi",
+            "parts": [
+              "latissimus dorsi muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the broad muscle of the back",
+            "source": "Gray 1918, p. 319: extended (drawn backward) by the Latissimus dorsi, Teres major, posterior fibers of the Deltoideus, and, when the forearm is extended, by the Triceps brachii"
+          },
+          {
+            "name": "teres major",
+            "parts": [
+              "teres major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the lower corner of the shoulder blade to the upper arm",
+            "source": "Gray 1918, p. 319: extended (drawn backward) by the Latissimus dorsi, Teres major, posterior fibers of the Deltoideus, and, when the forearm is extended, by the Triceps brachii"
+          },
+          {
+            "name": "deltoid, hinder fibres",
+            "parts": [
+              "spinal part of deltoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the back part of the muscle that caps the shoulder",
+            "source": "Gray 1918, p. 319: extended (drawn backward) by the Latissimus dorsi, Teres major, posterior fibers of the Deltoideus, and, when the forearm is extended, by the Triceps brachii"
+          },
+          {
+            "name": "triceps brachii",
+            "parts": [
+              "long head of triceps brachii"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "its long head starts on the shoulder blade; it helps when the elbow is straight",
+            "source": "Gray 1918, p. 319: extended (drawn backward) by the Latissimus dorsi, Teres major, posterior fibers of the Deltoideus, and, when the forearm is extended, by the Triceps brachii"
+          }
+        ],
+        "notMarked": [
+          "Gray's paragraph on the movements of the shoulder names no ligament."
+        ]
+      }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Raise the arm sideways",
+        "term": "abduction of the arm at the shoulder",
+        "limit": 90,
+        "limitSource": "Gray 1918, p. 320: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which does not move here",
+        "roles": [
+          {
+            "name": "deltoid",
+            "parts": [
+              "acromial part of deltoid",
+              "clavicular part of deltoid",
+              "spinal part of deltoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscle that caps the shoulder",
+            "source": "Gray 1918, p. 319: it is abducted by the Deltoideus and Supraspinatus"
+          },
+          {
+            "name": "supraspinatus",
+            "parts": [
+              "supraspinatus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "lies on top of the shoulder blade and runs over the joint",
+            "source": "Gray 1918, p. 319: it is abducted by the Deltoideus and Supraspinatus"
+          }
+        ],
+        "notMarked": [
+          "Gray's paragraph on the movements of the shoulder names no ligament."
+        ]
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Bring the arm across the body",
+        "term": "adduction of the arm at the shoulder",
+        "limit": 15,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "pectoralis major",
+            "parts": [
+              "clavicular part of pectoralis major",
+              "sternocostal part of pectoralis major",
+              "abdominal part of pectoralis major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the large muscle of the chest",
+            "source": "Gray 1918, p. 319: it is adducted by the Subscapularis, Pectoralis major, Latissimus dorsi, and Teres major, and by the weight of the limb"
+          },
+          {
+            "name": "latissimus dorsi and teres major",
+            "parts": [
+              "latissimus dorsi muscle",
+              "teres major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the broad muscle of the back and its small neighbour",
+            "source": "Gray 1918, p. 319: it is adducted by the Subscapularis, Pectoralis major, Latissimus dorsi, and Teres major, and by the weight of the limb"
+          },
+          {
+            "name": "subscapularis",
+            "parts": [
+              "subscapularis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "lies on the front of the shoulder blade, against the ribs",
+            "source": "Gray 1918, p. 319: it is adducted by the Subscapularis, Pectoralis major, Latissimus dorsi, and Teres major, and by the weight of the limb",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the subscapularis for turning the arm inwards, not for bringing it to the side.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray: the weight of the arm brings it down as well.",
+          "Gray's paragraph on the movements of the shoulder names no ligament."
+        ]
+      }
+    },
+    {
+      "axis": "medial rotation",
+      "forth": {
+        "id": "medial rotation",
+        "name": "Turn the arm inwards",
+        "term": "medial rotation of the arm at the shoulder",
+        "limit": 70,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "subscapularis",
+            "parts": [
+              "subscapularis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "lies on the front of the shoulder blade, against the ribs",
+            "source": "Gray 1918, p. 319: it is rotated inward by the Subscapularis, Latissimus dorsi, Teres major, Pectoralis major, and the anterior fibers of the Deltoideus"
+          },
+          {
+            "name": "latissimus dorsi and teres major",
+            "parts": [
+              "latissimus dorsi muscle",
+              "teres major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the broad muscle of the back and its small neighbour",
+            "source": "Gray 1918, p. 319: it is rotated inward by the Subscapularis, Latissimus dorsi, Teres major, Pectoralis major, and the anterior fibers of the Deltoideus"
+          },
+          {
+            "name": "pectoralis major",
+            "parts": [
+              "clavicular part of pectoralis major",
+              "sternocostal part of pectoralis major",
+              "abdominal part of pectoralis major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the large muscle of the chest",
+            "source": "Gray 1918, p. 319: it is rotated inward by the Subscapularis, Latissimus dorsi, Teres major, Pectoralis major, and the anterior fibers of the Deltoideus"
+          },
+          {
+            "name": "deltoid, front fibres",
+            "parts": [
+              "clavicular part of deltoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the front part of the muscle that caps the shoulder",
+            "source": "Gray 1918, p. 319: it is rotated inward by the Subscapularis, Latissimus dorsi, Teres major, Pectoralis major, and the anterior fibers of the Deltoideus"
+          }
+        ],
+        "notMarked": [
+          "Gray's paragraph on the movements of the shoulder names no ligament."
+        ]
+      },
+      "back": {
+        "id": "lateral rotation",
+        "name": "Turn the arm outwards",
+        "term": "lateral rotation of the arm at the shoulder",
+        "limit": 60,
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure",
+        "roles": [
+          {
+            "name": "infraspinatus",
+            "parts": [
+              "infraspinatus muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "covers the back of the shoulder blade below its ridge",
+            "source": "Gray 1918, p. 319: it is rotated outward by the Infraspinatus and Teres minor"
+          },
+          {
+            "name": "teres minor",
+            "parts": [
+              "teres minor"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a small muscle below the infraspinatus",
+            "source": "Gray 1918, p. 319: it is rotated outward by the Infraspinatus and Teres minor"
+          }
+        ],
+        "notMarked": [
+          "Gray's paragraph on the movements of the shoulder names no ligament."
+        ]
+      }
+    }
+  ]
+}

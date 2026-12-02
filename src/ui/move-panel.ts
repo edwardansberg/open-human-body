@@ -22,6 +22,8 @@ export interface MoveSlider {
   jointId: string;
   jointName: string;
   axis: string;
+  /** The pair's two movements by their terms: "Flexion and extension". */
+  title: string;
   /** Plain names of the two movements: "Straighten the elbow", "Bend the elbow". */
   back: string;
   forth: string;
@@ -69,6 +71,10 @@ export class MovePanel {
   private readonly section = byId('move-section');
   private readonly statusLine = byId('move-status');
   private readonly sliderList = byId('move-sliders');
+  private readonly jointSelect = byId<HTMLSelectElement>('move-joint');
+  /** The joint whose sliders are shown. */
+  private chosen = '';
+  private jointsKey = '';
   private readonly restButton = byId<HTMLButtonElement>('btn-rest');
   private readonly activeBox = byId('move-active');
   private readonly notYet = byId('move-not-yet');
@@ -83,6 +89,11 @@ export class MovePanel {
   ) {
     this.button.addEventListener('click', () => actions.setMoveMode(this.button.getAttribute('aria-pressed') !== 'true'));
     this.restButton.addEventListener('click', () => actions.restJoints());
+    this.jointSelect.addEventListener('change', () => {
+      this.chosen = this.jointSelect.value;
+      this.slidersKey = '';
+      this.renderSliders(this.lastSliders);
+    });
     this.legend.replaceChildren(
       h('strong', {}, 'While you move a joint'),
       h(
@@ -121,11 +132,28 @@ export class MovePanel {
     this.renderActive(view.active);
     this.notYet.textContent =
       view.status === 'ready'
-        ? `Not built yet: ${view.notYet.planned.join(', ')}. Not planned for now: ${view.notYet.later.join(', ')}.`
+        ? `${view.notYet.planned.length > 0 ? `Not built yet: ${view.notYet.planned.join(', ')}. ` : ''}Cannot be moved here: ${view.notYet.later.join(', ')}.`
         : '';
   }
 
-  private renderSliders(sliders: MoveSlider[]): void {
+  private lastSliders: MoveSlider[] = [];
+
+  /** One joint at a time: the chooser lists them all, the sliders are those of the chosen one. */
+  private renderSliders(all: MoveSlider[]): void {
+    this.lastSliders = all;
+    const names = new Map(all.map((s) => [s.jointId, s.jointName]));
+    const moved = new Set(all.filter((s) => s.value !== 0).map((s) => s.jointId));
+    const jointsKey = [...names].map(([id]) => `${id}${moved.has(id) ? '*' : ''}`).join('|');
+    if (jointsKey !== this.jointsKey) {
+      this.jointsKey = jointsKey;
+      if (!names.has(this.chosen)) this.chosen = names.keys().next().value ?? '';
+      this.jointSelect.replaceChildren(
+        ...[...names].map(([id, name]) => h('option', { value: id, selected: id === this.chosen }, `${displayName(name)}${moved.has(id) ? ' (moved)' : ''}`)),
+      );
+      this.jointSelect.value = this.chosen;
+    }
+    this.jointSelect.hidden = names.size === 0;
+    const sliders = all.filter((s) => s.jointId === this.chosen);
     const key = sliders.map((s) => `${s.jointId} ${s.axis} ${s.min} ${s.max}`).join('|');
     if (key !== this.slidersKey) {
       this.slidersKey = key;
@@ -148,7 +176,7 @@ export class MovePanel {
           return h(
             'li',
             {},
-            h('label', { for: id }, displayName(slider.jointName), ' ', value),
+            h('label', { for: id }, slider.title, ' ', value),
             input,
             h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀ ${slider.back}`), h('span', {}, `${slider.forth} ▶`)),
           );

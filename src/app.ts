@@ -281,7 +281,7 @@ export class App {
 
   /** The pairs of movements that a joint has, with their limits. */
   private movementsOf(jointId: string): JointMovements | undefined {
-    return MOVEMENTS.find((m) => jointId.endsWith(`-${m.joint}`));
+    return MOVEMENTS.find((m) => jointId === m.joint || jointId.endsWith(`-${m.joint}`));
   }
 
   /**
@@ -303,11 +303,11 @@ export class App {
     const direction = held > before ? 'forth' : 'back';
     // The lengths of the parts that will be marked, before and after the step: is each getting longer or shorter?
     const marked = marksFor(pair, direction, joint.side, this.catalog.parts).flatMap((row) => row.parts);
-    const lengths = new Map(marked.map((index) => [index, this.mover!.lengthNow(index, joint)]));
+    const lengths = new Map(marked.map((index) => [index, this.mover!.lengthNow(index)]));
     this.mover.setAngle(jointId, axis, (held * Math.PI) / 180);
     this.trend.clear();
     for (const [index, earlier] of lengths) {
-      const now = this.mover.lengthNow(index, joint);
+      const now = this.mover.lengthNow(index);
       if (earlier !== null && now !== null) this.trend.set(index, now - earlier);
     }
     // At rest nothing is made and nothing is marked.
@@ -338,11 +338,15 @@ export class App {
   }
 
   private moveView(): MoveView {
-    const sliders = (this.mover?.joints ?? []).flatMap((joint) =>
+    // In the order of the table: the arm from the shoulder outwards, then the leg, each side, then the jaw.
+    const order = (id: string) => MOVEMENTS.findIndex((m) => id === m.joint || id.endsWith(`-${m.joint}`)) + (id.startsWith('right-') ? 100 : id.startsWith('left-') ? 0 : 200);
+    const joints = [...(this.mover?.joints ?? [])].sort((a, b) => order(a.id) - order(b.id));
+    const sliders = joints.flatMap((joint) =>
       (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => ({
         jointId: joint.id,
         jointName: joint.name,
         axis: pair.axis,
+        title: `${pair.forth.id.charAt(0).toUpperCase()}${pair.forth.id.slice(1)} and ${pair.back.id}`,
         back: pair.back.name,
         forth: pair.forth.name,
         min: -pair.back.limit,
@@ -360,10 +364,10 @@ export class App {
       active:
         active && made
           ? {
-              name: `${made.name}: ${active.joint.side} side`,
+              name: active.joint.side === 'both' ? made.name : `${made.name}: ${active.joint.side} side`,
               term: made.term,
               rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees)).map(({ row, mark, parts }) => {
-                const changes = parts.map((index) => this.mover!.lengthChange(index, active.joint)).filter((c): c is number => c !== null);
+                const changes = parts.map((index) => this.mover!.lengthChange(index)).filter((c): c is number => c !== null);
                 const steps = parts.map((index) => this.trend.get(index)).filter((c): c is number => c !== undefined);
                 return {
                   name: row.name,
