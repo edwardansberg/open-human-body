@@ -1,6 +1,6 @@
 # Verification: feat-movement-mode
 
-Results for Movement, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/progress-agent.md) carries the summary. Environment "agent browser": the browser pane of the agent's tool on the development machine (Windows 11, Chromium, a strong graphics card), app served by the development server.
+Results for Movement, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/workstream.md) carries the summary. Environment "agent browser": the browser pane of the agent's tool on the development machine (Windows 11, Chromium, a strong graphics card), app served by the development server.
 
 ## First slice: elbow and knee
 
@@ -27,7 +27,7 @@ Result: about 10 ms a step; the first step of a limb about 50 ms.
 Limitations: one machine. With the skin loaded the first step computes the skin's limbs and took about half a second once.
 
 Check: the reference can be cited.
-Basis: Gray 1918 read on the Internet Archive: elbow, Movements, p. 323 to 324; knee, Movements, p. 347; the passages for the six other joints are in [gray-passages.md](gray-passages.md).
+Basis: Gray 1918 read on the Internet Archive: elbow, Movements, p. 323 to 324; knee, Movements, p. 347; the passages for the six other joints are in [gray-passages.md](/docs/dev/gray-passages.md).
 Scope: 2026-12-02.
 Result: Passed for muscles at every joint read; ligaments are named for knee, ankle and hip, not for elbow and wrist.
 

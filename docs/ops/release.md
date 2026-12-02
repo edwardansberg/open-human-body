@@ -40,7 +40,8 @@ Run all of them against the public address; a failure means a failed release.
    - `await (await ohbReady).whenLoaded()` resolves and `ohb.state().layers` shows the default layers as `ready`;
    - a search for "femur" lists "Femur", "Left femur", "Right femur", and choosing one selects it;
    - the places "Inside the nose" and "Inside the ear" open;
-   - the About dialog shows the version and the data credit.
+   - the About dialog shows the version and the data credit;
+   - the Move mode: after `await app.setMoveMode(true)` and `app.setJointAngle('left-elbow', 'flexion', 90)`, with `app` being `await ohbReady`, `app.state().move` shows the joint at 90 degrees, the forearm is bent in the picture and the list names the biceps brachii as working; `app.restJoints()` straightens the arm again.
 
 ## Receipt
 

@@ -1,6 +1,6 @@
 # Plan: Movement
 
-The detailed plan for the goal `feat-movement-mode`. The [work record](/docs/progress-agent.md) carries the summary, the criteria and the state. This file answers the owner session's four questions and says how the work is cut.
+The detailed plan for the goal `feat-movement-mode`. The [work record](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/workstream.md) carries the summary, the criteria and the state. This file answers the owner session's four questions and says how the work is cut.
 
 ## What the user gets
 

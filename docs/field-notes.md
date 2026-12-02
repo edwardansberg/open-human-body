@@ -630,3 +630,28 @@ File: `checkpoint.md`; `documents.md`.
 Kind: Worked, with friction.
 
 The record has 6,000 bytes, and the review alone had fifteen findings with sub-points. They went into a file in the goal's workspace, with a verdict for each: fixed, answered, open on the roadmap, open and small. The record links to it and the briefing names only what the owner has to know or decide. The friction: the briefing's form asks for the present situation in a paragraph, and the owner had asked for four specific answers and two reports; the answers went below the paragraph as a list. The form allowed it ("a short cover may accompany such material").
+
+## 2026-12-02, Movement: a second textbook, cut turns, the close
+
+What happened: the owner session allowed a second textbook of today to compare with. A usage limit cut the turn twice while its rows were changed. The owner session then gave acceptance, the word to merge, the word to release and the next goal in one message.
+
+### 70. A turn cut in the middle of a change
+
+File: `build.md`; `documents.md`, the record's next action.
+Kind: Worked, with friction.
+
+The owner had asked that a cut turn leave its state saved and the record's next action say what is half done. That worked: the notes of what was read went into the goal's workspace with a list of steps, the next action pointed to it, and the next turn began from there without asking. The friction came from the builder's own script: it changed five files one after another and stopped at the second on a check of its own, so one file was changed and four were not, and the saved state did not say so. Proposal: in `build.md`, one sentence for changes made by a script across several files: check everything first, write afterwards, so that a stop leaves all or nothing.
+
+### 71. A commit on which the host starts no check
+
+File: `publish.md`; `evidence.md`.
+Kind: Friction.
+
+After the upload of the accepted commit the host listed no run for it at all: not queued, not cancelled, nothing. The framework's words fitted ("an unknown result is Pending until you inspect it"), but there was nothing to inspect and nothing to start again, and the project's workflow can only be started by an event on the pull request. The builder reported "no run exists" as its own fact beside Pending and did not make a commit merely to wake the host. Proposal: in `publish.md`, name this case: no run for the head commit is Pending with the reason "not started", and the next real commit is the way to find out, not an empty one.
+
+### 72. Three words in one message
+
+File: `close.md`; `authority.md`.
+Kind: Worked.
+
+The owner session wrote acceptance, the word to merge and the word to release as three numbered words, each with its condition (merge "when the three checks have passed on the commit that you merge"), and the next goal after them. Nothing had to be asked back. The close playbook's rule that the reset record names "no pending merge and no pending release" could be kept, because the release plan with its date and its authority says the same thing in a form that stays true.

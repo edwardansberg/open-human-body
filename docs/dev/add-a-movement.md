@@ -16,7 +16,7 @@ Which of the two ways below is yours depends on the joint's axes. See them in `p
 
 ## The reference
 
-Roles come from one book, cited row by row: Gray, "Anatomy of the Human Body", 20th edition, 1918, in the public domain. Its full text is on the Internet Archive as `anatomyofhumanbo1918gray`. The chapter Syndesmology has, for each joint, a paragraph "Movements" that names the muscles of each movement and often the ligaments that limit it. Passages already read are in `gray-passages.md`: while the Movement goal is open in `docs/workstreams/active/feat-movement-mode/`, after its close in `docs/workstreams/archive/` under the goal's date and name.
+Roles come from one book, cited row by row: Gray, "Anatomy of the Human Body", 20th edition, 1918, in the public domain. Its full text is on the Internet Archive as `anatomyofhumanbo1918gray`. The chapter Syndesmology has, for each joint, a paragraph "Movements" that names the muscles of each movement and often the ligaments that limit it. Passages already read are in [gray-passages.md](gray-passages.md); add to it what you read.
 
 Rules for a row:
 
