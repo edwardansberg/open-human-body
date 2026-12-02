@@ -49,7 +49,7 @@ Details: [plan](/docs/workstreams/active/feat-movement-mode/plan.md).
 
 Details: [verification](/docs/workstreams/active/feat-movement-mode/verification.md).
 
-- Passed, `5db2348`, development machine: `npm run check` (146 tests) and `npm run smoke`. GitHub, three systems: passed at `5db2348`; the handover commit after it is Pending.
+- Passed, `5db2348`, development machine: `npm run check` (146 tests) and `npm run smoke`. GitHub, three systems: passed at `5db2348`; later commits Pending.
 - Verified in the agent's browser, `5db2348`: with the skin on, no point of the thigh follows the arm (603 did); the colon stays when the mouth opens; the skin keeps its arm bent when a leg moves; two links with the same joints in another order give the same pose; drags from the front and the side; the chooser follows a drag.
 - Fourteen rows differ from the one textbook of today they were compared with, and are marked as that; a test lists them by name.
 - Not fixed, on the roadmap as the second part: muscles between trunk and limb stretched across the gap; a muscle marked whole where the book means some fibres; marks for one joint at a time; the panel on a narrow window.
