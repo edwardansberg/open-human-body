@@ -385,7 +385,7 @@ export class App {
 
   /** The movements that are away from rest, as the marks need them. */
   private heldForMarks() {
-    return this.heldMoves().map((h) => ({ pair: h.pair, direction: h.direction, side: h.joint.side, degrees: h.degrees, standing: this.standing(h.joint.side) }));
+    return this.heldMoves().map((h) => ({ pair: h.pair, direction: h.direction, side: h.joint.side, degrees: h.degrees, standing: this.standing(h.joint.side), reach: this.reach(h.joint.id, h.pair) }));
   }
 
   /**
@@ -568,8 +568,18 @@ export class App {
     };
     const { owner } = marksOfAll(this.heldForMarks(), this.catalog.parts);
     // A row that the textbook gives a condition: is it met as the body stands?
-    const waits = (row: { when?: { says: string } }, unmet: boolean | undefined) =>
-      row.when ? (unmet ? `The textbook names it only ${row.when.says}. That is not so now, and it is not marked.` : `The textbook names it only ${row.when.says}. That is so now.`) : undefined;
+    // An unmet row marks nothing; another movement may still mark its part, and then the row must not say "not marked".
+    const waits = (row: { when?: { says: string } }, unmet: boolean | undefined, drawnElsewhere: boolean) =>
+      row.when
+        ? unmet
+          ? `The textbook names it only ${row.when.says}. That is not so now, and ${drawnElsewhere ? 'this row does not mark it' : 'it is not marked'}.`
+          : `The textbook names it only ${row.when.says}. That is so now.`
+        : undefined;
+    /** The movement of the list whose role the view shows a row's part with, if it is not the row's own: `own` is the row's place in `held`. */
+    const drawnIn = (parts: readonly number[], own: number, unmet: boolean | undefined) => {
+      const first = parts.map((index) => owner.get(index)).find((o) => o !== undefined && (unmet || o !== own));
+      return first === undefined ? undefined : nameOf(held[first]!);
+    };
     return {
       on: this.moveOn,
       status: this.moveStatus,
@@ -582,9 +592,10 @@ export class App {
           ? {
               name: active.joint.side === 'both' ? made.name : `${made.name}: ${active.joint.side} side`,
               term: made.term,
-              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees), this.standing(active.joint.side)).map(({ row, mark, parts, unmet }) => {
+              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees, this.reach(active.joint.id, active.pair)), this.standing(active.joint.side)).map(({ row, mark, parts, unmet }) => {
                 const changes = parts.map((index) => this.mover!.lengthChange(index)).filter((c): c is number => c !== null);
                 const steps = parts.map((index) => this.trend.get(index)).filter((c): c is number => c !== undefined);
+                const drawnFor = unmet ? drawnIn(parts, 0, unmet) : undefined;
                 return {
                   name: row.name,
                   mark,
@@ -595,8 +606,9 @@ export class App {
                   change: changes.length > 0 ? changes.reduce((sum, c) => sum + c, 0) / changes.length : null,
                   trend: steps.length > 0 ? steps.reduce((sum, c) => sum + c, 0) : null,
                   parts,
-                  condition: waits(row, unmet),
+                  condition: waits(row, unmet, drawnFor !== undefined),
                   unmet,
+                  drawnFor,
                 };
               }),
               notMarked: made.notMarked,
@@ -610,9 +622,10 @@ export class App {
         return {
           name: nameOf(h),
           term: movement.term,
-          rows: marksFor(h.pair, h.direction, h.joint.side, this.catalog.parts, nearEndOf(h.pair, h.direction, h.degrees), this.standing(h.joint.side)).map(({ row, mark, parts, unmet }) => {
-            // A part that has a role in a movement further up is drawn with that role.
-            const first = parts.map((index) => owner.get(index)).find((o) => o !== undefined && o !== n + 1);
+          rows: marksFor(h.pair, h.direction, h.joint.side, this.catalog.parts, nearEndOf(h.pair, h.direction, h.degrees, this.reach(h.joint.id, h.pair)), this.standing(h.joint.side)).map(({ row, mark, parts, unmet }) => {
+            // A part that has a role in a movement further up is drawn with that role; the part of a row whose
+            // condition is not met may be drawn for any other movement.
+            const drawnFor = drawnIn(parts, n + 1, unmet);
             return {
               name: row.name,
               mark,
@@ -623,9 +636,9 @@ export class App {
               change: null,
               trend: null,
               parts,
-              condition: waits(row, unmet),
+              condition: waits(row, unmet, drawnFor !== undefined),
               unmet,
-              drawnFor: unmet || first === undefined ? undefined : nameOf(held[first]!),
+              drawnFor,
             };
           }),
         };
@@ -795,7 +808,7 @@ export class App {
     const failed = states.filter((l) => l.status === 'error');
     if (failed.length > 0) return 'A layer did not load. Check the connection and choose “Try again” in the layer list.';
     if (this.selection) return `Selected: ${displayName(this.catalog.nameOf(this.selection))}`;
-    if (this.moveOn) return 'Move mode: drag a limb or the head, or use the sliders under "Move". Drag beside the body to turn the view.';
+    if (this.moveOn) return 'Move mode: drag a limb or the head, or choose a joint and use its sliders. Drag beside the body to turn the view.';
     return this.navigation.mode === 'fly'
       ? 'Fly mode: drag to look around, W A S D Q E to fly, scroll to move.'
       : 'Drag to turn, scroll to move closer, click a part to select it.';

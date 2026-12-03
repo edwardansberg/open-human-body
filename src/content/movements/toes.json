@@ -184,7 +184,12 @@
             "role": "works",
             "share": "assists",
             "does": "the short bender in the middle of the sole",
-            "source": "Gray 1918, p. 496: the Flexor digitorum brevis flexes the second phalanges upon the first, and, continuing its action, flexes the first phalanges also, and brings the toes together"
+            "source": "Gray 1918, p. 496: the Flexor digitorum brevis flexes the second phalanges upon the first, and, continuing its action, flexes the first phalanges also, and brings the toes together",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the flexor digitorum brevis for bending the small toes, and not for bringing them together.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6, Figure 11.35"
+            }
           },
           {
             "name": "adductor hallucis, transverse head",

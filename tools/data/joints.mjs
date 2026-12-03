@@ -440,7 +440,7 @@ const counted = (d, reach) => (d > reach ? d + BEYOND * (d - reach) : d);
  * (`tied` in src/model/movement.ts).
  */
 const JAW = {
-  whole: /^mandible$|^(left|right) lower .*(incisor|canine|premolar|molar)|gingiva of lower jaw|inferior alveolar|\bmental (nerve|artery|vein|branch)|\bmentalis|depressor labii inferioris|sublingual/,
+  whole: /^mandible$|^(left|right) lower .*(incisor|canine|premolar|molar)|gingiva of lower jaw|inferior alveolar|\bmental (nerve|artery|vein|branch)|\bmentalis|depressor labii inferioris|sublingual|nerve to mylohyoid/,
   bends: /masseter|temporalis|pterygoid muscle|pterygoid$|platysma|buccinator|depressor anguli oris|orbicularis oris|sphenomandibular|stylomandibular|temporomandibular|lingual nerve|buccal nerve|facial artery|facial vein/,
   tied: /genioglossus|geniohyoid|mylohyoid|\bdigastric/,
   /** What each tied muscle holds on to that does not go with the jaw: the first entry that fits its name counts. */
@@ -644,7 +644,6 @@ function sphereMiddle(points) {
   return [m[0][4] / m[0][0], m[1][4] / m[1][1], m[2][4] / m[2][2]];
 }
 
-/** The finger or toe that a bone belongs to, by the lists of DIGITS; undefined for every other bone. */
 /**
  * The sole's turn inwards and outwards. Gray 1918 has it made mainly in the
  * transverse tarsal joint, in front of the talus and the heel bone (pp. 352,
@@ -707,6 +706,7 @@ function soleOf(side, need, sensed, ankle) {
   };
 }
 
+/** The finger or toe that a bone belongs to, by the lists of DIGITS; undefined for every other bone. */
 function rayOf(part) {
   if (!part.side) return undefined;
   for (const group of DIGITS) {

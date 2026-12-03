@@ -563,7 +563,8 @@ dialog form {
     border-top: 1px solid var(--line);
   }
 
-  /* In the drawer the layers and places come first then: the sliders are under the view already. */
+  /* While the drawer is open it shows the layers and the places alone, over the view. The sliders are the same
+     section and cannot stand in two places: they come back under the view when the drawer is closed. */
   #app.move-on.panels-open #move-section {
     display: none;
   }

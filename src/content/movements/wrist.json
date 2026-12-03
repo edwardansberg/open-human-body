@@ -58,7 +58,7 @@
               "joint": "fingers",
               "axis": "flexion",
               "from": 30,
-              "says": "when the fingers are bent, here by 30 degrees or more"
+              "says": "when the fingers are bent, here by 30 degrees or more on its slider"
             },
             "does": "the muscles that close the fingers",
             "source": "Gray 1918, p. 330: when the fingers are flexed, flexion of the wrist is aided by the Flexores digitorum sublimis and profundus"
@@ -107,7 +107,7 @@
               "joint": "fingers",
               "axis": "flexion",
               "below": 30,
-              "says": "when the fingers are straight, here bent by less than 30 degrees"
+              "says": "when the fingers are straight, here by less than 30 degrees on its slider"
             },
             "does": "the muscle that opens the fingers",
             "source": "Gray 1918, p. 330: when the fingers are extended ... extension is aided by the Extensor digitorum communis"

@@ -1,6 +1,6 @@
 # Passages of the reference, read for the tables
 
-What Gray, "Anatomy of the Human Body", 20th edition, 1918 (public domain; full text on the Internet Archive, item `anatomyofhumanbo1918gray`) says on the movements of each joint, as read on 2026-12-02. Notes for writing `src/content/movements/*.json`; the tables cite heading and page. Spelling is the book's, with errors of the scan corrected. Elbow and knee are in the tables already.
+What Gray, "Anatomy of the Human Body", 20th edition, 1918 (public domain; full text on the Internet Archive, item `anatomyofhumanbo1918gray`) says on the movements of each joint, as read on 2026-12-02. Notes for writing `src/content/movements/*.json`; the tables cite heading and page. Spelling is the book's, with errors of the scan corrected. The elbow and the bending of the knee are in the tables only; the turning of the knee has its section below.
 
 ## Ankle: Syndesmology, Talocrural Articulation, Movements, p. 352
 
@@ -130,7 +130,8 @@ Read on 2026-12-03 for the tables `toes.json` and `big-toe.json`. Each row of a 
 - p. 482, the long extensors of the toes; p. 486, the long flexors, "direct flexors of the phalanges"; pp. 490 and 496, the Extensor digitorum brevis, which "gives to the toes a lateral direction when they are extended".
 - The model has every phalanx of every finger and toe as a bone of its own, on both sides. It has no Quadratus plantae, which Gray names among the flexors; the table says so.
 - Compared with today on 2026-12-03: OpenStax section 11.6, Figure 11.33 "Muscles That Move the Feet and Toes" and Figure 11.35 "Intrinsic Muscles in the Foot", of which only the descriptions of the pictures could be read; StatPearls "Foot Muscles". They agree with Gray on the long and short benders and stretchers, the lumbricals, the interossei and the abductors. One row differs and is marked: the transverse head of the adductor hallucis, which Gray has draw all the toes together and today's books name for the big toe alone.
-- Seen and not followed: the description of OpenStax Figure 11.35 has the plantar interossei abduct the third to fifth toes. StatPearls ("Adduction and flexion of digits") and Gray say they adduct, and the row stands unmarked.
+- Marked later on 2026-12-03, when the builder read OpenStax Figure 11.35 itself: Gray has the Flexor digitorum brevis bring the toes together; the table of today names it for bending the toes only.
+- Seen and not followed: the description of OpenStax Figure 11.35, and the table in the picture itself, have the plantar interossei abduct the third to fifth toes, while the same row has them end on the side of each toe that faces the second. StatPearls ("Adduction and flexion of digits") and Gray say they adduct, and the row stands unmarked.
 - Not compared: the share of the Extensor digitorum brevis in lifting the big toe. OpenStax has no entry for its slip to the big toe; StatPearls names the extensor hallucis brevis for it, as the table does.
 - Ranges: 38 CFR 4.71a has no degrees for the toes. Every limit of the toes is set by eye.
 

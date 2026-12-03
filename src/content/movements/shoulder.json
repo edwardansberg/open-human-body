@@ -73,7 +73,7 @@
               "joint": "elbow",
               "axis": "flexion",
               "from": 30,
-              "says": "when the elbow is bent, here by 30 degrees or more"
+              "says": "when the elbow is bent, here by 30 degrees or more on its slider"
             },
             "does": "the muscle on the front of the upper arm; both its heads start on the shoulder blade",
             "source": "Gray 1918, p. 319: the humerus is flexed (drawn forward) by the Pectoralis major, anterior fibers of the Deltoideus, Coracobrachialis, and when the forearm is flexed, by the Biceps brachii"
@@ -131,7 +131,7 @@
               "joint": "elbow",
               "axis": "flexion",
               "below": 30,
-              "says": "when the elbow is straight, here bent by less than 30 degrees"
+              "says": "when the elbow is straight, here by less than 30 degrees on its slider"
             },
             "does": "its long head starts on the shoulder blade",
             "source": "Gray 1918, p. 319: extended (drawn backward) by the Latissimus dorsi, Teres major, posterior fibers of the Deltoideus, and, when the forearm is extended, by the Triceps brachii"

@@ -141,10 +141,15 @@ export function reachOf(pair: MovementPair, standing?: (axis: string) => number)
   return { forth: Math.round(pair.forth.limit * share), back: Math.round(pair.back.limit * share) };
 }
 
-/** Is a joint near the end of a movement? Within the last eighth of the pair's whole range. */
-export function nearEndOf(pair: MovementPair, direction: 'forth' | 'back', degrees: number): boolean {
-  const margin = (pair.forth.limit + pair.back.limit) / 8;
-  return direction === 'forth' ? degrees >= pair.forth.limit - margin : degrees <= -pair.back.limit + margin;
+/**
+ * Is a joint near the end of a movement? Within the last eighth of the pair's
+ * whole range. `reach` is how far the pair goes as the joint stands
+ * (`reachOf`), for a pair with a condition: the bent knee's turn ends where
+ * the knee lets it, and its ligaments are tight there.
+ */
+export function nearEndOf(pair: MovementPair, direction: 'forth' | 'back', degrees: number, reach: { forth: number; back: number } = { forth: pair.forth.limit, back: pair.back.limit }): boolean {
+  const margin = (reach.forth + reach.back) / 8;
+  return direction === 'forth' ? degrees >= reach.forth - margin : degrees <= -reach.back + margin;
 }
 
 /** A part's name without its side: "long head of left biceps brachii" -> "long head of biceps brachii". */
@@ -181,7 +186,10 @@ export function holds(row: RoleRow, standing?: Standing): boolean {
  * "slack" only when `nearEnd` is true and "tightens" or "slackens" before.
  * A row with a condition that is not met as the body stands (`standing`) is
  * listed with `unmet` and is not to be marked; as a muscle of the opposite
- * movement it is left out.
+ * movement it is left out. A muscle that the reference has work in both
+ * movements of a pair, as the lumbricals bend the knuckles and straighten
+ * the fingers' outer joints, is listed as working and not as giving way
+ * too: the app's own rule yields to the reference.
  */
 export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[], nearEnd = true, standing?: Standing): MarkedRow[] {
   const find = (row: RoleRow) => {
@@ -202,9 +210,13 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
     const mark = row.today?.differs ? 'differs' : row.role === 'works' ? (row.share === 'assists' ? 'helps' : 'works') : nearEnd ? row.role : onTheWay;
     rows.push({ row, mark, parts: find(row), ...(holds(row, standing) ? {} : { unmet: true }) });
   }
+  const working = new Set(rows.filter((r) => r.row.role === 'works' && !r.row.today?.differs && !r.unmet).flatMap((r) => r.parts));
   for (const row of opposite.roles) {
     if (row.role !== 'works' || row.today?.differs || !holds(row, standing)) continue;
-    rows.push({ row, mark: 'gives way', parts: find(row) });
+    const found = find(row);
+    const left = found.filter((index) => !working.has(index));
+    if (found.length > 0 && left.length === 0) continue;
+    rows.push({ row, mark: 'gives way', parts: left });
   }
   return rows;
 }
@@ -219,6 +231,8 @@ export interface HeldMovement {
   degrees: number;
   /** Where the other joints of its side stand, for rows with a condition. */
   standing?: Standing;
+  /** How far its pair goes as the joint stands, for a pair with a condition (`reachOf`). */
+  reach?: { forth: number; back: number };
 }
 
 /**
@@ -232,7 +246,7 @@ export function marksOfAll(held: readonly HeldMovement[], parts: readonly PartIn
   const marks = new Map<number, Mark>();
   const owner = new Map<number, number>();
   held.forEach((movement, n) => {
-    const nearEnd = nearEndOf(movement.pair, movement.direction, movement.degrees);
+    const nearEnd = nearEndOf(movement.pair, movement.direction, movement.degrees, movement.reach);
     for (const { mark, parts: found, unmet } of marksFor(movement.pair, movement.direction, movement.side, parts, nearEnd, movement.standing)) {
       if (unmet) continue;
       for (const index of found) {

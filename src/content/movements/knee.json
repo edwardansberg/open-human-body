@@ -179,7 +179,7 @@
         "name": "Turn the shin inwards",
         "term": "medial rotation of the leg at the bent knee",
         "limit": 10,
-        "limitSource": "set by eye, by reckoning and without a look at the app: neither Gray nor the CDC's study gives a figure for turning the knee",
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure for turning the knee; chosen small, because the kneecap goes with the shin in this drawing",
         "roles": [
           {
             "name": "popliteus",
@@ -245,7 +245,7 @@
         "name": "Turn the shin outwards",
         "term": "lateral rotation of the leg at the bent knee",
         "limit": 20,
-        "limitSource": "set by eye, by reckoning and without a look at the app: neither Gray nor the CDC's study gives a figure for turning the knee",
+        "limitSource": "set by eye: neither Gray nor the CDC's study gives a figure for turning the knee; chosen small, because the kneecap goes with the shin in this drawing",
         "roles": [
           {
             "name": "biceps femoris",

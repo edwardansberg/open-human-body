@@ -141,6 +141,28 @@ describe('the skin and the fasciae between trunk and limb', () => {
     mover.rest();
   });
 
+  // The model is not the same on both sides: an independent review measured the right side, which the builder had
+  // not, and found it drawn out further, most of all the fascia of the thigh (8.3 against 6.1).
+  it('are drawn out and not cut on the right side either', () => {
+    const mirror = (box: readonly number[]) => [-box[1]!, -box[0]!, box[2]!, box[3]!];
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('right-shoulder', 'abduction', degrees(90));
+    const arm = { skin: stretch(skin, mirror(SHOULDER)), sleeve: stretch(part('right brachial fascia')) };
+    mover.rest();
+    mover.setAngle('right-hip', 'flexion', degrees(90));
+    const hip = { skin: stretch(skin, mirror(HIP)), lata: stretch(part('right fascia lata')) };
+    mover.rest();
+    if (measure) console.log('right side', JSON.stringify({ arm, hip }));
+    expect(arm.skin.longest).toBeLessThan(9.5);
+    expect(arm.skin.thousandth).toBeLessThan(8.7);
+    expect(arm.sleeve.longest).toBeLessThan(6.9);
+    expect(arm.sleeve.thousandth).toBeLessThan(6.1);
+    expect(hip.skin.longest).toBeLessThan(10.9);
+    expect(hip.skin.thousandth).toBeLessThan(6.5);
+    expect(hip.lata.longest).toBeLessThan(9.3);
+    expect(hip.lata.thousandth).toBeLessThan(4.6);
+  });
+
   it('leave the other limbs and the far side of the trunk where they are', () => {
     const mover = new Mover(catalog, model, joints);
     mover.setAngle('left-shoulder', 'abduction', degrees(90));

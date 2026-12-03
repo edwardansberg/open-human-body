@@ -491,6 +491,25 @@ describe('the table of movements', () => {
     }
   });
 
+  it('finds every part that a row names in the half of the body that its name says', () => {
+    // x points to the body's left. The source had the meshes of the left and the right flexor pollicis brevis in
+    // each other's place, so bending the left thumb marked a muscle in the right hand; the build corrects it.
+    let seen = 0;
+    for (const m of MOVEMENTS) {
+      for (const p of m.pairs) {
+        for (const row of [...p.forth.roles, ...p.back.roles]) {
+          for (const q of index.parts) {
+            if (!q.side || !row.parts.includes(plainName(q.name))) continue;
+            seen++;
+            const centre = (q.min[0]! + q.max[0]!) / 2;
+            expect(q.side === 'left' ? centre > 0 : centre < 0, `${q.name} lies at x ${centre.toFixed(3)}`).toBe(true);
+          }
+        }
+      }
+    }
+    expect(seen).toBeGreaterThan(500);
+  });
+
   it('marks the parts of the moved side only, and both sides for the jaw', () => {
     const rows = marksFor(pairOf('elbow', 'flexion'), 'forth', 'left', index.parts);
     const marked = rows.flatMap((r) => r.parts.map((i) => index.parts[i]!));
@@ -595,6 +614,32 @@ describe('the table of movements', () => {
     expect(named('shoulder', 'medial rotation', 'back')).toMatchObject({ infraspinatus: 'works', 'teres minor': 'works', subscapularis: 'gives way' });
   });
 
+  it('does not say gives way of a muscle that the textbook has work in the same movement', () => {
+    // Gray: the lumbricals and the interossei bend the knuckles and straighten the outer joints of the fingers.
+    const givesWay = (jointName: string, axis: string, direction: 'forth' | 'back') =>
+      marksFor(pairOf(jointName, axis), direction, 'left', index.parts)
+        .filter((r) => r.mark === 'gives way')
+        .map((r) => r.row.name);
+    for (const direction of ['forth', 'back'] as const) {
+      expect(named('fingers', 'flexion', direction)).toMatchObject({ lumbricals: 'works', interossei: 'works' });
+      expect(givesWay('fingers', 'flexion', direction)).not.toContain('lumbricals');
+      expect(givesWay('fingers', 'flexion', direction)).not.toContain('interossei');
+    }
+    expect(givesWay('fingers', 'flexion', 'forth')).toContain('extensor digitorum');
+    // The gluteus maximus is one part in the model: its upper fibres draw the leg out, its lower fibres draw it in.
+    expect(givesWay('hip', 'abduction', 'forth').join()).not.toMatch(/gluteus maximus/);
+    // No part is listed as working and as giving way in one movement.
+    for (const m of MOVEMENTS) {
+      for (const p of m.pairs) {
+        for (const direction of ['forth', 'back'] as const) {
+          const rows = marksFor(p, direction, m.joint === 'trunk' || m.joint === 'neck' || m.joint === 'jaw' ? 'both' : 'left', index.parts);
+          const working = new Set(rows.filter((r) => r.mark === 'works' || r.mark === 'helps').flatMap((r) => r.parts));
+          for (const r of rows) if (r.mark === 'gives way') for (const i of r.parts) expect(working.has(i), `${m.joint} ${p.axis} ${direction}: ${index.parts[i]!.name}`).toBe(false);
+        }
+      }
+    }
+  });
+
   it('lists the rows where the textbook of 1918 and textbooks of today differ', () => {
     const differing = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => r.today?.differs).map((r) => `${m.joint} ${mv.id}: ${r.name}`))));
     // For the handover: every one of them is shown as "1918 and today differ", not as a fact.
@@ -633,6 +678,7 @@ describe('the table of movements', () => {
       'thumb adduction: flexor pollicis brevis',
       'thumb flexion: adductor pollicis',
       'toes adduction: adductor hallucis, transverse head',
+      'toes adduction: flexor digitorum brevis',
       'wrist abduction: extensors of the thumb',
     ]);
     // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.
@@ -666,6 +712,13 @@ describe('the table of movements', () => {
     expect(nearEndOf(knee, 'forth', 130)).toBe(true);
     expect(nearEndOf(knee, 'back', 99)).toBe(false);
     expect(nearEndOf(knee, 'back', 8)).toBe(true);
+    // A pair with a condition ends where the joint lets it as it stands: the turn of a knee bent 45 degrees ends at half its range.
+    const turn = pairOf('knee', 'medial rotation');
+    const half = reachOf(turn, () => 45);
+    expect(nearEndOf(turn, 'back', -half.back)).toBe(false);
+    expect(nearEndOf(turn, 'back', -half.back, half)).toBe(true);
+    expect(nearEndOf(turn, 'back', -half.back / 2, half)).toBe(false);
+    expect(nearEndOf(turn, 'forth', half.forth, half)).toBe(true);
     const onTheWay = Object.fromEntries(marksFor(knee, 'back', 'left', index.parts, false).map((r) => [r.row.name, r.mark]));
     expect(onTheWay).toMatchObject({ 'collateral ligaments': 'tightens', 'anterior cruciate ligament': 'tightens', 'posterior cruciate ligament': 'differs', 'quadriceps femoris': 'works' });
     const atTheEnd = Object.fromEntries(marksFor(knee, 'back', 'left', index.parts, true).map((r) => [r.row.name, r.mark]));
