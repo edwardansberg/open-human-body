@@ -54,6 +54,8 @@ export class Mover {
   private columnStep: ColumnStep | null = null;
   /** The lowest pin that is turned now: nothing under it is moved by the spine. Infinity at rest. */
   private columnFrom = Infinity;
+  /** The lowest pin that was turned when the spine's parts were last drawn: under it they stand at rest on the screen. */
+  private drawnFrom = Infinity;
   /** The highest level of each part's points, computed once. */
   private readonly topLevels = new Map<number, number>();
 
@@ -190,9 +192,23 @@ export class Mover {
     const neck = this.joints.filter((joint) => joint.pins).sort((a, b) => b.pins!.first - a.pins!.first)[0];
     const buffers = this.column && neck ? this.model.poseBuffers(partIndex) : null;
     if (!neck || !buffers || !(this.partChains.get(partIndex) ?? []).includes('spine')) return null;
-    const levels = this.levelsFor(partIndex, buffers.rest);
-    const level = typeof levels === 'number' ? levels : vertex !== null && vertex < levels.length ? levels[vertex]! : 0;
-    return level > neck.pins!.first + 1 ? neck : null;
+    return this.levelOfPlace(partIndex, buffers.rest, vertex) > neck.pins!.first + 1 ? neck : null;
+  }
+
+  /**
+   * The level of one point of a part. Sorting every point of the skin to its
+   * bones takes about a second, which a drag on the chest would have to wait
+   * for: until the part has been bent once, the grabbed point alone is sorted.
+   */
+  private levelOfPlace(index: number, rest: Float32Array, vertex: number | null): number {
+    const at = vertex !== null && vertex * 3 + 2 < rest.length ? vertex : null;
+    const known = this.levels.get(index);
+    if (known !== undefined || HARD_GROUPS.has(this.catalog.parts[index]!.group)) {
+      const levels = known ?? this.levelsFor(index, rest);
+      return typeof levels === 'number' ? levels : at !== null ? levels[at]! : 0;
+    }
+    const levels = this.levelsNew(index, at !== null ? rest.slice(at * 3, at * 3 + 3) : new Float32Array(0), false);
+    return typeof levels === 'number' ? levels : (levels[0] ?? 0);
   }
 
   private limbJointAt(partIndex: number, vertex: number | null, point: Vec3): Joint | null {
@@ -292,7 +308,8 @@ export class Mover {
     return levels;
   }
 
-  private levelsNew(index: number, rest: Float32Array): Shares {
+  /** `kept` is false when `rest` is not the whole part: then nothing of it is remembered. */
+  private levelsNew(index: number, rest: Float32Array, kept = true): Shares {
     const column = this.column;
     const part = this.catalog.parts[index]!;
     if (!column) return 0;
@@ -307,7 +324,11 @@ export class Mover {
       if (joint.from !== -1) continue;
       const hangs = this.hanging.get(joint.id);
       if (hangs?.whole.has(index)) return this.rootLevel(joint.chain);
-      if (hangs?.partly.has(index) && !hard) hung.push({ level: this.rootLevel(joint.chain), member: this.member(index, joint.chain, -1, part.group === 'skin' ? SKIN_BAND : undefined, rest) });
+      if (hangs?.partly.has(index) && !hard) {
+        const band = part.group === 'skin' ? SKIN_BAND : undefined;
+        const member = kept ? this.member(index, joint.chain, -1, band, rest) : membership(rest, this.bonesNear(joint.chain, -1), joint.chain, this.beyond, band, -1);
+        hung.push({ level: this.rootLevel(joint.chain), member });
+      }
     }
     const n = rest.length / 3;
     if (hard && !this.bending.has(part.id)) {
@@ -527,7 +548,7 @@ export class Mover {
    * skeleton is too far to be the nearest bone of a point of this limb.
    */
   private bonesNear(chain: string, level = 1, reach = 0.25): readonly BoneLine[] {
-    const key = `${chain} ${level}`;
+    const key = `${chain} ${level} ${reach}`;
     let near = this.nearBones.get(key);
     if (near) return near;
     const own = this.bones.filter((bone) => bone.chain === chain && (bone.after ?? 1) >= level);
@@ -566,10 +587,12 @@ export class Mover {
     const turnedHere = this.turnsOf(chain);
     if (turnedHere.length === 0 && !this.bent.has(chain)) return;
     // The spine carries every limb: it is bent anew from its joints, and made after all the limbs' own turns.
-    const before = this.columnFrom;
     const column = (this.columnStep = this.columnNow());
     // When the spine alone has changed, what lies under its lowest turned pin, now and before, is as it was: the trunk and the arms when the neck moves.
-    const untouched = chain === 'spine' ? Math.min(before, this.columnFrom) : 0;
+    // "Before" is what was last drawn, not what was last worked out: when everything is put to rest, a limb's turn
+    // works the column out at rest before the spine's own parts are drawn.
+    const untouched = chain === 'spine' ? Math.min(this.drawnFrom, this.columnFrom) : 0;
+    if (chain === 'spine') this.drawnFrom = this.columnFrom;
     const turnedIn = new Map<string, { joint: Joint; axis: string; angle: number }[]>([[chain, turnedHere], ['spine', []]]);
     for (const index of this.chainParts.get(chain) ?? []) {
       const buffers = this.model.poseBuffers(index);

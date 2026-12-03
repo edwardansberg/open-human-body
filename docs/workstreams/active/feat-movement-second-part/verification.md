@@ -85,13 +85,13 @@ Not measured in this slice: the count of muscles whose drawn length runs against
 Check: the vertebrae stay on one another; head, arms and ribs go with the trunk.
 Basis: `tests/spine.test.ts`, 15 tests on the measured column and on points moved by the app's mover.
 Scope: 2026-12-03, development machine, the working tree of slice 3.
-Result: Passed. The column has 25 pins, 23 of them at discs that lie between their two vertebrae. In every pose tried, the upper pin of each vertebra lies on the lower pin of the next within a hundredth of a millimetre. The trunk bends by the whole angle asked, and the head and a bent arm follow it and keep their own pose. The head turns on a trunk that stays.
+Result: Passed. The column has 25 pins, 23 of them at discs that lie between their two vertebrae. In every pose tried, the upper pin of each vertebra lies on the lower pin of the next within a hundredth of a millimetre. The trunk bends by the whole angle asked, and the head and a bent arm follow it and keep their own pose. The head turns on a trunk that stays, but for the first ribs and the disc under the seventh cervical vertebra, which move by 1 to 2.5 mm with the head turned 80 degrees (measured by the reviewer on 2026-12-03).
 Limitations: points, not meshes; whether two vertebrae pass through one another at their edges is not measured.
 
 Check: the stretch of the muscles along the spine.
 Basis: `tests/tear.test.ts` on the real meshes: every muscle that reaches above the lowest pin, both sides; the longest edge against its rest length, and the edge that a thousandth exceed.
 Scope: 2026-12-03, development machine.
-Result: Passed. Trunk forwards 90 degrees: 3.1 and 1.5 (serratus anterior). Backwards 30: 1.4 and 1.2. Sideways 30: 2.8 and 1.4 (latissimus dorsi). Turned 30: 3.5 and 1.7. Neck forwards 45: 1.6 and 1.3. Backwards 45: 2.2 and 1.3 (platysma). Sideways 45: 2.2 and 1.3. Head turned 80: 4.1 and 2.6 (platysma; mylohyoid, digastric and hyoglossus about 3.5). The test holds these as bounds and checks that rest gives the mesh back.
+Result: Passed. Trunk forwards 90 degrees: 3.1 and 1.5 (serratus anterior). Backwards 30: 1.4 and 1.2. Sideways 30: 2.8 and 1.4 (latissimus dorsi). Turned 30: 3.5 and 1.7. Neck forwards 45: 1.6 and 1.3. Backwards 45: 2.2 and 1.3 (platysma). Sideways 45: 2.2 and 1.3. Head turned 80: 4.1 and 2.6 (platysma; mylohyoid, digastric and hyoglossus about 3.5). The test holds each within a fifth of the longest and a seventh of the other (since the review; before it the margin was 1.0 and 0.6) and checks that rest gives the mesh back.
 Limitations: the skin, vessels, nerves and organs are not measured. The floor of the mouth and the front of the throat are the worst place: the hyoid bone and the larynx follow the neck by their height and the skull by nearness.
 
 Check: the picture.
@@ -109,7 +109,7 @@ Limitations: one machine; no value was agreed beyond which this fails. Before th
 Check: the references.
 Basis: Gray 1918 read on the Internet Archive, pp. 291-292, 295-296, 391, 396, 397, 402, 417-418, 420, 467. 38 CFR 4.71a, Note (2), read as text at govinfo.gov. OpenStax, sections 11.3 and 11.4 with Tables 11.5 and 11.6, read by a sub-agent, whose report is not the builder's own reading. StatPearls summaries through Europe PMC.
 Scope: 2026-12-03.
-Result: 61 rows in two tables, 21 for the trunk and 40 for the neck; two marked as differing (the semispinalis capitis in both turns of the head). All twelve ranges come from the regulation's text. Passages in `docs/dev/gray-passages.md`.
+Result: 61 rows in two tables, 21 for the trunk and 40 for the neck (65 since the review, which found the levator scapulae missing from the neck); two marked as differing (the semispinalis capitis in both turns of the head). All twelve ranges come from the regulation's text. Passages in `docs/dev/gray-passages.md`.
 Limitations: Plate V of the regulation is a drawing and was not read. One row was left out: the internal oblique in turning the trunk, because no text that could be read says to which side it turns; the app says so in its note. Not compared with a book of today, because neither text read speaks of them: psoas major; longus capitis; rectus capitis anterior and lateralis; the short muscles under the skull; the upper fibres of the trapezius for the head; semispinalis cervicis; the multifidus, with its side in turning; iliocostalis cervicis; all rows of ligaments. StatPearls gave summaries only; PubMed refused automated reading and was left alone. The model has a longus colli on the left side only, so the row names the longus capitis.
 
 Check: what the spine leaves untrue.
@@ -137,3 +137,24 @@ Basis: `tests/tear.test.ts`, the four poses of the left side made on the right, 
 Scope: 2026-12-03, `890774e`, development machine.
 Result: Passed; within the bounds of the left side. Longest edge and the edge that a thousandth exceed, right against left: arm raised sideways 4.8 and 4.0 (4.6 and 3.9); hip bent 4.1 and 3.1 (4.7 and 3.5); blade turned under the raised arm 5.0 and 4.4 (4.8 and 4.3); shoulder raised and drawn forwards 3.3 and 3.0 (3.1 and 2.9). Trunk sideways to the right 2.7 and 1.4, turned to the right 3.6 and 1.7; neck sideways to the right 2.1 and 1.3, head turned to the right 4.0 and 2.6. Seen in the agent's browser: the right arm above the shoulder from behind, with the trapezius marked.
 Limitations: the model's two sides are not mirror images, so the figures differ a little. The right side was looked at in two poses.
+
+Check: the independent review.
+Basis: a sub-agent with a brief and no other context reviewed `2cb1da4` against `dbb45f3`: the mechanism, the four new tables, the tests and the documents. It worked on an export of the commit, ran the commit's 179 tests there and wrote scripts of its own against the real meshes of three layers. Its report is not the builder's own check; each finding below was reproduced or read by the builder before it was acted on.
+Scope: 2026-12-03. A usage limit cut the review once; it went on from its own notes.
+Result: one fault that had to be fixed, three points that should be, nine notes.
+
+- Fault, fixed: with the spine and any other joint turned, "Rest position" and switching the Move mode off left the trunk and the head bent, up to 59 cm from rest, while the app counted the body as at rest. Cause: putting everything to rest worked the column out anew in the first limb's turn, and the spine's own parts were then skipped as unchanged. The mover now remembers from which pin the spine was last drawn. `tests/spine.test.ts` has the case in four poses and failed on the old code. In the agent's browser: trunk, elbow and neck turned, "Rest position" pressed, every point of 928 parts back within a thousandth of a millimetre; neck, jaw and hip turned, the mode switched off, the same for 1,144 parts.
+- Fixed: the tests did not hold the directions that the guide states. Now every axis of trunk and neck is tested both ways, and the head's turn against the angle asked, within half a degree.
+- Fixed: the first drag on the skin of the chest waited about a second, because the whole skin was sorted to its bones to learn the level of one point. Now the grabbed point alone is sorted: 5 ms in the agent's browser, with the same answer as after the skin was bent (tested).
+- Named, not remedied: the arms do not hang by their weight; with the trunk bent 30 degrees to the left the left hand comes within 18 mm of the thigh bone. The flesh on the hip bone slides on it by up to 19 mm. When the head turns, the first ribs move by up to 2.5 mm. All three are in the README or the guide.
+- Corrected in the texts: "the skin of the face stays where it is" (it goes with the head; it does not follow the jaw); two comments in the build tool; two steps of the guide for other agents; the margins of the stretch test (tightened); the membership cache now keeps its reach in the key.
+- Tables: 24 quoted phrases were found by the reviewer on their cited pages. One quotation was shortened so that a condition was lost (p. 402, the erector spinae "when it is required to counterbalance the influence of any weight at the front of the body"); completed. The levator scapulae, which p. 435 has incline and rotate the neck, was missing from the neck; added as a helper to both movements, four rows. The blade's row of the same muscle said in the app's words what Gray does not say; the row now says which part is Gray's.
+- Left open, the reviewer's memory without a source: whether books of today turn the head to the same side with the semispinalis capitis, which the app marks as differing on OpenStax alone; whether the obliquus capitis superior turns the head. Noted in `docs/dev/gray-passages.md`.
+
+Limitations: the reviewer had no browser. It did not read 38 CFR, OpenStax or StatPearls, and not pp. 314, 320 and 439 of Gray. It measured distances between points, not whether meshes pass through one another, and loaded no organs, vessels or nerves. The builder read again the two quotations that the reviewer's search did not find (pp. 291 and 396): both stand as quoted, in the scan's spelling.
+
+Check: `npm run check` and `npm run smoke` after the fixes; the three systems.
+Basis: typecheck, 188 tests, build, smoke on the development machine; the host's checks on the pull request.
+Scope: 2026-12-03.
+Result: Passed on the development machine. On the host, Linux, Windows and macOS passed at `e9b7818`, which holds the sign and the right side; the run on `890774e` had its macOS job cancelled and was not a failure of a test.
+Limitations: the commit with the fixes of the review is Pending on the host until its run has been read.

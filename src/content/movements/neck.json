@@ -264,6 +264,17 @@
             "side": "left",
             "does": "the upward end of the outer long muscle of the back, from the upper ribs to the cervical vertebrae",
             "source": "Gray 1918, p. 402: taking their fixed points from the ribs, both muscles help to extend the neck; while one muscle bends the neck to its own side"
+          },
+          {
+            "name": "left levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "left",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it draws the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
           }
         ],
         "notMarked": [
@@ -347,6 +358,17 @@
             "side": "right",
             "does": "the upward end of the outer long muscle of the back, from the upper ribs to the cervical vertebrae",
             "source": "Gray 1918, p. 402: taking their fixed points from the ribs, both muscles help to extend the neck; while one muscle bends the neck to its own side"
+          },
+          {
+            "name": "right levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "right",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it draws the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
           }
         ],
         "notMarked": [
@@ -448,6 +470,17 @@
             "side": "right",
             "does": "the deep slanting bundles close to the right side of the cervical vertebrae",
             "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 402: the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts"
+          },
+          {
+            "name": "left levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "left",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it turns the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
           }
         ],
         "notMarked": [
@@ -546,6 +579,17 @@
             "side": "left",
             "does": "the deep slanting bundles close to the left side of the cervical vertebrae",
             "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 402: the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts"
+          },
+          {
+            "name": "right levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "right",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it turns the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
           }
         ],
         "notMarked": [

@@ -178,8 +178,8 @@ export const JOINT_SPECS = [
  * it, and the skull on the last pin. A joint turns the pins from `first` on,
  * as many as its lists are long; the numbers are each pin's weight in the
  * movement and are scaled to add up to one. They are set by eye after Gray
- * 1918, pp. 291-292: bending forwards is freest in the loins and greatest
- * at their lowest part; bending sideways is freest in the neck and the
+ * 1918, pp. 291-292: bending forwards is freest in the loins, whose pins
+ * all get the same weight; bending sideways is freest in the neck and the
  * loins; turning is free in the chest, slight in the neck and next to none
  * in the loins; the head turns on the axis and nods on the atlas.
  */
@@ -197,7 +197,8 @@ export const SPINE = {
       id: 'trunk',
       order: -3,
       first: 0,
-      // The pin that a grabbed chest swings around on the screen: between the second and third lumbar vertebrae.
+      // The pin at which the joint is shown and around which its axes are drawn: between the second and third lumbar
+      // vertebrae. The trunk has no handle; it is moved by its sliders.
       handle: 3,
       // Five pins of the loins, the pin between loins and chest, eleven of the chest.
       weights: {

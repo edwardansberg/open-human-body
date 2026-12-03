@@ -75,6 +75,18 @@ describe('a part that lies in several limbs', () => {
     expect(far(now('skin')[0]!, before[0]!)).toBeLessThan(1e-6);
     expect(far(now('skin')[1]!, before[1]!)).toBeLessThan(1e-6);
   });
+
+  it('knows a joint\'s first turn, which the app announces: once for each joint, and again after a layer has arrived', () => {
+    const { mover } = moverWith({ skin: [forearm, shin] });
+    expect(mover.firstTurn('left-elbow')).toBe(true);
+    mover.setAngle('left-elbow', 'flexion', radians(30));
+    expect(mover.firstTurn('left-elbow')).toBe(false);
+    // Another joint has not had its turn yet, not even one of the same limb.
+    expect(mover.firstTurn('left-wrist')).toBe(true);
+    expect(mover.firstTurn('trunk')).toBe(true);
+    mover.partsArrived();
+    expect(mover.firstTurn('left-elbow')).toBe(true);
+  });
 });
 
 describe('the order of turns', () => {

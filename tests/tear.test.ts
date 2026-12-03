@@ -287,8 +287,8 @@ describe('the muscles along the spine', () => {
       mover.setAngle(joint, axis, degrees(angle));
       const found = stretch(alongSpine());
       if (process.env.OHB_MEASURE) console.log(joint, axis, angle, found.longest.toFixed(2), found.thousandth.toFixed(2), found.worst);
-      expect(found.longest, `${joint} ${axis} ${angle}: ${found.worst}`).toBeLessThan(longest + 1);
-      expect(found.thousandth, `${joint} ${axis} ${angle}`).toBeLessThan(thousandth + 0.6);
+      expect(found.longest, `${joint} ${axis} ${angle}: ${found.worst}`).toBeLessThan(longest * 1.2 + 0.1);
+      expect(found.thousandth, `${joint} ${axis} ${angle}`).toBeLessThan(thousandth * 1.15 + 0.1);
       mover.rest();
     }
     // Back at rest every point is where it was.

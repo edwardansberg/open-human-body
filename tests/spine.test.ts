@@ -237,6 +237,61 @@ describe('the trunk and the neck', () => {
     expect(far(mover.placeOf(joint('jaw'), 'opening').point, joint('jaw').pivot ?? joint('jaw').point)).toBeGreaterThan(0.2);
   });
 
+  it('bend and turn the way their sliders say, and by the angle asked', () => {
+    // Forwards is +z and the body's left is +x. A positive angle bends forwards, bends to the left, turns to the left.
+    // The brow lies in front of the crown and below it, both in the middle: where the brow goes says which way the head went.
+    const ways: [string, 0 | 2][] = [
+      ['flexion', 2],
+      ['lateral flexion', 0],
+      ['rotation', 0],
+    ];
+    // The plane in which each turn is seen whole: across its axis.
+    const flat: Record<string, (v: number[]) => number[]> = {
+      flexion: (v) => [0, v[1]!, v[2]!],
+      'lateral flexion': (v) => [v[0]!, v[1]!, 0],
+      rotation: (v) => [v[0]!, 0, v[2]!],
+    };
+    for (const id of ['trunk', 'neck']) {
+      for (const [axis, along] of ways) {
+        for (const sign of [1, -1]) {
+          const { mover, now } = body();
+          mover.setAngle(id, axis, radians(sign * 40));
+          const [browNow, crownNow] = now('frontal bone') as [number[], number[]];
+          const moved = browNow[along]! - brow[along];
+          expect(moved * sign, `${id} ${axis} ${sign * 40}`).toBeGreaterThan(0.02);
+          // All pins of a joint turn around the same direction, so the head has turned by their sum.
+          const turned = between(flat[axis]!(from(browNow, crownNow)), flat[axis]!(from(brow, crown)));
+          expect(Math.abs(turned - 40), `${id} ${axis} ${sign * 40}: ${turned}`).toBeLessThan(0.5);
+        }
+      }
+    }
+  });
+
+  it('come back to rest when a limb was turned as well', () => {
+    // Found by the review of 2026-12-03: with the spine and any other joint turned, "Rest" left the trunk and the head bent.
+    const poses: [string, string, number][][] = [
+      [['trunk', 'flexion', 60], ['left-elbow', 'flexion', 40]],
+      [['left-elbow', 'flexion', 40], ['trunk', 'flexion', 60]],
+      [['neck', 'rotation', 60], ['jaw', 'opening', 10]],
+      [['trunk', 'lateral flexion', 20], ['neck', 'flexion', 30], ['left-shoulder', 'abduction', 50], ['left-hip', 'flexion', 30]],
+    ];
+    const names = [...vertebrae, 'frontal bone', 'left humerus', 'left ulna', 'left femur', 'body of sternum'];
+    for (const pose of poses) {
+      const { mover, now } = body();
+      const rest = Object.fromEntries(names.map((name) => [name, now(name)]));
+      for (const [id, axis, degrees] of pose) mover.setAngle(id, axis, radians(degrees));
+      expect(far(now('frontal bone')[0]!, rest['frontal bone']![0]!)).toBeGreaterThan(0.01);
+      mover.rest();
+      expect(mover.atRest()).toBe(true);
+      for (const name of names) now(name).forEach((point, k) => expect(far(point, rest[name]![k]!), `${name} after ${pose.map((p) => p.join(' ')).join(', ')}`).toBeLessThan(1e-6));
+      // One joint put back while the others stay: the others keep their bend, and the rest of them brings everything back.
+      for (const [id, axis, degrees] of pose) mover.setAngle(id, axis, radians(degrees));
+      mover.rest(pose[0]![0]);
+      mover.rest();
+      for (const name of names) now(name).forEach((point, k) => expect(far(point, rest[name]![k]!), `${name}, one by one`).toBeLessThan(1e-6));
+    }
+  });
+
   it('leave an arm bent as it was', () => {
     const alone = body();
     alone.mover.setAngle('left-elbow', 'flexion', radians(90));
@@ -278,6 +333,23 @@ describe('the trunk and the neck', () => {
     expect(mover.jointAt(partIndex('third lumbar vertebra'), 0, [0, 1.07, 0.09])).toBeNull();
     expect(mover.jointAt(partIndex('left humerus'), 0, upperArm)?.id).toBe('left-shoulder');
     expect(mover.jointAt(partIndex('left femur'), 0, thigh)?.id).toBe('left-hip');
+  });
+
+  it('are found for a grabbed place of the skin by that place alone, with the same answer as after the skin was bent', () => {
+    // The first drag on the chest must not wait until every point of the skin is sorted to its bones.
+    const forehead: P = [0, brow[1], brow[2] + 0.01];
+    const nape: P = [0, column.pins[21]!.point[1], column.pins[21]!.point[2] - 0.06];
+    const chest: P = [0, 1.3, 0.16];
+    const belly: P = [0, 1.1, 0.13];
+    const skin = [forehead, nape, chest, belly];
+    const grabbed = (mover: Mover) => skin.map((place, k) => mover.jointAt(partIndex('skin'), k, place)?.id ?? null);
+    const fresh = moverWith({ ...spine, skin });
+    const first = grabbed(fresh.mover);
+    expect(first).toEqual(['neck', 'neck', null, null]);
+    // Asked for one place, the mover has kept nothing of the whole part: bending it afterwards sorts all of it, and gives the same.
+    fresh.mover.setAngle('trunk', 'flexion', radians(20));
+    fresh.mover.rest();
+    expect(grabbed(fresh.mover)).toEqual(first);
   });
 });
 
