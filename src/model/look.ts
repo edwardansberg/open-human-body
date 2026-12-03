@@ -135,3 +135,13 @@ export function sweptBox(point: Vec3, axis: Vec3, arm: Vec3, back: number, forth
   }
   return { min, max };
 }
+
+/**
+ * Whether going to a movement's view would help a person: some direction of
+ * the pair is not seen as the view stands (`now`) and would be seen in the
+ * view that "Show" goes to (`there`). A direction that is seen nowhere, the
+ * knee that straightens by one degree, is no reason to point at the button.
+ */
+export function showHelps(now: readonly boolean[], there: readonly boolean[]): boolean {
+  return now.some((seen, i) => !seen && there[i] === true);
+}

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MOVEMENTS } from '../src/content/movements';
 import { PLACES } from '../src/content/places';
-import { across, draggedAxis, endAfter, lookFrom, reachFrom, sideways, sweptBox } from '../src/model/look';
+import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from '../src/model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from '../src/model/movement';
 import type { Vec3 } from '../src/model/types';
 
@@ -243,3 +243,17 @@ const FROM_THE_FRONT: string[] = [
   'neck lateral flexion: drag from the front',
   'neck rotation: slider',
 ];
+
+describe('whether "Show" would help', () => {
+  it('does where a movement is not seen now and would be seen there', () => {
+    expect(showHelps([false, false], [true, true])).toBe(true);
+    expect(showHelps([true, false], [true, true])).toBe(true);
+  });
+
+  it('does not where everything is seen, or where what is not seen stays so', () => {
+    expect(showHelps([true, true], [true, true])).toBe(false);
+    // The knee straightens by one degree: seen nowhere.
+    expect(showHelps([true, false], [true, false])).toBe(false);
+    expect(showHelps([true, false], [false, false])).toBe(false);
+  });
+});

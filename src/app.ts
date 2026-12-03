@@ -4,7 +4,7 @@
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, reachOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
-import { across, draggedAxis, endAfter, lookFrom, reachFrom, sideways, sweptBox } from './model/look';
+import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView } from './ui/move-panel';
@@ -17,9 +17,9 @@ import { Viewer, webglAvailable } from './viewer/viewer';
 
 /**
  * A movement that crosses fewer pixels than this from rest to its end is not
- * seen: then the view goes to it when its slider is moved. Set by eye: the
- * shoulder that is lowered by two centimetres crosses 2 pixels with the
- * whole body in a window 380 pixels wide, and 15 when the view has come near.
+ * seen: then "Show" beside its slider stands out. Set by eye: the shoulder
+ * that is lowered by two centimetres crosses 2 pixels with the whole body in
+ * a window 380 pixels wide, and 15 when the view has come near.
  */
 const SEEN_PIXELS = 10;
 /** Nor is a movement of which less than this part lies across the screen: the rest runs towards the viewer or away. */
@@ -93,6 +93,8 @@ export class App {
       this.updateHover();
       return this.navigation.update(dt);
     };
+    // What is seen of a movement depends on the size of the view: "Show" beside a slider is judged anew.
+    window.addEventListener('resize', () => this.queueUi());
     canvas.addEventListener('keydown', (event) => this.shortcut(event));
     document.addEventListener('keydown', (event) => {
       if (event.key === '/' && !(event.target instanceof HTMLInputElement)) {
@@ -616,16 +618,16 @@ export class App {
    * what the joint moves travels on the screen, and which part of its way
    * lies across the screen. A small movement in a small window gives a few
    * pixels; one that runs towards the viewer a small part. Either way nobody
-   * sees that it was made.
+   * sees that it was made. With another `camera`: what would be seen from
+   * there.
    */
-  private seenOf(joint: Joint, pair: MovementPair, direction: 'forth' | 'back'): { pixels: number; across: number } {
+  private seenOf(joint: Joint, pair: MovementPair, direction: 'forth' | 'back', camera = this.viewer.camera): { pixels: number; across: number } {
     const mover = this.mover!;
     const within = this.reach(joint.id, pair);
     const twist = NO_HANDLE.test(pair.axis);
     // Of a limb that turns around itself, a quarter turn at most: beyond it the place that is watched comes back.
     const limit = Math.max(twist ? -90 : -360, Math.min(twist ? 90 : 360, direction === 'forth' ? within.forth : -within.back));
     if (limit === 0) return { pixels: Infinity, across: 1 };
-    const camera = this.viewer.camera;
     const rect = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
     const place = mover.placeOf(joint, pair.axis);
     const { along } = mover.alongOf(joint);
@@ -638,7 +640,9 @@ export class App {
     const beside = twist ? sideways(place.axis, sight.map((v) => -v)) : [0, 0, 0];
     const out = Math.max(0.04, reach / 4);
     const arm = along.map((v, i) => v * reach + beside[i]! * out) as [number, number, number];
-    const onScreen = (p: readonly number[]) => {
+    // The camera may have been moved since the last picture was drawn: where it stands now counts.
+    camera.updateMatrixWorld();
+    const onScreen =(p: readonly number[]) => {
       const q = camera.position.clone().set(p[0]!, p[1]!, p[2]!).project(camera);
       return q.z > 1 ? null : { x: (q.x * rect.width) / 2, y: (q.y * rect.height) / 2 };
     };
@@ -663,21 +667,33 @@ export class App {
   }
 
   /**
-   * A slider was moved by hand. If the movement it makes would cross fewer
-   * than SEEN_PIXELS of the screen from rest to its end, or less than
-   * SEEN_ACROSS of it would lie across the screen, the view goes to where
-   * it is seen: a person who lowers the shoulder with the whole body in a
-   * small window, or draws it forwards while looking from the front, would
-   * otherwise see nothing happen. A view that shows the movement is left
-   * alone. Scripts and links do not come here.
+   * Whether "Show" beside a slider would help as the view stands: one of the
+   * slider's two movements would cross fewer than SEEN_PIXELS of the screen
+   * from rest to its end, or less than SEEN_ACROSS of it would lie across
+   * the screen, and in the view that "Show" goes to it would be seen. A
+   * person who lowers the shoulder with the whole body in a small window, or
+   * draws it forwards while looking from the front, sees nothing happen:
+   * there the button stands out. The view itself is moved by nothing but
+   * the person's hand, "Show" and "Reset view".
    */
-  private followSlider(jointId: string, axis: string, degrees: number): void {
+  showHelps(jointId: string, axis: string): boolean {
     const joint = this.mover?.joint(jointId);
     const pair = this.movementsOf(jointId)?.pairs.find((p) => p.axis === axis);
-    if (!joint || !pair || degrees === 0 || this.navigation.isFlying()) return;
-    const seen = this.seenOf(joint, pair, degrees > 0 ? 'forth' : 'back');
-    if (seen.pixels >= SEEN_PIXELS && seen.across >= SEEN_ACROSS) return;
-    this.showMovement(jointId, axis);
+    if (!joint || !pair) return false;
+    const directions = ['forth', 'back'] as const;
+    const seenFrom = (camera = this.viewer.camera) =>
+      directions.map((direction) => {
+        const seen = this.seenOf(joint, pair, direction, camera);
+        return seen.pixels >= SEEN_PIXELS && seen.across >= SEEN_ACROSS;
+      });
+    const now = seenFrom();
+    if (now.every(Boolean)) return false;
+    const view = this.viewOfMovement(joint, pair);
+    const there = this.viewer.camera.clone();
+    there.position.set(...view.position);
+    there.lookAt(...view.target);
+    there.updateMatrixWorld(true);
+    return showHelps(now, seenFrom(there));
   }
 
   /** Puts every joint back to its rest position. */
@@ -911,11 +927,10 @@ export class App {
         this.goToPlace(id);
       },
       setMoveMode: (on) => void this.setMoveMode(on),
-      setJointAngle: (jointId, axis, degrees) => {
-        this.turnOnScreen(jointId, axis, degrees);
-        this.followSlider(jointId, axis, degrees);
-      },
+      // A slider turns the joint and nothing else: the view stays where the person put it.
+      setJointAngle: (jointId, axis, degrees) => this.turnOnScreen(jointId, axis, degrees),
       showMovement: (jointId, axis) => this.showMovement(jointId, axis),
+      showHelps: (jointId, axis) => this.showHelps(jointId, axis),
       restJoints: () => this.restJoints(),
     };
   }

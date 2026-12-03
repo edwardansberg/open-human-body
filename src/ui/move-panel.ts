@@ -22,6 +22,8 @@ export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: s
   differs: { sign: '◆', label: '1918 and today differ', meaning: 'the textbook of 1918 says one thing, textbooks of today another' },
 };
 
+const SHOW_TITLE = 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.';
+
 export interface MoveSlider {
   jointId: string;
   jointName: string;
@@ -81,10 +83,12 @@ export interface MoveView {
 
 export interface MoveActions {
   setMoveMode(on: boolean): void;
-  /** A slider was moved by hand: turns the joint, and turns the view to the movement if it could not be seen. */
+  /** A slider was moved by hand: turns the joint. The view stays as it is. */
   setJointAngle(jointId: string, axis: string, degrees: number): void;
   /** Turns the view to where a movement of a joint is seen. */
   showMovement(jointId: string, axis: string): void;
+  /** Whether a movement of this slider could not be seen as the view stands, and would be seen after "Show". */
+  showHelps(jointId: string, axis: string): boolean;
   restJoints(): void;
   select(selection: Selection | null, focus: boolean): void;
 }
@@ -107,7 +111,7 @@ export class MovePanel {
   private readonly legend = byId('move-legend');
   private slidersKey = '';
   private activeKey = 'not drawn yet';
-  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement; note: HTMLElement }>();
+  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement; note: HTMLElement; show: HTMLElement }>();
 
   constructor(
     private readonly actions: MoveActions,
@@ -166,7 +170,7 @@ export class MovePanel {
         ? 'Loading the joints …'
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
-          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. Where a slider\'s movement could not be seen, because it is small in the window or runs towards you, the view goes to it; "Show" beside a slider does that at any time. Drag beside the body to turn the view, as before; fly mode works too.';
+          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. "Show" beside a slider brings its joint near and turns the view to where the movement is seen; the button stands out where a movement of the slider could not be seen from where you look. Nothing else moves the view. Drag beside the body to turn the view, as before; fly mode works too.';
     // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
     const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
     if (movedKey !== this.movedKey) {
@@ -228,18 +232,18 @@ export class MovePanel {
           }) as HTMLInputElement;
           input.addEventListener('input', () => this.actions.setJointAngle(slider.jointId, slider.axis, Number(input.value)));
           const note = h('p', { class: 'move-note', hidden: !slider.note }, slider.note ?? '');
-          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note });
           const show = h(
             'button',
             {
               type: 'button',
               class: 'move-show',
-              title: 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.',
+              title: SHOW_TITLE,
               'aria-label': `Show in the view: ${slider.title}`,
               onclick: () => this.actions.showMovement(slider.jointId, slider.axis),
             },
             'Show',
           );
+          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note, show });
           return h(
             'li',
             {},
@@ -262,6 +266,12 @@ export class MovePanel {
       known.value.textContent = slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))}°`;
       // A screen reader hears the movement and not a bare number with a sign.
       known.input.setAttribute('aria-valuetext', slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))} degrees: ${slider.value > 0 ? slider.forth : slider.back}`);
+      // The button stands out where it would help; nothing moves, and no text changes its place.
+      const helps = this.actions.showHelps(slider.jointId, slider.axis);
+      if (known.show.classList.contains('move-show-helps') !== helps) {
+        known.show.classList.toggle('move-show-helps', helps);
+        known.show.title = helps ? `From where you look now, a movement of this slider is hard to see. ${SHOW_TITLE}` : SHOW_TITLE;
+      }
     }
     const measured = sliders[0]?.measured;
     if (measured !== this.measuredText) {

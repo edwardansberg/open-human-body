@@ -627,6 +627,13 @@ body.working * {
   font-size: 0.8rem;
 }
 
+/* A movement of the slider could not be seen as the view stands: the button stands out, and nothing changes its size. */
+.move-show.move-show-helps {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
 .move-sliders output {
   color: var(--muted);
   font-variant-numeric: tabular-nums;
