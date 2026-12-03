@@ -159,12 +159,14 @@ export const JOINT_SPECS = [
     below: ['tibia', 'fibula'],
     endShare: 0.07,
     zone: 0.05,
-    // Bending carries the shin backwards.
-    axes: { flexion: 'backwards' },
+    // Bending carries the shin backwards. Turning carries the front of the shin, and the toes with it, towards the
+    // middle of the body; the table lets the knee turn only as far as it is bent.
+    axes: { flexion: 'backwards', 'medial rotation': 'front inwards' },
     // The kneecap is tied to the shin by its ligament and goes with it.
     carries: ['patella'],
     throughTheSides: true,
-    measured: 'the middle of the lowest 7 % of the femur, and the line through the outermost tenth of that end on either side: through its two condyles',
+    measured:
+      'the middle of the lowest 7 % of the femur, and the line through the outermost tenth of that end on either side: through its two condyles; the axis of turning runs down the shin, from that middle to the middle of the lower ends of tibia and fibula',
   },
   {
     id: 'ankle',
@@ -909,6 +911,16 @@ export function measureJoints(parts) {
             axes[id] = round(sensed(normalize(cross(axis, along)), point, probe, (p) => (p[0] - probe[0]) * outwards > 0));
             continue;
           }
+          if (towards === 'front inwards') {
+            // A further axis of a hinge, down the limb below it: around it that limb turns around its own length, and
+            // its front goes towards the middle of the body. It runs from the joint's point to the middle of the lower
+            // ends of the bones below, so that neither end of them leaves its place.
+            const lower = joined(spec.below.map((name) => `${side} ${name}`));
+            const down = normalize(sub(centroid(endOf(lower, lineOf(lower), 'lower', spec.endShare).points), point));
+            const probe = add(add(point, scale(down, 0.1)), [0, 0, 0.05]);
+            axes[id] = round(sensed(down, point, probe, (p) => (p[0] - probe[0]) * outwards < 0));
+            continue;
+          }
           if (towards === 'toes up') {
             // A point in front of the joint rises.
             axis = sensed(axis, point, add(point, [0, 0, 0.1]), (p) => p[1] > point[1]);
@@ -928,6 +940,8 @@ export function measureJoints(parts) {
           if (dot(down, sub(centroid(lower), point)) < 0) down = scale(down, -1);
           const bentAtRest = {};
           for (const [id, axis] of Object.entries(axes)) {
+            // A limb is not bent around its own length: the turn has no such angle.
+            if (spec.axes[id] === 'front inwards') continue;
             const flat = (v) => normalize(sub(v, scale(axis, dot(v, axis))));
             const from = flat(end.down);
             const to = flat(down);

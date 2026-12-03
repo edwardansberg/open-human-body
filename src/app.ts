@@ -1,7 +1,7 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
-import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
+import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, reachOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { hasHandle, type Joint, type JointsFile } from './model/movement';
@@ -309,10 +309,16 @@ export class App {
   private readonly fittedMovements = new Map<string, JointMovements>();
   private moverLoading: Promise<Mover> | null = null;
 
+  /** How far a pair of a joint goes as the joint stands: the turn of the knee goes only as far as the knee is bent. */
+  private reach(jointId: string, pair: MovementPair): { forth: number; back: number } {
+    return reachOf(pair, (axis) => this.jointDegrees.get(`${jointId} ${axis}`) ?? 0);
+  }
+
   /**
    * Turns a joint. Degrees count from the rest position: positive is the
    * pair's first movement (bending), negative its opposite. The value is
-   * held within the typical range.
+   * held within the typical range, and within what the joint can make as it
+   * stands.
    */
   setJointAngle(jointId: string, axis: string, degrees: number): void {
     const joint = this.mover?.joint(jointId);
@@ -320,7 +326,8 @@ export class App {
     const pair = movements?.pairs.find((p) => p.axis === axis);
     if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
     if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
-    const held = Math.min(pair.forth.limit, Math.max(-pair.back.limit, degrees));
+    const reach = this.reach(jointId, pair);
+    const held = Math.min(reach.forth, Math.max(-reach.back, degrees));
     const key = `${jointId} ${axis}`;
     const before = this.jointDegrees.get(key) ?? 0;
     if (held === before) return;
@@ -332,6 +339,19 @@ export class App {
     const marked = marksFor(pair, direction, joint.side, this.catalog.parts).flatMap((row) => row.parts);
     const lengths = new Map(marked.map((index) => [index, this.mover!.lengthNow(index)]));
     this.mover.setAngle(jointId, axis, (held * Math.PI) / 180);
+    // A pair that needs this axis goes only as far as the joint now stands around it: it is taken back with it,
+    // and keeps its place in the order of the turns.
+    for (const other of movements.pairs) {
+      if (other.needs?.axis !== axis) continue;
+      const otherKey = `${jointId} ${other.axis}`;
+      const stands = this.jointDegrees.get(otherKey) ?? 0;
+      const within = this.reach(jointId, other);
+      const kept = Math.min(within.forth, Math.max(-within.back, stands));
+      if (kept === stands) continue;
+      if (kept === 0) this.jointDegrees.delete(otherKey);
+      else this.jointDegrees.set(otherKey, kept);
+      this.mover.setAngle(jointId, other.axis, (kept * Math.PI) / 180);
+    }
     this.trend.clear();
     for (const [index, earlier] of lengths) {
       const now = this.mover.lengthNow(index);
@@ -521,18 +541,23 @@ export class App {
     const order = (id: string) => MOVEMENTS.findIndex((m) => id === m.joint || id.endsWith(`-${m.joint}`)) + (id.startsWith('right-') ? 100 : id.startsWith('left-') ? 0 : 200);
     const joints = [...(this.mover?.joints ?? [])].sort((a, b) => order(a.id) - order(b.id));
     const sliders = joints.flatMap((joint) =>
-      (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => ({
-        jointId: joint.id,
-        jointName: joint.name,
-        axis: pair.axis,
-        title: `${pair.forth.id.charAt(0).toUpperCase()}${pair.forth.id.slice(1)} and ${pair.back.id}`,
-        back: pair.back.name,
-        forth: pair.forth.name,
-        min: -pair.back.limit,
-        max: pair.forth.limit,
-        measured: joint.measured,
-        value: this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0,
-      })),
+      (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => {
+        const reach = this.reach(joint.id, pair);
+        return {
+          jointId: joint.id,
+          jointName: joint.name,
+          axis: pair.axis,
+          title: `${pair.forth.id.charAt(0).toUpperCase()}${pair.forth.id.slice(1)} and ${pair.back.id}`,
+          back: pair.back.name,
+          forth: pair.forth.name,
+          min: -reach.back,
+          max: reach.forth,
+          measured: joint.measured,
+          value: this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0,
+          // A pair with a condition says so under its slider, and how far it goes as the joint stands.
+          ...(pair.needs ? { note: `This slider moves only ${pair.needs.says}. As the joint stands now: up to ${reach.back}° for "${pair.back.name}" and up to ${reach.forth}° for "${pair.forth.name}".` } : {}),
+        };
+      }),
     );
     const active = this.activeMove;
     const made = active ? (active.direction === 'forth' ? active.pair.forth : active.pair.back) : null;
@@ -677,12 +702,16 @@ export class App {
       // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
       const wanted = state.move;
       void this.setMoveMode(true).then(() => {
-        for (const [key, degrees] of Object.entries(wanted)) {
-          const split = key.indexOf(' ');
-          try {
-            this.setJointAngle(key.slice(0, split), key.slice(split + 1), degrees);
-          } catch {
-            // not a joint of this model
+        // Twice: a turn that needs another turn of its joint, the bent knee's, can be made only after that one,
+        // wherever it stands in the link. A turn that is made already is passed over.
+        for (let pass = 0; pass < 2; pass++) {
+          for (const [key, degrees] of Object.entries(wanted)) {
+            const split = key.indexOf(' ');
+            try {
+              this.setJointAngle(key.slice(0, split), key.slice(split + 1), degrees);
+            } catch {
+              // not a joint of this model
+            }
           }
         }
       });

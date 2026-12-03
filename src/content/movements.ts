@@ -75,6 +75,15 @@ export interface MovementInfo {
 export interface MovementPair {
   /** The axis of the joint in public/data/joints.json; a positive angle is `forth`. */
   axis: string;
+  /**
+   * The reference gives the whole pair a condition: the joint makes it only
+   * while it is turned around another of its axes, as the knee turns only
+   * while it is bent. The pair's range grows evenly with that other axis:
+   * nothing at rest or on its `back` side, the whole range from `full`
+   * degrees of its slider on. That it grows evenly is this app's reading,
+   * and `says` names the condition in plain words with the figure.
+   */
+  needs?: { axis: string; full: number; says: string };
   forth: MovementInfo;
   back: MovementInfo;
 }
@@ -93,7 +102,7 @@ export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
   planned: [] as string[],
-  later: ['single fingers and toes', 'setting the thumb against the fingers', 'turning the bent knee', 'moving the jaw forwards and sideways'],
+  later: ['single fingers and toes', 'setting the thumb against the fingers', 'moving the jaw forwards and sideways'],
 };
 
 /**
@@ -117,6 +126,19 @@ export function fitted(movements: JointMovements, bentAtRest: Record<string, num
       };
     }),
   };
+}
+
+/**
+ * How far a pair goes as its joint stands, in whole degrees. A pair without
+ * a condition goes to its limits. A pair that needs another axis of its
+ * joint goes as far as that axis is turned: `standing` says where the axes
+ * of the same joint stand, in degrees of their sliders. Without it the
+ * limits count.
+ */
+export function reachOf(pair: MovementPair, standing?: (axis: string) => number): { forth: number; back: number } {
+  if (!pair.needs || !standing) return { forth: pair.forth.limit, back: pair.back.limit };
+  const share = Math.min(1, Math.max(0, standing(pair.needs.axis) / pair.needs.full));
+  return { forth: Math.round(pair.forth.limit * share), back: Math.round(pair.back.limit * share) };
 }
 
 /** Is a joint near the end of a movement? Within the last eighth of the pair's whole range. */

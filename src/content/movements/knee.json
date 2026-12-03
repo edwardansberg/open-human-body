@@ -166,6 +166,133 @@
         ],
         "notMarked": []
       }
+    },
+    {
+      "axis": "medial rotation",
+      "needs": {
+        "axis": "flexion",
+        "full": 90,
+        "says": "while the knee is bent: the more it is bent the further, and to the full from a right angle, 90 degrees, on"
+      },
+      "forth": {
+        "id": "medial rotation",
+        "name": "Turn the shin inwards",
+        "term": "medial rotation of the leg at the bent knee",
+        "limit": 10,
+        "limitSource": "set by eye, by reckoning and without a look at the app: neither Gray nor the CDC's study gives a figure for turning the knee",
+        "roles": [
+          {
+            "name": "popliteus",
+            "parts": ["popliteus"],
+            "role": "works",
+            "share": "main",
+            "does": "a small muscle behind the knee; it turns the shin inwards under the thigh bone",
+            "source": "Gray 1918, p. 347: rotation inward by the Popliteus, Semitendinosus, and, to a slight extent, the Semimembranosus, the Sartorius, and the Gracilis"
+          },
+          {
+            "name": "semitendinosus",
+            "parts": ["semitendinosus"],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the inner side of the shin backwards and so turns it inwards",
+            "source": "Gray 1918, p. 347: rotation inward by the Popliteus, Semitendinosus, and, to a slight extent, the Semimembranosus, the Sartorius, and the Gracilis"
+          },
+          {
+            "name": "semimembranosus",
+            "parts": ["semimembranosus"],
+            "role": "works",
+            "share": "assists",
+            "does": "lies under the semitendinosus and helps a little to turn the shin inwards",
+            "source": "Gray 1918, p. 347: rotation inward by the Popliteus, Semitendinosus, and, to a slight extent, the Semimembranosus, the Sartorius, and the Gracilis"
+          },
+          {
+            "name": "sartorius and gracilis",
+            "parts": ["sartorius", "gracilis"],
+            "role": "works",
+            "share": "assists",
+            "does": "long thin muscles that end on the inner side of the shin and help a little to turn it inwards",
+            "source": "Gray 1918, p. 347: rotation inward by the Popliteus, Semitendinosus, and, to a slight extent, the Semimembranosus, the Sartorius, and the Gracilis"
+          },
+          {
+            "name": "anterior cruciate ligament",
+            "parts": ["anterior cruciate ligament"],
+            "role": "tight",
+            "does": "the front one of the two crossed bands inside the knee; it stops the turn inwards",
+            "source": "Gray 1918, p. 347: rotation inward is checked by the anterior cruciate ligament"
+          },
+          {
+            "name": "posterior cruciate ligament",
+            "parts": ["posterior cruciate ligament"],
+            "role": "tight",
+            "does": "the hinder one of the two crossed bands inside the knee",
+            "source": "Gray 1918, p. 347: does not name it for this movement; rotation inward is checked by the anterior cruciate ligament",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the posterior cruciate ligament as well: a second check on the turn of the shin inwards and outwards, most of all when the knee is bent 90 to 120 degrees.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Knee Posterior Cruciate Ligament\", Structure and Function"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray: the knee can be turned inwards or outwards when it is partially flexed; the turn takes place mainly between the tibia and the menisci and is freest when the leg is bent at a right angle with the thigh (p. 347). The menisci are not marked.",
+          "Gray gives no figures. That the turn grows evenly with the bend, from nothing at a straight knee to the whole range at a right angle, is this app's reading, and so is the range.",
+          "The drawing turns the shin around one line from the middle of the knee to the ankle. The kneecap goes with the shin, as it does in bending: at the end of this turn it stands about 7 millimetres to the side of its groove on the thigh bone, where in a body it stays. The menisci do not glide.",
+          "Gray also describes a small turn that goes with the end of straightening and the beginning of bending, by which the knee is locked and unlocked (pp. 346-347). The app does not make it."
+        ]
+      },
+      "back": {
+        "id": "lateral rotation",
+        "name": "Turn the shin outwards",
+        "term": "lateral rotation of the leg at the bent knee",
+        "limit": 20,
+        "limitSource": "set by eye, by reckoning and without a look at the app: neither Gray nor the CDC's study gives a figure for turning the knee",
+        "roles": [
+          {
+            "name": "biceps femoris",
+            "parts": ["long head of biceps femoris", "short head of biceps femoris"],
+            "role": "works",
+            "share": "main",
+            "does": "ends on the outer side of the shin, at the head of the fibula, and turns the shin outwards",
+            "source": "Gray 1918, p. 347: rotation outward is effected by the Biceps femoris"
+          },
+          {
+            "name": "tibial collateral ligament",
+            "parts": ["superficial part of tibial collateral ligament", "deep part of tibial collateral ligament"],
+            "role": "tight",
+            "does": "the band at the inner side of the knee; it stops the turn outwards",
+            "source": "Gray 1918, p. 347: rotation outward tends to uncross and relax the cruciate ligaments, but is checked by the tibial collateral ligament"
+          },
+          {
+            "name": "anterior cruciate ligament",
+            "parts": ["anterior cruciate ligament"],
+            "role": "slack",
+            "does": "the front one of the two crossed bands inside the knee; Gray has the turn outwards uncross the two",
+            "source": "Gray 1918, p. 347: rotation outward tends to uncross and relax the cruciate ligaments, but is checked by the tibial collateral ligament",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that the anterior cruciate ligament also resists the turn of the shin outwards, as a second check; Gray has this turn relax it.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb, Knee Anterior Cruciate Ligament\", Structure and Function"
+            }
+          },
+          {
+            "name": "posterior cruciate ligament",
+            "parts": ["posterior cruciate ligament"],
+            "role": "slack",
+            "does": "the hinder one of the two crossed bands inside the knee; Gray has the turn outwards uncross the two",
+            "source": "Gray 1918, p. 347: rotation outward tends to uncross and relax the cruciate ligaments, but is checked by the tibial collateral ligament",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the posterior cruciate ligament as a second check on the turn of the shin both inwards and outwards, most of all when the knee is bent 90 to 120 degrees; Gray has the turn outwards relax it.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Knee Posterior Cruciate Ligament\", Structure and Function"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray: the knee can be turned inwards or outwards when it is partially flexed; the turn takes place mainly between the tibia and the menisci and is freest when the leg is bent at a right angle with the thigh (p. 347). The menisci are not marked.",
+          "Gray gives no figures. That the turn grows evenly with the bend, from nothing at a straight knee to the whole range at a right angle, is this app's reading, and so is the range.",
+          "The drawing turns the shin around one line from the middle of the knee to the ankle. The kneecap goes with the shin, as it does in bending: at the end of this turn it stands about 13 millimetres to the side of its groove on the thigh bone, where in a body it stays. The menisci do not glide."
+        ]
+      }
     }
   ]
 }

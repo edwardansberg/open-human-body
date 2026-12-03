@@ -121,13 +121,18 @@
      0.99702,
      -0.07333,
      0.02414
+    ],
+    "medial rotation": [
+     0.02503,
+     -0.99936,
+     -0.02574
     ]
    },
    "carries": [
     "FMA24487"
    ],
    "stays": [],
-   "measured": "the middle of the lowest 7 % of the left femur, and the line through the outermost tenth of that end on either side: through its two condyles",
+   "measured": "the middle of the lowest 7 % of the left femur, and the line through the outermost tenth of that end on either side: through its two condyles; the axis of turning runs down the shin, from that middle to the middle of the lower ends of tibia and fibula",
    "bentAtRest": {
     "flexion": 1.7
    }
@@ -2568,13 +2573,18 @@
      0.99619,
      0.08278,
      0.02755
+    ],
+    "medial rotation": [
+     0.03166,
+     0.99914,
+     0.02695
     ]
    },
    "carries": [
     "FMA24486"
    ],
    "stays": [],
-   "measured": "the middle of the lowest 7 % of the right femur, and the line through the outermost tenth of that end on either side: through its two condyles",
+   "measured": "the middle of the lowest 7 % of the right femur, and the line through the outermost tenth of that end on either side: through its two condyles; the axis of turning runs down the shin, from that middle to the middle of the lower ends of tibia and fibula",
    "bentAtRest": {
     "flexion": 1.5
    }

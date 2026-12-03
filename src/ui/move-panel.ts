@@ -37,6 +37,8 @@ export interface MoveSlider {
   value: number;
   /** How the joint's point and axes were found on this model. */
   measured: string;
+  /** For a pair that the joint makes only while it stands so, the turn of the bent knee: the condition, and how far the slider goes now. */
+  note?: string;
 }
 
 export interface MoveRow {
@@ -102,7 +104,7 @@ export class MovePanel {
   private readonly legend = byId('move-legend');
   private slidersKey = '';
   private activeKey = 'not drawn yet';
-  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement }>();
+  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement; note: HTMLElement }>();
 
   constructor(
     private readonly actions: MoveActions,
@@ -201,7 +203,9 @@ export class MovePanel {
     }
     this.jointSelect.hidden = names.size === 0;
     const sliders = all.filter((s) => s.jointId === this.chosen);
-    const key = sliders.map((s) => `${s.jointId} ${s.axis} ${s.min} ${s.max}`).join('|');
+    // The ends of a slider are not in the key: the turn of the knee goes further the more the knee is bent, and a
+    // list that is built anew would take the bending slider out of the hand that drags it. The ends are set below.
+    const key = sliders.map((s) => `${s.jointId} ${s.axis}`).join('|');
     if (key !== this.slidersKey) {
       this.slidersKey = key;
       this.measuredText = undefined;
@@ -220,13 +224,15 @@ export class MovePanel {
             'aria-describedby': `${id}-ends`,
           }) as HTMLInputElement;
           input.addEventListener('input', () => this.actions.setJointAngle(slider.jointId, slider.axis, Number(input.value)));
-          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value });
+          const note = h('p', { class: 'move-note', hidden: !slider.note }, slider.note ?? '');
+          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note });
           return h(
             'li',
             {},
             h('label', { for: id }, slider.title, ' ', value),
             input,
             h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀ ${slider.back}`), h('span', {}, `${slider.forth} ▶`)),
+            note,
           );
         }),
       );
@@ -234,6 +240,10 @@ export class MovePanel {
     for (const slider of sliders) {
       const known = this.inputs.get(`${slider.jointId} ${slider.axis}`);
       if (!known) continue;
+      // The ends first: a value beyond them would be cut.
+      if (known.input.min !== String(slider.min)) known.input.min = String(slider.min);
+      if (known.input.max !== String(slider.max)) known.input.max = String(slider.max);
+      if (known.note.textContent !== (slider.note ?? '')) known.note.textContent = slider.note ?? '';
       if (Number(known.input.value) !== slider.value) known.input.value = String(slider.value);
       known.value.textContent = slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))}°`;
       // A screen reader hears the movement and not a bare number with a sign.

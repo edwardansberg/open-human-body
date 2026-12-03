@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { MOVEMENTS, fitted, marksFor, marksOfAll, nearEndOf, plainName } from '../src/content/movements';
-import { bend, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, type Joint, type JointsFile } from '../src/model/movement';
+import { MOVEMENTS, fitted, marksFor, marksOfAll, nearEndOf, plainName, reachOf } from '../src/content/movements';
+import { bend, hasHandle, inOrder, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, turnRank, type Joint, type JointsFile } from '../src/model/movement';
 import type { ModelIndex } from '../src/model/types';
 
 const dataDir = join(__dirname, '..', 'public', 'data');
@@ -217,6 +217,9 @@ describe('the joints measured by the build', () => {
       expect(turned(joint(`${side}-hip`), 'medial rotation', 45, kneeFront)[0]! * out, side).toBeLessThan(kneeFront[0]! * out - 0.05);
       // Knee: the shin backwards. Ankle: the front of the foot up.
       expect(turned(joint(`${side}-knee`), 'flexion', 45, shin)[2], side).toBeLessThan(shin[2] - 0.05);
+      // Knee, turning: the toes, which lie in front of the shin, go towards the middle of the body, and back outwards.
+      expect(turned(joint(`${side}-knee`), 'medial rotation', 10, foot)[0]! * out, side).toBeLessThan(foot[0] * out - 0.005);
+      expect(turned(joint(`${side}-knee`), 'medial rotation', -20, foot)[0]! * out, side).toBeGreaterThan(foot[0] * out + 0.01);
       expect(turned(joint(`${side}-ankle`), 'dorsiflexion', 10, foot)[1], side).toBeGreaterThan(foot[1] + 0.005);
       // The sole inwards: the inner border of the foot rises and the outer border sinks.
       const pin = joint(`${side}-sole`).pivot!;
@@ -278,6 +281,89 @@ describe('how the joints stand at rest', () => {
     expect(angle).toBeLessThan(4);
     // And both run across the body, not slanted forwards or back.
     for (const axis of [left, right]) expect(Math.abs((Math.atan2(axis[2], Math.abs(axis[0])) * 180) / Math.PI)).toBeLessThan(5);
+  });
+
+  it('turns the knee around the line of the shin, before it bends it', () => {
+    const off = (j: Joint, axis: readonly number[], p: readonly number[]) => {
+      const v = [p[0]! - j.point[0], p[1]! - j.point[1], p[2]! - j.point[2]];
+      const t = v[0]! * axis[0]! + v[1]! * axis[1]! + v[2]! * axis[2]!;
+      return Math.hypot(v[0]! - axis[0]! * t, v[1]! - axis[1]! * t, v[2]! - axis[2]! * t);
+    };
+    for (const side of ['left', 'right']) {
+      const knee = joint(`${side}-knee`);
+      const axis = knee.axes['medial rotation']!;
+      // Down the limb, and through the ankle: neither end of the shin leaves its place.
+      expect(Math.abs(axis[0] * knee.along[0] + axis[1] * knee.along[1] + axis[2] * knee.along[2]), side).toBeGreaterThan(0.98);
+      expect(off(knee, axis, joint(`${side}-ankle`).point), side).toBeLessThan(0.006);
+      // The turn of a limb around itself is made first, so that the bent shin turns around its own length.
+      expect(turnRank(knee, 'medial rotation')).toBe(0);
+      expect(turnRank(knee, 'flexion')).toBe(2);
+      expect(hasHandle(knee, 'medial rotation')).toBe(false);
+      // A limb is not bent around its own length: only the bend is measured at rest.
+      expect(Object.keys(knee.bentAtRest!)).toEqual(['flexion']);
+      // Bent to a right angle and turned 20 degrees outwards: the ankle is where the bend alone puts it, within
+      // millimetres, and the toes have gone sideways, away from the other leg.
+      const out = side === 'left' ? 1 : -1;
+      const pose = (turnDegrees: number, p: readonly number[]) => {
+        const rest = new Float32Array(p);
+        const bent = new Float32Array(3);
+        const turns = inOrder([
+          { joint: knee, axis: 'flexion', angle: Math.PI / 2 },
+          { joint: knee, axis: 'medial rotation', angle: (turnDegrees * Math.PI) / 180 },
+        ]).map((t) => ({ joint: t.joint, axis: t.joint.axes[t.axis]!, angle: t.angle, shares: 1 }));
+        bend(rest, bent, turns);
+        return [...bent];
+      };
+      const ankle = joint(`${side}-ankle`).point;
+      const toes = middle(`${side} second metatarsal bone`);
+      const ankleMoved = pose(-20, ankle).map((v, k) => v - pose(0, ankle)[k]!);
+      expect(Math.hypot(...ankleMoved), side).toBeLessThan(0.004);
+      expect(pose(-20, toes)[0]! * out, side).toBeGreaterThan(pose(0, toes)[0]! * out + 0.01);
+      expect(pose(10, toes)[0]! * out, side).toBeLessThan(pose(0, toes)[0]! * out - 0.005);
+      // The kneecap goes with the shin whole: how far its middle is carried sideways at the two ends of the turn,
+      // as the table's notes say it. In a body it stays in its groove.
+      const kneecap = middle(`${side} patella`);
+      const carried = (degrees: number) => Math.hypot(...turned(knee, 'medial rotation', degrees, kneecap).map((v, k) => v - kneecap[k]!));
+      expect(carried(10), side).toBeGreaterThan(0.005);
+      expect(carried(10), side).toBeLessThan(0.008);
+      expect(carried(-20), side).toBeGreaterThan(0.011);
+      expect(carried(-20), side).toBeLessThan(0.015);
+    }
+    // The two axes mirror each other.
+    const left = joint('left-knee').axes['medial rotation']!;
+    const right = joint('right-knee').axes['medial rotation']!;
+    expect((Math.acos(Math.min(1, left[0] * right[0] - left[1] * right[1] - left[2] * right[2])) * 180) / Math.PI).toBeLessThan(4);
+  });
+
+  it('lets the knee turn only as far as it is bent', () => {
+    const pair = MOVEMENTS.find((m) => m.joint === 'knee')!.pairs.find((p) => p.axis === 'medial rotation')!;
+    const bentBy = (degrees: number) => (axis: string) => (axis === 'flexion' ? degrees : 0);
+    // Gray, p. 347: "when the joint is partially flexed", and "freest when the leg is bent at right angles with the thigh".
+    expect(pair.needs).toMatchObject({ axis: 'flexion', full: 90 });
+    expect(pair.needs!.says).toMatch(/^while .*90 degrees/);
+    expect(reachOf(pair, bentBy(0))).toEqual({ forth: 0, back: 0 });
+    expect(reachOf(pair, bentBy(-1))).toEqual({ forth: 0, back: 0 });
+    expect(reachOf(pair, bentBy(45))).toEqual({ forth: 5, back: 10 });
+    expect(reachOf(pair, bentBy(90))).toEqual({ forth: pair.forth.limit, back: pair.back.limit });
+    expect(reachOf(pair, bentBy(138))).toEqual({ forth: 10, back: 20 });
+    // Without word on how the joint stands the limits count, and a pair without a condition always goes to its limits.
+    expect(reachOf(pair)).toEqual({ forth: 10, back: 20 });
+    const bending = MOVEMENTS.find((m) => m.joint === 'knee')!.pairs.find((p) => p.axis === 'flexion')!;
+    expect(reachOf(bending, bentBy(0))).toEqual({ forth: 138, back: 1 });
+    // Every such condition names another axis of the same joint, and that axis has no condition of its own.
+    let conditions = 0;
+    for (const movements of MOVEMENTS) {
+      for (const p of movements.pairs) {
+        if (!p.needs) continue;
+        conditions++;
+        const needed = movements.pairs.find((other) => other.axis === p.needs!.axis);
+        expect(needed, movements.joint).toBeDefined();
+        expect(needed!.needs, movements.joint).toBeUndefined();
+        expect(p.needs.axis).not.toBe(p.axis);
+        expect(p.needs.full).toBeGreaterThan(0);
+      }
+    }
+    expect(conditions).toBe(1);
   });
 
   it('knows how far the elbow is bent as the model stands, and counts the ranges from there', () => {
@@ -496,6 +582,9 @@ describe('the table of movements', () => {
     expect(named('elbow', 'flexion', 'back')['extensors of the wrist']).toBe('differs');
     expect(named('elbow', 'flexion', 'forth')['extensors of the wrist']).toBeUndefined();
     expect(named('knee', 'flexion', 'forth', 'right')).toMatchObject({ 'patellar ligament': 'tight', 'collateral ligaments': 'slack', 'posterior cruciate ligament': 'differs', 'quadriceps femoris': 'gives way' });
+    // Turning the bent knee: Gray's muscles, his helpers "to a slight extent", and the ligaments that check the turn.
+    expect(named('knee', 'medial rotation', 'forth', 'right')).toMatchObject({ popliteus: 'works', semitendinosus: 'works', semimembranosus: 'helps', 'sartorius and gracilis': 'helps', 'anterior cruciate ligament': 'tight', 'posterior cruciate ligament': 'differs', 'biceps femoris': 'gives way' });
+    expect(named('knee', 'medial rotation', 'back', 'right')).toMatchObject({ 'biceps femoris': 'works', 'tibial collateral ligament': 'tight', 'anterior cruciate ligament': 'differs', 'posterior cruciate ligament': 'differs', popliteus: 'gives way', semimembranosus: 'gives way' });
     expect(named('ankle', 'dorsiflexion', 'forth')).toMatchObject({ 'tibialis anterior': 'works', gastrocnemius: 'gives way', 'posterior tibiotalar ligament': 'tight' });
     expect(named('ankle', 'dorsiflexion', 'back')).toMatchObject({ gastrocnemius: 'works', 'tibialis anterior': 'gives way', 'anterior talofibular ligament': 'tight' });
     expect(named('wrist', 'flexion', 'forth')).toMatchObject({ 'flexor carpi radialis': 'works', 'extensor carpi ulnaris': 'gives way' });
@@ -528,6 +617,9 @@ describe('the table of movements', () => {
       'jaw opening: lateral pterygoid',
       'knee extension: posterior cruciate ligament',
       'knee flexion: posterior cruciate ligament',
+      'knee lateral rotation: anterior cruciate ligament',
+      'knee lateral rotation: posterior cruciate ligament',
+      'knee medial rotation: posterior cruciate ligament',
       'neck left rotation: right semispinalis capitis',
       'neck right rotation: left semispinalis capitis',
       'scapula upward rotation: trapezius, middle fibres',
@@ -545,7 +637,7 @@ describe('the table of movements', () => {
     ]);
     // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.
     const added = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => /does not name it for this movement/.test(r.source)))));
-    expect(added.length).toBe(10);
+    expect(added.length).toBe(11);
     for (const row of added) expect(row.today?.differs, row.name).toBe(true);
     expect(named('hip', 'flexion', 'back')).toMatchObject({ 'iliofemoral ligament': 'tight', 'pubofemoral ligament': 'differs', 'ischiofemoral ligament': 'differs' });
     expect(named('hip', 'flexion', 'back')['tensor fasciae latae']).toBeUndefined();
