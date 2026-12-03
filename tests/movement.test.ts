@@ -121,10 +121,12 @@ describe('the geometry of bending', () => {
 });
 
 describe('the joints measured by the build', () => {
-  const kinds = ['clavicle', 'scapula', 'shoulder', 'elbow', 'forearm', 'wrist', 'hip', 'knee', 'ankle'];
+  const kinds = ['clavicle', 'scapula', 'shoulder', 'elbow', 'forearm', 'wrist', 'fingers', 'thumb', 'hip', 'knee', 'ankle', 'toes', 'big-toe'];
 
-  it('are nine on each side, the trunk, the neck and the jaw', () => {
-    expect(joints.joints.map((j) => j.id).sort()).toEqual([...kinds.flatMap((k) => [`left-${k}`, `right-${k}`]), 'jaw', 'neck', 'trunk'].sort());
+  it('are thirteen on each side, the trunk, the neck and the jaw, and the pins of fingers and toes that four of them lead', () => {
+    expect(joints.joints.filter((j) => !j.of).map((j) => j.id).sort()).toEqual([...kinds.flatMap((k) => [`left-${k}`, `right-${k}`]), 'jaw', 'neck', 'trunk'].sort());
+    // Twelve pins for the fingers, three for the thumb, twelve for the small toes, two for the big toe, on each side.
+    expect(joints.joints.filter((j) => j.of).length).toBe(2 * (12 + 3 + 12 + 2));
     for (const j of joints.joints) {
       for (const axis of Object.values(j.axes)) expect(Math.hypot(...axis), j.id).toBeCloseTo(1, 3);
       expect(Math.hypot(...j.along), j.id).toBeCloseTo(1, 3);
@@ -339,7 +341,8 @@ describe('the table of movements', () => {
   const pairOf = (jointName: string, axis: string) => MOVEMENTS.find((m) => m.joint === jointName)!.pairs.find((p) => p.axis === axis)!;
 
   it('has, for every joint of the build, a pair of movements for each of its axes, and no other', () => {
-    const built = new Set(joints.joints.map((j) => j.id.replace(/^(left|right)-/, '')));
+    // A pin of a finger or toe has no slider and no table: the joint that leads it has.
+    const built = new Set(joints.joints.filter((j) => !j.of).map((j) => j.id.replace(/^(left|right)-/, '')));
     expect(new Set(MOVEMENTS.map((m) => m.joint))).toEqual(built);
     let pairs = 0;
     for (const movements of MOVEMENTS) {
@@ -431,6 +434,8 @@ describe('the table of movements', () => {
       'elbow extension: extensor digitorum and extensor digiti minimi',
       'elbow extension: extensors of the wrist',
       'elbow flexion: pronator teres',
+      'fingers abduction: flexor digiti minimi brevis',
+      'fingers flexion: abductor digiti minimi',
       'forearm supination: extensors of the thumb',
       'hip abduction: sartorius',
       'hip abduction: tensor fasciae latae',
@@ -449,6 +454,10 @@ describe('the table of movements', () => {
       'shoulder adduction: subscapularis',
       'shoulder flexion: pectoralis major, sternocostal and abdominal parts',
       'shoulder lateral rotation: deltoid, hinder fibres',
+      'thumb abduction: extensors of the thumb',
+      'thumb adduction: flexor pollicis brevis',
+      'thumb flexion: adductor pollicis',
+      'toes adduction: adductor hallucis, transverse head',
       'wrist abduction: extensors of the thumb',
     ]);
     // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.

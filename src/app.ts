@@ -4,7 +4,7 @@
 import { MOVEMENTS, NOT_YET, marksFor, nearEndOf, type JointMovements, type Mark, type MovementPair, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
-import { NO_HANDLE, type Joint, type JointsFile } from './model/movement';
+import { hasHandle, type Joint, type JointsFile } from './model/movement';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -424,7 +424,7 @@ export class App {
       return (place.axis[0] * toEye[0]! + place.axis[1] * toEye[1]! + place.axis[2] * toEye[2]!) / length;
     };
     // Not the turning of the limb around itself: that has its slider.
-    const candidates = pairs.filter((p) => !NO_HANDLE.test(p.axis));
+    const candidates = pairs.filter((p) => hasHandle(joint, p.axis));
     const pair = (candidates.length > 0 ? candidates : pairs).reduce((best, p) => (Math.abs(towardsViewer(p.axis)) > Math.abs(towardsViewer(best.axis)) ? p : best));
     const towards = towardsViewer(pair.axis);
     const facing = towards >= 0 ? 1 : -1;

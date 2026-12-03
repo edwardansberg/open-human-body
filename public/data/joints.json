@@ -1,6 +1,6 @@
 {
  "formatVersion": 1,
- "about": "Joints of the Move mode. Points and axes are measured from the bones of this model, in its units and axes; \"measured\" says how. A positive angle around an axis is the movement the axis is named after. \"zone\" is the stretch on both sides of the joint over which a part bends, set by eye. \"chains\" lists the parts of each limb: \"parts\" lie in it whole, \"mixed\" in part. \"bones\" are the bones as lines and points with their limb and their \"reach\", a little more than the distance in metres from the bone to the skin over it, set by eye. A point of a mixed part belongs to the limb of the nearest bone; beyond its reach a bone counts as farther away than it is, by \"beyond\" times the excess, so that a thin limb beside a thick one does not take its skin. \"column\" is the spine: its \"pins\" from the sacrum upwards, each with the vertebra that stands on it and the stretch over which bone and cartilage bend at it; \"levels\" says for each vertebra how many pins lie under it; \"bends\" lists the bones and cartilages that bend with the column by their height. A joint with \"pins\" turns the pins from \"first\" on, each by its share of the angle. The chain \"head\" has no joint: it lists what goes with the skull. See docs/dev/add-a-movement.md.",
+ "about": "Joints of the Move mode. Points and axes are measured from the bones of this model, in its units and axes; \"measured\" says how. A positive angle around an axis is the movement the axis is named after. \"zone\" is the stretch on both sides of the joint over which a part bends, set by eye. \"chains\" lists the parts of each limb: \"parts\" lie in it whole, \"mixed\" in part. \"bones\" are the bones as lines and points with their limb and their \"reach\", a little more than the distance in metres from the bone to the skin over it, set by eye. A point of a mixed part belongs to the limb of the nearest bone; beyond its reach a bone counts as farther away than it is, by \"beyond\" times the excess, so that a thin limb beside a thick one does not take its skin. \"column\" is the spine: its \"pins\" from the sacrum upwards, each with the vertebra that stands on it and the stretch over which bone and cartilage bend at it; \"levels\" says for each vertebra how many pins lie under it; \"bends\" lists the bones and cartilages that bend with the column by their height. A joint with \"pins\" turns the pins from \"first\" on, each by its share of the angle. Fingers and toes: a joint with \"leads\" turns nothing itself; it leads the joints listed there, one for each joint of each finger or toe. Such a led joint names its leader in \"of\" and its finger or toe in \"ray\", and turns by the leader's angle times its \"gear\" for the axis, the first number for a negative angle and the second for a positive one; it turns only the points whose nearest bone has the same \"ray\", blended with the neighbouring fingers over \"band\" metres, set by eye. \"bentAtRest\" is the bend measured in the model's resting pose, and \"ends\" are the angles from straight at which the joints of a finger end. An axis in \"bySlider\" has no handle in the view. The chain \"head\" has no joint: it lists what goes with the skull. See docs/dev/add-a-movement.md.",
  "joints": [
   {
    "id": "left-elbow",
@@ -977,6 +977,1439 @@
     "FMA7163"
    ],
    "measured": "the middle of the outer tenth of the left clavicle, where the shoulder blade hangs on it; the axis stands at a right angle on the blade: across its two widest directions"
+  },
+  {
+   "id": "left-index-finger-1",
+   "name": "left index finger, knuckle",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.28478,
+    0.80417,
+    0.13672
+   ],
+   "along": [
+    0.3125,
+    -0.86392,
+    0.39495
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.94115,
+     -0.22521,
+     0.25204
+    ],
+    "abduction": [
+     0.1288,
+     0.45046,
+     0.88345
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "index-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.8388,
+     1.0297
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 11.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left second metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "left-index-finger-2",
+   "name": "left index finger, middle joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 6,
+   "point": [
+    0.29774,
+    0.76826,
+    0.15396
+   ],
+   "along": [
+    0.307,
+    -0.70835,
+    0.6356
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.93612,
+     -0.10436,
+     0.33584
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "index-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.9839,
+     1.1345
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 13.8
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left index finger, towards the bone below"
+  },
+  {
+   "id": "left-index-finger-3",
+   "name": "left index finger, end joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 7,
+   "point": [
+    0.30467,
+    0.75188,
+    0.17074
+   ],
+   "along": [
+    0.25305,
+    -0.53174,
+    0.80822
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.94789,
+     0.03088,
+     0.3171
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "index-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.4708,
+     0.8343
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 6.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left index finger, towards the bone below"
+  },
+  {
+   "id": "left-middle-finger-1",
+   "name": "left middle finger, knuckle",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.26532,
+    0.80492,
+    0.13521
+   ],
+   "along": [
+    0.13277,
+    -0.82648,
+    0.54709
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.97992,
+     -0.02662,
+     0.19759
+    ],
+    "abduction": [
+     0.14874,
+     0.56234,
+     0.81342
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "middle-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     1.1053,
+     0.9806
+    ],
+    "abduction": [
+     0,
+     0
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 15.5
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left third metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "left-middle-finger-2",
+   "name": "left middle finger, middle joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 6,
+   "point": [
+    0.2718,
+    0.7667,
+    0.16057
+   ],
+   "along": [
+    0.13959,
+    -0.81568,
+    0.56141
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.97856,
+     -0.02692,
+     0.2042
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "middle-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.0534,
+     1.306
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 0.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left middle finger, towards the bone below"
+  },
+  {
+   "id": "left-middle-finger-3",
+   "name": "left middle finger, end joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 7,
+   "point": [
+    0.27536,
+    0.74303,
+    0.1789
+   ],
+   "along": [
+    0.1485,
+    -0.53331,
+    0.83278
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.96991,
+     0.08576,
+     0.22787
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "middle-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     1.0786,
+     0.7224
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 15.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left middle finger, towards the bone below"
+  },
+  {
+   "id": "left-ring-finger-1",
+   "name": "left ring finger, knuckle",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.24789,
+    0.80841,
+    0.13459
+   ],
+   "along": [
+    0.00495,
+    -0.81113,
+    0.58485
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.98843,
+     0.08468,
+     0.12582
+    ],
+    "abduction": [
+     -0.15158,
+     -0.57871,
+     -0.80132
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "ring-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     1.3767,
+     0.9306
+    ],
+    "abduction": [
+     0.75,
+     0.75
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 19.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left fourth metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "left-ring-finger-2",
+   "name": "left ring finger, middle joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 6,
+   "point": [
+    0.24867,
+    0.772,
+    0.15912
+   ],
+   "along": [
+    -0.00345,
+    -0.77532,
+    0.63156
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.98724,
+     0.10317,
+     0.12126
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "ring-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.5054,
+     1.2227
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 7.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left ring finger, towards the bone below"
+  },
+  {
+   "id": "left-ring-finger-3",
+   "name": "left ring finger, end joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 7,
+   "point": [
+    0.24902,
+    0.75072,
+    0.17836
+   ],
+   "along": [
+    0.05221,
+    -0.37044,
+    0.92739
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.97813,
+     0.16827,
+     0.12229
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "ring-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     1.5942,
+     0.6274
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 22.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left ring finger, towards the bone below"
+  },
+  {
+   "id": "left-little-finger-1",
+   "name": "left little finger, knuckle",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.23137,
+    0.81507,
+    0.13913
+   ],
+   "along": [
+    -0.11994,
+    -0.85917,
+    0.49743
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.98362,
+     0.17076,
+     0.05777
+    ],
+    "abduction": [
+     -0.13457,
+     -0.48235,
+     -0.86558
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.7983,
+     1.0372
+    ],
+    "abduction": [
+     1.5,
+     1.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 11.2
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left fifth metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "left-little-finger-2",
+   "name": "left little finger, middle joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 6,
+   "point": [
+    0.22643,
+    0.78474,
+    0.15671
+   ],
+   "along": [
+    -0.20943,
+    -0.77129,
+    0.60104
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.96593,
+     0.25878,
+     -0.0045
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.5177,
+     1.2204
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 7.2
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left little finger, towards the bone below"
+  },
+  {
+   "id": "left-little-finger-3",
+   "name": "left little finger, end joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 7,
+   "point": [
+    0.22274,
+    0.76752,
+    0.16987
+   ],
+   "along": [
+    -0.01639,
+    -0.74998,
+    0.66126
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.98637,
+     0.12044,
+     0.11215
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-finger",
+   "band": 0.008,
+   "of": "left-fingers",
+   "gear": {
+    "flexion": [
+     0.3965,
+     0.848
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 5.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left little finger, towards the bone below"
+  },
+  {
+   "id": "left-fingers",
+   "name": "left fingers",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.26532,
+    0.80492,
+    0.13521
+   ],
+   "along": [
+    0.13277,
+    -0.82648,
+    0.54709
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.97992,
+     -0.02662,
+     0.19759
+    ],
+    "abduction": [
+     0.14874,
+     0.56234,
+     0.81342
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "left-index-finger-1",
+    "left-index-finger-2",
+    "left-index-finger-3",
+    "left-middle-finger-1",
+    "left-middle-finger-2",
+    "left-middle-finger-3",
+    "left-ring-finger-1",
+    "left-ring-finger-2",
+    "left-ring-finger-3",
+    "left-little-finger-1",
+    "left-little-finger-2",
+    "left-little-finger-3"
+   ],
+   "bySlider": [
+    "abduction"
+   ],
+   "bentAtRest": {
+    "flexion": 14
+   },
+   "ends": [
+    90,
+    100,
+    70
+   ],
+   "measured": "twelve pins, three in each of the four fingers: each in the head of the bone above it, the last fifth of that bone; the axes of bending lie across the palm, along the line through the heads of the fifth and the second metacarpal bone, the axes of spreading stand on the palm; shown at the knuckle of the middle finger"
+  },
+  {
+   "id": "left-thumb-1",
+   "name": "left thumb, joint at the wrist",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.27768,
+    0.86968,
+    0.12903
+   ],
+   "along": [
+    0.64083,
+    -0.6098,
+    0.46635
+   ],
+   "zone": 0.01,
+   "axes": {
+    "flexion": [
+     0.1116,
+     -0.52702,
+     -0.84249
+    ],
+    "abduction": [
+     -0.75952,
+     -0.59195,
+     0.26968
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "thumb",
+   "band": 0.02,
+   "of": "left-thumb",
+   "gear": {
+    "flexion": [
+     1,
+     0.4
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 0
+   },
+   "measured": "the middle between the facing ends of the left trapezium and the bone below it"
+  },
+  {
+   "id": "left-thumb-2",
+   "name": "left thumb, knuckle",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 6,
+   "point": [
+    0.30254,
+    0.84488,
+    0.14788
+   ],
+   "along": [
+    0.39778,
+    -0.83598,
+    0.37802
+   ],
+   "zone": 0.007,
+   "axes": {
+    "flexion": [
+     -0.04352,
+     -0.42875,
+     -0.90237
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "thumb",
+   "band": 0.02,
+   "of": "left-thumb",
+   "gear": {
+    "flexion": [
+     0.5,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 13.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left first metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "left-thumb-3",
+   "name": "left thumb, end joint",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 7,
+   "point": [
+    0.31324,
+    0.81911,
+    0.15972
+   ],
+   "along": [
+    0.34368,
+    -0.78288,
+    0.51864
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.00158,
+     -0.55277,
+     -0.83333
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "thumb",
+   "band": 0.02,
+   "of": "left-thumb",
+   "gear": {
+    "flexion": [
+     0.5,
+     1.4
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -2.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left thumb, towards the bone below"
+  },
+  {
+   "id": "left-thumb",
+   "name": "left thumb",
+   "side": "left",
+   "chain": "left-arm",
+   "order": 5,
+   "point": [
+    0.27768,
+    0.86968,
+    0.12903
+   ],
+   "along": [
+    0.64083,
+    -0.6098,
+    0.46635
+   ],
+   "zone": 0.01,
+   "axes": {
+    "flexion": [
+     0.1116,
+     -0.52702,
+     -0.84249
+    ],
+    "abduction": [
+     -0.75952,
+     -0.59195,
+     0.26968
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "left-thumb-1",
+    "left-thumb-2",
+    "left-thumb-3"
+   ],
+   "measured": "three pins: one between the trapezium and the first metacarpal bone, one in the head of that bone and one in the head of the first phalanx; the axes of bending stand on the palm, so that the thumb bends across it, the axis of lifting lies in the palm; shown at the joint at the wrist"
+  },
+  {
+   "id": "left-second-toe-1",
+   "name": "left second toe, joint at the ball of the foot",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.11546,
+    0.01851,
+    0.1801
+   ],
+   "along": [
+    0.4188,
+    -0.08252,
+    0.90432
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.8994,
+     -0.09966,
+     -0.42562
+    ],
+    "abduction": [
+     -0.12525,
+     -0.99159,
+     -0.03248
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "second-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     0,
+     0
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -27.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left second metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "left-second-toe-2",
+   "name": "left second toe, middle joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 5,
+   "point": [
+    0.12822,
+    0.01487,
+    0.20848
+   ],
+   "along": [
+    0.48973,
+    -0.25444,
+    0.83392
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.8429,
+     -0.10634,
+     -0.52745
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "second-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 3.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left second toe, towards the bone below"
+  },
+  {
+   "id": "left-second-toe-3",
+   "name": "left second toe, end joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 6,
+   "point": [
+    0.13435,
+    0.0123,
+    0.22193
+   ],
+   "along": [
+    0.52972,
+    -0.2538,
+    0.80931
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.81922,
+     -0.09406,
+     -0.56571
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "second-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 8.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left second toe, towards the bone below"
+  },
+  {
+   "id": "left-third-toe-1",
+   "name": "left third toe, joint at the ball of the foot",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.12697,
+    0.01812,
+    0.17322
+   ],
+   "along": [
+    0.45976,
+    -0.16866,
+    0.87188
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.87073,
+     -0.10729,
+     -0.47991
+    ],
+    "abduction": [
+     0.17449,
+     0.97982,
+     0.09753
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "third-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     0.5,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -18.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left third metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "left-third-toe-2",
+   "name": "left third toe, middle joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 5,
+   "point": [
+    0.14136,
+    0.01302,
+    0.19939
+   ],
+   "along": [
+    0.49372,
+    -0.08278,
+    0.86567
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.86124,
+     -0.09134,
+     -0.49993
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "third-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -4.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left third toe, towards the bone below"
+  },
+  {
+   "id": "left-third-toe-3",
+   "name": "left third toe, end joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 6,
+   "point": [
+    0.1481,
+    0.01169,
+    0.21362
+   ],
+   "along": [
+    0.57473,
+    -0.19298,
+    0.79526
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.79805,
+     -0.08291,
+     -0.59686
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "third-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 4.8
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left third toe, towards the bone below"
+  },
+  {
+   "id": "left-fourth-toe-1",
+   "name": "left fourth toe, joint at the ball of the foot",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.13589,
+    0.01661,
+    0.16076
+   ],
+   "along": [
+    0.5264,
+    -0.13787,
+    0.83899
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.83664,
+     -0.09181,
+     -0.54001
+    ],
+    "abduction": [
+     0.15148,
+     0.98619,
+     0.06702
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "fourth-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     0.75,
+     0.75
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -14.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left fourth metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "left-fourth-toe-2",
+   "name": "left fourth toe, middle joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 5,
+   "point": [
+    0.15216,
+    0.01208,
+    0.18548
+   ],
+   "along": [
+    0.43229,
+    -0.01969,
+    0.90152
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.89766,
+     -0.08549,
+     -0.43231
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "fourth-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -7.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left fourth toe, towards the bone below"
+  },
+  {
+   "id": "left-fourth-toe-3",
+   "name": "left fourth toe, end joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 6,
+   "point": [
+    0.15732,
+    0.01242,
+    0.19696
+   ],
+   "along": [
+    0.59463,
+    -0.32874,
+    0.73372
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.76101,
+     -0.06428,
+     -0.64555
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "fourth-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 23.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left fourth toe, towards the bone below"
+  },
+  {
+   "id": "left-little-toe-1",
+   "name": "left little toe, joint at the ball of the foot",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.14488,
+    0.01504,
+    0.14737
+   ],
+   "along": [
+    0.54917,
+    -0.19433,
+    0.8128
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.81531,
+     -0.089,
+     -0.57214
+    ],
+    "abduction": [
+     0.18352,
+     0.97689,
+     0.10957
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -2.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left fifth metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "left-little-toe-2",
+   "name": "left little toe, middle joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 5,
+   "point": [
+    0.16047,
+    0.0104,
+    0.17109
+   ],
+   "along": [
+    0.42693,
+    0.0373,
+    0.90351
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.90289,
+     -0.07313,
+     -0.42362
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -8.2
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left little toe, towards the bone below"
+  },
+  {
+   "id": "left-little-toe-3",
+   "name": "left little toe, end joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 6,
+   "point": [
+    0.16419,
+    0.01043,
+    0.17703
+   ],
+   "along": [
+    0.43094,
+    -0.06164,
+    0.90027
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.89545,
+     -0.09418,
+     -0.43508
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-toe",
+   "band": 0.008,
+   "of": "left-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 2.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of left little toe, towards the bone below"
+  },
+  {
+   "id": "left-toes",
+   "name": "left toes",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.11546,
+    0.01851,
+    0.1801
+   ],
+   "along": [
+    0.4188,
+    -0.08252,
+    0.90432
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.8994,
+     -0.09966,
+     -0.42562
+    ],
+    "abduction": [
+     -0.12525,
+     -0.99159,
+     -0.03248
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "left-second-toe-1",
+    "left-second-toe-2",
+    "left-second-toe-3",
+    "left-third-toe-1",
+    "left-third-toe-2",
+    "left-third-toe-3",
+    "left-fourth-toe-1",
+    "left-fourth-toe-2",
+    "left-fourth-toe-3",
+    "left-little-toe-1",
+    "left-little-toe-2",
+    "left-little-toe-3"
+   ],
+   "bySlider": [
+    "abduction"
+   ],
+   "measured": "twelve pins, three in each of the four small toes: each in the head of the bone above it, the last fifth of that bone; the axes of bending lie across the foot, along the line through the heads of the fifth and the first metatarsal bone, the axes of spreading stand on the sole; shown at the second toe"
+  },
+  {
+   "id": "left-big-toe-1",
+   "name": "left big toe, joint at the ball of the foot",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.09499,
+    0.01964,
+    0.18535
+   ],
+   "along": [
+    0.4104,
+    -0.19122,
+    0.89163
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     0.89151,
+     -0.1215,
+     -0.43641
+    ],
+    "abduction": [
+     -0.19178,
+     -0.974,
+     -0.12061
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "big-toe",
+   "band": 0.008,
+   "of": "left-big-toe",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -16.2
+   },
+   "measured": "the middle of the last fifth of the bone above it, the left first metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "left-big-toe-2",
+   "name": "left big toe, end joint",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 5,
+   "point": [
+    0.10796,
+    0.01482,
+    0.2138
+   ],
+   "along": [
+    0.57805,
+    -0.20398,
+    0.7901
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     0.79419,
+     -0.08173,
+     -0.60215
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "big-toe",
+   "band": 0.008,
+   "of": "left-big-toe",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 4.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of left big toe, towards the bone below"
+  },
+  {
+   "id": "left-big-toe",
+   "name": "left big toe",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.09499,
+    0.01964,
+    0.18535
+   ],
+   "along": [
+    0.4104,
+    -0.19122,
+    0.89163
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     0.89151,
+     -0.1215,
+     -0.43641
+    ],
+    "abduction": [
+     -0.19178,
+     -0.974,
+     -0.12061
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "left-big-toe-1",
+    "left-big-toe-2"
+   ],
+   "measured": "two pins: one in the head of the first metatarsal bone, the last fifth of that bone, and one in the head of the first phalanx; the axes of bending lie across the foot, the axis of the sideways movement stands on the sole"
   },
   {
    "id": "right-elbow",
@@ -1957,6 +3390,1439 @@
     "FMA7163"
    ],
    "measured": "the middle of the outer tenth of the right clavicle, where the shoulder blade hangs on it; the axis stands at a right angle on the blade: across its two widest directions"
+  },
+  {
+   "id": "right-index-finger-1",
+   "name": "right index finger, knuckle",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.28451,
+    0.80376,
+    0.13786
+   ],
+   "along": [
+    -0.37076,
+    -0.86086,
+    0.3485
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.92095,
+     0.29232,
+     -0.25769
+    ],
+    "abduction": [
+     0.11997,
+     -0.41649,
+     -0.90119
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "index-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.6286,
+     1.0684
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 8.8
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right second metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "right-index-finger-2",
+   "name": "right index finger, middle joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 6,
+   "point": [
+    -0.29886,
+    0.76849,
+    0.15372
+   ],
+   "along": [
+    -0.27718,
+    -0.69835,
+    0.6599
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.94418,
+     0.07072,
+     -0.32175
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "index-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     1.0461,
+     1.1231
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 14.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right index finger, towards the bone below"
+  },
+  {
+   "id": "right-index-finger-3",
+   "name": "right index finger, end joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 7,
+   "point": [
+    -0.30578,
+    0.75213,
+    0.17043
+   ],
+   "along": [
+    -0.11569,
+    -0.53651,
+    0.83593
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.97292,
+     -0.10834,
+     -0.20418
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "index-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.3984,
+     0.8477
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 5.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right index finger, towards the bone below"
+  },
+  {
+   "id": "right-middle-finger-1",
+   "name": "right middle finger, knuckle",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.2653,
+    0.80499,
+    0.13607
+   ],
+   "along": [
+    -0.16457,
+    -0.83389,
+    0.52683
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.97541,
+     0.05819,
+     -0.21259
+    ],
+    "abduction": [
+     0.14662,
+     -0.54886,
+     -0.82296
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "middle-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     1.0204,
+     0.9962
+    ],
+    "abduction": [
+     0,
+     0
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 14.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right third metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "right-middle-finger-2",
+   "name": "right middle finger, middle joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 6,
+   "point": [
+    -0.27204,
+    0.76673,
+    0.16079
+   ],
+   "along": [
+    -0.10332,
+    -0.81694,
+    0.56739
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.98295,
+     -0.00337,
+     -0.18385
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "middle-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.063,
+     1.3042
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 0.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right middle finger, towards the bone below"
+  },
+  {
+   "id": "right-middle-finger-3",
+   "name": "right middle finger, end joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 7,
+   "point": [
+    -0.27527,
+    0.74364,
+    0.17863
+   ],
+   "along": [
+    -0.1254,
+    -0.54805,
+    0.82699
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.97193,
+     -0.09938,
+     -0.21323
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "middle-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     1.1345,
+     0.7121
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 15.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right middle finger, towards the bone below"
+  },
+  {
+   "id": "right-ring-finger-1",
+   "name": "right ring finger, knuckle",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.24728,
+    0.80891,
+    0.13444
+   ],
+   "along": [
+    -0.02683,
+    -0.81739,
+    0.57546
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.98813,
+     -0.06541,
+     -0.13899
+    ],
+    "abduction": [
+     -0.15125,
+     0.57236,
+     0.80593
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "ring-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     1.4261,
+     0.9215
+    ],
+    "abduction": [
+     0.75,
+     0.75
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 20
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right fourth metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "right-ring-finger-2",
+   "name": "right ring finger, middle joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 6,
+   "point": [
+    -0.24888,
+    0.77156,
+    0.15868
+   ],
+   "along": [
+    -0.00611,
+    -0.74072,
+    0.67178
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.98564,
+     -0.10891,
+     -0.12906
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "ring-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.8467,
+     1.1598
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 11.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right ring finger, towards the bone below"
+  },
+  {
+   "id": "right-ring-finger-3",
+   "name": "right ring finger, end joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 7,
+   "point": [
+    -0.24977,
+    0.75076,
+    0.17832
+   ],
+   "along": [
+    -0.00015,
+    -0.393,
+    0.91954
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.97773,
+     -0.1929,
+     -0.0826
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "ring-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     1.4194,
+     0.6596
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 19.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right ring finger, towards the bone below"
+  },
+  {
+   "id": "right-little-finger-1",
+   "name": "right little finger, knuckle",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.23113,
+    0.81548,
+    0.13946
+   ],
+   "along": [
+    0.17219,
+    -0.85677,
+    0.48611
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.97635,
+     -0.21392,
+     -0.03117
+    ],
+    "abduction": [
+     -0.13069,
+     0.46924,
+     0.87334
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.802,
+     1.0365
+    ],
+    "abduction": [
+     1.5,
+     1.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 11.2
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right fifth metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "right-little-finger-2",
+   "name": "right little finger, middle joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 6,
+   "point": [
+    -0.2259,
+    0.78403,
+    0.15652
+   ],
+   "along": [
+    0.17738,
+    -0.74978,
+    0.63748
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.97105,
+     -0.23864,
+     -0.01049
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.8947,
+     1.151
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 12.5
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right little finger, towards the bone below"
+  },
+  {
+   "id": "right-little-finger-3",
+   "name": "right little finger, end joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 7,
+   "point": [
+    -0.22166,
+    0.76819,
+    0.16977
+   ],
+   "along": [
+    -0.12812,
+    -0.76988,
+    0.6252
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     -0.9781,
+     -0.00618,
+     -0.20805
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-finger",
+   "band": 0.008,
+   "of": "right-fingers",
+   "gear": {
+    "flexion": [
+     0.2276,
+     0.8791
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 3.2
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right little finger, towards the bone below"
+  },
+  {
+   "id": "right-fingers",
+   "name": "right fingers",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.2653,
+    0.80499,
+    0.13607
+   ],
+   "along": [
+    -0.16457,
+    -0.83389,
+    0.52683
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     -0.97541,
+     0.05819,
+     -0.21259
+    ],
+    "abduction": [
+     0.14662,
+     -0.54886,
+     -0.82296
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "right-index-finger-1",
+    "right-index-finger-2",
+    "right-index-finger-3",
+    "right-middle-finger-1",
+    "right-middle-finger-2",
+    "right-middle-finger-3",
+    "right-ring-finger-1",
+    "right-ring-finger-2",
+    "right-ring-finger-3",
+    "right-little-finger-1",
+    "right-little-finger-2",
+    "right-little-finger-3"
+   ],
+   "bySlider": [
+    "abduction"
+   ],
+   "bentAtRest": {
+    "flexion": 14
+   },
+   "ends": [
+    90,
+    100,
+    70
+   ],
+   "measured": "twelve pins, three in each of the four fingers: each in the head of the bone above it, the last fifth of that bone; the axes of bending lie across the palm, along the line through the heads of the fifth and the second metacarpal bone, the axes of spreading stand on the palm; shown at the knuckle of the middle finger"
+  },
+  {
+   "id": "right-thumb-1",
+   "name": "right thumb, joint at the wrist",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.27708,
+    0.86945,
+    0.12943
+   ],
+   "along": [
+    -0.63419,
+    -0.63301,
+    0.44396
+   ],
+   "zone": 0.01,
+   "axes": {
+    "flexion": [
+     0.09983,
+     0.50236,
+     0.85888
+    ],
+    "abduction": [
+     -0.76671,
+     0.58901,
+     -0.2554
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "thumb",
+   "band": 0.02,
+   "of": "right-thumb",
+   "gear": {
+    "flexion": [
+     1,
+     0.4
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 0
+   },
+   "measured": "the middle between the facing ends of the right trapezium and the bone below it"
+  },
+  {
+   "id": "right-thumb-2",
+   "name": "right thumb, knuckle",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 6,
+   "point": [
+    -0.30194,
+    0.844,
+    0.1468
+   ],
+   "along": [
+    -0.41704,
+    -0.81404,
+    0.40426
+   ],
+   "zone": 0.007,
+   "axes": {
+    "flexion": [
+     -0.01599,
+     0.45128,
+     0.89224
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "thumb",
+   "band": 0.02,
+   "of": "right-thumb",
+   "gear": {
+    "flexion": [
+     0.5,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 13.4
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right first metacarpal bone, towards the bone below"
+  },
+  {
+   "id": "right-thumb-3",
+   "name": "right thumb, end joint",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 7,
+   "point": [
+    -0.31476,
+    0.81828,
+    0.1598
+   ],
+   "along": [
+    -0.18149,
+    -0.81462,
+    0.55087
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     -0.0405,
+     0.56589,
+     0.82349
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "thumb",
+   "band": 0.02,
+   "of": "right-thumb",
+   "gear": {
+    "flexion": [
+     0.5,
+     1.4
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 13.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right thumb, towards the bone below"
+  },
+  {
+   "id": "right-thumb",
+   "name": "right thumb",
+   "side": "right",
+   "chain": "right-arm",
+   "order": 5,
+   "point": [
+    -0.27708,
+    0.86945,
+    0.12943
+   ],
+   "along": [
+    -0.63419,
+    -0.63301,
+    0.44396
+   ],
+   "zone": 0.01,
+   "axes": {
+    "flexion": [
+     0.09983,
+     0.50236,
+     0.85888
+    ],
+    "abduction": [
+     -0.76671,
+     0.58901,
+     -0.2554
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "right-thumb-1",
+    "right-thumb-2",
+    "right-thumb-3"
+   ],
+   "measured": "three pins: one between the trapezium and the first metacarpal bone, one in the head of that bone and one in the head of the first phalanx; the axes of bending stand on the palm, so that the thumb bends across it, the axis of lifting lies in the palm; shown at the joint at the wrist"
+  },
+  {
+   "id": "right-second-toe-1",
+   "name": "right second toe, joint at the ball of the foot",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.11453,
+    0.01881,
+    0.17982
+   ],
+   "along": [
+    -0.40204,
+    -0.11022,
+    0.90896
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.90318,
+     0.11536,
+     0.41347
+    ],
+    "abduction": [
+     -0.15043,
+     0.98719,
+     0.05317
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "second-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     0,
+     0
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -25.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right second metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "right-second-toe-2",
+   "name": "right second toe, middle joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 5,
+   "point": [
+    -0.12791,
+    0.01428,
+    0.20839
+   ],
+   "along": [
+    -0.54037,
+    -0.09817,
+    0.83568
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.83082,
+     0.09497,
+     0.54838
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "second-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -6.6
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right second toe, towards the bone below"
+  },
+  {
+   "id": "right-second-toe-3",
+   "name": "right second toe, end joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 6,
+   "point": [
+    -0.13566,
+    0.01238,
+    0.22161
+   ],
+   "along": [
+    -0.44238,
+    -0.23998,
+    0.86412
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.86838,
+     0.12612,
+     0.47959
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "second-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 3.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right second toe, towards the bone below"
+  },
+  {
+   "id": "right-third-toe-1",
+   "name": "right third toe, joint at the ball of the foot",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.12722,
+    0.01827,
+    0.17303
+   ],
+   "along": [
+    -0.50198,
+    -0.19843,
+    0.84181
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.84258,
+     0.10742,
+     0.52776
+    ],
+    "abduction": [
+     0.19515,
+     -0.97421,
+     -0.11327
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "third-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     0.5,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -15.8
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right third metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "right-third-toe-2",
+   "name": "right third toe, middle joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 5,
+   "point": [
+    -0.14188,
+    0.01316,
+    0.19911
+   ],
+   "along": [
+    -0.39953,
+    -0.0713,
+    0.91394
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.90789,
+     0.10723,
+     0.40525
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "third-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right third toe, towards the bone below"
+  },
+  {
+   "id": "right-third-toe-3",
+   "name": "right third toe, end joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 6,
+   "point": [
+    -0.14745,
+    0.01189,
+    0.21382
+   ],
+   "along": [
+    -0.65557,
+    -0.22144,
+    0.72194
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.72853,
+     0.06605,
+     0.68182
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "third-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 5.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right third toe, towards the bone below"
+  },
+  {
+   "id": "right-fourth-toe-1",
+   "name": "right fourth toe, joint at the ball of the foot",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.13551,
+    0.01746,
+    0.16361
+   ],
+   "along": [
+    -0.6104,
+    -0.19261,
+    0.76832
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.77034,
+     0.08141,
+     0.63241
+    ],
+    "abduction": [
+     0.18435,
+     -0.97789,
+     -0.09868
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "fourth-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     0.75,
+     0.75
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -10.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right fourth metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "right-fourth-toe-2",
+   "name": "right fourth toe, middle joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 5,
+   "point": [
+    -0.15199,
+    0.0123,
+    0.18562
+   ],
+   "along": [
+    -0.44775,
+    -0.06723,
+    0.89163
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.88594,
+     0.10158,
+     0.45255
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "fourth-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -5.4
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right fourth toe, towards the bone below"
+  },
+  {
+   "id": "right-fourth-toe-3",
+   "name": "right fourth toe, end joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 6,
+   "point": [
+    -0.15779,
+    0.01201,
+    0.19647
+   ],
+   "along": [
+    -0.45712,
+    -0.30801,
+    0.83437
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.84996,
+     0.12498,
+     0.5118
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "fourth-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 19.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right fourth toe, towards the bone below"
+  },
+  {
+   "id": "right-little-toe-1",
+   "name": "right little toe, joint at the ball of the foot",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.14403,
+    0.01455,
+    0.14809
+   ],
+   "along": [
+    -0.57748,
+    -0.1588,
+    0.80081
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.79922,
+     0.09022,
+     0.59423
+    ],
+    "abduction": [
+     0.16661,
+     -0.98318,
+     -0.07482
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -5.9
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right fifth metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "right-little-toe-2",
+   "name": "right little toe, middle joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 5,
+   "point": [
+    -0.16004,
+    0.0109,
+    0.17172
+   ],
+   "along": [
+    -0.49749,
+    -0.05851,
+    0.86549
+   ],
+   "zone": 0.004,
+   "axes": {
+    "flexion": [
+     0.86017,
+     0.0959,
+     0.50091
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -0.7
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right little toe, towards the bone below"
+  },
+  {
+   "id": "right-little-toe-3",
+   "name": "right little toe, end joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 6,
+   "point": [
+    -0.16388,
+    0.01032,
+    0.17702
+   ],
+   "along": [
+    -0.37733,
+    -0.01116,
+    0.92601
+   ],
+   "zone": 0.003,
+   "axes": {
+    "flexion": [
+     0.92158,
+     0.09393,
+     0.37665
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "little-toe",
+   "band": 0.008,
+   "of": "right-toes",
+   "gear": {
+    "flexion": [
+     0,
+     0.5
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -4.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the middle phalanx of right little toe, towards the bone below"
+  },
+  {
+   "id": "right-toes",
+   "name": "right toes",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.11453,
+    0.01881,
+    0.17982
+   ],
+   "along": [
+    -0.40204,
+    -0.11022,
+    0.90896
+   ],
+   "zone": 0.006,
+   "axes": {
+    "flexion": [
+     0.90318,
+     0.11536,
+     0.41347
+    ],
+    "abduction": [
+     -0.15043,
+     0.98719,
+     0.05317
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "right-second-toe-1",
+    "right-second-toe-2",
+    "right-second-toe-3",
+    "right-third-toe-1",
+    "right-third-toe-2",
+    "right-third-toe-3",
+    "right-fourth-toe-1",
+    "right-fourth-toe-2",
+    "right-fourth-toe-3",
+    "right-little-toe-1",
+    "right-little-toe-2",
+    "right-little-toe-3"
+   ],
+   "bySlider": [
+    "abduction"
+   ],
+   "measured": "twelve pins, three in each of the four small toes: each in the head of the bone above it, the last fifth of that bone; the axes of bending lie across the foot, along the line through the heads of the fifth and the first metatarsal bone, the axes of spreading stand on the sole; shown at the second toe"
+  },
+  {
+   "id": "right-big-toe-1",
+   "name": "right big toe, joint at the ball of the foot",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.09527,
+    0.01963,
+    0.18527
+   ],
+   "along": [
+    -0.41304,
+    -0.1717,
+    0.89438
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     0.89143,
+     0.12483,
+     0.43564
+    ],
+    "abduction": [
+     -0.18644,
+     0.97721,
+     0.10149
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "big-toe",
+   "band": 0.008,
+   "of": "right-big-toe",
+   "gear": {
+    "flexion": [
+     1,
+     1
+    ],
+    "abduction": [
+     1,
+     1
+    ]
+   },
+   "bentAtRest": {
+    "flexion": -18.3
+   },
+   "measured": "the middle of the last fifth of the bone above it, the right first metatarsal bone, towards the bone below"
+  },
+  {
+   "id": "right-big-toe-2",
+   "name": "right big toe, end joint",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 5,
+   "point": [
+    -0.10986,
+    0.01444,
+    0.21318
+   ],
+   "along": [
+    -0.40475,
+    -0.18553,
+    0.89541
+   ],
+   "zone": 0.005,
+   "axes": {
+    "flexion": [
+     0.89332,
+     0.12897,
+     0.43052
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "ray": "big-toe",
+   "band": 0.008,
+   "of": "right-big-toe",
+   "gear": {
+    "flexion": [
+     0,
+     0.9
+    ]
+   },
+   "bentAtRest": {
+    "flexion": 3.1
+   },
+   "measured": "the middle of the last fifth of the bone above it, the proximal phalanx of right big toe, towards the bone below"
+  },
+  {
+   "id": "right-big-toe",
+   "name": "right big toe",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.09527,
+    0.01963,
+    0.18527
+   ],
+   "along": [
+    -0.41304,
+    -0.1717,
+    0.89438
+   ],
+   "zone": 0.008,
+   "axes": {
+    "flexion": [
+     0.89143,
+     0.12483,
+     0.43564
+    ],
+    "abduction": [
+     -0.18644,
+     0.97721,
+     0.10149
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "leads": [
+    "right-big-toe-1",
+    "right-big-toe-2"
+   ],
+   "measured": "two pins: one in the head of the first metatarsal bone, the last fifth of that bone, and one in the head of the first phalanx; the axes of bending lie across the foot, the axis of the sideways movement stands on the sole"
   },
   {
    "id": "jaw",
@@ -5148,7 +8014,8 @@
     0.2347
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "big-toe"
   },
   {
    "a": [
@@ -5162,7 +8029,8 @@
     0.2063
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -5176,7 +8044,8 @@
     0.1863
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -5190,7 +8059,8 @@
     0.1696
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -5204,7 +8074,8 @@
     0.1863
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -5218,7 +8089,8 @@
     0.1951
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -5232,7 +8104,8 @@
     0.194
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -5246,7 +8119,8 @@
     0.2338
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -5260,7 +8134,8 @@
     0.2232
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -5274,7 +8149,8 @@
     0.1717
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -5288,7 +8164,8 @@
     0.2134
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "big-toe"
   },
   {
    "a": [
@@ -5302,7 +8179,8 @@
     0.1965
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -5316,7 +8194,8 @@
     0.1712
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -5330,7 +8209,8 @@
     0.1814
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -5344,7 +8224,8 @@
     0.1765
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -5358,7 +8239,8 @@
     0.1799
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -5372,7 +8254,8 @@
     0.1796
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -5386,7 +8269,8 @@
     0.2212
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -5400,7 +8284,8 @@
     0.2127
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -5414,7 +8299,8 @@
     0.161
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -8957,7 +11843,8 @@
     0.1237
    ],
    "chain": "left-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -8971,7 +11858,8 @@
     0.1535
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -9545,7 +12433,8 @@
     0.1498
    ],
    "chain": "left-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -9559,7 +12448,8 @@
     0.1891
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "big-toe"
   },
   {
    "a": [
@@ -10133,7 +13023,8 @@
     0.1192
    ],
    "chain": "left-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -10147,7 +13038,8 @@
     0.167
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -14859,7 +17751,8 @@
     0.1379
    ],
    "chain": "left-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -14873,7 +17766,8 @@
     0.1865
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -17421,7 +20315,8 @@
     0.1168
    ],
    "chain": "left-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -17435,7 +20330,8 @@
     0.1791
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -18023,7 +20919,8 @@
     0.1339
    ],
    "chain": "left-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -19059,7 +21956,8 @@
     0.1981
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -19073,7 +21971,8 @@
     0.1719
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -19087,7 +21986,8 @@
     0.1579
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -19101,7 +22001,8 @@
     0.1749
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -19115,7 +22016,8 @@
     0.1801
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -19129,7 +22031,8 @@
     0.1593
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -19143,7 +22046,8 @@
     0.2234
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -19157,7 +22061,8 @@
     0.2148
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -19171,7 +22076,8 @@
     0.1861
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -19185,7 +22091,8 @@
     0.1538
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -19199,7 +22106,8 @@
     0.1709
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -19213,7 +22121,8 @@
     0.1741
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -19227,7 +22136,8 @@
     0.161
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -19241,7 +22151,8 @@
     0.1595
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -19255,7 +22166,8 @@
     0.2086
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -19269,7 +22181,8 @@
     0.1994
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -20095,7 +23008,8 @@
     0.2169
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "big-toe"
   },
   {
    "a": [
@@ -20109,7 +23023,8 @@
     0.1872
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -20123,7 +23038,8 @@
     0.1548
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -20137,7 +23053,8 @@
     0.1415
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -20151,7 +23068,8 @@
     0.1732
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -20165,7 +23083,8 @@
     0.1387
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -20179,7 +23098,8 @@
     0.1393
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -20193,7 +23113,8 @@
     0.2102
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -20207,7 +23128,8 @@
     0.2013
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -20221,7 +23143,8 @@
     0.1612
    ],
    "chain": "left-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -20235,7 +23158,8 @@
     0.1878
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "big-toe"
   },
   {
    "a": [
@@ -20249,7 +23173,8 @@
     0.1663
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -20263,7 +23188,8 @@
     0.1381
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -20277,7 +23203,8 @@
     0.1424
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -20291,7 +23218,8 @@
     0.1514
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -20305,7 +23233,8 @@
     0.1386
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -20319,7 +23248,8 @@
     0.1401
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -20333,7 +23263,8 @@
     0.1854
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -20347,7 +23278,8 @@
     0.1759
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -20361,7 +23293,8 @@
     0.1482
    ],
    "chain": "right-arm",
-   "reach": 0.02
+   "reach": 0.02,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -21832,7 +24765,8 @@
     0.1242
    ],
    "chain": "right-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "little-finger"
   },
   {
    "a": [
@@ -21846,7 +24780,8 @@
     0.0939
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "little-toe"
   },
   {
    "a": [
@@ -22420,7 +25355,8 @@
     0.129
    ],
    "chain": "right-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "thumb"
   },
   {
    "a": [
@@ -22434,7 +25370,8 @@
     0.1348
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "big-toe"
   },
   {
    "a": [
@@ -23008,7 +25945,8 @@
     0.1198
    ],
    "chain": "right-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "ring-finger"
   },
   {
    "a": [
@@ -23022,7 +25960,8 @@
     0.1106
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "fourth-toe"
   },
   {
    "a": [
@@ -27734,7 +30673,8 @@
     0.1236
    ],
    "chain": "right-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "index-finger"
   },
   {
    "a": [
@@ -27748,7 +30688,8 @@
     0.1227
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "second-toe"
   },
   {
    "a": [
@@ -30296,7 +33237,8 @@
     0.1172
    ],
    "chain": "right-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "middle-finger"
   },
   {
    "a": [
@@ -30310,7 +33252,8 @@
     0.1205
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "ray": "third-toe"
   },
   {
    "a": [
@@ -30898,7 +33841,8 @@
     0.1324
    ],
    "chain": "right-arm",
-   "reach": 0.03
+   "reach": 0.03,
+   "ray": "thumb"
   },
   {
    "a": [

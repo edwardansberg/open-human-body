@@ -4,8 +4,10 @@
 // reference; docs/dev/add-a-movement.md says how to add one.
 import type { PartInfo } from '../model/types';
 import ankle from './movements/ankle.json';
+import bigToe from './movements/big-toe.json';
 import clavicle from './movements/clavicle.json';
 import elbow from './movements/elbow.json';
+import fingers from './movements/fingers.json';
 import forearm from './movements/forearm.json';
 import hip from './movements/hip.json';
 import jaw from './movements/jaw.json';
@@ -13,6 +15,8 @@ import knee from './movements/knee.json';
 import neck from './movements/neck.json';
 import scapula from './movements/scapula.json';
 import shoulder from './movements/shoulder.json';
+import thumb from './movements/thumb.json';
+import toes from './movements/toes.json';
 import trunk from './movements/trunk.json';
 import wrist from './movements/wrist.json';
 
@@ -75,12 +79,12 @@ export interface JointMovements {
 }
 
 /** In the order of the panel: the arm from the trunk outwards, beginning with the collarbone and the shoulder blade on which it hangs; the leg likewise; then what has no side: the trunk, the neck with the head, the jaw. */
-export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, hip, knee, ankle, trunk, neck, jaw] as JointMovements[];
+export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, fingers, thumb, hip, knee, ankle, toes, bigToe, trunk, neck, jaw] as JointMovements[];
 
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
   planned: [] as string[],
-  later: ['fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
+  later: ['single fingers and toes', 'setting the thumb against the fingers', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
 };
 
 /**

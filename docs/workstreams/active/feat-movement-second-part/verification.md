@@ -158,3 +158,53 @@ Basis: typecheck, 188 tests, build, smoke on the development machine; the host's
 Scope: 2026-12-03.
 Result: Passed on the development machine. On the host, Linux, Windows and macOS passed at `e9b7818`, which holds the sign and the right side; the run on `890774e` had its macOS job cancelled and was not a failure of a test.
 Limitations: the commit with the fixes of the review is Pending on the host until its run has been read.
+
+## Slice 4: fingers and toes
+
+Check: fingers, thumb, toes and big toe turn the way their sliders say, on both sides.
+Basis: `tests/digits.test.ts`, 11 tests on the real bones of `public/data`: the four groups and their 58 pins; their place after wrist and ankle; all joints of the four fingers straight at one slider value and at their ends at another; fingertips towards the palm and back; the angle between neighbouring bones against the sum of the gears; spreading away from the middle finger and from the second toe; the thumb across the palm and off it; toes down and up; fingers going with the wrist and toes with the ankle; a grab on a finger, a toe or the tendon of a long bender going to the joint that leads.
+Scope: 2026-12-03, the working tree of slice 4, development machine.
+Result: Passed.
+Limitations: the tests hold directions and angles of bones. They do not say that a pose looks like a hand.
+
+Check: the muscles that run to fingers and toes are not torn.
+Basis: `tests/digits.test.ts`, the last test: the longest edge of every muscle of the left side against its rest length, and the edge that a thousandth of the edges exceed, at the limits.
+Scope: 2026-12-03, the working tree of slice 4, with the widths of blending as committed (8 mm, 20 mm at the thumb).
+Result: Passed, with these figures as the test's bounds: a fist 2.38 and 1.81 (extensor digitorum); fingers spread and thumb lifted 2.77 and 1.80 (transverse head of adductor pollicis); toes curled 2.08 and 1.69 (extensor digitorum longus); toes lifted and spread 2.39 and 1.91 (lateral head of flexor hallucis brevis).
+Limitations: the left side only.
+
+Check: the skin of hand and foot.
+Basis: agent browser, a script in the page: every edge of the skin's triangles in a box around the hand or the foot, its length in the pose against its length at rest.
+Scope: 2026-12-03, the working tree of slice 4 as committed, development machine.
+Result: longest edge and the edge that a thousandth exceed. Left hand: a fist 3.2 and 2.5; stretched 3.0 and 1.9; spread with the thumb lifted 3.9 and 2.7; fingers together with the thumb drawn in 1.8 and 1.3. Left foot: toes curled 2.5 and 2.2; lifted 2.6 and 2.3; spread 2.8 and 2.4. Right hand: a fist 3.4 and 2.6; spread 4.0 and 2.5. With a width of 4 mm the web of the thumb was drawn out 9.5 times, with 2 mm up to 8.6; with 12 mm (30 at the thumb) the hand's worst was 3.6. The widths are a choice by eye between a drawn-out web and fingers that pull their neighbours.
+Limitations: no test holds these figures. The right foot was not measured.
+
+Check: the look.
+Basis: agent browser at 1280 by 800: the left hand as a fist, stretched, spread with the thumb lifted, with bones and muscles and with the skin alone; the left foot with toes curled, lifted and spread, with bones and with the skin; the right hand as a fist, spread, and its thumb bent, stretched and drawn in, with bones; the marks and the list for "Left fingers"; a drag on a fingertip.
+Scope: 2026-12-03, the working tree of slice 4, development machine.
+Result: Passed for what was looked at. The fingers come straight together at the slider's end; a fist closes; a drag on a fingertip bends the fingers and chooses "Left fingers"; no tear was seen in the skin. The limits set by eye were left as first written after this look.
+Limitations: the right foot, the left thumb's stretching and the big toe's sideways movement with the skin were not looked at. No picture was taken at 375 pixels; that is slice 5. The lifted toes at their limit look crumpled under the ball of the foot.
+
+Check: time.
+Basis: agent browser, `setJointAngle` timed in the page.
+Scope: 2026-12-03, development machine, skeleton, muscles and skin shown.
+Result: first move of the toes 0.29 s and a step 15 ms; first move of the fingers 0.29 s and a step 21 ms.
+Limitations: one run; other layers not timed.
+
+Check: rows against Gray and against today.
+Basis: Gray 1918 read on the Internet Archive by the agent, page by page as listed in `docs/dev/gray-passages.md`; StatPearls read by the agent through Europe PMC ("Foot Muscles", "Hand Intrinsic Muscles", "Hand Adductor Pollicis", "Hand Extensor Pollicis Longus Muscle", "Back, Muscles"); 38 CFR 4.71a on the digits of the hand read by the agent at govinfo.gov; OpenStax sections 11.5 and 11.6 read by two sub-agents, whose reports the agent used.
+Scope: 2026-12-03; 52 rows in four tables.
+Result: every row names its page. Six rows differ from today and are marked; the test "lists the rows where the textbook of 1918 and textbooks of today differ" names all thirty of the app.
+Limitations: the OpenStax reading is the sub-agents' report and not the agent's own check; of section 11.6 and of the forearm's muscles only descriptions of pictures could be read. One sub-agent reported that the page's footer names the licence CC BY-NC-SA 4.0 and asks that the content not be used to train language models, where the repository's documents say CC BY 4.0; this was not verified, and nothing of OpenStax is stored. Not compared with any text of today: the ligament rows of the finger joints; the share of the extensor digitorum brevis. Seen and not followed: OpenStax has the plantar interossei abduct. Nobody with anatomical training has read the tables.
+
+Check: the owner session's two rows.
+Basis: Gray pp. 292, 396 and 402; the model's list of parts; StatPearls "Anatomy, Back, Muscles".
+Scope: 2026-12-03.
+Result: both left out by the rule, with their reason in the tables. The longus colli is in the model on the left side only. The rotators of the chest are one part without a side, so one side cannot be marked; Gray has them assist the multifidus, as the sample said.
+Limitations: none known.
+
+Check: `npm run check` and `npm run smoke`.
+Basis: typecheck, 199 tests, build; the built site served and read by the smoke script.
+Scope: 2026-12-03, development machine, the working tree of slice 4.
+Result: Passed.
+Limitations: Linux and macOS Pending: this branch has no pull request yet.

@@ -14,6 +14,12 @@
 // a vertebra whole, everything else by its height, and what belongs to an
 // arm or to the head by the level at which that hangs on the column.
 //
+// Fingers and toes have a pin at every joint, in the row of joints of their
+// arm or leg. A pin belongs to one finger: it turns the points whose nearest
+// bone is that finger's. The joints that the panel shows, "fingers" or
+// "big toe", turn no point themselves: each leads its pins, and a pin takes
+// a fixed part of the angle, its gear.
+//
 // This is a rule for drawing, the same for every tissue. It is no
 // simulation: nothing bulges, nothing slides, and a joint is a pin.
 import type { Vec3 } from './types';
@@ -77,6 +83,20 @@ export interface Joint {
    * the angle. The shares of an axis add up to one.
    */
   pins?: { first: number; shares: Record<string, number[]> };
+  /** Set for a pin of a finger or toe: the finger it belongs to. It turns only what lies nearest to the bones of that finger. */
+  ray?: string;
+  /** For such a pin: over how many metres a soft part passes from this finger to the next. Set by eye. */
+  band?: number;
+  /** Set for such a pin: the id of the joint that leads it. The pin has no angle of its own. */
+  of?: string;
+  /** Set for such a pin, for each axis: the part of the leading joint's angle that the pin takes, backwards and forwards. */
+  gear?: Record<string, [number, number]>;
+  /** Set for a joint that turns nothing itself and leads pins: the fingers, the thumb, the toes, the big toe. The ids of its pins. */
+  leads?: string[];
+  /** Axes of the joint that have no handle in the view and are moved with their slider: four fingers spread four ways. */
+  bySlider?: string[];
+  /** For a joint that leads pins: the angles from a straight finger at which the bending of each joint of a finger ends. */
+  ends?: number[];
   measured: string;
 }
 
@@ -108,6 +128,8 @@ export interface BoneLine {
   reach: number;
   /** For a bone between trunk and limb, its level: -1 the collarbone, 0 the shoulder blade. A limb's own bones have none and count as 1. */
   after?: number;
+  /** For a bone of a finger or toe, with the bone of the hand or foot that it stands on: which one. */
+  ray?: string;
 }
 
 export interface JointsFile {
@@ -129,6 +151,17 @@ export interface JointsFile {
  * along the pointer's way.
  */
 export const NO_HANDLE = /rotation|pronation/;
+
+/** Does a movement of a joint follow the pointer in the view? */
+export function hasHandle(joint: Joint, axis: string): boolean {
+  return !NO_HANDLE.test(axis) && !joint.bySlider?.includes(axis);
+}
+
+/** The angle that a pin of a finger or toe takes when the joint that leads it stands at `angle`. */
+export function geared(pin: Joint, axis: string, angle: number): number {
+  const gear = pin.gear?.[axis];
+  return gear ? angle * (angle < 0 ? gear[0] : gear[1]) : 0;
+}
 
 /** Angles in radians: joint id, then axis id. */
 export type Pose = Record<string, Record<string, number>>;
@@ -176,12 +209,21 @@ export function turnInPlace(out: Float32Array, offset: number, origin: Vec3, axi
  * the shoulder blade or the collarbone. Returns one number if all points agree.
  */
 export function membership(points: Float32Array, bones: readonly BoneLine[], chain: string, beyond: number, band = 0.015, from = 1): Shares {
-  const out = new Float32Array(points.length / 3);
-  // The limb's own bones are few and are asked first. Of the others only the nearest counts, and only if it is not
-  // farther than the limb's by the band: as soon as one bone is nearer than the limb's by the whole band, the point
-  // is not the limb's, whatever the rest would say. So most points of a large part are settled by a few bones.
   const own = bones.filter((bone) => bone.chain === chain && (bone.after ?? 1) >= from);
   const others = bones.filter((bone) => !(bone.chain === chain && (bone.after ?? 1) >= from));
+  return nearer(points, own, others, beyond, band);
+}
+
+/**
+ * How much each point lies nearer to some bones than to others: 1 where one
+ * of `own` is the nearest bone, 0 where one of `others` is nearer, a smooth
+ * step `band` metres wide in between. Returns one number if all points agree.
+ */
+export function nearer(points: Float32Array, own: readonly BoneLine[], others: readonly BoneLine[], beyond: number, band: number): Shares {
+  const out = new Float32Array(points.length / 3);
+  // The own bones are few and are asked first. Of the others only the nearest counts, and only if it is not
+  // farther than the own by the band: as soon as one bone is nearer than the own by the whole band, the point
+  // is not theirs, whatever the rest would say. So most points of a large part are settled by a few bones.
   let allIn = true;
   let allOut = true;
   // The bone that settled the last point is asked first: the next point of a mesh lies close by.

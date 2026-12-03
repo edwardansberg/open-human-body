@@ -41,6 +41,17 @@
 //   account of where the column moves freely. A vertebra goes whole with
 //   the pin it stands on; everything else follows by its height.
 //
+// - Fingers and toes: every joint of every finger and toe is a pin of its
+//   own, in the row of joints of its arm or leg. A pin stands in the head
+//   of the bone above it, the last fifth of that bone, and belongs to its
+//   finger alone: it turns the points that lie nearest to that finger's
+//   bones. Its axis of bending lies across the hand or the foot, along the
+//   line through the heads of the outer metacarpal or metatarsal bones; the
+//   thumb's stands on the palm, so that the thumb bends across it. Nobody
+//   moves these pins one by one: a joint that is shown, "fingers", "thumb",
+//   "toes", "big toe", turns its pins together, each by a fixed part
+//   (`gear`) of the slider's angle.
+//
 // What is not measured: how a real joint moves. A real knee's axis shifts
 // as it bends, a kneecap slides, a jaw glides forward as it opens, and a
 // shoulder blade glides on the ribs. Here every joint is a pin.
@@ -229,6 +240,140 @@ export const SPINE = {
   bends: /rib$|^body of sternum$|^manubrium$|^xiphoid process$|costal cartilage|^intervertebral dis[ck]/,
 };
 
+/**
+ * Fingers and toes. A group is one joint in the panel; it turns the pins of
+ * its `rays`, the fingers or toes it stands for. `bones` of a ray from the
+ * hand or foot outwards, with "*" where the side stands in the name: the
+ * first bone stays, and there is a pin between every two. `pins` names the
+ * pins of a ray in the same order, with the stretch on both sides over which
+ * the flesh bends, set by eye. `order` is the place of the first pin in the
+ * limb; the next ones follow. `band` is the stretch over which skin and
+ * flesh pass from one finger or toe to its neighbour, set by eye: narrow
+ * where they lie side by side, wide around the thumb, which stands apart.
+ *
+ * The frame: `across` runs from the head of the first bone named to the head
+ * of the second, `heel` is a bone at the root of the hand or foot, and the
+ * side that `faces` says is the palm or the sole.
+ *
+ * Bending. With `ends` every joint of a ray has the angle, counted from a
+ * straight finger, at which its bending ends; the gears are then worked out
+ * from how far each joint stands bent in this model, so that at the one end
+ * of the slider every joint is straight and at the other every joint is at
+ * its end. Without it `gear` gives, for each pin of a ray, the part of the
+ * slider's angle it takes backwards and forwards, set by eye, and the rest
+ * position counts as nought.
+ *
+ * Spreading turns the first pin of a ray alone, away from the line of the
+ * ray named in `line`, by `spread` times the slider's angle; the thumb,
+ * which has no neighbour on one side, is lifted off the palm instead.
+ */
+export const DIGITS = [
+  {
+    id: 'fingers',
+    chain: 'arm',
+    order: 5,
+    band: 0.008,
+    across: ['* fifth metacarpal bone', '* second metacarpal bone'],
+    heel: '* capitate',
+    faces: 'forwards',
+    pins: [
+      { name: 'knuckle', zone: 0.008 },
+      { name: 'middle joint', zone: 0.006 },
+      { name: 'end joint', zone: 0.005 },
+    ],
+    rays: [
+      { id: 'index-finger', bones: ['* second metacarpal bone', 'proximal phalanx of * index finger', 'middle phalanx of * index finger', 'distal phalanx of * index finger'], spread: 1 },
+      { id: 'middle-finger', bones: ['* third metacarpal bone', 'proximal phalanx of * middle finger', 'middle phalanx of * middle finger', 'distal phalanx of * middle finger'], spread: 0 },
+      { id: 'ring-finger', bones: ['* fourth metacarpal bone', 'proximal phalanx of * ring finger', 'middle phalanx of * ring finger', 'distal phalanx of * ring finger'], spread: 0.75 },
+      { id: 'little-finger', bones: ['* fifth metacarpal bone', 'proximal phalanx of * little finger', 'middle phalanx of * little finger', 'distal phalanx of * little finger'], spread: 1.5 },
+    ],
+    line: 'middle-finger',
+    // 38 CFR 4.71a, the note on the digits of the hand: knuckle, middle joint, end joint.
+    ends: [90, 100, 70],
+    // Four fingers spread four ways: no place on the screen that a pointer could pull.
+    bySlider: ['abduction'],
+    measured:
+      'twelve pins, three in each of the four fingers: each in the head of the bone above it, the last fifth of that bone; the axes of bending lie across the palm, along the line through the heads of the fifth and the second metacarpal bone, the axes of spreading stand on the palm; shown at the knuckle of the middle finger',
+  },
+  {
+    id: 'thumb',
+    chain: 'arm',
+    order: 5,
+    band: 0.02,
+    across: ['* fifth metacarpal bone', '* second metacarpal bone'],
+    heel: '* capitate',
+    faces: 'forwards',
+    pins: [
+      { name: 'joint at the wrist', zone: 0.01, between: true },
+      { name: 'knuckle', zone: 0.007 },
+      { name: 'end joint', zone: 0.006 },
+    ],
+    rays: [{ id: 'thumb', bones: ['* trapezium', '* first metacarpal bone', 'proximal phalanx of * thumb', 'distal phalanx of * thumb'], spread: 1 }],
+    acrossThePalm: true,
+    // Backwards and forwards, for each pin: set by eye.
+    gear: [
+      [1, 0.4],
+      [0.5, 1],
+      [0.5, 1.4],
+    ],
+    measured:
+      'three pins: one between the trapezium and the first metacarpal bone, one in the head of that bone and one in the head of the first phalanx; the axes of bending stand on the palm, so that the thumb bends across it, the axis of lifting lies in the palm; shown at the joint at the wrist',
+  },
+  {
+    id: 'toes',
+    chain: 'leg',
+    order: 4,
+    band: 0.008,
+    across: ['* fifth metatarsal bone', '* first metatarsal bone'],
+    heel: '* calcaneus',
+    faces: 'down',
+    pins: [
+      { name: 'joint at the ball of the foot', zone: 0.006 },
+      { name: 'middle joint', zone: 0.004 },
+      { name: 'end joint', zone: 0.003 },
+    ],
+    rays: [
+      { id: 'second-toe', bones: ['* second metatarsal bone', 'proximal phalanx of * second toe', 'middle phalanx of * second toe', 'distal phalanx of * second toe'], spread: 0 },
+      { id: 'third-toe', bones: ['* third metatarsal bone', 'proximal phalanx of * third toe', 'middle phalanx of * third toe', 'distal phalanx of * third toe'], spread: 0.5 },
+      { id: 'fourth-toe', bones: ['* fourth metatarsal bone', 'proximal phalanx of * fourth toe', 'middle phalanx of * fourth toe', 'distal phalanx of * fourth toe'], spread: 0.75 },
+      { id: 'little-toe', bones: ['* fifth metatarsal bone', 'proximal phalanx of * little toe', 'middle phalanx of * little toe', 'distal phalanx of * little toe'], spread: 1 },
+    ],
+    line: 'second-toe',
+    gear: [
+      [1, 1],
+      [0, 0.9],
+      [0, 0.5],
+    ],
+    bySlider: ['abduction'],
+    measured:
+      'twelve pins, three in each of the four small toes: each in the head of the bone above it, the last fifth of that bone; the axes of bending lie across the foot, along the line through the heads of the fifth and the first metatarsal bone, the axes of spreading stand on the sole; shown at the second toe',
+  },
+  {
+    id: 'big-toe',
+    label: 'big toe',
+    chain: 'leg',
+    order: 4,
+    band: 0.008,
+    across: ['* fifth metatarsal bone', '* first metatarsal bone'],
+    heel: '* calcaneus',
+    faces: 'down',
+    pins: [
+      { name: 'joint at the ball of the foot', zone: 0.008 },
+      { name: 'end joint', zone: 0.005 },
+    ],
+    rays: [{ id: 'big-toe', bones: ['* first metatarsal bone', 'proximal phalanx of * big toe', 'distal phalanx of * big toe'], spread: 1 }],
+    // Away from the second toe.
+    line: 'second-toe',
+    lineBone: '* second metatarsal bone',
+    gear: [
+      [1, 1],
+      [0, 0.9],
+    ],
+    measured:
+      'two pins: one in the head of the first metatarsal bone, the last fifth of that bone, and one in the head of the first phalanx; the axes of bending lie across the foot, the axis of the sideways movement stands on the sole',
+  },
+];
+
 /** A part with at least this share of its points in a limb is in it whole. */
 const WHOLE_SHARE = 0.97;
 
@@ -388,6 +533,29 @@ function endOf(points, line, which, share) {
   return { points: out, down: normalize(sub(bottom, top)) };
 }
 
+/**
+ * The end of a bone that looks towards a place: the points within a share
+ * of the bone's reach along the line from its middle to that place. It asks
+ * for no longest direction, which a toe's bone, broader than long, has not.
+ */
+function endTowards(points, target, share) {
+  const middle = centroid(points);
+  const direction = normalize(sub(target, middle));
+  let low = Infinity;
+  let high = -Infinity;
+  for (let i = 0; i < points.length; i += 3) {
+    const t = dot([points[i] - middle[0], points[i + 1] - middle[1], points[i + 2] - middle[2]], direction);
+    if (t < low) low = t;
+    if (t > high) high = t;
+  }
+  const out = [];
+  for (let i = 0; i < points.length; i += 3) {
+    const t = dot([points[i] - middle[0], points[i + 1] - middle[1], points[i + 2] - middle[2]], direction);
+    if (t >= high - (high - low) * share) out.push(points[i], points[i + 1], points[i + 2]);
+  }
+  return out;
+}
+
 /** The middles of the two ends of a long bone: of the points within a share of its length from each end. */
 function tipsOf(points, line, share) {
   const ends = [[], []];
@@ -422,6 +590,129 @@ function sphereMiddle(points) {
     }
   }
   return [m[0][4] / m[0][0], m[1][4] / m[1][1], m[2][4] / m[2][2]];
+}
+
+/** The finger or toe that a bone belongs to, by the lists of DIGITS; undefined for every other bone. */
+function rayOf(part) {
+  if (!part.side) return undefined;
+  for (const group of DIGITS) {
+    for (const ray of group.rays) if (ray.bones.some((pattern) => pattern.replace('*', part.side) === part.name)) return ray.id;
+  }
+  return undefined;
+}
+
+/**
+ * Measures the pins of one group of fingers or toes on one side, and the
+ * joint that is shown for them. Returns the pins, then that joint.
+ */
+function digitsOf(group, side, need, sensed) {
+  const cloud = (pattern) => need(pattern.replace('*', side));
+  const heel = centroid(cloud(group.heel));
+  const headOf = (pattern) => centroid(endTowards(cloud(pattern), add(centroid(cloud(pattern)), sub(centroid(cloud(pattern)), heel)), 0.2));
+  // The frame of the hand or the foot: across it, and the side that is the palm or the sole.
+  const [fromHead, toHead] = group.across.map(headOf);
+  const across = normalize(sub(toHead, fromHead));
+  const lengthways = normalize(sub(scale(add(fromHead, toHead), 0.5), heel));
+  let normal = normalize(cross(across, lengthways));
+  if (group.faces === 'forwards' ? normal[2] < 0 : normal[1] > 0) normal = scale(normal, -1);
+  const groupId = `${side}-${group.id}`;
+  const label = group.label ?? group.id;
+  const degrees = (radians) => (radians * 180) / Math.PI;
+  const rays = group.rays.map((ray) => {
+    const clouds = ray.bones.map(cloud);
+    const middles = clouds.map(centroid);
+    const pins = [];
+    for (let i = 0; i + 1 < clouds.length; i++) {
+      const spec = group.pins[i];
+      let point = centroid(endTowards(clouds[i], middles[i + 1], 0.2));
+      // The thumb's first joint has no head to turn in: it lies between the two bones.
+      if (spec.between) point = scale(add(point, centroid(endTowards(clouds[i + 1], middles[i], 0.2))), 0.5);
+      const along = normalize(sub(middles[i + 1], point));
+      const probe = add(point, scale(along, 0.03));
+      const flat = (v) => normalize(sub(v, scale(along, dot(v, along))));
+      // Bending carries the tip towards the palm or the sole; the thumb's tip across the palm, towards the little finger.
+      const flexion = group.acrossThePalm
+        ? sensed(flat(normal), point, probe, (p) => dot(sub(p, probe), across) < 0)
+        : sensed(flat(across), point, probe, (p) => dot(sub(p, probe), normal) > 0);
+      const axes = { flexion: round(flexion) };
+      pins.push({ spec, point, along, axes, flexion, probe });
+    }
+    return { ray, pins, clouds, middles };
+  });
+  // Spreading: away from the line of one finger or toe. The thumb is lifted off the palm.
+  const lineRay = rays.find((r) => r.ray.id === group.line);
+  const linePoint = group.lineBone ? headOf(group.lineBone) : lineRay?.pins[0].point;
+  for (const { pins } of rays) {
+    const first = pins[0];
+    const side1 = linePoint ? Math.sign(dot(sub(first.point, linePoint), across)) || 1 : 1;
+    const axis = normalize(cross(first.flexion, first.along));
+    first.axes.abduction = round(
+      group.acrossThePalm ? sensed(axis, first.point, first.probe, (p) => dot(sub(p, first.probe), normal) > 0) : sensed(axis, first.point, first.probe, (p) => dot(sub(p, first.probe), across) * side1 > 0),
+    );
+  }
+  // How far each joint stands bent: from the line of the bone above to the line of the bone below, around the pin's axis.
+  for (const { pins, middles } of rays) {
+    pins.forEach((pin, i) => {
+      if (pin.spec.between) return (pin.bent = 0);
+      const around = (v) => normalize(sub(v, scale(pin.flexion, dot(v, pin.flexion))));
+      const from = around(sub(pin.point, middles[i]));
+      const to = around(pin.along);
+      pin.bent = degrees(Math.atan2(dot(cross(from, to), pin.flexion), dot(from, to)));
+    });
+  }
+  const shown = (lineRay && !group.lineBone ? lineRay : rays[0]).pins[0];
+  // The joint that is shown counts from the mean of its first pins; under three degrees the app takes the limb as straight.
+  const mean = Math.round(rays.reduce((sum, r) => sum + r.pins[0].bent, 0) / rays.length);
+  const bentGroup = group.ends && Math.abs(mean) >= 3 ? mean : 0;
+  const out = [];
+  for (const { ray, pins } of rays) {
+    pins.forEach((pin, i) => {
+      const gear = {};
+      if (group.ends) gear.flexion = [bentGroup > 0 ? pin.bent / bentGroup : 0, (group.ends[i] - pin.bent) / (group.ends[0] - bentGroup)];
+      else gear.flexion = group.gear[i];
+      if (i === 0) gear.abduction = [ray.spread, ray.spread];
+      for (const axis of Object.keys(gear)) gear[axis] = gear[axis].map((g) => Number(g.toFixed(4)));
+      out.push({
+        id: `${side}-${ray.id}-${i + 1}`,
+        name: `${side} ${ray.id.replace('-', ' ')}, ${pin.spec.name}`,
+        side,
+        chain: `${side}-${group.chain}`,
+        order: group.order + i,
+        point: round(pin.point),
+        along: round(pin.along),
+        zone: pin.spec.zone,
+        axes: pin.axes,
+        carries: [],
+        stays: [],
+        ray: ray.id,
+        band: group.band,
+        of: groupId,
+        gear,
+        bentAtRest: { flexion: Number(pin.bent.toFixed(1)) },
+        measured: pin.spec.between
+          ? `the middle between the facing ends of the ${side} ${ray.bones[i].replace('* ', '')} and the bone below it`
+          : `the middle of the last fifth of the bone above it, the ${ray.bones[i].replace('*', side)}, towards the bone below`,
+      });
+    });
+  }
+  out.push({
+    id: groupId,
+    name: `${side} ${label}`,
+    side,
+    chain: `${side}-${group.chain}`,
+    order: group.order,
+    point: round(shown.point),
+    along: round(shown.along),
+    zone: shown.spec.zone,
+    axes: { ...shown.axes },
+    carries: [],
+    stays: [],
+    leads: out.map((pin) => pin.id),
+    ...(group.bySlider ? { bySlider: group.bySlider } : {}),
+    ...(group.ends ? { bentAtRest: { flexion: mean }, ends: group.ends } : {}),
+    measured: group.measured,
+  });
+  return out;
 }
 
 /**
@@ -629,6 +920,7 @@ export function measureJoints(parts) {
         joints.push(joint);
       }
     }
+    for (const group of DIGITS) joints.push(...digitsOf(group, side, need, sensed));
   }
 
   // The jaw: the line through the two heads of the mandible. A head is the
@@ -791,8 +1083,9 @@ export function measureJoints(parts) {
     const chain = limb && part.side ? `${part.side}-${limb}` : after !== undefined ? `${part.side}-arm` : ofHead(part) ? 'head' : null;
     const line = lineOf(part.positions);
     const reach = reachOf(part.name);
-    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach, after });
-    else for (const p of spreadPoints(part.positions, pointsFor(part.name, line.length))) bones.push({ a: p, b: p, chain, reach, after });
+    const ray = rayOf(part);
+    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach, after, ray });
+    else for (const p of spreadPoints(part.positions, pointsFor(part.name, line.length))) bones.push({ a: p, b: p, chain, reach, after, ray });
   }
   const girdle = joints.filter((joint) => joint.from !== undefined);
   // What a joint of the girdle is told to carry or to leave, by name: "long head of triceps brachii" is the part "long head of left triceps brachii".
@@ -858,6 +1151,13 @@ export function measureJoints(parts) {
     chains,
     column,
     beyond: BEYOND,
-    bones: bones.map((bone) => ({ a: round(bone.a, 4), b: round(bone.b, 4), chain: bone.chain, reach: bone.reach, ...(bone.after === undefined ? {} : { after: bone.after }) })),
+    bones: bones.map((bone) => ({
+      a: round(bone.a, 4),
+      b: round(bone.b, 4),
+      chain: bone.chain,
+      reach: bone.reach,
+      ...(bone.after === undefined ? {} : { after: bone.after }),
+      ...(bone.ray === undefined ? {} : { ray: bone.ray }),
+    })),
   };
 }

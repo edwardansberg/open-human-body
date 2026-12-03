@@ -1,0 +1,211 @@
+{
+  "joint": "toes",
+  "label": "Toes",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Metatarsophalangeal Articulations and Articulations of the Digits, pp. 359-360; Myology, actions, pp. 482, 486 and 495-496",
+    "ranges": "set by eye: the reference gives no figure, and 38 CFR 4.71a has none for the toes"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Curl the toes",
+        "term": "flexion of the four small toes",
+        "limit": 40,
+        "limitSource": "set by eye, counted from where the toes of this model lie; the reference gives no figure. The slider counts the joints at the ball of the foot; the middle joints go nine tenths and the end joints half of it",
+        "roles": [
+          {
+            "name": "flexor digitorum longus",
+            "parts": [
+              "flexor digitorum longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long bender in the calf; its four tendons run under the sole to the last bones of the small toes",
+            "source": "Gray 1918, p. 486: the Flexor digitorum longus and Flexor hallucis longus are the direct flexors of the phalanges"
+          },
+          {
+            "name": "flexor digitorum brevis",
+            "parts": [
+              "flexor digitorum brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the short bender in the middle of the sole; it ends on the middle bones of the small toes",
+            "source": "Gray 1918, p. 496: the flexors are the Flexor digitorum brevis, the Quadratus plantae, the Flexor hallucis brevis, the Flexor digiti quinti brevis, and the Lumbricales; the Flexor digitorum brevis flexes the second phalanges upon the first, and, continuing its action, flexes the first phalanges also"
+          },
+          {
+            "name": "flexor digiti minimi brevis",
+            "parts": [
+              "flexor digiti minimi brevis of foot"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a short muscle under the outer edge of the foot, for the little toe",
+            "source": "Gray 1918, p. 496: the flexors are the Flexor digitorum brevis, the Quadratus plantae, the Flexor hallucis brevis, the Flexor digiti quinti brevis, and the Lumbricales; the Flexor digiti quinti brevis flexes the little toe"
+          },
+          {
+            "name": "lumbricals",
+            "parts": [
+              "first lumbrical of foot",
+              "second lumbrical of foot",
+              "third lumbrical of foot",
+              "fourth lumbrical of foot"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "four small muscles on the tendons of the long bender; they bend the toes at the ball of the foot",
+            "source": "Gray 1918, p. 496: the flexors are the Flexor digitorum brevis, the Quadratus plantae, the Flexor hallucis brevis, the Flexor digiti quinti brevis, and the Lumbricales; the Lumbricales, like the corresponding muscles in the hand, assist in flexing the proximal phalanges"
+          },
+          {
+            "name": "interossei",
+            "parts": [
+              "dorsal interossei muscles of foot",
+              "first plantar interosseous of foot",
+              "second plantar interosseous of foot",
+              "third plantar interosseous of foot"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscles between the long bones of the foot; they help to bend the toes at the ball of the foot",
+            "source": "Gray 1918, p. 496: the Interossei dorsales are abductors from an imaginary line passing through the axis of the second toe; each assists in flexing the first phalanx and extending the second and third phalanges; the Interossei plantares assist in flexing the proximal phalanges"
+          },
+          {
+            "name": "abductor digiti minimi",
+            "parts": [
+              "abductor digiti minimi of foot"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscle along the outer edge of the sole, for the little toe",
+            "source": "Gray 1918, p. 496: the action of the Abductor digiti quinti is twofold, as an abductor of this toe from the fourth, and also as a flexor of its proximal phalanx"
+          }
+        ],
+        "notMarked": [
+          "Gray names the Quadratus plantae among the flexors: it \"assists the Flexor digitorum longus\" (p. 496). This model has no such part, and it is not marked.",
+          "Gray names no ligament that curling tightens."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Lift the toes",
+        "term": "extension of the four small toes at the ball of the foot",
+        "limit": 50,
+        "limitSource": "set by eye, counted from where the toes of this model lie; the reference gives no figure. The joints at the ball of the foot alone turn",
+        "roles": [
+          {
+            "name": "extensor digitorum longus",
+            "parts": [
+              "extensor digitorum longus",
+              "tendon of extensor digitorum longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long muscle on the front of the shin; its four tendons run over the back of the foot to the small toes",
+            "source": "Gray 1918, p. 482: the Extensor digitorum longus and Extensor hallucis longus extend the phalanges of the toes"
+          },
+          {
+            "name": "extensor digitorum brevis",
+            "parts": [
+              "extensor digitorum brevis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the short muscle on the back of the foot; it helps the long one at the second, third and fourth toes",
+            "source": "Gray 1918, p. 496: the Extensor digitorum brevis extends the first phalanx of the great toe and assists the long Extensor in extending the next three toes"
+          }
+        ],
+        "notMarked": [
+          "Gray: in the joints of the toes \"extension is limited by the plantar and collateral ligaments\" (p. 360). Lifting turns the joints at the ball of the foot alone in this drawing, so these ligaments are not marked.",
+          "Gray has the lumbricals and the interossei straighten the middle and end joints of the toes (p. 496). This drawing does not turn those joints when the toes are lifted."
+        ]
+      }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Spread the toes",
+        "term": "abduction of the small toes, away from the second toe",
+        "limit": 10,
+        "limitSource": "set by eye, for the little toe; the fourth toe goes three quarters of it and the third toe half, the second toe stays; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "dorsal interossei",
+            "parts": [
+              "dorsal interossei muscles of foot"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "four muscles between the long bones of the foot, seen from its back; they draw the toes away from the line of the second toe",
+            "source": "Gray 1918, p. 496: the Interossei dorsales are abductors from an imaginary line passing through the axis of the second toe; each assists in flexing the first phalanx and extending the second and third phalanges"
+          },
+          {
+            "name": "abductor digiti minimi",
+            "parts": [
+              "abductor digiti minimi of foot"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscle along the outer edge of the sole; it draws the little toe away from the fourth",
+            "source": "Gray 1918, p. 496: the action of the Abductor digiti quinti is twofold, as an abductor of this toe from the fourth, and also as a flexor of its proximal phalanx"
+          }
+        ],
+        "notMarked": [
+          "Spreading has no handle in the view: it is made with its slider.",
+          "Gray: the short extensor \"gives to the toes a lateral direction when they are extended\" (p. 496); it is not marked for spreading."
+        ]
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Bring the toes together",
+        "term": "adduction of the small toes, towards the second toe",
+        "limit": 4,
+        "limitSource": "set by eye, to where the toes of this model meet; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "plantar interossei",
+            "parts": [
+              "first plantar interosseous of foot",
+              "second plantar interosseous of foot",
+              "third plantar interosseous of foot"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "three muscles under the long bones of the foot; they draw the third, fourth and little toes to the second",
+            "source": "Gray 1918, p. 496: the Interossei plantares adduct the third, fourth, and fifth toes toward the imaginary line passing through the second toe, and they assist in flexing the proximal phalanges and extending the middle and terminal phalanges"
+          },
+          {
+            "name": "flexor digitorum brevis",
+            "parts": [
+              "flexor digitorum brevis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the short bender in the middle of the sole",
+            "source": "Gray 1918, p. 496: the Flexor digitorum brevis flexes the second phalanges upon the first, and, continuing its action, flexes the first phalanges also, and brings the toes together"
+          },
+          {
+            "name": "adductor hallucis, transverse head",
+            "parts": [
+              "transverse head of adductor hallucis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a band of muscle across the ball of the foot, from the outer toes to the big toe",
+            "source": "Gray 1918, p. 496: the transverse head approximates all the toes and thus increases the curve of the transverse arch of the metatarsus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the adductor hallucis for the big toe alone: it draws it to the second toe.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6, Figure 11.35; StatPearls, \"Anatomy, Bony Pelvis and Lower Limb, Foot Muscles\", overview of the plantar intrinsic foot muscles"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the sideways movements of the toes."
+        ]
+      }
+    }
+  ]
+}

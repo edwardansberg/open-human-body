@@ -149,7 +149,7 @@ export class MovePanel {
         ? 'Loading the joints …'
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
-          : 'Choose a joint and move a slider, or drag an arm, a leg, the head or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
+          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
     // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
     const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
     if (movedKey !== this.movedKey) {

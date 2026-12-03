@@ -705,3 +705,10 @@ File: `documents.md`; `plan.md`.
 Kind: Friction, small.
 
 The owner took a goal in two parts after its third slice. The framework has one active work record and one plan for a workstream; nothing says how a part is cut off. The builder kept the plan as it was with a note, rewrote the record's scope and criteria to the first part alone, and will start the second part on a new branch from the handed-over commit while the first waits for acceptance, so for a while the record on the new branch describes a result that is under review elsewhere. Proposal: in `documents.md`, one paragraph on a workstream that is split: which record the second part gets, and from when.
+
+### 79. A source that only a sub-agent read
+
+File: `evidence.md`; `collaboration.md`.
+Kind: Friction, small.
+
+The tables of fingers and toes compare each row with a textbook of today. The builder could not open that book's pages with its own tools and sent two sub-agents, which could. Their reports named tables and figures and gave the muscles' actions. The framework says that another agent's report is not one's own check, and the verification says so for these rows. But the product's own text, the `source` of a differing row, names the book as any other source: a reader of the app cannot see who read it. One report also said the book's licence differs from what the repository's documents say, which the builder could not check either. Proposal: in `evidence.md`, one line on a fact that reaches the product through another agent's reading: record who read it where the fact is stored, or have a second reader confirm it before it ships.

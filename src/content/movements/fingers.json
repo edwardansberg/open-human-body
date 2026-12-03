@@ -1,0 +1,256 @@
+{
+  "joint": "fingers",
+  "label": "Fingers",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Metacarpophalangeal Articulations and Articulations of the Digits, p. 333; Myology, actions, pp. 456, 464 and 465",
+    "ranges": "38 CFR 4.71a, Evaluation of Ankylosis or Limitation of Motion of Single or Multiple Digits of the Hand, Note (1), for bending and stretching; spreading is set by eye"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the fingers",
+        "term": "flexion of the four fingers at the knuckles and at the joints of the fingers",
+        "limit": 90,
+        "limitSource": "38 CFR 4.71a, Evaluation of Ankylosis or Limitation of Motion of Single or Multiple Digits of the Hand, Note (1): the knuckle bends from zero to 90 degrees, the middle joint of a finger to 100 and its end joint to 70 or 80; this app takes 70. The slider counts the knuckles. The middle and end joints of each finger go their own part of the way with it, so that all joints are at their ends together",
+        "roles": [
+          {
+            "name": "flexor digitorum superficialis",
+            "parts": [
+              "flexor digitorum superficialis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the upper of the two long benders in the forearm; its four tendons end on the middle bones of the fingers",
+            "source": "Gray 1918, p. 333: flexion of the metacarpophalangeal joints of the fingers is effected by the Flexores digitorum sublimis and profundus, Lumbricales, and Interossei, assisted in the case of the little finger by the Flexor digiti quinti brevis; flexion of the interphalangeal joints of the fingers is accomplished by the Flexor digitorum profundus acting on the proximal and distal joints and by the Flexor digitorum sublimis acting on the proximal joints"
+          },
+          {
+            "name": "flexor digitorum profundus",
+            "parts": [
+              "flexor digitorum profundus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the deeper long bender in the forearm; its four tendons run to the last bones of the fingers",
+            "source": "Gray 1918, p. 333: flexion of the metacarpophalangeal joints of the fingers is effected by the Flexores digitorum sublimis and profundus, Lumbricales, and Interossei, assisted in the case of the little finger by the Flexor digiti quinti brevis; flexion of the interphalangeal joints of the fingers is accomplished by the Flexor digitorum profundus acting on the proximal and distal joints and by the Flexor digitorum sublimis acting on the proximal joints"
+          },
+          {
+            "name": "lumbricals",
+            "parts": [
+              "set of lumbricals of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "four small muscles in the palm, on the tendons of the deep bender; they bend the knuckles, and they straighten the two outer joints",
+            "source": "Gray 1918, p. 333: flexion of the metacarpophalangeal joints of the fingers is effected by the Flexores digitorum sublimis and profundus, Lumbricales, and Interossei, assisted in the case of the little finger by the Flexor digiti quinti brevis"
+          },
+          {
+            "name": "interossei",
+            "parts": [
+              "set of dorsal interossei of hand",
+              "set of palmar interossei of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscles between the bones of the palm; they bend the knuckles, and they straighten the two outer joints",
+            "source": "Gray 1918, p. 333: flexion of the metacarpophalangeal joints of the fingers is effected by the Flexores digitorum sublimis and profundus, Lumbricales, and Interossei, assisted in the case of the little finger by the Flexor digiti quinti brevis"
+          },
+          {
+            "name": "flexor digiti minimi brevis",
+            "parts": [
+              "flexor digiti minimi brevis of hand"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a short muscle in the ball of the little finger; it helps to bend that finger at its knuckle",
+            "source": "Gray 1918, p. 333: flexion of the metacarpophalangeal joints of the fingers is effected by the Flexores digitorum sublimis and profundus, Lumbricales, and Interossei, assisted in the case of the little finger by the Flexor digiti quinti brevis"
+          },
+          {
+            "name": "abductor digiti minimi",
+            "parts": [
+              "abductor digiti minimi of hand"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscle on the edge of the hand below the little finger",
+            "source": "Gray 1918, p. 464: the Abductor and Flexor digiti quinti brevis abduct the little finger from the ring finger and assist in flexing the proximal phalanx",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the abductor digiti minimi for moving the little finger sideways, away from the ring finger, and not for bending it.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5, Table 11.9"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament that bending tightens: \"the amount of flexion is very considerable\" (p. 333).",
+          "In this drawing all four fingers bend together and by the same rule; a single finger cannot be bent."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Stretch the fingers",
+        "term": "extension of the four fingers at the knuckles and at the joints of the fingers",
+        "limit": 0,
+        "limitSource": "38 CFR 4.71a, Evaluation of Ankylosis or Limitation of Motion of Single or Multiple Digits of the Hand, Note (1): zero degrees is the fingers fully extended, in a straight line with the rest of the hand",
+        "roles": [
+          {
+            "name": "extensor digitorum",
+            "parts": [
+              "extensor digitorum"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long muscle on the back of the forearm; its four tendons run over the knuckles. Gray: it acts mostly on the first bones of the fingers",
+            "source": "Gray 1918, p. 333: extension is produced by the Extensor digitorum communis, Extensor indicis proprius, and Extensor digiti quinti proprius"
+          },
+          {
+            "name": "extensor indicis",
+            "parts": [
+              "extensor indicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a muscle of its own for the index finger, deep in the back of the forearm",
+            "source": "Gray 1918, p. 333: extension is produced by the Extensor digitorum communis, Extensor indicis proprius, and Extensor digiti quinti proprius"
+          },
+          {
+            "name": "extensor digiti minimi",
+            "parts": [
+              "extensor digiti minimi"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a muscle of its own for the little finger, beside the long extensor",
+            "source": "Gray 1918, p. 333: extension is produced by the Extensor digitorum communis, Extensor indicis proprius, and Extensor digiti quinti proprius"
+          },
+          {
+            "name": "lumbricals",
+            "parts": [
+              "set of lumbricals of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "they end in the tendons on the backs of the fingers and straighten the middle and end joints",
+            "source": "Gray 1918, p. 333: extension is effected mainly by the Lumbricales and Interossei, the long Extensors having little or no action upon these joints"
+          },
+          {
+            "name": "interossei",
+            "parts": [
+              "set of dorsal interossei of hand",
+              "set of palmar interossei of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "they end in the tendons on the backs of the fingers and straighten the middle and end joints",
+            "source": "Gray 1918, p. 333: extension is effected mainly by the Lumbricales and Interossei, the long Extensors having little or no action upon these joints"
+          },
+          {
+            "name": "palmar ligaments of the finger joints",
+            "parts": [
+              "palmar interphalangeal ligaments"
+            ],
+            "role": "tight",
+            "does": "thick plates on the palm side of the joints of the fingers; they stop the joints at a straight finger",
+            "source": "Gray 1918, p. 333: the amount of flexion is very considerable, but extension is limited by the volar and collateral ligaments"
+          },
+          {
+            "name": "collateral ligaments of the finger joints",
+            "parts": [
+              "collateral interphalangeal ligaments of hand"
+            ],
+            "role": "tight",
+            "does": "a band on either side of each joint of a finger",
+            "source": "Gray 1918, p. 333: the amount of flexion is very considerable, but extension is limited by the volar and collateral ligaments"
+          }
+        ],
+        "notMarked": [
+          "The model stands with its fingers a little bent. Stretching takes every joint of the four fingers to a straight line and no further."
+        ]
+      }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Spread the fingers",
+        "term": "abduction of the fingers at the knuckles, away from the middle finger",
+        "limit": 20,
+        "limitSource": "set by eye, for the index finger; the ring finger goes three quarters of it and the little finger one and a half times, the middle finger stays; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "dorsal interossei",
+            "parts": [
+              "set of dorsal interossei of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "four muscles between the bones of the palm, seen from the back of the hand; they draw the fingers away from the line of the middle finger",
+            "source": "Gray 1918, p. 465: the Interossei volares adduct the fingers to an imaginary line drawn longitudinally through the center of the middle finger; and the Interossei dorsales abduct the fingers from that line"
+          },
+          {
+            "name": "abductor digiti minimi",
+            "parts": [
+              "abductor digiti minimi of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscle on the edge of the hand; it draws the little finger away from the ring finger",
+            "source": "Gray 1918, p. 464: the Abductor and Flexor digiti quinti brevis abduct the little finger from the ring finger and assist in flexing the proximal phalanx"
+          },
+          {
+            "name": "flexor digiti minimi brevis",
+            "parts": [
+              "flexor digiti minimi brevis of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a short muscle in the ball of the little finger, beside the abductor",
+            "source": "Gray 1918, p. 464: the Abductor and Flexor digiti quinti brevis abduct the little finger from the ring finger and assist in flexing the proximal phalanx",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the flexor digiti minimi brevis for bending the little finger, and not for moving it away from the ring finger.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5, Table 11.9"
+            }
+          },
+          {
+            "name": "extensor digitorum",
+            "parts": [
+              "extensor digitorum"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the long extensor of the fingers; its tendons part towards the knuckles",
+            "source": "Gray 1918, p. 456: it tends to separate the fingers as it extends them"
+          }
+        ],
+        "notMarked": [
+          "Gray: the sideways movements of the knuckles \"are very limited, and cannot be performed when the fingers are flexed\" (p. 333). This drawing does not stop the spreading of bent fingers.",
+          "Spreading has no handle in the view: it is made with its slider."
+        ]
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Bring the fingers together",
+        "term": "adduction of the fingers at the knuckles, towards the middle finger",
+        "limit": 6,
+        "limitSource": "set by eye, to where the fingers of this model meet; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "palmar interossei",
+            "parts": [
+              "set of palmar interossei of hand"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "three muscles between the bones of the palm, on its palm side; they draw the index, ring and little fingers to the middle finger",
+            "source": "Gray 1918, p. 465: the Interossei volares adduct the fingers to an imaginary line drawn longitudinally through the center of the middle finger; and the Interossei dorsales abduct the fingers from that line"
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the sideways movements of the knuckles."
+        ]
+      }
+    }
+  ]
+}
