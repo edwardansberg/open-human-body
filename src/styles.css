@@ -608,10 +608,23 @@ body.working * {
   margin-bottom: 10px;
 }
 
+.move-slider-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .move-sliders label {
+  flex: 1;
   display: flex;
   justify-content: space-between;
   gap: 8px;
+}
+
+/* Turns the view to the movement of this slider. */
+.move-show {
+  padding: 1px 8px;
+  font-size: 0.8rem;
 }
 
 .move-sliders output {

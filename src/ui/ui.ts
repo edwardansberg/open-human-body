@@ -34,6 +34,7 @@ export interface UiActions {
   goToPlace(id: string): void;
   setMoveMode(on: boolean): void;
   setJointAngle(jointId: string, axis: string, degrees: number): void;
+  showMovement(jointId: string, axis: string): void;
   restJoints(): void;
 }
 

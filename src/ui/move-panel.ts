@@ -81,7 +81,10 @@ export interface MoveView {
 
 export interface MoveActions {
   setMoveMode(on: boolean): void;
+  /** A slider was moved by hand: turns the joint, and turns the view to the movement if it could not be seen. */
   setJointAngle(jointId: string, axis: string, degrees: number): void;
+  /** Turns the view to where a movement of a joint is seen. */
+  showMovement(jointId: string, axis: string): void;
   restJoints(): void;
   select(selection: Selection | null, focus: boolean): void;
 }
@@ -163,7 +166,7 @@ export class MovePanel {
         ? 'Loading the joints …'
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
-          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
+          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. Where a slider\'s movement could not be seen, because it is small in the window or runs towards you, the view goes to it; "Show" beside a slider does that at any time. Drag beside the body to turn the view, as before; fly mode works too.';
     // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
     const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
     if (movedKey !== this.movedKey) {
@@ -226,10 +229,21 @@ export class MovePanel {
           input.addEventListener('input', () => this.actions.setJointAngle(slider.jointId, slider.axis, Number(input.value)));
           const note = h('p', { class: 'move-note', hidden: !slider.note }, slider.note ?? '');
           this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note });
+          const show = h(
+            'button',
+            {
+              type: 'button',
+              class: 'move-show',
+              title: 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.',
+              'aria-label': `Show in the view: ${slider.title}`,
+              onclick: () => this.actions.showMovement(slider.jointId, slider.axis),
+            },
+            'Show',
+          );
           return h(
             'li',
             {},
-            h('label', { for: id }, slider.title, ' ', value),
+            h('div', { class: 'move-slider-head' }, h('label', { for: id }, slider.title, ' ', value), show),
             input,
             h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀ ${slider.back}`), h('span', {}, `${slider.forth} ▶`)),
             note,

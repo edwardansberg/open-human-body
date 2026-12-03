@@ -324,8 +324,17 @@ export class Mover {
    * limbs. The neck stands on the bent trunk.
    */
   placeOf(joint: Joint, axis: string): { point: Vec3; axis: Vec3 } {
+    return this.carried(joint, joint.axes[axis]!);
+  }
+
+  /** Where a joint's point is now, and which way its limb runs from it: `along`, carried like an axis. */
+  alongOf(joint: Joint): { point: Vec3; along: Vec3 } {
+    const now = this.carried(joint, joint.along);
+    return { point: now.point, along: now.axis };
+  }
+
+  private carried(joint: Joint, direction: Vec3): { point: Vec3; axis: Vec3 } {
     const origin = joint.pivot ?? joint.point;
-    const direction = joint.axes[axis]!;
     const two = new Float32Array([...origin, origin[0] + direction[0], origin[1] + direction[1], origin[2] + direction[2]]);
     const carry = () => {
       const level = joint.pins ? joint.pins.first : this.rootLevel(joint.chain);

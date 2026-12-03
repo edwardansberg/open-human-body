@@ -4,7 +4,8 @@
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, reachOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
-import { hasHandle, type Joint, type JointsFile } from './model/movement';
+import { across, draggedAxis, endAfter, lookFrom, reachFrom, sideways, sweptBox } from './model/look';
+import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -13,6 +14,16 @@ import { BodyModel } from './viewer/body-model';
 import { Mover } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
+
+/**
+ * A movement that crosses fewer pixels than this from rest to its end is not
+ * seen: then the view goes to it when its slider is moved. Set by eye: the
+ * shoulder that is lowered by two centimetres crosses 2 pixels with the
+ * whole body in a window 380 pixels wide, and 15 when the view has come near.
+ */
+const SEEN_PIXELS = 10;
+/** Nor is a movement of which less than this part lies across the screen: the rest runs towards the viewer or away. */
+const SEEN_ACROSS = 0.6;
 
 /** Layers shown on a first visit. */
 const DEFAULT_LAYERS = ['skeleton', 'muscles', 'nervous', 'vessels', 'organs'];
@@ -478,8 +489,8 @@ export class App {
       return (place.axis[0] * toEye[0]! + place.axis[1] * toEye[1]! + place.axis[2] * toEye[2]!) / length;
     };
     // Not the turning of the limb around itself: that has its slider.
-    const candidates = pairs.filter((p) => hasHandle(joint, p.axis));
-    const pair = (candidates.length > 0 ? candidates : pairs).reduce((best, p) => (Math.abs(towardsViewer(p.axis)) > Math.abs(towardsViewer(best.axis)) ? p : best));
+    const axis = draggedAxis(joint, pairs.map((p) => p.axis), towardsViewer);
+    const pair = pairs.find((p) => p.axis === axis)!;
     const towards = towardsViewer(pair.axis);
     const facing = towards >= 0 ? 1 : -1;
     const onScreen = () => {
@@ -496,6 +507,42 @@ export class App {
       wanted = Math.min(pair.forth.limit, Math.max(-pair.back.limit, wanted + degrees));
       this.turnOnScreen(joint.id, pair.axis, Math.round(wanted * 10) / 10);
     };
+    // Seen from the side of two of its axes at once, as the collarbone from the side of the body, a joint has two
+    // movements that both lie across the screen: the shoulder goes up and down, and forwards and back. The grabbed
+    // place follows the pointer in both.
+    const edgeOn = pairs.filter((p) => hasHandle(joint, p.axis) && Math.abs(towardsViewer(p.axis)) < 0.3);
+    if (edgeOn.length === 2 && hit) {
+      const project = (p: readonly number[]) => {
+        const q = camera.position.clone().set(p[0]!, p[1]!, p[2]!).project(camera);
+        return q.z > 1 ? null : { x: ((q.x + 1) / 2) * rect.width, y: ((1 - q.y) / 2) * rect.height };
+      };
+      let grabbed: [number, number, number] = [hit.point.x, hit.point.y, hit.point.z];
+      const wanted = new Map(edgeOn.map((p) => [p.axis, this.jointDegrees.get(`${joint.id} ${p.axis}`) ?? 0]));
+      let last = { x: clientX, y: clientY };
+      return (x, y) => {
+        const dx = x - last.x;
+        const dy = y - last.y;
+        last = { x, y };
+        for (const p of edgeOn) {
+          const place = mover.placeOf(joint, p.axis);
+          // What hangs on the far end of the collarbone goes where that end goes; anything else turns around the joint.
+          const from = joint.slides?.axes.includes(p.axis) ? joint.slides.end : grabbed;
+          const arm = from.map((v, i) => v - place.point[i]!) as [number, number, number];
+          const step = endAfter(place.point, place.axis, arm, 1).map((v, i) => v - from[i]!);
+          const a = project(grabbed);
+          const b = project(grabbed.map((v, i) => v + step[i]!));
+          if (!a || !b) continue;
+          // Pixels that the grabbed place crosses for one degree; a movement that crosses none is left alone.
+          const sx = b.x - a.x;
+          const sy = b.y - a.y;
+          const before = wanted.get(p.axis)!;
+          const now = Math.min(p.forth.limit, Math.max(-p.back.limit, before + (dx * sx + dy * sy) / (sx * sx + sy * sy + 0.01)));
+          wanted.set(p.axis, now);
+          grabbed = grabbed.map((v, i) => v + step[i]! * (now - before)) as [number, number, number];
+          this.turnOnScreen(joint.id, p.axis, Math.round(now * 10) / 10);
+        }
+      };
+    }
     if (Math.abs(towards) < 0.3) {
       // Seen along the swing: up the screen bends. Pulling the grabbed place up to the height of the joint is a right angle.
       const radius = Math.max(40, Math.hypot(clientX - start.x, clientY - start.y));
@@ -517,6 +564,120 @@ export class App {
       // On the screen, y grows downwards: a turn that looks anticlockwise makes the angle smaller.
       turnBy((-facing * delta * 180) / Math.PI);
     };
+  }
+
+  /**
+   * The view in which a movement of a joint is seen: the joint and the whole
+   * way of what it moves, from the end of one movement of the pair to the
+   * end of the other, fill the window (`sweptBox`), and the camera stands in
+   * front of the body or at the joint's side, where more of the movement
+   * lies across the screen (`lookFrom`). The view comes as near as the
+   * smaller of the two movements needs to cross twice SEEN_PIXELS, and no
+   * nearer: the lowered shoulder goes down by two centimetres, and in a
+   * small window that takes a view of the collarbones alone, in a large one
+   * the chest and the head stay in it. The turning of a limb around itself
+   * is seen from any side: for it the view keeps its direction and only
+   * comes near.
+   */
+  private viewOfMovement(joint: Joint, pair: MovementPair): View {
+    const mover = this.mover!;
+    const place = mover.placeOf(joint, pair.axis);
+    const { along } = mover.alongOf(joint);
+    const reach = reachFrom(joint, mover.joints, this.catalog.bodyBounds().max[1]);
+    const arm = along.map((v) => v * reach) as [number, number, number];
+    const twist = NO_HANDLE.test(pair.axis);
+    // On a narrow window the legend lies over the lower edge of the view, from side to side: the movement is put
+    // into what is left above it.
+    const canvas = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
+    const legend = (document.getElementById('move-legend') as HTMLElement).getBoundingClientRect();
+    const covered = legend.width > canvas.width * 0.7 && canvas.height > 0 ? Math.min(0.5, Math.max(0, canvas.bottom - legend.top) / canvas.height) : 0;
+    // How far the far end goes in the smaller of the two movements, in metres; of a limb that turns around itself, a place on its surface.
+    const outwards = twist ? Math.max(0.04, reach / 4) : Math.hypot(...arm.map((v, i) => v - place.axis[i]! * (arm[0] * place.axis[0] + arm[1] * place.axis[1] + arm[2] * place.axis[2])));
+    const ways = [pair.forth.limit, pair.back.limit].filter((limit) => limit > 0).map((limit) => 2 * outwards * Math.sin((Math.min(limit, twist ? 90 : 180) * Math.PI) / 360));
+    const smallest = ways.length > 0 ? Math.min(...ways) : 0;
+    // Half the side of the least box: such that this way crosses twice SEEN_PIXELS, between a hand's breadth and the reach of the joint.
+    const nearest = joint.leads ? 0.06 : 0.07;
+    const room = Math.min(canvas.width, canvas.height * (1 - covered));
+    const least = Math.max(nearest, Math.min(Math.max(nearest, reach), (0.7 * room * smallest) / (4 * SEEN_PIXELS)));
+    const box = sweptBox(place.point, place.axis, arm, pair.back.limit, pair.forth.limit, twist, least);
+    const view = this.navigation.viewOfBox(box.min, box.max, 0.7 * (1 - covered), twist ? undefined : lookFrom(place.axis, along, joint.side));
+    if (covered === 0) return view;
+    // The camera goes down by half of what is covered, so that the box stands in the middle of the rest.
+    const sight = view.target.map((v, i) => v - view.position[i]!);
+    const far = Math.hypot(sight[0]!, sight[1]!, sight[2]!) || 1;
+    const up = sideways(sight as [number, number, number], [0, 1, 0]);
+    const down = covered * far * Math.tan((this.viewer.camera.fov * Math.PI) / 360);
+    return { position: view.position.map((v, i) => v - up[i]! * down) as View['position'], target: view.target.map((v, i) => v - up[i]! * down) as View['target'] };
+  }
+
+  /**
+   * What a person sees of a movement as the view stands, when the joint goes
+   * from rest to the end of that movement: how many pixels the far end of
+   * what the joint moves travels on the screen, and which part of its way
+   * lies across the screen. A small movement in a small window gives a few
+   * pixels; one that runs towards the viewer a small part. Either way nobody
+   * sees that it was made.
+   */
+  private seenOf(joint: Joint, pair: MovementPair, direction: 'forth' | 'back'): { pixels: number; across: number } {
+    const mover = this.mover!;
+    const within = this.reach(joint.id, pair);
+    const twist = NO_HANDLE.test(pair.axis);
+    // Of a limb that turns around itself, a quarter turn at most: beyond it the place that is watched comes back.
+    const limit = Math.max(twist ? -90 : -360, Math.min(twist ? 90 : 360, direction === 'forth' ? within.forth : -within.back));
+    if (limit === 0) return { pixels: Infinity, across: 1 };
+    const camera = this.viewer.camera;
+    const rect = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
+    const place = mover.placeOf(joint, pair.axis);
+    const { along } = mover.alongOf(joint);
+    const reach = reachFrom(joint, mover.joints, this.catalog.bodyBounds().max[1]);
+    // A turn of the limb around itself moves no point of its axis: there the measure is a place beside the axis, on
+    // the viewer's side, as far out as the foot stands from the shin or the shoulder from the spine. It is seen from
+    // any side, so it is never a reason to turn the view, only to come near.
+    const eye = camera.position;
+    const sight = [place.point[0] - eye.x, place.point[1] - eye.y, place.point[2] - eye.z];
+    const beside = twist ? sideways(place.axis, sight.map((v) => -v)) : [0, 0, 0];
+    const out = Math.max(0.04, reach / 4);
+    const arm = along.map((v, i) => v * reach + beside[i]! * out) as [number, number, number];
+    const onScreen = (p: readonly number[]) => {
+      const q = camera.position.clone().set(p[0]!, p[1]!, p[2]!).project(camera);
+      return q.z > 1 ? null : { x: (q.x * rect.width) / 2, y: (q.y * rect.height) / 2 };
+    };
+    const start = place.point.map((v, i) => v + arm[i]!);
+    const end = endAfter(place.point, place.axis, arm, limit);
+    const from = onScreen(start);
+    const to = onScreen(end);
+    return { pixels: from && to ? Math.hypot(to.x - from.x, to.y - from.y) : 0, across: twist ? 1 : across([end[0] - start[0]!, end[1] - start[1]!, end[2] - start[2]!], sight) };
+  }
+
+  /** Turns the view to where a movement of a joint is seen, and brings the joint near. */
+  showMovement(jointId: string, axis: string): void {
+    const joint = this.mover?.joint(jointId);
+    const pair = this.movementsOf(jointId)?.pairs.find((p) => p.axis === axis);
+    if (!this.mover || !joint || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
+    const view = this.viewOfMovement(joint, pair);
+    const now = this.navigation.getView();
+    const apart = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+    // There already: no flight for nothing.
+    if (apart(view.position, now.position) < 0.02 && apart(view.target, now.target) < 0.02) return;
+    this.navigation.flyTo(view, 0.7);
+  }
+
+  /**
+   * A slider was moved by hand. If the movement it makes would cross fewer
+   * than SEEN_PIXELS of the screen from rest to its end, or less than
+   * SEEN_ACROSS of it would lie across the screen, the view goes to where
+   * it is seen: a person who lowers the shoulder with the whole body in a
+   * small window, or draws it forwards while looking from the front, would
+   * otherwise see nothing happen. A view that shows the movement is left
+   * alone. Scripts and links do not come here.
+   */
+  private followSlider(jointId: string, axis: string, degrees: number): void {
+    const joint = this.mover?.joint(jointId);
+    const pair = this.movementsOf(jointId)?.pairs.find((p) => p.axis === axis);
+    if (!joint || !pair || degrees === 0 || this.navigation.isFlying()) return;
+    const seen = this.seenOf(joint, pair, degrees > 0 ? 'forth' : 'back');
+    if (seen.pixels >= SEEN_PIXELS && seen.across >= SEEN_ACROSS) return;
+    this.showMovement(jointId, axis);
   }
 
   /** Puts every joint back to its rest position. */
@@ -750,7 +911,11 @@ export class App {
         this.goToPlace(id);
       },
       setMoveMode: (on) => void this.setMoveMode(on),
-      setJointAngle: (jointId, axis, degrees) => this.turnOnScreen(jointId, axis, degrees),
+      setJointAngle: (jointId, axis, degrees) => {
+        this.turnOnScreen(jointId, axis, degrees);
+        this.followSlider(jointId, axis, degrees);
+      },
+      showMovement: (jointId, axis) => this.showMovement(jointId, axis),
       restJoints: () => this.restJoints(),
     };
   }
