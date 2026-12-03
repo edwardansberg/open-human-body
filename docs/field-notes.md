@@ -691,3 +691,17 @@ File: `AGENTS.md`, "Work in substantial stretches"; `collaboration.md`.
 Kind: Friction, then corrected by the owner.
 
 The owner session had asked for one slice a turn, to stay inside a usage allowance. Three slices later it withdrew that: every end of a turn of the builder wakes the owner session, the app stops waking it after several in a row, and then the human has to push both. The framework's rule to work in substantial stretches already says the right thing for one agent and one human; it does not say that with an agent as owner the end of a turn is itself a message with a cost. Proposal: in `collaboration.md`, one sentence for work between two agents: end a turn only at a review point, a decision or a real limit, and save and upload inside the turn after each package, so that a cut loses nothing.
+
+### 77. What an independent review is worth
+
+File: `build.md`; `evidence.md`.
+Kind: Worked.
+
+The builder had 179 passing tests, had looked at every movement in its browser, and had measured the spine's muscles at every limit. A reviewer with a brief and no other context found within minutes of its own scripts that "Rest" left the trunk bent whenever a limb had been turned as well: every test of the builder rested the spine alone or a limb alone. The builder tests what it built, in the order in which it built it; a second reader combines. The framework asks to say what was verified and what was not, and that another agent's report is not one's own check; both held here, the second by reproducing each finding before acting on it. Proposal: in `build.md`, name the independent review before a handover as the default for a workstream that changes behaviour, with a brief that asks for combinations the builder's own tests do not have.
+
+### 78. A handover in two parts and one record
+
+File: `documents.md`; `plan.md`.
+Kind: Friction, small.
+
+The owner took a goal in two parts after its third slice. The framework has one active work record and one plan for a workstream; nothing says how a part is cut off. The builder kept the plan as it was with a note, rewrote the record's scope and criteria to the first part alone, and will start the second part on a new branch from the handed-over commit while the first waits for acceptance, so for a while the record on the new branch describes a result that is under review elsewhere. Proposal: in `documents.md`, one paragraph on a workstream that is split: which record the second part gets, and from when.
