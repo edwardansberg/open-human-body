@@ -46,7 +46,7 @@ Details: [verification](/docs/workstreams/active/feat-movement-second-part/verif
 - Slice 4, 2026-12-03: `npm run check` (199 tests) and `npm run smoke` passed on the development machine. Eight new pairs, 52 rows, six differing. Seen in the agent's browser: fist, spread hand, toes, the right hand, a drag on a fingertip.
 - Slice 5, 2026-12-03, at `0a82dec`: `npm run check` (211 tests) and `npm run smoke` passed on the development machine. One new pair, 7 rows, two differing (thirty-two in the app). Seen in the agent's browser: the sole both ways, two joints marked together, the window at 375 pixels, a row with its condition met and not met. Measured: the jaw's muscles hold to the hyoid bone; the skin at the raised arm 20.2 times its rest length before, 7.8 now.
 - Failed by eye, left as a named limit: under a raised arm a fold of skin still hangs from the chest. A sheet of skin between the big and the second toe when one moves without the other.
-- Not verified: the right foot by eye; the floor of the mouth by eye; OpenStax by the agent itself (sub-agents read it, and report its licence as CC BY-NC-SA 4.0 where our documents say CC BY 4.0); 15 of 16 finger limits and both of the sole are set by eye; the host's checks, since this branch has no pull request yet.
+- Not verified: the floor of the mouth by eye; OpenStax for fingers and toes by the agent itself (sub-agents read it; the agent read section 9.6 for the sole); 15 of 16 finger limits and both of the sole are set by eye; the host's checks for this branch.
 - Open from the first half: the internal oblique's row; Plate V of 38 CFR 4.71a; rows that no book of today was found to speak of.
 
 ## Human review and next gate

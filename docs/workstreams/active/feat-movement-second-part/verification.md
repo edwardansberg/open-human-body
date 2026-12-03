@@ -195,7 +195,7 @@ Check: rows against Gray and against today.
 Basis: Gray 1918 read on the Internet Archive by the agent, page by page as listed in `docs/dev/gray-passages.md`; StatPearls read by the agent through Europe PMC ("Foot Muscles", "Hand Intrinsic Muscles", "Hand Adductor Pollicis", "Hand Extensor Pollicis Longus Muscle", "Back, Muscles"); 38 CFR 4.71a on the digits of the hand read by the agent at govinfo.gov; OpenStax sections 11.5 and 11.6 read by two sub-agents, whose reports the agent used.
 Scope: 2026-12-03; 52 rows in four tables.
 Result: every row names its page. Six rows differ from today and are marked; the test "lists the rows where the textbook of 1918 and textbooks of today differ" names all thirty of the app.
-Limitations: the OpenStax reading is the sub-agents' report and not the agent's own check; of section 11.6 and of the forearm's muscles only descriptions of pictures could be read. One sub-agent reported that the page's footer names the licence CC BY-NC-SA 4.0 and asks that the content not be used to train language models, where the repository's documents say CC BY 4.0; this was not verified, and nothing of OpenStax is stored. Not compared with any text of today: the ligament rows of the finger joints; the share of the extensor digitorum brevis. Seen and not followed: OpenStax has the plantar interossei abduct. Nobody with anatomical training has read the tables.
+Limitations: the OpenStax reading is the sub-agents' report and not the agent's own check; of section 11.6 and of the forearm's muscles only descriptions of pictures could be read. One sub-agent reported that the page's footer names the licence CC BY-NC-SA 4.0 and asks that the content not be used to train language models; nothing of OpenStax is stored. (Corrected in slice 6: the agent wrote here that the repository's documents say CC BY 4.0. They do not; see "OpenStax, read by the agent" below.) Not compared with any text of today: the ligament rows of the finger joints; the share of the extensor digitorum brevis. Seen and not followed: OpenStax has the plantar interossei abduct. Nobody with anatomical training has read the tables.
 
 Check: the owner session's two rows.
 Basis: Gray pp. 292, 396 and 402; the model's list of parts; StatPearls "Anatomy, Back, Muscles".
@@ -225,7 +225,7 @@ Limitations: the right foot was measured and not looked at.
 Check: the sole's rows against textbooks of today.
 Basis: StatPearls, read by the agent on Europe PMC: "Tibialis Anterior Muscles", "Tibialis Posterior Muscle", "Calf Peroneus Longus Muscle", "Foot Peroneus Brevis Muscle". OpenStax 9.5, 9.6 and 11.6 were read by a sub-agent; its report is its own and not the agent's check.
 Result: the five muscle rows agree. Two ligament rows are marked as differing: Gray names no ligament for these movements; today's books have the ligaments of the outer ankle resist turning inwards and the deltoid ligament resist turning outwards.
-Limitations: the sub-agent reported, as another did in slice 4, that the OpenStax pages state the licence CC BY-NC-SA 4.0, where this repository's documents say CC BY 4.0. Not verified by the agent; nothing of OpenStax is stored here.
+Limitations: nothing of OpenStax is stored here. (Corrected in slice 6: the agent wrote here of a difference between the licence on the OpenStax pages and this repository's documents. There is none; see "OpenStax, read by the agent" below.)
 
 Check: every joint away from rest is marked, and the list says whose role a part has.
 Basis: `tests/movement.test.ts`, "marks every joint that is away from rest"; agent browser: left elbow and right knee turned.
@@ -272,3 +272,18 @@ Basis: typecheck, 211 tests, build; the built site served and read by the smoke 
 Scope: 2026-12-03, development machine, the working tree of `0a82dec`.
 Result: Passed.
 Limitations: Linux and macOS Pending: this branch has no pull request yet.
+
+## Slice 6: before the handover
+
+Check: OpenStax, read by the agent.
+Basis: the agent's browser, section 9.6, "Anatomy of Selected Synovial Joints", on openstax.org, 2026-12-03.
+Result: Passed for the sole's rows: the page has the subtalar joint as the most important for turning the sole, and the deltoid ligament resist turning it outwards too far. The page states the licence CC BY-NC-SA 4.0. That agrees with this repository: the guide for other agents and the first goal's plan call the book non-commercial and take no row from it. The agent's two earlier notes of a difference were its own mistake.
+Limitations: sections 9.5 and 11.6 and the pages for fingers and toes were read by sub-agents only. A notice about language models, which one sub-agent reported from a page's footer, was not found in the text of section 9.6 as the agent's browser showed it.
+
+Check: the right foot, by eye.
+Basis: the agent's browser, bones and skin, from the front; the address `#layers=skeleton,skin&view=-0.1,0.3,0.9,-0.1,0.06,0.05&move=right-sole.inversion:30,right-big-toe.flexion:-30`.
+Result: Passed for what was looked at: the sole turns inwards, the inner border rises, the big toe lifts.
+
+Check: the address of the page keeps every new joint.
+Basis: `tests/url-state.test.ts`; four addresses opened in the agent's browser.
+Result: a fault, fixed at `b3c4c6a`. A joint whose name has two hyphens, the big toe, was written into the address and passed over when the address was read. Fingers, thumb, toes and sole were read rightly before.
