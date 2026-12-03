@@ -719,3 +719,24 @@ File: `build.md`; `evidence.md`.
 Kind: Worked, with a gap.
 
 For the skin under a raised arm the builder tried a second rule after the planned one. Its numbers could not be read as better or worse before the picture was seen, and the picture was plainly worse. The builder took the rule out and wrote into the verification what it was and why it failed. The framework's evidence format has Passed, Failed, Skipped and Pending for a check; it has no place for "tried and withdrawn", and a later agent who reads only the code would try the same idea again. The builder put it under the check that it belongs to, as part of the result.
+
+### 81. Three agents stopped by one limit
+
+File: `collaboration.md`; `build.md`.
+Kind: Worked.
+
+On 2026-12-03 a usage limit stopped the builder and its two sub-agents within minutes of one another. The owner session looked, read only, at the branch, the pull request and the two worktrees, and wrote to the builder what it found and that the human's "Try again" approved nothing. A message to each sub-agent continued it from where it stood; neither had to begin anew, and the last upload was whole. What made this cheap was written down before: "save and upload after each package", and the sub-agents' own saved state. The framework says to resume compatible work; it says nothing about work that a sub-agent holds when its parent stops, and here the owner's inspection filled that.
+
+### 82. A trial that passes and does not
+
+File: `evidence.md`; `statuses.md`.
+Kind: Gap.
+
+The criterion read: a sub-agent with the guide alone adds turning the bent knee. The sub-agent added it, and reported that the guide alone had not been enough: it wrote two mechanisms that the guide did not have. Passed, Failed, Skipped and Pending have no place for this. "Passed" hides what the trial was for, which was the guide; "Failed" hides that the movement is built and tested. The builder wrote "Passed with a qualification" and put the qualification into the same sentence as the result. A criterion about a document would be better written as what the reader must not need: "without reading code".
+
+### 83. A fault under the goal
+
+File: `build.md`; `documents.md`.
+Kind: Friction, small.
+
+The review of the Movement goal found that the left hand's muscle was marked in the right hand. The cause lay in the first goal's data: two meshes of the source in each other's place. "Fix in-scope defects" covered the correction, and it changed the model's revision and fourteen generated files of the audit. Looking further, the builder found three more pairs that may be exchanged and left them, because no table names them and it cannot judge them. Such a thing is neither a defect of this goal nor accepted debt: the debt file is for what the human accepted. The builder named it in the data's own document and in the handover.

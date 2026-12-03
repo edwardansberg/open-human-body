@@ -287,3 +287,65 @@ Result: Passed for what was looked at: the sole turns inwards, the inner border 
 Check: the address of the page keeps every new joint.
 Basis: `tests/url-state.test.ts`; four addresses opened in the agent's browser.
 Result: a fault, fixed at `b3c4c6a`. A joint whose name has two hyphens, the big toe, was written into the address and passed over when the address was read. Fingers, thumb, toes and sole were read rightly before.
+
+Check: OpenStax for fingers, thumb and toes, read by the agent.
+Basis: the agent's browser on openstax.org, 2026-12-03: section 11.5, Table 11.9, "Intrinsic Muscles of the Hand", as text; section 11.6, Figure 11.35, "Intrinsic Muscles in the Foot", a table drawn as a picture, read from the picture and from its description.
+Result: of the six rows of the four tables that were marked as differing, the five that name OpenStax hold as marked: the table of the hand names the abductor of the little finger for moving it sideways only, its short flexor for bending only, the adductor of the thumb for drawing it to the hand only, the short flexor of the thumb for bending only; the table of the foot names the adductor hallucis for the big toe. One row was not marked and is now: Gray has the flexor digitorum brevis bring the toes together; the table of today names it for bending the toes only.
+Limitations: the table of the foot says that the plantar interossei abduct the third to fifth toes, and in the same row that they end on the side of each toe that faces the second, which is the side for drawing them together. The agent read this as a slip of that table and left the row as Gray has it, unmarked. It is an open point for someone trained. The muscles of the forearm that move the fingers stand in a picture of section 11.5 and were not read by the agent.
+
+Check: the floor of the mouth, by eye.
+Basis: the agent's browser; every part but the mandible, the hyoid bone and the eight tied muscles hidden by a script in the page (`hideParts`); from behind and below and from the side; at rest and with the mouth opened 25 degrees.
+Result: Passed. The muscles keep to the mandible and to the hyoid bone in both; the hyoid bone stays; the digastric runs whole to the skull. Where the chin comes nearer to the hyoid bone the mylohyoid and the geniohyoid are pushed together into small folds.
+Limitations: the left side was looked at more closely than the right. The app has no control that shows these parts alone with the jaw moved; a person sees them only past the mandible.
+
+Check: the host's three runs for this branch.
+Basis: `gh pr view 10`, read once by the agent on 2026-12-03.
+Result: Passed at `d992969` on Linux, Windows and macOS. The run at `28fa523` had failed on Windows and macOS by a time limit of five seconds in three tests on the real meshes; `d992969` gives a test a minute.
+
+Check: a sub-agent with the guide alone adds turning the bent knee (criterion 9).
+Basis: a sub-agent in a worktree of its own at `28fa523`, told to take `docs/dev/add-a-movement.md` as its only instructions and not to read the records, the plan or the field notes; its commit `f739791`, brought onto this branch as `886bc44`; its report; the agent's reading of its whole change and `npm run check` after it (214 tests).
+Result: Passed with a qualification. The movement is built on both sides, with ten rows from Gray, p. 347, three of them marked as differing, and its tests. The guide alone did not carry it: it had no kind of axis for a turn around a limb's own length and no way to let a movement go only while the joint is bent. The sub-agent read `tools/data/joints.mjs`, `src/app.ts` and `src/ui/move-panel.ts` and wrote both (`'front inwards'` and `needs`). It named about twenty places where the guide was missing, wrong or unclear; the guide has them now.
+Limitations: the sub-agent saw neither the app nor a page of the book: a tool answered its questions about the text, and it set the limits by reckoning. The corrected guide was not tried again by a new agent. Decided by the sub-agent and kept, reversible: the turn goes only as far as the knee is bent, evenly up to its whole range at 90 degrees; 10 degrees inwards and 20 outwards; the kneecap goes with the shin.
+
+Check: the knee's passages in Gray.
+Basis: the full text of the Internet Archive's scan, opened in the agent's browser and searched for the words, 2026-12-03.
+Result: Passed. The four sentences that the rows cite stand there as quoted, but for errors of the scan.
+Limitations: the page numbers, 346 and 347, were not checked against the scan's pictures.
+
+Check: the turn of the bent knee in the browser.
+Basis: agent browser at 1280 by 800 and at 375 by 812, the left knee; bones alone from behind, then bones, muscles and skin from the side; the address `#layers=skeleton,muscles&view=0.9,0.6,0.5,0.1,0.45,-0.1&move=left-knee.flexion:90,left-knee.medial_rotation:-20`; a drag of the bending slider with the mouse.
+Result: Passed for what was looked at. The link opens with the knee bent and the shin turned outwards. With the knee straightened to 45 degrees by a drag, the turn went back to 10 degrees, the ends of its slider to 10 and 5, and the bending slider stayed in the hand. A straight knee refuses the turn. The note under the slider says how far it goes as the joint stands. At the end of what the knee lets it make, the tibial collateral ligament reads "tight"; before, "tightening". No tear in skin or muscles at the knee was seen. At 375 pixels both sliders and the note stand under the body.
+Limitations: the left knee. The kneecap's place was reckoned by the sub-agent (7 and 13 mm beside its groove) and not measured by the agent.
+
+Check: the independent review of the second half.
+Basis: a sub-agent in a worktree at `28fa523`, with a brief and no other context, reviewing `05b06cb..28fa523`; its own tests, not committed; its report. It used no browser. The agent reproduced or read each finding before acting.
+Result: four faults, four doubts, ten notes. Found right by the reviewer: every slider of 55 on all 3,021 meshes comes back to rest bit for bit, in any order; left and right mirror each other; the marks' order and the conditions' thresholds; the address for every slider but the big toe's, which was fixed already; the quoted words of Gray on 14 pages.
+- Fault, fixed: the left flexor pollicis brevis lay in the right hand, so bending the left thumb marked a muscle of the right hand. The source's two meshes are exchanged; the build now reads each from the other's file. Confirmed by the agent in the browser before and after. The parts of the model have a new revision, and the audit's files their new line.
+- Fault, fixed: a row whose condition was not met said "it is not marked" while another movement marked its part. It now says that this row does not mark it and names the movement. Seen in the browser with the reviewer's pose.
+- Fault, fixed: the nerve to the mylohyoid had left the jaw's parts in slice 5. It is back.
+- Fault, fixed: the scripting page listed eight of the seventeen joints; an example lacked `marked`.
+- Doubt, fixed: lumbricals and interossei were listed as working and as giving way in one movement. A muscle that works in both movements of a pair is now listed as working only; a test holds it for every table.
+- Doubt, measured: the right side is drawn out further than the left, which alone was measured. Arm raised sideways: skin 8.1 and 7.3 (left 7.8 and 7.2), fascia of the upper arm 5.9 and 4.9 (5.3 and 5.0). Hip bent: skin 10.0 and 5.5 (9.0 and 5.4), fascia lata 8.3 and 3.8 (6.1 and 3.7). `tests/wrap.test.ts` now measures both sides.
+- Doubt, looked at and left: on a narrow window with the drawer open, the Move section is not shown; it comes back under the view when the drawer is closed. Seen in the browser; the stale comment in the styles is corrected.
+- Doubt, left: the ligaments of the finger joints read "tight" from 3 of 14 degrees of stretching on, because the last eighth is counted from the pair's whole range of 90 degrees. The rule is the same for every joint.
+- Notes acted on: the conditions count the slider's degrees, which start at the model's rest, where fingers and elbows stand 14 degrees bent; the four rows say so now. The help names the sole and the knee's turn among what has sliders only. A comment that had lost its function is back at it.
+- Notes left: a condition cannot name a joint without a side from a sided table; a held joint's list shows no `notMarked` notes; the drawer keeps its label "Layers and places" while it shows the Move section; the sesamoid bones stay when the big toe bends; three functions of the geometry would give a wrong number for data that the build cannot write.
+Limitations: the reviewer read Gray through the Archive's search service after its fetch tool had reached a limit of its own; no site refused it. It did not compare the `today` rows with their texts, and it saw no look. One of its figures differed from the agent's: it found the middle of the chest at rest with the arm raised, the agent's test finds 1.7 mm; the samples differ.
+
+Check: every part with a side, against its side.
+Basis: a script over `public/data/index.json` after the correction.
+Result: of 2,609 parts with a side, 39 have the middle of their box in the other half, all within 5 cm of the middle line: most are parts of liver, heart and stomach. Three pairs look exchanged by one to two centimetres: the middle pharyngeal constrictor, the ascending lumbar vein, the brachium of the superior colliculus. Not corrected: no table of movements names them, and nobody trained has looked. Named in `docs/dev/data-pipeline.md`.
+
+Check: the build of the model's data gives the same files again.
+Basis: `npm run data:build` on the unchanged tree, then with the correction; `npm run data:joints`.
+Result: Passed. Unchanged, the build wrote no file anew. With the correction it changed the muscles' file of BodyParts3D, the index and the joints, and nothing else.
+
+Check: the addresses for the handover.
+Basis: seven addresses, each opened as a new page in the agent's browser on 2026-12-04, after the fixes.
+Result: Passed. Each set the joints it names. The Move mode shows bones and muscles also where an address asks for the skin alone.
+
+Check: `npm run check` and `npm run smoke`.
+Basis: typecheck, 217 tests, build; the built site served and read by the smoke script.
+Scope: 2026-12-03, development machine, the tree of `e554fef`.
+Result: Passed.
+Limitations: the host's runs for the commits after `d992969` are Pending in this file; ask the host.
