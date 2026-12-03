@@ -298,3 +298,37 @@ describe('the muscles along the spine', () => {
     }
   }, 120000);
 });
+
+describe('the muscles under the tongue', () => {
+  it('hold to the hyoid bone and go with the chin when the mouth opens', () => {
+    const jaw = joints.joints.find((j) => j.id === 'jaw')!;
+    expect(jaw.ties!.map((t) => index.parts.find((p) => p.id === t.part)!.name.replace(/^(left|right) /, '')).sort()).toEqual(['digastric', 'digastric', 'genioglossus', 'genioglossus', 'geniohyoid', 'geniohyoid', 'mylohyoid', 'mylohyoid']);
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('jaw', 'opening', degrees(25));
+    for (const tie of jaw.ties!) {
+      const partIndex = index.parts.findIndex((p) => p.id === tie.part);
+      const name = index.parts[partIndex]!.name;
+      const { rest, positions } = meshes.get(partIndex)!.buffers;
+      // How far the points within 3 mm of some places have moved: the least and the most.
+      const moved = (places: readonly (readonly number[])[]) => {
+        let least = Infinity;
+        let most = 0;
+        for (let i = 0; i < rest.length; i += 3) {
+          if (!places.some((p) => Math.hypot(rest[i]! - p[0]!, rest[i + 1]! - p[1]!, rest[i + 2]! - p[2]!) < 0.003)) continue;
+          const d = Math.hypot(positions[i]! - rest[i]!, positions[i + 1]! - rest[i + 1]!, positions[i + 2]! - rest[i + 2]!);
+          least = Math.min(least, d);
+          most = Math.max(most, d);
+        }
+        return { least, most };
+      };
+      // Where it touches the hyoid bone, the tongue or the skull it stays; where it touches the mandible it goes with it.
+      // The mylohyoid is a sheet with the mandible along both its sides: there the two ends lie 12 mm apart and its staying end moves 5 mm.
+      expect(moved(tie.stays).most, name).toBeLessThan(0.006);
+      expect(moved(tie.turns).least, name).toBeGreaterThan(0.008);
+      // Before the muscles were tied (version 0.4.0) they went with the jaw whole, 3.5 cm off the hyoid bone.
+      // Their longest edge is now at most 6.6 times its rest length (the right genioglossus).
+      expect(stretch([partIndex]).longest, name).toBeLessThan(8);
+    }
+    mover.rest();
+  });
+});

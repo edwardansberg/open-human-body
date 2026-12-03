@@ -1,49 +1,22 @@
-The first part of "Movement, second part" is ready for your look, saved and uploaded as `8c78c87`: muscles between trunk and limb no longer tear, the arm rises above the shoulder, and the trunk and the neck bend and turn. An independent review found one fault, which is fixed and tested; the checks passed on the development machine, and the host's run for this last commit is not read yet. What I ask of you is acceptance of this part, or what to change.
+"Movement, second part" is closed: you accepted commit `767b945` on 2026-12-04 after the human's two looks, and the record of the goal is archived. The release plan is version 0.5.0 on the public site, on your word of the same day, merged when the host's three checks have passed on what is merged. Nobody has tried a phone or a weak machine, and nobody trained in anatomy has looked at the rows. One point is open with the human and holds nothing: whether "Show" should keep the direction that was set by hand.
 
-What a person gets, beyond version 0.4.0:
+What the closeout wrote down:
 
-- Joints "Collarbone" and "Shoulder blade" on each side, "Trunk" and "Neck" in the middle. With the shoulder at 90 degrees and the blade at 60, the elbow stands 23 cm above the shoulder.
-- Muscles that run from the trunk to a limb are drawn as bands and stay whole.
-- 85 new rows with their passages in Gray: 20 for collarbone and blade, 21 for the trunk, 44 for the neck. Four are marked "1918 and today differ".
-- Before a joint's first move, which takes up to some seconds, the screen says "Working".
+- The record and its workspace are archived, with your acceptance in your words, the human's sentences and the follow-ups.
+- The roadmap has goal 5 as completed, with what it left out. No goal is current; the order of the next ones is yours, of 2026-12-02.
+- The debt register has the right longus colli under TD-002, with your word that you decide it with the next goal.
+- The version is 0.5.0.
+- The release runbook has a step for this version: the count of joints, the bent fingers, and at 380 pixels the view that stays and "Show".
 
-Addresses, each tried in my browser. Start the branch and open:
+What this version is known to draw poorly, as the receipt will name it:
 
-- `#layers=skeleton,muscles&view=1.6,1.2,0.4,0,1.1,0.1&move=trunk.flexion:60` (the trunk, from the side)
-- `#layers=skeleton,muscles&view=0,1.6,1.1,0,1.55,0.05&move=neck.rotation:60` (the head turned left, the right side's muscles marked)
-- `#layers=skeleton,muscles&view=0.15,1.45,-1,0.1,1.38,0.05&move=left-shoulder.abduction:90,left-scapula.upward_rotation:60` (the left arm above the shoulder, from behind)
-- `#layers=skeleton,muscles&view=-0.15,1.45,-1,-0.1,1.38,0.05&move=right-shoulder.abduction:90,right-scapula.upward_rotation:60` (the right arm)
-- `#layers=skeleton,muscles,skin&view=1.8,1.3,0.9,0,1.15,0.1&move=trunk.flexion:70,neck.flexion:-30,left-shoulder.flexion:90,left-elbow.flexion:60` (four joints together, with the skin)
+- First half: the shoulder blade's lower corner stands off the ribs at the end of its turn; the pelvis stands still, so the back is too round when the trunk bends far; the arms do not hang by their weight, so a hand passes into the thigh when the trunk bends to its side; the flesh on the hip bone slides by up to 19 mm; the floor of the mouth is drawn out when the head turns far; a step of the trunk takes 0.12 s.
+- Second half: a fold of skin under an arm raised to the side; a sheet of skin between the big and the second toe; the kneecap leaves its groove in the knee's turn; the hyoid bone stays when the mouth opens; no single finger or toe, no opposition of the thumb, no moving of the jaw forwards or sideways; on a narrow window the legend covers the feet a little.
+- Seeing a movement: three small movements stay under 10 pixels at 380 pixels also in the view of "Show"; in a small window "Show" stands out at most sliders; a drag from the front makes 13 of 32 pairs.
+- Tables: limits set by eye at the collarbone, the shoulder blade, fingers and toes, the sole and the knee's turn; open rows (OpenStax's plantar interossei, the internal oblique, Plate V of 38 CFR 4.71a, rows that no book of today speaks of); three pairs of parts that may lie left for right in the source; the longus colli on the left side only.
 
-To see the sign: open the app with the skin on, choose "Trunk" and move a slider for the first time. To try the fault that was fixed: turn the trunk and an elbow, then press "Rest position".
+Not removed: the sub-agents' three working folders under `.claude/worktrees`. Removing them is the human's.
 
-The review. A sub-agent with a brief and no other context reviewed the commit of slice 3 against the start of the branch.
+Next from me: nothing for a new goal until you name it.
 
-- The fault: with the spine and any other joint turned, "Rest position" and switching the mode off left the trunk and the head bent, up to 59 cm from rest. Fixed; a test holds it in four poses; in my browser every point of 1,144 parts came back.
-- The tests did not hold the directions that the guide states. They do now, for every slider of trunk and neck, both ways.
-- The first pull on the skin of the chest waited a second. Now 5 ms.
-- The neck lacked the levator scapulae, which Gray has on page 435. Added, four rows. One quotation had lost a condition; completed.
-- 24 quotations were found by the reviewer on their cited pages.
-
-Numbers, the longest edge of a muscle against its rest length, left and right: arm raised sideways 4.6 and 4.8 (22.0 before); hip bent 4.7 and 4.1 (19.2 before); blade turned 4.8 and 5.0; trunk forwards 3.1; head turned 4.1.
-
-What is not as it should be, and stays so in this part:
-
-- The blade's lower corner stands some centimetres off the ribs at the end of its turn.
-- The pelvis stands still, so the back is rounder than a real one when the trunk bends far.
-- The arms do not hang by their weight: with the trunk bent 30 degrees to one side, the hand passes into the thigh. Found by the review; named in the README and the help.
-- The flesh on the hip bone slides on it by up to 19 mm.
-- The floor of the mouth is drawn out when the head turns far.
-- A step of the trunk takes 0.12 s, which you accepted for this part. Computing the bend on the graphics card is an open point for later.
-
-Open in the tables:
-
-- The internal oblique in turning the trunk is left out, as you said, until a text of today has been read.
-- The reviewer doubts, from memory and without a source, that books of today turn the head to the same side with the semispinalis capitis, which I mark as differing on OpenStax alone. Your sample may settle it.
-- Plate V of 38 CFR 4.71a is a drawing and was not read. Rows that no book of today was found to speak of are listed in the verification.
-
-Checked: `npm run check` (188 tests) and `npm run smoke` on the development machine at `8c78c87`; Linux, Windows and macOS on the host at `e9b7818`, the commit before the review's fixes. Not verified: the host's run for `8c78c87`; whether meshes pass through one another; skin and organs by measurement; anatomy by anyone trained. The review's report is the reviewer's; I reproduced or read each finding before acting on it.
-
-Next from me, without waiting: slice 4, fingers and toes, on a branch of its own that begins at `8c78c87`.
-
-Source: [work record](/docs/progress-agent.md), handover-1.
+Source: [work record](/docs/progress-agent.md), closed-5; [archive](/docs/workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md).

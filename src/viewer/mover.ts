@@ -2,12 +2,21 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { NO_HANDLE, alongColumn, bend, columnTable, inOrder, levelAt, longestDirection, membership, pathLength, shareAt, sharesOf, spanOf, timesShares, turnInPlace, type BoneLine, type Column, type ColumnStep, type Joint, type JointsFile, type Pose, type Shares, type Span, type Turn } from '../model/movement';
+import { alongColumn, bend, columnTable, geared, hasHandle, inOrder, levelAt, longestDirection, membership, nearer, pathLength, shareAt, sharesOf, spanOf, tied, timesShares, turnInPlace, type BoneLine, type Column, type ColumnStep, type Joint, type JointsFile, type Pose, type Shares, type Span, type Turn } from '../model/movement';
 import type { Vec3 } from '../model/types';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
 /** Over how many metres the skin passes from what a joint of the shoulder girdle carries to what stays: wide, so that it is drawn out and not cut. Set by eye. */
 const SKIN_BAND = 0.08;
+/**
+ * Over how many metres the skin and the fasciae pass from the trunk to a
+ * limb at the limb's first joint, the shoulder and the hip: wide, so that
+ * they are drawn out over a hand's breadth and not cut along a line. Set
+ * by eye.
+ */
+const WRAP_BAND = 0.06;
+/** The same step between one limb and another, the hand beside the thigh and the two thighs: narrow, they are not grown together. */
+const LIMB_BAND = 0.015;
 /** Metres above and below a pin of the spine over which soft parts bend at it: more than the bones' own stretch, so that flesh and skin are bent and not creased. Set by eye. */
 const SOFT_ZONE = 0.03;
 /** Over how many metres a soft part passes from what goes with the head to what follows the neck by its height. Set by eye. */
@@ -58,6 +67,10 @@ export class Mover {
   private drawnFrom = Infinity;
   /** The highest level of each part's points, computed once. */
   private readonly topLevels = new Map<number, number>();
+  /** The pins that a joint leads: the joints of the fingers under "fingers". */
+  private readonly led = new Map<string, Joint[]>();
+  /** The bones of one finger or toe, and the other bones of its limb: key "limb finger". */
+  private readonly rayBones = new Map<string, { own: BoneLine[]; others: BoneLine[] }>();
 
   constructor(
     private readonly catalog: Catalog,
@@ -68,6 +81,7 @@ export class Mover {
     this.bones = file.bones;
     this.beyond = file.beyond;
     for (const joint of file.joints) {
+      if (joint.of) this.led.set(joint.of, [...(this.led.get(joint.of) ?? []), joint]);
       if (joint.from !== undefined) continue;
       const root = this.roots.get(joint.chain);
       if (!root || joint.order < root.order) this.roots.set(joint.chain, joint);
@@ -147,7 +161,55 @@ export class Mover {
 
   /** The joints of a limb that a grabbed place can move, from the far end towards the trunk: those with a movement that follows the pointer. */
   private handles(chains: readonly string[]): Joint[] {
-    return this.joints.filter((joint) => chains.includes(joint.chain) && !joint.span && !joint.pins && Object.keys(joint.axes).some((axis) => !NO_HANDLE.test(axis))).sort((a, b) => b.order - a.order);
+    return this.joints.filter((joint) => chains.includes(joint.chain) && !joint.span && !joint.pins && !joint.of && Object.keys(joint.axes).some((axis) => hasHandle(joint, axis))).sort((a, b) => b.order - a.order);
+  }
+
+  /** Where a joint begins on the limb: itself, or for the fingers and toes the first pin of each of them. */
+  private firstPins(joint: Joint): Joint[] {
+    return joint.leads ? (this.led.get(joint.id) ?? []).filter((pin) => pin.order === joint.order) : [joint];
+  }
+
+  /** How much each of some points belongs to one finger or toe: by the bones of that finger among the bones of its limb. */
+  private inRay(points: Float32Array, joint: Joint): Shares {
+    const key = joint.ray ? `${joint.chain} ray ${joint.ray}` : `${joint.chain} block ${joint.block}`;
+    let sets = this.rayBones.get(key);
+    if (!sets) {
+      // A pin of a finger has the bones of its finger; the sole has the bones of the foot under the talus.
+      const mine = (bone: BoneLine) => (joint.ray ? bone.ray === joint.ray : bone.block === joint.block);
+      const limb = this.bones.filter((bone) => bone.chain === joint.chain && bone.after === undefined);
+      this.rayBones.set(key, (sets = { own: limb.filter(mine), others: limb.filter((bone) => !mine(bone)) }));
+    }
+    return nearer(points, sets.own, sets.others, this.beyond, joint.band ?? 0.004);
+  }
+
+  /**
+   * The shares of a part for a pin of a finger or toe, held to that finger:
+   * a bone by its middle, anything soft point by point. Only the points that
+   * the pin would turn are asked.
+   */
+  private ofRay(joint: Joint, rest: Float32Array, shares: Shares): Shares {
+    if ((!joint.ray && !joint.block) || shares === 0) return shares;
+    if (typeof shares === 'number') {
+      const middle = new Float32Array(3);
+      for (let i = 0; i < rest.length; i++) middle[i % 3] = middle[i % 3]! + rest[i]! / (rest.length / 3);
+      const member = this.inRay(middle, joint);
+      return (typeof member === 'number' ? member : member[0]!) >= 0.5 ? shares : 0;
+    }
+    const asked: number[] = [];
+    for (let k = 0; k < shares.length; k++) if (shares[k]! > 0) asked.push(k);
+    if (asked.length === 0) return 0;
+    const points = new Float32Array(asked.length * 3);
+    for (let i = 0; i < asked.length; i++) points.set(rest.subarray(asked[i]! * 3, asked[i]! * 3 + 3), i * 3);
+    const member = this.inRay(points, joint);
+    if (typeof member === 'number') return member === 0 ? 0 : shares;
+    const out = new Float32Array(shares.length);
+    let any = false;
+    for (let i = 0; i < asked.length; i++) {
+      const share = shares[asked[i]!]! * member[i]!;
+      out[asked[i]!] = share;
+      if (share > 0) any = true;
+    }
+    return any ? out : 0;
   }
 
   /**
@@ -164,9 +226,11 @@ export class Mover {
     const part = this.catalog.parts[partIndex]!;
     const chains = this.partChains.get(partIndex) ?? [];
     for (const joint of this.handles(chains)) {
-      const shares = this.sharesFor(partIndex, joint, buffers.rest, part.group, part.id);
-      const mean = typeof shares === 'number' ? shares : shares.reduce((sum, v) => sum + v, 0) / shares.length;
-      if (mean >= 0.5) return joint;
+      for (const first of this.firstPins(joint)) {
+        const shares = this.sharesFor(partIndex, first, buffers.rest, part.group, part.id);
+        const mean = typeof shares === 'number' ? shares : shares.reduce((sum, v) => sum + v, 0) / shares.length;
+        if (mean >= 0.5) return joint;
+      }
     }
     return null;
   }
@@ -242,7 +306,13 @@ export class Mover {
         }
         const partly = this.mixed.has(`${partIndex} ${chain}`);
         if (!partly && !this.whole.has(`${partIndex} ${chain}`)) continue;
-        if (shareAt(joint, at[0], at[1], at[2]) >= 0.5 && lies(chain, 1, partly)) return joint;
+        const below = this.firstPins(joint).some((first) => {
+          if (shareAt(first, at[0], at[1], at[2]) < 0.5) return false;
+          if (!first.ray) return true;
+          const member = this.inRay(one, first);
+          return (typeof member === 'number' ? member : member[0]!) >= 0.5;
+        });
+        if (below && lies(chain, 1, partly)) return joint;
       }
     }
     return null;
@@ -254,8 +324,17 @@ export class Mover {
    * limbs. The neck stands on the bent trunk.
    */
   placeOf(joint: Joint, axis: string): { point: Vec3; axis: Vec3 } {
+    return this.carried(joint, joint.axes[axis]!);
+  }
+
+  /** Where a joint's point is now, and which way its limb runs from it: `along`, carried like an axis. */
+  alongOf(joint: Joint): { point: Vec3; along: Vec3 } {
+    const now = this.carried(joint, joint.along);
+    return { point: now.point, along: now.axis };
+  }
+
+  private carried(joint: Joint, direction: Vec3): { point: Vec3; axis: Vec3 } {
     const origin = joint.pivot ?? joint.point;
-    const direction = joint.axes[axis]!;
     const two = new Float32Array([...origin, origin[0] + direction[0], origin[1] + direction[1], origin[2] + direction[2]]);
     const carry = () => {
       const level = joint.pins ? joint.pins.first : this.rootLevel(joint.chain);
@@ -411,6 +490,9 @@ export class Mover {
 
   private sharesNew(index: number, joint: Joint, rest: Float32Array, group: string, id: string): Shares {
     if (joint.stays.includes(id)) return 0;
+    // A muscle that is tied at both ends, from the jaw to the hyoid bone: each point by how near it lies to which end.
+    const tie = joint.ties?.find((t) => t.part === id);
+    if (tie) return tied(rest, tie.turns, tie.stays);
     const hard = HARD_GROUPS.has(group);
     const hangs = this.hanging.get(joint.id);
     let shares: Shares = 1;
@@ -424,18 +506,22 @@ export class Mover {
       if (!partly && !this.whole.has(inLimb)) return 0;
       shares = sharesOf(joint, rest, hard, joint.carries.includes(id));
       // A bone does not bend: it goes by its middle alone.
-      if (shares === 0 || hard || !partly) return shares;
+      if (shares === 0 || hard || !partly) return this.ofRay(joint, rest, shares);
     }
     // A part that hangs on the joint only in part: each point by the bone it is nearest to.
     const level = this.levelOf(joint, group);
-    const member = this.member(index, joint.chain, level, hangs && group === 'skin' ? SKIN_BAND : undefined, rest);
+    const wraps = group === 'skin' || group === 'fascia';
+    const member =
+      wraps && !hangs && this.roots.get(joint.chain) === joint
+        ? this.wrapped(index, joint.chain, rest)
+        : this.member(index, joint.chain, level, hangs && wraps ? SKIN_BAND : undefined, rest);
     // A muscle between the trunk and what hangs on the joint follows it by its run, from where it leaves the trunk to its far end: at the limb's first joint, at the shoulder blade and at the collarbone.
     if (group === 'muscle' && (hangs || this.roots.get(joint.chain) === joint)) {
       const span = spanOf(rest, member);
       this.spans.set(`${index} ${joint.id}`, span);
       if (span) return span.run;
     }
-    return timesShares(shares, member);
+    return this.ofRay(joint, rest, timesShares(shares, member));
   }
 
   /**
@@ -450,7 +536,29 @@ export class Mover {
     if (!next || !hangs) return 0;
     if (hangs.whole.has(index)) return 1;
     if (HARD_GROUPS.has(group) || !hangs.partly.has(index)) return 0;
-    return this.member(index, joint.chain, next.from!, group === 'skin' ? SKIN_BAND : undefined, rest);
+    return this.member(index, joint.chain, next.from!, group === 'skin' || group === 'fascia' ? SKIN_BAND : undefined, rest);
+  }
+
+  /**
+   * How much each point of the skin or of a fascia belongs to a limb at the
+   * limb's first joint. Towards the trunk the step is wide (WRAP_BAND): the
+   * skin is one sheet from the chest onto the arm and is drawn out there.
+   * Towards another limb it is narrow: the hand lies beside the thigh and is
+   * not grown to it. Computed once.
+   */
+  private wrapped(index: number, chain: string, rest: Float32Array): Shares {
+    const key = `${index} ${chain} wrapped`;
+    let member = this.members.get(key);
+    if (member !== undefined) return member;
+    const bones = this.bonesNear(chain);
+    const own = bones.filter((bone) => bone.chain === chain && bone.after === undefined);
+    const otherLimb = (bone: BoneLine) => bone.chain !== null && bone.chain !== chain && bone.chain !== 'head' && bone.after === undefined;
+    const limbs = bones.filter(otherLimb);
+    const trunk = bones.filter((bone) => !own.includes(bone) && !otherLimb(bone));
+    const wide = nearer(rest, own, trunk, this.beyond, WRAP_BAND);
+    member = wide === 0 || limbs.length === 0 ? wide : timesShares(wide, nearer(rest, own, limbs, this.beyond, LIMB_BAND));
+    this.members.set(key, member);
+    return member;
   }
 
   private member(index: number, chain: string, level: number, band: number | undefined, rest: Float32Array): Shares {
@@ -575,9 +683,11 @@ export class Mover {
   private turnsOf(chain: string): { joint: Joint; axis: string; angle: number }[] {
     const turns: { joint: Joint; axis: string; angle: number }[] = [];
     for (const joint of this.joints) {
-      if (joint.chain !== chain) continue;
-      for (const [axis, angle] of Object.entries(this.pose[joint.id] ?? {})) {
-        if (angle !== 0) turns.push({ joint, axis, angle });
+      // A joint that leads pins turns nothing itself; a pin takes its part of the leading joint's angle.
+      if (joint.chain !== chain || joint.leads) continue;
+      for (const [axis, value] of Object.entries(this.pose[joint.of ?? joint.id] ?? {})) {
+        const angle = joint.of ? geared(joint, axis, value) : value;
+        if (angle !== 0 && joint.axes[axis]) turns.push({ joint, axis, angle });
       }
     }
     return inOrder(turns);

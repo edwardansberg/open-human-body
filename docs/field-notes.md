@@ -705,3 +705,59 @@ File: `documents.md`; `plan.md`.
 Kind: Friction, small.
 
 The owner took a goal in two parts after its third slice. The framework has one active work record and one plan for a workstream; nothing says how a part is cut off. The builder kept the plan as it was with a note, rewrote the record's scope and criteria to the first part alone, and will start the second part on a new branch from the handed-over commit while the first waits for acceptance, so for a while the record on the new branch describes a result that is under review elsewhere. Proposal: in `documents.md`, one paragraph on a workstream that is split: which record the second part gets, and from when.
+
+### 79. A source that only a sub-agent read
+
+File: `evidence.md`; `collaboration.md`.
+Kind: Friction, small.
+
+The tables of fingers and toes compare each row with a textbook of today. The builder could not open that book's pages with its own tools and sent two sub-agents, which could. Their reports named tables and figures and gave the muscles' actions. The framework says that another agent's report is not one's own check, and the verification says so for these rows. But the product's own text, the `source` of a differing row, names the book as any other source: a reader of the app cannot see who read it. One report also said the book's licence differs from what the repository's documents say, which the builder could not check either. Proposal: in `evidence.md`, one line on a fact that reaches the product through another agent's reading: record who read it where the fact is stored, or have a second reader confirm it before it ships.
+
+### 80. A rule that was built, looked at and taken out
+
+File: `build.md`; `evidence.md`.
+Kind: Worked, with a gap.
+
+For the skin under a raised arm the builder tried a second rule after the planned one. Its numbers could not be read as better or worse before the picture was seen, and the picture was plainly worse. The builder took the rule out and wrote into the verification what it was and why it failed. The framework's evidence format has Passed, Failed, Skipped and Pending for a check; it has no place for "tried and withdrawn", and a later agent who reads only the code would try the same idea again. The builder put it under the check that it belongs to, as part of the result.
+
+### 81. Three agents stopped by one limit
+
+File: `collaboration.md`; `build.md`.
+Kind: Worked.
+
+On 2026-12-03 a usage limit stopped the builder and its two sub-agents within minutes of one another. The owner session looked, read only, at the branch, the pull request and the two worktrees, and wrote to the builder what it found and that the human's "Try again" approved nothing. A message to each sub-agent continued it from where it stood; neither had to begin anew, and the last upload was whole. What made this cheap was written down before: "save and upload after each package", and the sub-agents' own saved state. The framework says to resume compatible work; it says nothing about work that a sub-agent holds when its parent stops, and here the owner's inspection filled that.
+
+### 82. A trial that passes and does not
+
+File: `evidence.md`; `statuses.md`.
+Kind: Gap.
+
+The criterion read: a sub-agent with the guide alone adds turning the bent knee. The sub-agent added it, and reported that the guide alone had not been enough: it wrote two mechanisms that the guide did not have. Passed, Failed, Skipped and Pending have no place for this. "Passed" hides what the trial was for, which was the guide; "Failed" hides that the movement is built and tested. The builder wrote "Passed with a qualification" and put the qualification into the same sentence as the result. A criterion about a document would be better written as what the reader must not need: "without reading code".
+
+### 83. A fault under the goal
+
+File: `build.md`; `documents.md`.
+Kind: Friction, small.
+
+The review of the Movement goal found that the left hand's muscle was marked in the right hand. The cause lay in the first goal's data: two meshes of the source in each other's place. "Fix in-scope defects" covered the correction, and it changed the model's revision and fourteen generated files of the audit. Looking further, the builder found three more pairs that may be exchanged and left them, because no table names them and it cannot judge them. Such a thing is neither a defect of this goal nor accepted debt: the debt file is for what the human accepted. The builder named it in the data's own document and in the handover.
+
+### 84. What three checks at one size could not find
+
+File: `evidence.md`; `build.md`.
+Kind: Gap.
+
+The human looked at the first half and wrote that the collarbone goes up but not down, back but not front. Every slider worked. The builder had looked at 1280 by 800, the independent reviewer had used no browser, the owner session had checked at 1280 by 800; the human's window was the app's own browser pane, 380 pixels wide, where the body is 170 pixels tall and a shoulder lowered by two centimetres crosses two pixels. "Passed in the agent's browser" was true and said nothing of this. The owner session then wrote the requirement as an outcome for a person, "reaches each direction and sees that it happened", and asked for the window sizes in the handover. Two things would have found it earlier: a check names its window size, and the smallest size is the one the human is known to use; and a criterion about a control is written as what the person perceives, not as what the control does.
+
+### 85. A measure for "seen"
+
+File: `evidence.md`.
+Kind: Worked.
+
+"Hard to see" had to become a number before it could be repaired or tested: pixels crossed from rest to the end of a movement, and the part of that way that lies across the screen. With 10 pixels and 0.6 the numbers gave back the human's four words exactly, up and back seen, down and front not, which is what made the builder trust them. The first rule built on them, a view along the movement's axis, was right by the numbers and wrong for a person: it showed the shoulder drawn forwards from straight above, a skull and two hands. The numbers found the fault; a look at the result found the wrong repair.
+
+### 86. The handover's own list of faults made the decision quick
+
+File: `checkpoint.md`.
+Kind: Worked.
+
+The builder had met "a person sees that it happened" by letting the view fly to the joint when a slider was moved, and had written under "what is not as it should be": the view moves by itself and there is no switch for it. The human tried it and called it disturbing. The owner session wrote that the builder's own line had made this a quick decision: nobody had to find out first whether it was a fault or a wish. The same line shows the other half: the builder knew it was doubtful and built it without asking. The requirement had named two thoughts, to offer a view or to go to it; the cheaper to undo was the button alone. A line under "not as it should be" that names a behaviour of the product, and not a limit of the work, is a decision that was taken alone.

@@ -132,6 +132,44 @@ describe('the order of turns', () => {
   });
 });
 
+describe('the turn of the bent knee', () => {
+  it('turns the shin, the foot and the kneecap around the shin as it then lies, and leaves the thigh', () => {
+    for (const side of ['left', 'right']) {
+      const out = side === 'left' ? 1 : -1;
+      const knee = joint(`${side}-knee`);
+      const ankle = joint(`${side}-ankle`).point;
+      const thigh = below(knee, -0.2);
+      const toes: [number, number, number] = [ankle[0], ankle[1] - 0.03, ankle[2] + 0.1];
+      const front = index.parts.find((p) => p.name === `${side} patella`)!;
+      const kneecap = [(front.min[0] + front.max[0]) / 2, (front.min[1] + front.max[1]) / 2, (front.min[2] + front.max[2]) / 2];
+      const points = { [`${side} femur`]: [thigh], [`${side} tibia`]: [below(knee, 0.1), [...ankle]], [`${side} second metatarsal bone`]: [toes], [`${side} patella`]: [kneecap] };
+      const bent = moverWith(points);
+      bent.mover.setAngle(`${side}-knee`, 'flexion', radians(90));
+      const turned = moverWith(points);
+      turned.mover.setAngle(`${side}-knee`, 'flexion', radians(90));
+      turned.mover.setAngle(`${side}-knee`, 'medial rotation', radians(-20));
+      // The thigh stays. The ankle lies on the line of the turn and stays where the bend put it, within millimetres.
+      expect(far(turned.now(`${side} femur`)[0]!, thigh), side).toBeLessThan(1e-6);
+      expect(far(turned.now(`${side} tibia`)[1]!, bent.now(`${side} tibia`)[1]!), side).toBeLessThan(0.004);
+      // The toes go outwards, away from the other leg, and keep their distance from the ankle: the foot is turned, not bent.
+      const toesBent = bent.now(`${side} second metatarsal bone`)[0]!;
+      const toesTurned = turned.now(`${side} second metatarsal bone`)[0]!;
+      expect(toesTurned[0]! * out, side).toBeGreaterThan(toesBent[0]! * out + 0.02);
+      expect(far(toesTurned, turned.now(`${side} tibia`)[1]!), side).toBeCloseTo(far(toes, ankle), 4);
+      // The kneecap goes with the shin, as in bending.
+      expect(far(turned.now(`${side} patella`)[0]!, bent.now(`${side} patella`)[0]!), side).toBeGreaterThan(0.01);
+      // The same pose whichever slider was moved first.
+      const other = moverWith(points);
+      other.mover.setAngle(`${side}-knee`, 'medial rotation', radians(-20));
+      other.mover.setAngle(`${side}-knee`, 'flexion', radians(90));
+      expect(far(other.now(`${side} second metatarsal bone`)[0]!, toesTurned), side).toBeLessThan(1e-6);
+      // Back to rest.
+      turned.mover.rest();
+      expect(far(turned.now(`${side} second metatarsal bone`)[0]!, toes), side).toBeLessThan(1e-6);
+    }
+  });
+});
+
 describe('the joint that a grabbed place hangs on', () => {
   const forearm = below(joint('left-elbow'), 0.12);
   const upperArm = below(joint('left-shoulder'), 0.15);

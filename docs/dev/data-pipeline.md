@@ -96,3 +96,7 @@ Add its description to `SOURCES` in `build.mjs`, give its parts that source id, 
 ## Known gaps of the source
 
 BodyParts3D 4.0 has no nerves outside the head, no spinal cord, no lung tissue, no muscles of the face, few ligaments, no lymph nodes and no middle or inner ear. The model is of one adult male. What Z-Anatomy has of these is taken from it; a few parts are hand-made; what is still missing is listed in [the audit](../audit/README.md).
+
+Two files of BodyParts3D lie in each other's place: the mesh that its lists call the left flexor pollicis brevis is in the right hand, and the right one in the left. The build reads each from the other's file (`EXCHANGED_FILES` in `tools/data/build.mjs`), so that id, name, sets and place agree; `tests/movement.test.ts` asks of every part that a table of movements names that it lies in the half of the body its name says. Found by a review on 2026-12-03.
+
+Not corrected, and not judged: of the 2,609 parts with a side, 39 have the middle of their box in the other half, all within 5 cm of the middle line. Most are parts of the liver, the heart and the stomach, which lie across it. Three pairs look exchanged by one to two centimetres, each at the same distance on either side: the middle pharyngeal constrictor, the ascending lumbar vein and the brachium of the superior colliculus. Nobody trained has looked at them.

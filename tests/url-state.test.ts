@@ -36,6 +36,10 @@ describe('url state', () => {
     expect(hash).toBe('move=left-elbow.flexion:90,left-shoulder.medial_rotation:-30.3,jaw.opening:20');
     expect(decodeState(`#${hash}`)).toEqual({ move: { 'left-elbow flexion': 90, 'left-shoulder medial rotation': -30.3, 'jaw opening': 20 } });
     // The mode on with every joint at rest.
+    // A joint whose name has two hyphens: the big toe.
+    const toe = encodeState({ move: { 'left-big-toe flexion': -30, 'right-sole inversion': 20 } });
+    expect(toe).toBe('move=left-big-toe.flexion:-30,right-sole.inversion:20');
+    expect(decodeState(`#${toe}`)).toEqual({ move: { 'left-big-toe flexion': -30, 'right-sole inversion': 20 } });
     expect(encodeState({ move: {} })).toBe('move=rest');
     expect(decodeState('#move=rest')).toEqual({ move: {} });
     expect(encodeState({})).toBe('');

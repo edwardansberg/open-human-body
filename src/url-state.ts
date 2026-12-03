@@ -67,7 +67,7 @@ export function decodeState(hash: string): UrlState {
   if (move) {
     state.move = {};
     for (const pair of move === 'rest' ? [] : move.split(',')) {
-      const match = /^([a-z]+(?:-[a-z]+)?)\.([a-z_]+):(-?\d+(?:\.\d+)?)$/.exec(pair);
+      const match = /^([a-z]+(?:-[a-z]+)*)\.([a-z_]+):(-?\d+(?:\.\d+)?)$/.exec(pair);
       if (match && Math.abs(Number(match[3])) <= 360) state.move[`${match[1]} ${match[2]!.replace(/_/g, ' ')}`] = Number(match[3]);
     }
   }

@@ -1,10 +1,11 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
-import { MOVEMENTS, NOT_YET, marksFor, nearEndOf, type JointMovements, type Mark, type MovementPair, fitted } from './content/movements';
+import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, reachOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
-import { NO_HANDLE, type Joint, type JointsFile } from './model/movement';
+import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
+import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -13,6 +14,16 @@ import { BodyModel } from './viewer/body-model';
 import { Mover } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
+
+/**
+ * A movement that crosses fewer pixels than this from rest to its end is not
+ * seen: then "Show" beside its slider stands out. Set by eye: the shoulder
+ * that is lowered by two centimetres crosses 2 pixels with the whole body in
+ * a window 380 pixels wide, and 15 when the view has come near.
+ */
+const SEEN_PIXELS = 10;
+/** Nor is a movement of which less than this part lies across the screen: the rest runs towards the viewer or away. */
+const SEEN_ACROSS = 0.6;
 
 /** Layers shown on a first visit. */
 const DEFAULT_LAYERS = ['skeleton', 'muscles', 'nervous', 'vessels', 'organs'];
@@ -82,6 +93,8 @@ export class App {
       this.updateHover();
       return this.navigation.update(dt);
     };
+    // What is seen of a movement depends on the size of the view: "Show" beside a slider is judged anew.
+    window.addEventListener('resize', () => this.queueUi());
     canvas.addEventListener('keydown', (event) => this.shortcut(event));
     document.addEventListener('keydown', (event) => {
       if (event.key === '/' && !(event.target instanceof HTMLInputElement)) {
@@ -309,10 +322,16 @@ export class App {
   private readonly fittedMovements = new Map<string, JointMovements>();
   private moverLoading: Promise<Mover> | null = null;
 
+  /** How far a pair of a joint goes as the joint stands: the turn of the knee goes only as far as the knee is bent. */
+  private reach(jointId: string, pair: MovementPair): { forth: number; back: number } {
+    return reachOf(pair, (axis) => this.jointDegrees.get(`${jointId} ${axis}`) ?? 0);
+  }
+
   /**
    * Turns a joint. Degrees count from the rest position: positive is the
    * pair's first movement (bending), negative its opposite. The value is
-   * held within the typical range.
+   * held within the typical range, and within what the joint can make as it
+   * stands.
    */
   setJointAngle(jointId: string, axis: string, degrees: number): void {
     const joint = this.mover?.joint(jointId);
@@ -320,24 +339,40 @@ export class App {
     const pair = movements?.pairs.find((p) => p.axis === axis);
     if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
     if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
-    const held = Math.min(pair.forth.limit, Math.max(-pair.back.limit, degrees));
+    const reach = this.reach(jointId, pair);
+    const held = Math.min(reach.forth, Math.max(-reach.back, degrees));
     const key = `${jointId} ${axis}`;
     const before = this.jointDegrees.get(key) ?? 0;
     if (held === before) return;
-    if (held === 0) this.jointDegrees.delete(key);
-    else this.jointDegrees.set(key, held);
+    // Taken out and put in again, so that the list stays in the order in which the joints were turned last.
+    this.jointDegrees.delete(key);
+    if (held !== 0) this.jointDegrees.set(key, held);
     const direction = held > before ? 'forth' : 'back';
     // The lengths of the parts that will be marked, before and after the step: is each getting longer or shorter?
     const marked = marksFor(pair, direction, joint.side, this.catalog.parts).flatMap((row) => row.parts);
     const lengths = new Map(marked.map((index) => [index, this.mover!.lengthNow(index)]));
     this.mover.setAngle(jointId, axis, (held * Math.PI) / 180);
+    // A pair that needs this axis goes only as far as the joint now stands around it: it is taken back with it,
+    // and keeps its place in the order of the turns.
+    for (const other of movements.pairs) {
+      if (other.needs?.axis !== axis) continue;
+      const otherKey = `${jointId} ${other.axis}`;
+      const stands = this.jointDegrees.get(otherKey) ?? 0;
+      const within = this.reach(jointId, other);
+      const kept = Math.min(within.forth, Math.max(-within.back, stands));
+      if (kept === stands) continue;
+      if (kept === 0) this.jointDegrees.delete(otherKey);
+      else this.jointDegrees.set(otherKey, kept);
+      this.mover.setAngle(jointId, other.axis, (kept * Math.PI) / 180);
+    }
     this.trend.clear();
     for (const [index, earlier] of lengths) {
       const now = this.mover.lengthNow(index);
       if (earlier !== null && now !== null) this.trend.set(index, now - earlier);
     }
     // At rest nothing is made and nothing is marked. A joint that has come back to rest while another is
-    // still turned is not marked either: the marks go to the one that was turned last before it.
+    // still turned is not marked either: the first place goes to the one that was turned last before it.
+    // Every other joint that is away from rest is marked as well, after it (heldMoves).
     this.activeMove = held !== 0 ? { joint, movements, pair, direction, degrees: held } : this.lastTurned();
     this.applyMarks();
     this.queueUi();
@@ -354,6 +389,38 @@ export class App {
     const movements = this.movementsOf(jointId!);
     const pair = movements?.pairs.find((p) => p.axis === axis.join(' '));
     return joint && movements && pair ? { joint, movements, pair, direction: degrees > 0 ? 'forth' : 'back', degrees } : null;
+  }
+
+  /** Where the joints of one side of the body stand, for the rows that hold only "when the fingers are bent". */
+  private standing(side: string): Standing {
+    return (joint, axis) => this.jointDegrees.get(`${side === 'both' ? '' : `${side}-`}${joint} ${axis}`) ?? 0;
+  }
+
+  /** The movements that are away from rest, as the marks need them. */
+  private heldForMarks() {
+    return this.heldMoves().map((h) => ({ pair: h.pair, direction: h.direction, side: h.joint.side, degrees: h.degrees, standing: this.standing(h.joint.side), reach: this.reach(h.joint.id, h.pair) }));
+  }
+
+  /**
+   * Every movement that is away from rest, in the order in which the marks
+   * count: the one that is being made, then the others, the one turned last
+   * first. A joint that is held in a pose is marked for the movement that
+   * leads from rest to that pose.
+   */
+  private heldMoves(): NonNullable<typeof this.activeMove>[] {
+    const active = this.activeMove;
+    if (!active) return [];
+    const held = [active];
+    for (const [key, degrees] of [...this.jointDegrees].reverse()) {
+      const [jointId, ...words] = key.split(' ');
+      const axis = words.join(' ');
+      if (jointId === active.joint.id && axis === active.pair.axis) continue;
+      const joint = this.mover?.joint(jointId!);
+      const movements = this.movementsOf(jointId!);
+      const pair = movements?.pairs.find((p) => p.axis === axis);
+      if (joint && movements && pair) held.push({ joint, movements, pair, direction: degrees > 0 ? 'forth' : 'back', degrees });
+    }
+    return held;
   }
 
   /**
@@ -424,8 +491,8 @@ export class App {
       return (place.axis[0] * toEye[0]! + place.axis[1] * toEye[1]! + place.axis[2] * toEye[2]!) / length;
     };
     // Not the turning of the limb around itself: that has its slider.
-    const candidates = pairs.filter((p) => !NO_HANDLE.test(p.axis));
-    const pair = (candidates.length > 0 ? candidates : pairs).reduce((best, p) => (Math.abs(towardsViewer(p.axis)) > Math.abs(towardsViewer(best.axis)) ? p : best));
+    const axis = draggedAxis(joint, pairs.map((p) => p.axis), towardsViewer);
+    const pair = pairs.find((p) => p.axis === axis)!;
     const towards = towardsViewer(pair.axis);
     const facing = towards >= 0 ? 1 : -1;
     const onScreen = () => {
@@ -442,6 +509,42 @@ export class App {
       wanted = Math.min(pair.forth.limit, Math.max(-pair.back.limit, wanted + degrees));
       this.turnOnScreen(joint.id, pair.axis, Math.round(wanted * 10) / 10);
     };
+    // Seen from the side of two of its axes at once, as the collarbone from the side of the body, a joint has two
+    // movements that both lie across the screen: the shoulder goes up and down, and forwards and back. The grabbed
+    // place follows the pointer in both.
+    const edgeOn = pairs.filter((p) => hasHandle(joint, p.axis) && Math.abs(towardsViewer(p.axis)) < 0.3);
+    if (edgeOn.length === 2 && hit) {
+      const project = (p: readonly number[]) => {
+        const q = camera.position.clone().set(p[0]!, p[1]!, p[2]!).project(camera);
+        return q.z > 1 ? null : { x: ((q.x + 1) / 2) * rect.width, y: ((1 - q.y) / 2) * rect.height };
+      };
+      let grabbed: [number, number, number] = [hit.point.x, hit.point.y, hit.point.z];
+      const wanted = new Map(edgeOn.map((p) => [p.axis, this.jointDegrees.get(`${joint.id} ${p.axis}`) ?? 0]));
+      let last = { x: clientX, y: clientY };
+      return (x, y) => {
+        const dx = x - last.x;
+        const dy = y - last.y;
+        last = { x, y };
+        for (const p of edgeOn) {
+          const place = mover.placeOf(joint, p.axis);
+          // What hangs on the far end of the collarbone goes where that end goes; anything else turns around the joint.
+          const from = joint.slides?.axes.includes(p.axis) ? joint.slides.end : grabbed;
+          const arm = from.map((v, i) => v - place.point[i]!) as [number, number, number];
+          const step = endAfter(place.point, place.axis, arm, 1).map((v, i) => v - from[i]!);
+          const a = project(grabbed);
+          const b = project(grabbed.map((v, i) => v + step[i]!));
+          if (!a || !b) continue;
+          // Pixels that the grabbed place crosses for one degree; a movement that crosses none is left alone.
+          const sx = b.x - a.x;
+          const sy = b.y - a.y;
+          const before = wanted.get(p.axis)!;
+          const now = Math.min(p.forth.limit, Math.max(-p.back.limit, before + (dx * sx + dy * sy) / (sx * sx + sy * sy + 0.01)));
+          wanted.set(p.axis, now);
+          grabbed = grabbed.map((v, i) => v + step[i]! * (now - before)) as [number, number, number];
+          this.turnOnScreen(joint.id, p.axis, Math.round(now * 10) / 10);
+        }
+      };
+    }
     if (Math.abs(towards) < 0.3) {
       // Seen along the swing: up the screen bends. Pulling the grabbed place up to the height of the joint is a right angle.
       const radius = Math.max(40, Math.hypot(clientX - start.x, clientY - start.y));
@@ -465,6 +568,134 @@ export class App {
     };
   }
 
+  /**
+   * The view in which a movement of a joint is seen: the joint and the whole
+   * way of what it moves, from the end of one movement of the pair to the
+   * end of the other, fill the window (`sweptBox`), and the camera stands in
+   * front of the body or at the joint's side, where more of the movement
+   * lies across the screen (`lookFrom`). The view comes as near as the
+   * smaller of the two movements needs to cross twice SEEN_PIXELS, and no
+   * nearer: the lowered shoulder goes down by two centimetres, and in a
+   * small window that takes a view of the collarbones alone, in a large one
+   * the chest and the head stay in it. The turning of a limb around itself
+   * is seen from any side: for it the view keeps its direction and only
+   * comes near.
+   */
+  private viewOfMovement(joint: Joint, pair: MovementPair): View {
+    const mover = this.mover!;
+    const place = mover.placeOf(joint, pair.axis);
+    const { along } = mover.alongOf(joint);
+    const reach = reachFrom(joint, mover.joints, this.catalog.bodyBounds().max[1]);
+    const arm = along.map((v) => v * reach) as [number, number, number];
+    const twist = NO_HANDLE.test(pair.axis);
+    // On a narrow window the legend lies over the lower edge of the view, from side to side: the movement is put
+    // into what is left above it.
+    const canvas = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
+    const legend = (document.getElementById('move-legend') as HTMLElement).getBoundingClientRect();
+    const covered = legend.width > canvas.width * 0.7 && canvas.height > 0 ? Math.min(0.5, Math.max(0, canvas.bottom - legend.top) / canvas.height) : 0;
+    // How far the far end goes in the smaller of the two movements, in metres; of a limb that turns around itself, a place on its surface.
+    const outwards = twist ? Math.max(0.04, reach / 4) : Math.hypot(...arm.map((v, i) => v - place.axis[i]! * (arm[0] * place.axis[0] + arm[1] * place.axis[1] + arm[2] * place.axis[2])));
+    const ways = [pair.forth.limit, pair.back.limit].filter((limit) => limit > 0).map((limit) => 2 * outwards * Math.sin((Math.min(limit, twist ? 90 : 180) * Math.PI) / 360));
+    const smallest = ways.length > 0 ? Math.min(...ways) : 0;
+    // Half the side of the least box: such that this way crosses twice SEEN_PIXELS, between a hand's breadth and the reach of the joint.
+    const nearest = joint.leads ? 0.06 : 0.07;
+    const room = Math.min(canvas.width, canvas.height * (1 - covered));
+    const least = Math.max(nearest, Math.min(Math.max(nearest, reach), (0.7 * room * smallest) / (4 * SEEN_PIXELS)));
+    const box = sweptBox(place.point, place.axis, arm, pair.back.limit, pair.forth.limit, twist, least);
+    const view = this.navigation.viewOfBox(box.min, box.max, 0.7 * (1 - covered), twist ? undefined : lookFrom(place.axis, along, joint.side));
+    if (covered === 0) return view;
+    // The camera goes down by half of what is covered, so that the box stands in the middle of the rest.
+    const sight = view.target.map((v, i) => v - view.position[i]!);
+    const far = Math.hypot(sight[0]!, sight[1]!, sight[2]!) || 1;
+    const up = sideways(sight as [number, number, number], [0, 1, 0]);
+    const down = covered * far * Math.tan((this.viewer.camera.fov * Math.PI) / 360);
+    return { position: view.position.map((v, i) => v - up[i]! * down) as View['position'], target: view.target.map((v, i) => v - up[i]! * down) as View['target'] };
+  }
+
+  /**
+   * What a person sees of a movement as the view stands, when the joint goes
+   * from rest to the end of that movement: how many pixels the far end of
+   * what the joint moves travels on the screen, and which part of its way
+   * lies across the screen. A small movement in a small window gives a few
+   * pixels; one that runs towards the viewer a small part. Either way nobody
+   * sees that it was made. With another `camera`: what would be seen from
+   * there.
+   */
+  private seenOf(joint: Joint, pair: MovementPair, direction: 'forth' | 'back', camera = this.viewer.camera): { pixels: number; across: number } {
+    const mover = this.mover!;
+    const within = this.reach(joint.id, pair);
+    const twist = NO_HANDLE.test(pair.axis);
+    // Of a limb that turns around itself, a quarter turn at most: beyond it the place that is watched comes back.
+    const limit = Math.max(twist ? -90 : -360, Math.min(twist ? 90 : 360, direction === 'forth' ? within.forth : -within.back));
+    if (limit === 0) return { pixels: Infinity, across: 1 };
+    const rect = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
+    const place = mover.placeOf(joint, pair.axis);
+    const { along } = mover.alongOf(joint);
+    const reach = reachFrom(joint, mover.joints, this.catalog.bodyBounds().max[1]);
+    // A turn of the limb around itself moves no point of its axis: there the measure is a place beside the axis, on
+    // the viewer's side, as far out as the foot stands from the shin or the shoulder from the spine. It is seen from
+    // any side, so it is never a reason to turn the view, only to come near.
+    const eye = camera.position;
+    const sight = [place.point[0] - eye.x, place.point[1] - eye.y, place.point[2] - eye.z];
+    const beside = twist ? sideways(place.axis, sight.map((v) => -v)) : [0, 0, 0];
+    const out = Math.max(0.04, reach / 4);
+    const arm = along.map((v, i) => v * reach + beside[i]! * out) as [number, number, number];
+    // The camera may have been moved since the last picture was drawn: where it stands now counts.
+    camera.updateMatrixWorld();
+    const onScreen =(p: readonly number[]) => {
+      const q = camera.position.clone().set(p[0]!, p[1]!, p[2]!).project(camera);
+      return q.z > 1 ? null : { x: (q.x * rect.width) / 2, y: (q.y * rect.height) / 2 };
+    };
+    const start = place.point.map((v, i) => v + arm[i]!);
+    const end = endAfter(place.point, place.axis, arm, limit);
+    const from = onScreen(start);
+    const to = onScreen(end);
+    return { pixels: from && to ? Math.hypot(to.x - from.x, to.y - from.y) : 0, across: twist ? 1 : across([end[0] - start[0]!, end[1] - start[1]!, end[2] - start[2]!], sight) };
+  }
+
+  /** Turns the view to where a movement of a joint is seen, and brings the joint near. */
+  showMovement(jointId: string, axis: string): void {
+    const joint = this.mover?.joint(jointId);
+    const pair = this.movementsOf(jointId)?.pairs.find((p) => p.axis === axis);
+    if (!this.mover || !joint || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
+    const view = this.viewOfMovement(joint, pair);
+    const now = this.navigation.getView();
+    const apart = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+    // There already: no flight for nothing.
+    if (apart(view.position, now.position) < 0.02 && apart(view.target, now.target) < 0.02) return;
+    this.navigation.flyTo(view, 0.7);
+  }
+
+  /**
+   * Whether "Show" beside a slider would help as the view stands: one of the
+   * slider's two movements would cross fewer than SEEN_PIXELS of the screen
+   * from rest to its end, or less than SEEN_ACROSS of it would lie across
+   * the screen, and in the view that "Show" goes to it would be seen. A
+   * person who lowers the shoulder with the whole body in a small window, or
+   * draws it forwards while looking from the front, sees nothing happen:
+   * there the button stands out. The view itself is moved by nothing but
+   * the person's hand, "Show" and "Reset view".
+   */
+  showHelps(jointId: string, axis: string): boolean {
+    const joint = this.mover?.joint(jointId);
+    const pair = this.movementsOf(jointId)?.pairs.find((p) => p.axis === axis);
+    if (!joint || !pair) return false;
+    const directions = ['forth', 'back'] as const;
+    const seenFrom = (camera = this.viewer.camera) =>
+      directions.map((direction) => {
+        const seen = this.seenOf(joint, pair, direction, camera);
+        return seen.pixels >= SEEN_PIXELS && seen.across >= SEEN_ACROSS;
+      });
+    const now = seenFrom();
+    if (now.every(Boolean)) return false;
+    const view = this.viewOfMovement(joint, pair);
+    const there = this.viewer.camera.clone();
+    there.position.set(...view.position);
+    there.lookAt(...view.target);
+    there.updateMatrixWorld(true);
+    return showHelps(now, seenFrom(there));
+  }
+
   /** Puts every joint back to its rest position. */
   restJoints(): void {
     this.mover?.rest();
@@ -477,14 +708,9 @@ export class App {
   }
 
   private applyMarks(): void {
-    const active = this.activeMove;
-    if (!active) return this.model.setMarks(null);
-    const marks = new Map<number, Mark>();
-    const nearEnd = nearEndOf(active.pair, active.direction, active.degrees);
-    for (const { mark, parts } of marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEnd)) {
-      for (const index of parts) if (!marks.has(index)) marks.set(index, mark);
-    }
-    this.model.setMarks(marks);
+    const held = this.heldMoves();
+    if (held.length === 0) return this.model.setMarks(null);
+    this.model.setMarks(marksOfAll(this.heldForMarks(), this.catalog.parts).marks);
   }
 
   private moveView(): MoveView {
@@ -492,21 +718,45 @@ export class App {
     const order = (id: string) => MOVEMENTS.findIndex((m) => id === m.joint || id.endsWith(`-${m.joint}`)) + (id.startsWith('right-') ? 100 : id.startsWith('left-') ? 0 : 200);
     const joints = [...(this.mover?.joints ?? [])].sort((a, b) => order(a.id) - order(b.id));
     const sliders = joints.flatMap((joint) =>
-      (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => ({
-        jointId: joint.id,
-        jointName: joint.name,
-        axis: pair.axis,
-        title: `${pair.forth.id.charAt(0).toUpperCase()}${pair.forth.id.slice(1)} and ${pair.back.id}`,
-        back: pair.back.name,
-        forth: pair.forth.name,
-        min: -pair.back.limit,
-        max: pair.forth.limit,
-        measured: joint.measured,
-        value: this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0,
-      })),
+      (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => {
+        const reach = this.reach(joint.id, pair);
+        return {
+          jointId: joint.id,
+          jointName: joint.name,
+          axis: pair.axis,
+          title: `${pair.forth.id.charAt(0).toUpperCase()}${pair.forth.id.slice(1)} and ${pair.back.id}`,
+          back: pair.back.name,
+          forth: pair.forth.name,
+          min: -reach.back,
+          max: reach.forth,
+          measured: joint.measured,
+          value: this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0,
+          // A pair with a condition says so under its slider, and how far it goes as the joint stands.
+          ...(pair.needs ? { note: `This slider moves only ${pair.needs.says}. As the joint stands now: up to ${reach.back}° for "${pair.back.name}" and up to ${reach.forth}° for "${pair.forth.name}".` } : {}),
+        };
+      }),
     );
     const active = this.activeMove;
     const made = active ? (active.direction === 'forth' ? active.pair.forth : active.pair.back) : null;
+    const held = this.heldMoves();
+    const nameOf = (h: (typeof held)[number]) => {
+      const movement = h.direction === 'forth' ? h.pair.forth : h.pair.back;
+      return h.joint.side === 'both' ? movement.name : `${movement.name}: ${h.joint.side} side`;
+    };
+    const { owner } = marksOfAll(this.heldForMarks(), this.catalog.parts);
+    // A row that the textbook gives a condition: is it met as the body stands?
+    // An unmet row marks nothing; another movement may still mark its part, and then the row must not say "not marked".
+    const waits = (row: { when?: { says: string } }, unmet: boolean | undefined, drawnElsewhere: boolean) =>
+      row.when
+        ? unmet
+          ? `The textbook names it only ${row.when.says}. That is not so now, and ${drawnElsewhere ? 'this row does not mark it' : 'it is not marked'}.`
+          : `The textbook names it only ${row.when.says}. That is so now.`
+        : undefined;
+    /** The movement of the list whose role the view shows a row's part with, if it is not the row's own: `own` is the row's place in `held`. */
+    const drawnIn = (parts: readonly number[], own: number, unmet: boolean | undefined) => {
+      const first = parts.map((index) => owner.get(index)).find((o) => o !== undefined && (unmet || o !== own));
+      return first === undefined ? undefined : nameOf(held[first]!);
+    };
     return {
       on: this.moveOn,
       status: this.moveStatus,
@@ -519,9 +769,10 @@ export class App {
           ? {
               name: active.joint.side === 'both' ? made.name : `${made.name}: ${active.joint.side} side`,
               term: made.term,
-              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees)).map(({ row, mark, parts }) => {
+              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees, this.reach(active.joint.id, active.pair)), this.standing(active.joint.side)).map(({ row, mark, parts, unmet }) => {
                 const changes = parts.map((index) => this.mover!.lengthChange(index)).filter((c): c is number => c !== null);
                 const steps = parts.map((index) => this.trend.get(index)).filter((c): c is number => c !== undefined);
+                const drawnFor = unmet ? drawnIn(parts, 0, unmet) : undefined;
                 return {
                   name: row.name,
                   mark,
@@ -532,6 +783,9 @@ export class App {
                   change: changes.length > 0 ? changes.reduce((sum, c) => sum + c, 0) / changes.length : null,
                   trend: steps.length > 0 ? steps.reduce((sum, c) => sum + c, 0) : null,
                   parts,
+                  condition: waits(row, unmet, drawnFor !== undefined),
+                  unmet,
+                  drawnFor,
                 };
               }),
               notMarked: made.notMarked,
@@ -539,6 +793,33 @@ export class App {
               rangeSource: `${active.movements.sources.ranges} (${made.limitSource})`,
             }
           : null,
+      // The other joints that are away from rest, each with its own rows: the list says whose role a part has.
+      also: held.slice(1).map((h, n) => {
+        const movement = h.direction === 'forth' ? h.pair.forth : h.pair.back;
+        return {
+          name: nameOf(h),
+          term: movement.term,
+          rows: marksFor(h.pair, h.direction, h.joint.side, this.catalog.parts, nearEndOf(h.pair, h.direction, h.degrees, this.reach(h.joint.id, h.pair)), this.standing(h.joint.side)).map(({ row, mark, parts, unmet }) => {
+            // A part that has a role in a movement further up is drawn with that role; the part of a row whose
+            // condition is not met may be drawn for any other movement.
+            const drawnFor = drawnIn(parts, n + 1, unmet);
+            return {
+              name: row.name,
+              mark,
+              share: row.share,
+              does: row.does,
+              source: row.source,
+              today: row.today?.differs ? `${row.today.says} (${row.today.source})` : undefined,
+              change: null,
+              trend: null,
+              parts,
+              condition: waits(row, unmet, drawnFor !== undefined),
+              unmet,
+              drawnFor,
+            };
+          }),
+        };
+      }),
       notYet: NOT_YET,
     };
   }
@@ -570,6 +851,8 @@ export class App {
         status: this.moveStatus,
         joints: Object.fromEntries([...this.jointDegrees].map(([key, degrees]) => [key, degrees])),
         movement: this.activeMove ? (this.activeMove.direction === 'forth' ? this.activeMove.pair.forth.id : this.activeMove.pair.back.id) : null,
+        // Every joint that is away from rest, in the order in which the marks count: "left-elbow flexion".
+        marked: this.heldMoves().map((h) => `${h.joint.id} ${h.direction === 'forth' ? h.pair.forth.id : h.pair.back.id}`),
       },
     };
   }
@@ -609,12 +892,16 @@ export class App {
       // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
       const wanted = state.move;
       void this.setMoveMode(true).then(() => {
-        for (const [key, degrees] of Object.entries(wanted)) {
-          const split = key.indexOf(' ');
-          try {
-            this.setJointAngle(key.slice(0, split), key.slice(split + 1), degrees);
-          } catch {
-            // not a joint of this model
+        // Twice: a turn that needs another turn of its joint, the bent knee's, can be made only after that one,
+        // wherever it stands in the link. A turn that is made already is passed over.
+        for (let pass = 0; pass < 2; pass++) {
+          for (const [key, degrees] of Object.entries(wanted)) {
+            const split = key.indexOf(' ');
+            try {
+              this.setJointAngle(key.slice(0, split), key.slice(split + 1), degrees);
+            } catch {
+              // not a joint of this model
+            }
           }
         }
       });
@@ -640,7 +927,10 @@ export class App {
         this.goToPlace(id);
       },
       setMoveMode: (on) => void this.setMoveMode(on),
+      // A slider turns the joint and nothing else: the view stays where the person put it.
       setJointAngle: (jointId, axis, degrees) => this.turnOnScreen(jointId, axis, degrees),
+      showMovement: (jointId, axis) => this.showMovement(jointId, axis),
+      showHelps: (jointId, axis) => this.showHelps(jointId, axis),
       restJoints: () => this.restJoints(),
     };
   }
@@ -698,7 +988,7 @@ export class App {
     const failed = states.filter((l) => l.status === 'error');
     if (failed.length > 0) return 'A layer did not load. Check the connection and choose “Try again” in the layer list.';
     if (this.selection) return `Selected: ${displayName(this.catalog.nameOf(this.selection))}`;
-    if (this.moveOn) return 'Move mode: drag a limb or the head, or use the sliders under "Move". Drag beside the body to turn the view.';
+    if (this.moveOn) return 'Move mode: drag a limb or the head, or choose a joint and use its sliders. Drag beside the body to turn the view.';
     return this.navigation.mode === 'fly'
       ? 'Fly mode: drag to look around, W A S D Q E to fly, scroll to move.'
       : 'Drag to turn, scroll to move closer, click a part to select it.';

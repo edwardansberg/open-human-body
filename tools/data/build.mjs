@@ -70,12 +70,27 @@ const partFiles = deriveParts(tables);
 const zipBytes = readFileSync(zipPath);
 const zipFolder = SOURCE.meshArchive.file.replace(/\.zip$/, '');
 
+/**
+ * Two files of the source lie in each other's place: the mesh that its lists
+ * call the left flexor pollicis brevis is in the right hand, and the right
+ * one in the left, while the two heads of the same muscle and the other
+ * muscles of the thumb lie on the side of their names. Each of the two is
+ * read from the other's file, so that id, name, sets and place agree.
+ * Found by an independent review on 2026-12-03; tests/movement.test.ts asks
+ * of every part that a table of movements names that it lies on its side.
+ */
+const EXCHANGED_FILES = new Map([
+  ['FJ1469', 'FJ1469M'],
+  ['FJ1469M', 'FJ1469'],
+]);
+
 function readObjFiles(fileIds) {
-  const wanted = new Set(fileIds.map((id) => `${zipFolder}/${id}.obj`));
+  const pathOf = (id) => `${zipFolder}/${EXCHANGED_FILES.get(id) ?? id}.obj`;
+  const wanted = new Set(fileIds.map(pathOf));
   const entries = unzipSync(zipBytes, { filter: (file) => wanted.has(file.name) });
   return fileIds.map((id) => {
-    const bytes = entries[`${zipFolder}/${id}.obj`];
-    if (!bytes) fail(`${id}.obj is not in ${SOURCE.meshArchive.file}`);
+    const bytes = entries[pathOf(id)];
+    if (!bytes) fail(`${EXCHANGED_FILES.get(id) ?? id}.obj is not in ${SOURCE.meshArchive.file}`);
     return parseObj(strFromU8(bytes));
   });
 }

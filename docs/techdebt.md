@@ -2,7 +2,7 @@
 
 Status: Two items, 2026-12-01
 
-Last substantive update: 2026-12-02, two errors of side added to TD-002
+Last substantive update: 2026-12-04, the longus colli added to TD-002
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -27,7 +27,7 @@ Dependencies and cautions: for about a dozen structures the reason given is only
 State: Deferred
 Area: model data, audit
 Date: 2026-12-01
-Problem and impact: the owner session's notes from its acceptance check, none of which blocked. (1) The inferior papillary muscle of the left ventricle, taken from Z-Anatomy, lies 49 % on the lateral papillary muscle from BodyParts3D and may be the same muscle; `other-names.json` calls the superior one "lateral". (2) Three reviewed pairs are doubted: right superior lobar bronchus = right main bronchus proper; parieto-occipital artery = medial occipital artery; uvula of palate = uvular muscle. (3) The hand-made patellar ligament widens toward the tibia; a real one narrows. (4) The audit prints "Left atrium, left", the side twice. (5) Seen by the owner session on 2026-12-02: "left flexor pollicis brevis" lies on the body's right side and "right flexor pollicis brevis" on its left, while the two heads of each are on their own sides; and "right fibular vein" is one part that reaches across both legs. The Move mode goes by where a point lies, not by the name, so both move rightly; the search and the list show the wrong side.
+Problem and impact: the owner session's notes from its acceptance check, none of which blocked. (1) The inferior papillary muscle of the left ventricle, taken from Z-Anatomy, lies 49 % on the lateral papillary muscle from BodyParts3D and may be the same muscle; `other-names.json` calls the superior one "lateral". (2) Three reviewed pairs are doubted: right superior lobar bronchus = right main bronchus proper; parieto-occipital artery = medial occipital artery; uvula of palate = uvular muscle. (3) The hand-made patellar ligament widens toward the tibia; a real one narrows. (4) The audit prints "Left atrium, left", the side twice. (5) Seen by the owner session on 2026-12-02: "left flexor pollicis brevis" lies on the body's right side and "right flexor pollicis brevis" on its left, while the two heads of each are on their own sides; and "right fibular vein" is one part that reaches across both legs. The Move mode goes by where a point lies, not by the name, so both move rightly; the search and the list show the wrong side. (6) Owner session, 2026-12-04: the model has the longus colli on the left side only (three parts of BodyParts3D; the set "zone of longus colli" has no side). The pair "Longus colli muscle" = "zone of longus colli" in `same-as.json` makes the audit count the right one as in the model, so the right one was never taken from Z-Anatomy. The README names the gap by hand; the neck's rows leave the muscle out. Not ordered; the owner session decides it with the next goal ([archive](workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md)).
 Accepted remedy: look at each when the data is next worked on; change the pair, the part or the print.
 Reason for postponement: none changes what a user sees much, and movement comes first (owner session, 2026-12-01).
 Revisit trigger: the next change to `tools/audit/` or `tools/data/`.

@@ -547,6 +547,34 @@ dialog form {
   .status .credit {
     display: none;
   }
+
+  /* Move mode on a narrow window: the chooser, the sliders and the list stand
+     under the view, so that the body and the sliders are seen together. The
+     "Layers" button brings the whole drawer back over the view. The panel of
+     the selected part gives its place to them while the mode is on. */
+  #app.move-on:not(.panels-open) #sidebar {
+    grid-area: info;
+    z-index: auto;
+    display: block;
+    justify-self: stretch;
+    width: auto;
+    max-height: 38vh;
+    border-right: none;
+    border-top: 1px solid var(--line);
+  }
+
+  /* While the drawer is open it shows the layers and the places alone, over the view. The sliders are the same
+     section and cannot stand in two places: they come back under the view when the drawer is closed. */
+  #app.move-on.panels-open #move-section {
+    display: none;
+  }
+
+  #app.move-on:not(.panels-open) #sidebar > section:not(#move-section),
+  #app.move-on:not(.panels-open) #info,
+  #app.move-on:not(.panels-open) #move-heading,
+  #app.move-on:not(.panels-open) .move-hint.move-usual {
+    display: none;
+  }
 }
 
 /* ---- Move mode ---- */
@@ -580,10 +608,30 @@ body.working * {
   margin-bottom: 10px;
 }
 
+.move-slider-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .move-sliders label {
+  flex: 1;
   display: flex;
   justify-content: space-between;
   gap: 8px;
+}
+
+/* Turns the view to the movement of this slider. */
+.move-show {
+  padding: 1px 8px;
+  font-size: 0.8rem;
+}
+
+/* A movement of the slider could not be seen as the view stands: the button stands out, and nothing changes its size. */
+.move-show.move-show-helps {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
 }
 
 .move-sliders output {
@@ -602,6 +650,12 @@ body.working * {
   gap: 8px;
   color: var(--muted);
   font-size: 0.8rem;
+}
+
+/* A row whose condition is not met: listed, and not marked in the view. */
+.move-rows li.row-unmet .mark-sign,
+.move-rows li.row-unmet .move-kind {
+  opacity: 0.45;
 }
 
 #move-active h3 {
