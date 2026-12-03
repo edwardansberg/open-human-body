@@ -8,6 +8,9 @@ import type { Selection } from '../model/types';
 import { byId, h } from './dom';
 
 /** The kinds of marked parts, as the legend and the list name them. A sign as well as a colour tells them apart. */
+/** Shown while the page is held: before a joint's first turn, and when a layer arrives in a body that is bent. */
+export const WORKING = 'Working: the points of the body are sorted to their joints. The first move of a joint takes a few seconds; the page answers again when it is done.';
+
 export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: string }> = {
   works: { sign: '▲', label: 'Works', meaning: 'a muscle that makes this movement: it shortens and pulls' },
   helps: { sign: '△', label: 'Helps', meaning: 'a muscle that the textbook names as a helper in this movement' },
@@ -54,6 +57,8 @@ export interface MoveRow {
 export interface MoveView {
   on: boolean;
   status: 'off' | 'loading' | 'ready' | 'error';
+  /** The app is sorting the points of the body to a joint, or bending a layer that has just arrived: the page is held until it is done. */
+  working: boolean;
   error: string;
   sliders: MoveSlider[];
   /** The joint that was moved last, by slider or by a drag in the view; null at rest. */
@@ -135,13 +140,16 @@ export class MovePanel {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
     this.legend.hidden = !view.on;
+    document.body.classList.toggle('working', view.working);
     if (!view.on) return;
-    this.statusLine.textContent =
-      view.status === 'loading'
+    this.statusLine.classList.toggle('move-working', view.working);
+    this.statusLine.textContent = view.working
+      ? WORKING
+      : view.status === 'loading'
         ? 'Loading the joints …'
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
-          : 'Choose a joint and move a slider, or drag an arm, a leg or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
+          : 'Choose a joint and move a slider, or drag an arm, a leg, the head or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
     // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
     const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
     if (movedKey !== this.movedKey) {

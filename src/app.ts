@@ -6,7 +6,7 @@ import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import type { Selection } from './model/types';
-import type { MoveView } from './ui/move-panel';
+import { WORKING, type MoveView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
 import { BodyModel } from './viewer/body-model';
@@ -27,6 +27,10 @@ export class App {
   /** True while see-through mode is on because a selection asked for it. */
   private autoGhost = false;
   private uiQueued = false;
+  /** Work that holds the page is waiting for the sign that says so to be drawn. */
+  private working = false;
+  private readonly heldWork: (() => void)[] = [];
+  private readonly heldTurns = new Map<string, { jointId: string; axis: string; degrees: number }>();
   private urlTimer = 0;
   private hoverPosition: { x: number; y: number } | null = null;
   /** The Move mode: off, or on with the joints loaded once. */
@@ -362,6 +366,47 @@ export class App {
    * front, has no circle on the screen to follow: there, pulling the limb up
    * the screen bends the joint and pushing it down straightens it.
    */
+  /**
+   * A turn asked for on the screen, by slider or by a drag. A joint's first
+   * turn sorts every point of its parts to a bone and can hold the page for
+   * seconds: then the sign is drawn first and the turn is made after it,
+   * to the last value asked for meanwhile.
+   */
+  private turnOnScreen(jointId: string, axis: string, degrees: number): void {
+    if (!this.mover || (!this.working && !this.mover.firstTurn(jointId))) {
+      this.setJointAngle(jointId, axis, degrees);
+      return;
+    }
+    const first = this.heldTurns.size === 0;
+    this.heldTurns.set(`${jointId} ${axis}`, { jointId, axis, degrees });
+    if (!first) return;
+    this.afterSign(() => {
+      const turns = [...this.heldTurns.values()];
+      this.heldTurns.clear();
+      for (const turn of turns) this.setJointAngle(turn.jointId, turn.axis, turn.degrees);
+    });
+  }
+
+  /** Does work that may hold the page for seconds, after a frame that shows the sign "Working" has been drawn. */
+  private afterSign(work: () => void): void {
+    this.heldWork.push(work);
+    if (this.working) return;
+    this.working = true;
+    this.queueUi();
+    // The frame that draws the sign comes first; a timer set in a frame runs after that frame is on the screen.
+    requestAnimationFrame(() =>
+      window.setTimeout(() => {
+        try {
+          for (let next = this.heldWork.shift(); next; next = this.heldWork.shift()) next();
+        } finally {
+          this.heldWork.length = 0;
+          this.working = false;
+          this.queueUi();
+        }
+      }, 0),
+    );
+  }
+
   private grabLimb(clientX: number, clientY: number): ((x: number, y: number) => void) | null {
     const mover = this.mover;
     if (!this.moveOn || !mover) return null;
@@ -395,7 +440,7 @@ export class App {
     let wanted = this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0;
     const turnBy = (degrees: number) => {
       wanted = Math.min(pair.forth.limit, Math.max(-pair.back.limit, wanted + degrees));
-      this.setJointAngle(joint.id, pair.axis, Math.round(wanted * 10) / 10);
+      this.turnOnScreen(joint.id, pair.axis, Math.round(wanted * 10) / 10);
     };
     if (Math.abs(towards) < 0.3) {
       // Seen along the swing: up the screen bends. Pulling the grabbed place up to the height of the joint is a right angle.
@@ -465,6 +510,7 @@ export class App {
     return {
       on: this.moveOn,
       status: this.moveStatus,
+      working: this.working,
       error: this.moveError,
       sliders,
       movedJoint: active?.joint.id ?? null,
@@ -594,7 +640,7 @@ export class App {
         this.goToPlace(id);
       },
       setMoveMode: (on) => void this.setMoveMode(on),
-      setJointAngle: (jointId, axis, degrees) => this.setJointAngle(jointId, axis, degrees),
+      setJointAngle: (jointId, axis, degrees) => this.turnOnScreen(jointId, axis, degrees),
       restJoints: () => this.restJoints(),
     };
   }
@@ -642,6 +688,7 @@ export class App {
   }
 
   private statusLine(): string {
+    if (this.working) return WORKING;
     const states = this.model.layerStatesList();
     const loading = states.filter((l) => l.visible && l.status === 'loading');
     if (loading.length > 0) {
@@ -651,7 +698,7 @@ export class App {
     const failed = states.filter((l) => l.status === 'error');
     if (failed.length > 0) return 'A layer did not load. Check the connection and choose “Try again” in the layer list.';
     if (this.selection) return `Selected: ${displayName(this.catalog.nameOf(this.selection))}`;
-    if (this.moveOn) return 'Move mode: drag a limb or use the sliders under "Move". Drag beside the body to turn the view.';
+    if (this.moveOn) return 'Move mode: drag a limb or the head, or use the sliders under "Move". Drag beside the body to turn the view.';
     return this.navigation.mode === 'fly'
       ? 'Fly mode: drag to look around, W A S D Q E to fly, scroll to move.'
       : 'Drag to turn, scroll to move closer, click a part to select it.';
@@ -666,7 +713,9 @@ export class App {
       const ready = this.model.layerStatesList().filter((l) => l.status === 'ready').map((l) => l.id).join(' ');
       if (ready !== this.readyLayers) {
         this.readyLayers = ready;
-        if (this.mover && !this.mover.atRest()) this.mover.refresh();
+        this.mover?.partsArrived();
+        // Bending a whole layer that has just arrived can take seconds: the sign first.
+        if (this.mover && !this.mover.atRest()) this.afterSign(() => this.mover?.refresh());
       }
       const groupVisible: Record<string, boolean> = {};
       for (const id of Object.keys(this.catalog.index.groups)) groupVisible[id] = this.model.isGroupVisible(id);

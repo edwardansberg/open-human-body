@@ -551,6 +551,17 @@ dialog form {
 
 /* ---- Move mode ---- */
 
+/* The first turn of a joint holds the page for a moment: the sign and the pointer say so. */
+body.working,
+body.working * {
+  cursor: progress !important;
+}
+
+.move-hint.move-working {
+  color: var(--text);
+  font-weight: 600;
+}
+
 .move-hint,
 .move-note,
 .move-term {

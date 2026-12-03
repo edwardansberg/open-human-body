@@ -117,12 +117,30 @@ export class Mover {
     return this.pose[jointId]?.[axis] ?? 0;
   }
 
+  /** The joints that have been turned since the last layer arrived. */
+  private readonly sorted = new Set<string>();
+
   /** Turns a joint to an angle, in radians, and bends its limb. */
   setAngle(jointId: string, axis: string, angle: number): void {
     const joint = this.joint(jointId);
     if (!joint || !joint.axes[axis]) throw new Error(`No joint "${jointId}" with the axis "${axis}".`);
     (this.pose[jointId] ??= {})[axis] = angle;
     this.apply(joint.chain);
+    this.sorted.add(jointId);
+  }
+
+  /**
+   * Is this the joint's first turn since a layer arrived? Then every point of
+   * its parts is sorted to a bone before anything moves, which can hold the
+   * page for seconds; the app says so on the screen first.
+   */
+  firstTurn(jointId: string): boolean {
+    return !this.sorted.has(jointId);
+  }
+
+  /** A layer has loaded: its parts are sorted at the next turn of each joint. */
+  partsArrived(): void {
+    this.sorted.clear();
   }
 
   /** The joints of a limb that a grabbed place can move, from the far end towards the trunk: those with a movement that follows the pointer. */

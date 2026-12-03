@@ -33,7 +33,7 @@ function spanning(chain: string): number[] {
 function hanging(jointId: string): number[] {
   return (joints.joints.find((j) => j.id === jointId)!.partly ?? []).map((id) => index.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0 && index.parts[i]!.group === 'muscle');
 }
-const girdle = () => [...new Set([...hanging('left-clavicle'), ...hanging('left-scapula'), ...spanning('left-arm')])];
+const girdle = (side = 'left') => [...new Set([...hanging(`${side}-clavicle`), ...hanging(`${side}-scapula`), ...spanning(`${side}-arm`)])];
 const degrees = (n: number) => (n * Math.PI) / 180;
 /** The muscles that the spine carries or bends: all that reach above its lowest pin. */
 const alongSpine = () => index.parts.map((_, i) => i).filter((i) => index.parts[i]!.group === 'muscle' && index.parts[i]!.max[1] > joints.column!.pins[0]!.point[1]);
@@ -43,7 +43,7 @@ const meshes = new Map<number, Mesh>();
 beforeAll(async () => {
   await MeshoptDecoder.ready;
   const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-  const wanted = new Map([...girdle(), ...spanning('left-leg'), ...alongSpine()].map((i) => [index.parts[i]!.id, i]));
+  const wanted = new Map([...girdle(), ...girdle('right'), ...spanning('left-leg'), ...spanning('right-leg'), ...alongSpine()].map((i) => [index.parts[i]!.id, i]));
   const layer = index.layers.find((l) => l.id === 'muscles')!;
   for (const file of layer.files) {
     const doc = await io.readBinary(new Uint8Array(readFileSync(join(dataDir, file.file))));
@@ -227,6 +227,37 @@ describe('the muscles between the trunk and the shoulder girdle', () => {
   });
 });
 
+describe('the right side', () => {
+  // The four poses of the left side, made on the right. The model's two sides are not mirror images of one
+  // another, so the figures differ a little: the left side's are in the tests above, these were measured on
+  // 2026-12-03. Each holds the bound of its left twin.
+  const poses: [string, [string, string, number][], () => number[], number, number, number, number][] = [
+    ['the arm raised sideways', [['right-shoulder', 'abduction', 90]], () => spanning('right-arm'), 6, 4.5, 4.8, 4.0],
+    ['the hip bent', [['right-hip', 'flexion', 130]], () => spanning('right-leg'), 6, 4.5, 4.1, 3.1],
+    ['the blade turned under the raised arm', [['right-shoulder', 'abduction', 90], ['right-scapula', 'upward rotation', 60]], () => girdle('right'), 6, 5, 5.0, 4.4],
+    ['the shoulder raised and drawn forwards', [['right-clavicle', 'elevation', 30], ['right-clavicle', 'protraction', 20]], () => girdle('right'), 4.5, 4, 3.3, 3.0],
+  ];
+
+  it('has as many muscles between trunk and limb as the left', () => {
+    for (const i of [...girdle('right'), ...spanning('right-leg')]) expect(meshes.has(i), index.parts[i]!.name).toBe(true);
+    expect(Math.abs(spanning('right-arm').length - spanning('left-arm').length)).toBeLessThanOrEqual(2);
+    expect(Math.abs(spanning('right-leg').length - spanning('left-leg').length)).toBeLessThanOrEqual(2);
+    expect(Math.abs(girdle('right').length - girdle().length)).toBeLessThanOrEqual(2);
+  });
+
+  it.each(poses)('is not torn with %s', (_name, turns, parts, longest, thousandth, wasLongest, wasThousandth) => {
+    const mover = new Mover(catalog, model, joints);
+    for (const [joint, axis, angle] of turns) mover.setAngle(joint, axis, degrees(angle));
+    const found = stretch(parts());
+    if (process.env.OHB_MEASURE) console.log(_name, found.longest.toFixed(2), found.thousandth.toFixed(2), found.worst, parts().length);
+    expect(found.longest, found.worst).toBeLessThan(longest);
+    expect(found.thousandth).toBeLessThan(thousandth);
+    // And close to what was measured, so that a change shows.
+    expect(Math.abs(found.longest - wasLongest)).toBeLessThan(0.5);
+    expect(Math.abs(found.thousandth - wasThousandth)).toBeLessThan(0.5);
+  });
+});
+
 describe('the muscles along the spine', () => {
   // The longest edge of a muscle against its rest length, and the one that only a thousandth exceed, measured when the spine was added.
   const measured: [string, string, number, number, number][] = [
@@ -238,6 +269,11 @@ describe('the muscles along the spine', () => {
     ['neck', 'flexion', -45, 2.2, 1.3],
     ['neck', 'lateral flexion', 45, 2.2, 1.3],
     ['neck', 'rotation', 80, 4.1, 2.6],
+    // To the right, measured on 2026-12-03.
+    ['trunk', 'lateral flexion', -30, 2.7, 1.4],
+    ['trunk', 'rotation', -30, 3.6, 1.7],
+    ['neck', 'lateral flexion', -45, 2.1, 1.3],
+    ['neck', 'rotation', -80, 4.0, 2.6],
   ];
 
   it('are found in the layer files', () => {
@@ -250,6 +286,7 @@ describe('the muscles along the spine', () => {
     for (const [joint, axis, angle, longest, thousandth] of measured) {
       mover.setAngle(joint, axis, degrees(angle));
       const found = stretch(alongSpine());
+      if (process.env.OHB_MEASURE) console.log(joint, axis, angle, found.longest.toFixed(2), found.thousandth.toFixed(2), found.worst);
       expect(found.longest, `${joint} ${axis} ${angle}: ${found.worst}`).toBeLessThan(longest + 1);
       expect(found.thousandth, `${joint} ${axis} ${angle}`).toBeLessThan(thousandth + 0.6);
       mover.rest();
