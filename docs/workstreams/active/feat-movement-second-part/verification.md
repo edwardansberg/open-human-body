@@ -123,3 +123,17 @@ Basis: typecheck, 179 tests, build; the built site served and read by the smoke 
 Scope: 2026-12-03, development machine, the working tree of slice 3.
 Result: Passed.
 Limitations: Linux and macOS Pending until the pull request has run.
+
+## Handover of the first part: slices 1 to 3
+
+Check: a sign on the screen while a joint's first move is worked out.
+Basis: agent browser, six layers, from rest after a reload; the trunk's slider moved by a script as a person's hand would move it; the text of the Move panel's line and the frames of the page logged with their times.
+Scope: 2026-12-03, `890774e`.
+Result: Passed. The line reads "Working: the points of the body are sorted to their joints. ..." 7 ms after the slider moved, in the same frame that the page then draws; the page is held for 2.7 s; the line returns to its usual text and the trunk stands bent. The same when the skin is switched on in a body that is bent: the sign shows for 1.0 s.
+Limitations: the sign was not seen in a picture, because the agent's browser takes no picture while a page is held; that the frame with the sign reaches the screen before the work begins follows from the order in which a browser draws and runs timers, and from the logged times. `setJointAngle` from a script, and a pose that comes with the address, show no sign of their own; with an address the layers arrive after the pose, and their bending shows it.
+
+Check: the right side.
+Basis: `tests/tear.test.ts`, the four poses of the left side made on the right, and the trunk and the neck bent and turned to the right.
+Scope: 2026-12-03, `890774e`, development machine.
+Result: Passed; within the bounds of the left side. Longest edge and the edge that a thousandth exceed, right against left: arm raised sideways 4.8 and 4.0 (4.6 and 3.9); hip bent 4.1 and 3.1 (4.7 and 3.5); blade turned under the raised arm 5.0 and 4.4 (4.8 and 4.3); shoulder raised and drawn forwards 3.3 and 3.0 (3.1 and 2.9). Trunk sideways to the right 2.7 and 1.4, turned to the right 3.6 and 1.7; neck sideways to the right 2.1 and 1.3, head turned to the right 4.0 and 2.6. Seen in the agent's browser: the right arm above the shoulder from behind, with the trapezius marked.
+Limitations: the model's two sides are not mirror images, so the figures differ a little. The right side was looked at in two poses.

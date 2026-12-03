@@ -680,3 +680,14 @@ File: `AGENTS.md`, "Every session"; `documents.md`.
 Kind: Worked, with friction.
 
 "After your context is compacted or summarized, repeat these steps" worked: the working tree, the record and the summary agreed, and the work went on. The friction: the record is written at review points, so in the middle of a slice it still described the slice before, and everything that tied the uncommitted files together lived in the tool's summary alone. Had the summary been lost, nine changed files and three new ones would have had no word in the repository. Proposal: in `build.md`, for a slice longer than one sitting, a line in the workstream's own folder (not the record) that names what is built and uncommitted, renewed when a package of work ends.
+
+## 2026-12-03, Movement, second part: the handover of the first half
+
+What happened: the owner session took the offer of a handover in two parts and asked for the review, the fixes, the right side and the handover in one turn. It also answered the question on time that the plan had left open.
+
+### 76. Short turns cost the other side a waking
+
+File: `AGENTS.md`, "Work in substantial stretches"; `collaboration.md`.
+Kind: Friction, then corrected by the owner.
+
+The owner session had asked for one slice a turn, to stay inside a usage allowance. Three slices later it withdrew that: every end of a turn of the builder wakes the owner session, the app stops waking it after several in a row, and then the human has to push both. The framework's rule to work in substantial stretches already says the right thing for one agent and one human; it does not say that with an agent as owner the end of a turn is itself a message with a cost. Proposal: in `collaboration.md`, one sentence for work between two agents: end a turn only at a review point, a decision or a real limit, and save and upload inside the turn after each package, so that a cut loses nothing.

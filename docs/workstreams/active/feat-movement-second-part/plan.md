@@ -89,6 +89,17 @@ Recommended: the first. A named figure is better than my eye, and the text costs
 
 After each slice: `npm run check`, a look in the agent's browser, save and upload, the record's next action exact. The usage limit has cut turns before; a slice is built so that a cut leaves the last upload whole.
 
+Handed over in two parts, on the owner session's word of 2026-12-03. The first part is slices 1 to 3, with a sign on the screen while a joint's first move is worked out, an independent review and the right side measured. Slices 4 to 6 are the second part, on a branch of its own that begins at the handed-over commit.
+
+Open points that the first part leaves, for the second part or later:
+
+- Computing the bend on the graphics card, so that the trunk follows as quickly as a limb. The owner session, 2026-12-03: 0.12 s a step is acceptable for this part, and the change is not for this part.
+- The row of the internal oblique in turning the trunk. Left out until a text of today that says to which side it turns has been read. The owner session's sample has it as the partner of the opposite side's external oblique, from memory and without a source.
+- Plate V of 38 CFR 4.71a and the plates of 4.71, which are drawings and were not read.
+- The rows that neither book of today was found to speak of, listed in the verification.
+- The shoulder blade stands off the ribs at the end of its turn; the collarbone and the blade are moved one by one.
+- The pelvis stands still when the trunk bends.
+
 ## How the result is tried
 
 As in the first part: the owner session starts the branch in its preview and tries it; the human looks there. The address carries a pose, so a fault can be passed on as a link.
