@@ -430,12 +430,62 @@ const counted = (d, reach) => (d > reach ? d + BEYOND * (d - reach) : d);
 /**
  * The parts that go with the lower jaw. A point's nearest bone does not
  * tell them apart, so they are named: what is fixed to the mandible turns
- * with it whole, what runs from the skull to the mandible bends.
+ * with it whole, what runs from the skull to the mandible bends. The
+ * muscles under the tongue are tied at both ends: they run from the
+ * mandible, which turns, to the hyoid bone, the tongue or the skull, which
+ * stay. Such a muscle is given the places where it touches the one and the
+ * others, and each of its points turns by how near it lies to which
+ * (`tied` in src/model/movement.ts).
  */
 const JAW = {
-  whole: /^mandible$|^(left|right) lower .*(incisor|canine|premolar|molar)|gingiva of lower jaw|inferior alveolar|\bmental (nerve|artery|vein|branch)|\bmentalis|depressor labii inferioris|genioglossus|geniohyoid|mylohyoid|anterior belly of digastric|sublingual/,
-  bends: /masseter|temporalis|pterygoid muscle|pterygoid$|platysma|buccinator|depressor anguli oris|orbicularis oris|\bdigastric|sphenomandibular|stylomandibular|temporomandibular|lingual nerve|buccal nerve|facial artery|facial vein/,
+  whole: /^mandible$|^(left|right) lower .*(incisor|canine|premolar|molar)|gingiva of lower jaw|inferior alveolar|\bmental (nerve|artery|vein|branch)|\bmentalis|depressor labii inferioris|sublingual/,
+  bends: /masseter|temporalis|pterygoid muscle|pterygoid$|platysma|buccinator|depressor anguli oris|orbicularis oris|sphenomandibular|stylomandibular|temporomandibular|lingual nerve|buccal nerve|facial artery|facial vein/,
+  tied: /genioglossus|geniohyoid|mylohyoid|\bdigastric/,
+  /** What each tied muscle holds on to that does not go with the jaw: the first entry that fits its name counts. */
+  holds: [
+    [/genioglossus/, /^hyoid bone$|^tongue$/],
+    [/\bdigastric/, /^hyoid bone$|temporal bone$/],
+    [/./, /^hyoid bone$/],
+  ],
+  /** A point of a muscle touches a part if it lies within this many metres of it; set by eye. */
+  touch: 0.006,
+  /** A place that stays lies at least this far from the mandible, so that no point is asked to turn and to stay at once; set by eye. */
+  apart: 0.012,
+  /** How many places stand for each end of a muscle. */
+  places: 24,
 };
+
+/** The points of `points` that lie within `near` metres of a point of `target`. */
+function touching(points, target, near) {
+  // The target thinned out to a few thousand points, in boxes of the size of `near` so that few are asked.
+  const step = Math.max(1, Math.floor(target.length / 3 / 6000)) * 3;
+  const boxes = new Map();
+  const key = (x, y, z) => `${Math.floor(x / near)} ${Math.floor(y / near)} ${Math.floor(z / near)}`;
+  for (let i = 0; i < target.length; i += step) {
+    const k = key(target[i], target[i + 1], target[i + 2]);
+    if (!boxes.has(k)) boxes.set(k, []);
+    boxes.get(k).push(i);
+  }
+  const out = [];
+  for (let i = 0; i < points.length; i += 3) {
+    const [x, y, z] = [points[i], points[i + 1], points[i + 2]];
+    let found = false;
+    for (let dx = -1; dx <= 1 && !found; dx++) {
+      for (let dy = -1; dy <= 1 && !found; dy++) {
+        for (let dz = -1; dz <= 1 && !found; dz++) {
+          for (const j of boxes.get(key(x + dx * near, y + dy * near, z + dz * near)) ?? []) {
+            if (Math.hypot(x - target[j], y - target[j + 1], z - target[j + 2]) <= near) {
+              found = true;
+              break;
+            }
+          }
+        }
+      }
+    }
+    if (found) out.push(x, y, z);
+  }
+  return out;
+}
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const add = (a, b) => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
@@ -1033,6 +1083,30 @@ export function measureJoints(parts) {
       // What is fixed to the mandible turns with it whole.
       carries: parts.filter((p) => JAW.whole.test(p.name)).map((p) => p.id),
       stays: [],
+      // The muscles under the tongue: where each touches the mandible, and where it touches what stays.
+      ties: parts
+        .filter((p) => p.group === 'muscle' && JAW.tied.test(p.name))
+        .map((p) => {
+          const names = JAW.holds.find(([muscle]) => muscle.test(p.name))[1];
+          const holds = parts.filter((other) => names.test(other.name));
+          // The muscle's points that lie clear of the mandible: only they can be places that stay.
+          const close = new Set();
+          const beside = touching(p.positions, bone, JAW.apart);
+          for (let i = 0; i < beside.length; i += 3) close.add(`${beside[i]} ${beside[i + 1]} ${beside[i + 2]}`);
+          const clear = [];
+          for (let i = 0; i < p.positions.length; i += 3) {
+            if (!close.has(`${p.positions[i]} ${p.positions[i + 1]} ${p.positions[i + 2]}`)) clear.push(p.positions[i], p.positions[i + 1], p.positions[i + 2]);
+          }
+          const ends = (points, targets) => {
+            // A muscle that ends a little short of the bone in the model is asked with a longer reach.
+            for (const near of [JAW.touch, JAW.touch * 2, JAW.touch * 4]) {
+              const found = targets.flatMap((target) => touching(points, target, near));
+              if (found.length >= 9) return spreadPoints(found, JAW.places).map((point) => round(point, 4));
+            }
+            throw new Error(`the muscle "${p.name}" is tied to the jaw and touches nothing at one of its ends`);
+          };
+          return { part: p.id, turns: ends(p.positions, [bone]), stays: ends(clear, holds.map((other) => other.positions)) };
+        }),
       measured: 'the line through the two heads of the mandible, each the highest part of the hinder third of the bone on its side',
     });
   }
@@ -1167,7 +1241,7 @@ export function measureJoints(parts) {
     for (const limb of ['arm', 'leg']) chains[`${side}-${limb}`] = { side, parts: [], mixed: [] };
   }
   for (const part of parts) {
-    if (JAW.whole.test(part.name) || JAW.bends.test(part.name)) chains.jaw.parts.push(part.id);
+    if (JAW.whole.test(part.name) || JAW.bends.test(part.name) || (part.group === 'muscle' && JAW.tied.test(part.name))) chains.jaw.parts.push(part.id);
     // A bone is in a limb or not, by what it is: it does not bend.
     if (part.group === 'bone') {
       const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;

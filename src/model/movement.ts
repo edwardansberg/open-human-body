@@ -54,6 +54,14 @@ export interface Joint {
   bentAtRest?: Record<string, number>;
   /** Two distances below the joint between which the share falls back to nothing: what hangs below the chin does not follow the jaw. */
   fade?: [number, number];
+  /**
+   * Parts that are tied at both ends: a muscle from the bone that this joint
+   * turns to a part that stays, the muscles under the tongue at the jaw.
+   * `turns` are places where the part touches what turns, `stays` places
+   * where it touches what stays; each point takes the turn by how near it
+   * lies to which (`tied`).
+   */
+  ties?: { part: string; turns: Vec3[]; stays: Vec3[] }[];
   /** Unit axis for each movement the joint has; a positive angle is the movement the axis is named after. */
   axes: Record<string, Vec3>;
   /** Ids of parts that turn with the joint whole, wherever they lie: the kneecap, the radius, the teeth of the lower jaw. */
@@ -180,6 +188,33 @@ export function shareAt(joint: Joint, x: number, y: number, z: number): number {
   if (!joint.fade) return share;
   const f = Math.min(1, Math.max(0, (joint.fade[1] - s) / (joint.fade[1] - joint.fade[0])));
   return share * f * f * (3 - 2 * f);
+}
+
+/**
+ * The shares of a part that is tied at both ends. For each point: how far
+ * it is to the nearest place that turns, a, and to the nearest that stays,
+ * b. It takes all of the turn where b / (a + b) is at least `full`, none
+ * where it is at most `none`, and a smooth step in between: the ends hold
+ * to what they touch, and the part is drawn out or pushed together between
+ * them.
+ */
+export function tied(points: Float32Array, turns: readonly Vec3[], stays: readonly Vec3[], none = 0.1, full = 0.9): Shares {
+  const nearest = (x: number, y: number, z: number, places: readonly Vec3[]) => {
+    let best = Infinity;
+    for (const p of places) {
+      const d = (x - p[0]) * (x - p[0]) + (y - p[1]) * (y - p[1]) + (z - p[2]) * (z - p[2]);
+      if (d < best) best = d;
+    }
+    return Math.sqrt(best);
+  };
+  const out = new Float32Array(points.length / 3);
+  for (let i = 0, k = 0; i < points.length; i += 3, k++) {
+    const a = nearest(points[i]!, points[i + 1]!, points[i + 2]!, turns);
+    const b = nearest(points[i]!, points[i + 1]!, points[i + 2]!, stays);
+    const t = Math.min(1, Math.max(0, (b / (a + b || 1) - none) / (full - none)));
+    out[k] = t * t * (3 - 2 * t);
+  }
+  return out;
 }
 
 /**
