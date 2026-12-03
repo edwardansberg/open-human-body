@@ -740,3 +740,17 @@ File: `build.md`; `documents.md`.
 Kind: Friction, small.
 
 The review of the Movement goal found that the left hand's muscle was marked in the right hand. The cause lay in the first goal's data: two meshes of the source in each other's place. "Fix in-scope defects" covered the correction, and it changed the model's revision and fourteen generated files of the audit. Looking further, the builder found three more pairs that may be exchanged and left them, because no table names them and it cannot judge them. Such a thing is neither a defect of this goal nor accepted debt: the debt file is for what the human accepted. The builder named it in the data's own document and in the handover.
+
+### 84. What three checks at one size could not find
+
+File: `evidence.md`; `build.md`.
+Kind: Gap.
+
+The human looked at the first half and wrote that the collarbone goes up but not down, back but not front. Every slider worked. The builder had looked at 1280 by 800, the independent reviewer had used no browser, the owner session had checked at 1280 by 800; the human's window was the app's own browser pane, 380 pixels wide, where the body is 170 pixels tall and a shoulder lowered by two centimetres crosses two pixels. "Passed in the agent's browser" was true and said nothing of this. The owner session then wrote the requirement as an outcome for a person, "reaches each direction and sees that it happened", and asked for the window sizes in the handover. Two things would have found it earlier: a check names its window size, and the smallest size is the one the human is known to use; and a criterion about a control is written as what the person perceives, not as what the control does.
+
+### 85. A measure for "seen"
+
+File: `evidence.md`.
+Kind: Worked.
+
+"Hard to see" had to become a number before it could be repaired or tested: pixels crossed from rest to the end of a movement, and the part of that way that lies across the screen. With 10 pixels and 0.6 the numbers gave back the human's four words exactly, up and back seen, down and front not, which is what made the builder trust them. The first rule built on them, a view along the movement's axis, was right by the numbers and wrong for a person: it showed the shoulder drawn forwards from straight above, a skull and two hands. The numbers found the fault; a look at the result found the wrong repair.

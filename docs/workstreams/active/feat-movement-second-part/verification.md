@@ -349,3 +349,25 @@ Basis: typecheck, 217 tests, build; the built site served and read by the smoke 
 Scope: 2026-12-03, development machine, the tree of `e554fef`.
 Result: Passed.
 Limitations: the host's runs for the commits after `d992969` are Pending in this file; ask the host.
+
+Check: the human's finding at the collarbone, reproduced.
+Basis: the human's words of 2026-12-03, passed on by the owner session: "collarborne may be moved up but not down, back but not front", made with the sliders in the app's browser pane, 380 pixels wide. The agent's browser at 380 by 719, this branch at `0a3f22d`, the whole body in the view.
+Result: reproduced, and the sliders were not at fault. On this branch the sliders stand under the view, which is 253 pixels high; the body is about 170 pixels tall in it. The far end of the collarbone crosses, from rest to the end of each movement: raising 7 pixels, lowering 2, drawing forwards 3 with 0.40 of its way across the screen, drawing back 4 with 0.67. The human's "up and back, not down and not front" is the order of these numbers. On the first half's branch, which the human looked at, the panel with the sliders also covered the body.
+Limitations: the numbers are of a stiff rod from the joint to the collarbone's end, reckoned by the app (`seenOf`), and not measured on the picture.
+
+Check: every movement is seen when its slider is moved (the owner session's requirement of 2026-12-04).
+Basis: agent browser, `b8a1fa5`. For each of the 60 movements of the left side and the middle that have a range while the body is at rest (the turn of the knee has none until the knee is bent), a script in the page set the whole-body view from the front, asked whether the view would go (`seenOf` against 10 pixels and 0.6), set the view that the app chooses (`viewOfMovement`) and asked again. Window 380 by 719, view 380 by 253. Then real drags of the sliders with the mouse: both sliders of the left collarbone at 380 by 719, 768 by 1024 and 1280 by 800; the right collarbone, the jaw and the neck's bending at 380 by 719; "Show" clicked at the right collarbone.
+Result: Passed with three named exceptions. At 380 pixels 43 of the 60 movements could not be seen from the front with the whole body in the view, and the view goes to each. In the view it goes to, 57 cross 10 pixels or more with 0.6 or more of their way across the screen: lowering the shoulder 15 pixels, raising it 44, drawing it forwards 20, back 15. The view is the front for the raising and the side of the body for the drawing forwards. Seen by eye: the lowered left collarbone beside the right one at all three sizes; the shoulder drawn forwards and back from the side; the opened mouth and the bent neck from the side; the right side from the right. At 1280 by 800 the view stays wider, with the head and the chest in it. A view that shows the movement stays where it is: raising the right shoulder while looking from its side did not turn the view.
+Exceptions, under 10 pixels also in the near view at 380: straightening the knee (1 degree in this model, 1 pixel), drawing the small toes together (4 degrees, 5 pixels), drawing the big toe to the others (8 degrees, 8 pixels). The turning of the trunk stays in the whole-body view at 10 to 11 pixels.
+Limitations: the browser pane was not on screen while the agent worked; some screenshots came cut at the right edge, and those views were judged by the numbers. No look at a phone. The right side by eye at the collarbone alone; the left and right reaches agree within a centimetre by test. The measure knows nothing of what hides what: a knee bent with the body seen from the front counts as seen, though the shin goes behind the thigh.
+
+Check: what a drag reaches.
+Basis: `tests/look.test.ts`, which applies the rule of the drag to the measured joints with the body seen from the front, and holds the list; real drags in the agent's browser.
+Result: the list is in the briefing. From the front a drag makes 13 of the 32 pairs, 7 more from another side, and 12 have their slider alone. By hand: from the front the elbow and the knee bend as before, and the view does not move; from the left side a drag on the left shoulder went forwards (protraction -20 to 20) and then up (elevation -9.5 to 16.8), each without the other; from above a drag on the upper arm bent the shoulder forwards by 26 degrees with 1 degree sideways.
+Limitations: 4 of the 20 pairs that can be dragged were dragged by hand; the rest is the rule, tested on the axes.
+
+Check: `npm run check` and `npm run smoke`.
+Basis: typecheck, 231 tests, build; the built site served and read by the smoke script.
+Scope: 2026-12-04, development machine, the tree of `b8a1fa5`.
+Result: Passed.
+Limitations: the host's runs for this commit are Pending in this file; ask the host.
