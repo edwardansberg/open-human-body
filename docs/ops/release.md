@@ -66,12 +66,15 @@ The workflow releases only the main version. To go back, revert the faulty chang
 
 If the workflow fails before the deploy job, nothing changed on the site.
 
-Last verified: 2026-12-02, three times in all, with every step as written.
+Last verified: 2026-12-03, four times in all, with every step as written.
 
 - Release of `1b93d13026b82b46d787bab38159cdbf8c93c091`, version 0.1.0, receipt `live-2026-12-01`.
 - Release of `57fd4defb8ede7934db187acd8b0f084beed47c3`, version 0.2.0, receipt `live-2026-12-01.2`, rollback target `live-2026-12-01`.
 - Release of `ebe5f59c50ff93e7bfaf3de2f6f05e50a545e255`, version 0.3.0, on 2026-12-02, receipt `live-2026-12-02`, rollback target `live-2026-12-01.2`.
+- Release of `b918e6d0769b7ff0cfd822856fc4fb4755c22da6`, version 0.4.0, on 2026-12-03, receipt `live-2026-12-03`, rollback target `live-2026-12-02`.
 
 Observed on 2026-12-01 and 2026-12-02: GitHub cancelled the macOS job of the Checks workflow five times while it waited in the queue, with no fault of the code. A cancelled run is not a passed one: run it again with `gh run rerun <id> --failed` and release only when all three jobs have passed. Since version 0.3.0 the checks after a release also search for "caecum" (a structure drawn inside another part) and open the place "Face".
 
 Observed: the Checks workflow also runs on the merge to the main version and takes about a minute, longer when GitHub's macOS machines are queued; wait for it before starting the release. The release workflow takes about two minutes. Pushing a receipt tag starts no workflow. Since version 0.2.0 the checks after a release also fetch the licence files, `data/<source>/LICENSE.md`, and look at the places that show parts of each source.
+
+Observed on 2026-12-02: during an outage of GitHub Actions the host started no run at all for two pushed commits of a pull request; the pull request showed no check, not a failed one. When the outage ended, the run for the newest commit started by itself, about seven hours after the push. No run is not a passed run: look at the host's status page, wait, and merge only when the three jobs have passed on the commit to be merged. Since version 0.4.0 the checks after a release also fetch `data/joints.json` and make the step for the Move mode; the receipt names what the version is known to draw poorly.
