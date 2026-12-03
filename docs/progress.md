@@ -1,24 +1,21 @@
-Slice 1 of the second part is built: a muscle between trunk and limb is no longer torn. It is drawn as a band from where it leaves the trunk to its far end. `npm run check` passes on this machine (151 tests); the host's checks are still out, so nothing is verified on the three systems, and Movement is still unmerged and unreleased for the same reason. Nothing needs your decision; these are the two addresses for your early look.
+Version 0.4.0 is live: Movement is merged and released, checked on the public address, and has its receipt, `live-2026-12-03`. All checks before and after the release passed. One small decision is asked of you: the word to merge pull request 8, documents only.
 
-Add each to the address of your preview of the branch `dev/feat-movement-second-part`:
+The release:
 
-- The arm raised sideways to its limit, seen from behind: `#layers=skeleton,muscles&view=0.3,1.35,-1,0.2,1.25,0.07&move=left-shoulder.abduction:90`. From the front: `#layers=skeleton,muscles&view=0.3,1.42,1,0.22,1.33,0.07&move=left-shoulder.abduction:90`.
-- The hip bent to its limit, seen from the side: `#layers=skeleton,muscles&view=1.5,1,0.12,0.1,1,0.12&move=left-hip.flexion:130`.
+- I checked your two facts myself before acting: the host's status page showed Actions working, and the three checks had passed on `dbb45f3` (run 46936720932).
+- Pull request 7 is merged as `b918e6d`. The checks passed on that commit on Linux, Windows and macOS (run 47089709575). The release workflow published it (run 47089870576). Rollback target: `live-2026-12-02`.
+- Checked on https://edwardansberg.github.io/open-human-body/: the page answers; the model's revision is the released one; the three licence files and `joints.json` are served; the five default layers load; the search finds "femur" and "caecum", and choosing "Left femur" selects it; the places "Inside the nose", "Inside the ear" and "Face" open; About shows 0.4.0 and the three sources; in the Move mode the left elbow bends to 90 degrees, biceps brachii and brachialis are listed as working, and "Rest position" straightens the arm. All passed; no error in the console.
+- The receipt names what the version is known to draw poorly: muscles stretched between trunk and limb, a muscle marked whole where the book means some fibres, marks for the last joint only, no spine, neck, shoulder blade, fingers or toes, the narrow window.
 
-The numbers, measured on the real meshes of the 39 muscles between the trunk and the left limbs, as a test (`tests/tear.test.ts`). An edge of a muscle against its length at rest, the longest and the one that only a thousandth exceed:
+Not verified by anyone: a touch screen, a weak machine, anatomy beyond the two textbooks of today.
 
-- Arm raised sideways 90 degrees: 22.0 and 13.5 times before; 4.5 and 3.7 after. Latissimus dorsi alone: 16.3 before, 2.0 after.
-- Hip bent 130 degrees: 19.2 and 13.9 times before; 4.7 and 3.5 after. Semitendinosus alone: 18.3 before, 1.8 after.
+Your decision:
 
-What you will see: the pectoralis major and the latissimus dorsi run unbroken from the chest and the back to the raised arm. The hamstrings run straight from the pelvis to the knee, some centimetres off the thigh bone: a band does not wrap around a bone. The gluteus maximus still looks like a lump at 130 degrees.
+1. Merge pull request 8. It adds this release to the runbook's list and what was seen while the host's checks were out: for seven hours a pull request showed no check at all, and the run then started by itself.
+2. Leave it open until the next release.
 
-What did not come out as planned:
+I recommend the first; it changes one document.
 
-- The count of muscles whose drawn length runs against their role fell only from 32 to 28 of 282 rows. The tear was not the main reason for those; a muscle such as the adductor longus is 41 per cent longer at 130 degrees of hip bending in this drawing either way.
-- The serratus anterior counted as a muscle of the arm, because it passes close under it. It stays on the trunk now.
-- I tried a wider change from trunk to limb first; it only halved the tear. The alternative named in the plan, a band between two ends, is what is built.
-- Moved to slice 5: the muscles under the tongue, and the skin and the fasciae at shoulder and hip. They need another rule than the band.
+Next from me: slice 2 of the second part, limbs that hang on one another and the shoulder blade. Your early look at slice 1 is in the record, with your word on the lump of the gluteus maximus.
 
-Next from me: slice 2, limbs that hang on one another and the shoulder blade.
-
-Source: [work record](/docs/progress-agent.md), slice-1.
+Source: [work record](/docs/progress-agent.md), slice-1; receipt `live-2026-12-03`.
