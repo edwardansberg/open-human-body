@@ -448,6 +448,47 @@ describe('the table of movements', () => {
     expect(marksOfAll([], index.parts).marks.size).toBe(0);
   });
 
+  it('marks a row with a condition only while the condition holds', () => {
+    const indexOf = (name: string) => index.parts.findIndex((p) => p.name === name);
+    const wrist = pairOf('wrist', 'flexion');
+    const fingersAt = (degrees: number) => (joint: string, axis: string) => (joint === 'fingers' && axis === 'flexion' ? degrees : 0);
+    const row = (direction: 'forth' | 'back', name: string, degrees: number) => marksFor(wrist, direction, 'left', index.parts, true, fingersAt(degrees)).find((r) => r.row.name === name && r.mark !== 'gives way');
+    // Gray: the flexors of the fingers aid in bending the wrist "when the fingers are flexed".
+    expect(row('forth', 'flexors of the fingers', 0)?.unmet).toBe(true);
+    expect(row('forth', 'flexors of the fingers', 40)?.unmet).toBeUndefined();
+    // And the extensor of the fingers in bending it back when they are extended.
+    expect(row('back', 'extensor digitorum', 0)?.unmet).toBeUndefined();
+    expect(row('back', 'extensor digitorum', 40)?.unmet).toBe(true);
+    const marked = (direction: 'forth' | 'back', degrees: number) => marksOfAll([{ pair: wrist, direction, side: 'left', degrees: direction === 'forth' ? 30 : -30, standing: fingersAt(degrees) }], index.parts).marks;
+    const deep = indexOf('left flexor digitorum profundus');
+    const opener = indexOf('left extensor digitorum');
+    expect(marked('forth', 40).get(deep)).toBe('helps');
+    expect(marked('forth', 0).get(deep)).toBeUndefined();
+    // As a muscle of the opposite movement it gives way only while it would work there.
+    expect(marked('forth', 0).get(opener)).toBe('gives way');
+    expect(marked('forth', 40).get(opener)).toBeUndefined();
+    expect(marked('back', 40).get(deep)).toBe('gives way');
+    expect(marked('back', 0).get(deep)).toBeUndefined();
+    // Without word on how the body stands every row counts, as before.
+    expect(marksFor(wrist, 'forth', 'left', index.parts).some((r) => r.unmet)).toBe(false);
+    // Every condition names a joint and an axis that the tables have, on a joint with a side, and a bound.
+    let conditions = 0;
+    for (const m of MOVEMENTS) {
+      for (const p of m.pairs) {
+        for (const r of [...p.forth.roles, ...p.back.roles]) {
+          if (!r.when) continue;
+          conditions++;
+          expect(pairOf(r.when.joint, r.when.axis), r.name).toBeDefined();
+          expect(['trunk', 'neck', 'jaw'], r.name).not.toContain(m.joint);
+          expect(r.when.from !== undefined || r.when.below !== undefined, r.name).toBe(true);
+          expect(r.when.says, r.name).toMatch(/^when /);
+          expect(r.role, r.name).toBe('works');
+        }
+      }
+    }
+    expect(conditions).toBe(4);
+  });
+
   it('says works for the muscles of the movement and gives way for those of its opposite', () => {
     expect(named('elbow', 'flexion', 'forth')).toMatchObject({ 'biceps brachii': 'works', brachialis: 'works', 'triceps brachii': 'gives way' });
     expect(named('elbow', 'flexion', 'back')).toMatchObject({ 'triceps brachii': 'works', 'biceps brachii': 'gives way' });
@@ -539,5 +580,19 @@ describe('the table of movements', () => {
     expect(atTheEnd).toMatchObject({ 'collateral ligaments': 'tight', 'anterior cruciate ligament': 'tight', 'posterior cruciate ligament': 'differs' });
     const bending = Object.fromEntries(marksFor(knee, 'forth', 'left', index.parts, false).map((r) => [r.row.name, r.mark]));
     expect(bending).toMatchObject({ 'patellar ligament': 'tightens', 'collateral ligaments': 'slackens' });
+  });
+});
+
+describe('the colours of the marks', () => {
+  it('differ in brightness, so that none is told from another by its hue alone', async () => {
+    const { MARK_COLORS } = await import('../src/viewer/body-model');
+    const linear = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
+    const lightness = (hex: string) => {
+      const [r, g, b] = [1, 3, 5].map((i) => linear(parseInt(hex.slice(i, i + 2), 16) / 255));
+      return 116 * Math.cbrt(0.2126 * r! + 0.7152 * g! + 0.0722 * b!) - 16;
+    };
+    const steps = Object.entries(MARK_COLORS).map(([mark, look]) => ({ mark, at: lightness(look.color) }));
+    expect(steps.length).toBe(8);
+    for (const a of steps) for (const b of steps) if (a.mark < b.mark) expect(Math.abs(a.at - b.at), `${a.mark} and ${b.mark}`).toBeGreaterThan(8);
   });
 });

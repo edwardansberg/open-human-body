@@ -631,6 +631,12 @@ body.working * {
   font-size: 0.8rem;
 }
 
+/* A row whose condition is not met: listed, and not marked in the view. */
+.move-rows li.row-unmet .mark-sign,
+.move-rows li.row-unmet .move-kind {
+  opacity: 0.45;
+}
+
 #move-active h3 {
   margin: 12px 0 0;
   font-size: 1rem;

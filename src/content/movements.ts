@@ -41,6 +41,14 @@ export interface RoleRow {
   share?: string;
   /** In a movement of the trunk or the neck, which have no side: the side of the body whose parts are meant. Without it, both. */
   side?: string;
+  /**
+   * The reference gives the row a condition: it holds only while another
+   * joint of the same side stands so, "when the fingers are flexed". `from`
+   * and `below` are degrees of that joint's slider: at least `from`, less
+   * than `below`. How many degrees count as bent is this app's reading, and
+   * `says` names it.
+   */
+  when?: { joint: string; axis: string; from?: number; below?: number; says: string };
   /** One plain line on what the part does in this movement. */
   does: string;
   /** The passage of the reference that the row follows. */
@@ -128,6 +136,18 @@ export interface MarkedRow {
   mark: Mark;
   /** Indices of the model's parts on the moved side. */
   parts: number[];
+  /** The row has a condition and it is not met as the body stands: the parts are not marked. */
+  unmet?: boolean;
+}
+
+/** Where the joints of one side stand: degrees from rest for a joint's name without its side and an axis. */
+export type Standing = (joint: string, axis: string) => number;
+
+/** Does a row's condition hold as the body stands? A row without one always holds, and so does every row when nobody says how the body stands. */
+export function holds(row: RoleRow, standing?: Standing): boolean {
+  if (!row.when || !standing) return true;
+  const degrees = standing(row.when.joint, row.when.axis);
+  return (row.when.from === undefined || degrees >= row.when.from) && (row.when.below === undefined || degrees < row.when.below);
 }
 
 /**
@@ -137,8 +157,11 @@ export interface MarkedRow {
  * not a statement of the reference. Ligaments come from the rows; the
  * reference speaks of the end of a movement, so a ligament is "tight" or
  * "slack" only when `nearEnd` is true and "tightens" or "slackens" before.
+ * A row with a condition that is not met as the body stands (`standing`) is
+ * listed with `unmet` and is not to be marked; as a muscle of the opposite
+ * movement it is left out.
  */
-export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[], nearEnd = true): MarkedRow[] {
+export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[], nearEnd = true, standing?: Standing): MarkedRow[] {
   const find = (row: RoleRow) => {
     const wanted = new Set(row.parts);
     const found: number[] = [];
@@ -155,10 +178,10 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
   for (const row of made.roles) {
     const onTheWay = row.role === 'tight' ? 'tightens' : row.role === 'slack' ? 'slackens' : row.role;
     const mark = row.today?.differs ? 'differs' : row.role === 'works' ? (row.share === 'assists' ? 'helps' : 'works') : nearEnd ? row.role : onTheWay;
-    rows.push({ row, mark, parts: find(row) });
+    rows.push({ row, mark, parts: find(row), ...(holds(row, standing) ? {} : { unmet: true }) });
   }
   for (const row of opposite.roles) {
-    if (row.role !== 'works' || row.today?.differs) continue;
+    if (row.role !== 'works' || row.today?.differs || !holds(row, standing)) continue;
     rows.push({ row, mark: 'gives way', parts: find(row) });
   }
   return rows;
@@ -172,6 +195,8 @@ export interface HeldMovement {
   side: string;
   /** How far the joint stands from rest, in degrees. */
   degrees: number;
+  /** Where the other joints of its side stand, for rows with a condition. */
+  standing?: Standing;
 }
 
 /**
@@ -186,7 +211,8 @@ export function marksOfAll(held: readonly HeldMovement[], parts: readonly PartIn
   const owner = new Map<number, number>();
   held.forEach((movement, n) => {
     const nearEnd = nearEndOf(movement.pair, movement.direction, movement.degrees);
-    for (const { mark, parts: found } of marksFor(movement.pair, movement.direction, movement.side, parts, nearEnd)) {
+    for (const { mark, parts: found, unmet } of marksFor(movement.pair, movement.direction, movement.side, parts, nearEnd, movement.standing)) {
+      if (unmet) continue;
       for (const index of found) {
         if (marks.has(index)) continue;
         marks.set(index, mark);

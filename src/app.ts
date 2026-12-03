@@ -1,7 +1,7 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
-import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, type JointMovements, type MovementPair, fitted } from './content/movements';
+import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { hasHandle, type Joint, type JointsFile } from './model/movement';
@@ -358,6 +358,16 @@ export class App {
     return joint && movements && pair ? { joint, movements, pair, direction: degrees > 0 ? 'forth' : 'back', degrees } : null;
   }
 
+  /** Where the joints of one side of the body stand, for the rows that hold only "when the fingers are bent". */
+  private standing(side: string): Standing {
+    return (joint, axis) => this.jointDegrees.get(`${side === 'both' ? '' : `${side}-`}${joint} ${axis}`) ?? 0;
+  }
+
+  /** The movements that are away from rest, as the marks need them. */
+  private heldForMarks() {
+    return this.heldMoves().map((h) => ({ pair: h.pair, direction: h.direction, side: h.joint.side, degrees: h.degrees, standing: this.standing(h.joint.side) }));
+  }
+
   /**
    * Every movement that is away from rest, in the order in which the marks
    * count: the one that is being made, then the others, the one turned last
@@ -503,7 +513,7 @@ export class App {
   private applyMarks(): void {
     const held = this.heldMoves();
     if (held.length === 0) return this.model.setMarks(null);
-    this.model.setMarks(marksOfAll(held.map((h) => ({ pair: h.pair, direction: h.direction, side: h.joint.side, degrees: h.degrees })), this.catalog.parts).marks);
+    this.model.setMarks(marksOfAll(this.heldForMarks(), this.catalog.parts).marks);
   }
 
   private moveView(): MoveView {
@@ -531,7 +541,10 @@ export class App {
       const movement = h.direction === 'forth' ? h.pair.forth : h.pair.back;
       return h.joint.side === 'both' ? movement.name : `${movement.name}: ${h.joint.side} side`;
     };
-    const { owner } = marksOfAll(held.map((h) => ({ pair: h.pair, direction: h.direction, side: h.joint.side, degrees: h.degrees })), this.catalog.parts);
+    const { owner } = marksOfAll(this.heldForMarks(), this.catalog.parts);
+    // A row that the textbook gives a condition: is it met as the body stands?
+    const waits = (row: { when?: { says: string } }, unmet: boolean | undefined) =>
+      row.when ? (unmet ? `The textbook names it only ${row.when.says}. That is not so now, and it is not marked.` : `The textbook names it only ${row.when.says}. That is so now.`) : undefined;
     return {
       on: this.moveOn,
       status: this.moveStatus,
@@ -544,7 +557,7 @@ export class App {
           ? {
               name: active.joint.side === 'both' ? made.name : `${made.name}: ${active.joint.side} side`,
               term: made.term,
-              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees)).map(({ row, mark, parts }) => {
+              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees), this.standing(active.joint.side)).map(({ row, mark, parts, unmet }) => {
                 const changes = parts.map((index) => this.mover!.lengthChange(index)).filter((c): c is number => c !== null);
                 const steps = parts.map((index) => this.trend.get(index)).filter((c): c is number => c !== undefined);
                 return {
@@ -557,6 +570,8 @@ export class App {
                   change: changes.length > 0 ? changes.reduce((sum, c) => sum + c, 0) / changes.length : null,
                   trend: steps.length > 0 ? steps.reduce((sum, c) => sum + c, 0) : null,
                   parts,
+                  condition: waits(row, unmet),
+                  unmet,
                 };
               }),
               notMarked: made.notMarked,
@@ -570,7 +585,7 @@ export class App {
         return {
           name: nameOf(h),
           term: movement.term,
-          rows: marksFor(h.pair, h.direction, h.joint.side, this.catalog.parts, nearEndOf(h.pair, h.direction, h.degrees)).map(({ row, mark, parts }) => {
+          rows: marksFor(h.pair, h.direction, h.joint.side, this.catalog.parts, nearEndOf(h.pair, h.direction, h.degrees), this.standing(h.joint.side)).map(({ row, mark, parts, unmet }) => {
             // A part that has a role in a movement further up is drawn with that role.
             const first = parts.map((index) => owner.get(index)).find((o) => o !== undefined && o !== n + 1);
             return {
@@ -583,7 +598,9 @@ export class App {
               change: null,
               trend: null,
               parts,
-              drawnFor: first === undefined ? undefined : nameOf(held[first]!),
+              condition: waits(row, unmet),
+              unmet,
+              drawnFor: unmet || first === undefined ? undefined : nameOf(held[first]!),
             };
           }),
         };

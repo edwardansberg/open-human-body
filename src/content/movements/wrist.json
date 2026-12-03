@@ -54,7 +54,13 @@
             ],
             "role": "works",
             "share": "assists",
-            "does": "the muscles that close the fingers; they help when the fingers are bent",
+            "when": {
+              "joint": "fingers",
+              "axis": "flexion",
+              "from": 30,
+              "says": "when the fingers are bent, here by 30 degrees or more"
+            },
+            "does": "the muscles that close the fingers",
             "source": "Gray 1918, p. 330: when the fingers are flexed, flexion of the wrist is aided by the Flexores digitorum sublimis and profundus"
           }
         ],
@@ -97,7 +103,13 @@
             ],
             "role": "works",
             "share": "assists",
-            "does": "the muscle that opens the fingers; it helps when the fingers are straight",
+            "when": {
+              "joint": "fingers",
+              "axis": "flexion",
+              "below": 30,
+              "says": "when the fingers are straight, here bent by less than 30 degrees"
+            },
+            "does": "the muscle that opens the fingers",
             "source": "Gray 1918, p. 330: when the fingers are extended ... extension is aided by the Extensor digitorum communis"
           }
         ],

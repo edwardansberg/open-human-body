@@ -52,6 +52,10 @@ export interface MoveRow {
   /** Getting longer (positive) or shorter (negative) with the last step of the joint; null if not measured. */
   trend: number | null;
   parts: number[];
+  /** For a row that the textbook gives a condition: the condition, and whether it is met as the body stands. */
+  condition?: string;
+  /** The condition is not met: the part is not marked in the view. */
+  unmet?: boolean;
   /** For a row of a joint that is held while another moves: the movement whose mark the view shows on this part, if not its own. */
   drawnFor?: string;
 }
@@ -245,7 +249,7 @@ export class MovePanel {
 
   private renderActive(active: MoveView['active'], also: MoveView['also']): void {
     const key = active
-      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}|${also.map((a) => `${a.name}:${a.rows.map((r) => `${r.mark}${r.drawnFor ?? ''}`).join(',')}`).join(';')}`
+      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}|${active.rows.map((r) => (r.unmet ? 'w' : '')).join('')}|${also.map((a) => `${a.name}:${a.rows.map((r) => `${r.mark}${r.unmet ? 'w' : ''}${r.drawnFor ?? ''}`).join(',')}`).join(';')}`
       : '';
     if (key === this.activeKey) return;
     this.activeKey = key;
@@ -277,7 +281,7 @@ export class MovePanel {
         ...rows.map((row) =>
           h(
             'li',
-            { class: `mark-${row.mark.replace(' ', '-')}` },
+            { class: `mark-${row.mark.replace(' ', '-')}${row.unmet ? ' row-unmet' : ''}` },
             h(
               'button',
               {
@@ -291,8 +295,9 @@ export class MovePanel {
               ` ${displayName(row.name)}`,
             ),
             h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' && row.mark !== 'helps' ? ', as a helper' : ''}`),
-            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way' ? changeText(row) : ''}`),
+            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${!row.unmet && (row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way') ? changeText(row) : ''}`),
             row.today ? h('p', { class: 'move-today' }, row.today) : '',
+            row.condition ? h('p', { class: 'move-note' }, row.condition) : '',
             row.drawnFor ? h('p', { class: 'move-note' }, `The view shows this part with its role in "${row.drawnFor}".`) : '',
             h('small', {}, row.source),
           ),
