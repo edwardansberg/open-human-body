@@ -371,3 +371,14 @@ Basis: typecheck, 231 tests, build; the built site served and read by the smoke 
 Scope: 2026-12-04, development machine, the tree of `b8a1fa5`.
 Result: Passed.
 Limitations: the host's runs for this commit are Pending in this file; ask the host.
+
+Check: a slider never moves the view; "Show" stands out where it would help (the owner session's decisions of 2026-12-04, after the human's second look).
+Basis: agent browser, `74371e2`. Window 380 by 719, view 380 by 253, joint "Left collarbone". Real drags with the mouse: the first slider to "Lower the shoulder" (-10), the second to "Draw the shoulder forwards" (20); a click on "Show" beside the first; a drag beside the body to turn the view; the first slider again (to 19). The view was read before and after each. Then a script in the page, for the 32 pairs of the left side and the middle: whether "Show" stands out with the whole body seen from the front, and in the view that "Show" goes to; the same at 1280 by 800.
+Result: Passed. Both sliders moved the collarbone and the view stayed exactly where it was. "Show" flew to the collarbones from the front; after it the first button stood calm and the second, whose movement runs towards the viewer there, still stood out. After the turn by hand the slider moved the joint and the view stayed exactly as the hand had left it. With the whole body from the front "Show" stands out at 26 of the 32 sliders at 380 by 719 (not: bending the knee, the knee's turn, which has no range at rest, the hip to the side, the trunk to the side, the trunk's turning, the neck to the side) and at 16 at 1280 by 800; in the view of its own "Show" at none. The button changes its border and its colour and not its size.
+Limitations: the browser pane was not on screen; a hidden page draws slowly, so the script read the rule without waiting for pictures. The last change, one line that makes the measure take the camera as it stands, was made after the real drags; the script ran on it. Only the collarbone by hand. Whether the outline is "a little" is a judgement of the eye: one picture at 380 by 719 was looked at.
+
+Check: `npm run check` and `npm run smoke`.
+Basis: typecheck, 233 tests, build; the built site served and read by the smoke script.
+Scope: 2026-12-04, development machine, the tree of `74371e2`.
+Result: Passed.
+Limitations: the host's runs for this commit are Pending in this file; ask the host.

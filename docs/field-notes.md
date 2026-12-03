@@ -754,3 +754,10 @@ File: `evidence.md`.
 Kind: Worked.
 
 "Hard to see" had to become a number before it could be repaired or tested: pixels crossed from rest to the end of a movement, and the part of that way that lies across the screen. With 10 pixels and 0.6 the numbers gave back the human's four words exactly, up and back seen, down and front not, which is what made the builder trust them. The first rule built on them, a view along the movement's axis, was right by the numbers and wrong for a person: it showed the shoulder drawn forwards from straight above, a skull and two hands. The numbers found the fault; a look at the result found the wrong repair.
+
+### 86. The handover's own list of faults made the decision quick
+
+File: `checkpoint.md`.
+Kind: Worked.
+
+The builder had met "a person sees that it happened" by letting the view fly to the joint when a slider was moved, and had written under "what is not as it should be": the view moves by itself and there is no switch for it. The human tried it and called it disturbing. The owner session wrote that the builder's own line had made this a quick decision: nobody had to find out first whether it was a fault or a wish. The same line shows the other half: the builder knew it was doubtful and built it without asking. The requirement had named two thoughts, to offer a view or to go to it; the cheaper to undo was the button alone. A line under "not as it should be" that names a behaviour of the product, and not a limit of the work, is a decision that was taken alone.
