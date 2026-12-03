@@ -1,6 +1,6 @@
 # Verification: feat-movement-second-part
 
-Results for the second part of movement, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/progress-agent.md) carries the summary. "Agent browser" is the browser pane of the agent's desktop app, 1280 by 800, on the development machine (Windows 11).
+Results for the second part of movement, each as Check, Basis, Scope, Result and Limitations. The [work record](/docs/workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md) carries the summary. "Agent browser" is the browser pane of the agent's desktop app, 1280 by 800, on the development machine (Windows 11).
 
 ## Slice 1: muscles between trunk and limb
 

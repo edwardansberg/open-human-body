@@ -1,6 +1,6 @@
 # Plan: Movement, second part
 
-The detailed plan for the goal `feat-movement-second-part`. The [work record](/docs/progress-agent.md) carries the summary, the criteria and the state. This file says what the user gets, how it is done, what can be done well and what would be left, and how the work is cut.
+The detailed plan for the goal `feat-movement-second-part`. The [work record](/docs/workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md) carries the summary, the criteria and the state. This file says what the user gets, how it is done, what can be done well and what would be left, and how the work is cut.
 
 ## What the user gets
 
