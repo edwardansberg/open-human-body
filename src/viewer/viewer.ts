@@ -7,6 +7,8 @@ export interface PickResult {
   partIndex: number;
   point: THREE.Vector3;
   distance: number;
+  /** A corner of the triangle that was hit, as a number of the part's points; null if unknown. */
+  vertex: number | null;
 }
 
 const NEAR_MIN = 0.0005; // half a millimetre: close enough for the ear canal
@@ -101,7 +103,7 @@ export class Viewer {
     raycaster.far = this.camera.far;
     const hit = raycaster.intersectObjects(meshes, false)[0];
     if (!hit) return null;
-    return { partIndex: hit.object.userData.partIndex as number, point: hit.point, distance: hit.distance };
+    return { partIndex: hit.object.userData.partIndex as number, point: hit.point, distance: hit.distance, vertex: hit.face?.a ?? null };
   }
 
   private resize(): void {

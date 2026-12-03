@@ -1,0 +1,93 @@
+{
+  "joint": "forearm",
+  "label": "Forearm",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Radioulnar Articulations, Movements, p. 325",
+    "ranges": "CDC, Normal Joint Range of Motion Study, reference values for males of 20 to 44 years"
+  },
+  "pairs": [
+    {
+      "axis": "pronation",
+      "forth": {
+        "id": "pronation",
+        "name": "Turn the palm down",
+        "term": "pronation of the forearm",
+        "limit": 160,
+        "limitSource": "CDC: pronation 76.9 and supination 85.0 degrees, each measured from the thumb-up position; the rest position here is the palm facing forwards, the end of supination",
+        "roles": [
+          {
+            "name": "pronator teres",
+            "parts": [
+              "humeral head of pronator teres",
+              "ulnar head of pronator teres"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "crosses the front of the forearm below the elbow and pulls the radius over the ulna",
+            "source": "Gray 1918, p. 325: pronation is performed by the Pronator teres and Pronator quadratus"
+          },
+          {
+            "name": "pronator quadratus",
+            "parts": [
+              "pronator quadratus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a square muscle just above the wrist, from ulna to radius",
+            "source": "Gray 1918, p. 325: pronation is performed by the Pronator teres and Pronator quadratus"
+          }
+        ],
+        "notMarked": [
+          "The radius turns around the ulna and carries the hand with it; the ulna stays. Gray names no ligament that limits the turn here."
+        ]
+      },
+      "back": {
+        "id": "supination",
+        "name": "Turn the palm up again",
+        "term": "supination of the forearm",
+        "limit": 0,
+        "limitSource": "the rest position is the end of supination",
+        "roles": [
+          {
+            "name": "biceps brachii",
+            "parts": [
+              "long head of biceps brachii",
+              "short head of biceps brachii"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "its tendon is wound around the radius and unwinds it",
+            "source": "Gray 1918, p. 325: supination is performed by the Biceps brachii and Supinator"
+          },
+          {
+            "name": "supinator",
+            "parts": [
+              "supinator"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "wraps around the upper end of the radius",
+            "source": "Gray 1918, p. 325: supination is performed by the Biceps brachii and Supinator"
+          },
+          {
+            "name": "extensors of the thumb",
+            "parts": [
+              "extensor pollicis longus",
+              "extensor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "muscles of the back of the forearm that straighten the thumb",
+            "source": "Gray 1918, p. 325: assisted to a slight extent by the Extensor muscles of the thumb",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the supinator and the biceps brachii for turning the palm up.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5"
+            }
+          }
+        ],
+        "notMarked": []
+      }
+    }
+  ]
+}

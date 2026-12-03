@@ -3,6 +3,7 @@
 import * as THREE from 'three';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import type { Mark } from '../content/movements';
 import type { Catalog } from '../model/catalog';
 
 export type LayerStatus = 'idle' | 'loading' | 'ready' | 'error';
@@ -23,8 +24,46 @@ const GHOST_OPACITY = 0.1;
 const SELECTED_EMISSIVE = new THREE.Color('#2f7fd6');
 const HOVER_EMISSIVE = new THREE.Color('#4a4a4a');
 
+/** Groups whose parts are hard: in the Move mode they turn as a whole and stay solid. */
+export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'cartilage']);
+
+/**
+ * How the Move mode shows the role of a part. None is told from another
+ * by red against green: light yellow, dark blue, white, dark grey, light
+ * purple. Muscles differ among themselves in brightness as well as in hue,
+ * and so do ligaments; a muscle that gives way and a slack ligament are
+ * equally dark and differ in hue alone.
+ * A helper is a duller, darker yellow than a muscle that works, and does
+ * not glow.
+ */
+export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
+  works: { color: '#ffc21a', glow: 0.45 },
+  helps: { color: '#a8873a', glow: 0 },
+  'gives way': { color: '#2440a8', glow: 0 },
+  tight: { color: '#ffffff', glow: 0.7 },
+  tightens: { color: '#d3d7de', glow: 0.15 },
+  slack: { color: '#4a4a55', glow: 0 },
+  slackens: { color: '#74747f', glow: 0 },
+  differs: { color: '#b58fd9', glow: 0.15 },
+};
+const DIM_OPACITY = 0.1;
+
+/** A part's points in the model's space, to be bent in place. */
+export interface PoseBuffers {
+  /** The points in the rest position: x y z each. */
+  rest: Float32Array;
+  restNormals: Float32Array | null;
+  /** The drawn points; write the bent ones here. */
+  positions: Float32Array;
+  normals: Float32Array | null;
+  /** Call after writing. */
+  changed(): void;
+}
+
 interface GroupMaterials {
   layer: string;
+  /** Nearly see-through: what is not marked while the Move mode marks parts. */
+  dim: THREE.MeshStandardMaterial;
   base: THREE.MeshStandardMaterial;
   selected: THREE.MeshStandardMaterial;
   hovered: THREE.MeshStandardMaterial;
@@ -47,6 +86,9 @@ export class BodyModel {
   private selected = new Set<number>();
   private hovered: number | null = null;
   private ghost = false;
+  private marks: Map<number, Mark> | null = null;
+  private readonly markMaterials = new Map<Mark, THREE.MeshStandardMaterial>();
+  private readonly poses = new Map<number, PoseBuffers>();
   private readonly loader: GLTFLoader;
 
   constructor(
@@ -78,7 +120,18 @@ export class BodyModel {
       hovered.name = `${id}:hovered`;
       hovered.emissive = HOVER_EMISSIVE.clone();
       hovered.emissiveIntensity = 0.5;
-      this.materials.set(id, { layer: group.layer, base, selected, hovered });
+      const dim = base.clone();
+      dim.name = `${id}:dim`;
+      dim.transparent = true;
+      dim.opacity = DIM_OPACITY;
+      dim.depthWrite = false;
+      this.materials.set(id, { layer: group.layer, dim, base, selected, hovered });
+    }
+    for (const [mark, look] of Object.entries(MARK_COLORS) as [Mark, { color: string; glow: number }][]) {
+      const material = new THREE.MeshStandardMaterial({ name: `mark:${mark}`, color: new THREE.Color(look.color), roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
+      material.emissive = new THREE.Color(look.color);
+      material.emissiveIntensity = look.glow;
+      this.markMaterials.set(mark, material);
     }
   }
 
@@ -257,6 +310,85 @@ export class BodyModel {
     this.onChange();
   }
 
+  /**
+   * Marks parts by their role in a movement and dims everything else that
+   * is soft; bones stay as they are. Null ends the marking.
+   */
+  setMarks(marks: Map<number, Mark> | null): void {
+    this.marks = marks && marks.size > 0 ? marks : null;
+    this.applyVisibility();
+    this.applyPartMaterials();
+    this.onChange();
+  }
+
+  /**
+   * A part's points in the model's space, for bending. The files store
+   * positions as small integers with scale and offset on the mesh; the first
+   * call turns them into plain numbers once. Null while the part's layer is
+   * not loaded.
+   */
+  /** The pose buffers of a part if it has been bent before; a part without them is at rest. */
+  posed(index: number): PoseBuffers | undefined {
+    return this.poses.get(index);
+  }
+
+  poseBuffers(index: number): PoseBuffers | null {
+    const known = this.poses.get(index);
+    if (known) return known;
+    const mesh = this.meshes[index];
+    if (!mesh) return null;
+    const old = mesh.geometry;
+    const position = old.getAttribute('position');
+    const normal = old.getAttribute('normal');
+    const count = position.count;
+    const rest = new Float32Array(count * 3);
+    const restNormals = normal ? new Float32Array(count * 3) : null;
+    const v = new THREE.Vector3();
+    const normalMatrix = new THREE.Matrix3().getNormalMatrix(mesh.matrix);
+    for (let i = 0; i < count; i++) {
+      v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrix);
+      rest[i * 3] = v.x;
+      rest[i * 3 + 1] = v.y;
+      rest[i * 3 + 2] = v.z;
+      if (normal && restNormals) {
+        v.fromBufferAttribute(normal, i).applyMatrix3(normalMatrix).normalize();
+        restNormals[i * 3] = v.x;
+        restNormals[i * 3 + 1] = v.y;
+        restNormals[i * 3 + 2] = v.z;
+      }
+    }
+    const geometry = new THREE.BufferGeometry();
+    geometry.setIndex(old.index);
+    const positions = new THREE.BufferAttribute(rest.slice(), 3);
+    positions.setUsage(THREE.DynamicDrawUsage);
+    geometry.setAttribute('position', positions);
+    let normals: THREE.BufferAttribute | null = null;
+    if (restNormals) {
+      normals = new THREE.BufferAttribute(restNormals.slice(), 3);
+      normals.setUsage(THREE.DynamicDrawUsage);
+      geometry.setAttribute('normal', normals);
+    }
+    geometry.computeBoundingSphere();
+    mesh.geometry = geometry;
+    old.dispose();
+    mesh.matrix.identity();
+    mesh.updateMatrixWorld(true);
+    const buffers: PoseBuffers = {
+      rest,
+      restNormals,
+      positions: positions.array as Float32Array,
+      normals: normals ? (normals.array as Float32Array) : null,
+      changed: () => {
+        positions.needsUpdate = true;
+        if (normals) normals.needsUpdate = true;
+        geometry.computeBoundingSphere();
+        this.onChange();
+      },
+    };
+    this.poses.set(index, buffers);
+    return buffers;
+  }
+
   /** Makes everything except the selection nearly transparent. */
   setGhost(ghost: boolean): void {
     this.ghost = ghost;
@@ -272,7 +404,7 @@ export class BodyModel {
     const part = this.catalog.parts[index]!;
     return (
       this.layerState(part.layer).visible &&
-      (this.isGroupVisible(part.group) || this.selected.has(index)) &&
+      (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true) &&
       !this.hidden.has(index) &&
       (this.isolated === null || this.isolated.has(index))
     );
@@ -331,7 +463,9 @@ export class BodyModel {
       if (!mesh) continue;
       const set = this.materials.get(this.catalog.parts[i]!.group)!;
       const selected = this.selected.has(i);
-      mesh.material = selected ? set.selected : i === this.hovered ? set.hovered : set.base;
+      const mark = this.marks?.get(i);
+      const unmarked = this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group) ? set.dim : set.base;
+      mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered ? set.hovered : unmarked;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;
     }

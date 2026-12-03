@@ -1,0 +1,294 @@
+// The Move mode in the interface: the switch's panel with one slider for each
+// pair of movements, the list of the parts that are marked, and the legend
+// that stays on screen. It draws what the app hands it and holds no state of
+// the model.
+import type { Mark } from '../content/movements';
+import { displayName } from '../model/catalog';
+import type { Selection } from '../model/types';
+import { byId, h } from './dom';
+
+/** The kinds of marked parts, as the legend and the list name them. A sign as well as a colour tells them apart. */
+export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: string }> = {
+  works: { sign: '▲', label: 'Works', meaning: 'a muscle that makes this movement: it shortens and pulls' },
+  helps: { sign: '△', label: 'Helps', meaning: 'a muscle that the textbook names as a helper in this movement' },
+  'gives way': { sign: '▽', label: 'Gives way', meaning: 'a muscle that makes the opposite movement: it is lengthened' },
+  tight: { sign: '●', label: 'Ligament tight', meaning: 'a ligament that is stretched at the end of this movement' },
+  tightens: { sign: '●', label: 'Ligament tightening', meaning: 'a ligament that this movement stretches; it is tight at the end' },
+  slack: { sign: '○', label: 'Ligament slack', meaning: 'a ligament that is loose at the end of this movement' },
+  slackens: { sign: '○', label: 'Ligament slackening', meaning: 'a ligament that this movement loosens; it is slack at the end' },
+  differs: { sign: '◆', label: '1918 and today differ', meaning: 'the textbook of 1918 says one thing, textbooks of today another' },
+};
+
+export interface MoveSlider {
+  jointId: string;
+  jointName: string;
+  axis: string;
+  /** The pair's two movements by their terms: "Flexion and extension". */
+  title: string;
+  /** Plain names of the two movements: "Straighten the elbow", "Bend the elbow". */
+  back: string;
+  forth: string;
+  /** Degrees: `min` is the end of the back movement, a negative number or zero. */
+  min: number;
+  max: number;
+  value: number;
+  /** How the joint's point and axes were found on this model. */
+  measured: string;
+}
+
+export interface MoveRow {
+  name: string;
+  mark: Mark;
+  /** "main" or "assists", for a muscle that works. */
+  share?: string;
+  does: string;
+  source: string;
+  today?: string;
+  /** Longer or shorter than at rest in this drawing: 0.1 is ten per cent longer. Null if not measured. */
+  change: number | null;
+  /** Getting longer (positive) or shorter (negative) with the last step of the joint; null if not measured. */
+  trend: number | null;
+  parts: number[];
+}
+
+export interface MoveView {
+  on: boolean;
+  status: 'off' | 'loading' | 'ready' | 'error';
+  error: string;
+  sliders: MoveSlider[];
+  /** The joint that was moved last, by slider or by a drag in the view; null at rest. */
+  movedJoint: string | null;
+  /** The movement that is being made, with its marked parts; null at rest. */
+  active: { name: string; term: string; rows: MoveRow[]; notMarked: string[]; rolesSource: string; rangeSource: string } | null;
+  /** Joints the mode does not have yet. */
+  notYet: { planned: string[]; later: string[] };
+}
+
+export interface MoveActions {
+  setMoveMode(on: boolean): void;
+  setJointAngle(jointId: string, axis: string, degrees: number): void;
+  restJoints(): void;
+  select(selection: Selection | null, focus: boolean): void;
+}
+
+export class MovePanel {
+  private readonly button = byId<HTMLButtonElement>('btn-move');
+  private readonly section = byId('move-section');
+  private readonly statusLine = byId('move-status');
+  private readonly sliderList = byId('move-sliders');
+  private readonly jointSelect = byId<HTMLSelectElement>('move-joint');
+  /** The joint whose sliders are shown. */
+  private chosen = '';
+  /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
+  private movedKey = '';
+  private jointsKey = '';
+  private readonly restButton = byId<HTMLButtonElement>('btn-rest');
+  private readonly activeBox = byId('move-active');
+  private readonly announce = byId('move-announce');
+  private readonly notYet = byId('move-not-yet');
+  private readonly legend = byId('move-legend');
+  private slidersKey = '';
+  private activeKey = 'not drawn yet';
+  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement }>();
+
+  constructor(
+    private readonly actions: MoveActions,
+    colors: Record<Mark, { color: string }>,
+  ) {
+    this.button.addEventListener('click', () => actions.setMoveMode(this.button.getAttribute('aria-pressed') !== 'true'));
+    this.restButton.addEventListener('click', () => actions.restJoints());
+    this.jointSelect.addEventListener('change', () => {
+      this.chosen = this.jointSelect.value;
+      this.slidersKey = '';
+      this.renderSliders(this.lastSliders);
+    });
+    this.legend.replaceChildren(
+      h('strong', {}, 'While you move a joint'),
+      h(
+        'ul',
+        {},
+        ...(
+          [
+            ['works', 'Works: makes the movement', 'works'],
+            ['helps', 'Helps: named as a helper', 'helps'],
+            ['gives way', 'Gives way: is lengthened', 'gives way'],
+            ['tight', 'Ligament tightens; tight at the end', 'ligament tight'],
+            ['slack', 'Ligament slackens; slack at the end', 'ligament slack'],
+            ['differs', '1918 and today differ', '1918 and today differ'],
+          ] as [Mark, string, string][]
+        ).map(([mark, text, short]) =>
+          // The short words are for a narrow window, where the legend is one strip.
+          h(
+            'li',
+            { title: MARK_LABELS[mark].meaning },
+            h('span', { class: 'mark-sign', style: `color:${colors[mark].color}` }, MARK_LABELS[mark].sign),
+            h('span', { class: 'legend-long' }, ` ${text}`),
+            h('span', { class: 'legend-short' }, ` ${short}`),
+          ),
+        ),
+      ),
+      h('small', {}, 'Roles: from a textbook. The bending is a drawing, not a simulation.'),
+    );
+  }
+
+  render(view: MoveView): void {
+    this.button.setAttribute('aria-pressed', String(view.on));
+    this.section.hidden = !view.on;
+    this.legend.hidden = !view.on;
+    if (!view.on) return;
+    this.statusLine.textContent =
+      view.status === 'loading'
+        ? 'Loading the joints …'
+        : view.status === 'error'
+          ? `The joints could not be loaded. ${view.error}`
+          : 'Choose a joint and move a slider, or drag an arm, a leg or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
+    // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
+    const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
+    if (movedKey !== this.movedKey) {
+      this.movedKey = movedKey;
+      if (view.movedJoint && view.movedJoint !== this.chosen) {
+        this.chosen = view.movedJoint;
+        this.jointSelect.value = this.chosen;
+        this.slidersKey = '';
+      }
+    }
+    this.renderSliders(view.sliders);
+    this.restButton.hidden = view.status !== 'ready';
+    this.restButton.disabled = view.sliders.every((s) => s.value === 0);
+    this.renderActive(view.active);
+    this.notYet.textContent =
+      view.status === 'ready'
+        ? `${view.notYet.planned.length > 0 ? `Not built yet: ${view.notYet.planned.join(', ')}. ` : ''}Cannot be moved here: ${view.notYet.later.join(', ')}.`
+        : '';
+  }
+
+  private lastSliders: MoveSlider[] = [];
+  private measuredText: string | undefined;
+
+  /** One joint at a time: the chooser lists them all, the sliders are those of the chosen one. */
+  private renderSliders(all: MoveSlider[]): void {
+    this.lastSliders = all;
+    const names = new Map(all.map((s) => [s.jointId, s.jointName]));
+    const moved = new Set(all.filter((s) => s.value !== 0).map((s) => s.jointId));
+    const jointsKey = [...names].map(([id]) => `${id}${moved.has(id) ? '*' : ''}`).join('|');
+    if (jointsKey !== this.jointsKey) {
+      this.jointsKey = jointsKey;
+      if (!names.has(this.chosen)) this.chosen = names.keys().next().value ?? '';
+      this.jointSelect.replaceChildren(
+        ...[...names].map(([id, name]) => h('option', { value: id, selected: id === this.chosen }, `${displayName(name)}${moved.has(id) ? ' (moved)' : ''}`)),
+      );
+      this.jointSelect.value = this.chosen;
+    }
+    this.jointSelect.hidden = names.size === 0;
+    const sliders = all.filter((s) => s.jointId === this.chosen);
+    const key = sliders.map((s) => `${s.jointId} ${s.axis} ${s.min} ${s.max}`).join('|');
+    if (key !== this.slidersKey) {
+      this.slidersKey = key;
+      this.measuredText = undefined;
+      this.inputs.clear();
+      this.sliderList.replaceChildren(
+        ...sliders.map((slider) => {
+          const id = `move-${slider.jointId}-${slider.axis}`;
+          const value = h('output', { for: id }, '');
+          const input = h('input', {
+            id,
+            type: 'range',
+            min: String(slider.min),
+            max: String(slider.max),
+            step: '1',
+            value: String(slider.value),
+            'aria-describedby': `${id}-ends`,
+          }) as HTMLInputElement;
+          input.addEventListener('input', () => this.actions.setJointAngle(slider.jointId, slider.axis, Number(input.value)));
+          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value });
+          return h(
+            'li',
+            {},
+            h('label', { for: id }, slider.title, ' ', value),
+            input,
+            h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀ ${slider.back}`), h('span', {}, `${slider.forth} ▶`)),
+          );
+        }),
+      );
+    }
+    for (const slider of sliders) {
+      const known = this.inputs.get(`${slider.jointId} ${slider.axis}`);
+      if (!known) continue;
+      if (Number(known.input.value) !== slider.value) known.input.value = String(slider.value);
+      known.value.textContent = slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))}°`;
+      // A screen reader hears the movement and not a bare number with a sign.
+      known.input.setAttribute('aria-valuetext', slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))} degrees: ${slider.value > 0 ? slider.forth : slider.back}`);
+    }
+    const measured = sliders[0]?.measured;
+    if (measured !== this.measuredText) {
+      this.measuredText = measured;
+      this.sliderList.querySelector('.move-measured')?.remove();
+      if (measured) this.sliderList.append(h('li', { class: 'move-measured move-note' }, `Where this joint turns is measured on this model: ${measured}.`));
+    }
+  }
+
+  private renderActive(active: MoveView['active']): void {
+    const key = active
+      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}`
+      : '';
+    if (key === this.activeKey) return;
+    this.activeKey = key;
+    // The list is redrawn at every step; only the name of the movement is said aloud, when it changes.
+    if ((active?.name ?? '') !== this.announce.textContent) this.announce.textContent = active?.name ?? '';
+    if (!active) {
+      this.activeBox.replaceChildren(h('p', { class: 'move-hint' }, 'At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.'));
+      return;
+    }
+    // What the drawing shows of a muscle: whether it is getting shorter or
+    // longer as the joint moves this way, and where it stands against rest.
+    // Where the drawing runs against the role, the line says why.
+    const changeText = (row: MoveRow) => {
+      // Under a fifth of a millimetre a step is rounding, not a length.
+      if (row.change === null || row.trend === null || Math.abs(row.trend) < 0.0002) return '';
+      const percent = Math.round(row.change * 100);
+      const against = percent === 0 ? 'as long as at rest' : `${Math.abs(percent)} % ${percent < 0 ? 'shorter' : 'longer'} than at rest`;
+      const shortening = row.trend < 0;
+      const expected = row.mark === 'gives way' ? !shortening : shortening;
+      return (
+        ` In this drawing it is getting ${shortening ? 'shorter' : 'longer'}; it is now ${against}.` +
+        (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it stretches a muscle across the gap where a limb leaves the trunk: its lengths are not those of a body.')
+      );
+    };
+    this.activeBox.replaceChildren(
+      h('h3', {}, active.name),
+      h('p', { class: 'move-term' }, active.term),
+      h(
+        'ul',
+        { class: 'move-rows' },
+        ...active.rows.map((row) =>
+          h(
+            'li',
+            { class: `mark-${row.mark.replace(' ', '-')}` },
+            h(
+              'button',
+              {
+                type: 'button',
+                title: 'Select this part',
+                onclick: () => {
+                  if (row.parts.length > 0) this.actions.select({ type: 'part', index: row.parts[0]! }, false);
+                },
+              },
+              h('span', { class: 'mark-sign' }, MARK_LABELS[row.mark].sign),
+              ` ${displayName(row.name)}`,
+            ),
+            h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' && row.mark !== 'helps' ? ', as a helper' : ''}`),
+            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way' ? changeText(row) : ''}`),
+            row.today ? h('p', { class: 'move-today' }, row.today) : '',
+            h('small', {}, row.source),
+          ),
+        ),
+      ),
+      ...active.notMarked.map((text) => h('p', { class: 'move-note' }, text)),
+      h(
+        'p',
+        { class: 'move-note' },
+        `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. The textbook speaks of ligaments at the end of a movement; "tightening" and "slackening" on the way there is this app's reading. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`,
+      ),
+    );
+  }
+}

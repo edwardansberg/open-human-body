@@ -24,6 +24,7 @@ import { strFromU8, unzipSync } from 'fflate';
 import { MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer';
 import { GROUPS, LAYERS, classify, sideOf } from './classify.mjs';
 import { parseObj } from './obj.mjs';
+import { writeJoints } from './joints-file.mjs';
 import { bodyParts } from './schematic/body.mjs';
 import { earParts, earSets } from './schematic/ear.mjs';
 import { HAND_MADE, SOURCE, Z_ANATOMY } from './source.mjs';
@@ -269,7 +270,7 @@ const SOURCES = {
   bodyparts3d: describe(SOURCE, 'The meshes were merged into named parts, simplified and given new normals.'),
   'z-anatomy': describe(
     Z_ANATOMY,
-    'Everything Z-Anatomy has and BodyParts3D lacks was taken: muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, lungs, spinal cord, coverings and more; docs/audit lists each one. The parts were moved to fit the BodyParts3D body of this model and simplified. Share-alike: what is made from these files keeps this licence.',
+    'What Z-Anatomy has and BodyParts3D lacks was taken: muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, lungs, spinal cord, coverings and more. Not taken: its ear and kidney, the inside of its brain, nails and eyelashes; docs/audit lists each object and says why. The parts were moved to fit the BodyParts3D body of this model and simplified. Share-alike: what is made from these files keeps this licence.',
   ),
   schematic: describe(HAND_MADE, 'Drawn by hand from textbook anatomy; typical shapes, not measured from a body.'),
 };
@@ -730,6 +731,8 @@ async function main() {
     })),
     sets,
     aliases,
+    // What the audit describes: parts and sets. The joints of the Move mode do not change it.
+    partsRevision: createHash('sha256').update(JSON.stringify([parts.map((p) => [p.id, p.name, p.layer, p.group, p.source, p.min, p.max, p.triangles]), sets])).digest('hex').slice(0, 12),
     reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },
   };
   writeFileSync(
@@ -756,7 +759,10 @@ async function main() {
       if (file.endsWith('.glb') && !written.has(`${sourceId}/${file}`)) rmSync(join(outDir, sourceId, file));
     }
   }
-  console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${revision}`);
+  // The joints of the Move mode, measured from the files just written; this enters them into the index and sets the revision.
+  const moved = await writeJoints(outDir);
+  console.log(`joints.json: ${moved.joints} joints; ${Object.entries(moved.chains).map(([id, c]) => `${id} ${c.parts.length} whole and ${c.mixed.length} mixed`).join(', ')}`);
+  console.log(`index.json: ${parts.length} parts, ${sets.length} sets, revision ${moved.revision}`);
 }
 
 main().catch((error) => fail(error.stack ?? String(error)));

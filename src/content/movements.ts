@@ -1,0 +1,153 @@
+// The movements of the Move mode: what each one is called, how far it goes,
+// and which muscles and ligaments have which role in it. The tables are the
+// JSON files in ./movements, one per joint, written by hand from a named
+// reference; docs/dev/add-a-movement.md says how to add one.
+import type { PartInfo } from '../model/types';
+import ankle from './movements/ankle.json';
+import elbow from './movements/elbow.json';
+import forearm from './movements/forearm.json';
+import hip from './movements/hip.json';
+import jaw from './movements/jaw.json';
+import knee from './movements/knee.json';
+import shoulder from './movements/shoulder.json';
+import wrist from './movements/wrist.json';
+
+/** What a part does in a movement. */
+export type Role = 'works' | 'gives way' | 'tight' | 'slack';
+/**
+ * How a part is shown: its role; "helps" for a muscle that the reference
+ * names as a helper of the movement; for a ligament, on the way "tightens"
+ * or "slackens" and only near the end of the movement "tight" or "slack";
+ * or "differs" where today's teaching does not agree with the reference.
+ */
+export type Mark = Role | 'helps' | 'tightens' | 'slackens' | 'differs';
+
+export interface RoleRow {
+  /** The name of the muscle, ligament or group as the list shows it. */
+  name: string;
+  /** Names of the model's parts without their side: "long head of biceps brachii". */
+  parts: string[];
+  role: 'works' | 'tight' | 'slack';
+  /** For a muscle that works: whether the reference names it first or as a helper. */
+  share?: string;
+  /** One plain line on what the part does in this movement. */
+  does: string;
+  /** The passage of the reference that the row follows. */
+  source: string;
+  /** Where today's teaching differs from the reference. */
+  today?: { differs: boolean; says: string; source: string };
+}
+
+export interface MovementInfo {
+  id: string;
+  /** Plain words: "Bend the elbow". */
+  name: string;
+  /** The anatomical term. */
+  term: string;
+  /** How far it goes from the rest position, in degrees; typical. */
+  limit: number;
+  limitSource: string;
+  roles: RoleRow[];
+  /** What the reference says and the app does not mark. */
+  notMarked: string[];
+}
+
+/** Two opposite movements around one axis of a joint. */
+export interface MovementPair {
+  /** The axis of the joint in public/data/joints.json; a positive angle is `forth`. */
+  axis: string;
+  forth: MovementInfo;
+  back: MovementInfo;
+}
+
+export interface JointMovements {
+  /** The joint without its side, as in the ids of joints.json: "elbow". */
+  joint: string;
+  label: string;
+  sources: { roles: string; ranges: string };
+  pairs: MovementPair[];
+}
+
+/** In the order of the panel: the arm from the trunk outwards, the leg likewise, the jaw. */
+export const MOVEMENTS: readonly JointMovements[] = [shoulder, elbow, forearm, wrist, hip, knee, ankle, jaw] as JointMovements[];
+
+/** Said in the Move mode, so that nobody looks in vain. */
+export const NOT_YET = {
+  planned: [] as string[],
+  later: ['spine and neck', 'shoulder blade and collarbone', 'fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
+};
+
+/**
+ * A joint's movements with their ranges counted from where this model
+ * stands. The typical ranges count from a straight limb, and the model's
+ * elbow is bent at rest: bending then has that much less to go and
+ * straightening that much more. A bend under three degrees is left alone.
+ */
+export function fitted(movements: JointMovements, bentAtRest: Record<string, number> | undefined): JointMovements {
+  if (!bentAtRest) return movements;
+  return {
+    ...movements,
+    pairs: movements.pairs.map((pair) => {
+      const bent = Math.round(bentAtRest[pair.axis] ?? 0);
+      if (Math.abs(bent) < 3) return pair;
+      const note = ` The range counts from a straight limb; in this model the joint stands ${Math.abs(bent)} degrees ${bent > 0 ? `into "${pair.forth.name.toLowerCase()}"` : `into "${pair.back.name.toLowerCase()}"`} at rest, and the slider counts from there.`;
+      return {
+        ...pair,
+        forth: { ...pair.forth, limit: Math.max(0, pair.forth.limit - bent), limitSource: pair.forth.limitSource + '.' + note },
+        back: { ...pair.back, limit: Math.max(0, pair.back.limit + bent), limitSource: pair.back.limitSource + '.' + note },
+      };
+    }),
+  };
+}
+
+/** Is a joint near the end of a movement? Within the last eighth of the pair's whole range. */
+export function nearEndOf(pair: MovementPair, direction: 'forth' | 'back', degrees: number): boolean {
+  const margin = (pair.forth.limit + pair.back.limit) / 8;
+  return direction === 'forth' ? degrees >= pair.forth.limit - margin : degrees <= -pair.back.limit + margin;
+}
+
+/** A part's name without its side: "long head of left biceps brachii" -> "long head of biceps brachii". */
+export function plainName(name: string): string {
+  return name.replace(/\b(left|right) /, '');
+}
+
+/** One line of the list in the panel. */
+export interface MarkedRow {
+  row: RoleRow;
+  mark: Mark;
+  /** Indices of the model's parts on the moved side. */
+  parts: number[];
+}
+
+/**
+ * The parts to mark while a movement is made on one side of the body.
+ * Muscles that work come from the movement's own rows. Muscles that give
+ * way are those that work in the opposite movement: this is the app's rule,
+ * not a statement of the reference. Ligaments come from the rows; the
+ * reference speaks of the end of a movement, so a ligament is "tight" or
+ * "slack" only when `nearEnd` is true and "tightens" or "slackens" before.
+ */
+export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[], nearEnd = true): MarkedRow[] {
+  const find = (names: readonly string[]) => {
+    const wanted = new Set(names);
+    const found: number[] = [];
+    parts.forEach((part, index) => {
+      // The jaw has no side: its muscles of both sides are meant.
+      if ((side === 'both' || part.side === side) && wanted.has(plainName(part.name))) found.push(index);
+    });
+    return found;
+  };
+  const made = direction === 'forth' ? pair.forth : pair.back;
+  const opposite = direction === 'forth' ? pair.back : pair.forth;
+  const rows: MarkedRow[] = [];
+  for (const row of made.roles) {
+    const onTheWay = row.role === 'tight' ? 'tightens' : row.role === 'slack' ? 'slackens' : row.role;
+    const mark = row.today?.differs ? 'differs' : row.role === 'works' ? (row.share === 'assists' ? 'helps' : 'works') : nearEnd ? row.role : onTheWay;
+    rows.push({ row, mark, parts: find(row.parts) });
+  }
+  for (const row of opposite.roles) {
+    if (row.role !== 'works' || row.today?.differs) continue;
+    rows.push({ row, mark: 'gives way', parts: find(row.parts) });
+  }
+  return rows;
+}

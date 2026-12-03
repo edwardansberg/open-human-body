@@ -1,12 +1,16 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
+import { MOVEMENTS, NOT_YET, marksFor, nearEndOf, type JointMovements, type Mark, type MovementPair, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
+import type { Joint, JointsFile } from './model/movement';
 import type { Selection } from './model/types';
+import type { MoveView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
 import { BodyModel } from './viewer/body-model';
+import { Mover } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
 
@@ -25,10 +29,22 @@ export class App {
   private uiQueued = false;
   private urlTimer = 0;
   private hoverPosition: { x: number; y: number } | null = null;
+  /** The Move mode: off, or on with the joints loaded once. */
+  private moveOn = false;
+  private moveStatus: MoveView['status'] = 'off';
+  private moveError = '';
+  private mover: Mover | null = null;
+  /** Degrees of every joint that was moved: key "joint axis". */
+  private readonly jointDegrees = new Map<string, number>();
+  /** The movement that is being made, for the marks and the list. */
+  private activeMove: { joint: Joint; movements: JointMovements; pair: MovementPair; direction: 'forth' | 'back'; degrees: number } | null = null;
+  /** By how much each marked part got longer with the last step of a joint, in metres. */
+  private readonly trend = new Map<number, number>();
+  private readyLayers = '';
 
   private constructor(
     readonly catalog: Catalog,
-    dataUrl: string,
+    private readonly dataUrl: string,
     canvas: HTMLCanvasElement,
   ) {
     this.model = new BodyModel(catalog, dataUrl);
@@ -46,6 +62,7 @@ export class App {
         this.model.setHovered(null);
         this.ui.showHover(null);
       },
+      grab: (x, y) => this.grabLimb(x, y),
       onChange: () => {
         this.viewer.invalidate();
         this.queueUi();
@@ -157,7 +174,10 @@ export class App {
 
   focusSelection(): void {
     if (!this.selection) return;
-    const bounds = this.catalog.boundsOf(this.catalog.partsOf(this.selection));
+    // Where the parts are now: a moved limb is not where the index has it.
+    const parts = this.catalog.partsOf(this.selection);
+    const moved = this.mover && !this.mover.atRest() ? this.mover.boundsNow(parts) : null;
+    const bounds = moved ?? this.catalog.boundsOf(parts);
     this.navigation.flyTo(this.navigation.viewOfBox(bounds.min, bounds.max, 0.55));
   }
 
@@ -226,6 +246,257 @@ export class App {
     return this.navigation.viewOfBox(fit.min, fit.max, 0.85, fit.direction);
   }
 
+  // ---- Move mode ------------------------------------------------------------
+
+  /**
+   * Switches the Move mode on or off. On: loads the joints the first time
+   * and shows bones and muscles, which are what moves and what is marked.
+   * Off: puts every joint back to rest.
+   */
+  async setMoveMode(on: boolean): Promise<void> {
+    this.moveOn = on;
+    if (!on) {
+      this.restJoints();
+      this.moveStatus = 'off';
+      this.queueUi();
+      return;
+    }
+    this.moveStatus = this.mover ? 'ready' : 'loading';
+    this.queueUi();
+    if (!this.mover) {
+      // One load, however often the switch is pressed while it runs.
+      this.moverLoading ??= (async () => {
+        const response = await fetch(`${this.dataUrl}${this.catalog.index.movement.file}?v=${this.catalog.index.revision}`);
+        if (!response.ok) throw new Error(`The server answered ${response.status}.`);
+        return new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
+      })();
+      try {
+        this.mover ??= await this.moverLoading;
+      } catch (error) {
+        this.moverLoading = null;
+        this.moveError = error instanceof Error ? error.message : String(error);
+      }
+      // Switched off while the joints were on their way: stay off.
+      if (!this.moveOn) return;
+      this.moveStatus = this.mover ? 'ready' : 'error';
+      if (!this.mover) {
+        this.queueUi();
+        return;
+      }
+    }
+    for (const layer of ['skeleton', 'muscles']) {
+      if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
+    }
+    this.queueUi();
+    this.queueUrl();
+  }
+
+  /** The pairs of movements that a joint has, with their limits as they count in this model. */
+  private movementsOf(jointId: string): JointMovements | undefined {
+    const known = this.fittedMovements.get(jointId);
+    if (known) return known;
+    const table = MOVEMENTS.find((m) => jointId === m.joint || jointId.endsWith(`-${m.joint}`));
+    const joint = this.mover?.joint(jointId);
+    if (!table || !joint) return table;
+    const movements = fitted(table, joint.bentAtRest);
+    this.fittedMovements.set(jointId, movements);
+    return movements;
+  }
+  private readonly fittedMovements = new Map<string, JointMovements>();
+  private moverLoading: Promise<Mover> | null = null;
+
+  /**
+   * Turns a joint. Degrees count from the rest position: positive is the
+   * pair's first movement (bending), negative its opposite. The value is
+   * held within the typical range.
+   */
+  setJointAngle(jointId: string, axis: string, degrees: number): void {
+    const joint = this.mover?.joint(jointId);
+    const movements = this.movementsOf(jointId);
+    const pair = movements?.pairs.find((p) => p.axis === axis);
+    if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
+    if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
+    const held = Math.min(pair.forth.limit, Math.max(-pair.back.limit, degrees));
+    const key = `${jointId} ${axis}`;
+    const before = this.jointDegrees.get(key) ?? 0;
+    if (held === before) return;
+    if (held === 0) this.jointDegrees.delete(key);
+    else this.jointDegrees.set(key, held);
+    const direction = held > before ? 'forth' : 'back';
+    // The lengths of the parts that will be marked, before and after the step: is each getting longer or shorter?
+    const marked = marksFor(pair, direction, joint.side, this.catalog.parts).flatMap((row) => row.parts);
+    const lengths = new Map(marked.map((index) => [index, this.mover!.lengthNow(index)]));
+    this.mover.setAngle(jointId, axis, (held * Math.PI) / 180);
+    this.trend.clear();
+    for (const [index, earlier] of lengths) {
+      const now = this.mover.lengthNow(index);
+      if (earlier !== null && now !== null) this.trend.set(index, now - earlier);
+    }
+    // At rest nothing is made and nothing is marked. A joint that has come back to rest while another is
+    // still turned is not marked either: the marks go to the one that was turned last before it.
+    this.activeMove = held !== 0 ? { joint, movements, pair, direction, degrees: held } : this.lastTurned();
+    this.applyMarks();
+    this.queueUi();
+    this.queueUrl();
+  }
+
+  /** The movement of the joint that was turned last and is still turned, as a link would restore it; null at rest. */
+  private lastTurned(): typeof this.activeMove {
+    const last = [...this.jointDegrees].pop();
+    if (!last) return null;
+    const [key, degrees] = last;
+    const [jointId, ...axis] = key.split(' ');
+    const joint = this.mover?.joint(jointId!);
+    const movements = this.movementsOf(jointId!);
+    const pair = movements?.pairs.find((p) => p.axis === axis.join(' '));
+    return joint && movements && pair ? { joint, movements, pair, direction: degrees > 0 ? 'forth' : 'back', degrees } : null;
+  }
+
+  /**
+   * In the Move mode a drag that starts on a limb turns the joint that the
+   * grabbed part hangs on: the pointer goes around the joint as it is seen
+   * on the screen, and the joint turns with it. A ball joint turns around
+   * the axis that points most nearly at the viewer: seen from the side the
+   * arm goes forwards and back, seen from the front it goes sideways. A
+   * hinge that is seen along its limb's swing, like the elbow from the
+   * front, has no circle on the screen to follow: there, pulling the limb up
+   * the screen bends the joint and pushing it down straightens it.
+   */
+  private grabLimb(clientX: number, clientY: number): ((x: number, y: number) => void) | null {
+    const mover = this.mover;
+    if (!this.moveOn || !mover) return null;
+    const hit = this.viewer.pick(clientX, clientY);
+    const joint = hit ? mover.jointAt(hit.partIndex, hit.vertex, [hit.point.x, hit.point.y, hit.point.z]) : null;
+    const pairs = joint ? (this.movementsOf(joint.id)?.pairs ?? []) : [];
+    if (!joint || pairs.length === 0) return null;
+    const camera = this.viewer.camera;
+    const rect = (document.getElementById('view') as HTMLElement).getBoundingClientRect();
+    const eye = camera.position;
+    const towardsViewer = (axis: string) => {
+      const place = mover.placeOf(joint, axis);
+      const toEye = [eye.x - place.point[0], eye.y - place.point[1], eye.z - place.point[2]];
+      const length = Math.hypot(...toEye) || 1;
+      return (place.axis[0] * toEye[0]! + place.axis[1] * toEye[1]! + place.axis[2] * toEye[2]!) / length;
+    };
+    // Not the turning of the limb around itself: that has its slider.
+    const candidates = pairs.filter((p) => !/rotation|pronation/.test(p.axis));
+    const pair = (candidates.length > 0 ? candidates : pairs).reduce((best, p) => (Math.abs(towardsViewer(p.axis)) > Math.abs(towardsViewer(best.axis)) ? p : best));
+    const towards = towardsViewer(pair.axis);
+    const facing = towards >= 0 ? 1 : -1;
+    const onScreen = () => {
+      const place = mover.placeOf(joint, pair.axis);
+      const p = camera.position.clone().set(place.point[0], place.point[1], place.point[2]).project(camera);
+      // Behind the viewer a point comes out mirrored: no handle there.
+      return p.z > 1 ? null : { x: rect.left + ((p.x + 1) / 2) * rect.width, y: rect.top + ((1 - p.y) / 2) * rect.height };
+    };
+    const start = onScreen();
+    if (!start) return null;
+    // The angle is kept unrounded while the drag lasts, so that many small steps add up.
+    let wanted = this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0;
+    const turnBy = (degrees: number) => {
+      wanted = Math.min(pair.forth.limit, Math.max(-pair.back.limit, wanted + degrees));
+      this.setJointAngle(joint.id, pair.axis, Math.round(wanted * 10) / 10);
+    };
+    if (Math.abs(towards) < 0.3) {
+      // Seen along the swing: up the screen bends. Pulling the grabbed place up to the height of the joint is a right angle.
+      const radius = Math.max(40, Math.hypot(clientX - start.x, clientY - start.y));
+      let lastY = clientY;
+      return (_x, y) => {
+        turnBy(((lastY - y) / radius) * 90);
+        lastY = y;
+      };
+    }
+    let last = Math.atan2(clientY - start.y, clientX - start.x);
+    return (x, y) => {
+      const centre = onScreen();
+      if (!centre) return;
+      const now = Math.atan2(y - centre.y, x - centre.x);
+      let delta = now - last;
+      if (delta > Math.PI) delta -= 2 * Math.PI;
+      if (delta < -Math.PI) delta += 2 * Math.PI;
+      last = now;
+      // On the screen, y grows downwards: a turn that looks anticlockwise makes the angle smaller.
+      turnBy((-facing * delta * 180) / Math.PI);
+    };
+  }
+
+  /** Puts every joint back to its rest position. */
+  restJoints(): void {
+    this.mover?.rest();
+    this.jointDegrees.clear();
+    this.trend.clear();
+    this.activeMove = null;
+    this.model.setMarks(null);
+    this.queueUi();
+    this.queueUrl();
+  }
+
+  private applyMarks(): void {
+    const active = this.activeMove;
+    if (!active) return this.model.setMarks(null);
+    const marks = new Map<number, Mark>();
+    const nearEnd = nearEndOf(active.pair, active.direction, active.degrees);
+    for (const { mark, parts } of marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEnd)) {
+      for (const index of parts) if (!marks.has(index)) marks.set(index, mark);
+    }
+    this.model.setMarks(marks);
+  }
+
+  private moveView(): MoveView {
+    // In the order of the table: the arm from the shoulder outwards, then the leg, each side, then the jaw.
+    const order = (id: string) => MOVEMENTS.findIndex((m) => id === m.joint || id.endsWith(`-${m.joint}`)) + (id.startsWith('right-') ? 100 : id.startsWith('left-') ? 0 : 200);
+    const joints = [...(this.mover?.joints ?? [])].sort((a, b) => order(a.id) - order(b.id));
+    const sliders = joints.flatMap((joint) =>
+      (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => ({
+        jointId: joint.id,
+        jointName: joint.name,
+        axis: pair.axis,
+        title: `${pair.forth.id.charAt(0).toUpperCase()}${pair.forth.id.slice(1)} and ${pair.back.id}`,
+        back: pair.back.name,
+        forth: pair.forth.name,
+        min: -pair.back.limit,
+        max: pair.forth.limit,
+        measured: joint.measured,
+        value: this.jointDegrees.get(`${joint.id} ${pair.axis}`) ?? 0,
+      })),
+    );
+    const active = this.activeMove;
+    const made = active ? (active.direction === 'forth' ? active.pair.forth : active.pair.back) : null;
+    return {
+      on: this.moveOn,
+      status: this.moveStatus,
+      error: this.moveError,
+      sliders,
+      movedJoint: active?.joint.id ?? null,
+      active:
+        active && made
+          ? {
+              name: active.joint.side === 'both' ? made.name : `${made.name}: ${active.joint.side} side`,
+              term: made.term,
+              rows: marksFor(active.pair, active.direction, active.joint.side, this.catalog.parts, nearEndOf(active.pair, active.direction, active.degrees)).map(({ row, mark, parts }) => {
+                const changes = parts.map((index) => this.mover!.lengthChange(index)).filter((c): c is number => c !== null);
+                const steps = parts.map((index) => this.trend.get(index)).filter((c): c is number => c !== undefined);
+                return {
+                  name: row.name,
+                  mark,
+                  share: row.share,
+                  does: row.does,
+                  source: row.source,
+                  today: row.today?.differs ? `${row.today.says} (${row.today.source})` : undefined,
+                  change: changes.length > 0 ? changes.reduce((sum, c) => sum + c, 0) / changes.length : null,
+                  trend: steps.length > 0 ? steps.reduce((sum, c) => sum + c, 0) : null,
+                  parts,
+                };
+              }),
+              notMarked: made.notMarked,
+              rolesSource: active.movements.sources.roles,
+              rangeSource: `${active.movements.sources.ranges} (${made.limitSource})`,
+            }
+          : null,
+      notYet: NOT_YET,
+    };
+  }
+
   getView(): View {
     return this.navigation.getView();
   }
@@ -248,6 +519,12 @@ export class App {
       flying: this.navigation.isFlying(),
       visibleMeshes: this.model.visibleMeshes().length,
       frames: this.viewer.frameCount(),
+      move: {
+        on: this.moveOn,
+        status: this.moveStatus,
+        joints: Object.fromEntries([...this.jointDegrees].map(([key, degrees]) => [key, degrees])),
+        movement: this.activeMove ? (this.activeMove.direction === 'forth' ? this.activeMove.pair.forth.id : this.activeMove.pair.back.id) : null,
+      },
     };
   }
 
@@ -282,6 +559,20 @@ export class App {
     if (state.mode) this.navigation.setMode(state.mode);
     if (state.select) this.selectById(state.select, !state.view, false);
     if (state.ghost) this.model.setGhost(true);
+    if (state.move) {
+      // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
+      const wanted = state.move;
+      void this.setMoveMode(true).then(() => {
+        for (const [key, degrees] of Object.entries(wanted)) {
+          const split = key.indexOf(' ');
+          try {
+            this.setJointAngle(key.slice(0, split), key.slice(split + 1), degrees);
+          } catch {
+            // not a joint of this model
+          }
+        }
+      });
+    }
     this.queueUi();
   }
 
@@ -302,6 +593,9 @@ export class App {
       goToPlace: (id) => {
         this.goToPlace(id);
       },
+      setMoveMode: (on) => void this.setMoveMode(on),
+      setJointAngle: (jointId, axis, degrees) => this.setJointAngle(jointId, axis, degrees),
+      restJoints: () => this.restJoints(),
     };
   }
 
@@ -332,6 +626,9 @@ export class App {
       case 'KeyG':
         this.setGhost(!this.model.isGhost());
         break;
+      case 'KeyM':
+        void this.setMoveMode(!this.moveOn);
+        break;
       case 'KeyH':
         this.hideSelection();
         break;
@@ -354,6 +651,7 @@ export class App {
     const failed = states.filter((l) => l.status === 'error');
     if (failed.length > 0) return 'A layer did not load. Check the connection and choose “Try again” in the layer list.';
     if (this.selection) return `Selected: ${displayName(this.catalog.nameOf(this.selection))}`;
+    if (this.moveOn) return 'Move mode: drag a limb or use the sliders under "Move". Drag beside the body to turn the view.';
     return this.navigation.mode === 'fly'
       ? 'Fly mode: drag to look around, W A S D Q E to fly, scroll to move.'
       : 'Drag to turn, scroll to move closer, click a part to select it.';
@@ -364,6 +662,12 @@ export class App {
     this.uiQueued = true;
     requestAnimationFrame(() => {
       this.uiQueued = false;
+      // A layer that has just loaded is still at rest: bend it like the others.
+      const ready = this.model.layerStatesList().filter((l) => l.status === 'ready').map((l) => l.id).join(' ');
+      if (ready !== this.readyLayers) {
+        this.readyLayers = ready;
+        if (this.mover && !this.mover.atRest()) this.mover.refresh();
+      }
       const groupVisible: Record<string, boolean> = {};
       for (const id of Object.keys(this.catalog.index.groups)) groupVisible[id] = this.model.isGroupVisible(id);
       const state: UiState = {
@@ -375,6 +679,7 @@ export class App {
         hiddenCount: this.model.hiddenCount(),
         isolating: this.model.isIsolating(),
         status: this.statusLine(),
+        move: this.moveView(),
       };
       this.ui.render(state);
     });
@@ -392,6 +697,7 @@ export class App {
         view: this.getView(),
         mode: this.navigation.mode,
         ghost: this.model.isGhost(),
+        move: this.moveOn ? Object.fromEntries(this.jointDegrees) : undefined,
       });
       history.replaceState(null, '', `#${hash}`);
     }, 500);

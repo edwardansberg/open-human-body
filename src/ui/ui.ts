@@ -7,7 +7,9 @@ import type { SearchHit } from '../model/search';
 import type { Selection } from '../model/types';
 import type { LayerState } from '../viewer/body-model';
 import type { NavigationMode } from '../viewer/navigation';
+import { MARK_COLORS } from '../viewer/body-model';
 import { byId, h } from './dom';
+import { MovePanel, type MoveView } from './move-panel';
 
 export interface Place {
   id: string;
@@ -30,6 +32,9 @@ export interface UiActions {
   setGhost(ghost: boolean): void;
   resetView(): void;
   goToPlace(id: string): void;
+  setMoveMode(on: boolean): void;
+  setJointAngle(jointId: string, axis: string, degrees: number): void;
+  restJoints(): void;
 }
 
 /** A snapshot of what the interface shows. */
@@ -42,6 +47,7 @@ export interface UiState {
   hiddenCount: number;
   isolating: boolean;
   status: string;
+  move: MoveView;
 }
 
 export class Ui {
@@ -60,6 +66,7 @@ export class Ui {
   private readonly flyButton = byId<HTMLButtonElement>('btn-fly');
   private readonly ghostButton = byId<HTMLButtonElement>('btn-ghost');
   private readonly showAllButton = byId<HTMLButtonElement>('btn-show-all');
+  private readonly movePanel: MovePanel;
 
   constructor(
     private readonly catalog: Catalog,
@@ -69,6 +76,7 @@ export class Ui {
   ) {
     this.bindToolbar();
     this.bindSearch();
+    this.movePanel = new MovePanel(actions, MARK_COLORS);
     const placeList = byId('place-list');
     for (const place of places) {
       placeList.append(
@@ -112,6 +120,7 @@ export class Ui {
       ? 'Show everything again'
       : `Show ${state.hiddenCount} hidden ${state.hiddenCount === 1 ? 'part' : 'parts'}`;
     this.statusText.textContent = state.status;
+    this.movePanel.render(state.move);
   }
 
   showHover(name: string | null, x = 0, y = 0): void {

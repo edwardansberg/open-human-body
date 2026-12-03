@@ -1,20 +1,23 @@
 # No active workstream
 
-State revision: closed-3
+State revision: closed-4
 Status: Completed
-Next action: Agent: plan the next goal, Movement, and hand the plan to the owner session before building.
+Next action: Agent: plan the next goal, Movement, second part, and hand the plan to the owner session before building.
 
-Last outcome: the second pass of the complete body. An audit of the model against all of Z-Anatomy and against the standard list; 1,331 parts from Z-Anatomy, among them the muscles of the face and all twelve cranial nerves; 32 parts drawn by hand; a search that finds a structure under its other names. Accepted candidate `ce4f33ae02866de5f1f353a0ab127c5407127004`, accepted by the owner session on 2026-12-01 after the human's look. Archive: [workstream](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md), [verification](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/verification.md).
+Last outcome: Movement. A mode "Move" behind a switch, beside the fly mode. Shoulder, elbow, forearm, wrist, hip, knee and ankle of both sides and the jaw move by sliders and by dragging, 13 pairs of movements. The muscles that work, help or give way and the ligaments that tighten or slacken are marked from Gray 1918, row by row; twenty rows where a textbook of today says otherwise are marked as that. Accepted candidate: `6fcf353`, by the owner session on 2026-12-02 after the human's own try. [Archive](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/workstream.md).
 
-Release plan of that outcome: the public site, version 0.3.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-01. Release receipts: annotated `live-*` tags; ask Git what is live.
+Release plan of that outcome: the public site, version 0.4.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-02. Release receipts: annotated `live-*` tags; ask Git what is live.
 
 ## For the next goal
 
-The owner session's request of 2026-12-01, with the human's words in it, defines Movement:
+The owner session's message of 2026-12-02 defines Movement, second part:
 
-- The human: "movement should clearly visualize working and disabled muscles and ligaments. users should be able to move manually body parts and see how muscles work. i think movement should be enabled by toggle as another mode, so that the free fly mode remained usable."
-- The owner session: the plan is a review point, handed over before building. It must say which joints and movements are in, how parts follow a moving bone, where the table of muscles and ligaments for each movement comes from, and how a person without training reads the display. It must name an outside reference for which muscles work and which ligaments tighten; a new download needs the human's word. Movements, limits and roles belong in documented data files that another agent can extend. Typical and measured must be told apart. The owner session accepts with its own sample of movements, written before it reads the table.
+- Plan first, handed to the owner session before building. An early look at the first slice again.
+- Scope: what the [roadmap](/docs/roadmap.md) lists. The owner's order of weight: the stretched muscles between trunk and limbs at shoulder and hip, "which is what a person sees first"; the shoulder blade, so that the arm rises above the shoulder; the spine and the neck; fingers and toes; turning the sole in and out; then the smaller points of the review. The plan says what can be done well and what would be left.
+- The reference stays: Gray 1918 for the rows; the two books of today, OpenStax and StatPearls, to compare, in both directions.
+- The owner's sample of movements already holds the head and neck, the trunk, the shoulder blade, the fingers and the sole. It was written on 2026-12-01, before any table.
+- The allowance is tight: small turns, save and upload after each package, the next action exact.
 
-What the model gives to build on: every part is one mesh with a name, a side, a group and a box; no part has a skeleton or weights; bones, muscles, vessels and nerves of a limb are separate meshes that do not know of one another. `docs/dev/architecture.md` and `docs/dev/data-pipeline.md` describe app and data.
+To build on: `docs/dev/architecture.md`, `docs/dev/add-a-movement.md`, `docs/dev/gray-passages.md`, and the [review](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/review.md) with its open points.
 
 Open postponed problems: [debt register](/docs/techdebt.md).

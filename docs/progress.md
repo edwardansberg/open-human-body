@@ -1,11 +1,12 @@
-The second pass of the complete body is closed: you accepted commit `ce4f33a` after the human's look, and the record of the goal is archived. The checks passed on Linux, Windows and macOS on that commit; nobody with anatomical training has looked at the result. The release plan is version 0.3.0 on the public site, on your word of 2026-12-01. Nothing needs your decision now.
+Movement is closed: you accepted commit `6fcf353` after the human's own try, and the record of the goal is archived. The release plan is version 0.4.0 on the public site, on your word of 2026-12-02, merged when the three checks have passed. Nobody has tried a touch screen or a weak machine, and nobody trained in anatomy has looked at the rows. Nothing needs your decision now.
 
 What the closeout wrote down:
 
-- The gaps of the model are an accepted, postponed problem: debt register, TD-001, with the audit as their list and the human's words as the reason. Your notes that did not block are TD-002.
-- The human's decision on Terminologia Anatomica: the list stays as it is, with the source named.
-- The roadmap: Movement is the current goal, with the human's words. After it I propose this order: predefined movements such as walking and running; the body's processes (breathing, the heart, metabolism); the handbook for agents. You confirm the order with the human when movement is handed over.
+- The roadmap has your order, with the human's sentence as its authority: the second part of movement is the current goal; then walking and running, the body's processes, the handbook for agents.
+- What the Move mode draws poorly and what it leaves out is the scope of that second part. Two rows were not compared with a textbook of today and are named there: the pectineus in lateral rotation of the hip, and the fibulares in plantar flexion.
+- The passages read from Gray have a maintained home, `docs/dev/gray-passages.md`, and the document for adding a movement links to it.
+- The release runbook has a step for the Move mode.
 
-Next from me: the plan for Movement, handed to you before I build, as you asked.
+Next from me: the plan for the second part of movement, handed to you before I build, with an early look at its first slice.
 
-Source: [work record](/docs/progress-agent.md), closed-3; [archive](/docs/workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md).
+Source: [work record](/docs/progress-agent.md), closed-4; [archive](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/workstream.md).

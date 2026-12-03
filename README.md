@@ -1,10 +1,10 @@
 # Open Human Body
 
-An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear.
+An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten.
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
-**Status: early.** The body can be explored, and it has gaps, listed below. Closing them, then moving body parts with muscle activity and animations such as walking, are the next goals; see the [roadmap](docs/roadmap.md).
+**Status: early.** The body can be explored and moved at its large joints, and it has gaps, listed below. Animations such as walking are the next goals; see the [roadmap](docs/roadmap.md).
 
 ## Run it
 
@@ -44,7 +44,7 @@ Then open the address that the last command prints, normally http://localhost:51
 
 Among them: anything of a female body; the finer parts of the brain; most of the small nerves of the head and neck; the muscles of the perineum; nails and the glands of the skin; the lining of the belly; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae, joint capsules and the pleura, are in the model and switched off at first.
 
-These figures are for the model with revision `e731ab26d628`.
+These figures are for the parts of the model with revision `1070146db11b`.
 <!-- audit:end -->
 
 Where no open data exists, parts are drawn by hand and marked as schematic in the app: the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube) and its nerve, the cartilages of the trachea, the pericardium, the thoracic duct with the cisterna chyli, the phrenic nerves and the patellar ligaments. They show a typical shape and course, placed by this body's own bones and organs; they are not measured from it.
@@ -53,11 +53,23 @@ Nobody with anatomical training has reviewed the hand-made parts, the fit of the
 
 This is an educational model. It is not a medical device.
 
+## Moving the body
+
+"Move" turns shoulder, elbow, forearm, wrist, hip, knee and ankle on both sides and opens the jaw, thirteen pairs of movements in all: drag a limb, or choose a joint and use its sliders. While a joint moves, the muscles that make the movement, the muscles that give way and the ligaments that tighten or loosen are marked, and a list names each with the passage it follows.
+
+What this is and is not:
+
+- Which part has which role comes from a textbook: Gray, "Anatomy of the Human Body", 1918, cited row by row. The rows were compared with one textbook of today, OpenStax "Anatomy and Physiology 2e", and some of them with a second, StatPearls; twenty were found to differ, and the app marks those as "1918 and today differ" and says what today's books say.
+- How far a joint goes is a typical value, from a study of the United States health agency CDC where it has one; otherwise it is set by eye, and the app says so.
+- The bending is a drawing, not a simulation. Every joint is a pin; nothing bulges or slides; the shoulder blade and the skin of the face stay where they are; a muscle that runs from the trunk to a limb is stretched across the gap where the limb leaves the trunk. The spine, the neck, fingers and toes cannot be moved yet.
+- Nobody with anatomical training has checked the tables or the bending.
+
 ## For developers and AI agents
 
 - `npm run check` runs the type check, the tests and a production build; `npm run smoke` serves that build and fetches every file.
 - [docs/dev/architecture.md](docs/dev/architecture.md): how the app is put together and where to change what.
 - [docs/dev/scripting-api.md](docs/dev/scripting-api.md): drive the running app from the browser console or a script.
+- [docs/dev/add-a-movement.md](docs/dev/add-a-movement.md): add a movement or a joint to the Move mode, from a passage of the reference to the test.
 - [docs/dev/add-a-place.md](docs/dev/add-a-place.md): add an entry to the "Places" list; the smallest complete change, good as a first one.
 - [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md): rebuild the model from the source data.
 - [docs/data-sources.md](docs/data-sources.md): every download and tool with its source, size and licence.

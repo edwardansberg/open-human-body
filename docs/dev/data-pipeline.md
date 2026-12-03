@@ -12,11 +12,12 @@ npm run data:inventory  # lets Blender list every object of Z-Anatomy
 npm run data:plan       # the audit decides what is taken: tools/data/zanatomy/take.json
 npm run data:export     # lets Blender export those parts (about two minutes)
 npm run data:build      # writes public/data/ (about two minutes)
+npm run data:joints     # only the joints of the Move mode, from the built model; the build runs it as its last step
 npm run data:audit      # writes docs/audit/ and the README's figures from the built model
 npm test                # checks the model against its index and against the audit
 ```
 
-The order matters: the plan reads the model that is there and decides what Z-Anatomy adds to it; the audit then describes the model that was built. After any change of the data, run the build and the audit; a test fails when the audit is of another model.
+The order matters: the plan reads the model that is there and decides what Z-Anatomy adds to it; the audit then describes the model that was built. After any change of the parts, run the build and the audit; a test fails when the audit is of other parts. The index carries two hashes: `revision` of everything, which the app puts on the addresses of the files, and `partsRevision` of parts and sets alone, which the audit and the README name. `npm run data:joints` changes the first and not the second.
 
 `data:inventory` and `data:export` need Blender from https://www.blender.org/download/ (checked with 4.5 LTS). Set the environment variable `BLENDER` to its program file, or have `blender` on the PATH. Blender runs without a window and with the scripts inside the Z-Anatomy file disabled.
 
@@ -33,6 +34,7 @@ The build is repeatable: the same input and the same package versions give byte-
 - `tools/data/obj.mjs`: reads the source's mesh files.
 - `tools/data/zanatomy/`: the Z-Anatomy import. `export.mjs` unpacks the download and starts Blender: with `inspect.py`, which lists every object of the atlas, or with `export.py`, which writes one OBJ file for each object named in `take.json` plus the anchors for the fit. `parts.mjs` names the parts (name, side, id), sorts them into layers and groups, and reads the export; `fit.mjs` moves the parts onto this model's body.
 - `tools/audit/`: the audit. `audit.mjs` compares the model with Z-Anatomy and with the standard list and writes the plan or the documents; `names.mjs` brings the names of both vocabularies to one form; `same-as.json` holds the pairs a person has looked at.
+- `tools/data/joints.mjs`: the joints of the Move mode, measured from the bones, and the parts of each limb. `tools/data/joints-file.mjs` reads the built layer files, measures, writes `public/data/joints.json` and sets the model's revision; it is the build's last step and runs alone as `npm run data:joints`. See [add-a-movement.md](add-a-movement.md).
 - `tools/data/schematic/`: the hand-made parts. `shapes.mjs` has the generators (tube along a path, ellipsoid, cone, arc); `ear.mjs` lays out the middle and inner ear; `body.mjs` draws the other hand-made parts around parts of this body.
 - `tools/data/build.mjs`: converts the meshes and writes the output.
 

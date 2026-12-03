@@ -548,3 +548,204 @@ dialog form {
     display: none;
   }
 }
+
+/* ---- Move mode ---- */
+
+.move-hint,
+.move-note,
+.move-term {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.move-sliders {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.move-sliders li {
+  margin-bottom: 10px;
+}
+
+.move-sliders label {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.move-sliders output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.move-sliders input[type='range'] {
+  width: 100%;
+  margin: 4px 0 0;
+}
+
+.move-ends {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+#move-active h3 {
+  margin: 12px 0 0;
+  font-size: 1rem;
+}
+
+.move-rows {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.move-rows li {
+  padding: 6px 0;
+  border-top: 1px solid var(--line);
+}
+
+.move-rows button {
+  padding: 2px 6px;
+  text-align: left;
+}
+
+.move-rows p {
+  margin: 4px 0 2px;
+  font-size: 0.85rem;
+}
+
+.move-rows small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+
+.move-kind {
+  margin-left: 6px;
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.move-today {
+  padding-left: 8px;
+  border-left: 3px solid #b58fd9;
+}
+
+.mark-sign {
+  display: inline-block;
+  width: 1.1em;
+  font-weight: 700;
+  text-align: center;
+}
+
+.mark-works .mark-sign {
+  color: #ffc21a;
+}
+
+.mark-helps .mark-sign {
+  color: #c4a048;
+}
+
+.mark-gives-way .mark-sign {
+  color: #7f9cff;
+}
+
+.mark-tight .mark-sign {
+  color: #ffffff;
+}
+
+.mark-tightens .mark-sign {
+  color: #d3d7de;
+}
+
+.mark-slack .mark-sign,
+.mark-slackens .mark-sign {
+  color: #9a9aa8;
+}
+
+.mark-differs .mark-sign {
+  color: #b58fd9;
+}
+
+.move-legend {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 4;
+  max-width: 250px;
+  padding: 8px 10px;
+  background: rgb(15 17 21 / 88%);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+.move-legend ul {
+  list-style: none;
+  margin: 4px 0;
+  padding: 0;
+}
+
+.move-legend small {
+  color: var(--muted);
+}
+
+.legend-short {
+  display: none;
+}
+
+/* On a narrow window the legend is one strip along the lower edge, so that it does not cover the body. */
+@media (max-width: 760px) {
+  .move-legend {
+    right: 6px;
+    left: 6px;
+    bottom: 6px;
+    max-width: none;
+    padding: 4px 8px;
+    font-size: 0.75rem;
+  }
+
+  .move-legend strong,
+  .move-legend small {
+    display: none;
+  }
+
+  .move-legend ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 10px;
+    margin: 0;
+  }
+
+  .legend-long {
+    display: none;
+  }
+
+  .legend-short {
+    display: inline;
+  }
+}
+
+.move-joint-label {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+#move-joint {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 5px 6px;
+  color: inherit;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+}

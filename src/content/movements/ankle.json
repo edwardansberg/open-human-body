@@ -1,0 +1,157 @@
+{
+  "joint": "ankle",
+  "label": "Ankle",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Talocrural Articulation or Ankle-joint, Movements, p. 352",
+    "ranges": "CDC, Normal Joint Range of Motion Study, reference values for males of 20 to 44 years"
+  },
+  "pairs": [
+    {
+      "axis": "dorsiflexion",
+      "forth": {
+        "id": "dorsiflexion",
+        "name": "Lift the foot",
+        "term": "dorsiflexion of the foot at the ankle",
+        "limit": 13,
+        "limitSource": "CDC: ankle dorsiflexion 12.7 degrees",
+        "roles": [
+          {
+            "name": "tibialis anterior",
+            "parts": [
+              "tibialis anterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscle on the front of the shin; it pulls the foot up",
+            "source": "Gray 1918, p. 352: dorsiflexion, by the Tibialis anterior, Peronaeus tertius, Extensor digitorum longus, and Extensor hallucis proprius"
+          },
+          {
+            "name": "extensor digitorum longus and extensor hallucis longus",
+            "parts": [
+              "extensor digitorum longus",
+              "extensor hallucis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long muscles that lift the toes; they lift the foot as well",
+            "source": "Gray 1918, p. 352: dorsiflexion, by the Tibialis anterior, Peronaeus tertius, Extensor digitorum longus, and Extensor hallucis proprius"
+          },
+          {
+            "name": "fibularis tertius",
+            "parts": [
+              "fibularis tertius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a small muscle on the outer front of the shin",
+            "source": "Gray 1918, p. 352: dorsiflexion, by the Tibialis anterior, Peronaeus tertius, Extensor digitorum longus, and Extensor hallucis proprius"
+          },
+          {
+            "name": "posterior tibiotalar ligament",
+            "parts": [
+              "posterior tibiotalar ligament"
+            ],
+            "role": "tight",
+            "does": "the hinder band of the deltoid ligament on the inner side of the ankle",
+            "source": "Gray 1918, p. 352: its anterior and posterior fibers limit extension and flexion of the foot respectively"
+          }
+        ],
+        "notMarked": [
+          "Gray calls lifting the foot \"flexion\" and pointing it \"extension\"; the app uses the words of today."
+        ]
+      },
+      "back": {
+        "id": "plantar flexion",
+        "name": "Point the foot down",
+        "term": "plantar flexion of the foot at the ankle",
+        "limit": 55,
+        "limitSource": "CDC: ankle plantar flexion 54.6 degrees",
+        "roles": [
+          {
+            "name": "gastrocnemius",
+            "parts": [
+              "lateral head of gastrocnemius",
+              "medial head of gastrocnemius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the calf muscle; it pulls the heel up",
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus"
+          },
+          {
+            "name": "soleus and plantaris",
+            "parts": [
+              "soleus",
+              "plantaris"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscles under the calf muscle; they pull the heel up with it",
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus"
+          },
+          {
+            "name": "tibialis posterior",
+            "parts": [
+              "tibialis posterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a deep muscle behind the shin",
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today call the gastrocnemius and the soleus the main muscles of this movement and the tibialis posterior a secondary one; its first work is turning the sole inwards. Gray names it in one row with them.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle\", Structure and Function and Muscles"
+            }
+          },
+          {
+            "name": "fibularis longus and brevis",
+            "parts": [
+              "fibularis longus",
+              "fibularis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the two muscles on the outer side of the shin",
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus"
+          },
+          {
+            "name": "flexor digitorum longus and flexor hallucis longus",
+            "parts": [
+              "flexor digitorum longus",
+              "flexor hallucis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long muscles that curl the toes; they point the foot as well",
+            "source": "Gray 1918, p. 352: extension of the foot upon the tibia and fibula is produced by the Gastrocnemius, Soleus, Plantaris, Tibialis posterior, Peronaei longus and brevis, Flexor digitorum longus, and Flexor hallucis longus",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today call the gastrocnemius and the soleus the main muscles of this movement; the two long flexors bend the toes, \"with some plantar flexion\". Gray names them in one row with the calf muscles.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Tibialis Posterior Muscle\", Structure and Function and Muscles"
+            }
+          },
+          {
+            "name": "tibionavicular ligament",
+            "parts": [
+              "tibionavicular ligament"
+            ],
+            "role": "tight",
+            "does": "the front band of the deltoid ligament on the inner side of the ankle",
+            "source": "Gray 1918, p. 352: its anterior and posterior fibers limit extension and flexion of the foot respectively"
+          },
+          {
+            "name": "anterior talofibular ligament",
+            "parts": [
+              "anterior talofibular ligament"
+            ],
+            "role": "tight",
+            "does": "the front band on the outer side of the ankle",
+            "source": "Gray 1918, p. 352: the anterior talofibular is a security against the displacement of the foot forward, and limits extension of the joint"
+          }
+        ],
+        "notMarked": []
+      }
+    }
+  ]
+}
