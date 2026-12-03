@@ -712,3 +712,10 @@ File: `evidence.md`; `collaboration.md`.
 Kind: Friction, small.
 
 The tables of fingers and toes compare each row with a textbook of today. The builder could not open that book's pages with its own tools and sent two sub-agents, which could. Their reports named tables and figures and gave the muscles' actions. The framework says that another agent's report is not one's own check, and the verification says so for these rows. But the product's own text, the `source` of a differing row, names the book as any other source: a reader of the app cannot see who read it. One report also said the book's licence differs from what the repository's documents say, which the builder could not check either. Proposal: in `evidence.md`, one line on a fact that reaches the product through another agent's reading: record who read it where the fact is stored, or have a second reader confirm it before it ships.
+
+### 80. A rule that was built, looked at and taken out
+
+File: `build.md`; `evidence.md`.
+Kind: Worked, with a gap.
+
+For the skin under a raised arm the builder tried a second rule after the planned one. Its numbers could not be read as better or worse before the picture was seen, and the picture was plainly worse. The builder took the rule out and wrote into the verification what it was and why it failed. The framework's evidence format has Passed, Failed, Skipped and Pending for a check; it has no place for "tried and withdrawn", and a later agent who reads only the code would try the same idea again. The builder put it under the check that it belongs to, as part of the result.

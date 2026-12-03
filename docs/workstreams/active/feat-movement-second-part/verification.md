@@ -208,3 +208,67 @@ Basis: typecheck, 199 tests, build; the built site served and read by the smoke 
 Scope: 2026-12-03, development machine, the working tree of slice 4.
 Result: Passed.
 Limitations: Linux and macOS Pending: this branch has no pull request yet.
+
+## Slice 5: the sole, all marks, the narrow window, conditions, colours, the jaw's muscles, skin and fasciae
+
+Check: the sole turns in and out under the talus, and carries the toes.
+Basis: `tests/digits.test.ts`, "the sole", four tests on the real bones, and the stretch test of the muscles of the leg at both limits; `tests/movement.test.ts` for the pin's place and the direction on both sides.
+Scope: 2026-12-03, development machine, revisions `1bd8028` to `0a82dec`.
+Result: Passed. The talus, tibia and fibula do not move; the foot goes as one piece; inwards the inner border rises and the outer sinks; the toes curl on the turned foot as before; a grabbed foot moves the ankle.
+Limitations: the limits, 30 degrees in and 15 out, are set by eye; no source with a figure was found.
+
+Check: the sole in the browser.
+Basis: agent browser at 1280 by 800, left foot, bones and skin, from the front along the foot and from behind; a script in the page for the skin's edges.
+Result: Passed for what was looked at. The sole faces inwards and outwards; the heel tilts with the foot. Skin, longest edge and the one that a thousandth exceed: in 30 degrees 2.5 and 1.9 on the left, 2.9 and 2.0 on the right; out 15 degrees 1.5 and 1.4, and 1.55 and 1.34. A step takes 10 ms.
+Limitations: the right foot was measured and not looked at.
+
+Check: the sole's rows against textbooks of today.
+Basis: StatPearls, read by the agent on Europe PMC: "Tibialis Anterior Muscles", "Tibialis Posterior Muscle", "Calf Peroneus Longus Muscle", "Foot Peroneus Brevis Muscle". OpenStax 9.5, 9.6 and 11.6 were read by a sub-agent; its report is its own and not the agent's check.
+Result: the five muscle rows agree. Two ligament rows are marked as differing: Gray names no ligament for these movements; today's books have the ligaments of the outer ankle resist turning inwards and the deltoid ligament resist turning outwards.
+Limitations: the sub-agent reported, as another did in slice 4, that the OpenStax pages state the licence CC BY-NC-SA 4.0, where this repository's documents say CC BY 4.0. Not verified by the agent; nothing of OpenStax is stored here.
+
+Check: every joint away from rest is marked, and the list says whose role a part has.
+Basis: `tests/movement.test.ts`, "marks every joint that is away from rest"; agent browser: left elbow and right knee turned.
+Result: Passed. Both joints were marked together; the list read "Straighten the elbow: left side" and "Held: Bend the knee: right side". A part with a role in two movements is drawn for the one being made, and its row under the other says so.
+Limitations: a held joint is marked for the movement from rest to where it stands, whichever way it came.
+
+Check: at 375 pixels of width the sliders and the body are seen together.
+Basis: agent browser at 375 by 812.
+Result: Passed. The view is 375 by 310 pixels at the top; the joint chooser and the sliders stand under it; a slider moved the elbow with both in sight; "Layers" opens the drawer over the view.
+Limitations: the legend covers the feet a little. The panel of a selected part is not shown while the Move mode is on in a narrow window. No phone was used.
+
+Check: a row with a condition is marked only while the condition holds.
+Basis: `tests/movement.test.ts`, "marks a row with a condition only while the condition holds"; agent browser, left wrist bent with the fingers straight and with the fingers bent 40 degrees.
+Result: Passed. Four rows have a condition: biceps and triceps at the shoulder by the elbow, the flexors and the extensor of the fingers at the wrist by the fingers. With straight fingers the row of the flexors read "That is not so now, and it is not marked" and its sign was faint; with bent fingers it was marked as a helper.
+Limitations: thirty degrees as "bent" is the app's reading; Gray gives no figure.
+
+Check: rows on some fibres of a muscle.
+Basis: the tables and the model's list of parts.
+Result: nothing to build. The rows of the deltoid and the trapezius already name the model's parts (clavicular and spinal part; descending, transverse and ascending part). The gluteus medius, minimus and maximus are whole in the model: the list names the fibres and the view marks the muscle.
+
+Check: no two colours of the marks have the same brightness.
+Basis: `tests/movement.test.ts`, "the colours of the marks".
+Result: Passed. Before, "gives way" and "slack" both had lightness 32 (CIE L*), and "works" 82 against "tightens" 86. Now the eight stand at 100, 90, 80, 70, 60, 50, 40 and 30.
+Limitations: lightness of the colour as written; the light in the view and the glow change what the eye gets. Not tested with a simulation of colour blindness.
+
+Check: the muscles under the tongue hold to the hyoid bone when the mouth opens.
+Basis: `tests/tear.test.ts`, "the muscles under the tongue", on the real meshes at 25 degrees.
+Result: Passed. Before, mylohyoid, geniohyoid, genioglossus and digastric went with the jaw and their ends left the hyoid bone by 3.3 to 3.7 cm. Now the points at the hyoid bone, the tongue or the skull move less than 6 mm (1 mm but for the mylohyoid) and the points at the mandible go with it. Their longest edge is at most 6.6 times its rest length (the right genioglossus).
+Limitations: in the agent's browser the floor of the mouth is hidden by the mandible from every side that was tried; only the genioglossus was seen, behind the lower teeth. The hyoid bone itself does not move.
+
+Check: the skin and the fasciae are drawn out and not cut at shoulder and hip.
+Basis: `tests/wrap.test.ts` on the real skin and fasciae; a measuring script for more poses.
+Result: Passed, as far as the numbers go. Longest edge and the one that a thousandth exceed, before and after. Arm raised sideways 90 degrees: skin 20.2 and 16.6, now 7.8 and 7.2; fascia of the upper arm 14.4 and 13.9, now 5.3 and 5.0. Arm forwards 90: skin 19.0 and 15.4, now 6.6 and 6.1. Arm sideways with the blade turned up 60: skin 23.1 and 19.5, now 11.5 and 10.6; fascia of the belly's wall 16.3, now 4.4. Hip bent 90: skin 11.7 and 8.8, now 9.0 and 5.4; fascia lata 12.2 and 10.7, now 6.1 and 3.7. Hip bent 130: skin 16.6 and 12.4, now 13.3 and 7.8. With the left arm raised, the right half of the body and the left leg do not move and the middle of the chest moves 1.7 mm.
+Limitations: the left side.
+
+Check: the skin at the raised arm and the bent hip, by eye.
+Basis: agent browser, skin alone, from the front, the back and the side.
+Result: the hip Passed: a smooth fold. The arm Failed as a likeness and is better than before: no sharp sheet, and a thick fold of skin still hangs under the arm from the chest to the middle of the forearm, on both sides. Cause: between arm and chest the model's skin is not two sheets with a gap; points with both facings fill the cleft. A rule that gives a point of the skin to the bone under it and not to the bone it faces was built and looked at: it tore the skin into spikes at every crease and was taken out.
+
+Corrected from slice 4: "no tear was seen in the skin" held for the poses looked at, with fingers and toes moved together. With the big toe moved without the small toes, or the reverse, a sheet of skin is drawn out between the big and the second toe, up to 10.9 times its rest length; a narrower band made it worse (27 times). It stands in the README and the guide as a limit.
+
+Check: `npm run check` and `npm run smoke`.
+Basis: typecheck, 211 tests, build; the built site served and read by the smoke script.
+Scope: 2026-12-03, development machine, the working tree of `0a82dec`.
+Result: Passed.
+Limitations: Linux and macOS Pending: this branch has no pull request yet.
