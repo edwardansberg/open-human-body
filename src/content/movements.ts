@@ -15,6 +15,7 @@ import knee from './movements/knee.json';
 import neck from './movements/neck.json';
 import scapula from './movements/scapula.json';
 import shoulder from './movements/shoulder.json';
+import sole from './movements/sole.json';
 import thumb from './movements/thumb.json';
 import toes from './movements/toes.json';
 import trunk from './movements/trunk.json';
@@ -79,12 +80,12 @@ export interface JointMovements {
 }
 
 /** In the order of the panel: the arm from the trunk outwards, beginning with the collarbone and the shoulder blade on which it hangs; the leg likewise; then what has no side: the trunk, the neck with the head, the jaw. */
-export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, fingers, thumb, hip, knee, ankle, toes, bigToe, trunk, neck, jaw] as JointMovements[];
+export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, fingers, thumb, hip, knee, ankle, sole, toes, bigToe, trunk, neck, jaw] as JointMovements[];
 
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
   planned: [] as string[],
-  later: ['single fingers and toes', 'setting the thumb against the fingers', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
+  later: ['single fingers and toes', 'setting the thumb against the fingers', 'turning the bent knee', 'moving the jaw forwards and sideways'],
 };
 
 /**
@@ -161,4 +162,37 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
     rows.push({ row, mark: 'gives way', parts: find(row) });
   }
   return rows;
+}
+
+/** A movement that a joint is making or is held in. */
+export interface HeldMovement {
+  pair: MovementPair;
+  direction: 'forth' | 'back';
+  /** The side of its joint: "left", "right" or "both". */
+  side: string;
+  /** How far the joint stands from rest, in degrees. */
+  degrees: number;
+}
+
+/**
+ * The marks of all joints that are away from rest. `held` in the order in
+ * which they count: the movement that is being made first, then the others,
+ * the one turned last before the rest. A part with a role in several of them
+ * is drawn with the first; `owner` says for each marked part which movement
+ * of the list that is.
+ */
+export function marksOfAll(held: readonly HeldMovement[], parts: readonly PartInfo[]): { marks: Map<number, Mark>; owner: Map<number, number> } {
+  const marks = new Map<number, Mark>();
+  const owner = new Map<number, number>();
+  held.forEach((movement, n) => {
+    const nearEnd = nearEndOf(movement.pair, movement.direction, movement.degrees);
+    for (const { mark, parts: found } of marksFor(movement.pair, movement.direction, movement.side, parts, nearEnd)) {
+      for (const index of found) {
+        if (marks.has(index)) continue;
+        marks.set(index, mark);
+        owner.set(index, n);
+      }
+    }
+  });
+  return { marks, owner };
 }

@@ -322,7 +322,7 @@ export const DIGITS = [
   {
     id: 'toes',
     chain: 'leg',
-    order: 4,
+    order: 5,
     band: 0.008,
     across: ['* fifth metatarsal bone', '* first metatarsal bone'],
     heel: '* calcaneus',
@@ -352,7 +352,7 @@ export const DIGITS = [
     id: 'big-toe',
     label: 'big toe',
     chain: 'leg',
-    order: 4,
+    order: 5,
     band: 0.008,
     across: ['* fifth metatarsal bone', '* first metatarsal bone'],
     heel: '* calcaneus',
@@ -593,6 +593,68 @@ function sphereMiddle(points) {
 }
 
 /** The finger or toe that a bone belongs to, by the lists of DIGITS; undefined for every other bone. */
+/**
+ * The sole's turn inwards and outwards. Gray 1918 has it made mainly in the
+ * transverse tarsal joint, in front of the talus and the heel bone (pp. 352,
+ * 355); textbooks of today have it made mainly under the talus, with the
+ * joints in front of it. This drawing has one pin for it: the whole foot
+ * but the talus turns around the line from the back of the heel bone to the
+ * head of the talus, and the talus stays with the leg. What belongs to the
+ * foot is told by the nearest bone, as for a finger: `block` names the bones
+ * that turn, and a point between them and the bones of the leg is shared over
+ * `band` metres, set by eye. The joint's plane lies above the ankle, so that
+ * everything below it is asked; the turn has a slider and no handle, and a
+ * grabbed foot moves the ankle as before.
+ */
+export const SOLE = {
+  id: 'sole',
+  chain: 'leg',
+  order: 4,
+  band: 0.012,
+  block: /calcaneus|navicular|cuboid|cuneiform|metatarsal|(phalanx|sesamoid).*(toe|foot)/,
+  measured:
+    'the line from the back of the heel bone, the middle of its hindmost seventh along the foot, to the head of the talus, the middle of its fifth towards the navicular bone; the foot turns around it under the talus, which stays with the leg',
+};
+
+function soleOf(side, need, sensed, ankle) {
+  const outwards = side === 'left' ? 1 : -1;
+  const talus = need(`${side} talus`);
+  const calcaneus = need(`${side} calcaneus`);
+  const navicular = need(`navicular bone of ${side} foot`);
+  // The foot's own line, flat on the ground: this model's feet point outwards, so the back of the heel is not the hindmost of the body.
+  const forefoot = centroid(need(`${side} second metatarsal bone`));
+  const heel = centroid(calcaneus);
+  const lengthways = normalize([forefoot[0] - heel[0], 0, forefoot[2] - heel[2]]);
+  const back = centroid(endTowards(calcaneus, sub(heel, lengthways), 1 / 7));
+  const head = centroid(endTowards(talus, centroid(navicular), 0.2));
+  let axis = normalize(sub(head, back));
+  // The pin on that line: where it passes nearest to the middle between the two bones.
+  const middle = scale(add(centroid(talus), centroid(calcaneus)), 0.5);
+  const pivot = add(back, scale(axis, dot(sub(middle, back), axis)));
+  // Turning inwards raises the inner border of the foot.
+  const probe = add(pivot, [-outwards * 0.04, 0, 0.03]);
+  axis = sensed(axis, pivot, probe, (p) => p[1] > probe[1]);
+  return {
+    id: `${side}-${SOLE.id}`,
+    name: `${side} ${SOLE.id}`,
+    side,
+    chain: `${side}-${SOLE.chain}`,
+    order: SOLE.order,
+    // The plane from which a point is asked lies two centimetres above the ankle's; the pin is the pivot.
+    point: round(sub(ankle.point, scale(ankle.along, 0.02))),
+    along: ankle.along,
+    zone: 0.02,
+    pivot: round(pivot),
+    axes: { inversion: round(axis) },
+    carries: [],
+    stays: [],
+    block: SOLE.id,
+    band: SOLE.band,
+    bySlider: ['inversion'],
+    measured: SOLE.measured,
+  };
+}
+
 function rayOf(part) {
   if (!part.side) return undefined;
   for (const group of DIGITS) {
@@ -920,6 +982,7 @@ export function measureJoints(parts) {
         joints.push(joint);
       }
     }
+    joints.push(soleOf(side, need, sensed, measured.get('ankle')));
     for (const group of DIGITS) joints.push(...digitsOf(group, side, need, sensed));
   }
 
@@ -1084,8 +1147,10 @@ export function measureJoints(parts) {
     const line = lineOf(part.positions);
     const reach = reachOf(part.name);
     const ray = rayOf(part);
-    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach, after, ray });
-    else for (const p of spreadPoints(part.positions, pointsFor(part.name, line.length))) bones.push({ a: p, b: p, chain, reach, after, ray });
+    // The bones of the foot that turn with the sole: all but the talus.
+    const block = limb === 'leg' && part.side && SOLE.block.test(part.name) ? SOLE.id : undefined;
+    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach, after, ray, block });
+    else for (const p of spreadPoints(part.positions, pointsFor(part.name, line.length))) bones.push({ a: p, b: p, chain, reach, after, ray, block });
   }
   const girdle = joints.filter((joint) => joint.from !== undefined);
   // What a joint of the girdle is told to carry or to leave, by name: "long head of triceps brachii" is the part "long head of left triceps brachii".
@@ -1158,6 +1223,7 @@ export function measureJoints(parts) {
       reach: bone.reach,
       ...(bone.after === undefined ? {} : { after: bone.after }),
       ...(bone.ray === undefined ? {} : { ray: bone.ray }),
+      ...(bone.block === undefined ? {} : { block: bone.block }),
     })),
   };
 }

@@ -161,14 +161,16 @@ export class Mover {
   }
 
   /** How much each of some points belongs to one finger or toe: by the bones of that finger among the bones of its limb. */
-  private inRay(points: Float32Array, chain: string, ray: string, band = 0.004): Shares {
-    const key = `${chain} ${ray}`;
+  private inRay(points: Float32Array, joint: Joint): Shares {
+    const key = joint.ray ? `${joint.chain} ray ${joint.ray}` : `${joint.chain} block ${joint.block}`;
     let sets = this.rayBones.get(key);
     if (!sets) {
-      const limb = this.bones.filter((bone) => bone.chain === chain && bone.after === undefined);
-      this.rayBones.set(key, (sets = { own: limb.filter((bone) => bone.ray === ray), others: limb.filter((bone) => bone.ray !== ray) }));
+      // A pin of a finger has the bones of its finger; the sole has the bones of the foot under the talus.
+      const mine = (bone: BoneLine) => (joint.ray ? bone.ray === joint.ray : bone.block === joint.block);
+      const limb = this.bones.filter((bone) => bone.chain === joint.chain && bone.after === undefined);
+      this.rayBones.set(key, (sets = { own: limb.filter(mine), others: limb.filter((bone) => !mine(bone)) }));
     }
-    return nearer(points, sets.own, sets.others, this.beyond, band);
+    return nearer(points, sets.own, sets.others, this.beyond, joint.band ?? 0.004);
   }
 
   /**
@@ -177,11 +179,11 @@ export class Mover {
    * the pin would turn are asked.
    */
   private ofRay(joint: Joint, rest: Float32Array, shares: Shares): Shares {
-    if (!joint.ray || shares === 0) return shares;
+    if ((!joint.ray && !joint.block) || shares === 0) return shares;
     if (typeof shares === 'number') {
       const middle = new Float32Array(3);
       for (let i = 0; i < rest.length; i++) middle[i % 3] = middle[i % 3]! + rest[i]! / (rest.length / 3);
-      const member = this.inRay(middle, joint.chain, joint.ray, joint.band);
+      const member = this.inRay(middle, joint);
       return (typeof member === 'number' ? member : member[0]!) >= 0.5 ? shares : 0;
     }
     const asked: number[] = [];
@@ -189,7 +191,7 @@ export class Mover {
     if (asked.length === 0) return 0;
     const points = new Float32Array(asked.length * 3);
     for (let i = 0; i < asked.length; i++) points.set(rest.subarray(asked[i]! * 3, asked[i]! * 3 + 3), i * 3);
-    const member = this.inRay(points, joint.chain, joint.ray, joint.band);
+    const member = this.inRay(points, joint);
     if (typeof member === 'number') return member === 0 ? 0 : shares;
     const out = new Float32Array(shares.length);
     let any = false;
@@ -298,7 +300,7 @@ export class Mover {
         const below = this.firstPins(joint).some((first) => {
           if (shareAt(first, at[0], at[1], at[2]) < 0.5) return false;
           if (!first.ray) return true;
-          const member = this.inRay(one, first.chain, first.ray, first.band);
+          const member = this.inRay(one, first);
           return (typeof member === 'number' ? member : member[0]!) >= 0.5;
         });
         if (below && lies(chain, 1, partly)) return joint;

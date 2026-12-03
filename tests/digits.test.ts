@@ -29,9 +29,9 @@ interface Mesh {
 const meshes = new Map<number, Mesh>();
 const sides = ['left', 'right'] as const;
 const groups = ['fingers', 'thumb', 'toes', 'big-toe'];
-const handAndFoot = /radius|ulna|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal|phalanx|sesamoid|tibia|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal/;
-/** Muscles that run to the fingers, the thumb and the toes, and the short ones of hand and foot. */
-const runsToThem = /digitorum|digiti|pollicis|hallucis|indicis|lumbrical|interosse|quadratus plantae/;
+const handAndFoot = /radius|ulna|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal|phalanx|sesamoid|tibia|fibula|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal/;
+/** Muscles that run to the fingers, the thumb and the toes, the short ones of hand and foot, and those of the leg that move the foot. */
+const runsToThem = /digitorum|digiti|pollicis|hallucis|indicis|lumbrical|interosse|quadratus plantae|tibialis|fibularis|gastrocnemius|soleus/;
 
 beforeAll(async () => {
   await MeshoptDecoder.ready;
@@ -354,10 +354,12 @@ describe('fingers and toes, moved by their sliders', () => {
     const measure = process.env.OHB_MEASURE === '1';
     const hand = index.parts.map((_, i) => i).filter((i) => meshes.has(i) && index.parts[i]!.group === 'muscle' && index.parts[i]!.side === 'left');
     const poses: [string, [string, string, number][], number, number][] = [
-      ['a fist', [['left-fingers', 'flexion', limitsOf('fingers', 'flexion').forth - joint('left-fingers').bentAtRest!.flexion!], ['left-thumb', 'flexion', limitsOf('thumb', 'flexion').forth]], 2.38, 1.81],
-      ['the fingers spread', [['left-fingers', 'abduction', limitsOf('fingers', 'abduction').forth], ['left-thumb', 'abduction', limitsOf('thumb', 'abduction').forth]], 2.77, 1.8],
-      ['the toes curled', [['left-toes', 'flexion', limitsOf('toes', 'flexion').forth], ['left-big-toe', 'flexion', limitsOf('big-toe', 'flexion').forth]], 2.08, 1.69],
-      ['the toes lifted and spread', [['left-toes', 'flexion', -limitsOf('toes', 'flexion').back], ['left-toes', 'abduction', limitsOf('toes', 'abduction').forth], ['left-big-toe', 'flexion', -limitsOf('big-toe', 'flexion').back]], 2.39, 1.91],
+      ['a fist', [['left-fingers', 'flexion', limitsOf('fingers', 'flexion').forth - joint('left-fingers').bentAtRest!.flexion!], ['left-thumb', 'flexion', limitsOf('thumb', 'flexion').forth]], 2.38, 1.72],
+      ['the fingers spread', [['left-fingers', 'abduction', limitsOf('fingers', 'abduction').forth], ['left-thumb', 'abduction', limitsOf('thumb', 'abduction').forth]], 2.77, 1.65],
+      ['the toes curled', [['left-toes', 'flexion', limitsOf('toes', 'flexion').forth], ['left-big-toe', 'flexion', limitsOf('big-toe', 'flexion').forth]], 2.08, 1.65],
+      ['the toes lifted and spread', [['left-toes', 'flexion', -limitsOf('toes', 'flexion').back], ['left-toes', 'abduction', limitsOf('toes', 'abduction').forth], ['left-big-toe', 'flexion', -limitsOf('big-toe', 'flexion').back]], 2.39, 1.84],
+      ['the sole turned inwards', [['left-sole', 'inversion', limitsOf('sole', 'inversion').forth]], 2.21, 1.6],
+      ['the sole turned outwards', [['left-sole', 'inversion', -limitsOf('sole', 'inversion').back]], 1.5, 1.27],
     ];
     for (const [name, turns, longest, thousandth] of poses) {
       const mover = new Mover(catalog, model, joints);
@@ -370,5 +372,65 @@ describe('fingers and toes, moved by their sliders', () => {
       }
       mover.rest();
     }
+  });
+});
+
+describe('the sole', () => {
+  const footBones = (side: string) => [`${side} calcaneus`, `navicular bone of ${side} foot`, `${side} cuboid bone`, `${side} medial cuneiform bone`, `${side} first metatarsal bone`, `${side} fifth metatarsal bone`, `distal phalanx of ${side} big toe`, `distal phalanx of ${side} little toe`];
+  const apart = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+  it('is a joint of the leg between the ankle and the toes, moved by its slider alone', () => {
+    for (const side of sides) {
+      const sole = joint(`${side}-sole`);
+      expect(sole.order).toBeGreaterThan(joint(`${side}-ankle`).order);
+      for (const pin of joints.joints.filter((j) => j.chain === sole.chain && j.of)) expect(pin.order, pin.id).toBeGreaterThan(sole.order);
+      expect(sole.bySlider).toEqual(['inversion']);
+      expect(sole.block).toBe('sole');
+      // Its pin lies between the talus and the heel bone.
+      expect(apart(sole.pivot as P, atRest(`${side} talus`))).toBeLessThan(0.04);
+      expect(apart(sole.pivot as P, atRest(`${side} calcaneus`))).toBeLessThan(0.05);
+    }
+    // The bones that turn are marked in the file: some in each leg, none in an arm.
+    expect(joints.bones.filter((b) => b.block === 'sole' && b.chain === 'left-leg').length).toBeGreaterThan(30);
+    expect(joints.bones.filter((b) => b.block && !b.chain?.endsWith('-leg')).length).toBe(0);
+  });
+
+  it('turns the whole foot under the talus, which stays with the leg', () => {
+    for (const side of sides) {
+      const mover = new Mover(catalog, model, joints);
+      mover.setAngle(`${side}-sole`, 'inversion', degrees(20));
+      for (const stays of [`${side} talus`, `${side} tibia`, `${side} fibula`]) expect(moved(stays), stays).toBe(0);
+      for (const bone of footBones(side)) expect(moved(bone), bone).toBeGreaterThan(0.002);
+      // The foot goes as one piece.
+      for (const bone of footBones(side).slice(1)) expect(apart(now(bone), now(`${side} calcaneus`)), bone).toBeCloseTo(apart(atRest(bone), atRest(`${side} calcaneus`)), 4);
+      // Inwards: the inner border rises, the outer border sinks.
+      const rise = (bone: string) => now(bone)[1] - atRest(bone)[1];
+      expect(rise(`${side} first metatarsal bone`), side).toBeGreaterThan(0);
+      expect(rise(`${side} fifth metatarsal bone`), side).toBeLessThan(rise(`${side} first metatarsal bone`) - 0.01);
+      mover.setAngle(`${side}-sole`, 'inversion', degrees(-15));
+      expect(rise(`${side} fifth metatarsal bone`), side).toBeGreaterThan(rise(`${side} first metatarsal bone`) + 0.008);
+      mover.rest();
+      for (const bone of footBones(side)) expect(moved(bone), bone).toBe(0);
+    }
+  });
+
+  it('carries the toes, which curl on the turned foot as they did', () => {
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-toes', 'flexion', degrees(30));
+    const tip = 'distal phalanx of left third toe';
+    const base = 'left third metatarsal bone';
+    const curled = apart(now(tip), now(base));
+    mover.setAngle('left-sole', 'inversion', degrees(25));
+    mover.setAngle('left-ankle', 'dorsiflexion', degrees(10));
+    expect(apart(now(tip), now(base))).toBeCloseTo(curled, 4);
+    expect(moved('left talus')).toBeGreaterThan(0.001);
+    mover.rest();
+    expect(moved(tip)).toBe(0);
+  });
+
+  it('is not grabbed: a grabbed foot moves the ankle', () => {
+    const mover = new Mover(catalog, model, joints);
+    expect(mover.jointOf(part('left calcaneus'))?.id).toBe('left-ankle');
+    expect(mover.jointOf(part('left talus'))?.id).toBe('left-ankle');
   });
 });

@@ -1,6 +1,6 @@
 {
  "formatVersion": 1,
- "about": "Joints of the Move mode. Points and axes are measured from the bones of this model, in its units and axes; \"measured\" says how. A positive angle around an axis is the movement the axis is named after. \"zone\" is the stretch on both sides of the joint over which a part bends, set by eye. \"chains\" lists the parts of each limb: \"parts\" lie in it whole, \"mixed\" in part. \"bones\" are the bones as lines and points with their limb and their \"reach\", a little more than the distance in metres from the bone to the skin over it, set by eye. A point of a mixed part belongs to the limb of the nearest bone; beyond its reach a bone counts as farther away than it is, by \"beyond\" times the excess, so that a thin limb beside a thick one does not take its skin. \"column\" is the spine: its \"pins\" from the sacrum upwards, each with the vertebra that stands on it and the stretch over which bone and cartilage bend at it; \"levels\" says for each vertebra how many pins lie under it; \"bends\" lists the bones and cartilages that bend with the column by their height. A joint with \"pins\" turns the pins from \"first\" on, each by its share of the angle. Fingers and toes: a joint with \"leads\" turns nothing itself; it leads the joints listed there, one for each joint of each finger or toe. Such a led joint names its leader in \"of\" and its finger or toe in \"ray\", and turns by the leader's angle times its \"gear\" for the axis, the first number for a negative angle and the second for a positive one; it turns only the points whose nearest bone has the same \"ray\", blended with the neighbouring fingers over \"band\" metres, set by eye. \"bentAtRest\" is the bend measured in the model's resting pose, and \"ends\" are the angles from straight at which the joints of a finger end. An axis in \"bySlider\" has no handle in the view. The chain \"head\" has no joint: it lists what goes with the skull. See docs/dev/add-a-movement.md.",
+ "about": "Joints of the Move mode. Points and axes are measured from the bones of this model, in its units and axes; \"measured\" says how. A positive angle around an axis is the movement the axis is named after. \"zone\" is the stretch on both sides of the joint over which a part bends, set by eye. \"chains\" lists the parts of each limb: \"parts\" lie in it whole, \"mixed\" in part. \"bones\" are the bones as lines and points with their limb and their \"reach\", a little more than the distance in metres from the bone to the skin over it, set by eye. A point of a mixed part belongs to the limb of the nearest bone; beyond its reach a bone counts as farther away than it is, by \"beyond\" times the excess, so that a thin limb beside a thick one does not take its skin. \"column\" is the spine: its \"pins\" from the sacrum upwards, each with the vertebra that stands on it and the stretch over which bone and cartilage bend at it; \"levels\" says for each vertebra how many pins lie under it; \"bends\" lists the bones and cartilages that bend with the column by their height. A joint with \"pins\" turns the pins from \"first\" on, each by its share of the angle. Fingers and toes: a joint with \"leads\" turns nothing itself; it leads the joints listed there, one for each joint of each finger or toe. Such a led joint names its leader in \"of\" and its finger or toe in \"ray\", and turns by the leader's angle times its \"gear\" for the axis, the first number for a negative angle and the second for a positive one; it turns only the points whose nearest bone has the same \"ray\", blended with the neighbouring fingers over \"band\" metres, set by eye. \"bentAtRest\" is the bend measured in the model's resting pose, and \"ends\" are the angles from straight at which the joints of a finger end. An axis in \"bySlider\" has no handle in the view. The sole: a joint with \"block\" turns only the points whose nearest bone has the same \"block\", the bones of the foot without the talus, blended over \"band\" metres; its axis passes through \"pivot\", and its \"point\" is only the height from which points are asked. The chain \"head\" has no joint: it lists what goes with the skull. See docs/dev/add-a-movement.md.",
  "joints": [
   {
    "id": "left-elbow",
@@ -979,6 +979,44 @@
    "measured": "the middle of the outer tenth of the left clavicle, where the shoulder blade hangs on it; the axis stands at a right angle on the blade: across its two widest directions"
   },
   {
+   "id": "left-sole",
+   "name": "left sole",
+   "side": "left",
+   "chain": "left-leg",
+   "order": 4,
+   "point": [
+    0.08149,
+    0.09036,
+    0.06743
+   ],
+   "along": [
+    0.00162,
+    -0.99976,
+    -0.02174
+   ],
+   "zone": 0.02,
+   "pivot": [
+    0.06827,
+    0.05292,
+    0.07248
+   ],
+   "axes": {
+    "inversion": [
+     -0.22887,
+     -0.37004,
+     -0.90038
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "block": "sole",
+   "band": 0.012,
+   "bySlider": [
+    "inversion"
+   ],
+   "measured": "the line from the back of the heel bone, the middle of its hindmost seventh along the foot, to the head of the talus, the middle of its fifth towards the navicular bone; the foot turns around it under the talus, which stays with the leg"
+  },
+  {
    "id": "left-index-finger-1",
    "name": "left index finger, knuckle",
    "side": "left",
@@ -1724,7 +1762,7 @@
    "name": "left second toe, joint at the ball of the foot",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.11546,
     0.01851,
@@ -1773,7 +1811,7 @@
    "name": "left second toe, middle joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     0.12822,
     0.01487,
@@ -1813,7 +1851,7 @@
    "name": "left second toe, end joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     0.13435,
     0.0123,
@@ -1853,7 +1891,7 @@
    "name": "left third toe, joint at the ball of the foot",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.12697,
     0.01812,
@@ -1902,7 +1940,7 @@
    "name": "left third toe, middle joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     0.14136,
     0.01302,
@@ -1942,7 +1980,7 @@
    "name": "left third toe, end joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     0.1481,
     0.01169,
@@ -1982,7 +2020,7 @@
    "name": "left fourth toe, joint at the ball of the foot",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.13589,
     0.01661,
@@ -2031,7 +2069,7 @@
    "name": "left fourth toe, middle joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     0.15216,
     0.01208,
@@ -2071,7 +2109,7 @@
    "name": "left fourth toe, end joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     0.15732,
     0.01242,
@@ -2111,7 +2149,7 @@
    "name": "left little toe, joint at the ball of the foot",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.14488,
     0.01504,
@@ -2160,7 +2198,7 @@
    "name": "left little toe, middle joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     0.16047,
     0.0104,
@@ -2200,7 +2238,7 @@
    "name": "left little toe, end joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     0.16419,
     0.01043,
@@ -2240,7 +2278,7 @@
    "name": "left toes",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.11546,
     0.01851,
@@ -2290,7 +2328,7 @@
    "name": "left big toe, joint at the ball of the foot",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.09499,
     0.01964,
@@ -2339,7 +2377,7 @@
    "name": "left big toe, end joint",
    "side": "left",
    "chain": "left-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     0.10796,
     0.01482,
@@ -2379,7 +2417,7 @@
    "name": "left big toe",
    "side": "left",
    "chain": "left-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     0.09499,
     0.01964,
@@ -3392,6 +3430,44 @@
    "measured": "the middle of the outer tenth of the right clavicle, where the shoulder blade hangs on it; the axis stands at a right angle on the blade: across its two widest directions"
   },
   {
+   "id": "right-sole",
+   "name": "right sole",
+   "side": "right",
+   "chain": "right-leg",
+   "order": 4,
+   "point": [
+    -0.08102,
+    0.09036,
+    0.06733
+   ],
+   "along": [
+    -0.00186,
+    -0.99975,
+    -0.0221
+   ],
+   "zone": 0.02,
+   "pivot": [
+    -0.0693,
+    0.0536,
+    0.07201
+   ],
+   "axes": {
+    "inversion": [
+     -0.20466,
+     0.37728,
+     0.9032
+    ]
+   },
+   "carries": [],
+   "stays": [],
+   "block": "sole",
+   "band": 0.012,
+   "bySlider": [
+    "inversion"
+   ],
+   "measured": "the line from the back of the heel bone, the middle of its hindmost seventh along the foot, to the head of the talus, the middle of its fifth towards the navicular bone; the foot turns around it under the talus, which stays with the leg"
+  },
+  {
    "id": "right-index-finger-1",
    "name": "right index finger, knuckle",
    "side": "right",
@@ -4137,7 +4213,7 @@
    "name": "right second toe, joint at the ball of the foot",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.11453,
     0.01881,
@@ -4186,7 +4262,7 @@
    "name": "right second toe, middle joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     -0.12791,
     0.01428,
@@ -4226,7 +4302,7 @@
    "name": "right second toe, end joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     -0.13566,
     0.01238,
@@ -4266,7 +4342,7 @@
    "name": "right third toe, joint at the ball of the foot",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.12722,
     0.01827,
@@ -4315,7 +4391,7 @@
    "name": "right third toe, middle joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     -0.14188,
     0.01316,
@@ -4355,7 +4431,7 @@
    "name": "right third toe, end joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     -0.14745,
     0.01189,
@@ -4395,7 +4471,7 @@
    "name": "right fourth toe, joint at the ball of the foot",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.13551,
     0.01746,
@@ -4444,7 +4520,7 @@
    "name": "right fourth toe, middle joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     -0.15199,
     0.0123,
@@ -4484,7 +4560,7 @@
    "name": "right fourth toe, end joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     -0.15779,
     0.01201,
@@ -4524,7 +4600,7 @@
    "name": "right little toe, joint at the ball of the foot",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.14403,
     0.01455,
@@ -4573,7 +4649,7 @@
    "name": "right little toe, middle joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     -0.16004,
     0.0109,
@@ -4613,7 +4689,7 @@
    "name": "right little toe, end joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 6,
+   "order": 7,
    "point": [
     -0.16388,
     0.01032,
@@ -4653,7 +4729,7 @@
    "name": "right toes",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.11453,
     0.01881,
@@ -4703,7 +4779,7 @@
    "name": "right big toe, joint at the ball of the foot",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.09527,
     0.01963,
@@ -4752,7 +4828,7 @@
    "name": "right big toe, end joint",
    "side": "right",
    "chain": "right-leg",
-   "order": 5,
+   "order": 6,
    "point": [
     -0.10986,
     0.01444,
@@ -4792,7 +4868,7 @@
    "name": "right big toe",
    "side": "right",
    "chain": "right-leg",
-   "order": 4,
+   "order": 5,
    "point": [
     -0.09527,
     0.01963,
@@ -8015,7 +8091,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "big-toe"
+   "ray": "big-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8030,7 +8107,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8075,7 +8153,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8120,7 +8199,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8135,7 +8215,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8165,7 +8246,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "big-toe"
+   "ray": "big-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8180,7 +8262,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8225,7 +8308,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8270,7 +8354,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -8285,7 +8370,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -10386,7 +10472,8 @@
     0.0505
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10400,7 +10487,8 @@
     0.085
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10414,7 +10502,8 @@
     0.0475
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10428,7 +10517,8 @@
     0.0845
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10442,7 +10532,8 @@
     0.0576
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10456,7 +10547,8 @@
     0.0242
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10470,7 +10562,8 @@
     0.0842
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10484,7 +10577,8 @@
     0.0444
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10498,7 +10592,8 @@
     0.0637
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10512,7 +10607,8 @@
     0.0662
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10555,7 +10651,8 @@
     0.0907
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10569,7 +10666,8 @@
     0.1126
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10583,7 +10681,8 @@
     0.0888
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10597,7 +10696,8 @@
     0.0958
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10611,7 +10711,8 @@
     0.1077
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10625,7 +10726,8 @@
     0.1117
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10639,7 +10741,8 @@
     0.085
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10653,7 +10756,8 @@
     0.0934
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10667,7 +10771,8 @@
     0.103
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -10681,7 +10786,8 @@
     0.1039
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -11859,7 +11965,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.05,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -12449,7 +12556,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.05,
-   "ray": "big-toe"
+   "ray": "big-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -13039,7 +13147,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.05,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -14187,7 +14296,8 @@
     0.1179
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14215,7 +14325,8 @@
     0.1208
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14397,7 +14508,8 @@
     0.1165
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14411,7 +14523,8 @@
     0.1394
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14425,7 +14538,8 @@
     0.1224
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14439,7 +14553,8 @@
     0.1305
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14453,7 +14568,8 @@
     0.1393
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14467,7 +14583,8 @@
     0.1202
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14481,7 +14598,8 @@
     0.1261
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14495,7 +14613,8 @@
     0.127
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14509,7 +14628,8 @@
     0.1319
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -14523,7 +14643,8 @@
     0.1309
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -17767,7 +17888,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.05,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -20331,7 +20453,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.05,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -21957,7 +22080,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22002,7 +22126,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22047,7 +22172,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22062,7 +22188,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22077,7 +22204,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22122,7 +22250,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22167,7 +22296,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22182,7 +22312,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -22196,7 +22327,8 @@
     0.109
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22210,7 +22342,8 @@
     0.1008
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22224,7 +22357,8 @@
     0.1198
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22238,7 +22372,8 @@
     0.0981
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22252,7 +22387,8 @@
     0.1023
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22266,7 +22402,8 @@
     0.1068
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22280,7 +22417,8 @@
     0.1127
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22294,7 +22432,8 @@
     0.1194
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22308,7 +22447,8 @@
     0.1124
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22322,7 +22462,8 @@
     0.1044
    ],
    "chain": "left-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22336,7 +22477,8 @@
     0.1012
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22350,7 +22492,8 @@
     0.1109
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22364,7 +22507,8 @@
     0.1195
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22378,7 +22522,8 @@
     0.1012
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22392,7 +22537,8 @@
     0.1106
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22406,7 +22552,8 @@
     0.1063
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22420,7 +22567,8 @@
     0.1111
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22434,7 +22582,8 @@
     0.0979
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22448,7 +22597,8 @@
     0.1197
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -22462,7 +22612,8 @@
     0.1066
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23009,7 +23160,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "big-toe"
+   "ray": "big-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23024,7 +23176,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23069,7 +23222,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23114,7 +23268,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23129,7 +23284,8 @@
    ],
    "chain": "left-leg",
    "reach": 0.03,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23159,7 +23315,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "big-toe"
+   "ray": "big-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23174,7 +23331,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23219,7 +23377,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23264,7 +23423,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23279,7 +23439,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.03,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -23308,7 +23469,8 @@
     0.0438
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23322,7 +23484,8 @@
     0.0929
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23336,7 +23499,8 @@
     0.0495
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23350,7 +23514,8 @@
     0.0423
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23364,7 +23529,8 @@
     0.0761
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23378,7 +23544,8 @@
     0.0817
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23392,7 +23559,8 @@
     0.0294
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23406,7 +23574,8 @@
     0.0644
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23420,7 +23589,8 @@
     0.0598
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23434,7 +23604,8 @@
     0.0815
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23477,7 +23648,8 @@
     0.0959
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23491,7 +23663,8 @@
     0.096
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23505,7 +23678,8 @@
     0.1133
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23519,7 +23693,8 @@
     0.1081
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23533,7 +23708,8 @@
     0.0839
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23547,7 +23723,8 @@
     0.0889
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23561,7 +23738,8 @@
     0.0993
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23575,7 +23753,8 @@
     0.1123
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23589,7 +23768,8 @@
     0.0949
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -23603,7 +23783,8 @@
     0.0997
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -24781,7 +24962,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.05,
-   "ray": "little-toe"
+   "ray": "little-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -25371,7 +25553,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.05,
-   "ray": "big-toe"
+   "ray": "big-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -25961,7 +26144,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.05,
-   "ray": "fourth-toe"
+   "ray": "fourth-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -27109,7 +27293,8 @@
     0.1208
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27137,7 +27322,8 @@
     0.1058
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27319,7 +27505,8 @@
     0.1293
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27333,7 +27520,8 @@
     0.1208
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27347,7 +27535,8 @@
     0.1396
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27361,7 +27550,8 @@
     0.1148
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27375,7 +27565,8 @@
     0.1383
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27389,7 +27580,8 @@
     0.1256
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27403,7 +27595,8 @@
     0.1259
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27417,7 +27610,8 @@
     0.1131
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27431,7 +27625,8 @@
     0.1282
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -27445,7 +27640,8 @@
     0.1306
    ],
    "chain": "right-leg",
-   "reach": 0.05
+   "reach": 0.05,
+   "block": "sole"
   },
   {
    "a": [
@@ -30689,7 +30885,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.05,
-   "ray": "second-toe"
+   "ray": "second-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -33253,7 +33450,8 @@
    ],
    "chain": "right-leg",
    "reach": 0.05,
-   "ray": "third-toe"
+   "ray": "third-toe",
+   "block": "sole"
   },
   {
    "a": [
@@ -35270,7 +35468,8 @@
     0.173
    ],
    "chain": "left-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "block": "sole"
   },
   {
    "a": [
@@ -35284,7 +35483,8 @@
     0.1825
    ],
    "chain": "right-leg",
-   "reach": 0.03
+   "reach": 0.03,
+   "block": "sole"
   },
   {
    "a": [

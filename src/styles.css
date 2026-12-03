@@ -547,6 +547,33 @@ dialog form {
   .status .credit {
     display: none;
   }
+
+  /* Move mode on a narrow window: the chooser, the sliders and the list stand
+     under the view, so that the body and the sliders are seen together. The
+     "Layers" button brings the whole drawer back over the view. The panel of
+     the selected part gives its place to them while the mode is on. */
+  #app.move-on:not(.panels-open) #sidebar {
+    grid-area: info;
+    z-index: auto;
+    display: block;
+    justify-self: stretch;
+    width: auto;
+    max-height: 38vh;
+    border-right: none;
+    border-top: 1px solid var(--line);
+  }
+
+  /* In the drawer the layers and places come first then: the sliders are under the view already. */
+  #app.move-on.panels-open #move-section {
+    display: none;
+  }
+
+  #app.move-on:not(.panels-open) #sidebar > section:not(#move-section),
+  #app.move-on:not(.panels-open) #info,
+  #app.move-on:not(.panels-open) #move-heading,
+  #app.move-on:not(.panels-open) .move-hint.move-usual {
+    display: none;
+  }
 }
 
 /* ---- Move mode ---- */

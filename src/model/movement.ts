@@ -85,8 +85,10 @@ export interface Joint {
   pins?: { first: number; shares: Record<string, number[]> };
   /** Set for a pin of a finger or toe: the finger it belongs to. It turns only what lies nearest to the bones of that finger. */
   ray?: string;
-  /** For such a pin: over how many metres a soft part passes from this finger to the next. Set by eye. */
+  /** For such a pin: over how many metres a soft part passes from this finger to the next. Set by eye. For a joint with `block`: from its bones to the others. */
   band?: number;
+  /** Set for the sole: the joint turns only what lies nearest to the bones with this `block`, the foot without the talus. */
+  block?: string;
   /** Set for such a pin: the id of the joint that leads it. The pin has no angle of its own. */
   of?: string;
   /** Set for such a pin, for each axis: the part of the leading joint's angle that the pin takes, backwards and forwards. */
@@ -130,6 +132,8 @@ export interface BoneLine {
   after?: number;
   /** For a bone of a finger or toe, with the bone of the hand or foot that it stands on: which one. */
   ray?: string;
+  /** For a bone of the foot that turns with the sole: every one but the talus. */
+  block?: string;
 }
 
 export interface JointsFile {

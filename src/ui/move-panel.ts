@@ -52,6 +52,8 @@ export interface MoveRow {
   /** Getting longer (positive) or shorter (negative) with the last step of the joint; null if not measured. */
   trend: number | null;
   parts: number[];
+  /** For a row of a joint that is held while another moves: the movement whose mark the view shows on this part, if not its own. */
+  drawnFor?: string;
 }
 
 export interface MoveView {
@@ -65,6 +67,8 @@ export interface MoveView {
   movedJoint: string | null;
   /** The movement that is being made, with its marked parts; null at rest. */
   active: { name: string; term: string; rows: MoveRow[]; notMarked: string[]; rolesSource: string; rangeSource: string } | null;
+  /** The other joints that are away from rest, the one turned last first: each with the movement that leads to its pose and its marked parts. */
+  also: { name: string; term: string; rows: MoveRow[] }[];
   /** Joints the mode does not have yet. */
   notYet: { planned: string[]; later: string[] };
 }
@@ -141,8 +145,12 @@ export class MovePanel {
     this.section.hidden = !view.on;
     this.legend.hidden = !view.on;
     document.body.classList.toggle('working', view.working);
+    // On a narrow window the chooser and the sliders stand under the view while the mode is on (styles.css).
+    byId('app').classList.toggle('move-on', view.on);
     if (!view.on) return;
     this.statusLine.classList.toggle('move-working', view.working);
+    // The usual hint is left out there; the sign "Working" and an error are not.
+    this.statusLine.classList.toggle('move-usual', !view.working && view.status === 'ready');
     this.statusLine.textContent = view.working
       ? WORKING
       : view.status === 'loading'
@@ -163,7 +171,7 @@ export class MovePanel {
     this.renderSliders(view.sliders);
     this.restButton.hidden = view.status !== 'ready';
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);
-    this.renderActive(view.active);
+    this.renderActive(view.active, view.also);
     this.notYet.textContent =
       view.status === 'ready'
         ? `${view.notYet.planned.length > 0 ? `Not built yet: ${view.notYet.planned.join(', ')}. ` : ''}Cannot be moved here: ${view.notYet.later.join(', ')}.`
@@ -235,9 +243,9 @@ export class MovePanel {
     }
   }
 
-  private renderActive(active: MoveView['active']): void {
+  private renderActive(active: MoveView['active'], also: MoveView['also']): void {
     const key = active
-      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}`
+      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}|${also.map((a) => `${a.name}:${a.rows.map((r) => `${r.mark}${r.drawnFor ?? ''}`).join(',')}`).join(';')}`
       : '';
     if (key === this.activeKey) return;
     this.activeKey = key;
@@ -262,13 +270,11 @@ export class MovePanel {
         (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it draws a muscle between trunk and limb as a straight band that does not wrap around the bones: its lengths are not those of a body.')
       );
     };
-    this.activeBox.replaceChildren(
-      h('h3', {}, active.name),
-      h('p', { class: 'move-term' }, active.term),
+    const rowsOf = (rows: MoveRow[]) =>
       h(
         'ul',
         { class: 'move-rows' },
-        ...active.rows.map((row) =>
+        ...rows.map((row) =>
           h(
             'li',
             { class: `mark-${row.mark.replace(' ', '-')}` },
@@ -287,11 +293,27 @@ export class MovePanel {
             h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' && row.mark !== 'helps' ? ', as a helper' : ''}`),
             h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way' ? changeText(row) : ''}`),
             row.today ? h('p', { class: 'move-today' }, row.today) : '',
+            row.drawnFor ? h('p', { class: 'move-note' }, `The view shows this part with its role in "${row.drawnFor}".`) : '',
             h('small', {}, row.source),
           ),
         ),
-      ),
+      );
+    this.activeBox.replaceChildren(
+      h('h3', {}, active.name),
+      h('p', { class: 'move-term' }, active.term),
+      rowsOf(active.rows),
       ...active.notMarked.map((text) => h('p', { class: 'move-note' }, text)),
+      // Every other joint that is away from rest is marked too, each under its own heading.
+      ...(also.length > 0
+        ? [
+            h(
+              'p',
+              { class: 'move-note' },
+              'Other joints are away from rest and are marked as well. Each is marked for the movement that leads from rest to where it stands; a part with a role in two movements is drawn with the one higher up in this list.',
+            ),
+            ...also.flatMap((other) => [h('h3', { class: 'move-also' }, `Held: ${other.name}`), h('p', { class: 'move-term' }, other.term), rowsOf(other.rows)]),
+          ]
+        : []),
       h(
         'p',
         { class: 'move-note' },
