@@ -13,7 +13,7 @@
         "name": "Raise the arm forwards",
         "term": "flexion of the arm at the shoulder",
         "limit": 90,
-        "limitSource": "set by eye at a right angle, as for raising the arm sideways, where Gray 1918, p. 320 has: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which does not move here; the CDC gives 168.8 degrees with the shoulder blade",
+        "limitSource": "set by eye at a right angle, as for raising the arm sideways, where Gray 1918, p. 320 has: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which has its own slider here; the CDC gives 168.8 degrees with the shoulder blade",
         "roles": [
           {
             "name": "pectoralis major, clavicular part",
@@ -137,7 +137,7 @@
         "name": "Raise the arm sideways",
         "term": "abduction of the arm at the shoulder",
         "limit": 90,
-        "limitSource": "Gray 1918, p. 320: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which does not move here",
+        "limitSource": "Gray 1918, p. 320: the Deltoideus and Supraspinatus can only lift it to a right angle with the trunk, the further elevation being effected by the shoulder blade, which has its own slider here",
         "roles": [
           {
             "name": "deltoid",

@@ -1,0 +1,110 @@
+{
+  "joint": "scapula",
+  "label": "Shoulder blade",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Humeral Articulation, Movements, p. 320; Myology, the actions of the muscles that connect the upper extremity to the vertebral column, p. 435",
+    "ranges": "set by eye"
+  },
+  "pairs": [
+    {
+      "axis": "upward rotation",
+      "forth": {
+        "id": "upward rotation",
+        "name": "Turn the shoulder blade upwards",
+        "term": "upward rotation of the scapula",
+        "limit": 60,
+        "limitSource": "set by eye: neither Gray, the CDC's study nor the text of 38 CFR 4.71 gives a figure for the shoulder blade or the collarbone; with the 90 degrees of the shoulder the arm comes to about 150 degrees from the side",
+        "roles": [
+          {
+            "name": "trapezius, lower fibres",
+            "parts": [
+              "ascending part of trapezius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "pull the inner end of the spine of the shoulder blade down, so that its socket turns to look up",
+            "source": "Gray 1918, p. 435: the middle and lower fibers of the muscle rotate the scapula, causing elevation of the acromion"
+          },
+          {
+            "name": "trapezius, middle fibres",
+            "parts": [
+              "transverse part of trapezius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "run from the spine straight outwards to the top of the shoulder",
+            "source": "Gray 1918, p. 435: the middle and lower fibers of the muscle rotate the scapula, causing elevation of the acromion",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today give the turn upwards to the upper and the lower fibres of the trapezius; the middle fibres draw the shoulder blade towards the spine.",
+              "source": "StatPearls, \"Anatomy, Back, Trapezius\", summary"
+            }
+          },
+          {
+            "name": "trapezius, upper fibres",
+            "parts": [
+              "descending part of trapezius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "pull the outer end of the collarbone and the top of the shoulder up",
+            "source": "Gray 1918, p. 435: does not name it for this movement; the middle and lower fibers of the muscle rotate the scapula, and p. 320 speaks of the Trapezius as a whole",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the upper fibres of the trapezius first for turning the shoulder blade upwards, assisted by the lower fibres. Gray names the middle and lower fibres.",
+              "source": "StatPearls, \"Anatomy, Back, Trapezius\", summary"
+            }
+          },
+          {
+            "name": "serratus anterior",
+            "parts": [
+              "serratus anterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "pulls the lower corner of the shoulder blade forwards around the chest",
+            "source": "Gray 1918, p. 320: the further elevation of the limb being effected by the Trapezius and Serratus anterior moving the scapula on the wall of the chest"
+          }
+        ],
+        "notMarked": [
+          "Gray, p. 316: at the outer end of the collarbone the trapezoid ligament limits the turning of the shoulder blade forward and the conoid ligament its turning backward; he names no ligament for the turn upwards.",
+          "Gray, p. 320, after Cathcart: when the arm is raised, the shoulder blade turns through nearly the whole movement and the collarbone moves with it. Here the two are moved one by one."
+        ]
+      },
+      "back": {
+        "id": "downward rotation",
+        "name": "Turn the shoulder blade downwards",
+        "term": "downward rotation of the scapula",
+        "limit": 10,
+        "limitSource": "set by eye: neither Gray, the CDC's study nor the text of 38 CFR 4.71 gives a figure for the shoulder blade or the collarbone",
+        "roles": [
+          {
+            "name": "rhomboids",
+            "parts": [
+              "rhomboid major",
+              "rhomboid minor"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "pull the lower corner of the shoulder blade towards the spine and upward",
+            "source": "Gray 1918, p. 435: the Rhomboidei carry the inferior angle backward and upward, thus producing a slight rotation of the scapula upon the side of the chest"
+          },
+          {
+            "name": "levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "lifts the upper inner corner of the shoulder blade, so that its socket turns to look down",
+            "source": "Gray 1918, p. 435: if the head be fixed, the Levator scapulae raises the medial angle of the scapula"
+          }
+        ],
+        "notMarked": [
+          "Gray, p. 439: the pectoralis minor throws the lower corner of the shoulder blade backward; the app has no such tilt.",
+          "Gray names no ligament for this turn."
+        ]
+      }
+    }
+  ]
+}

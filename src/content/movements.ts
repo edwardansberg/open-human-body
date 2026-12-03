@@ -4,11 +4,13 @@
 // reference; docs/dev/add-a-movement.md says how to add one.
 import type { PartInfo } from '../model/types';
 import ankle from './movements/ankle.json';
+import clavicle from './movements/clavicle.json';
 import elbow from './movements/elbow.json';
 import forearm from './movements/forearm.json';
 import hip from './movements/hip.json';
 import jaw from './movements/jaw.json';
 import knee from './movements/knee.json';
+import scapula from './movements/scapula.json';
 import shoulder from './movements/shoulder.json';
 import wrist from './movements/wrist.json';
 
@@ -68,13 +70,13 @@ export interface JointMovements {
   pairs: MovementPair[];
 }
 
-/** In the order of the panel: the arm from the trunk outwards, the leg likewise, the jaw. */
-export const MOVEMENTS: readonly JointMovements[] = [shoulder, elbow, forearm, wrist, hip, knee, ankle, jaw] as JointMovements[];
+/** In the order of the panel: the arm from the trunk outwards, beginning with the collarbone and the shoulder blade on which it hangs; the leg likewise; the jaw. */
+export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, hip, knee, ankle, jaw] as JointMovements[];
 
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
   planned: [] as string[],
-  later: ['spine and neck', 'shoulder blade and collarbone', 'fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
+  later: ['spine and neck', 'fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
 };
 
 /**

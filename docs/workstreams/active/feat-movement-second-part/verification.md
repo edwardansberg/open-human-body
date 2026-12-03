@@ -33,3 +33,49 @@ Basis: typecheck, 151 tests, build.
 Scope: 2026-12-02, development machine, the working tree of slice 1.
 Result: Passed.
 Limitations: Linux and macOS Pending: GitHub reported an outage of its checks on 2026-12-02.
+
+## Slice 2: limbs hang on one another, the shoulder blade
+
+Check: the stretch of the muscles between the trunk and the shoulder girdle.
+Basis: `tests/tear.test.ts` on the real meshes, 27 muscles of the left side: those that hang on the collarbone or the shoulder blade in part, and those between trunk and arm.
+Scope: 2026-12-03, development machine, the working tree of slice 2.
+Result: Passed. Arm raised sideways 90 degrees and the blade turned upwards 60: the longest edge 4.8 times its rest length (rhomboid minor), one in a thousand beyond 4.3. Shoulder raised 30 degrees and drawn forwards 20: 3.1 (pectoralis minor) and 2.9.
+Limitations: the left side; the skin, vessels and nerves are not measured.
+
+Check: shoulder and hip as in slice 1.
+Basis: the same test.
+Scope: 2026-12-03.
+Result: Passed, with a small change at the shoulder. Arm raised sideways: 4.6 and 3.9 (slice 1: 4.5 and 3.7), latissimus dorsi 2.3 (2.0). Hip bent: 4.7 and 3.5, unchanged. The cause is intended: a rib now stands as 40 of its points and the shoulder blade as 120, where a rib was a line between its ends that ran through the chest. The serratus anterior left the arm's list by itself; some vessels, nerves and fasciae of the armpit moved from "whole in the arm" to "in part", four on the left and eight on the right.
+Limitations: none known.
+
+Check: the arm above the shoulder; a raised collarbone lifts and does not tip.
+Basis: `tests/mover.test.ts` and `tests/tear.test.ts`; agent browser, bones and muscles, from the front and from behind.
+Scope: 2026-12-03.
+Result: Passed. With the shoulder at 90 degrees and the blade at 60 the elbow stands 23 cm above the shoulder joint. With the collarbone raised 30 degrees the blade and the arm go up about 7 cm and keep their direction. Dragging the top of the shoulder upwards raised it 18.5 degrees.
+Limitations: the builder's eye. The right side was looked at in one pose (drawn forwards 20 degrees).
+
+Check: how far the blade stands off the trunk.
+Basis: the stand-in points of the blade and of the trunk's bones in `joints.json`, turned by a script.
+Scope: 2026-12-03.
+Result: Failed against the plan's "some millimetres". At rest the middle point of the blade lies 2.3 cm from the nearest bone of the trunk; with the blade turned 60 degrees, 6.3 cm, and its lower corner lies 23 cm from the body's middle line (rest: 9 cm). With the muscles drawn it reads as the fold behind the armpit; with bones alone the corner stands free beside the ribs. Kept at 60 degrees so that the arm reaches about 150; named in the README and the guide.
+Limitations: a pin cannot glide. A truer movement needs the collarbone and the blade moved together by one slider, which is the mechanism of slice 3.
+
+Check: time.
+Basis: agent browser, bones, muscles and skin shown; `performance.now()` around `setJointAngle`.
+Scope: 2026-12-03, development machine.
+Result: the first move of the shoulder took 1.4 s and the first of the blade 1.2 s, each once, while the points of skin and muscles are sorted to their bones; every further step 0.07 s.
+Limitations: no figure from before this slice to compare; the trunk in slice 3 will sort more points, so this is measured again there.
+
+Check: the references.
+Basis: Gray 1918 read on the Internet Archive, pp. 314-316, 320, 435, 439. StatPearls summaries read through Europe PMC: trapezius, levator scapulae, rhomboids, serratus anterior, scapula, pectoral muscles. OpenStax section 11.5 read by a sub-agent, whose report is not the builder's own reading. 38 CFR 4.71 read at govinfo.gov.
+Scope: 2026-12-03.
+Result: 20 rows in two tables; two marked as differing (trapezius, middle and upper fibres, in the turn upwards). Passages in `docs/dev/gray-passages.md`.
+Limitations: StatPearls gave summaries only, and those of the rhomboids, the serratus anterior and the scapula say nothing of movements. Not compared: the sternocleidomastoid and the rhomboids in raising the shoulder, the serratus anterior in the turn upwards, the three ligaments. The plates of 38 CFR 4.71 are drawings and were not read; all six ranges are set by eye.
+
+Check: `npm run check`.
+Basis: typecheck, 162 tests, build.
+Scope: 2026-12-03, development machine, the working tree of slice 2.
+Result: Passed.
+Limitations: Linux and macOS Pending until the pull request has run.
+
+Not measured in this slice: the count of muscles whose drawn length runs against their role; the right side by the tear test. Seen and left: on the right side the upper trapezius is not among the muscles of the blade's joint and the levatores costarum had to be named to stay; the nearest-bone rule needed eleven muscles named by hand (three carried whole, eight left where they are). The skin at the raised arm is draped as in version 0.4.0; it is slice 5.

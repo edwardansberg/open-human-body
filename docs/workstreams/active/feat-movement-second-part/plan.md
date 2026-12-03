@@ -81,7 +81,7 @@ Recommended: the first. A named figure is better than my eye, and the text costs
 ## How it is cut
 
 1. The stretched muscles at shoulder and hip. Measured before and after. Early look by the owner session. Done on 2026-12-02; the muscles under the tongue, the skin and the fasciae at shoulder and hip moved to slice 5, because they need another rule than the band.
-2. Limbs hang on one another; the shoulder blade, with its table.
+2. Limbs hang on one another; the shoulder blade, with its table. Done on 2026-12-03, as two joints: the collarbone at the breastbone (raise, lower, forwards, back) and the shoulder blade at the collarbone's outer end (the turn upwards). Not as planned: a raised collarbone lifts the blade and the arm without turning them, which needed a rule of its own; the blade's lower corner stands some centimetres off the ribs at the end of its turn, not some millimetres.
 3. The spine: trunk and neck, with their tables; time per frame.
 4. Fingers and toes, the thumb and the big toe, with their tables.
 5. The sole; marks for all moved joints; the conditions; the fibres; the narrow window; the colours; the muscles under the tongue; skin and fasciae at shoulder and hip.

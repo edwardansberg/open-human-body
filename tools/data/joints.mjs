@@ -23,9 +23,18 @@
 // - A point belongs to the limb of the bone it lies nearest to. For this a
 //   long bone stands as a line, any other bone as a handful of its points.
 //
+// - The shoulder girdle: the collarbone turns at its inner end, on the
+//   breastbone, and carries the shoulder blade and the arm. The shoulder
+//   blade turns at the collarbone's outer end, around the line that stands
+//   at a right angle on the blade, and carries the arm. What hangs on such
+//   a joint goes with it whole; which parts those are is listed with the
+//   joint, by the bones their points lie nearest to. When the collarbone
+//   is raised, the blade and the arm are lifted by its outer end and are
+//   not turned (`slides`).
+//
 // What is not measured: how a real joint moves. A real knee's axis shifts
-// as it bends, a kneecap slides, a jaw glides forward as it opens, and the
-// shoulder blade turns when the arm is raised. Here every joint is a pin.
+// as it bends, a kneecap slides, a jaw glides forward as it opens, and a
+// shoulder blade glides on the ribs. Here every joint is a pin.
 
 /**
  * The joints the Move mode has. To add one, add an entry and read
@@ -33,6 +42,30 @@
  * its place in the limb, counted from the trunk.
  */
 export const JOINT_SPECS = [
+  {
+    id: 'clavicle',
+    label: 'collarbone',
+    kind: 'girdle',
+    chain: 'arm',
+    order: -1,
+    // They lie between the shoulder blade and the ribs, nearer to a rib with some of their points, and are fixed to the blade and the arm alone.
+    carries: ['subscapularis', 'teres major', 'long head of triceps brachii'],
+    // They lie on the ribs and the neck beside the girdle and are fixed to neither of its bones, or only at the collarbone's inner end, which does not move.
+    stays: ['iliocostalis cervicis', 'iliocostalis lumborum', 'iliocostalis thoracis', 'longissimus thoracis', 'serratus posterior superior', 'set of levatores costarum longi', 'sternohyoid', 'sternothyroid'],
+    measured:
+      'the middle of the inner tenth of the clavicle, where it meets the breastbone; the axis of raising runs from front to back, the axis of drawing forwards runs upright',
+  },
+  {
+    id: 'scapula',
+    label: 'shoulder blade',
+    kind: 'girdle',
+    chain: 'arm',
+    order: 0,
+    carries: ['subscapularis', 'teres major', 'long head of triceps brachii'],
+    stays: ['iliocostalis cervicis', 'iliocostalis lumborum', 'iliocostalis thoracis', 'longissimus thoracis', 'serratus posterior superior', 'set of levatores costarum longi'],
+    measured:
+      'the middle of the outer tenth of the clavicle, where the shoulder blade hangs on it; the axis stands at a right angle on the blade: across its two widest directions',
+  },
   {
     id: 'shoulder',
     kind: 'ball',
@@ -139,8 +172,24 @@ const LIMB_BONES = {
   arm: /humerus|radius|ulna|scaphoid|lunate|triquetr|pisiform|trapezium|trapezoid|capitate|hamate|metacarpal|(phalanx|sesamoid).*(finger|thumb|hand)/,
   leg: /femur|patella|tibia|fibula|talus|calcaneus|navicular|cuboid|cuneiform|metatarsal|(phalanx|sesamoid).*(toe|foot)/,
 };
+/**
+ * The bones of the shoulder girdle. They hang between trunk and arm: the
+ * joint of the collarbone carries both and the arm, the joint of the
+ * shoulder blade carries the blade and the arm. The number is the bone's
+ * level; a joint carries the bones of its limb from its own level on. The
+ * arm's own bones have level 1.
+ */
+const GIRDLE_BONES = { clavicle: -1, scapula: 0 };
+const girdleLevel = (part) => (part.side ? GIRDLE_BONES[part.name.slice(part.side.length + 1)] : undefined);
 /** Long bones stand as a line; every other bone as some of its own points. */
-const LONG_BONES = /humerus|radius|ulna|metacarpal|phalanx|femur|tibia|fibula|metatarsal|clavicle|rib$/;
+const LONG_BONES = /humerus|radius|ulna|metacarpal|phalanx|femur|tibia|fibula|metatarsal|clavicle/;
+/**
+ * How many points stand for a bone that is no line. The shoulder blade is a
+ * thin plate that lies on the ribs, and what lies on it is told from what
+ * lies on the ribs under it: both need to be followed closely. A rib is
+ * bent, so a line between its ends would run through the chest.
+ */
+const pointsFor = (name, length) => (/scapula/.test(name) ? 120 : /rib$/.test(name) ? 40 : length > 0.12 ? 28 : 10);
 
 /**
  * How far the flesh around a bone reaches, in metres, set by eye: a little
@@ -274,6 +323,17 @@ function endOf(points, line, which, share) {
   return { points: out, down: normalize(sub(bottom, top)) };
 }
 
+/** The middles of the two ends of a long bone: of the points within a share of its length from each end. */
+function tipsOf(points, line, share) {
+  const ends = [[], []];
+  for (let i = 0; i < points.length; i += 3) {
+    const t = dot([points[i] - line.a[0], points[i + 1] - line.a[1], points[i + 2] - line.a[2]], line.direction);
+    if (t <= line.length * share) ends[0].push(points[i], points[i + 1], points[i + 2]);
+    if (t >= line.length * (1 - share)) ends[1].push(points[i], points[i + 1], points[i + 2]);
+  }
+  return ends.map(centroid);
+}
+
 /** The middle of the sphere that fits a cloud of points best, by least squares. */
 function sphereMiddle(points) {
   // |p|^2 = 2 c.p + k: four unknowns, solved from the normal equations.
@@ -329,10 +389,11 @@ export function measureJoints(parts) {
   for (const side of ['left', 'right']) {
     const outwards = side === 'left' ? 1 : -1;
     const measured = new Map();
-    // Hinges and the forearm first: a ball joint looks down to the next joint.
-    for (const spec of [...JOINT_SPECS.filter((s) => s.kind !== 'ball'), ...JOINT_SPECS.filter((s) => s.kind === 'ball')]) {
-      const common = { id: `${side}-${spec.id}`, name: `${side} ${spec.id}`, side, chain: `${side}-${spec.chain}`, order: spec.order };
-      const text = spec.measured.replace(/the (humerus|femur|radius|ulna|tibia)/g, `the ${side} $1`);
+    // Hinges and the forearm first: a ball joint looks down to the next joint, and the shoulder blade to the shoulder.
+    const late = ['ball', 'girdle'];
+    for (const spec of [...JOINT_SPECS.filter((s) => !late.includes(s.kind)), ...late.flatMap((kind) => JOINT_SPECS.filter((s) => s.kind === kind))]) {
+      const common = { id: `${side}-${spec.id}`, name: `${side} ${spec.label ?? spec.id}`, side, chain: `${side}-${spec.chain}`, order: spec.order };
+      const text = spec.measured.replace(/the (humerus|femur|radius|ulna|tibia|clavicle)/g, `the ${side} $1`);
       if (spec.kind === 'hinge') {
         const bone = joined(spec.above.map((name) => `${side} ${name}`));
         const end = endOf(bone, lineOf(bone), 'lower', spec.endShare);
@@ -467,6 +528,40 @@ export function measureJoints(parts) {
         };
         measured.set(spec.id, joint);
         joints.push(joint);
+      } else if (spec.kind === 'girdle') {
+        const collar = need(`${side} clavicle`);
+        const [one, other] = tipsOf(collar, lineOf(collar), 0.1);
+        const [inner, outer] = one[0] * outwards < other[0] * outwards ? [one, other] : [other, one];
+        let point;
+        let along;
+        let axes;
+        let slides;
+        if (spec.id === 'clavicle') {
+          point = inner;
+          along = normalize(sub(outer, inner));
+          axes = {
+            // The outer end, and the shoulder with it, goes up; and forwards.
+            elevation: round(sensed([0, 0, 1], inner, outer, (p) => p[1] > outer[1])),
+            protraction: round(sensed([0, 1, 0], inner, outer, (p) => p[2] > outer[2])),
+          };
+          // Raised, the collarbone lifts the shoulder blade and the arm by its outer end and does not tip them over:
+          // the blade slides up on the ribs. Drawn forwards, it swings them around the chest, as the blade slides there.
+          slides = { end: round(outer), axes: ['elevation'] };
+        } else {
+          const blade = need(`${side} scapula`);
+          const middle = centroid(blade);
+          const first = widestDirection(blade, middle);
+          const second = widestDirection(blade, middle, first);
+          let lowest = [0, Infinity, 0];
+          for (let i = 0; i < blade.length; i += 3) if (blade[i + 1] < lowest[1]) lowest = [blade[i], blade[i + 1], blade[i + 2]];
+          point = outer;
+          along = normalize(sub(measured.get('shoulder').point, outer));
+          // Upwards: the lower angle of the blade swings away from the spine, and the socket of the shoulder looks up.
+          axes = { 'upward rotation': round(sensed(normalize(cross(first, second)), outer, lowest, (p) => (p[0] - lowest[0]) * outwards > 0)) };
+        }
+        const joint = { ...common, point: round(point), along: round(along), zone: 0, from: spec.order, ...(slides ? { slides } : {}), axes, carries: [], stays: [], whole: [], partly: [], measured: text };
+        measured.set(spec.id, joint);
+        joints.push(joint);
       }
     }
   }
@@ -534,12 +629,23 @@ export function measureJoints(parts) {
   for (const part of parts) {
     if (part.group !== 'bone') continue;
     const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;
-    const chain = limb && part.side ? `${part.side}-${limb}` : null;
+    // A bone of the shoulder girdle stands for the arm at its own level: it counts for the two joints of the girdle only.
+    const after = girdleLevel(part);
+    const chain = limb && part.side ? `${part.side}-${limb}` : after !== undefined ? `${part.side}-arm` : null;
     const line = lineOf(part.positions);
     const reach = reachOf(part.name);
-    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach });
-    else for (const p of spreadPoints(part.positions, line.length > 0.12 ? 28 : 10)) bones.push({ a: p, b: p, chain, reach });
+    if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach, after });
+    else for (const p of spreadPoints(part.positions, pointsFor(part.name, line.length))) bones.push({ a: p, b: p, chain, reach, after });
   }
+  const girdle = joints.filter((joint) => joint.from !== undefined);
+  // What a joint of the girdle is told to carry or to leave, by name: "long head of triceps brachii" is the part "long head of left triceps brachii".
+  const told = new Map(
+    girdle.map((joint) => {
+      const spec = JOINT_SPECS.find((s) => `${joint.side}-${s.id}` === joint.id);
+      const ids = (names) => new Set(parts.filter((p) => p.side === joint.side && names.includes(p.name.replace(/\b(left|right) /, ''))).map((p) => p.id));
+      return [joint, { carries: ids(spec.carries ?? []), stays: ids(spec.stays ?? []) }];
+    }),
+  );
   const chains = { jaw: { side: 'both', parts: [], mixed: [] } };
   for (const side of ['left', 'right']) {
     for (const limb of ['arm', 'leg']) chains[`${side}-${limb}`] = { side, parts: [], mixed: [] };
@@ -550,26 +656,38 @@ export function measureJoints(parts) {
     if (part.group === 'bone') {
       const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;
       if (limb && part.side) chains[`${part.side}-${limb}`].parts.push(part.id);
+      const level = limb === 'arm' ? 1 : girdleLevel(part);
+      for (const joint of girdle) if (level !== undefined && joint.side === part.side && level >= joint.from) joint.whole.push(part.id);
       continue;
     }
     const hard = part.group === 'cartilage' || part.group === 'tooth';
     const count = new Map();
+    const hangs = girdle.map(() => 0);
     let total = 0;
     const step = Math.max(1, Math.floor(part.positions.length / 3 / 150)) * 3;
     for (let i = 0; i < part.positions.length; i += step) {
       const p = [part.positions[i], part.positions[i + 1], part.positions[i + 2]];
       let best = Infinity;
-      let chain = null;
+      let nearest = null;
       for (const bone of bones) {
         const d = counted(distanceToLine(p, bone.a, bone.b), bone.reach);
         if (d < best) {
           best = d;
-          chain = bone.chain;
+          nearest = bone;
         }
       }
       total++;
-      if (chain) count.set(chain, (count.get(chain) ?? 0) + 1);
+      // A limb is its own bones; the bones of the girdle count for the girdle's joints alone.
+      if (nearest.chain && nearest.after === undefined) count.set(nearest.chain, (count.get(nearest.chain) ?? 0) + 1);
+      girdle.forEach((joint, g) => {
+        if (nearest.chain === joint.chain && (nearest.after ?? 1) >= joint.from) hangs[g]++;
+      });
     }
+    girdle.forEach((joint, g) => {
+      if (told.get(joint).stays.has(part.id)) return;
+      if (told.get(joint).carries.has(part.id) || hangs[g] >= total * (hard ? 0.5 : WHOLE_SHARE)) joint.whole.push(part.id);
+      else if (!hard && hangs[g] >= total * (1 - WHOLE_SHARE)) joint.partly.push(part.id);
+    });
     for (const [chain, n] of count) {
       // Cartilage is hard as well: it goes where most of it lies, whole.
       if (n >= total * (hard ? 0.5 : WHOLE_SHARE)) chains[chain].parts.push(part.id);
@@ -580,6 +698,6 @@ export function measureJoints(parts) {
     joints,
     chains,
     beyond: BEYOND,
-    bones: bones.map((bone) => ({ a: round(bone.a, 4), b: round(bone.b, 4), chain: bone.chain, reach: bone.reach })),
+    bones: bones.map((bone) => ({ a: round(bone.a, 4), b: round(bone.b, 4), chain: bone.chain, reach: bone.reach, ...(bone.after === undefined ? {} : { after: bone.after }) })),
   };
 }

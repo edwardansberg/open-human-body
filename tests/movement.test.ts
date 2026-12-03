@@ -121,9 +121,9 @@ describe('the geometry of bending', () => {
 });
 
 describe('the joints measured by the build', () => {
-  const kinds = ['shoulder', 'elbow', 'forearm', 'wrist', 'hip', 'knee', 'ankle'];
+  const kinds = ['clavicle', 'scapula', 'shoulder', 'elbow', 'forearm', 'wrist', 'hip', 'knee', 'ankle'];
 
-  it('are seven on each side and the jaw', () => {
+  it('are nine on each side and the jaw', () => {
     expect(joints.joints.map((j) => j.id).sort()).toEqual([...kinds.flatMap((k) => [`left-${k}`, `right-${k}`]), 'jaw'].sort());
     for (const j of joints.joints) {
       for (const axis of Object.values(j.axes)) expect(Math.hypot(...axis), j.id).toBeCloseTo(1, 3);
@@ -440,6 +440,8 @@ describe('the table of movements', () => {
       'jaw opening: lateral pterygoid',
       'knee extension: posterior cruciate ligament',
       'knee flexion: posterior cruciate ligament',
+      'scapula upward rotation: trapezius, middle fibres',
+      'scapula upward rotation: trapezius, upper fibres',
       'shoulder adduction: subscapularis',
       'shoulder flexion: pectoralis major, sternocostal and abdominal parts',
       'shoulder lateral rotation: deltoid, hinder fibres',
@@ -447,7 +449,7 @@ describe('the table of movements', () => {
     ]);
     // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.
     const added = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => /does not name it for this movement/.test(r.source)))));
-    expect(added.length).toBe(7);
+    expect(added.length).toBe(8);
     for (const row of added) expect(row.today?.differs, row.name).toBe(true);
     expect(named('hip', 'flexion', 'back')).toMatchObject({ 'iliofemoral ligament': 'tight', 'pubofemoral ligament': 'differs', 'ischiofemoral ligament': 'differs' });
     expect(named('hip', 'flexion', 'back')['tensor fasciae latae']).toBeUndefined();

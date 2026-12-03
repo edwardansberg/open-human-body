@@ -29,12 +29,19 @@ function spanning(chain: string): number[] {
   return joints.chains[chain]!.mixed.map((id) => index.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0 && index.parts[i]!.group === 'muscle');
 }
 
+/** The muscles that hang on a joint of the shoulder girdle only in part: they run between the trunk and the shoulder blade, the collarbone or the arm. */
+function hanging(jointId: string): number[] {
+  return (joints.joints.find((j) => j.id === jointId)!.partly ?? []).map((id) => index.parts.findIndex((p) => p.id === id)).filter((i) => i >= 0 && index.parts[i]!.group === 'muscle');
+}
+const girdle = () => [...new Set([...hanging('left-clavicle'), ...hanging('left-scapula'), ...spanning('left-arm')])];
+const degrees = (n: number) => (n * Math.PI) / 180;
+
 const meshes = new Map<number, Mesh>();
 
 beforeAll(async () => {
   await MeshoptDecoder.ready;
   const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-  const wanted = new Map([...spanning('left-arm'), ...spanning('left-leg')].map((i) => [index.parts[i]!.id, i]));
+  const wanted = new Map([...girdle(), ...spanning('left-leg')].map((i) => [index.parts[i]!.id, i]));
   const layer = index.layers.find((l) => l.id === 'muscles')!;
   for (const file of layer.files) {
     const doc = await io.readBinary(new Uint8Array(readFileSync(join(dataDir, file.file))));
@@ -151,5 +158,69 @@ describe('the muscles between trunk and limb', () => {
     mover.setAngle('left-knee', 'flexion', Math.PI / 2);
     mover.setAngle('left-hip', 'flexion', Math.PI / 3);
     expect(stretch([part]).thousandth).toBeLessThan(3);
+  });
+});
+
+describe('the muscles between the trunk and the shoulder girdle', () => {
+  const named = (name: string) => index.parts.findIndex((p) => p.name === name);
+
+  it('are found in the layer files', () => {
+    for (const name of ['ascending part of left trapezius', 'left rhomboid major', 'left levator scapulae', 'left serratus anterior', 'left pectoralis minor']) {
+      expect(hanging('left-scapula'), name).toContain(named(name));
+    }
+    expect(hanging('left-clavicle')).toContain(named('left subclavius'));
+    for (const i of girdle()) expect(meshes.has(i), index.parts[i]!.name).toBe(true);
+  });
+
+  it('are not torn when the shoulder blade turns upwards under the raised arm', () => {
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-shoulder', 'abduction', degrees(90));
+    mover.setAngle('left-scapula', 'upward rotation', degrees(60));
+    // Measured when the two joints were added: the longest edge 4.8 times its rest length, in the smaller rhomboid, and one in a thousand beyond 4.3.
+    const found = stretch(girdle());
+    expect(found.longest, found.worst).toBeLessThan(6);
+    expect(found.thousandth).toBeLessThan(5);
+  });
+
+  it('are not torn when the shoulder is raised and drawn forwards', () => {
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-clavicle', 'elevation', degrees(30));
+    mover.setAngle('left-clavicle', 'protraction', degrees(20));
+    // Measured: the longest edge 3.1 times its rest length, in the pectoralis minor, and one in a thousand beyond 2.9.
+    const found = stretch(girdle());
+    expect(found.longest, found.worst).toBeLessThan(4.5);
+    expect(found.thousandth).toBeLessThan(4);
+  });
+
+  it('carry the arm above the shoulder', () => {
+    const mover = new Mover(catalog, model, joints);
+    const shoulder = mover.joint('left-shoulder')!;
+    const elbow = mover.joint('left-elbow')!;
+    mover.setAngle('left-shoulder', 'abduction', degrees(90));
+    const level = mover.placeOf(elbow, 'flexion').point[1] - mover.placeOf(shoulder, 'flexion').point[1];
+    mover.setAngle('left-scapula', 'upward rotation', degrees(60));
+    const raised = mover.placeOf(elbow, 'flexion').point[1] - mover.placeOf(shoulder, 'flexion').point[1];
+    expect(Math.abs(level)).toBeLessThan(0.08);
+    expect(raised).toBeGreaterThan(0.15);
+  });
+
+  it('keep the end on the spine where it is, and go back to rest', () => {
+    const part = named('ascending part of left trapezius');
+    const { rest, positions } = meshes.get(part)!.buffers;
+    const mover = new Mover(catalog, model, joints);
+    mover.setAngle('left-scapula', 'upward rotation', degrees(60));
+    mover.setAngle('left-clavicle', 'elevation', degrees(20));
+    // The point nearest the middle of the body lies on the spine and stays; the outermost lies on the shoulder blade and goes with it.
+    let inner = 0;
+    let outer = 0;
+    for (let k = 0; k < rest.length / 3; k++) {
+      if (rest[k * 3]! < rest[inner * 3]!) inner = k;
+      if (rest[k * 3]! > rest[outer * 3]!) outer = k;
+    }
+    const moved = (k: number) => Math.hypot(positions[k * 3]! - rest[k * 3]!, positions[k * 3 + 1]! - rest[k * 3 + 1]!, positions[k * 3 + 2]! - rest[k * 3 + 2]!);
+    expect(moved(inner)).toBeLessThan(0.001);
+    expect(moved(outer)).toBeGreaterThan(0.02);
+    mover.rest();
+    for (let i = 0; i < rest.length; i++) expect(Math.abs(positions[i]! - rest[i]!)).toBeLessThan(1e-6);
   });
 });

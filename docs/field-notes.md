@@ -655,3 +655,10 @@ File: `close.md`; `authority.md`.
 Kind: Worked.
 
 The owner session wrote acceptance, the word to merge and the word to release as three numbered words, each with its condition (merge "when the three checks have passed on the commit that you merge"), and the next goal after them. Nothing had to be asked back. The close playbook's rule that the reset record names "no pending merge and no pending release" could be kept, because the release plan with its date and its authority says the same thing in a form that stays true.
+
+### 73. A slice that is done and misses one promise of the plan
+
+File: `evidence.md`; `build.md`.
+Kind: Friction.
+
+The plan said the shoulder blade would stand off the ribs "by some millimetres"; measured, it is some centimetres at the end of its turn. The slice does what its criterion asks (the arm rises above the shoulder), so its box is ticked, and the miss is a check with the result Failed in the verification, a line in the record's evidence and a sentence in the plan. That works, but the record's list of slices has only ticked and unticked, and a reader of the list alone sees no miss. Proposal: in `build.md`, say where a promise of the plan that failed inside a finished slice is written: as a Failed check with its measure, and repeated in the briefing under what did not come out as planned.
