@@ -1,0 +1,207 @@
+{
+  "joint": "thumb",
+  "label": "Thumb",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Carpometacarpal Articulation of the Thumb, p. 330, and Muscles Acting on the Joints of the Digits, p. 333; Myology, actions, pp. 456 and 462",
+    "ranges": "set by eye: the reference gives no figure, and 38 CFR 4.71a measures the thumb by the gap between its pad and the fingers"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the thumb across the palm",
+        "term": "flexion of the thumb, in the plane of the palm",
+        "limit": 50,
+        "limitSource": "set by eye; the reference gives no figure. The slider counts the knuckle of the thumb; the joint at the wrist and the end joint go their own parts of the way with it",
+        "roles": [
+          {
+            "name": "flexor pollicis longus",
+            "parts": [
+              "flexor pollicis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long bender of the thumb in the forearm; its tendon runs to the last bone of the thumb",
+            "source": "Gray 1918, p. 330: flexion of this joint is produced by the Flexores pollicis longus and brevis, assisted by the Opponens pollicis and the Adductor pollicis; p. 333: flexion of the metacarpophalangeal joint of the thumb is effected by the Flexores pollicis longus and brevis; flexion of the interphalangeal joint is accomplished by the Flexor pollicis longus"
+          },
+          {
+            "name": "flexor pollicis brevis",
+            "parts": [
+              "flexor pollicis brevis",
+              "superficial head of flexor pollicis brevis",
+              "deep head of flexor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a short muscle in the ball of the thumb; it ends on the first bone of the thumb",
+            "source": "Gray 1918, p. 330: flexion of this joint is produced by the Flexores pollicis longus and brevis, assisted by the Opponens pollicis and the Adductor pollicis; p. 333: flexion of the metacarpophalangeal joint of the thumb is effected by the Flexores pollicis longus and brevis; flexion of the interphalangeal joint is accomplished by the Flexor pollicis longus"
+          },
+          {
+            "name": "opponens pollicis",
+            "parts": [
+              "opponens pollicis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a muscle in the ball of the thumb that ends along the bone of the palm below the thumb. Gray, p. 462: it \"draws it medialward over the palm\"",
+            "source": "Gray 1918, p. 330: flexion of this joint is produced by the Flexores pollicis longus and brevis, assisted by the Opponens pollicis and the Adductor pollicis"
+          },
+          {
+            "name": "adductor pollicis",
+            "parts": [
+              "oblique head of adductor pollicis",
+              "transverse head of adductor pollicis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a fan of muscle deep in the palm, from the middle of the hand to the thumb",
+            "source": "Gray 1918, p. 330: flexion of this joint is produced by the Flexores pollicis longus and brevis, assisted by the Opponens pollicis and the Adductor pollicis",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today give the adductor pollicis one movement: it draws the thumb to the palm and to the index finger. They do not list it with the muscles that bend the thumb.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5, Table 11.9; StatPearls, \"Anatomy, Shoulder and Upper Limb, Hand Adductor Pollicis\", Structure and Function"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the movements of the thumb.",
+          "The thumb is not set against the fingers here (opposition): its first joint is a saddle, and this drawing turns it around two fixed axes."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Stretch the thumb",
+        "term": "extension of the thumb, in the plane of the palm",
+        "limit": 20,
+        "limitSource": "set by eye; the reference gives no figure. The slider counts the joint at the wrist; the knuckle and the end joint go half as far",
+        "roles": [
+          {
+            "name": "abductor pollicis longus",
+            "parts": [
+              "abductor pollicis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a muscle from the back of the forearm to the bone of the palm below the thumb; it moves the thumb at its joint at the wrist",
+            "source": "Gray 1918, p. 330: extension is effected mainly by the abductor pollicis longus, assisted by the Extensores pollicis longus and brevis"
+          },
+          {
+            "name": "extensor pollicis brevis",
+            "parts": [
+              "extensor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the short extensor from the back of the forearm; it straightens the knuckle of the thumb and helps at the joint at the wrist",
+            "source": "Gray 1918, p. 330: extension is effected mainly by the abductor pollicis longus, assisted by the Extensores pollicis longus and brevis; p. 333: extension by the Extensores pollicis longus and brevis; extension of the interphalangeal joint by the Extensor pollicis longus"
+          },
+          {
+            "name": "extensor pollicis longus",
+            "parts": [
+              "extensor pollicis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long extensor from the back of the forearm; it straightens the end joint and the knuckle and helps at the joint at the wrist",
+            "source": "Gray 1918, p. 330: extension is effected mainly by the abductor pollicis longus, assisted by the Extensores pollicis longus and brevis; p. 333: extension by the Extensores pollicis longus and brevis; extension of the interphalangeal joint by the Extensor pollicis longus"
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the movements of the thumb."
+        ]
+      }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Lift the thumb off the palm",
+        "term": "abduction of the thumb, at a right angle to the palm",
+        "limit": 40,
+        "limitSource": "set by eye; the reference gives no figure. The joint at the wrist alone turns",
+        "roles": [
+          {
+            "name": "abductor pollicis brevis",
+            "parts": [
+              "abductor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the outermost muscle of the ball of the thumb. Gray, p. 462: it \"draws the thumb forward in a plane at right angles to that of the palm\"",
+            "source": "Gray 1918, p. 330: abduction mainly by the Abductores pollicis longus and brevis, assisted by the Extensors"
+          },
+          {
+            "name": "abductor pollicis longus",
+            "parts": [
+              "abductor pollicis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "from the back of the forearm to the bone of the palm below the thumb. Gray, p. 456: its chief action is \"to carry the thumb laterally from the palm\"",
+            "source": "Gray 1918, p. 330: abduction mainly by the Abductores pollicis longus and brevis, assisted by the Extensors"
+          },
+          {
+            "name": "extensors of the thumb",
+            "parts": [
+              "extensor pollicis longus",
+              "extensor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the two extensors from the back of the forearm",
+            "source": "Gray 1918, p. 330: abduction mainly by the Abductores pollicis longus and brevis, assisted by the Extensors",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that the long extensor stretches the thumb and draws it towards the hand; they do not name the extensors for lifting the thumb off the palm.",
+              "source": "StatPearls, \"Anatomy, Shoulder and Upper Limb, Hand Extensor Pollicis Longus Muscle\", Introduction"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the movements of the thumb."
+        ]
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Bring the thumb to the palm",
+        "term": "adduction of the thumb, at a right angle to the palm",
+        "limit": 15,
+        "limitSource": "set by eye, to where the thumb of this model lies on the palm; the reference gives no figure",
+        "roles": [
+          {
+            "name": "adductor pollicis",
+            "parts": [
+              "oblique head of adductor pollicis",
+              "transverse head of adductor pollicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a fan of muscle deep in the palm, from the middle of the hand to the thumb",
+            "source": "Gray 1918, p. 330: adduction is carried out by the Adductor; p. 462: the Adductor pollicis approximates the thumb to the palm"
+          },
+          {
+            "name": "flexor pollicis brevis",
+            "parts": [
+              "flexor pollicis brevis",
+              "superficial head of flexor pollicis brevis",
+              "deep head of flexor pollicis brevis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a short muscle in the ball of the thumb",
+            "source": "Gray 1918, p. 462: the Flexor pollicis brevis flexes and adducts the proximal phalanx",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today name the flexor pollicis brevis for bending the thumb, and not for bringing it to the palm.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 11.5, Table 11.9; StatPearls, \"Anatomy, Shoulder and Upper Limb, Hand Intrinsic Muscles\", Structure and Function"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the movements of the thumb."
+        ]
+      }
+    }
+  ]
+}

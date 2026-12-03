@@ -15,5 +15,9 @@ export default defineConfig({
   test: {
     include: ['tests/**/*.test.ts'],
     environment: 'node',
+    // Some tests bend the real meshes: the skin alone has a hundred thousand points, and a host's
+    // machine takes several times as long as a developer's. Five seconds, the default, is too short there.
+    testTimeout: 60_000,
+    hookTimeout: 120_000,
   },
 });

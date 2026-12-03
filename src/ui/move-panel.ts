@@ -8,6 +8,9 @@ import type { Selection } from '../model/types';
 import { byId, h } from './dom';
 
 /** The kinds of marked parts, as the legend and the list name them. A sign as well as a colour tells them apart. */
+/** Shown while the page is held: before a joint's first turn, and when a layer arrives in a body that is bent. */
+export const WORKING = 'Working: the points of the body are sorted to their joints. The first move of a joint takes a few seconds; the page answers again when it is done.';
+
 export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: string }> = {
   works: { sign: '▲', label: 'Works', meaning: 'a muscle that makes this movement: it shortens and pulls' },
   helps: { sign: '△', label: 'Helps', meaning: 'a muscle that the textbook names as a helper in this movement' },
@@ -18,6 +21,8 @@ export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: s
   slackens: { sign: '○', label: 'Ligament slackening', meaning: 'a ligament that this movement loosens; it is slack at the end' },
   differs: { sign: '◆', label: '1918 and today differ', meaning: 'the textbook of 1918 says one thing, textbooks of today another' },
 };
+
+const SHOW_TITLE = 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.';
 
 export interface MoveSlider {
   jointId: string;
@@ -34,6 +39,8 @@ export interface MoveSlider {
   value: number;
   /** How the joint's point and axes were found on this model. */
   measured: string;
+  /** For a pair that the joint makes only while it stands so, the turn of the bent knee: the condition, and how far the slider goes now. */
+  note?: string;
 }
 
 export interface MoveRow {
@@ -49,24 +56,39 @@ export interface MoveRow {
   /** Getting longer (positive) or shorter (negative) with the last step of the joint; null if not measured. */
   trend: number | null;
   parts: number[];
+  /** For a row that the textbook gives a condition: the condition, and whether it is met as the body stands. */
+  condition?: string;
+  /** The condition is not met: the part is not marked in the view. */
+  unmet?: boolean;
+  /** For a row of a joint that is held while another moves: the movement whose mark the view shows on this part, if not its own. */
+  drawnFor?: string;
 }
 
 export interface MoveView {
   on: boolean;
   status: 'off' | 'loading' | 'ready' | 'error';
+  /** The app is sorting the points of the body to a joint, or bending a layer that has just arrived: the page is held until it is done. */
+  working: boolean;
   error: string;
   sliders: MoveSlider[];
   /** The joint that was moved last, by slider or by a drag in the view; null at rest. */
   movedJoint: string | null;
   /** The movement that is being made, with its marked parts; null at rest. */
   active: { name: string; term: string; rows: MoveRow[]; notMarked: string[]; rolesSource: string; rangeSource: string } | null;
+  /** The other joints that are away from rest, the one turned last first: each with the movement that leads to its pose and its marked parts. */
+  also: { name: string; term: string; rows: MoveRow[] }[];
   /** Joints the mode does not have yet. */
   notYet: { planned: string[]; later: string[] };
 }
 
 export interface MoveActions {
   setMoveMode(on: boolean): void;
+  /** A slider was moved by hand: turns the joint. The view stays as it is. */
   setJointAngle(jointId: string, axis: string, degrees: number): void;
+  /** Turns the view to where a movement of a joint is seen. */
+  showMovement(jointId: string, axis: string): void;
+  /** Whether a movement of this slider could not be seen as the view stands, and would be seen after "Show". */
+  showHelps(jointId: string, axis: string): boolean;
   restJoints(): void;
   select(selection: Selection | null, focus: boolean): void;
 }
@@ -89,7 +111,7 @@ export class MovePanel {
   private readonly legend = byId('move-legend');
   private slidersKey = '';
   private activeKey = 'not drawn yet';
-  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement }>();
+  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement; note: HTMLElement; show: HTMLElement }>();
 
   constructor(
     private readonly actions: MoveActions,
@@ -135,13 +157,20 @@ export class MovePanel {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
     this.legend.hidden = !view.on;
+    document.body.classList.toggle('working', view.working);
+    // On a narrow window the chooser and the sliders stand under the view while the mode is on (styles.css).
+    byId('app').classList.toggle('move-on', view.on);
     if (!view.on) return;
-    this.statusLine.textContent =
-      view.status === 'loading'
+    this.statusLine.classList.toggle('move-working', view.working);
+    // The usual hint is left out there; the sign "Working" and an error are not.
+    this.statusLine.classList.toggle('move-usual', !view.working && view.status === 'ready');
+    this.statusLine.textContent = view.working
+      ? WORKING
+      : view.status === 'loading'
         ? 'Loading the joints …'
         : view.status === 'error'
           ? `The joints could not be loaded. ${view.error}`
-          : 'Choose a joint and move a slider, or drag an arm, a leg or the lower jaw in the view. Drag beside the body to turn the view, as before; fly mode works too.';
+          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. "Show" beside a slider brings its joint near and turns the view to where the movement is seen; the button stands out where a movement of the slider could not be seen from where you look. Nothing else moves the view. Drag beside the body to turn the view, as before; fly mode works too.';
     // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
     const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
     if (movedKey !== this.movedKey) {
@@ -155,7 +184,7 @@ export class MovePanel {
     this.renderSliders(view.sliders);
     this.restButton.hidden = view.status !== 'ready';
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);
-    this.renderActive(view.active);
+    this.renderActive(view.active, view.also);
     this.notYet.textContent =
       view.status === 'ready'
         ? `${view.notYet.planned.length > 0 ? `Not built yet: ${view.notYet.planned.join(', ')}. ` : ''}Cannot be moved here: ${view.notYet.later.join(', ')}.`
@@ -181,7 +210,9 @@ export class MovePanel {
     }
     this.jointSelect.hidden = names.size === 0;
     const sliders = all.filter((s) => s.jointId === this.chosen);
-    const key = sliders.map((s) => `${s.jointId} ${s.axis} ${s.min} ${s.max}`).join('|');
+    // The ends of a slider are not in the key: the turn of the knee goes further the more the knee is bent, and a
+    // list that is built anew would take the bending slider out of the hand that drags it. The ends are set below.
+    const key = sliders.map((s) => `${s.jointId} ${s.axis}`).join('|');
     if (key !== this.slidersKey) {
       this.slidersKey = key;
       this.measuredText = undefined;
@@ -200,13 +231,26 @@ export class MovePanel {
             'aria-describedby': `${id}-ends`,
           }) as HTMLInputElement;
           input.addEventListener('input', () => this.actions.setJointAngle(slider.jointId, slider.axis, Number(input.value)));
-          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value });
+          const note = h('p', { class: 'move-note', hidden: !slider.note }, slider.note ?? '');
+          const show = h(
+            'button',
+            {
+              type: 'button',
+              class: 'move-show',
+              title: SHOW_TITLE,
+              'aria-label': `Show in the view: ${slider.title}`,
+              onclick: () => this.actions.showMovement(slider.jointId, slider.axis),
+            },
+            'Show',
+          );
+          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note, show });
           return h(
             'li',
             {},
-            h('label', { for: id }, slider.title, ' ', value),
+            h('div', { class: 'move-slider-head' }, h('label', { for: id }, slider.title, ' ', value), show),
             input,
             h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀ ${slider.back}`), h('span', {}, `${slider.forth} ▶`)),
+            note,
           );
         }),
       );
@@ -214,10 +258,20 @@ export class MovePanel {
     for (const slider of sliders) {
       const known = this.inputs.get(`${slider.jointId} ${slider.axis}`);
       if (!known) continue;
+      // The ends first: a value beyond them would be cut.
+      if (known.input.min !== String(slider.min)) known.input.min = String(slider.min);
+      if (known.input.max !== String(slider.max)) known.input.max = String(slider.max);
+      if (known.note.textContent !== (slider.note ?? '')) known.note.textContent = slider.note ?? '';
       if (Number(known.input.value) !== slider.value) known.input.value = String(slider.value);
       known.value.textContent = slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))}°`;
       // A screen reader hears the movement and not a bare number with a sign.
       known.input.setAttribute('aria-valuetext', slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))} degrees: ${slider.value > 0 ? slider.forth : slider.back}`);
+      // The button stands out where it would help; nothing moves, and no text changes its place.
+      const helps = this.actions.showHelps(slider.jointId, slider.axis);
+      if (known.show.classList.contains('move-show-helps') !== helps) {
+        known.show.classList.toggle('move-show-helps', helps);
+        known.show.title = helps ? `From where you look now, a movement of this slider is hard to see. ${SHOW_TITLE}` : SHOW_TITLE;
+      }
     }
     const measured = sliders[0]?.measured;
     if (measured !== this.measuredText) {
@@ -227,9 +281,9 @@ export class MovePanel {
     }
   }
 
-  private renderActive(active: MoveView['active']): void {
+  private renderActive(active: MoveView['active'], also: MoveView['also']): void {
     const key = active
-      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}`
+      ? `${active.name}|${active.rows.map((r) => `${r.name}:${r.mark}:${r.change === null ? '' : Math.round(r.change * 100)}:${Math.sign(r.trend ?? 0)}`).join(',')}|${active.rows.map((r) => (r.unmet ? 'w' : '')).join('')}|${also.map((a) => `${a.name}:${a.rows.map((r) => `${r.mark}${r.unmet ? 'w' : ''}${r.drawnFor ?? ''}`).join(',')}`).join(';')}`
       : '';
     if (key === this.activeKey) return;
     this.activeKey = key;
@@ -251,19 +305,17 @@ export class MovePanel {
       const expected = row.mark === 'gives way' ? !shortening : shortening;
       return (
         ` In this drawing it is getting ${shortening ? 'shorter' : 'longer'}; it is now ${against}.` +
-        (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it stretches a muscle across the gap where a limb leaves the trunk: its lengths are not those of a body.')
+        (expected ? '' : ' That runs against its role. The drawing turns every point around a pin, and it draws a muscle between trunk and limb as a straight band that does not wrap around the bones: its lengths are not those of a body.')
       );
     };
-    this.activeBox.replaceChildren(
-      h('h3', {}, active.name),
-      h('p', { class: 'move-term' }, active.term),
+    const rowsOf = (rows: MoveRow[]) =>
       h(
         'ul',
         { class: 'move-rows' },
-        ...active.rows.map((row) =>
+        ...rows.map((row) =>
           h(
             'li',
-            { class: `mark-${row.mark.replace(' ', '-')}` },
+            { class: `mark-${row.mark.replace(' ', '-')}${row.unmet ? ' row-unmet' : ''}` },
             h(
               'button',
               {
@@ -277,13 +329,30 @@ export class MovePanel {
               ` ${displayName(row.name)}`,
             ),
             h('span', { class: 'move-kind' }, `${MARK_LABELS[row.mark].label}${row.share === 'assists' && row.mark !== 'helps' ? ', as a helper' : ''}`),
-            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way' ? changeText(row) : ''}`),
+            h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.${!row.unmet && (row.mark === 'works' || row.mark === 'helps' || row.mark === 'gives way') ? changeText(row) : ''}`),
             row.today ? h('p', { class: 'move-today' }, row.today) : '',
+            row.condition ? h('p', { class: 'move-note' }, row.condition) : '',
+            row.drawnFor ? h('p', { class: 'move-note' }, `The view shows this part with its role in "${row.drawnFor}".`) : '',
             h('small', {}, row.source),
           ),
         ),
-      ),
+      );
+    this.activeBox.replaceChildren(
+      h('h3', {}, active.name),
+      h('p', { class: 'move-term' }, active.term),
+      rowsOf(active.rows),
       ...active.notMarked.map((text) => h('p', { class: 'move-note' }, text)),
+      // Every other joint that is away from rest is marked too, each under its own heading.
+      ...(also.length > 0
+        ? [
+            h(
+              'p',
+              { class: 'move-note' },
+              'Other joints are away from rest and are marked as well. Each is marked for the movement that leads from rest to where it stands; a part with a role in two movements is drawn with the one higher up in this list.',
+            ),
+            ...also.flatMap((other) => [h('h3', { class: 'move-also' }, `Held: ${other.name}`), h('p', { class: 'move-term' }, other.term), rowsOf(other.rows)]),
+          ]
+        : []),
       h(
         'p',
         { class: 'move-note' },

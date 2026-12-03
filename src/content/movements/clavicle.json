@@ -1,0 +1,203 @@
+{
+  "joint": "clavicle",
+  "label": "Collarbone",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Sternoclavicular Articulation, Movements, pp. 314-315",
+    "ranges": "set by eye"
+  },
+  "pairs": [
+    {
+      "axis": "elevation",
+      "forth": {
+        "id": "elevation",
+        "name": "Raise the shoulder",
+        "term": "elevation of the shoulder girdle at the sternoclavicular joint",
+        "limit": 30,
+        "limitSource": "set by eye: neither Gray, the CDC's study nor the text of 38 CFR 4.71 gives a figure for the shoulder blade or the collarbone",
+        "roles": [
+          {
+            "name": "trapezius, upper fibres",
+            "parts": [
+              "descending part of trapezius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the back of the head and the neck down to the outer end of the collarbone",
+            "source": "Gray 1918, p. 315: the muscles which raise the shoulder are the upper fibers of the Trapezius, the Levator scapulae, and the clavicular head of the Sternocleidomastoideus, assisted to a certain extent by the Rhomboidei"
+          },
+          {
+            "name": "levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the neck down to the upper corner of the shoulder blade",
+            "source": "Gray 1918, p. 315: the muscles which raise the shoulder are the upper fibers of the Trapezius, the Levator scapulae, and the clavicular head of the Sternocleidomastoideus, assisted to a certain extent by the Rhomboidei"
+          },
+          {
+            "name": "sternocleidomastoid, clavicular head",
+            "parts": [
+              "sternocleidomastoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from behind the ear to the collarbone and the breastbone; the model has the muscle as one part",
+            "source": "Gray 1918, p. 315: the muscles which raise the shoulder are the upper fibers of the Trapezius, the Levator scapulae, and the clavicular head of the Sternocleidomastoideus, assisted to a certain extent by the Rhomboidei"
+          },
+          {
+            "name": "rhomboids",
+            "parts": [
+              "rhomboid major",
+              "rhomboid minor"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "pull the inner edge of the shoulder blade backward and upward",
+            "source": "Gray 1918, p. 315: the muscles which raise the shoulder are the upper fibers of the Trapezius, the Levator scapulae, and the clavicular head of the Sternocleidomastoideus, assisted to a certain extent by the Rhomboidei"
+          },
+          {
+            "name": "costoclavicular ligament",
+            "parts": [
+              "costoclavicular ligament"
+            ],
+            "role": "tight",
+            "does": "ties the collarbone to the first rib beside the joint",
+            "source": "Gray 1918, p. 315: elevation of the shoulder is limited principally by the costoclavicular ligament"
+          }
+        ],
+        "notMarked": []
+      },
+      "back": {
+        "id": "depression",
+        "name": "Lower the shoulder",
+        "term": "depression of the shoulder girdle at the sternoclavicular joint",
+        "limit": 10,
+        "limitSource": "set by eye: neither Gray, the CDC's study nor the text of 38 CFR 4.71 gives a figure for the shoulder blade or the collarbone",
+        "roles": [
+          {
+            "name": "subclavius",
+            "parts": [
+              "subclavius"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a small muscle from the first rib to the underside of the collarbone",
+            "source": "Gray 1918, p. 315: the depression of the shoulder is principally effected by gravity assisted by the Subclavius, Pectoralis minor and lower fibers of the Trapezius"
+          },
+          {
+            "name": "pectoralis minor",
+            "parts": [
+              "pectoralis minor"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "runs from the third to fifth ribs up to the beak of the shoulder blade",
+            "source": "Gray 1918, p. 315: the depression of the shoulder is principally effected by gravity assisted by the Subclavius, Pectoralis minor and lower fibers of the Trapezius"
+          },
+          {
+            "name": "trapezius, lower fibres",
+            "parts": [
+              "ascending part of trapezius"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "runs from the lower chest vertebrae up to the spine of the shoulder blade",
+            "source": "Gray 1918, p. 315: the depression of the shoulder is principally effected by gravity assisted by the Subclavius, Pectoralis minor and lower fibers of the Trapezius"
+          },
+          {
+            "name": "interclavicular ligament",
+            "parts": [
+              "interclavicular ligament"
+            ],
+            "role": "tight",
+            "does": "runs from one collarbone to the other over the top of the breastbone",
+            "source": "Gray 1918, p. 315: depression, by the interclavicular ligament and articular disk"
+          },
+          {
+            "name": "articular disc of the sternoclavicular joint",
+            "parts": [
+              "articular disc of sternoclavicular joint"
+            ],
+            "role": "tight",
+            "does": "the disc of gristle between the collarbone and the breastbone",
+            "source": "Gray 1918, p. 315: depression, by the interclavicular ligament and articular disk"
+          }
+        ],
+        "notMarked": [
+          "Gray: the lowering of the shoulder is principally the work of its weight; the muscles assist."
+        ]
+      }
+    },
+    {
+      "axis": "protraction",
+      "forth": {
+        "id": "protraction",
+        "name": "Draw the shoulder forwards",
+        "term": "protraction of the shoulder girdle at the sternoclavicular joint",
+        "limit": 20,
+        "limitSource": "set by eye: neither Gray, the CDC's study nor the text of 38 CFR 4.71 gives a figure for the shoulder blade or the collarbone",
+        "roles": [
+          {
+            "name": "serratus anterior",
+            "parts": [
+              "serratus anterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the ribs at the side of the chest back to the inner edge of the shoulder blade",
+            "source": "Gray 1918, p. 315: the shoulder is drawn backward by the Rhomboidei and the middle and lower fibers of the Trapezius, and forward by the Serratus anterior and Pectoralis minor"
+          },
+          {
+            "name": "pectoralis minor",
+            "parts": [
+              "pectoralis minor"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the third to fifth ribs up to the beak of the shoulder blade",
+            "source": "Gray 1918, p. 315: the shoulder is drawn backward by the Rhomboidei and the middle and lower fibers of the Trapezius, and forward by the Serratus anterior and Pectoralis minor"
+          }
+        ],
+        "notMarked": [
+          "Gray, p. 320: when the arm is fixed, the pectoralis major assists in drawing the shoulder blade forward.",
+          "Gray names no ligament that limits drawing the shoulder forwards."
+        ]
+      },
+      "back": {
+        "id": "retraction",
+        "name": "Draw the shoulder back",
+        "term": "retraction of the shoulder girdle at the sternoclavicular joint",
+        "limit": 20,
+        "limitSource": "set by eye: neither Gray, the CDC's study nor the text of 38 CFR 4.71 gives a figure for the shoulder blade or the collarbone",
+        "roles": [
+          {
+            "name": "rhomboids",
+            "parts": [
+              "rhomboid major",
+              "rhomboid minor"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "run from the spine to the inner edge of the shoulder blade",
+            "source": "Gray 1918, p. 315: the shoulder is drawn backward by the Rhomboidei and the middle and lower fibers of the Trapezius, and forward by the Serratus anterior and Pectoralis minor"
+          },
+          {
+            "name": "trapezius, middle and lower fibres",
+            "parts": [
+              "transverse part of trapezius",
+              "ascending part of trapezius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "run from the spine outwards to the shoulder blade",
+            "source": "Gray 1918, p. 315: the shoulder is drawn backward by the Rhomboidei and the middle and lower fibers of the Trapezius, and forward by the Serratus anterior and Pectoralis minor"
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament that limits drawing the shoulder back."
+        ]
+      }
+    }
+  ]
+}

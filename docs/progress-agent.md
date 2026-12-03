@@ -1,23 +1,22 @@
 # No active workstream
 
-State revision: closed-4
+State revision: closed-5
 Status: Completed
-Next action: Agent: plan the next goal, Movement, second part, and hand the plan to the owner session before building.
+Next action: Owner session: name the next goal. Agent: nothing until then.
 
-Last outcome: Movement. A mode "Move" behind a switch, beside the fly mode. Shoulder, elbow, forearm, wrist, hip, knee and ankle of both sides and the jaw move by sliders and by dragging, 13 pairs of movements. The muscles that work, help or give way and the ligaments that tighten or slacken are marked from Gray 1918, row by row; twenty rows where a textbook of today says otherwise are marked as that. Accepted candidate: `6fcf353`, by the owner session on 2026-12-02 after the human's own try. [Archive](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/workstream.md).
+Last outcome: Movement, second part. Muscles between trunk and limb are drawn as bands and stay whole; the collarbone and the shoulder blade move, so that the arm rises above the shoulder; the trunk and the neck bend and turn; fingers and toes, the thumb and the big toe, the sole and the turn of the bent knee; every joint away from rest is marked; on a narrow window the sliders stand under the body; "Show" beside each slider brings its movement into view on a click, and a slider never moves the view. Seventeen joints, thirty-two pairs of movements, the new rows from Gray 1918 with their passages. Accepted candidate: `767b945`, by the owner session on 2026-12-04 after the human's two looks. [Archive](/docs/workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md).
 
-Release plan of that outcome: the public site, version 0.4.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-02. Release receipts: annotated `live-*` tags; ask Git what is live.
+Release plan of that outcome: the public site, version 0.5.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-04. Release receipts: annotated `live-*` tags; ask Git what is live.
 
 ## For the next goal
 
-The owner session's message of 2026-12-02 defines Movement, second part:
+- The order of the goals is the owner session's, of 2026-12-02: [roadmap](/docs/roadmap.md). It names the next goal.
+- Open with the human, through the owner session: whether "Show" should keep the direction that was set by hand and only come near. If so, a small change.
+- The owner session decides with the next goal whether the right longus colli is taken from Z-Anatomy: [debt register](/docs/techdebt.md), TD-002.
+- The human looks at the app in the Claude app's browser pane, 380 pixels wide and 719 high: try every change a person sees at that size and name the sizes in the handover.
+- What the Move mode draws poorly, what it leaves out and which rows and limits are open: the follow-ups of the [archive](/docs/workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md).
+- The sub-agents' three working folders under `.claude/worktrees` stay; removing them is the human's.
 
-- Plan first, handed to the owner session before building. An early look at the first slice again.
-- Scope: what the [roadmap](/docs/roadmap.md) lists. The owner's order of weight: the stretched muscles between trunk and limbs at shoulder and hip, "which is what a person sees first"; the shoulder blade, so that the arm rises above the shoulder; the spine and the neck; fingers and toes; turning the sole in and out; then the smaller points of the review. The plan says what can be done well and what would be left.
-- The reference stays: Gray 1918 for the rows; the two books of today, OpenStax and StatPearls, to compare, in both directions.
-- The owner's sample of movements already holds the head and neck, the trunk, the shoulder blade, the fingers and the sole. It was written on 2026-12-01, before any table.
-- The allowance is tight: small turns, save and upload after each package, the next action exact.
-
-To build on: `docs/dev/architecture.md`, `docs/dev/add-a-movement.md`, `docs/dev/gray-passages.md`, and the [review](/docs/workstreams/archive/2026/2026-12-02-feat-movement-mode/review.md) with its open points.
+To build on: `docs/dev/architecture.md`, `docs/dev/add-a-movement.md`, `docs/dev/gray-passages.md`, `docs/dev/scripting-api.md`.
 
 Open postponed problems: [debt register](/docs/techdebt.md).

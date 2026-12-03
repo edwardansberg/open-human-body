@@ -75,6 +75,18 @@ describe('a part that lies in several limbs', () => {
     expect(far(now('skin')[0]!, before[0]!)).toBeLessThan(1e-6);
     expect(far(now('skin')[1]!, before[1]!)).toBeLessThan(1e-6);
   });
+
+  it('knows a joint\'s first turn, which the app announces: once for each joint, and again after a layer has arrived', () => {
+    const { mover } = moverWith({ skin: [forearm, shin] });
+    expect(mover.firstTurn('left-elbow')).toBe(true);
+    mover.setAngle('left-elbow', 'flexion', radians(30));
+    expect(mover.firstTurn('left-elbow')).toBe(false);
+    // Another joint has not had its turn yet, not even one of the same limb.
+    expect(mover.firstTurn('left-wrist')).toBe(true);
+    expect(mover.firstTurn('trunk')).toBe(true);
+    mover.partsArrived();
+    expect(mover.firstTurn('left-elbow')).toBe(true);
+  });
 });
 
 describe('the order of turns', () => {
@@ -117,6 +129,44 @@ describe('the order of turns', () => {
       { joint: joint('left-elbow'), axis: 'flexion' },
     ]);
     expect(made.map((t) => `${t.joint.id} ${t.axis}`)).toEqual(['left-wrist abduction', 'left-wrist flexion', 'left-elbow flexion', 'left-shoulder medial rotation', 'left-shoulder flexion']);
+  });
+});
+
+describe('the turn of the bent knee', () => {
+  it('turns the shin, the foot and the kneecap around the shin as it then lies, and leaves the thigh', () => {
+    for (const side of ['left', 'right']) {
+      const out = side === 'left' ? 1 : -1;
+      const knee = joint(`${side}-knee`);
+      const ankle = joint(`${side}-ankle`).point;
+      const thigh = below(knee, -0.2);
+      const toes: [number, number, number] = [ankle[0], ankle[1] - 0.03, ankle[2] + 0.1];
+      const front = index.parts.find((p) => p.name === `${side} patella`)!;
+      const kneecap = [(front.min[0] + front.max[0]) / 2, (front.min[1] + front.max[1]) / 2, (front.min[2] + front.max[2]) / 2];
+      const points = { [`${side} femur`]: [thigh], [`${side} tibia`]: [below(knee, 0.1), [...ankle]], [`${side} second metatarsal bone`]: [toes], [`${side} patella`]: [kneecap] };
+      const bent = moverWith(points);
+      bent.mover.setAngle(`${side}-knee`, 'flexion', radians(90));
+      const turned = moverWith(points);
+      turned.mover.setAngle(`${side}-knee`, 'flexion', radians(90));
+      turned.mover.setAngle(`${side}-knee`, 'medial rotation', radians(-20));
+      // The thigh stays. The ankle lies on the line of the turn and stays where the bend put it, within millimetres.
+      expect(far(turned.now(`${side} femur`)[0]!, thigh), side).toBeLessThan(1e-6);
+      expect(far(turned.now(`${side} tibia`)[1]!, bent.now(`${side} tibia`)[1]!), side).toBeLessThan(0.004);
+      // The toes go outwards, away from the other leg, and keep their distance from the ankle: the foot is turned, not bent.
+      const toesBent = bent.now(`${side} second metatarsal bone`)[0]!;
+      const toesTurned = turned.now(`${side} second metatarsal bone`)[0]!;
+      expect(toesTurned[0]! * out, side).toBeGreaterThan(toesBent[0]! * out + 0.02);
+      expect(far(toesTurned, turned.now(`${side} tibia`)[1]!), side).toBeCloseTo(far(toes, ankle), 4);
+      // The kneecap goes with the shin, as in bending.
+      expect(far(turned.now(`${side} patella`)[0]!, bent.now(`${side} patella`)[0]!), side).toBeGreaterThan(0.01);
+      // The same pose whichever slider was moved first.
+      const other = moverWith(points);
+      other.mover.setAngle(`${side}-knee`, 'medial rotation', radians(-20));
+      other.mover.setAngle(`${side}-knee`, 'flexion', radians(90));
+      expect(far(other.now(`${side} second metatarsal bone`)[0]!, toesTurned), side).toBeLessThan(1e-6);
+      // Back to rest.
+      turned.mover.rest();
+      expect(far(turned.now(`${side} second metatarsal bone`)[0]!, toes), side).toBeLessThan(1e-6);
+    }
   });
 });
 
@@ -183,5 +233,98 @@ describe('the jaw', () => {
     expect(between).toBeGreaterThan(0);
     expect(between).toBeLessThan(1);
     expect(shareAt(jaw, x, jaw.pivot![1] + 0.02, z)).toBe(0);
+  });
+});
+
+describe('the collarbone and the shoulder blade', () => {
+  const collar = joint('left-clavicle');
+  const blade = joint('left-scapula');
+  const shoulder = joint('left-shoulder');
+  const upperArm = below(shoulder, 0.15);
+  const elbow = below(shoulder, 0.28);
+  const onCollar: [number, number, number] = [(collar.point[0] + blade.point[0]) / 2, (collar.point[1] + blade.point[1]) / 2, (collar.point[2] + blade.point[2]) / 2];
+  const onBlade: [number, number, number] = [blade.point[0] - 0.04, blade.point[1] - 0.1, blade.point[2] - 0.04];
+  const bones = () => moverWith({ 'left clavicle': [onCollar], 'left scapula': [onBlade], 'left humerus': [upperArm, elbow], 'body of sternum': [[0, 1.3, 0.13]] });
+  const from = (a: readonly number[], b: readonly number[]) => [a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!];
+
+  it('are measured where the collarbone ends: at the breastbone and at the top of the shoulder', () => {
+    expect(Math.abs(collar.point[0])).toBeLessThan(0.04);
+    expect(blade.point[0]).toBeGreaterThan(0.1);
+    expect(far(collar.point, blade.point)).toBeGreaterThan(0.1);
+    expect(far(blade.point, shoulder.point)).toBeLessThan(0.06);
+    expect(collar.slides?.end).toEqual(blade.point);
+    // The right side is the left in a mirror, within what two halves of a body differ.
+    const right = joint('right-scapula');
+    expect(far([-right.point[0], right.point[1], right.point[2]], blade.point)).toBeLessThan(0.01);
+    expect(far([-right.axes['upward rotation']![0], right.axes['upward rotation']![1], right.axes['upward rotation']![2]], blade.axes['upward rotation']!.map((v) => -v))).toBeLessThan(0.1);
+  });
+
+  it('lift the arm without turning it when the collarbone is raised', () => {
+    const { mover, now } = bones();
+    mover.setAngle('left-clavicle', 'elevation', radians(30));
+    const [high, low] = now('left humerus') as [number[], number[]];
+    const lift = from(high, upperArm);
+    // Both points of the humerus and the point of the blade go the same way: up, by what the collarbone's outer end rises.
+    expect(far(from(low, elbow), lift)).toBeLessThan(1e-6);
+    expect(far(from(now('left scapula')[0]!, onBlade), lift)).toBeLessThan(1e-6);
+    expect(lift[1]!).toBeGreaterThan(0.04);
+    expect(lift[1]!).toBeLessThan(0.09);
+    // The collarbone itself turns at the breastbone, and the breastbone stays.
+    expect(far(now('left clavicle')[0]!, collar.point)).toBeCloseTo(far(onCollar, collar.point), 5);
+    expect(now('left clavicle')[0]![1]! - onCollar[1]).toBeGreaterThan(0.02);
+    expect(far(now('body of sternum')[0]!, [0, 1.3, 0.13])).toBeLessThan(1e-6);
+    // The shoulder's own joint has gone up with them, and its axes point as before.
+    const placed = mover.placeOf(shoulder, 'abduction');
+    expect(far(from(placed.point, shoulder.point), lift)).toBeLessThan(1e-6);
+    expect(far(placed.axis, shoulder.axes.abduction!)).toBeLessThan(1e-6);
+  });
+
+  it('swing the arm around the chest when the collarbone is drawn forwards', () => {
+    const { mover, now } = bones();
+    mover.setAngle('left-clavicle', 'protraction', radians(20));
+    const [high, low] = now('left humerus') as [number[], number[]];
+    expect(high[2]! - upperArm[2]).toBeGreaterThan(0.02);
+    // A turn around the upright axis at the breastbone: every point keeps its height and its distance from that axis.
+    for (const [after, before] of [[high, upperArm], [low, elbow], [now('left scapula')[0]!, onBlade]] as const) {
+      expect(after[1]!).toBeCloseTo(before[1]!, 5);
+      expect(Math.hypot(after[0]! - collar.point[0], after[2]! - collar.point[2])).toBeCloseTo(Math.hypot(before[0]! - collar.point[0], before[2]! - collar.point[2]), 5);
+    }
+  });
+
+  it('carry the arm above the shoulder when the blade turns, and leave the collarbone', () => {
+    const { mover, now } = bones();
+    mover.setAngle('left-shoulder', 'abduction', radians(90));
+    const level = now('left humerus')[1]![1]!;
+    mover.setAngle('left-scapula', 'upward rotation', radians(60));
+    expect(now('left humerus')[1]![1]! - level).toBeGreaterThan(0.12);
+    expect(far(now('left clavicle')[0]!, onCollar)).toBeLessThan(1e-6);
+    expect(far(now('left scapula')[0]!, blade.point)).toBeCloseTo(far(onBlade, blade.point), 5);
+    mover.rest();
+    expect(far(now('left humerus')[1]!, elbow)).toBeLessThan(1e-6);
+  });
+
+  it('are grabbed at the collarbone, the blade as well: its own turn has a slider and no handle', () => {
+    const { mover } = bones();
+    expect(mover.jointOf(partIndex('left scapula'))?.id).toBe('left-clavicle');
+    expect(mover.jointOf(partIndex('left clavicle'))?.id).toBe('left-clavicle');
+    expect(mover.jointOf(partIndex('left humerus'))?.id).toBe('left-shoulder');
+    expect(mover.jointOf(partIndex('body of sternum'))).toBeNull();
+  });
+
+  it('carry what lies on the blade whole, and leave what lies on the ribs under it', () => {
+    const names = (id: string, list: 'whole' | 'partly') => (joint(id)[list] ?? []).map((part) => index.parts.find((p) => p.id === part)!.name);
+    for (const name of ['left scapula', 'left humerus', 'left supraspinatus', 'left subscapularis', 'left infraspinatus muscle', 'left teres major', 'short head of left biceps brachii']) {
+      expect(names('left-scapula', 'whole'), name).toContain(name);
+    }
+    expect(names('left-scapula', 'whole')).not.toContain('left clavicle');
+    expect(names('left-clavicle', 'whole')).toContain('left clavicle');
+    for (const name of ['left iliocostalis thoracis', 'left serratus posterior superior', 'external intercostal muscle', 'left first rib']) {
+      for (const list of ['whole', 'partly'] as const) expect(names('left-scapula', list), name).not.toContain(name);
+    }
+    // The shoulder's own joint is as it was: the muscle from the ribs to the blade is no part of the arm.
+    const arm = joints.chains['left-arm']!;
+    const serratus = index.parts.find((p) => p.name === 'left serratus anterior')!.id;
+    expect([...arm.parts, ...arm.mixed]).not.toContain(index.parts.find((p) => p.name === 'left scapula')!.id);
+    expect(arm.parts).not.toContain(serratus);
   });
 });

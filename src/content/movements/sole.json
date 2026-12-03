@@ -1,0 +1,123 @@
+{
+  "joint": "sole",
+  "label": "Sole",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Talocrural Articulation, Movements, p. 352, and Intertarsal Articulations, pp. 353-355; Myology, actions, pp. 482, 486 and 488",
+    "ranges": "set by eye: the reference gives no figure, and 38 CFR 4.71a has none for the sole"
+  },
+  "pairs": [
+    {
+      "axis": "inversion",
+      "forth": {
+        "id": "inversion",
+        "name": "Turn the sole inwards",
+        "term": "inversion of the foot",
+        "limit": 30,
+        "limitSource": "set by eye; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "tibialis anterior",
+            "parts": [
+              "tibialis anterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscle on the front of the shin; its tendon runs to the inner border of the foot and raises it",
+            "source": "Gray 1918, p. 482: the Tibialis anterior, when acting in conjunction with the Tibialis posterior, raises the medial border of the foot, i. e., inverts the foot; and the Peronaeus tertius, acting with the Peronaei brevis and longus, raises the lateral border of the foot, i. e., everts the foot"
+          },
+          {
+            "name": "tibialis posterior",
+            "parts": [
+              "tibialis posterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the deep muscle of the calf; its tendon runs behind the inner ankle to the inner border of the foot",
+            "source": "Gray 1918, p. 486: the Tibialis posterior, acting in conjunction with the Tibialis anterior, turns the sole of the foot upward and medialward, i. e., inverts the foot, antagonizing the Peronaei, which turn it upward and lateralward (evert it)"
+          },
+          {
+            "name": "ligaments on the outer side of the ankle",
+            "parts": [
+              "calcaneofibular ligament",
+              "anterior talofibular ligament",
+              "posterior talofibular ligament"
+            ],
+            "role": "tight",
+            "does": "three bands from the outer ankle bone to the talus and the heel bone",
+            "source": "Gray 1918, p. 352: does not name it for this movement; of the deltoid ligament: its middle portion, together with the calcaneofibular ligament, binds the bones of the leg firmly to the foot, and resists displacement in every direction",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that the three ligaments on the outer side of the ankle resist turning the sole inwards too far. Gray names no ligament for this movement; he says of the calcaneofibular ligament that it resists displacement in every direction.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6, Ankle and Foot Joints"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray has the sole turned mainly in the joint in front of the talus and the heel bone, \"a sort of rotation\" by which the sole is \"carried medially (inverted) or laterally (everted)\" (pp. 352, 355), and lets the heel bone only glide under the talus (p. 353). Textbooks of today have it turned mainly under the talus. This drawing has one pin: the whole foot but the talus turns around a line from the back of the heel to the head of the talus.",
+          "The turn has no handle in the view: it is made with its slider. A grabbed foot moves the ankle.",
+          "The talus stays with the leg in this drawing, so the two bands from the outer ankle bone to the talus are marked and do not change their length."
+        ]
+      },
+      "back": {
+        "id": "eversion",
+        "name": "Turn the sole outwards",
+        "term": "eversion of the foot",
+        "limit": 15,
+        "limitSource": "set by eye; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "fibularis longus",
+            "parts": [
+              "fibularis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long muscle on the outer side of the leg; its tendon crosses the sole to the inner border of the foot",
+            "source": "Gray 1918, p. 488: the Peronaeus longus also everts the sole of the foot"
+          },
+          {
+            "name": "fibularis brevis",
+            "parts": [
+              "fibularis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the short muscle on the outer side of the leg; its tendon ends on the outer border of the foot",
+            "source": "Gray 1918, p. 482: the Tibialis anterior, when acting in conjunction with the Tibialis posterior, raises the medial border of the foot, i. e., inverts the foot; and the Peronaeus tertius, acting with the Peronaei brevis and longus, raises the lateral border of the foot, i. e., everts the foot"
+          },
+          {
+            "name": "fibularis tertius",
+            "parts": [
+              "fibularis tertius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a small muscle on the outer front of the shin; it raises the outer border of the foot",
+            "source": "Gray 1918, p. 482: the Tibialis anterior, when acting in conjunction with the Tibialis posterior, raises the medial border of the foot, i. e., inverts the foot; and the Peronaeus tertius, acting with the Peronaei brevis and longus, raises the lateral border of the foot, i. e., everts the foot"
+          },
+          {
+            "name": "deltoid ligament",
+            "parts": [
+              "tibiocalcaneal ligament",
+              "tibionavicular ligament",
+              "posterior tibiotalar ligament"
+            ],
+            "role": "tight",
+            "does": "the strong fan of bands on the inner side of the ankle",
+            "source": "Gray 1918, p. 352: does not name it for this movement; of the deltoid ligament: its middle portion, together with the calcaneofibular ligament, binds the bones of the leg firmly to the foot, and resists displacement in every direction",
+            "today": {
+              "differs": true,
+              "says": "Textbooks of today say that the deltoid ligament resists turning the sole outwards too far. Gray names no ligament for this movement; he says of its middle portion that it resists displacement in every direction.",
+              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6, Ankle and Foot Joints"
+            }
+          }
+        ],
+        "notMarked": [
+          "Gray has the sole turned mainly in the joint in front of the talus and the heel bone, \"a sort of rotation\" by which the sole is \"carried medially (inverted) or laterally (everted)\" (pp. 352, 355), and lets the heel bone only glide under the talus (p. 353). Textbooks of today have it turned mainly under the talus. This drawing has one pin: the whole foot but the talus turns around a line from the back of the heel to the head of the talus.",
+          "The turn has no handle in the view: it is made with its slider. A grabbed foot moves the ankle.",
+          "Gray calls these muscles Peronaei; the model and the books of today call them fibularis."
+        ]
+      }
+    }
+  ]
+}

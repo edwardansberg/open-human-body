@@ -8,6 +8,18 @@
 // its share. A bone turns as a whole; a muscle that crosses the joint bends
 // in an arc, shorter on the inside of the bend and longer on the outside.
 //
+// The spine is one column of pins, one between every two vertebrae. Its
+// sliders turn many pins at once, each by its share. Every point has a level
+// on the column, the number of pins under it, and is carried by all of them:
+// a vertebra whole, everything else by its height, and what belongs to an
+// arm or to the head by the level at which that hangs on the column.
+//
+// Fingers and toes have a pin at every joint, in the row of joints of their
+// arm or leg. A pin belongs to one finger: it turns the points whose nearest
+// bone is that finger's. The joints that the panel shows, "fingers" or
+// "big toe", turn no point themselves: each leads its pins, and a pin takes
+// a fixed part of the angle, its gear.
+//
 // This is a rule for drawing, the same for every tissue. It is no
 // simulation: nothing bulges, nothing slides, and a joint is a pin.
 import type { Vec3 } from './types';
@@ -17,9 +29,9 @@ export interface Joint {
   name: string;
   /** "both" for the jaw, which has no side. */
   side: 'left' | 'right' | 'both';
-  /** The limb it belongs to, for example "left-arm". */
+  /** The limb it belongs to, for example "left-arm"; "spine" for the trunk and the neck. */
   chain: string;
-  /** Its place in the limb, counted from the trunk: 1 shoulder or hip, 2 elbow or knee, and so on. */
+  /** Its place in the limb, counted from the trunk: 1 shoulder or hip, 2 elbow or knee, and so on; -1 the collarbone and 0 the shoulder blade, on which the arm hangs. The trunk and the neck come before all of them. */
   order: number;
   point: Vec3;
   /** Unit vector from the joint down the limb, at a right angle to its axes. */
@@ -42,13 +54,79 @@ export interface Joint {
   bentAtRest?: Record<string, number>;
   /** Two distances below the joint between which the share falls back to nothing: what hangs below the chin does not follow the jaw. */
   fade?: [number, number];
+  /**
+   * Parts that are tied at both ends: a muscle from the bone that this joint
+   * turns to a part that stays, the muscles under the tongue at the jaw.
+   * `turns` are places where the part touches what turns, `stays` places
+   * where it touches what stays; each point takes the turn by how near it
+   * lies to which (`tied`).
+   */
+  ties?: { part: string; turns: Vec3[]; stays: Vec3[] }[];
   /** Unit axis for each movement the joint has; a positive angle is the movement the axis is named after. */
   axes: Record<string, Vec3>;
   /** Ids of parts that turn with the joint whole, wherever they lie: the kneecap, the radius, the teeth of the lower jaw. */
   carries: string[];
   /** Ids of parts that do not turn with the joint although they lie below it: the ulna when the forearm turns. */
   stays: string[];
+  /**
+   * Set for a joint that carries everything that hangs on it, wherever it
+   * lies: the collarbone and the shoulder blade. The bones that hang on it
+   * are those of its limb whose level (`after`) is at least this.
+   */
+  from?: number;
+  /**
+   * Around these axes the joint turns its own bone alone; what hangs on the
+   * bone's far end, `end`, is carried along by that end and is not turned.
+   * So the raised collarbone lifts the shoulder blade and the arm and does
+   * not tip them over.
+   */
+  slides?: { end: Vec3; axes: string[] };
+  /** For such a joint: ids of the parts that hang on it whole. */
+  whole?: string[];
+  /** For such a joint: ids of the parts that hang on it with some of their points; the app decides for each point. */
+  partly?: string[];
+  /**
+   * Set for the trunk and the neck: the joint turns the pins of the column
+   * from `first` on, as many as the lists are long, each by its share of
+   * the angle. The shares of an axis add up to one.
+   */
+  pins?: { first: number; shares: Record<string, number[]> };
+  /** Set for a pin of a finger or toe: the finger it belongs to. It turns only what lies nearest to the bones of that finger. */
+  ray?: string;
+  /** For such a pin: over how many metres a soft part passes from this finger to the next. Set by eye. For a joint with `block`: from its bones to the others. */
+  band?: number;
+  /** Set for the sole: the joint turns only what lies nearest to the bones with this `block`, the foot without the talus. */
+  block?: string;
+  /** Set for such a pin: the id of the joint that leads it. The pin has no angle of its own. */
+  of?: string;
+  /** Set for such a pin, for each axis: the part of the leading joint's angle that the pin takes, backwards and forwards. */
+  gear?: Record<string, [number, number]>;
+  /** Set for a joint that turns nothing itself and leads pins: the fingers, the thumb, the toes, the big toe. The ids of its pins. */
+  leads?: string[];
+  /** Axes of the joint that have no handle in the view and are moved with their slider: four fingers spread four ways. */
+  bySlider?: string[];
+  /** For a joint that leads pins: the angles from a straight finger at which the bending of each joint of a finger ends. */
+  ends?: number[];
   measured: string;
+}
+
+/** A pin of the spine: the place between two vertebrae around which the upper one turns. */
+export interface ColumnPin {
+  point: Vec3;
+  /** Metres above and below the pin over which bone and cartilage bend at it. */
+  zone: number;
+  /** The vertebra that stands on the pin; "skull" for the last. */
+  under: string;
+}
+
+/** The spine as the build measured it. */
+export interface Column {
+  /** From the sacrum upwards. */
+  pins: ColumnPin[];
+  /** For each vertebra, by its id: how many pins lie under it. */
+  levels: Record<string, number>;
+  /** Ids of the bones and cartilages that bend with the column by their height: ribs, breastbone, discs. */
+  bends: string[];
 }
 
 /** A bone as a line between its two ends, with the limb it belongs to; null for trunk and head. */
@@ -58,6 +136,12 @@ export interface BoneLine {
   chain: string | null;
   /** How far the flesh around the bone reaches, in metres: beyond it the bone counts as farther away than it is. */
   reach: number;
+  /** For a bone between trunk and limb, its level: -1 the collarbone, 0 the shoulder blade. A limb's own bones have none and count as 1. */
+  after?: number;
+  /** For a bone of a finger or toe, with the bone of the hand or foot that it stands on: which one. */
+  ray?: string;
+  /** For a bone of the foot that turns with the sole: every one but the talus. */
+  block?: string;
 }
 
 export interface JointsFile {
@@ -66,9 +150,29 @@ export interface JointsFile {
   joints: Joint[];
   /** The parts of each limb: `parts` lie in it whole, `mixed` only with some of their points. */
   chains: Record<string, { side: string; parts: string[]; mixed: string[] }>;
+  column?: Column;
   bones: BoneLine[];
   /** Beyond a bone's reach, each metre counts as one and this many more. */
   beyond: number;
+}
+
+/**
+ * Movements that have no handle in the view and are made with their slider:
+ * a limb turning around itself, and the shoulder blade turning on the ribs.
+ * A drag follows the pointer, and these do not carry the grabbed place
+ * along the pointer's way.
+ */
+export const NO_HANDLE = /rotation|pronation/;
+
+/** Does a movement of a joint follow the pointer in the view? */
+export function hasHandle(joint: Joint, axis: string): boolean {
+  return !NO_HANDLE.test(axis) && !joint.bySlider?.includes(axis);
+}
+
+/** The angle that a pin of a finger or toe takes when the joint that leads it stands at `angle`. */
+export function geared(pin: Joint, axis: string, angle: number): number {
+  const gear = pin.gear?.[axis];
+  return gear ? angle * (angle < 0 ? gear[0] : gear[1]) : 0;
 }
 
 /** Angles in radians: joint id, then axis id. */
@@ -76,6 +180,7 @@ export type Pose = Record<string, Record<string, number>>;
 
 /** How much of a joint's turn a point takes: 0 above the joint, 1 below, smooth in between. */
 export function shareAt(joint: Joint, x: number, y: number, z: number): number {
+  if (joint.from !== undefined) return 1;
   const s = (x - joint.point[0]) * joint.along[0] + (y - joint.point[1]) * joint.along[1] + (z - joint.point[2]) * joint.along[2];
   if (joint.span) return Math.min(1, Math.max(0, s / joint.span));
   const t = Math.min(1, Math.max(0, (s + joint.zone) / (2 * joint.zone)));
@@ -83,6 +188,33 @@ export function shareAt(joint: Joint, x: number, y: number, z: number): number {
   if (!joint.fade) return share;
   const f = Math.min(1, Math.max(0, (joint.fade[1] - s) / (joint.fade[1] - joint.fade[0])));
   return share * f * f * (3 - 2 * f);
+}
+
+/**
+ * The shares of a part that is tied at both ends. For each point: how far
+ * it is to the nearest place that turns, a, and to the nearest that stays,
+ * b. It takes all of the turn where b / (a + b) is at least `full`, none
+ * where it is at most `none`, and a smooth step in between: the ends hold
+ * to what they touch, and the part is drawn out or pushed together between
+ * them.
+ */
+export function tied(points: Float32Array, turns: readonly Vec3[], stays: readonly Vec3[], none = 0.1, full = 0.9): Shares {
+  const nearest = (x: number, y: number, z: number, places: readonly Vec3[]) => {
+    let best = Infinity;
+    for (const p of places) {
+      const d = (x - p[0]) * (x - p[0]) + (y - p[1]) * (y - p[1]) + (z - p[2]) * (z - p[2]);
+      if (d < best) best = d;
+    }
+    return Math.sqrt(best);
+  };
+  const out = new Float32Array(points.length / 3);
+  for (let i = 0, k = 0; i < points.length; i += 3, k++) {
+    const a = nearest(points[i]!, points[i + 1]!, points[i + 2]!, turns);
+    const b = nearest(points[i]!, points[i + 1]!, points[i + 2]!, stays);
+    const t = Math.min(1, Math.max(0, (b / (a + b || 1) - none) / (full - none)));
+    out[k] = t * t * (3 - 2 * t);
+  }
+  return out;
 }
 
 /**
@@ -111,44 +243,83 @@ export function turnInPlace(out: Float32Array, offset: number, origin: Vec3, axi
  * trunk into a limb does not tear. Beyond its reach a bone counts as
  * farther away than it is, by `beyond` times the excess: the hand is thin,
  * so skin of the thigh beside the hanging hand is the thigh's although the
- * hand's bones are nearer. Returns one number if all points agree.
+ * hand's bones are nearer. `from` says from which level on a bone of the
+ * limb counts as the limb's: 1 for the limb itself, lower for what hangs on
+ * the shoulder blade or the collarbone. Returns one number if all points agree.
  */
-export function membership(points: Float32Array, bones: readonly BoneLine[], chain: string, beyond: number, band = 0.015): Shares {
+export function membership(points: Float32Array, bones: readonly BoneLine[], chain: string, beyond: number, band = 0.015, from = 1): Shares {
+  const own = bones.filter((bone) => bone.chain === chain && (bone.after ?? 1) >= from);
+  const others = bones.filter((bone) => !(bone.chain === chain && (bone.after ?? 1) >= from));
+  return nearer(points, own, others, beyond, band);
+}
+
+/**
+ * How much each point lies nearer to some bones than to others: 1 where one
+ * of `own` is the nearest bone, 0 where one of `others` is nearer, a smooth
+ * step `band` metres wide in between. Returns one number if all points agree.
+ */
+export function nearer(points: Float32Array, own: readonly BoneLine[], others: readonly BoneLine[], beyond: number, band: number): Shares {
   const out = new Float32Array(points.length / 3);
+  // The own bones are few and are asked first. Of the others only the nearest counts, and only if it is not
+  // farther than the own by the band: as soon as one bone is nearer than the own by the whole band, the point
+  // is not theirs, whatever the rest would say. So most points of a large part are settled by a few bones.
   let allIn = true;
   let allOut = true;
+  // The bone that settled the last point is asked first: the next point of a mesh lies close by.
+  const settled = { at: 0 };
   for (let i = 0, k = 0; i < points.length; i += 3, k++) {
     const px = points[i]!;
     const py = points[i + 1]!;
     const pz = points[i + 2]!;
-    let own = Infinity;
-    let other = Infinity;
-    for (const bone of bones) {
-      const abx = bone.b[0] - bone.a[0];
-      const aby = bone.b[1] - bone.a[1];
-      const abz = bone.b[2] - bone.a[2];
-      const length2 = abx * abx + aby * aby + abz * abz || 1;
-      const t = Math.min(1, Math.max(0, ((px - bone.a[0]) * abx + (py - bone.a[1]) * aby + (pz - bone.a[2]) * abz) / length2));
-      const dx = px - (bone.a[0] + abx * t);
-      const dy = py - (bone.a[1] + aby * t);
-      const dz = pz - (bone.a[2] + abz * t);
-      let d = dx * dx + dy * dy + dz * dz;
-      if (d > bone.reach * bone.reach) {
-        const metres = Math.sqrt(d);
-        const counted = metres + beyond * (metres - bone.reach);
-        d = counted * counted;
-      }
-      if (bone.chain === chain) {
-        if (d < own) own = d;
-      } else if (d < other) other = d;
-    }
-    const t = Math.min(1, Math.max(0, 0.5 + (Math.sqrt(other) - Math.sqrt(own)) / (2 * band)));
+    const mine = Math.sqrt(nearestOf(px, py, pz, own, beyond, -1));
+    const clear = mine - band;
+    const theirs = Math.sqrt(nearestOf(px, py, pz, others, beyond, clear > 0 ? clear * clear : -1, settled));
+    const t = Math.min(1, Math.max(0, 0.5 + (theirs - mine) / (2 * band)));
     const share = t * t * (3 - 2 * t);
     out[k] = share;
     if (share < 1) allIn = false;
     if (share > 0) allOut = false;
   }
   return allIn ? 1 : allOut ? 0 : out;
+}
+
+/**
+ * The square of the distance, as it counts, from a point to the nearest of
+ * some bones. Stops at the first bone that is not farther than `enough`,
+ * also squared: the caller needs no more than that. With `settled`, the bone
+ * of that number is asked first, and the number of the bone that ended the
+ * search is left there.
+ */
+function nearestOf(px: number, py: number, pz: number, bones: readonly BoneLine[], beyond: number, enough: number, settled?: { at: number }): number {
+  let nearest = Infinity;
+  const count = bones.length;
+  const first = settled && enough > 0 && settled.at < count ? settled.at : -1;
+  for (let n = first >= 0 ? -1 : 0; n < count; n++) {
+    if (n === first) continue;
+    const bone = bones[n < 0 ? first : n]!;
+    const abx = bone.b[0] - bone.a[0];
+    const aby = bone.b[1] - bone.a[1];
+    const abz = bone.b[2] - bone.a[2];
+    const length2 = abx * abx + aby * aby + abz * abz || 1;
+    const t = Math.min(1, Math.max(0, ((px - bone.a[0]) * abx + (py - bone.a[1]) * aby + (pz - bone.a[2]) * abz) / length2));
+    const dx = px - (bone.a[0] + abx * t);
+    const dy = py - (bone.a[1] + aby * t);
+    const dz = pz - (bone.a[2] + abz * t);
+    let d = dx * dx + dy * dy + dz * dz;
+    if (d > bone.reach * bone.reach) {
+      const metres = Math.sqrt(d);
+      const counted = metres + beyond * (metres - bone.reach);
+      d = counted * counted;
+    }
+    if (d < nearest) {
+      nearest = d;
+      if (d <= enough) {
+        if (settled) settled.at = n < 0 ? first : n;
+        break;
+      }
+    }
+  }
+  return nearest;
 }
 
 /**
@@ -211,19 +382,221 @@ export function sharesOf(joint: Joint, rest: Float32Array, rigid: boolean, carri
   return any ? shares : 0;
 }
 
+/**
+ * A muscle that runs from the trunk into a limb, as the bending needs it:
+ * how far each point is along the muscle's run, and the two ends of the run.
+ */
+export interface Span {
+  /** For each point: 0 where the muscle still lies on the trunk, 1 at its far end, rising evenly in between. */
+  run: Float32Array;
+  /** The middle of the muscle where it leaves the trunk, at rest. */
+  from: Vec3;
+  /** The middle of its far end, at rest. */
+  to: Vec3;
+  /** The number of the point that lies farthest along the run. */
+  far: number;
+}
+
+/**
+ * The run of a part that lies in a limb only in part. `member` says for each
+ * point whether the limb's bones are nearest (1) or others (0). The run is
+ * measured along the line from the middle of the trunk's points to the
+ * middle of the limb's, from the place where the two meet to the far end.
+ * Null if the part does not reach from the one into the other.
+ */
+export function spanOf(rest: Float32Array, member: Shares): Span | null {
+  if (typeof member === 'number') return null;
+  const n = member.length;
+  const trunk = [0, 0, 0, 0];
+  const limb = [0, 0, 0, 0];
+  for (let k = 0; k < n; k++) {
+    const sum = member[k]! >= 0.5 ? limb : trunk;
+    sum[0]! += rest[k * 3]!;
+    sum[1]! += rest[k * 3 + 1]!;
+    sum[2]! += rest[k * 3 + 2]!;
+    sum[3]! += 1;
+  }
+  if (trunk[3]! < 3 || limb[3]! < 3) return null;
+  const direction: Vec3 = [limb[0]! / limb[3]! - trunk[0]! / trunk[3]!, limb[1]! / limb[3]! - trunk[1]! / trunk[3]!, limb[2]! / limb[3]! - trunk[2]! / trunk[3]!];
+  const length = Math.hypot(direction[0], direction[1], direction[2]);
+  if (length < 1e-6) return null;
+  for (let k = 0; k < 3; k++) direction[k]! /= length;
+  // Along the line: where the trunk's points end, where the limb's begin, and the far end.
+  const along = new Float32Array(n);
+  let far = -Infinity;
+  let farPoint = 0;
+  let meetSum = 0;
+  let meetCount = 0;
+  let trunkMost = -Infinity;
+  let limbLeast = Infinity;
+  for (let k = 0; k < n; k++) {
+    const r = rest[k * 3]! * direction[0] + rest[k * 3 + 1]! * direction[1] + rest[k * 3 + 2]! * direction[2];
+    along[k] = r;
+    if (r > far) {
+      far = r;
+      farPoint = k;
+    }
+    const m = member[k]!;
+    if (m > 0.05 && m < 0.95) {
+      meetSum += r;
+      meetCount++;
+    }
+    if (m < 0.5) trunkMost = Math.max(trunkMost, r);
+    else limbLeast = Math.min(limbLeast, r);
+  }
+  const start = meetCount > 0 ? meetSum / meetCount : (Math.min(trunkMost, far) + limbLeast) / 2;
+  if (far - start < 0.01) return null;
+  const run = new Float32Array(n);
+  const from = [0, 0, 0, 0];
+  const to = [0, 0, 0, 0];
+  const slice = Math.min(0.015, (far - start) / 4);
+  for (let k = 0; k < n; k++) {
+    const r = along[k]!;
+    run[k] = Math.min(1, Math.max(0, (r - start) / (far - start)));
+    const end = Math.abs(r - start) <= slice ? from : r >= far - slice ? to : null;
+    if (!end) continue;
+    end[0]! += rest[k * 3]!;
+    end[1]! += rest[k * 3 + 1]!;
+    end[2]! += rest[k * 3 + 2]!;
+    end[3]! += 1;
+  }
+  if (from[3] === 0 || to[3] === 0) return null;
+  return { run, from: [from[0]! / from[3]!, from[1]! / from[3]!, from[2]! / from[3]!], to: [to[0]! / to[3]!, to[1]! / to[3]!, to[2]! / to[3]!], far: farPoint };
+}
+
+/**
+ * How far up the column a height lies: the number of pins under it. At a
+ * pin the number rises by one in a smooth step across the pin's zone, or
+ * across `least` metres above and below it if that is more: soft parts bend
+ * over a longer stretch than the bones do.
+ */
+export function levelAt(pins: readonly ColumnPin[], y: number, least = 0): number {
+  let level = 0;
+  for (const pin of pins) {
+    const zone = Math.max(pin.zone, least);
+    const t = (y - pin.point[1] + zone) / (2 * zone);
+    if (t <= 0) continue;
+    level += t >= 1 ? 1 : t * t * (3 - 2 * t);
+  }
+  return level;
+}
+
+/** The column as it is bent: where a point of each level goes. */
+export interface ColumnStep {
+  /** Twelve numbers for each stop: three rows of a turn and a shift. There are `steps` stops for each pin and one for the rest position. */
+  table: Float64Array;
+  steps: number;
+}
+
+/**
+ * The bent column. `turns` has for each pin the turns made at it, in the
+ * order in which they are made, each an axis and an angle in radians. A
+ * pin carries everything above it, so the placement above pin k is the
+ * turns of the pins below it one after the other, the lowest last. Between
+ * two levels a pin is turned in `steps` equal parts, so that a point in the
+ * zone of a pin takes a part of its turn.
+ */
+export function columnTable(pins: readonly ColumnPin[], turns: readonly (readonly [Vec3, number])[][], steps = 6): ColumnStep {
+  const table = new Float64Array((pins.length * steps + 1) * 12);
+  table[0] = table[5] = table[10] = 1;
+  const below = new Float64Array(12);
+  below[0] = below[5] = below[10] = 1;
+  const own = new Float64Array(12);
+  const point = new Float32Array(3);
+  for (let k = 0; k < pins.length; k++) {
+    const origin = pins[k]!.point;
+    for (let step = 1; step <= steps; step++) {
+      // The pin's own turn, made to this part: the three unit directions turned, and the pin left where it is.
+      for (let column = 0; column < 3; column++) {
+        point.fill(0);
+        point[column] = 1;
+        for (const [axis, angle] of turns[k] ?? []) turnInPlace(point, 0, origin, axis, (angle * step) / steps, true);
+        for (let row = 0; row < 3; row++) own[row * 4 + column] = point[row]!;
+      }
+      for (let row = 0; row < 3; row++) own[row * 4 + 3] = origin[row]! - (own[row * 4]! * origin[0] + own[row * 4 + 1]! * origin[1] + own[row * 4 + 2]! * origin[2]);
+      // Then everything under it.
+      const at = (k * steps + step) * 12;
+      for (let row = 0; row < 3; row++) {
+        for (let column = 0; column < 4; column++) {
+          table[at + row * 4 + column] =
+            below[row * 4]! * own[column]! + below[row * 4 + 1]! * own[4 + column]! + below[row * 4 + 2]! * own[8 + column]! + (column === 3 ? below[row * 4 + 3]! : 0);
+        }
+      }
+    }
+    below.set(table.subarray((k + 1) * steps * 12, (k + 1) * steps * 12 + 12));
+  }
+  return { table, steps };
+}
+
+/**
+ * Carries points along the bent column, in place: each by the placement of
+ * its level, between two stops by a part of each. Directions (normals) are
+ * turned and not shifted.
+ */
+export function alongColumn(points: Float32Array, normals: Float32Array | undefined, column: ColumnStep, levels: Shares): void {
+  if (levels === 0) return;
+  const { table, steps } = column;
+  const stops = table.length / 12 - 1;
+  const m = new Float64Array(12);
+  let held = NaN;
+  for (let i = 0, k = 0; i < points.length; i += 3, k++) {
+    const level = typeof levels === 'number' ? levels : levels[k]!;
+    if (level === 0) continue;
+    if (level !== held) {
+      held = level;
+      const f = Math.min(stops, Math.max(0, level * steps));
+      const stop = Math.min(stops - 1, Math.floor(f));
+      const t = f - stop;
+      const a = stop * 12;
+      for (let n = 0; n < 12; n++) m[n] = table[a + n]! + (table[a + 12 + n]! - table[a + n]!) * t;
+    }
+    const x = points[i]!;
+    const y = points[i + 1]!;
+    const z = points[i + 2]!;
+    points[i] = m[0]! * x + m[1]! * y + m[2]! * z + m[3]!;
+    points[i + 1] = m[4]! * x + m[5]! * y + m[6]! * z + m[7]!;
+    points[i + 2] = m[8]! * x + m[9]! * y + m[10]! * z + m[11]!;
+    if (!normals) continue;
+    const nx = normals[i]!;
+    const ny = normals[i + 1]!;
+    const nz = normals[i + 2]!;
+    normals[i] = m[0]! * nx + m[1]! * ny + m[2]! * nz;
+    normals[i + 1] = m[4]! * nx + m[5]! * ny + m[6]! * nz;
+    normals[i + 2] = m[8]! * nx + m[9]! * ny + m[10]! * nz;
+  }
+}
+
 /** One joint's turn, as the bending needs it. */
 export interface Turn {
   joint: Joint;
   axis: Vec3;
   angle: number;
   shares: Shares;
+  /**
+   * Set where the part is a muscle between the trunk and what hangs on this
+   * joint: it is then drawn as a band from where it leaves the trunk to its
+   * far end, and `shares` is not used.
+   */
+  span?: Span;
+  /**
+   * The bands of the same part at joints nearer the trunk: this turn moves
+   * their far ends, each by the share that the part's point there takes.
+   */
+  carriesEnds?: { span: Span; share: number }[];
+  /**
+   * Set where the joint's far end carries what hangs on it without turning
+   * it: the place of that end at rest, and for each point how much of it is
+   * carried so (1) and how much turns with the joint's own bone (0).
+   */
+  carried?: { end: Vec3; shares: Shares };
 }
 
 /**
  * Bends a part: writes the turned points into `out`, and the turned normals
  * into `outNormals` if given. `turns` must be sorted from the far end of the
  * limb towards the trunk, so that a joint nearer the trunk carries what the
- * farther ones have already turned.
+ * farther ones have already turned. The spine comes last and carries all of
+ * it: `column` is the bent column, `levels` the level of each point on it.
  */
 export function bend(
   rest: Float32Array,
@@ -231,11 +604,85 @@ export function bend(
   turns: readonly Turn[],
   restNormals?: Float32Array,
   outNormals?: Float32Array,
+  column?: ColumnStep,
+  levels: Shares = 0,
 ): void {
+  bendLimbs(rest, out, turns, restNormals, outNormals);
+  if (column) alongColumn(out, restNormals && outNormals ? outNormals : undefined, column, levels);
+}
+
+function bendLimbs(rest: Float32Array, out: Float32Array, turns: readonly Turn[], restNormals?: Float32Array, outNormals?: Float32Array): void {
   out.set(rest);
   if (restNormals && outNormals) outNormals.set(restNormals);
-  for (const { joint, axis, angle, shares } of turns) {
-    if (angle === 0 || shares === 0) continue;
+  // Where the far end of each band is now: the turns move it.
+  const ends = new Map<Span, Float32Array>();
+  const endOf = (span: Span) => {
+    let end = ends.get(span);
+    if (!end) ends.set(span, (end = new Float32Array(span.to)));
+    return end;
+  };
+  const offset = new Float32Array(3);
+  const lifted = new Float32Array(3);
+  for (const { joint, axis, angle, shares, span, carriesEnds, carried } of turns) {
+    if (angle === 0) continue;
+    const origin = joint.pivot ?? joint.point;
+    const carriedAt = (k: number) => (!carried ? 0 : typeof carried.shares === 'number' ? carried.shares : carried.shares[k]!);
+    // Turns a point around the joint by an angle. With `along`, that share of it goes the way of the joint's far end instead and is not turned.
+    const move = (points: Float32Array, i: number, by: number, along: number) => {
+      if (!carried || along === 0) {
+        turnInPlace(points, i, origin, axis, by);
+        return;
+      }
+      lifted.set(carried.end);
+      turnInPlace(lifted, 0, origin, axis, by);
+      const x = points[i]!;
+      const y = points[i + 1]!;
+      const z = points[i + 2]!;
+      if (along < 1) turnInPlace(points, i, origin, axis, by);
+      points[i] = x + (1 - along) * (points[i]! - x) + along * (lifted[0]! - carried.end[0]);
+      points[i + 1] = y + (1 - along) * (points[i + 1]! - y) + along * (lifted[1]! - carried.end[1]);
+      points[i + 2] = z + (1 - along) * (points[i + 2]! - z) + along * (lifted[2]! - carried.end[2]);
+    };
+    if (span) {
+      // A band between two ends: each point keeps its place along the line from the one end to the other, and its place beside the line turns by its share of the angle.
+      const end = endOf(span);
+      const ex = end[0]!;
+      const ey = end[1]!;
+      const ez = end[2]!;
+      move(end, 0, angle, carriedAt(span.far));
+      const [fx, fy, fz] = span.from;
+      const banded = (points: Float32Array, i: number, f: number, along = 0) => {
+        offset[0] = points[i]! - (fx + f * (ex - fx));
+        offset[1] = points[i + 1]! - (fy + f * (ey - fy));
+        offset[2] = points[i + 2]! - (fz + f * (ez - fz));
+        turnInPlace(offset, 0, origin, axis, angle * f * (1 - along), true);
+        points[i] = fx + f * (end[0]! - fx) + offset[0]!;
+        points[i + 1] = fy + f * (end[1]! - fy) + offset[1]!;
+        points[i + 2] = fz + f * (end[2]! - fz) + offset[2]!;
+      };
+      // The far ends of the part's other bands go as the points beside them go.
+      for (const other of carriesEnds ?? []) if (other.share !== 0) banded(endOf(other.span), 0, other.share);
+      for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
+        const f = span.run[k]!;
+        if (f === 0) continue;
+        const along = carriedAt(k);
+        banded(out, i, f, along);
+        if (restNormals && outNormals) turnInPlace(outNormals, i, origin, axis, angle * f * (1 - along), true);
+      }
+      continue;
+    }
+    for (const other of carriesEnds ?? []) if (other.share !== 0) move(endOf(other.span), 0, angle * other.share, carriedAt(other.span.far));
+    if (shares === 0) continue;
+    if (carried) {
+      for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
+        const share = typeof shares === 'number' ? shares : shares[k]!;
+        if (share === 0) continue;
+        const along = carriedAt(k);
+        move(out, i, angle * share, along);
+        if (restNormals && outNormals && along < 1) turnInPlace(outNormals, i, origin, axis, angle * share * (1 - along), true);
+      }
+      continue;
+    }
     for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
       const share = typeof shares === 'number' ? shares : shares[k]!;
       if (share === 0) continue;

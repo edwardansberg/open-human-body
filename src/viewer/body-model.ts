@@ -30,21 +30,23 @@ export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'carti
 /**
  * How the Move mode shows the role of a part. None is told from another
  * by red against green: light yellow, dark blue, white, dark grey, light
- * purple. Muscles differ among themselves in brightness as well as in hue,
- * and so do ligaments; a muscle that gives way and a slack ligament are
- * equally dark and differ in hue alone.
+ * purple. No two have the same brightness: the eight colours stand ten
+ * steps of lightness apart (CIE L* 100, 90, 80, 70, 60, 50, 40, 30 in the
+ * order tight, tightens, works, differs, helps, slackens, gives way, slack),
+ * so each is told from the others without its hue. The light in the view
+ * and the glow change what reaches the eye; the order stays.
  * A helper is a duller, darker yellow than a muscle that works, and does
  * not glow.
  */
 export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
-  works: { color: '#ffc21a', glow: 0.45 },
-  helps: { color: '#a8873a', glow: 0 },
-  'gives way': { color: '#2440a8', glow: 0 },
+  works: { color: '#f9bd19', glow: 0.45 },
+  helps: { color: '#ae8c3c', glow: 0 },
+  'gives way': { color: '#2f52d2', glow: 0 },
   tight: { color: '#ffffff', glow: 0.7 },
-  tightens: { color: '#d3d7de', glow: 0.15 },
-  slack: { color: '#4a4a55', glow: 0 },
-  slackens: { color: '#74747f', glow: 0 },
-  differs: { color: '#b58fd9', glow: 0.15 },
+  tightens: { color: '#dee3ea', glow: 0.15 },
+  slack: { color: '#464650', glow: 0 },
+  slackens: { color: '#767681', glow: 0 },
+  differs: { color: '#c39aea', glow: 0.15 },
 };
 const DIM_OPACITY = 0.1;
 

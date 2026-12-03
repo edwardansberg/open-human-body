@@ -1,0 +1,602 @@
+{
+  "joint": "neck",
+  "label": "Neck and head",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Articulations of the Vertebral Column, of the Atlas with the Axis and of the Column with the Cranium, Movements, pp. 291-292, 295, 296, and the actions of the muscles in Myology, pp. 391, 396, 397, 402",
+    "ranges": "the ranges that the United States Department of Veterans Affairs counts as normal for the cervical spine, 38 CFR 4.71a (edition of 2023), read as text; its Plate V is a drawing and was not read"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the head and neck forwards",
+        "term": "flexion of the cervical spine and of the head",
+        "limit": 45,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): normal forward flexion of the cervical spine is zero to 45 degrees",
+        "roles": [
+          {
+            "name": "sternocleidomastoid",
+            "parts": [
+              "sternocleidomastoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the strong muscle from the breastbone and the collarbone up to the bone behind the ear, both sides together",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major; p. 391: acting together from their sternoclavicular attachments the muscles will flex the cervical part of the vertebral column"
+          },
+          {
+            "name": "longus capitis",
+            "parts": [
+              "longus capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "on the front of the cervical vertebrae, up to the base of the skull, behind the throat",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major"
+          },
+          {
+            "name": "scalene muscles",
+            "parts": [
+              "scalenus anterior",
+              "scalenus medius",
+              "scalenus posterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "three muscles from the sides of the cervical vertebrae down to the first two ribs, both sides together",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major; p. 396: if the muscles of both sides act, the vertebral column is slightly flexed"
+          },
+          {
+            "name": "rectus capitis anterior",
+            "parts": [
+              "rectus capitis anterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a short muscle from the atlas to the base of the skull: it nods the head",
+            "source": "Gray 1918, p. 296: flexion is produced mainly by the action of the Longi capitis and Recti capitis anteriores; extension by the Recti capitis posteriores major and minor, the Obliquus superior, the Semispinalis capitis, Splenius capitis, Sternocleidomastoideus, and upper fibers of the Trapezius"
+          },
+          {
+            "name": "ligaments behind the bodies of the vertebrae",
+            "parts": [
+              "posterior longitudinal ligament",
+              "ligamenta flava",
+              "interspinous ligaments",
+              "supraspinous ligament"
+            ],
+            "role": "tight",
+            "does": "the bands along the back of the vertebral bodies, between the arches and between and over the spines: bending forwards draws them out",
+            "source": "Gray 1918, p. 291: in flexion the anterior longitudinal ligament is relaxed, while the posterior longitudinal ligament, the ligamenta flava, and the inter- and supraspinal ligaments are stretched"
+          },
+          {
+            "name": "anterior longitudinal ligament",
+            "parts": [
+              "anterior longitudinal ligament"
+            ],
+            "role": "slack",
+            "does": "the broad band down the front of the vertebral bodies",
+            "source": "Gray 1918, p. 291: in flexion the anterior longitudinal ligament is relaxed, while the posterior longitudinal ligament, the ligamenta flava, and the inter- and supraspinal ligaments are stretched"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the trunk are marked when the trunk is moved.",
+          "Gray: bending forwards stops just beyond the point where the neck is straight, the bodies of the vertebrae meeting in front (p. 291).",
+          "Gray names the Longus colli with the Longus capitis (pp. 292, 396). This model has that muscle on the left side only, and it is not marked."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Bend the head and neck backwards",
+        "term": "extension of the cervical spine and of the head",
+        "limit": 45,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): extension is zero to 45 degrees",
+        "roles": [
+          {
+            "name": "semispinalis capitis",
+            "parts": [
+              "semispinalis capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the thick muscle at the back of the neck, from the upper vertebrae of the chest to the back of the skull",
+            "source": "Gray 1918, p. 296: flexion is produced mainly by the action of the Longi capitis and Recti capitis anteriores; extension by the Recti capitis posteriores major and minor, the Obliquus superior, the Semispinalis capitis, Splenius capitis, Sternocleidomastoideus, and upper fibers of the Trapezius"
+          },
+          {
+            "name": "short muscles under the back of the skull",
+            "parts": [
+              "rectus capitis posterior major",
+              "rectus capitis posterior minor",
+              "obliquus capitis superior"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "from the atlas and the axis to the back of the skull",
+            "source": "Gray 1918, p. 296: flexion is produced mainly by the action of the Longi capitis and Recti capitis anteriores; extension by the Recti capitis posteriores major and minor, the Obliquus superior, the Semispinalis capitis, Splenius capitis, Sternocleidomastoideus, and upper fibers of the Trapezius"
+          },
+          {
+            "name": "trapezius, upper fibres",
+            "parts": [
+              "descending part of trapezius"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the part of the trapezius that comes down from the back of the skull to the shoulder",
+            "source": "Gray 1918, p. 296: flexion is produced mainly by the action of the Longi capitis and Recti capitis anteriores; extension by the Recti capitis posteriores major and minor, the Obliquus superior, the Semispinalis capitis, Splenius capitis, Sternocleidomastoideus, and upper fibers of the Trapezius"
+          },
+          {
+            "name": "splenius",
+            "parts": [
+              "splenius capitis",
+              "splenius cervicis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a flat muscle that winds from the spines of the lower neck and upper chest up and outwards to the skull and the upper vertebrae",
+            "source": "Gray 1918, p. 292: extension is produced by the intrinsic muscles of the back, assisted in the neck by the Splenius, Semispinales dorsi and cervicis, and the Multifidus; p. 397: the Splenii of the two sides, acting together, draw the head directly backward"
+          },
+          {
+            "name": "semispinalis cervicis and multifidus of the neck",
+            "parts": [
+              "semispinalis cervicis",
+              "multifidus colli muscle"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the deep slanting bundles close to the cervical vertebrae",
+            "source": "Gray 1918, p. 292: extension is produced by the intrinsic muscles of the back, assisted in the neck by the Splenius, Semispinales dorsi and cervicis, and the Multifidus"
+          },
+          {
+            "name": "longissimus and iliocostalis of the neck",
+            "parts": [
+              "longissimus capitis",
+              "longissimus cervicis",
+              "iliocostalis cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the upward ends of the long muscles of the back, to the neck and the skull",
+            "source": "Gray 1918, p. 292: extension is produced by the intrinsic muscles of the back, assisted in the neck by the Splenius, Semispinales dorsi and cervicis, and the Multifidus; p. 402: when both Longissimi cervicis act from below, they bend the neck backward; when both Longissimi capitis act from below, they bend the head backward"
+          },
+          {
+            "name": "anterior longitudinal ligament",
+            "parts": [
+              "anterior longitudinal ligament"
+            ],
+            "role": "tight",
+            "does": "the broad band down the front of the vertebral bodies: it stops the bending backwards",
+            "source": "Gray 1918, p. 291: in extension an exactly opposite disposition of the parts takes place; this movement is limited by the anterior longitudinal ligament, and by the approximation of the spinous processes"
+          },
+          {
+            "name": "ligaments behind the bodies of the vertebrae",
+            "parts": [
+              "posterior longitudinal ligament",
+              "ligamenta flava",
+              "interspinous ligaments",
+              "supraspinous ligament"
+            ],
+            "role": "slack",
+            "does": "the bands along the back of the vertebral bodies, between the arches and between and over the spines",
+            "source": "Gray 1918, p. 291: in extension an exactly opposite disposition of the parts takes place; this movement is limited by the anterior longitudinal ligament, and by the approximation of the spinous processes"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the trunk are marked when the trunk is moved.",
+          "Gray also names the Sternocleidomastoideus among the muscles that draw the head back on the atlas (p. 296). It is marked in bending forwards, where he names it for the neck (p. 292), and not here."
+        ]
+      }
+    },
+    {
+      "axis": "lateral flexion",
+      "forth": {
+        "id": "left lateral flexion",
+        "name": "Bend the head and neck to the left",
+        "term": "lateral flexion of the cervical spine to the left",
+        "limit": 45,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral flexion are zero to 45 degrees",
+        "roles": [
+          {
+            "name": "left scalene muscles",
+            "parts": [
+              "scalenus anterior",
+              "scalenus medius",
+              "scalenus posterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "from the left sides of the cervical vertebrae down to the first two ribs",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 396: acting from below, they bend the vertebral column to one or other side"
+          },
+          {
+            "name": "left sternocleidomastoid",
+            "parts": [
+              "sternocleidomastoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "from the breastbone and the collarbone up to the bone behind the left ear",
+            "source": "Gray 1918, p. 391: when only one Sternocleidomastoideus acts, it draws the head toward the shoulder of the same side"
+          },
+          {
+            "name": "left splenius",
+            "parts": [
+              "splenius capitis",
+              "splenius cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "winds from the spines of the lower neck and upper chest up and outwards on the left",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 397: acting separately, they draw the head to one side"
+          },
+          {
+            "name": "left rectus capitis lateralis",
+            "parts": [
+              "rectus capitis lateralis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "a short muscle from the side of the atlas to the skull",
+            "source": "Gray 1918, p. 296: the Recti laterales are concerned in the lateral movement, assisted by the Trapezius, Splenius capitis, Semispinalis capitis, and the Sternocleidomastoideus of the same side; p. 396: the Rectus lateralis, acting on one side, bends the head laterally"
+          },
+          {
+            "name": "left trapezius, upper fibres, and left semispinalis capitis",
+            "parts": [
+              "descending part of trapezius",
+              "semispinalis capitis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "left",
+            "does": "the muscles at the back of the neck on the left",
+            "source": "Gray 1918, p. 296: the Recti laterales are concerned in the lateral movement, assisted by the Trapezius, Splenius capitis, Semispinalis capitis, and the Sternocleidomastoideus of the same side"
+          },
+          {
+            "name": "left iliocostalis cervicis",
+            "parts": [
+              "iliocostalis cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the upward end of the outer long muscle of the back, from the upper ribs to the cervical vertebrae",
+            "source": "Gray 1918, p. 402: taking their fixed points from the ribs, both muscles help to extend the neck; while one muscle bends the neck to its own side"
+          },
+          {
+            "name": "left levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "left",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it draws the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the trunk are marked when the trunk is moved.",
+          "Gray: in the neck, bending sideways and turning always go together (p. 291). Here each is made alone."
+        ]
+      },
+      "back": {
+        "id": "right lateral flexion",
+        "name": "Bend the head and neck to the right",
+        "term": "lateral flexion of the cervical spine to the right",
+        "limit": 45,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral flexion are zero to 45 degrees",
+        "roles": [
+          {
+            "name": "right scalene muscles",
+            "parts": [
+              "scalenus anterior",
+              "scalenus medius",
+              "scalenus posterior"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "from the right sides of the cervical vertebrae down to the first two ribs",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 396: acting from below, they bend the vertebral column to one or other side"
+          },
+          {
+            "name": "right sternocleidomastoid",
+            "parts": [
+              "sternocleidomastoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "from the breastbone and the collarbone up to the bone behind the right ear",
+            "source": "Gray 1918, p. 391: when only one Sternocleidomastoideus acts, it draws the head toward the shoulder of the same side"
+          },
+          {
+            "name": "right splenius",
+            "parts": [
+              "splenius capitis",
+              "splenius cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "winds from the spines of the lower neck and upper chest up and outwards on the right",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 397: acting separately, they draw the head to one side"
+          },
+          {
+            "name": "right rectus capitis lateralis",
+            "parts": [
+              "rectus capitis lateralis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "a short muscle from the side of the atlas to the skull",
+            "source": "Gray 1918, p. 296: the Recti laterales are concerned in the lateral movement, assisted by the Trapezius, Splenius capitis, Semispinalis capitis, and the Sternocleidomastoideus of the same side; p. 396: the Rectus lateralis, acting on one side, bends the head laterally"
+          },
+          {
+            "name": "right trapezius, upper fibres, and right semispinalis capitis",
+            "parts": [
+              "descending part of trapezius",
+              "semispinalis capitis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "right",
+            "does": "the muscles at the back of the neck on the right",
+            "source": "Gray 1918, p. 296: the Recti laterales are concerned in the lateral movement, assisted by the Trapezius, Splenius capitis, Semispinalis capitis, and the Sternocleidomastoideus of the same side"
+          },
+          {
+            "name": "right iliocostalis cervicis",
+            "parts": [
+              "iliocostalis cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the upward end of the outer long muscle of the back, from the upper ribs to the cervical vertebrae",
+            "source": "Gray 1918, p. 402: taking their fixed points from the ribs, both muscles help to extend the neck; while one muscle bends the neck to its own side"
+          },
+          {
+            "name": "right levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "right",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it draws the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the trunk are marked when the trunk is moved.",
+          "Gray: in the neck, bending sideways and turning always go together (p. 291). Here each is made alone."
+        ]
+      }
+    },
+    {
+      "axis": "rotation",
+      "forth": {
+        "id": "left rotation",
+        "name": "Turn the head to the left",
+        "term": "rotation of the head and the cervical spine to the left",
+        "limit": 80,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral rotation are zero to 80 degrees",
+        "roles": [
+          {
+            "name": "right sternocleidomastoid",
+            "parts": [
+              "sternocleidomastoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "from the breastbone and the collarbone up to the bone behind the right ear: it carries the face to the other side",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 391: it rotates the head so as to carry the face toward the opposite side"
+          },
+          {
+            "name": "right semispinalis capitis",
+            "parts": [
+              "semispinalis capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the thick muscle at the back of the neck on the right",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side",
+            "today": {
+              "differs": true,
+              "says": "A textbook of today says that the semispinalis capitis turns the head to its own side: here the left one would work. Gray has it work with the sternocleidomastoid of its own side, which carries the face to the other side.",
+              "source": "OpenStax, Anatomy and Physiology 2e, Table 11.5, Muscles That Move the Head: individually, laterally flexes and rotates head to same side"
+            }
+          },
+          {
+            "name": "left splenius",
+            "parts": [
+              "splenius capitis",
+              "splenius cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "winds from the spines of the lower neck and upper chest up and outwards on the left: it turns the face to its own side",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 397: acting separately, they draw the head to one side, and slightly rotate it, turning the face to the same side"
+          },
+          {
+            "name": "left longus capitis",
+            "parts": [
+              "longus capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "on the front of the cervical vertebrae, up to the base of the skull",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side"
+          },
+          {
+            "name": "left longissimus capitis",
+            "parts": [
+              "longissimus capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the upward end of the long muscle of the back, to the bone behind the ear",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 402: if only one muscle acts, the face is turned to the side on which the muscle is acting"
+          },
+          {
+            "name": "short muscles under the back of the skull, left side",
+            "parts": [
+              "rectus capitis posterior major",
+              "obliquus capitis inferior",
+              "obliquus capitis superior"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "from the axis and the atlas to the skull and to each other: they turn the atlas with the skull on the axis",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 402: the Rectus capitis posterior major, owing to its obliquity, rotates the skull, with the atlas, around the odontoid process, turning the face to the same side"
+          },
+          {
+            "name": "right multifidus of the neck",
+            "parts": [
+              "multifidus colli muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the deep slanting bundles close to the right side of the cervical vertebrae",
+            "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 402: the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts"
+          },
+          {
+            "name": "left levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "left",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it turns the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
+          }
+        ],
+        "notMarked": [
+          "Gray: in the neck, bending sideways and turning always go together (p. 291). Here each is made alone.",
+          "Gray: the alar ligaments limit the turn of the atlas on the axis (p. 295); the model has no part for them. He names the Scaleni for turning as well and does not say to which side (p. 292): they are not marked."
+        ]
+      },
+      "back": {
+        "id": "right rotation",
+        "name": "Turn the head to the right",
+        "term": "rotation of the head and the cervical spine to the right",
+        "limit": 80,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral rotation are zero to 80 degrees",
+        "roles": [
+          {
+            "name": "left sternocleidomastoid",
+            "parts": [
+              "sternocleidomastoid"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "from the breastbone and the collarbone up to the bone behind the left ear: it carries the face to the other side",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 391: it rotates the head so as to carry the face toward the opposite side"
+          },
+          {
+            "name": "left semispinalis capitis",
+            "parts": [
+              "semispinalis capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the thick muscle at the back of the neck on the left",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side",
+            "today": {
+              "differs": true,
+              "says": "A textbook of today says that the semispinalis capitis turns the head to its own side: here the right one would work. Gray has it work with the sternocleidomastoid of its own side, which carries the face to the other side.",
+              "source": "OpenStax, Anatomy and Physiology 2e, Table 11.5, Muscles That Move the Head: individually, laterally flexes and rotates head to same side"
+            }
+          },
+          {
+            "name": "right splenius",
+            "parts": [
+              "splenius capitis",
+              "splenius cervicis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "winds from the spines of the lower neck and upper chest up and outwards on the right: it turns the face to its own side",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 397: acting separately, they draw the head to one side, and slightly rotate it, turning the face to the same side"
+          },
+          {
+            "name": "right longus capitis",
+            "parts": [
+              "longus capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "on the front of the cervical vertebrae, up to the base of the skull",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side"
+          },
+          {
+            "name": "right longissimus capitis",
+            "parts": [
+              "longissimus capitis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the upward end of the long muscle of the back, to the bone behind the ear",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 402: if only one muscle acts, the face is turned to the side on which the muscle is acting"
+          },
+          {
+            "name": "short muscles under the back of the skull, right side",
+            "parts": [
+              "rectus capitis posterior major",
+              "obliquus capitis inferior",
+              "obliquus capitis superior"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "from the axis and the atlas to the skull and to each other: they turn the atlas with the skull on the axis",
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side; p. 402: the Rectus capitis posterior major, owing to its obliquity, rotates the skull, with the atlas, around the odontoid process, turning the face to the same side"
+          },
+          {
+            "name": "left multifidus of the neck",
+            "parts": [
+              "multifidus colli muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the deep slanting bundles close to the left side of the cervical vertebrae",
+            "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 402: the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts"
+          },
+          {
+            "name": "right levator scapulae",
+            "parts": [
+              "levator scapulae"
+            ],
+            "role": "works",
+            "share": "assists",
+            "side": "right",
+            "does": "from the sides of the upper vertebrae of the neck down to the upper inner corner of the shoulder blade: with the shoulder held still it turns the neck to its own side",
+            "source": "Gray 1918, p. 435: if the shoulder be fixed, the muscle inclines the neck to the corresponding side and rotates it in the same direction"
+          }
+        ],
+        "notMarked": [
+          "Gray: in the neck, bending sideways and turning always go together (p. 291). Here each is made alone.",
+          "Gray: the alar ligaments limit the turn of the atlas on the axis (p. 295); the model has no part for them. He names the Scaleni for turning as well and does not say to which side (p. 292): they are not marked."
+        ]
+      }
+    }
+  ]
+}

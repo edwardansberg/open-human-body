@@ -1,0 +1,155 @@
+{
+  "joint": "big-toe",
+  "label": "Big toe",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Metatarsophalangeal Articulations and Articulations of the Digits, pp. 359-360; Myology, actions, pp. 482, 486 and 495-496",
+    "ranges": "set by eye: the reference gives no figure, and 38 CFR 4.71a has none for the toes"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the big toe",
+        "term": "flexion of the great toe",
+        "limit": 40,
+        "limitSource": "set by eye, counted from where the toe of this model lies; the reference gives no figure. The slider counts the joint at the ball of the foot; the end joint goes nine tenths of it",
+        "roles": [
+          {
+            "name": "flexor hallucis longus",
+            "parts": [
+              "flexor hallucis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long bender in the calf; its tendon runs under the sole to the last bone of the big toe",
+            "source": "Gray 1918, p. 486: the Flexor digitorum longus and Flexor hallucis longus are the direct flexors of the phalanges"
+          },
+          {
+            "name": "flexor hallucis brevis",
+            "parts": [
+              "medial head of flexor hallucis brevis",
+              "lateral head of flexor hallucis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a short muscle under the first long bone of the foot, in two halves",
+            "source": "Gray 1918, p. 496: the flexors are the Flexor digitorum brevis, the Quadratus plantae, the Flexor hallucis brevis, the Flexor digiti quinti brevis, and the Lumbricales"
+          },
+          {
+            "name": "abductor hallucis",
+            "parts": [
+              "abductor hallucis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "the muscle along the inner edge of the sole; it also bends the toe at the ball of the foot",
+            "source": "Gray 1918, p. 496: the Abductor hallucis abducts the great toe from the second, and also flexes its proximal phalanx"
+          },
+          {
+            "name": "adductor hallucis, oblique head",
+            "parts": [
+              "oblique head of adductor hallucis"
+            ],
+            "role": "works",
+            "share": "assists",
+            "does": "a thick muscle deep in the sole, slanting to the big toe",
+            "source": "Gray 1918, p. 496: the oblique head of the Adductor hallucis is chiefly concerned in adducting the great toe toward the second one, but also assists in flexing this toe"
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament that bending tightens."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Lift the big toe",
+        "term": "extension of the great toe at the ball of the foot",
+        "limit": 60,
+        "limitSource": "set by eye, counted from where the toe of this model lies; the reference gives no figure. The joint at the ball of the foot alone turns",
+        "roles": [
+          {
+            "name": "extensor hallucis longus",
+            "parts": [
+              "extensor hallucis longus"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a muscle on the front of the shin; its tendon runs over the back of the foot to the last bone of the big toe",
+            "source": "Gray 1918, p. 482: the Extensor digitorum longus and Extensor hallucis longus extend the phalanges of the toes"
+          },
+          {
+            "name": "extensor hallucis brevis",
+            "parts": [
+              "extensor hallucis brevis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the innermost slip of the short extensor on the back of the foot, which books of today call by a name of its own",
+            "source": "Gray 1918, p. 496: the Extensor digitorum brevis extends the first phalanx of the great toe and assists the long Extensor in extending the next three toes"
+          }
+        ],
+        "notMarked": [
+          "Gray: in the joints of the toes \"extension is limited by the plantar and collateral ligaments\" (p. 360). Lifting turns the joints at the ball of the foot alone in this drawing, so these ligaments are not marked."
+        ]
+      }
+    },
+    {
+      "axis": "abduction",
+      "forth": {
+        "id": "abduction",
+        "name": "Move the big toe away from the second",
+        "term": "abduction of the great toe",
+        "limit": 10,
+        "limitSource": "set by eye, counted from where the toe of this model lies; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "abductor hallucis",
+            "parts": [
+              "abductor hallucis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the muscle along the inner edge of the sole",
+            "source": "Gray 1918, p. 496: the Abductor hallucis abducts the great toe from the second, and also flexes its proximal phalanx"
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the sideways movements of the toes."
+        ]
+      },
+      "back": {
+        "id": "adduction",
+        "name": "Move the big toe towards the second",
+        "term": "adduction of the great toe",
+        "limit": 8,
+        "limitSource": "set by eye, to where the two toes of this model meet; neither the reference nor 38 CFR 4.71a gives a figure",
+        "roles": [
+          {
+            "name": "adductor hallucis, oblique head",
+            "parts": [
+              "oblique head of adductor hallucis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a thick muscle deep in the sole, slanting to the big toe",
+            "source": "Gray 1918, p. 496: the oblique head of the Adductor hallucis is chiefly concerned in adducting the great toe toward the second one, but also assists in flexing this toe"
+          },
+          {
+            "name": "adductor hallucis, transverse head",
+            "parts": [
+              "transverse head of adductor hallucis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "a band of muscle across the ball of the foot, ending at the big toe",
+            "source": "Gray 1918, p. 496: the adductors are the Interossei plantares and the Adductor hallucis; the transverse head approximates all the toes"
+          }
+        ],
+        "notMarked": [
+          "Gray names no ligament for the sideways movements of the toes."
+        ]
+      }
+    }
+  ]
+}
