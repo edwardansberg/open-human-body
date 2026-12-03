@@ -32,6 +32,15 @@
 //   is raised, the blade and the arm are lifted by its outer end and are
 //   not turned (`slides`).
 //
+// - The spine: one column of pins, one between every two vertebrae from the
+//   sacrum up to the skull. A pin stands in the middle of the disc between
+//   the two; the two highest have no disc and stand in the dens of the axis
+//   and between the upper facets of the atlas. The trunk's sliders turn the
+//   pins below the first thoracic vertebra, the neck's those above it, each
+//   pin by its share of the angle. The shares are set by eye after Gray's
+//   account of where the column moves freely. A vertebra goes whole with
+//   the pin it stands on; everything else follows by its height.
+//
 // What is not measured: how a real joint moves. A real knee's axis shifts
 // as it bends, a kneecap slides, a jaw glides forward as it opens, and a
 // shoulder blade glides on the ribs. Here every joint is a pin.
@@ -163,6 +172,61 @@ export const JOINT_SPECS = [
     measured: 'the line between the middles of the lowest 4 % of the tibia and of the fibula: between the two malleoli',
   },
 ];
+
+/**
+ * The spine. `vertebrae` from below upwards: each stands on the pin under
+ * it, and the skull on the last pin. A joint turns the pins from `first` on,
+ * as many as its lists are long; the numbers are each pin's weight in the
+ * movement and are scaled to add up to one. They are set by eye after Gray
+ * 1918, pp. 291-292: bending forwards is freest in the loins and greatest
+ * at their lowest part; bending sideways is freest in the neck and the
+ * loins; turning is free in the chest, slight in the neck and next to none
+ * in the loins; the head turns on the axis and nods on the atlas.
+ */
+export const SPINE = {
+  vertebrae: [
+    'sacrum',
+    ...['fifth', 'fourth', 'third', 'second', 'first'].map((n) => `${n} lumbar vertebra`),
+    ...['twelfth', 'eleventh', 'tenth', 'ninth', 'eighth', 'seventh', 'sixth', 'fifth', 'fourth', 'third', 'second', 'first'].map((n) => `${n} thoracic vertebra`),
+    ...['seventh', 'sixth', 'fifth', 'fourth', 'third'].map((n) => `${n} cervical vertebra`),
+    'axis',
+    'atlas',
+  ],
+  joints: [
+    {
+      id: 'trunk',
+      order: -3,
+      first: 0,
+      // The pin that a grabbed chest swings around on the screen: between the second and third lumbar vertebrae.
+      handle: 3,
+      // Five pins of the loins, the pin between loins and chest, eleven of the chest.
+      weights: {
+        flexion: [12, 12, 12, 12, 12, 8, ...Array(11).fill(3)],
+        'lateral flexion': [9, 9, 9, 9, 9, 7, ...Array(11).fill(4.4)],
+        rotation: [2, 2, 2, 2, 2, 4, ...Array(11).fill(7.8)],
+      },
+      measured:
+        'seventeen pins, from the disc under the fifth lumbar vertebra to the disc under the first thoracic, each in the middle of its disc; the axes run across the body, from front to back and upright; how much of a movement each pin takes is set by eye',
+    },
+    {
+      id: 'neck',
+      order: -2,
+      first: 17,
+      // Between the fourth and fifth cervical vertebrae.
+      handle: 20,
+      // The pin under the seventh cervical vertebra, five between the cervical vertebrae, the pin in the dens of the axis, the pin under the skull.
+      weights: {
+        flexion: [10, 12, 12, 12, 12, 12, 10, 20],
+        'lateral flexion': [14, 16, 16, 16, 16, 16, 0, 6],
+        rotation: [6, 8.4, 8.4, 8.4, 8.4, 8.4, 50, 2],
+      },
+      measured:
+        'eight pins: six in the middles of the discs from the one under the seventh cervical vertebra to the one under the axis, one in the dens of the axis, around which the atlas turns with the skull, and one between the upper facets of the atlas, on which the skull nods; how much of a movement each pin takes is set by eye',
+    },
+  ],
+  // Bone and cartilage that bend with the column by their height, a few degrees: they join one vertebra to another or to the breastbone.
+  bends: /rib$|^body of sternum$|^manubrium$|^xiphoid process$|costal cartilage|^intervertebral dis[ck]/,
+};
 
 /** A part with at least this share of its points in a limb is in it whole. */
 const WHOLE_SHARE = 0.97;
@@ -617,6 +681,98 @@ export function measureJoints(parts) {
     });
   }
 
+  // The spine: a pin between every two vertebrae, and the two joints that turn them.
+  const column = { pins: [], levels: {}, bends: parts.filter((p) => (p.group === 'bone' || p.group === 'cartilage') && SPINE.bends.test(p.name)).map((p) => p.id) };
+  {
+    const heights = (points) => {
+      let low = Infinity;
+      let high = -Infinity;
+      for (let i = 1; i < points.length; i += 3) {
+        if (points[i] < low) low = points[i];
+        if (points[i] > high) high = points[i];
+      }
+      return { low, high };
+    };
+    const above = (points, y) => {
+      const out = [];
+      for (let i = 0; i < points.length; i += 3) if (points[i + 1] > y) out.push(points[i], points[i + 1], points[i + 2]);
+      return out;
+    };
+    const discs = parts.filter((p) => /^intervertebral dis[ck]/.test(p.name)).map((p) => centroid(p.positions)).sort((a, b) => a[1] - b[1]);
+    if (discs.length !== SPINE.vertebrae.length - 2) throw new Error(`the spine needs ${SPINE.vertebrae.length - 2} discs between its vertebrae, and the model has ${discs.length}`);
+    const atlas = need('atlas');
+    const axis = need('axis');
+    // The dens: what of the axis stands inside the ring of the atlas.
+    const dens = centroid(above(axis, heights(atlas).low));
+    // The skull nods on the upper facets of the atlas: the highest quarter of the bone.
+    const facets = centroid(above(atlas, heights(atlas).high - (heights(atlas).high - heights(atlas).low) / 4));
+    const points = [...discs, dens, facets];
+    points.forEach((point, i) => {
+      const under = SPINE.vertebrae[i + 1] ?? 'skull';
+      const below = centroid(need(SPINE.vertebrae[i]))[1];
+      if (i < discs.length && !(below < point[1] && point[1] < centroid(need(under))[1])) throw new Error(`the disc under the ${under} does not lie between it and the ${SPINE.vertebrae[i]}`);
+      // A hard part bends across the stretch between a pin and the middle of the way to the next.
+      const gaps = [points[i - 1], points[i + 1]].filter(Boolean).map((other) => Math.abs(other[1] - point[1]) / 2);
+      column.pins.push({ point: round(point), zone: Number(Math.max(0.002, Math.min(...gaps)).toFixed(4)), under });
+    });
+    SPINE.vertebrae.forEach((name, level) => {
+      column.levels[byName.get(name).id] = level;
+    });
+    // The hip bones reach up beside the lowest pins and must stay: a bone goes whole, by the height of its middle.
+    for (const side of ['left', 'right']) {
+      if (centroid(need(`${side} hip bone`))[1] > column.pins[0].point[1] - column.pins[0].zone) throw new Error(`the middle of the ${side} hip bone lies in the stretch of the lowest pin of the spine: it would bend with the loins`);
+    }
+    // Forwards is where the breastbone lies, seen from the spine.
+    const forwards = Math.sign(centroid(need('body of sternum'))[2] - centroid(need('sixth thoracic vertebra'))[2]);
+    for (const spec of SPINE.joints) {
+      const count = spec.weights.flexion.length;
+      const point = column.pins[spec.handle].point;
+      const up = add(point, [0, 0.1, 0]);
+      const front = add(point, [0, 0, 0.1 * forwards]);
+      const shares = {};
+      for (const [axis, weights] of Object.entries(spec.weights)) {
+        if (weights.length !== count) throw new Error(`the ${spec.id} has ${count} pins, and its "${axis}" names ${weights.length}`);
+        const sum = weights.reduce((a, b) => a + b, 0);
+        shares[axis] = weights.map((w) => Number((w / sum).toFixed(4)));
+      }
+      joints.push({
+        id: spec.id,
+        name: spec.id,
+        side: 'both',
+        chain: 'spine',
+        order: spec.order,
+        point,
+        along: [0, 1, 0],
+        zone: 0,
+        axes: {
+          // Bending carries what lies above forwards; bending sideways and turning go to the left.
+          flexion: sensed([1, 0, 0], point, up, (p) => (p[2] - up[2]) * forwards > 0),
+          'lateral flexion': sensed([0, 0, 1], point, up, (p) => p[0] > up[0]),
+          rotation: sensed([0, 1, 0], point, front, (p) => p[0] > front[0]),
+        },
+        carries: [],
+        stays: [],
+        pins: { first: spec.first, shares },
+        measured: spec.measured,
+      });
+    }
+    const last = SPINE.joints.at(-1);
+    if (last.first + last.weights.flexion.length !== column.pins.length) throw new Error('the joints of the spine do not turn every pin');
+  }
+  // The bones of the head: the skull above the axis, and the lower jaw. What lies nearest to them goes with the head.
+  const axisLow = (() => {
+    const points = need('axis');
+    let low = Infinity;
+    for (let i = 1; i < points.length; i += 3) low = Math.min(low, points[i]);
+    return low;
+  })();
+  const ofHead = (part) => {
+    if (part.group !== 'bone' || /vertebra|^atlas$|^axis$|hyoid/.test(part.name)) return false;
+    if (part.name === 'mandible') return true;
+    for (let i = 1; i < part.positions.length; i += 3) if (part.positions[i] < axisLow) return false;
+    return true;
+  };
+
   // Limbs. Every bone stands for its limb: a long bone as a line, any other
   // as a handful of its points. A point of any part belongs to the limb of
   // the bone it lies nearest to, whatever the part's name says: BodyParts3D
@@ -631,7 +787,7 @@ export function measureJoints(parts) {
     const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;
     // A bone of the shoulder girdle stands for the arm at its own level: it counts for the two joints of the girdle only.
     const after = girdleLevel(part);
-    const chain = limb && part.side ? `${part.side}-${limb}` : after !== undefined ? `${part.side}-arm` : null;
+    const chain = limb && part.side ? `${part.side}-${limb}` : after !== undefined ? `${part.side}-arm` : ofHead(part) ? 'head' : null;
     const line = lineOf(part.positions);
     const reach = reachOf(part.name);
     if (LONG_BONES.test(part.name) || line.length < 0.03) bones.push({ a: line.a, b: line.b, chain, reach, after });
@@ -646,7 +802,8 @@ export function measureJoints(parts) {
       return [joint, { carries: ids(spec.carries ?? []), stays: ids(spec.stays ?? []) }];
     }),
   );
-  const chains = { jaw: { side: 'both', parts: [], mixed: [] } };
+  // The head is no limb of its own joint: the neck carries it, and the list says what goes with it.
+  const chains = { jaw: { side: 'both', parts: [], mixed: [] }, head: { side: 'both', parts: [], mixed: [] } };
   for (const side of ['left', 'right']) {
     for (const limb of ['arm', 'leg']) chains[`${side}-${limb}`] = { side, parts: [], mixed: [] };
   }
@@ -656,6 +813,7 @@ export function measureJoints(parts) {
     if (part.group === 'bone') {
       const limb = LIMB_BONES.arm.test(part.name) ? 'arm' : LIMB_BONES.leg.test(part.name) ? 'leg' : null;
       if (limb && part.side) chains[`${part.side}-${limb}`].parts.push(part.id);
+      if (ofHead(part)) chains.head.parts.push(part.id);
       const level = limb === 'arm' ? 1 : girdleLevel(part);
       for (const joint of girdle) if (level !== undefined && joint.side === part.side && level >= joint.from) joint.whole.push(part.id);
       continue;
@@ -697,6 +855,7 @@ export function measureJoints(parts) {
   return {
     joints,
     chains,
+    column,
     beyond: BEYOND,
     bones: bones.map((bone) => ({ a: round(bone.a, 4), b: round(bone.b, 4), chain: bone.chain, reach: bone.reach, ...(bone.after === undefined ? {} : { after: bone.after }) })),
   };

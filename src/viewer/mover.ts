@@ -2,12 +2,18 @@
 // parts of a limb when one changes. The geometry is in ../model/movement.ts;
 // this file connects it to the meshes.
 import type { Catalog } from '../model/catalog';
-import { NO_HANDLE, bend, inOrder, longestDirection, membership, pathLength, shareAt, sharesOf, spanOf, timesShares, turnInPlace, type BoneLine, type Joint, type JointsFile, type Pose, type Shares, type Span, type Turn } from '../model/movement';
+import { NO_HANDLE, alongColumn, bend, columnTable, inOrder, levelAt, longestDirection, membership, pathLength, shareAt, sharesOf, spanOf, timesShares, turnInPlace, type BoneLine, type Column, type ColumnStep, type Joint, type JointsFile, type Pose, type Shares, type Span, type Turn } from '../model/movement';
 import type { Vec3 } from '../model/types';
 import { HARD_GROUPS, type BodyModel } from './body-model';
 
 /** Over how many metres the skin passes from what a joint of the shoulder girdle carries to what stays: wide, so that it is drawn out and not cut. Set by eye. */
 const SKIN_BAND = 0.08;
+/** Metres above and below a pin of the spine over which soft parts bend at it: more than the bones' own stretch, so that flesh and skin are bent and not creased. Set by eye. */
+const SOFT_ZONE = 0.03;
+/** Over how many metres a soft part passes from what goes with the head to what follows the neck by its height. Set by eye. */
+const HEAD_BAND = 0.09;
+/** How far below the lowest pin of the neck a point can lie and still be asked whether it belongs to the head, in metres. */
+const HEAD_REACH = 0.12;
 
 export class Mover {
   readonly joints: readonly Joint[];
@@ -36,6 +42,20 @@ export class Mover {
   private readonly roots = new Map<string, Joint>();
   /** Limbs whose drawn points are not at rest. */
   private readonly bent = new Set<string>();
+  /** The spine as the build measured it; null if it measured none. */
+  private readonly column: Column | null;
+  /** The bones and cartilages that bend with the spine by their height. */
+  private readonly bending: ReadonlySet<string>;
+  /** The level of each point of a part on the spine, computed once. */
+  private readonly levels = new Map<number, Shares>();
+  /** The level at which each limb hangs on the spine. */
+  private readonly rootLevels = new Map<string, number>();
+  /** The spine as it is bent now; null at rest. */
+  private columnStep: ColumnStep | null = null;
+  /** The lowest pin that is turned now: nothing under it is moved by the spine. Infinity at rest. */
+  private columnFrom = Infinity;
+  /** The highest level of each part's points, computed once. */
+  private readonly topLevels = new Map<number, number>();
 
   constructor(
     private readonly catalog: Catalog,
@@ -73,6 +93,19 @@ export class Mover {
       const indices = (ids: readonly string[] = []) => new Set(ids.map((id) => enter(joint.chain, id)).filter((index): index is number => index !== null));
       this.hanging.set(joint.id, { whole: indices(joint.whole), partly: indices(joint.partly) });
     }
+    this.column = file.column && file.joints.some((joint) => joint.pins) ? file.column : null;
+    this.bending = new Set(this.column?.bends ?? []);
+    if (this.column) {
+      // The spine carries everything that reaches above its lowest pin, and the arms whole, however low the hands hang.
+      const low = this.column.pins[0]!.point[1] - SOFT_ZONE;
+      const carried = new Set<number>();
+      catalog.parts.forEach((part, index) => {
+        if (part.max[1] > low) carried.add(index);
+      });
+      for (const [chain, indices] of this.chainParts) if (chain.endsWith('-arm')) for (const index of indices) carried.add(index);
+      this.chainParts.set('spine', [...carried]);
+      for (const index of carried) this.partChains.set(index, [...(this.partChains.get(index) ?? []), 'spine']);
+    }
   }
 
   joint(id: string): Joint | undefined {
@@ -94,7 +127,7 @@ export class Mover {
 
   /** The joints of a limb that a grabbed place can move, from the far end towards the trunk: those with a movement that follows the pointer. */
   private handles(chains: readonly string[]): Joint[] {
-    return this.joints.filter((joint) => chains.includes(joint.chain) && !joint.span && Object.keys(joint.axes).some((axis) => !NO_HANDLE.test(axis))).sort((a, b) => b.order - a.order);
+    return this.joints.filter((joint) => chains.includes(joint.chain) && !joint.span && !joint.pins && Object.keys(joint.axes).some((axis) => !NO_HANDLE.test(axis))).sort((a, b) => b.order - a.order);
   }
 
   /**
@@ -125,9 +158,26 @@ export class Mover {
    * below which it lies. So a nerve that runs down the whole arm turns the
    * elbow when it is grabbed at the forearm, and the skin can be grabbed like
    * anything else. `vertex` is a point of the part near the place, `point`
-   * the place as it is drawn; the rule is about the rest position.
+   * the place as it is drawn; the rule is about the rest position. What
+   * hangs on no limb and lies in the head or on the neck is the neck's. The
+   * trunk has no handle: a drag on the chest turns the view, as it did, and
+   * the trunk is bent with its sliders.
    */
   jointAt(partIndex: number, vertex: number | null, point: Vec3): Joint | null {
+    return this.limbJointAt(partIndex, vertex, point) ?? this.neckAt(partIndex, vertex);
+  }
+
+  /** The neck, if the grabbed place lies above its lowest pin: in the head or on the neck. */
+  private neckAt(partIndex: number, vertex: number | null): Joint | null {
+    const neck = this.joints.filter((joint) => joint.pins).sort((a, b) => b.pins!.first - a.pins!.first)[0];
+    const buffers = this.column && neck ? this.model.poseBuffers(partIndex) : null;
+    if (!neck || !buffers || !(this.partChains.get(partIndex) ?? []).includes('spine')) return null;
+    const levels = this.levelsFor(partIndex, buffers.rest);
+    const level = typeof levels === 'number' ? levels : vertex !== null && vertex < levels.length ? levels[vertex]! : 0;
+    return level > neck.pins!.first + 1 ? neck : null;
+  }
+
+  private limbJointAt(partIndex: number, vertex: number | null, point: Vec3): Joint | null {
     const part = this.catalog.parts[partIndex];
     const chains = this.partChains.get(partIndex) ?? [];
     if (!part || chains.length === 0) return null;
@@ -166,12 +216,19 @@ export class Mover {
 
   /**
    * Where a joint's point and one of its axes are now: the joints nearer
-   * the trunk carry the farther ones with them.
+   * the trunk carry the farther ones with them, and the spine carries the
+   * limbs. The neck stands on the bent trunk.
    */
   placeOf(joint: Joint, axis: string): { point: Vec3; axis: Vec3 } {
     const origin = joint.pivot ?? joint.point;
     const direction = joint.axes[axis]!;
     const two = new Float32Array([...origin, origin[0] + direction[0], origin[1] + direction[1], origin[2] + direction[2]]);
+    const carry = () => {
+      const level = joint.pins ? joint.pins.first : this.rootLevel(joint.chain);
+      if (this.columnStep && level > 0) alongColumn(two, undefined, this.columnStep, level);
+      return { point: [two[0]!, two[1]!, two[2]!] as Vec3, axis: [two[3]! - two[0]!, two[4]! - two[1]!, two[5]! - two[2]!] as Vec3 };
+    };
+    if (joint.pins) return carry();
     for (const turn of this.turnsOf(joint.chain)) {
       if (turn.joint.order >= joint.order) continue;
       const about = turn.joint.axes[turn.axis]!;
@@ -186,7 +243,123 @@ export class Mover {
       turnInPlace(two, 0, turn.joint.pivot ?? turn.joint.point, about, turn.angle);
       turnInPlace(two, 3, turn.joint.pivot ?? turn.joint.point, about, turn.angle);
     }
-    return { point: [two[0]!, two[1]!, two[2]!], axis: [two[3]! - two[0]!, two[4]! - two[1]!, two[5]! - two[2]!] };
+    return carry();
+  }
+
+  /** The level at which a limb hangs on the spine: an arm where its collarbone meets the breastbone, the lower jaw with the head above every pin, a leg under all of them. */
+  private rootLevel(chain: string): number {
+    let level = this.rootLevels.get(chain);
+    if (level !== undefined) return level;
+    const pins = this.column?.pins ?? [];
+    const collarbone = this.joints.find((joint) => joint.chain === chain && joint.from === -1);
+    level = chain === 'jaw' || chain === 'head' ? pins.length : chain.endsWith('-arm') && collarbone ? levelAt(pins, (collarbone.pivot ?? collarbone.point)[1]) : 0;
+    this.rootLevels.set(chain, level);
+    return level;
+  }
+
+  /**
+   * The level of each point of a part on the spine: how many pins lie under
+   * it and carry it. A vertebra has the level the build gave it. What goes
+   * with the head lies above every pin, and what hangs on a collarbone has
+   * the level of that collarbone's inner end, wherever it lies itself: the
+   * hanging hand goes with the shoulder. Any other bone or cartilage goes
+   * whole, by the height of its middle, except those that bend. Everything
+   * else goes point by point by its height at rest; where a soft part passes
+   * from the neck to the head or from the chest to an arm, its points pass
+   * from the one level to the other.
+   */
+  private levelsFor(index: number, rest: Float32Array): Shares {
+    let levels = this.levels.get(index);
+    if (levels === undefined) this.levels.set(index, (levels = this.levelsNew(index, rest)));
+    return levels;
+  }
+
+  private levelsNew(index: number, rest: Float32Array): Shares {
+    const column = this.column;
+    const part = this.catalog.parts[index]!;
+    if (!column) return 0;
+    const pins = column.pins;
+    const fixed = column.levels[part.id];
+    if (fixed !== undefined) return fixed;
+    if (this.whole.has(`${index} head`)) return pins.length;
+    // Where the part hangs on something that has a level of its own, and how much of each point does.
+    const hung: { level: number; member: Shares }[] = [];
+    const hard = HARD_GROUPS.has(part.group);
+    for (const joint of this.joints) {
+      if (joint.from !== -1) continue;
+      const hangs = this.hanging.get(joint.id);
+      if (hangs?.whole.has(index)) return this.rootLevel(joint.chain);
+      if (hangs?.partly.has(index) && !hard) hung.push({ level: this.rootLevel(joint.chain), member: this.member(index, joint.chain, -1, part.group === 'skin' ? SKIN_BAND : undefined, rest) });
+    }
+    const n = rest.length / 3;
+    if (hard && !this.bending.has(part.id)) {
+      let y = 0;
+      for (let i = 1; i < rest.length; i += 3) y += rest[i]!;
+      return levelAt(pins, y / (n || 1));
+    }
+    if (this.mixed.has(`${index} head`) && !hard) hung.push({ level: pins.length, member: this.headMember(rest, part.group === 'skin' ? SKIN_BAND : HEAD_BAND) });
+    const least = hard ? 0 : SOFT_ZONE;
+    const out = new Float32Array(n);
+    let same = true;
+    for (let k = 0; k < n; k++) {
+      let level = 0;
+      let left = 1;
+      for (const { level: at, member } of hung) {
+        const share = typeof member === 'number' ? member : member[k]!;
+        level += share * at;
+        left -= share;
+      }
+      if (left > 0) level += left * levelAt(pins, rest[k * 3 + 1]!, least);
+      else if (left < 0) level /= 1 - left;
+      out[k] = level;
+      if (level !== out[0]) same = false;
+    }
+    return same ? (out[0] ?? 0) : out;
+  }
+
+  /** The highest level that a point of the part has. */
+  private topLevel(index: number, rest: Float32Array): number {
+    let top = this.topLevels.get(index);
+    if (top === undefined) {
+      const levels = this.levelsFor(index, rest);
+      top = typeof levels === 'number' ? levels : levels.reduce((a, b) => Math.max(a, b), 0);
+      this.topLevels.set(index, top);
+    }
+    return top;
+  }
+
+  /** How much each point belongs to the head: asked only of the points near it, the rest is far below. */
+  private headMember(rest: Float32Array, band: number): Shares {
+    const neck = this.joints.find((joint) => joint.pins && joint.pins.first > 0);
+    const from = this.column!.pins[neck?.pins?.first ?? 0]!.point[1] - HEAD_REACH;
+    const near: number[] = [];
+    for (let k = 0; k < rest.length / 3; k++) if (rest[k * 3 + 1]! > from) near.push(k);
+    if (near.length === 0) return 0;
+    const points = new Float32Array(near.length * 3);
+    near.forEach((k, i) => points.set(rest.subarray(k * 3, k * 3 + 3), i * 3));
+    const member = membership(points, this.bonesNear('head', 1, HEAD_REACH), 'head', this.beyond, band);
+    if (member === 0) return 0;
+    const out = new Float32Array(rest.length / 3);
+    near.forEach((k, i) => (out[k] = typeof member === 'number' ? member : member[i]!));
+    return out;
+  }
+
+  /** The spine as its joints stand now: every pin with the turns that its joint gives it, each by the pin's share. Null at rest. */
+  private columnNow(): ColumnStep | null {
+    if (!this.column) return null;
+    const turns: [Vec3, number][][] = this.column.pins.map(() => []);
+    let any = false;
+    this.columnFrom = Infinity;
+    for (const { joint, axis, angle } of this.turnsOf('spine')) {
+      if (!joint.pins) continue;
+      (joint.pins.shares[axis] ?? []).forEach((share, n) => {
+        if (share === 0) return;
+        turns[joint.pins!.first + n]?.push([joint.axes[axis]!, angle * share]);
+        this.columnFrom = Math.min(this.columnFrom, joint.pins!.first + n);
+        any = true;
+      });
+    }
+    return any ? columnTable(this.column.pins, turns) : null;
   }
 
   /** The shares of a part for a joint, computed once. */
@@ -335,7 +508,7 @@ export class Mover {
    * own, and every other within a hand's breadth of them. The rest of the
    * skeleton is too far to be the nearest bone of a point of this limb.
    */
-  private bonesNear(chain: string, level = 1): readonly BoneLine[] {
+  private bonesNear(chain: string, level = 1, reach = 0.25): readonly BoneLine[] {
     const key = `${chain} ${level}`;
     let near = this.nearBones.get(key);
     if (near) return near;
@@ -350,7 +523,6 @@ export class Mover {
         }
       }
     }
-    const reach = 0.25;
     const inside = (p: readonly number[]) => [0, 1, 2].every((k) => p[k]! >= min[k]! - reach && p[k]! <= max[k]! + reach);
     near = this.bones.filter((bone) => bone.chain === chain || inside(bone.a) || inside(bone.b));
     this.nearBones.set(key, near);
@@ -375,11 +547,17 @@ export class Mover {
   private apply(chain: string): void {
     const turnedHere = this.turnsOf(chain);
     if (turnedHere.length === 0 && !this.bent.has(chain)) return;
-    const turnedIn = new Map<string, { joint: Joint; axis: string; angle: number }[]>([[chain, turnedHere]]);
+    // The spine carries every limb: it is bent anew from its joints, and made after all the limbs' own turns.
+    const before = this.columnFrom;
+    const column = (this.columnStep = this.columnNow());
+    // When the spine alone has changed, what lies under its lowest turned pin, now and before, is as it was: the trunk and the arms when the neck moves.
+    const untouched = chain === 'spine' ? Math.min(before, this.columnFrom) : 0;
+    const turnedIn = new Map<string, { joint: Joint; axis: string; angle: number }[]>([[chain, turnedHere], ['spine', []]]);
     for (const index of this.chainParts.get(chain) ?? []) {
       const buffers = this.model.poseBuffers(index);
       if (!buffers) continue;
       const part = this.catalog.parts[index]!;
+      if (untouched > 0 && this.topLevel(index, buffers.rest) <= untouched) continue;
       // A part is bent from rest each time, so it needs the turns of every limb it lies in: the skin's arm stays bent when a leg moves.
       const turned = (this.partChains.get(index) ?? [chain]).flatMap((other) => {
         let turns = turnedIn.get(other);
@@ -404,7 +582,8 @@ export class Mover {
           if (ends.length > 0) turn.carriesEnds = ends.map(([, span]) => ({ span, share: typeof turn.shares === 'number' ? turn.shares : turn.shares[span.far]! }));
         }
       }
-      bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined);
+      const carried = column && (this.partChains.get(index) ?? []).includes('spine');
+      bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined, carried ? column : undefined, carried ? this.levelsFor(index, buffers.rest) : 0);
       buffers.changed();
     }
     if (turnedHere.length > 0) this.bent.add(chain);

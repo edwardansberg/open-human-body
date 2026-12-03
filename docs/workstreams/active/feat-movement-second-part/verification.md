@@ -79,3 +79,47 @@ Result: Passed.
 Limitations: Linux and macOS Pending until the pull request has run.
 
 Not measured in this slice: the count of muscles whose drawn length runs against their role; the right side by the tear test. Seen and left: on the right side the upper trapezius is not among the muscles of the blade's joint and the levatores costarum had to be named to stay; the nearest-bone rule needed eleven muscles named by hand (three carried whole, eight left where they are). The skin at the raised arm is draped as in version 0.4.0; it is slice 5.
+
+## Slice 3: the spine, trunk and neck
+
+Check: the vertebrae stay on one another; head, arms and ribs go with the trunk.
+Basis: `tests/spine.test.ts`, 15 tests on the measured column and on points moved by the app's mover.
+Scope: 2026-12-03, development machine, the working tree of slice 3.
+Result: Passed. The column has 25 pins, 23 of them at discs that lie between their two vertebrae. In every pose tried, the upper pin of each vertebra lies on the lower pin of the next within a hundredth of a millimetre. The trunk bends by the whole angle asked, and the head and a bent arm follow it and keep their own pose. The head turns on a trunk that stays.
+Limitations: points, not meshes; whether two vertebrae pass through one another at their edges is not measured.
+
+Check: the stretch of the muscles along the spine.
+Basis: `tests/tear.test.ts` on the real meshes: every muscle that reaches above the lowest pin, both sides; the longest edge against its rest length, and the edge that a thousandth exceed.
+Scope: 2026-12-03, development machine.
+Result: Passed. Trunk forwards 90 degrees: 3.1 and 1.5 (serratus anterior). Backwards 30: 1.4 and 1.2. Sideways 30: 2.8 and 1.4 (latissimus dorsi). Turned 30: 3.5 and 1.7. Neck forwards 45: 1.6 and 1.3. Backwards 45: 2.2 and 1.3 (platysma). Sideways 45: 2.2 and 1.3. Head turned 80: 4.1 and 2.6 (platysma; mylohyoid, digastric and hyoglossus about 3.5). The test holds these as bounds and checks that rest gives the mesh back.
+Limitations: the skin, vessels, nerves and organs are not measured. The floor of the mouth and the front of the throat are the worst place: the hyoid bone and the larynx follow the neck by their height and the skull by nearness.
+
+Check: the picture.
+Basis: agent browser; bones and muscles, then with the skin; from the front, the side and behind.
+Scope: 2026-12-03, the working tree of slice 3.
+Result: Passed. Seen: the trunk 60 and 90 degrees forwards, 30 backwards, sideways together with a turn; the neck forwards, backwards, sideways and turned to the limit, with the muscles of the right side marked for the turn to the left. A drag on the forehead bent the neck sideways 38.8 degrees; a drag on the chest turned the view.
+Limitations: the builder's eye, without anatomical training. Not looked at closely: the organs inside the bent trunk, the shoulder blade on the bent trunk (it is carried whole at the collarbone's level and may stand off the ribs; estimated, not measured), the limits of every pair of sliders together.
+
+Check: time while the trunk bends.
+Basis: agent browser, `performance.now()` around `setJointAngle`, from rest after a reload.
+Scope: 2026-12-03, development machine.
+Result: measured; slower than a limb. Five layers (skeleton, muscles, nerves, vessels, organs): the first step of the trunk 2.9 s, every further step about 0.12 s; a limb 0.04 s. Six layers, with the skin: first step 4.6 s, further steps about 0.125 s. Skeleton, muscles and skin: the neck's first step 2.9 s, further steps 0.035 s; a step of the trunk 0.085 s.
+Limitations: one machine; no value was agreed beyond which this fails. Before the search for the nearest bone was shortened, the first step with six layers took 10.4 s; the same change brought the shoulder's first step from 3.5 s to 0.8 s and the hip's from 1.2 s to 0.7 s. A further gain needs the bend to be computed on the graphics card, which was not tried.
+
+Check: the references.
+Basis: Gray 1918 read on the Internet Archive, pp. 291-292, 295-296, 391, 396, 397, 402, 417-418, 420, 467. 38 CFR 4.71a, Note (2), read as text at govinfo.gov. OpenStax, sections 11.3 and 11.4 with Tables 11.5 and 11.6, read by a sub-agent, whose report is not the builder's own reading. StatPearls summaries through Europe PMC.
+Scope: 2026-12-03.
+Result: 61 rows in two tables, 21 for the trunk and 40 for the neck; two marked as differing (the semispinalis capitis in both turns of the head). All twelve ranges come from the regulation's text. Passages in `docs/dev/gray-passages.md`.
+Limitations: Plate V of the regulation is a drawing and was not read. One row was left out: the internal oblique in turning the trunk, because no text that could be read says to which side it turns; the app says so in its note. Not compared with a book of today, because neither text read speaks of them: psoas major; longus capitis; rectus capitis anterior and lateralis; the short muscles under the skull; the upper fibres of the trapezius for the head; semispinalis cervicis; the multifidus, with its side in turning; iliocostalis cervicis; all rows of ligaments. StatPearls gave summaries only; PubMed refused automated reading and was left alone. The model has a longus colli on the left side only, so the row names the longus capitis.
+
+Check: what the spine leaves untrue.
+Basis: the mechanism as built.
+Scope: 2026-12-03.
+Result: named in the README, the help text and the guide. The pelvis stands still, so the whole 90 degrees forwards are made in the spine. How much each pin takes is set by eye. Ribs and breastbone are bent a few degrees with the column. In the neck, bending sideways and turning are separate sliders. The trunk has no handle.
+Limitations: none known beyond these.
+
+Check: `npm run check` and `npm run smoke`.
+Basis: typecheck, 179 tests, build; the built site served and read by the smoke script.
+Scope: 2026-12-03, development machine, the working tree of slice 3.
+Result: Passed.
+Limitations: Linux and macOS Pending until the pull request has run.

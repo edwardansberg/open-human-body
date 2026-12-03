@@ -35,13 +35,15 @@ function hanging(jointId: string): number[] {
 }
 const girdle = () => [...new Set([...hanging('left-clavicle'), ...hanging('left-scapula'), ...spanning('left-arm')])];
 const degrees = (n: number) => (n * Math.PI) / 180;
+/** The muscles that the spine carries or bends: all that reach above its lowest pin. */
+const alongSpine = () => index.parts.map((_, i) => i).filter((i) => index.parts[i]!.group === 'muscle' && index.parts[i]!.max[1] > joints.column!.pins[0]!.point[1]);
 
 const meshes = new Map<number, Mesh>();
 
 beforeAll(async () => {
   await MeshoptDecoder.ready;
   const io = new NodeIO().registerExtensions([EXTMeshoptCompression, KHRMeshQuantization]).registerDependencies({ 'meshopt.decoder': MeshoptDecoder });
-  const wanted = new Map([...girdle(), ...spanning('left-leg')].map((i) => [index.parts[i]!.id, i]));
+  const wanted = new Map([...girdle(), ...spanning('left-leg'), ...alongSpine()].map((i) => [index.parts[i]!.id, i]));
   const layer = index.layers.find((l) => l.id === 'muscles')!;
   for (const file of layer.files) {
     const doc = await io.readBinary(new Uint8Array(readFileSync(join(dataDir, file.file))));
@@ -223,4 +225,39 @@ describe('the muscles between the trunk and the shoulder girdle', () => {
     mover.rest();
     for (let i = 0; i < rest.length; i++) expect(Math.abs(positions[i]! - rest[i]!)).toBeLessThan(1e-6);
   });
+});
+
+describe('the muscles along the spine', () => {
+  // The longest edge of a muscle against its rest length, and the one that only a thousandth exceed, measured when the spine was added.
+  const measured: [string, string, number, number, number][] = [
+    ['trunk', 'flexion', 90, 3.1, 1.5],
+    ['trunk', 'flexion', -30, 1.4, 1.2],
+    ['trunk', 'lateral flexion', 30, 2.8, 1.4],
+    ['trunk', 'rotation', 30, 3.5, 1.7],
+    ['neck', 'flexion', 45, 1.6, 1.3],
+    ['neck', 'flexion', -45, 2.2, 1.3],
+    ['neck', 'lateral flexion', 45, 2.2, 1.3],
+    ['neck', 'rotation', 80, 4.1, 2.6],
+  ];
+
+  it('are found in the layer files', () => {
+    expect(alongSpine().length).toBeGreaterThan(300);
+    for (const i of alongSpine()) expect(meshes.has(i), index.parts[i]!.name).toBe(true);
+  });
+
+  it('are not torn at the limits of the trunk and the neck', () => {
+    const mover = new Mover(catalog, model, joints);
+    for (const [joint, axis, angle, longest, thousandth] of measured) {
+      mover.setAngle(joint, axis, degrees(angle));
+      const found = stretch(alongSpine());
+      expect(found.longest, `${joint} ${axis} ${angle}: ${found.worst}`).toBeLessThan(longest + 1);
+      expect(found.thousandth, `${joint} ${axis} ${angle}`).toBeLessThan(thousandth + 0.6);
+      mover.rest();
+    }
+    // Back at rest every point is where it was.
+    for (const i of alongSpine()) {
+      const { rest, positions } = meshes.get(i)!.buffers;
+      for (let k = 0; k < rest.length; k++) if (Math.abs(positions[k]! - rest[k]!) > 1e-6) throw new Error(`${index.parts[i]!.name} is not back at rest`);
+    }
+  }, 120000);
 });

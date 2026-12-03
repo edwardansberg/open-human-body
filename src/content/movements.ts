@@ -10,8 +10,10 @@ import forearm from './movements/forearm.json';
 import hip from './movements/hip.json';
 import jaw from './movements/jaw.json';
 import knee from './movements/knee.json';
+import neck from './movements/neck.json';
 import scapula from './movements/scapula.json';
 import shoulder from './movements/shoulder.json';
+import trunk from './movements/trunk.json';
 import wrist from './movements/wrist.json';
 
 /** What a part does in a movement. */
@@ -32,6 +34,8 @@ export interface RoleRow {
   role: 'works' | 'tight' | 'slack';
   /** For a muscle that works: whether the reference names it first or as a helper. */
   share?: string;
+  /** In a movement of the trunk or the neck, which have no side: the side of the body whose parts are meant. Without it, both. */
+  side?: string;
   /** One plain line on what the part does in this movement. */
   does: string;
   /** The passage of the reference that the row follows. */
@@ -70,13 +74,13 @@ export interface JointMovements {
   pairs: MovementPair[];
 }
 
-/** In the order of the panel: the arm from the trunk outwards, beginning with the collarbone and the shoulder blade on which it hangs; the leg likewise; the jaw. */
-export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, hip, knee, ankle, jaw] as JointMovements[];
+/** In the order of the panel: the arm from the trunk outwards, beginning with the collarbone and the shoulder blade on which it hangs; the leg likewise; then what has no side: the trunk, the neck with the head, the jaw. */
+export const MOVEMENTS: readonly JointMovements[] = [clavicle, scapula, shoulder, elbow, forearm, wrist, hip, knee, ankle, trunk, neck, jaw] as JointMovements[];
 
 /** Said in the Move mode, so that nobody looks in vain. */
 export const NOT_YET = {
   planned: [] as string[],
-  later: ['spine and neck', 'fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
+  later: ['fingers and toes', 'turning the bent knee', 'turning the sole in and out', 'moving the jaw forwards and sideways'],
 };
 
 /**
@@ -130,12 +134,13 @@ export interface MarkedRow {
  * "slack" only when `nearEnd` is true and "tightens" or "slackens" before.
  */
 export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: string, parts: readonly PartInfo[], nearEnd = true): MarkedRow[] {
-  const find = (names: readonly string[]) => {
-    const wanted = new Set(names);
+  const find = (row: RoleRow) => {
+    const wanted = new Set(row.parts);
     const found: number[] = [];
     parts.forEach((part, index) => {
-      // The jaw has no side: its muscles of both sides are meant.
-      if ((side === 'both' || part.side === side) && wanted.has(plainName(part.name))) found.push(index);
+      // The jaw, the trunk and the neck have no side: the muscles of both sides are meant, unless the row names one.
+      const meant = side === 'both' ? (row.side ?? part.side) : side;
+      if (part.side === meant && wanted.has(plainName(part.name))) found.push(index);
     });
     return found;
   };
@@ -145,11 +150,11 @@ export function marksFor(pair: MovementPair, direction: 'forth' | 'back', side: 
   for (const row of made.roles) {
     const onTheWay = row.role === 'tight' ? 'tightens' : row.role === 'slack' ? 'slackens' : row.role;
     const mark = row.today?.differs ? 'differs' : row.role === 'works' ? (row.share === 'assists' ? 'helps' : 'works') : nearEnd ? row.role : onTheWay;
-    rows.push({ row, mark, parts: find(row.parts) });
+    rows.push({ row, mark, parts: find(row) });
   }
   for (const row of opposite.roles) {
     if (row.role !== 'works' || row.today?.differs) continue;
-    rows.push({ row, mark: 'gives way', parts: find(row.parts) });
+    rows.push({ row, mark: 'gives way', parts: find(row) });
   }
   return rows;
 }

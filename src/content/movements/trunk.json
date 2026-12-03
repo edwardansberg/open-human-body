@@ -1,0 +1,335 @@
+{
+  "joint": "trunk",
+  "label": "Trunk",
+  "sources": {
+    "roles": "Gray, Anatomy of the Human Body, 20th edition, 1918: Syndesmology, Articulations of the Vertebral Column, Movements, pp. 291-292, and the actions of the muscles in Myology, pp. 402, 417-418, 467",
+    "ranges": "the ranges that the United States Department of Veterans Affairs counts as normal for the thoracolumbar spine, 38 CFR 4.71a (edition of 2023), read as text; its Plate V is a drawing and was not read. They are measured on a standing person, whose pelvis tips with the trunk; here the pelvis stands still and the spine alone makes the whole angle"
+  },
+  "pairs": [
+    {
+      "axis": "flexion",
+      "forth": {
+        "id": "flexion",
+        "name": "Bend the trunk forwards",
+        "term": "flexion of the thoracic and lumbar spine",
+        "limit": 90,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): normal forward flexion of the thoracolumbar spine is zero to 90 degrees",
+        "roles": [
+          {
+            "name": "rectus abdominis",
+            "parts": [
+              "rectus abdominis muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the straight muscle of the belly, from the breastbone and the ribs down to the pubic bone: it draws the chest towards the pelvis",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major; p. 418: the Recti, acting from below, depress the thorax, and consequently flex the vertebral column"
+          },
+          {
+            "name": "external and internal oblique",
+            "parts": [
+              "external oblique",
+              "internal abdominal oblique muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the two slanting sheets of muscle in the side wall of the belly, both sides together",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major; p. 417: if the pelvis alone be fixed, the thorax is bent directly forward, when the muscles of both sides act"
+          },
+          {
+            "name": "psoas major",
+            "parts": [
+              "psoas major"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "runs from the sides of the lumbar vertebrae through the pelvis to the thigh bone",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major; p. 467: acting from below, with the femur fixed, it bends the lumbar portion of the vertebral column forward"
+          },
+          {
+            "name": "ligaments behind the bodies of the vertebrae",
+            "parts": [
+              "posterior longitudinal ligament",
+              "ligamenta flava",
+              "interspinous ligaments",
+              "supraspinous ligament"
+            ],
+            "role": "tight",
+            "does": "the bands along the back of the vertebral bodies, between the arches and between and over the spines: bending forwards draws them out",
+            "source": "Gray 1918, p. 291: in flexion the anterior longitudinal ligament is relaxed, while the posterior longitudinal ligament, the ligamenta flava, and the inter- and supraspinal ligaments are stretched"
+          },
+          {
+            "name": "anterior longitudinal ligament",
+            "parts": [
+              "anterior longitudinal ligament"
+            ],
+            "role": "slack",
+            "does": "the broad band down the front of the vertebral bodies",
+            "source": "Gray 1918, p. 291: in flexion the anterior longitudinal ligament is relaxed, while the posterior longitudinal ligament, the ligamenta flava, and the inter- and supraspinal ligaments are stretched"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the neck are marked when the neck is moved.",
+          "Gray: the discs are compressed in front, and bending forwards is freest in the loins (p. 291). The transversus abdominis is one of his abdominal muscles and is not marked: he gives it no movement of the spine by name."
+        ]
+      },
+      "back": {
+        "id": "extension",
+        "name": "Bend the trunk backwards",
+        "term": "extension of the thoracic and lumbar spine",
+        "limit": 30,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): extension is zero to 30 degrees",
+        "roles": [
+          {
+            "name": "erector spinae",
+            "parts": [
+              "iliocostalis lumborum",
+              "iliocostalis thoracis",
+              "longissimus thoracis",
+              "spinalis thoracis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the long muscles in the groove on each side of the spine, from the sacrum up over the ribs",
+            "source": "Gray 1918, p. 292: extension is produced by the intrinsic muscles of the back, assisted in the neck by the Splenius, Semispinales dorsi and cervicis, and the Multifidus; p. 402: the Sacrospinalis and its upward continuations and the Spinales serve to bend the trunk backward"
+          },
+          {
+            "name": "multifidus and semispinalis of the chest",
+            "parts": [
+              "multifidus lumborum muscle",
+              "multifidus thoracis muscle",
+              "semispinalis thoracis"
+            ],
+            "role": "works",
+            "share": "main",
+            "does": "the deep slanting bundles close to the spine, each over a few vertebrae",
+            "source": "Gray 1918, p. 292: extension is produced by the intrinsic muscles of the back, assisted in the neck by the Splenius, Semispinales dorsi and cervicis, and the Multifidus"
+          },
+          {
+            "name": "anterior longitudinal ligament",
+            "parts": [
+              "anterior longitudinal ligament"
+            ],
+            "role": "tight",
+            "does": "the broad band down the front of the vertebral bodies: it stops the bending backwards",
+            "source": "Gray 1918, p. 291: in extension an exactly opposite disposition of the parts takes place; this movement is limited by the anterior longitudinal ligament, and by the approximation of the spinous processes"
+          },
+          {
+            "name": "ligaments behind the bodies of the vertebrae",
+            "parts": [
+              "posterior longitudinal ligament",
+              "ligamenta flava",
+              "interspinous ligaments",
+              "supraspinous ligament"
+            ],
+            "role": "slack",
+            "does": "the bands along the back of the vertebral bodies, between the arches and between and over the spines",
+            "source": "Gray 1918, p. 291: in extension an exactly opposite disposition of the parts takes place; this movement is limited by the anterior longitudinal ligament, and by the approximation of the spinous processes"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the neck are marked when the neck is moved.",
+          "Gray: the meeting of the spinous processes stops the movement as well (p. 291)."
+        ]
+      }
+    },
+    {
+      "axis": "lateral flexion",
+      "forth": {
+        "id": "left lateral flexion",
+        "name": "Bend the trunk to the left",
+        "term": "lateral flexion of the thoracic and lumbar spine to the left",
+        "limit": 30,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral flexion are zero to 30 degrees",
+        "roles": [
+          {
+            "name": "erector spinae of the left side",
+            "parts": [
+              "iliocostalis lumborum",
+              "longissimus thoracis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the long muscles beside the spine, on the left side alone",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 402: if the Iliocostalis lumborum and Longissimus dorsi of one side act, they serve to draw down the chest and vertebral column to the corresponding side"
+          },
+          {
+            "name": "left quadratus lumborum",
+            "parts": [
+              "quadratus lumborum muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the square muscle of the loin, from the hip bone to the last rib and the lumbar vertebrae",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting"
+          },
+          {
+            "name": "left psoas major",
+            "parts": [
+              "psoas major"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "runs from the sides of the lumbar vertebrae to the thigh bone",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 467: it bends the lumbar portion of the vertebral column forward and to its own side"
+          },
+          {
+            "name": "left external and internal oblique",
+            "parts": [
+              "external oblique",
+              "internal abdominal oblique muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the slanting muscles in the left side wall of the belly",
+            "source": "Gray 1918, p. 417: when the muscles of only one side contract, the trunk is bent toward that side and rotated toward the opposite side"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the neck are marked when the neck is moved.",
+          "Gray says \"the muscles of one side only acting\" and, for each muscle, that it bends the column to its own side (pp. 402, 417, 467). He names no ligament: the sides of the discs are compressed, and the surrounding ligaments limit the movement (p. 291)."
+        ]
+      },
+      "back": {
+        "id": "right lateral flexion",
+        "name": "Bend the trunk to the right",
+        "term": "lateral flexion of the thoracic and lumbar spine to the right",
+        "limit": 30,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral flexion are zero to 30 degrees",
+        "roles": [
+          {
+            "name": "erector spinae of the right side",
+            "parts": [
+              "iliocostalis lumborum",
+              "longissimus thoracis"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the long muscles beside the spine, on the right side alone",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 402: if the Iliocostalis lumborum and Longissimus dorsi of one side act, they serve to draw down the chest and vertebral column to the corresponding side"
+          },
+          {
+            "name": "right quadratus lumborum",
+            "parts": [
+              "quadratus lumborum muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the square muscle of the loin, from the hip bone to the last rib and the lumbar vertebrae",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting"
+          },
+          {
+            "name": "right psoas major",
+            "parts": [
+              "psoas major"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "runs from the sides of the lumbar vertebrae to the thigh bone",
+            "source": "Gray 1918, p. 292: lateral motion is produced by the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting; p. 467: it bends the lumbar portion of the vertebral column forward and to its own side"
+          },
+          {
+            "name": "right external and internal oblique",
+            "parts": [
+              "external oblique",
+              "internal abdominal oblique muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the slanting muscles in the right side wall of the belly",
+            "source": "Gray 1918, p. 417: when the muscles of only one side contract, the trunk is bent toward that side and rotated toward the opposite side"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the neck are marked when the neck is moved.",
+          "Gray says \"the muscles of one side only acting\" and, for each muscle, that it bends the column to its own side (pp. 402, 417, 467). He names no ligament: the sides of the discs are compressed, and the surrounding ligaments limit the movement (p. 291)."
+        ]
+      }
+    },
+    {
+      "axis": "rotation",
+      "forth": {
+        "id": "left rotation",
+        "name": "Turn the trunk to the left",
+        "term": "rotation of the thoracic and lumbar spine to the left",
+        "limit": 30,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral rotation are zero to 30 degrees",
+        "roles": [
+          {
+            "name": "right external oblique",
+            "parts": [
+              "external oblique"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the outer slanting muscle of the right side of the belly: its fibres run down and forwards, and it turns the chest away from its own side",
+            "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 417: when the muscles of only one side contract, the trunk is bent toward that side and rotated toward the opposite side"
+          },
+          {
+            "name": "right multifidus",
+            "parts": [
+              "multifidus lumborum muscle",
+              "multifidus thoracis muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the deep slanting bundles close to the right side of the spine",
+            "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 402: the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the neck are marked when the neck is moved.",
+          "Gray: the discs are twisted; the turn is free in the chest and next to none in the loins (pp. 291-292). He names no ligament.",
+          "The internal oblique is not marked here. Gray gives one rule for all the abdominal muscles of a side: they turn the trunk to the opposite side (p. 417). The fibres of the internal oblique cross those of the external one, and what the two textbooks of today say about its side could not be read for this table."
+        ]
+      },
+      "back": {
+        "id": "right rotation",
+        "name": "Turn the trunk to the right",
+        "term": "rotation of the thoracic and lumbar spine to the right",
+        "limit": 30,
+        "limitSource": "38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2): left and right lateral rotation are zero to 30 degrees",
+        "roles": [
+          {
+            "name": "left external oblique",
+            "parts": [
+              "external oblique"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the outer slanting muscle of the left side of the belly: its fibres run down and forwards, and it turns the chest away from its own side",
+            "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 417: when the muscles of only one side contract, the trunk is bent toward that side and rotated toward the opposite side"
+          },
+          {
+            "name": "left multifidus",
+            "parts": [
+              "multifidus lumborum muscle",
+              "multifidus thoracis muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "the deep slanting bundles close to the left side of the spine",
+            "source": "Gray 1918, p. 292: rotation by the action of the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles; p. 402: the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts"
+          }
+        ],
+        "notMarked": [
+          "Gray names the muscles of the whole column in one sentence (p. 292): those of the neck are marked when the neck is moved.",
+          "Gray: the discs are twisted; the turn is free in the chest and next to none in the loins (pp. 291-292). He names no ligament.",
+          "The internal oblique is not marked here. Gray gives one rule for all the abdominal muscles of a side: they turn the trunk to the opposite side (p. 417). The fibres of the internal oblique cross those of the external one, and what the two textbooks of today say about its side could not be read for this table."
+        ]
+      }
+    }
+  ]
+}

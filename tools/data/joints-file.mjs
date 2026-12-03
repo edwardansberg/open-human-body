@@ -74,9 +74,10 @@ export async function writeJoints(outDir) {
       {
         formatVersion: 1,
         about:
-          'Joints of the Move mode. Points and axes are measured from the bones of this model, in its units and axes; "measured" says how. A positive angle around an axis is the movement the axis is named after. "zone" is the stretch on both sides of the joint over which a part bends, set by eye. "chains" lists the parts of each limb: "parts" lie in it whole, "mixed" in part. "bones" are the bones as lines and points with their limb and their "reach", a little more than the distance in metres from the bone to the skin over it, set by eye. A point of a mixed part belongs to the limb of the nearest bone; beyond its reach a bone counts as farther away than it is, by "beyond" times the excess, so that a thin limb beside a thick one does not take its skin. See docs/dev/add-a-movement.md.',
+          'Joints of the Move mode. Points and axes are measured from the bones of this model, in its units and axes; "measured" says how. A positive angle around an axis is the movement the axis is named after. "zone" is the stretch on both sides of the joint over which a part bends, set by eye. "chains" lists the parts of each limb: "parts" lie in it whole, "mixed" in part. "bones" are the bones as lines and points with their limb and their "reach", a little more than the distance in metres from the bone to the skin over it, set by eye. A point of a mixed part belongs to the limb of the nearest bone; beyond its reach a bone counts as farther away than it is, by "beyond" times the excess, so that a thin limb beside a thick one does not take its skin. "column" is the spine: its "pins" from the sacrum upwards, each with the vertebra that stands on it and the stretch over which bone and cartilage bend at it; "levels" says for each vertebra how many pins lie under it; "bends" lists the bones and cartilages that bend with the column by their height. A joint with "pins" turns the pins from "first" on, each by its share of the angle. The chain "head" has no joint: it lists what goes with the skull. See docs/dev/add-a-movement.md.',
         joints: movement.joints,
         chains: movement.chains,
+        column: movement.column,
         beyond: movement.beyond,
         bones: movement.bones,
       },

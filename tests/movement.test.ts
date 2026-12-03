@@ -123,8 +123,8 @@ describe('the geometry of bending', () => {
 describe('the joints measured by the build', () => {
   const kinds = ['clavicle', 'scapula', 'shoulder', 'elbow', 'forearm', 'wrist', 'hip', 'knee', 'ankle'];
 
-  it('are nine on each side and the jaw', () => {
-    expect(joints.joints.map((j) => j.id).sort()).toEqual([...kinds.flatMap((k) => [`left-${k}`, `right-${k}`]), 'jaw'].sort());
+  it('are nine on each side, the trunk, the neck and the jaw', () => {
+    expect(joints.joints.map((j) => j.id).sort()).toEqual([...kinds.flatMap((k) => [`left-${k}`, `right-${k}`]), 'jaw', 'neck', 'trunk'].sort());
     for (const j of joints.joints) {
       for (const axis of Object.values(j.axes)) expect(Math.hypot(...axis), j.id).toBeCloseTo(1, 3);
       expect(Math.hypot(...j.along), j.id).toBeCloseTo(1, 3);
@@ -361,7 +361,7 @@ describe('the table of movements', () => {
           expect(movement.name.length, movement.id).toBeGreaterThan(5);
           expect(movement.term.length, movement.id).toBeGreaterThan(5);
           // A range is the CDC's, or Gray's, or said to be set by eye, or the rest position itself.
-          expect(movement.limitSource, movement.id).toMatch(/CDC|Gray 1918, p\. \d+|set by eye|rest position/);
+          expect(movement.limitSource, movement.id).toMatch(/CDC|Gray 1918, p\. \d+|38 CFR 4\.71a?, .*Note \(\d\)|set by eye|rest position/);
           expect(movement.roles.length, movement.id).toBeGreaterThan(0);
           for (const row of movement.roles) {
             expect(row.source, row.name).toMatch(/^Gray 1918, p\. \d+: /);
@@ -369,6 +369,8 @@ describe('the table of movements', () => {
             expect(['works', 'tight', 'slack'], row.name).toContain(row.role);
             if (row.role === 'works') expect(['main', 'assists'], row.name).toContain(row.share);
             for (const name of row.parts) {
+              // A ligament of the spine lies in the middle of the body: one part, with no side.
+              if (index.parts.filter((p) => !p.side && p.name === name).length === 1) continue;
               for (const side of sides) {
                 const found = index.parts.filter((p) => p.side === side && plainName(p.name) === name);
                 expect(found.length, `${side} ${name}`).toBe(1);
@@ -440,6 +442,8 @@ describe('the table of movements', () => {
       'jaw opening: lateral pterygoid',
       'knee extension: posterior cruciate ligament',
       'knee flexion: posterior cruciate ligament',
+      'neck left rotation: right semispinalis capitis',
+      'neck right rotation: left semispinalis capitis',
       'scapula upward rotation: trapezius, middle fibres',
       'scapula upward rotation: trapezius, upper fibres',
       'shoulder adduction: subscapularis',

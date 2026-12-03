@@ -662,3 +662,21 @@ File: `evidence.md`; `build.md`.
 Kind: Friction.
 
 The plan said the shoulder blade would stand off the ribs "by some millimetres"; measured, it is some centimetres at the end of its turn. The slice does what its criterion asks (the arm rises above the shoulder), so its box is ticked, and the miss is a check with the result Failed in the verification, a line in the record's evidence and a sentence in the plan. That works, but the record's list of slices has only ticked and unticked, and a reader of the list alone sees no miss. Proposal: in `build.md`, say where a promise of the plan that failed inside a finished slice is written: as a Failed check with its measure, and repeated in the briefing under what did not come out as planned.
+
+## 2026-12-03, Movement, second part: the spine
+
+What happened: the owner session confirmed the release of 0.4.0, gave the word to merge the pull request with the runbook, and asked for slice 3. The spine was built in one long turn, which the tool summarized on the way.
+
+### 74. A criterion that asks for a measurement
+
+File: `plan.md`; `evidence.md`.
+Kind: Friction.
+
+The plan's last criterion says that the time per frame while the trunk bends "is measured". It was: an eighth of a second a step, some seconds for the first. The criterion is met by any number, so the builder had no line at which to stop and ask, spent part of the slice on making it faster by its own judgment, and reports a figure whose meaning the owner must now decide. Proposal: in `plan.md`, a criterion that measures also names the value beyond which the human is asked, or says plainly that the figure is for information.
+
+### 75. A turn summarized in the middle of a slice
+
+File: `AGENTS.md`, "Every session"; `documents.md`.
+Kind: Worked, with friction.
+
+"After your context is compacted or summarized, repeat these steps" worked: the working tree, the record and the summary agreed, and the work went on. The friction: the record is written at review points, so in the middle of a slice it still described the slice before, and everything that tied the uncommitted files together lived in the tool's summary alone. Had the summary been lost, nine changed files and three new ones would have had no word in the repository. Proposal: in `build.md`, for a slice longer than one sitting, a line in the workstream's own folder (not the record) that names what is built and uncommitted, renewed when a package of work ends.

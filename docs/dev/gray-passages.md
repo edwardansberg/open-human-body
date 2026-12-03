@@ -65,6 +65,43 @@ Read on 2026-12-03.
 - Seen and not followed: OpenStax, Table 11.8, says of the trapezius that it rotates the scapula "inferiorly". StatPearls and Gray both say upwards, and OpenStax names no muscle for the turn upwards; the lower fibres stand as a fact.
 - Today agrees on the turn downwards: OpenStax has the rhomboids rotate the scapula inferiorly; StatPearls has the levator scapulae turn the socket downwards. The serratus anterior in the turn upwards was not compared: neither text read says which muscle makes it besides the trapezius.
 
+## Trunk: Syndesmology, Articulations of the Vertebral Column, Movements, pp. 291-292; Myology, actions, pp. 402, 417-418, 420, 467
+
+Read on 2026-12-03.
+
+- p. 291, flexion: "the anterior longitudinal ligament is relaxed", while "the posterior longitudinal ligament, the ligamenta flava, and the inter- and supraspinal ligaments are stretched". Extension: "an exactly opposite disposition of the parts takes place", limited "by the anterior longitudinal ligament, and by the approximation of the spinous processes".
+- p. 291, where the column moves: flexion "is freest in the lumbar region", extension "in the cervical region", lateral movement "in the cervical and lumbar regions"; rotation "occurs to a slight extent in the cervical region, is freer in the upper part of the thoracic region, and absent in the lumbar region". In the neck "lateral flexion and rotation are free", and "they are, however, always combined". The shares of the pins in `SPINE` follow this, by eye; the book gives no degrees, and the app leaves the lumbar pins a small share of the turn.
+- p. 292, the muscles. Flexion: "the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major". Extension: "the intrinsic muscles of the back, assisted in the neck by the Splenius, Semispinales dorsi and cervicis, and the Multifidus". Lateral motion: "the intrinsic muscles of the back, by the Splenius, the Scaleni, the Quadratus lumborum, and the Psoas major, the muscles of one side only acting". Rotation: "the following muscles of one side only, viz., the Sternocleidomastoideus, the Longus capitis, the Scaleni, the Multifidus, the Semispinalis capitis, and the abdominal muscles".
+- p. 402: "the Sacrospinalis and its upward continuations and the Spinales serve to bend the trunk backward"; "if the Iliocostalis lumborum and Longissimus dorsi of one side act, they serve to draw down the chest and vertebral column to the corresponding side"; "the Multifidus also serves to rotate the column, so that the front of the trunk is turned to the side opposite to that from which the muscle acts".
+- p. 417, the abdominal muscles: "if the pelvis alone be fixed, the thorax is bent directly forward, when the muscles of both sides act"; "when the muscles of only one side contract, the trunk is bent toward that side and rotated toward the opposite side". p. 418: "the Recti, acting from below, depress the thorax, and consequently flex the vertebral column".
+- p. 467, Psoas major: "acting from below, with the femur fixed, it bends the lumbar portion of the vertebral column forward and to its own side".
+- Not marked: the internal oblique in turning. Gray's one rule for "the muscles of only one side" turns the trunk to the opposite side, which holds for the external oblique. The builder expects textbooks of today to say that the internal oblique turns the trunk to its own side, but has no text to cite: none that could be read on 2026-12-03 says which side. OpenStax, Table 11.6, has "twisting at waist; also bending to the side" for both obliques, and StatPearls' summaries are silent. The row is left out with a note, and the reading stays open.
+- Today agrees, as far as it speaks (OpenStax, Tables 11.5 and 11.6, read by a sub-agent): rectus abdominis flexes; the obliques twist and bend to the side; the quadratus lumborum bends to the side; the erector spinae extends and bends to the side; the multifidus "helps extend and laterally flex". Not compared, because neither text read speaks of it: the psoas major on the spine, the multifidus' side in turning, all rows of ligaments.
+
+## Neck: Articulation of the Atlas with the Axis, p. 295, and with the Occipital Bone, p. 296; Myology, actions, pp. 391, 396, 397, 402
+
+Read on 2026-12-03.
+
+- p. 295, turning the head on the axis: "the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side".
+- p. 296, nodding on the atlas: "flexion is produced mainly by the action of the Longi capitis and Recti capitis anteriores; extension by the Recti capitis posteriores major and minor, the Obliquus superior, the Semispinalis capitis, Splenius capitis, Sternocleidomastoideus, and upper fibers of the Trapezius". "The Recti laterales are concerned in the lateral movement, assisted by the Trapezius, Splenius capitis, Semispinalis capitis, and the Sternocleidomastoideus of the same side".
+- p. 391, Sternocleidomastoideus: "when only one Sternocleidomastoideus acts, it draws the head toward the shoulder of the same side", and "it rotates the head so as to carry the face toward the opposite side"; "acting together from their sternoclavicular attachments the muscles will flex the cervical part of the vertebral column".
+- p. 396, Scaleni: "acting from below, they bend the vertebral column to one or other side"; "if the muscles of both sides act, the vertebral column is slightly flexed". "The Rectus lateralis, acting on one side, bends the head laterally".
+- p. 397, Splenii: "the Splenii of the two sides, acting together, draw the head directly backward"; "acting separately, they draw the head to one side, and slightly rotate it, turning the face to the same side".
+- p. 402: "when both Longissimi cervicis act from below, they bend the neck backward; when both Longissimi capitis act from below, they bend the head backward", and "if only one muscle acts, the face is turned to the side on which the muscle is acting"; of the Iliocostalis cervicis, "both muscles help to extend the neck; while one muscle bends the neck to its own side"; "the Rectus capitis posterior major, owing to its obliquity, rotates the skull, with the atlas, around the odontoid process, turning the face to the same side".
+- Today differs: OpenStax, Table 11.5, Muscles That Move the Head, says of the semispinalis capitis "individually, laterally flexes and rotates head to same side". Gray, p. 295, has it work with the sternocleidomastoid of its own side, which carries the face to the other side. Marked as differing in both turns.
+- Today agrees: OpenStax has the sternocleidomastoid turn the head to the opposite side and flex it with both sides, the splenius capitis and the longissimus capitis turn it to their own side, the scalenes flex and bend to the side. StatPearls, "Anatomy, Head and Neck: Sternocleidomastoid Muscle", summary: "lateral neck flexion, contralateral head rotation, and bilateral cervical flexion or extension".
+- Not compared, because neither text read speaks of it: the longus capitis, the recti capitis anterior and lateralis, the short muscles under the skull, the upper fibres of the trapezius for the head, the semispinalis cervicis and the multifidus of the neck, the iliocostalis cervicis, all rows of ligaments.
+- The model has a longus colli on the left side only; the row names the longus capitis alone and says so.
+
+## Ranges of the spine: 38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2)
+
+Read as text at govinfo.gov on 2026-12-03, edition of 2023.
+
+- Cervical spine: forward flexion 0 to 45 degrees, extension 0 to 45, left and right lateral flexion 0 to 45, left and right lateral rotation 0 to 80.
+- Thoracolumbar spine: forward flexion 0 to 90 degrees, extension 0 to 30, left and right lateral flexion 0 to 30, left and right lateral rotation 0 to 30.
+- Plate V, which draws these ranges, is a picture in the regulation and was not read.
+- These are measured on a standing person, whose pelvis tips with the trunk. The app's pelvis stands still, so its spine makes the whole angle.
+
 ## Still to check when the tables are written
 
 - The model's names for each muscle and ligament, on both sides.
