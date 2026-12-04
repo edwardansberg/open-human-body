@@ -24,7 +24,7 @@ What the trial does not show: one agent, one invented text. The mended guide was
 As you wrote, the documents change with this handover:
 
 - The roadmap: goal 6 is walking; goal 9 is running, begun when its angles and its muscles both have a source. It names the data set, its licence and size as you read them, and that the download waits for the human.
-- The README says that running is not in the app, and for what it waits.
+- The README says that running is not in the app, and in one sentence for what it waits.
 - The plan has a note at its head. The record's criterion AC8 points to goal 9.
 - What I learned about running's sources is in one place: the notes of the sources, "Running: what goal 9 takes over". It names one more thing running needs and a file cannot say yet: a body that leaves the ground.
 
@@ -54,6 +54,14 @@ Load the page anew after pasting a link into a tab that already shows the app; a
 - 20 rows of muscles, none set by me: 12 on both texts, 7 on the chapter alone, 1 on Thompson's page alone.
 - The time of a stride: set by me.
 
+## Running's two texts, read after the handover
+
+Both could be read; the notes of the sources have what each says ("Two texts read on 2026-12-04").
+
+- Physiopedia's page opened in the browser pane, where the fetcher had been refused. It has a list of angles of hip, knee and ankle at named moments of a running stride, and eight rows of muscles with per cents. Neither list cites a source row by row, no speed is named, the per cents are counted now of the cycle, now of stance, now of swing, and one sentence is plainly wrong. The page names no open licence.
+- Novacheck's review: CORE's page asked for proof that I am no robot, and I left it. A copy on a physiotherapist's site, not the publisher's, came to the pane as a file to save. I did not save it; if a save dialog is still open on the human's screen, it can be closed. The fetcher read the same address, and I extracted the text outside the repository, as with the earlier texts. Its text gives the muscles by groups and by halves of stance and swing at 3.2 m/s, and the knee's angles in words. Hip and ankle are curves in figures, which I cannot read. It is the first text I read that names both counts of the hip, against the pelvis and against the vertical; it gives no number for the difference.
+- My reading: the muscles are near what walking had, weaker in the per cents. The angles of hip and ankle still need the data set, or your word that Physiopedia's uncited list will do, marked for what it is. A body that leaves the ground is needed either way. The roadmap's goal 9 says this now; the README's sentence is shortened so that it stays true.
+
 ## Left as it is
 
 - A link pasted into an open tab changes nothing until the page is loaded again. That holds for every field of a link since the first release. It is small and would be a change of its own.
@@ -62,6 +70,6 @@ Load the page anew after pasting a link into a tab that already shows the app; a
 
 ## Next
 
-Yours: the look at slice 4 and at the documents; then, after the human has had the chance to look, the acceptance and the words to merge and to release, in your own words. I do nothing more on this result until then. Meanwhile I try running's two texts in the browser pane, as you asked, and tell you what could be read.
+Yours: the look at slice 4 and at the documents; then, after the human has had the chance to look, the acceptance and the words to merge and to release, in your own words. I do nothing more on this result until then.
 
 Source: [work record](/docs/progress-agent.md), handover-1; [the trial of the guide](/docs/workstreams/active/feat-walking-running/guide-trial.md); [notes of the sources](/docs/workstreams/active/feat-walking-running/sources.md).
