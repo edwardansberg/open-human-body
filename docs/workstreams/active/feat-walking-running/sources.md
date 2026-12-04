@@ -1,0 +1,58 @@
+# Walking: what the two sources say, by heading
+
+Notes for the rows of `src/content/animations/walking.json`. Read on 2026-12-04 through fetching sub-agents that were told to report facts in their own words; nobody on this project has read the figures. Each fact stands under the heading named; the chapter has no page numbers on the web.
+
+## Perry, "Normal Gait" (chapter 13, Atlas of Limb Prosthetics, 2nd ed., 1992)
+
+https://www.oandplibrary.org/alp/chap13-01.asp. Headings in order: Normal Gait; Gait Cycle; Functional Elements (Progression; Standing Stability; Energy Conservation); Joint Motion; Phases of Gait; Stance (Initial Contact; Loading Response; Midstance; Terminal Stance; Preswing); Swing (Initial Swing; Midswing; Terminal Swing); Summary. No table. Figures 13-1 to 13-18 are named in the text and were not read.
+
+Gait Cycle: stance 60 % of the cycle, swing 40 %; double support at the beginning and at the end of stance, each a tenth of the cycle; single support the 40 % between. No stride time, cadence or speed.
+
+Initial Contact: hip 30 flexed; knee 0 to 5 flexed; ankle about neutral, perhaps 3 plantar flexed. Pretibial muscles (tibialis anterior, long toe extensors, peroneus tertius) hold the ankle; quadriceps extend the knee.
+
+Loading Response: ankle drops to 10 plantar flexion, an action that fills the first 6 to 8 % of the cycle; knee flexes to 15; the thigh hardly moves. Pretibial muscles slow the foot's fall (lengthening). Quadriceps restrain the knee's bending (lengthening). Semimembranosus and semitendinosus fall off; the long head of biceps femoris persists. Gluteus maximus and adductor magnus rise sharply and restrain the hip's bending.
+
+Midstance: ankle from 5 plantar flexion through neutral to 10 dorsiflexion as the heel rises; knee at its peak of 18 flexion as single support begins, then extends; hip extends passively; hip adduction at most 4, then abduction. Soleus restrains the shin's advance, yielding (lengthening); gastrocnemius assists. Quadriceps strongest at the start of midstance, then relax. Hip abductors intense throughout. Hip extensors quiet.
+
+Terminal Stance: ankle 10 dorsiflexion at heel rise, 5 plantar flexion by the end of single support; knee straight, 0 to 5 beyond, begins to flex at the end; hip 10 beyond straight by the end of stance; toes at the ball of the foot about 20 bent up at the end of the phase. Soleus and gastrocnemius work hard against the dorsiflexion and stop abruptly when single support ends. Tibialis posterior holds the inversion; peroneus longus and brevis restrain it. Long and short toe flexors support the arch and steady the toes' joints (flexor digitorum longus is not named). Iliacus commonly restrains the stretched hip. Hip abductors stop. "All the foot and toe muscles are active."
+
+Preswing: knee passively to 40 flexion; ankle passively to 20 plantar flexion; hip comes back from 10 beyond straight to neutral. No angle of the toes is given here. No knee flexor works. Quadriceps, mainly rectus femoris, may briefly restrain the knee's bending. Iliacus, often with rectus femoris, starts the hip's bending. Flexor hallucis longus is the only muscle of the calf still active, holding the big toe down while the foot is on the floor.
+
+Initial Swing: hip quickly to 20 flexion; knee to 60; ankle recovers half of the 20 plantar flexion. Iliacus is the main force that advances the thigh. Sartorius, gracilis and adductor longus add to the hip's bending; short head of biceps femoris, sartorius and gracilis add to the knee's. Tibialis anterior, long toe extensors and peroneus tertius lift the foot quickly.
+
+Midswing: hip at its peak of 30 flexion, from continued action of iliacus; knee flexors relax, the knee extends passively to 30 at the end; ankle to neutral and held. Pretibial muscles control the foot.
+
+Terminal Swing: hip 30 held; knee to 0 or 5 beyond under active control; ankle neutral, may drop 3 to 5 at the end. Semimembranosus, semitendinosus and long head of biceps femoris at their peak: they slow the thigh and stop the knee (lengthening). Quadriceps, all heads, active. Pretibial muscles less.
+
+Elsewhere: pelvis drop, turn and tilt about 4 each (Energy Conservation). The trunk stays erect; the arms' swing is passive (Functional Elements). The Summary has the hip's abductors begin in loading response; the section Midstance is the first to name them.
+
+Where the chapter is at odds with itself: the knee's bend under load is 15 in Joint Motion and Loading Response, 18 in Midstance. Joint Motion has the foot "quickly raised to neutral" after toe-off; Initial Swing has half the 20 recovered, Midswing neutral. The hip reaches neutral "at toe-off" (Initial Swing) or during preswing (Preswing).
+
+The owner session's five points, as the chapter has them:
+
+1. Iliacus: Terminal Stance (restrains), Preswing (starts the bending), Initial Swing (main force), Midswing (continued). Not in loading response, midstance or terminal swing.
+2. Tibialis posterior and the peroneals: named in Terminal Stance only. The Summary gives "perimalleolar" muscles to single support without naming them. Not stated for loading response or midstance.
+3. Long toe flexors: Terminal Stance, as a group with the short ones. Flexor hallucis longus by name in Preswing only. Flexor digitorum longus is never named.
+4. Rectus femoris: Preswing only, briefly, against the knee's bending and with iliacus for the hip. The vasti are not named there. Terminal Swing: all heads.
+5. Toes: about 20 bent up at the end of Terminal Stance. Preswing gives no angle of the toes; its 20 is the ankle's plantar flexion.
+
+## Thompson, "Muscle activity during the gait cycle"
+
+https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Dave Thompson PT, last updated 4-19-01, copyright of the author. Headings: Loading Response; Midstance; Terminal Stance; Preswing; Initial Swing; Midswing; Terminal Swing; Sources (Gage 1990; Inman, Ralston and Todd 1981; Rodgers 1995; Winter 1987). No table and no angles. The headings of stance carry per cent of the cycle: loading response 0 to 12, midstance 12 to 31, terminal stance 31 to 50, preswing 50 to 62. The three parts of swing carry none.
+
+Loading Response: dorsiflexors eccentric; quadriceps eccentric; hamstrings, mainly biceps femoris, and lower gluteus maximus isometric; hip abductors, tensor fasciae latae and upper gluteus maximus against the drop of the pelvis; gluteus medius and minimus nearly isometric; adductors; erector spinae steady the trunk.
+Midstance: muscles of the foot stiffen it; plantar flexors eccentric; quadriceps concentric, beginning to straighten the knee; hip abductors isometric.
+Terminal Stance: plantar flexors isometric from about 35 to 40 %, when the heel lifts; hip abductors; iliopsoas eccentric; quadriceps inactive.
+Preswing: plantar flexors concentric, pushing off; iliopsoas; rectus femoris nearly isometric; short head of biceps femoris and gracilis at slow speeds only; erector spinae, more than in loading response.
+Initial Swing: hip flexors and rectus femoris continue; dorsiflexors concentric; adductors may help.
+Midswing: only the dorsiflexors.
+Terminal Swing: hamstrings eccentric; dorsiflexors hold the ankle; quadriceps and hip abductors begin just before contact.
+
+Not on the page: tibialis posterior, peroneals, long toe flexors; gastrocnemius and soleus apart; stride time; the arms; the belly.
+
+## Where the two differ, and what the file does
+
+- Soleus and gastrocnemius at push-off: Perry has them stop when single support ends and the ankle fall passively; Thompson has them push off concentrically in preswing. The file follows Perry, whose chapter gives the angles, and the row says that the other page differs.
+- Quadriceps in midstance: both have them at work at its start; Perry then has them relax.
+- Hip abductors: Perry's sections begin them in midstance, his Summary in loading response, Thompson in loading response. The file begins them in loading response and cites Perry's Summary and Thompson.
+- Iliacus in terminal stance: both (Thompson: iliopsoas).
