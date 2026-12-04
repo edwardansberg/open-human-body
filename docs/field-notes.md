@@ -789,3 +789,10 @@ File: `build.md`; `evidence.md`.
 Kind: Gap.
 
 The builder had looked at seven poses of the stride from the side and written "the floor carries the lower foot", which was true. Only when it went to check one sentence of the README against a measure ("one of them may hang a few millimetres") did it find that the foot on the floor was the wrong one: the landing foot hung 103 mm for a quarter of the stride. The look had been a look for errors and overflow, not a comparison with what a stride is. What helped was a rule the builder follows from the records, not from the playbook: a number in a sentence for the user is measured before it is published. The playbook asks for checks of the criteria; it does not ask that each claim of the user's documents be traced to an observation. The same handover could not give the evidence the owner had asked for by name, poses a second with the page drawn: the agent's browser pane was not on a screen and drew two frames a second. The result is written as Pending, with what was measured in its place.
+
+### 91. A decision with its fallback named
+
+File: `collaboration.md`; `checkpoint.md`.
+Kind: Worked.
+
+The builder had put four choices about the hip's angle to the owner. The owner answered with one choice, a bound for it ("about half an hour") and the choice that follows if the bound is reached, "without a further question to me". The search found no text that said the thing plainly, the bound was reached, and the builder went on to the second choice in the same turn. With a bare "choice 1" the turn would have ended in a second question. The owner also wrote what it remembered of a book and that its memory was not a source, which kept the builder from citing it. One thing the builder had to settle alone: two texts gave the wished numbers without the reason; it counted them as support in the notes and not as the source of the keys.
