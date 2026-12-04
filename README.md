@@ -79,6 +79,7 @@ What this is and is not:
 - The hip's angles are the chapter's less 10 degrees, and that is this app's doing. The chapter has the hip 30 degrees forward at the landing and 10 behind at the end of stance and does not say from where it counts. Drawn so under a pelvis that stands upright, the floor showed a fault: the landing foot hung 10 centimetres above it for a quarter of the stride. With every angle of the hip 10 degrees less, as if the chapter counted from a pelvis that leans forward by as much, the feet stand: the landing foot is about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on, the leaving foot leaves at about 57 per cent where the texts have 62, and late in its swing the swinging foot touches the floor's height for a moment. No text that states the count has been read; each key of the hip says "set by the builder" and why. The model's hip goes 17 degrees behind, so the 20 at the end of stance is drawn as 17.
 - The play keeps the true time of a stride on any machine; a slow machine shows fewer poses of it, and the panel says how many a second.
 - Nobody with anatomical training has checked the file.
+- Running is not in the app. It waits for two things: the angles of its joints, for which a data set of measured runners is the candidate and its download is not yet allowed, and a text that says which muscle works in which part of a running stride, of which none that could be read has been found.
 
 ## For developers and AI agents
 

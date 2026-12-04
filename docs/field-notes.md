@@ -796,3 +796,12 @@ File: `collaboration.md`; `checkpoint.md`.
 Kind: Worked.
 
 The builder had put four choices about the hip's angle to the owner. The owner answered with one choice, a bound for it ("about half an hour") and the choice that follows if the bound is reached, "without a further question to me". The search found no text that said the thing plainly, the bound was reached, and the builder went on to the second choice in the same turn. With a bare "choice 1" the turn would have ended in a second question. The owner also wrote what it remembered of a book and that its memory was not a source, which kept the builder from citing it. One thing the builder had to settle alone: two texts gave the wished numbers without the reason; it counted them as support in the notes and not as the source of the keys.
+
+### 92. A trial of a document that found a fault of the app, and a scope cut at the handover
+
+File: `build.md`; `plan.md`; `checkpoint.md`.
+Kind: Worked.
+
+The guide for a new animation was given to a sub-agent with an invented text and nothing else. It was meant as a test of the guide. Its most useful finding was a fault of the app: the second movement ever written stood on one straight leg, which walking never does, and the floor's reckoning drew the body 35 cm too low. Every look of the builder and of the owner had been at walking, so no look could have found it. A second piece of content was the first real test of code that had one. The playbook asks for checks of the criteria; that a mechanism built for one piece of content has been tried with one only is not a thing it names.
+
+The same handover carried a change of scope that the owner had announced one message earlier with the words "so that you can prepare it and object if something speaks against it", and "change the documents with that handover, not before". The builder could draft the roadmap and the README while slice 4 ran and keep them out of the commits until the handover. The plan's text was not rewritten: it got a note at its head that says which of its parts belong to the new goal now. `plan.md` speaks of re-planning and of a material change that needs new approval; it has no word for a goal made smaller by its owner after most of it is built. The note at the head seemed the least that keeps an approved text true.

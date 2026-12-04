@@ -5,12 +5,13 @@ Authority: Direction, not implementation or release authorization. The human des
 
 ## Current
 
-6. Predefined movements: walking and running play on the model and show the active muscles through the cycle. From the human's first request. Exit evidence: both play in the app; an animation is one data file described by a document. Where a joint they need still cannot be moved, the app has to say so. Named as the current goal by the owner session on 2026-12-04, which decided with it that the right longus colli is taken from Z-Anatomy if Z-Anatomy has it as a part of its own ([debt register](techdebt.md), TD-002).
+6. Predefined movements, walking: walking plays on the model and shows the active muscles through the stride. From the human's first request. Exit evidence: it plays in the app; an animation is one data file described by a document, and an agent with nothing but that document has tried it. Where a joint it needs cannot be moved, the app says so. Named as the current goal by the owner session on 2026-12-04, with walking and running together and with the right longus colli taken from Z-Anatomy ([debt register](techdebt.md), TD-002). On the same day the owner session took running out of it and made it goal 9, because running has no source yet and walking is whole without it.
 
 ## Next
 
 7. The body's processes, animated: breathing, the work of the heart, metabolism. The human, 2026-12-01: "after movement we can schedule implementation of metabolic, breathing, and heart work processes animation." Exit evidence: each process plays in the app and names the parts that take part.
 8. Agent handbook: an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new movement or animation by following the documents.
+9. Running: running plays on the model and shows the active muscles through the stride, as walking does. From the human's first request; a goal of its own since 2026-12-04, by the owner session. It is begun when both of these are there, and its place in the order is the owner's to set then. Angles of the joints: no text that can be read gives them; the candidate is a data set of runners measured on a treadmill (Fukuchi, Fukuchi and Duarte, at Figshare, version 5 of 2023-03-02, CC BY 4.0, 770.58 MB as the owner session read from its page), and its download waits for the human's word. Muscles: a text that can be read and says which muscle works in which part of a running stride; none has been found, and what was tried is in the notes of goal 6 (`sources.md` in its workspace, "Running: what goal 9 takes over"). What a file of an animation cannot say yet and running needs: a body that leaves the ground. Exit evidence: it plays in the app from one data file, every row with its source.
 
 ## Later
 

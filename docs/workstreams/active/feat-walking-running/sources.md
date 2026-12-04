@@ -101,3 +101,21 @@ Running, which muscle works when: nothing that carries rows.
 - Koenig and others, "Wavelet analyses of electromyographic signals derived from lower extremity muscles while walking or running: a systematic review", PLOS ONE (CC BY): a review of a method of measuring; no table of muscles by the parts of a running stride.
 - Refused or closed: Physiopedia "Running Biomechanics" (403), PubMed (cookies).
 - Thompson's page is of walking only.
+
+## Running: what goal 9 takes over (2026-12-04)
+
+Running was taken out of this goal by the owner session on 2026-12-04 and is goal 9 of the roadmap. It is begun when both of these have a source. What stands so far:
+
+Angles of hip, knee and ankle through a running stride.
+
+- No text read gives them in a table or in words. Santuz and others (Frontiers in Physiology, 2018) and Dorn, Schache and Pandy (Journal of Experimental Biology, 2012) were read in part and have none.
+- The candidate is a data set: Fukuchi, Fukuchi and Duarte, "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics", PeerJ 5:e3298, 2017; data at Figshare, doi 10.6084/m9.figshare.4543435. The owner session read its page itself: version 5 of 2023-03-02, CC BY 4.0, "Download all" 770.58 MB. Figshare and PeerJ refuse the builder's fetcher, so the builder has not read the page. The download is the human's to allow; the word has not come. The plan for it: kept outside the repository, in the local cache; only the angles worked out from it go into the repository, with the citation.
+
+Which muscle works in which part of a running stride.
+
+- Nothing that carries rows: see "Slice 2" above (Wikipedia "Running", the review in PLOS ONE). Santuz and others have it only as curves in a figure.
+- Not read, because the hosts refused the fetcher: Novacheck, "The biomechanics of running", Gait and Posture 7:77, 1998; Physiopedia, "Running Biomechanics".
+
+What a file of an animation cannot say and running needs: a body that leaves the ground. The floor lifts the body so that the lower foot stands; in running there is a time with no foot on the ground, and the file has no track for the body's height. The guide (`docs/dev/add-an-animation.md`, "What a file cannot say") tells its reader to stop and ask in such a case.
+
+Smaller things the same texts would have to give: the time of a stride at a named speed; the arms (elbow at about 90 degrees, the upper arm back to about 45, in words, in Wikipedia's page; no moments of the stride); a lean of the trunk, which the plan would set once when the movement is chosen.

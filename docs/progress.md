@@ -1,51 +1,67 @@
-The hip is counted anew and the landing foot now meets the floor; slice 2, from the front, is done and is smaller than planned. Running is not begun: it has no source for its muscles. I wait for your look.
+Walking is finished and waits for your acceptance; running is out of this goal and stands on the roadmap as goal 9. The checks pass, I tried the result by real clicks in a narrow and a wide window, and an agent that had only the guide added a movement with it. Not verified: the mended guide by a second agent, the anatomy by anyone trained, a phone. Next: your look, the human's chance to look, then your acceptance and your words to merge and to release.
 
-Candidate: `c571519` on `dev/feat-walking-running`, draft pull request 12. `npm run check` (255 tests) and `npm run smoke` passed there, on my machine.
+Result: the code at `5096198` on `dev/feat-walking-running`, draft pull request 12; the handover's commit adds documents only. `npm run check` (255 tests) and `npm run smoke` passed on my machine with these documents.
 
-## The hip
+## What a person gets, beyond version 0.5.0
 
-I looked for about half an hour for a text I could read that says the thigh goes 20 degrees forward and 20 back against the upright while the hip's 30 and 10 are counted against a tilted pelvis. None says it plainly. Two give the second set of numbers without saying from where they count: a handout of a physical therapy residency (Godges, 2007: 25 forward, 20 back) and a course's slide deck after the Rancho Los Amigos terms (20 forward, 20 back, called "apparent"). So your fallback holds:
+- In the Move mode, "Walking": play, pause, a slider over the stride, three speeds, the working muscles marked on both legs as the stride goes, "From the side" and "From the front", a floor under the feet, and a list of what a walking body does and this model does not.
+- The right longus colli, which the model lacked.
+- For an agent: a guide by which a new movement is one data file and one line in a list.
 
-- The six angles of the hip are the chapter's less 10: 20, 20, 17 behind, 10 behind, 10, 20. Each is marked "set by the builder" and names the chapter's number and the reason.
-- 17 behind and not 20: this model's hip goes 17 degrees behind and no further.
-- Measured: the landing foot is 28 mm above the floor at the landing and stands from 8 per cent of the stride on. It leaves at about 57 per cent, where the texts have 62. Late in its swing the swinging foot comes down to the floor's height for a moment. No foot is further than 36 mm from the floor.
-- The line under "Not shown" and the README say what remains and why the hip is counted so. The guide for a new animation tells its reader to check the count by the floor.
+## Slice 4: the guide tried
 
-## Slice 2, from the front
+A sub-agent got the guide, an invented text about marching on the spot, and nothing else. In about ten minutes it wrote the file; the checks passed at its first run; it read none of the app's code. It wrote down 24 stumbles. What came of them:
 
-- "From the front" was built in slice 1. Tried again at both sizes: it turns the view, the play and the stepping do not.
-- The hip's 4 degrees towards the middle are not drawn. This is a change from the plan, and mine. The chapter says the pelvis falls on the unsupported side and so gives the hip its adduction; a lecture of the University of Washington says the same. It is again the hip against the pelvis. This pelvis does not drop, so moving the thigh would draw the pelvis's movement as the leg's. "Not shown" says so. If you want it drawn all the same, it is one track in the file.
-- The arms stay still. No text I could read gives the shoulder's angle forward and back and the elbow's bend with their moments in the stride. One paper gives the elbow's whole range, 30 degrees, and is at odds with itself about the shoulder.
+- A fault of the app, which my own looks had missed: a movement opened by a link at a place where one leg stands straight drew the body 35 cm through the floor. Walking never showed it, because both of its legs are bent in every pose. Mended, and tried again by link with the trial's file.
+- A script can now read what an eye could not check: the angle of every joint, the names of the marked parts, how high each foot is above the floor. Choosing a movement by script now waits until the body stands in its first pose.
+- The guide says more: what to do when the model lacks what the text describes, in three cases; where the parts of a named group may come from, never from memory; thirteen small facts.
+- Its movement is not shipped. Its file is kept with the notes of the trial.
+
+What the trial does not show: one agent, one invented text. The mended guide was not tried again.
+
+## Running, taken out
+
+As you wrote, the documents change with this handover:
+
+- The roadmap: goal 6 is walking; goal 9 is running, begun when its angles and its muscles both have a source. It names the data set, its licence and size as you read them, and that the download waits for the human.
+- The README says that running is not in the app, and for what it waits.
+- The plan has a note at its head. The record's criterion AC8 points to goal 9.
+- What I learned about running's sources is in one place: the notes of the sources, "Running: what goal 9 takes over". It names one more thing running needs and a file cannot say yet: a body that leaves the ground.
+
+I have nothing that speaks against accepting walking alone.
 
 ## What to try
 
 Start the app from the branch (`npm run dev`). In a window 380 by 719:
 
 - The landing: `http://localhost:5173/#layers=skeleton,muscles&view=-3.1457,0.6583,0.1008,-0.0006,0.6583,0.1008&move=rest&stride=walking:0`
-- Late in the left leg's swing, where the swinging foot comes down to the floor's height: the same with `stride=walking:34`
 - Toe-off, a little early: the same with `stride=walking:58`
+- "Play", then "From the front", then "Leave".
 
-Then "From the front" and "Play".
+Load the page anew after pasting a link into a tab that already shows the app; a link is read when the page loads.
 
 ## What I tried and what I did not
 
-- At 380 by 719 and 1280 by 800, "skeleton" and "muscles", at this candidate: "From the front", "From the side", "Play" and "Pause" by real clicks; the stride stepped by script; the view the same before and after the play; no error in the console. The other buttons, the speed and the slider's drag were tried by clicks at `b26794b` and not again.
-- Poses a second, drawn: your 21 at `21aa416` stands; I did not measure again, and my pane cannot.
-- Not tried: the skin and the other layers by hand, "A quarter", a phone, a weak machine. Nobody trained in anatomy has read the file.
+- At `5096198`, at 380 by 719 and 1280 by 800, "skeleton" and "muscles", by real clicks: "Move", "Walking", "From the side", "Play", "Pause", "Leave". The view was the same before and after the play; nothing overflowed sideways; no error in the console; a link at 40 per cent opened at 40.
+- Tried at earlier commits and not again: "From the front" (`c571519`); the speeds and a drag of the slider (`b26794b`).
+- Poses a second, drawn: your 21 and 22 stand. I did not measure at `5096198`, and my pane cannot; the floor's reckoning there looks at a few more bones in each pose.
+- Not tried: the skin and the other layers by hand, a phone, a weak machine. Nobody trained in anatomy has read the file.
 
 ## The numbers and their sources
 
-- 29 angles: 15 from the chapter; 4 with the chapter's angle at a per cent that I set; 10 set by me, the 6 of the hip and the 4 of the toes after the heel has risen.
-- The parts of the stride, the rows of muscles and the time of a stride: as at the last handover.
+- 29 angles: 15 from the chapter; 4 with the chapter's angle at a per cent that I set; 10 set by me, the 6 of the hip and the 4 of the toes.
+- 7 parts of the stride: 4 from Thompson's page, 3 set by me.
+- 20 rows of muscles, none set by me: 12 on both texts, 7 on the chapter alone, 1 on Thompson's page alone.
+- The time of a stride: set by me.
 
-## Running
+## Left as it is
 
-- Angles: the data set waits for the human's word, as you wrote.
-- Muscles: I have nothing that carries rows. Wikipedia's "Running" describes the stride in words, with a time when no foot is on the ground, and names a few muscles without per cent. A review in PLOS ONE is about a way of measuring. Physiopedia and PubMed refuse an automated reader. Thompson's page is of walking only.
-- So both gaps are open, and running is not built.
+- A link pasted into an open tab changes nothing until the page is loaded again. That holds for every field of a link since the first release. It is small and would be a change of its own.
+- The arms stay still and the hip's 4 degrees sideways are not drawn, as you confirmed.
+- The version's number is still 0.5.0; it changes with the release.
 
 ## Next
 
-Yours: the look. And one choice: slice 4, the trial of the guide by a sub-agent that has nothing else, can go ahead now while running waits, or wait for running. I recommend now: the guide is the part of this goal that outlasts it, and the hip showed what it has to warn of.
+Yours: the look at slice 4 and at the documents; then, after the human has had the chance to look, the acceptance and the words to merge and to release, in your own words. I do nothing more on this result until then. Meanwhile I try running's two texts in the browser pane, as you asked, and tell you what could be read.
 
-Source: [work record](/docs/progress-agent.md), build-4; [notes of the sources](/docs/workstreams/active/feat-walking-running/sources.md).
+Source: [work record](/docs/progress-agent.md), handover-1; [the trial of the guide](/docs/workstreams/active/feat-walking-running/guide-trial.md); [notes of the sources](/docs/workstreams/active/feat-walking-running/sources.md).
