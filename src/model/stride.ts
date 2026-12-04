@@ -132,3 +132,65 @@ export function workingAt(animation: Animation, at: number, side: string): Anima
   const own = atOfSide(at, side);
   return animation.muscles.filter((row) => row.active.some((stretch) => inStretch(own, stretch.from, stretch.to)));
 }
+
+/** Metres a second, each second: how fast a falling body gains speed. */
+export const GRAVITY = 9.81;
+
+/**
+ * The sides of the body that have a foot on the ground at a place in the
+ * stride, as the file says it. A file without `ground` says nothing, and a
+ * foot carries the body at every place.
+ */
+export function onGround(animation: Animation, at: number): string[] {
+  const ground = animation.ground;
+  if (!ground) return [LEADING_SIDE, OTHER_SIDE];
+  return [LEADING_SIDE, OTHER_SIDE].filter((side) => inStretch(atOfSide(at, side), ground.from, ground.to));
+}
+
+/** In words for the panel: which foot is on the ground. */
+export function groundWords(sides: readonly string[]): string {
+  if (sides.length === 0) return 'No foot on the ground';
+  if (sides.length > 1) return 'Both feet on the ground';
+  const side = sides[0]!;
+  return `${side.charAt(0).toUpperCase()}${side.slice(1)} foot on the ground`;
+}
+
+/** A stretch of the stride in which no foot is on the ground: from the leaving of one foot to the landing of the other. */
+export interface Float {
+  from: number;
+  to: number;
+  /** Its length in per cent of the stride. */
+  length: number;
+}
+
+/** The floats of a stride: two when a foot is on the ground for less than half of it, else none. */
+export function floatsOf(animation: Animation): Float[] {
+  const ground = animation.ground;
+  if (!ground) return [];
+  const stance = wrap(ground.to - ground.from);
+  if (stance <= 0 || stance >= 50) return [];
+  const length = 50 - stance;
+  return [
+    { from: wrap(ground.to), to: wrap(ground.from + 50), length },
+    { from: wrap(ground.to + 50), to: wrap(ground.from), length },
+  ];
+}
+
+/** The float that a place of the stride lies in, and how far through it the place is, from 0 to 1. */
+export function floatAt(animation: Animation, at: number): { float: Float; share: number } | null {
+  for (const float of floatsOf(animation)) {
+    if (inStretch(at, float.from, float.to)) return { float, share: wrap(at - float.from) / float.length };
+  }
+  return null;
+}
+
+/**
+ * How high the body is lifted at a place in a float, in metres. Between the
+ * leaving of one foot and the landing of the other nothing carries the body,
+ * and it follows the arc of a thing thrown: from the lift it had at the
+ * leaving to the lift it has at the landing, in `seconds`, under gravity.
+ * The arc is this app's reckoning, from the time of the float alone.
+ */
+export function arcLift(liftAtLeaving: number, liftAtLanding: number, share: number, seconds: number): number {
+  return liftAtLeaving + (liftAtLanding - liftAtLeaving) * share + (GRAVITY / 2) * seconds * seconds * share * (1 - share);
+}

@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type Animation, type AnimationKey } from '../src/content/animations';
 import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
 import type { JointsFile } from '../src/model/movement';
-import { atOfSide, curveAt, fromRest, inStretch, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import { arcLift, atOfSide, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
 
@@ -79,6 +79,79 @@ describe('places and stretches of a stride', () => {
   });
 });
 
+describe('a stride that leaves the ground', () => {
+  // A made-up movement: the leading foot is on the ground for the first 30 per cent of the stride.
+  const hop = { ground: { from: 0, to: 30, source: 'builder: a test' } } as unknown as Animation;
+  const stroll = { ground: { from: 0, to: 62, source: 'builder: a test' } } as unknown as Animation;
+  const silent = {} as unknown as Animation;
+
+  it('has a foot on the ground where the file says so, the other foot half a stride later', () => {
+    expect(onGround(hop, 0)).toEqual(['right']);
+    expect(onGround(hop, 29.9)).toEqual(['right']);
+    expect(onGround(hop, 30)).toEqual([]);
+    expect(onGround(hop, 49.9)).toEqual([]);
+    expect(onGround(hop, 50)).toEqual(['left']);
+    expect(onGround(hop, 79.9)).toEqual(['left']);
+    expect(onGround(hop, 80)).toEqual([]);
+    expect(onGround(hop, 100)).toEqual(['right']);
+    // In walking both feet are on the ground for a while.
+    expect(onGround(stroll, 5)).toEqual(['right', 'left']);
+    expect(onGround(stroll, 55)).toEqual(['right', 'left']);
+    // A file that says nothing: a foot carries the body at every place.
+    expect(onGround(silent, 37)).toEqual(['right', 'left']);
+  });
+
+  it('has two floats when a foot is on the ground for less than half of the stride, else none', () => {
+    expect(floatsOf(hop)).toEqual([
+      { from: 30, to: 50, length: 20 },
+      { from: 80, to: 0, length: 20 },
+    ]);
+    expect(floatsOf(stroll)).toEqual([]);
+    expect(floatsOf(silent)).toEqual([]);
+    expect(floatsOf({ ground: { from: 0, to: 50, source: 'builder: a test' } } as unknown as Animation)).toEqual([]);
+    // A stance that runs over the end of the stride.
+    expect(floatsOf({ ground: { from: 90, to: 20, source: 'builder: a test' } } as unknown as Animation)).toEqual([
+      { from: 20, to: 40, length: 20 },
+      { from: 70, to: 90, length: 20 },
+    ]);
+  });
+
+  it('knows the float a place lies in and how far through it', () => {
+    expect(floatAt(hop, 29)).toBeNull();
+    expect(floatAt(hop, 30)).toEqual({ float: { from: 30, to: 50, length: 20 }, share: 0 });
+    expect(floatAt(hop, 40)!.share).toBeCloseTo(0.5, 9);
+    expect(floatAt(hop, 50)).toBeNull();
+    expect(floatAt(hop, 95)!.share).toBeCloseTo(0.75, 9);
+    expect(floatAt(hop, 100)).toBeNull();
+    expect(floatAt(silent, 40)).toBeNull();
+  });
+
+  it('carries the body along the arc of a free fall: it begins and ends where the feet leave and land', () => {
+    expect(arcLift(0.02, 0.05, 0, 0.1)).toBeCloseTo(0.02, 12);
+    expect(arcLift(0.02, 0.05, 1, 0.1)).toBeCloseTo(0.05, 12);
+    // Between equal heights the top is in the middle, a height of g t squared over 8 above them.
+    expect(arcLift(0, 0, 0.5, 0.2)).toBeCloseTo((GRAVITY * 0.2 * 0.2) / 8, 12);
+    expect(arcLift(0, 0, 0.25, 0.2)).toBeCloseTo(arcLift(0, 0, 0.75, 0.2), 12);
+    // The fall is the fall of a stone: over each small step the upward speed drops by g times the step.
+    const seconds = 0.14;
+    const height = (share: number) => arcLift(0.01, 0.03, share, seconds);
+    const step = 0.001;
+    for (const share of [0.1, 0.5, 0.9]) {
+      const bend = (height(share + step) - 2 * height(share) + height(share - step)) / (step * seconds) ** 2;
+      expect(bend).toBeCloseTo(-GRAVITY, 4);
+    }
+    // No time in the air, no arc.
+    expect(arcLift(0.02, 0.02, 0.5, 0)).toBeCloseTo(0.02, 12);
+  });
+
+  it('says in words which foot is on the ground', () => {
+    expect(groundWords(onGround(hop, 10))).toBe('Right foot on the ground');
+    expect(groundWords(onGround(hop, 60))).toBe('Left foot on the ground');
+    expect(groundWords(onGround(hop, 40))).toBe('No foot on the ground');
+    expect(groundWords(onGround(stroll, 5))).toBe('Both feet on the ground');
+  });
+});
+
 describe('a joint that stands bent at rest', () => {
   it('is turned from where it stands, by the rule of the sliders: under three degrees the rest position counts as straight', () => {
     expect(fromRest(60, { flexion: 1.7 }, 'flexion')).toBe(60);
@@ -143,6 +216,19 @@ describe('the files of the predefined movements', () => {
         expect(animation.strideSeconds.value).toBeGreaterThan(0.2);
         expect(animation.strideSeconds.value).toBeLessThan(5);
         cited(animation.strideSeconds.source, 'strideSeconds');
+      });
+
+      it('says, if the body leaves the ground, when the leading foot is on it, with its source', () => {
+        const ground = animation.ground;
+        if (!ground) return;
+        expect(ground.from, 'ground.from').toBeGreaterThanOrEqual(0);
+        expect(ground.from, 'ground.from').toBeLessThan(100);
+        expect(ground.to, 'ground.to').toBeGreaterThanOrEqual(0);
+        expect(ground.to, 'ground.to').toBeLessThan(100);
+        expect(ground.to, 'ground: a foot that is never on the ground, or always').not.toBe(ground.from);
+        cited(ground.source, 'ground');
+        // A file that names the ground and has no float does not need the field: leave it out.
+        expect(floatsOf(animation).length, 'ground: the foot is on the ground for half the stride or more, so nothing floats; leave "ground" out').toBe(2);
       });
 
       it('cuts the whole stride into named parts, each with its source', () => {

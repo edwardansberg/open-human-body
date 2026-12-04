@@ -63,6 +63,12 @@ export interface Animation {
   sources: Record<string, string>;
   /** How long one stride takes at the speed of life. */
   strideSeconds: { value: number; source: string };
+  /**
+   * Only for a movement in which the body leaves the ground: the stretch of the stride, in per cent, in which the
+   * leading foot is on the ground. The other foot follows half a stride later. Where neither is, the body follows
+   * the arc of a free fall. Without it a foot carries the body at every place of the stride, as in walking.
+   */
+  ground?: { from: number; to: number; source: string };
   phases: AnimationPhase[];
   tracks: AnimationTrack[];
   muscles: AnimationMuscle[];

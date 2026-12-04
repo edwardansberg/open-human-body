@@ -7,7 +7,7 @@ import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
-import { fromRest, LEADING_SIDE, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
+import { arcLift, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -82,6 +82,8 @@ export class App {
     lift: number;
     /** How high the lowest point of each foot lies above the floor, in metres, by the side of the body. */
     clearance: Record<string, number>;
+    /** The floats of the stride, where no foot is on the ground, each with the body's lift at the leaving and at the landing. */
+    floats: { from: number; liftFrom: number; liftTo: number }[];
   } | null = null;
   private readonly strideParts = new Map<string, number[]>();
 
@@ -763,6 +765,7 @@ export class App {
       restLowest: Math.min(...feet.map((index) => this.catalog.parts[index]!.min[1])),
       lift: 0,
       clearance: {},
+      floats: [],
     };
     this.viewer.setFloor(true);
     // The first pose sorts every point of the legs to a bone: the sign first.
@@ -770,6 +773,7 @@ export class App {
     const posed = new Promise<void>((resolve) =>
       this.afterSign(() => {
         try {
+          this.measureFloats();
           this.poseStride();
         } finally {
           resolve();
@@ -864,24 +868,18 @@ export class App {
     return found;
   }
 
-  /** Sets the body to the place in the stride: every joint in one call, the marks when a muscle begins or ends its work, and the floor under the lower foot. */
-  private poseStride(): void {
-    const stride = this.stride;
-    const mover = this.mover;
-    if (!stride || !mover) return;
+  /**
+   * Bends every joint to a place in the stride and measures the feet: how low the lowest bone of each foot lies, by
+   * the side of the body, and by how much the body has to be lifted so that the lower foot stands on the floor.
+   */
+  private bendStride(at: number): { carried: number; low: Record<string, number> } {
+    const stride = this.stride!;
+    const mover = this.mover!;
     mover.setAngles(
-      poseAt(stride.tracks, stride.at).map(({ jointId, axis, degrees }) => {
+      poseAt(stride.tracks, at).map(({ jointId, axis, degrees }) => {
         return { jointId, axis, angle: (fromRest(degrees, mover.joint(jointId)?.bentAtRest, axis) * Math.PI) / 180 };
       }),
     );
-    const working = [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(stride.animation, stride.at, side).map((row) => ({ side, row })));
-    const key = working.map(({ side, row }) => `${side} ${row.name}`).join('|');
-    if (key !== stride.marked) {
-      stride.marked = key;
-      const marks = new Map<number, Mark>();
-      for (const { side, row } of working) for (const index of this.partsOfRow(row, side)) marks.set(index, 'works');
-      this.model.setMarks(marks);
-    }
     // The floor: the whole body is lifted or lowered, as one piece, so that the lowest bone of the lower foot lies as
     // high as the feet's lowest bone lies at rest. This is the app's own reckoning, not a number of a source.
     const low: Record<string, number> = {};
@@ -896,8 +894,51 @@ export class App {
       if (lowest < (low[side] ?? Infinity)) low[side] = lowest;
     }
     const lowest = Math.min(...Object.values(low));
-    stride.lift = Number.isFinite(lowest) ? stride.restLowest - lowest : 0;
-    stride.clearance = Object.fromEntries(Object.entries(low).map(([side, y]) => [side, Math.round((y - lowest) * 10000) / 10000]));
+    return { carried: Number.isFinite(lowest) ? stride.restLowest - lowest : 0, low };
+  }
+
+  /**
+   * For a movement that leaves the ground: the body's lift where each float begins and where it ends, measured once
+   * when the movement is chosen. Between the two the body follows the arc of a free fall.
+   */
+  private measureFloats(): void {
+    const stride = this.stride;
+    if (!stride || !this.mover) return;
+    stride.floats = floatsOf(stride.animation).map((float) => ({
+      from: float.from,
+      liftFrom: this.bendStride(float.from).carried,
+      liftTo: this.bendStride(float.to).carried,
+    }));
+  }
+
+  /** Sets the body to the place in the stride: every joint in one call, the marks when a muscle begins or ends its work, and the floor under the lower foot, or under the body's arc while no foot is on the ground. */
+  private poseStride(): void {
+    const stride = this.stride;
+    const mover = this.mover;
+    if (!stride || !mover) return;
+    const { carried, low } = this.bendStride(stride.at);
+    const working = [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(stride.animation, stride.at, side).map((row) => ({ side, row })));
+    const key = working.map(({ side, row }) => `${side} ${row.name}`).join('|');
+    if (key !== stride.marked) {
+      stride.marked = key;
+      const marks = new Map<number, Mark>();
+      for (const { side, row } of working) for (const index of this.partsOfRow(row, side)) marks.set(index, 'works');
+      this.model.setMarks(marks);
+    }
+    // While a foot is on the ground the floor carries the lower foot. In a float nothing carries the body: it follows
+    // the arc of a free fall from its lift at the leaving to its lift at the landing, in the float's true time.
+    // No foot is drawn under the floor: where the arc would put one there, the foot's own height wins.
+    let lift = carried;
+    const floating = floatAt(stride.animation, stride.at);
+    const measured = floating && stride.floats.find((f) => f.from === floating.float.from);
+    if (floating && measured) {
+      const seconds = (floating.float.length / 100) * stride.animation.strideSeconds.value;
+      lift = Math.max(carried, arcLift(measured.liftFrom, measured.liftTo, floating.share, seconds));
+    }
+    stride.lift = lift;
+    // The height, in the body's own measure, that lies on the floor.
+    const floor = stride.restLowest - lift;
+    stride.clearance = Object.fromEntries(Object.entries(low).map(([side, y]) => [side, Math.round((y - floor) * 10000) / 10000]));
     this.viewer.setBodyLift(stride.lift);
     stride.poses++;
     this.viewer.invalidate();
@@ -921,8 +962,18 @@ export class App {
         phase: phaseAt(animation, stride.at, side)?.name ?? '',
         rows: workingAt(animation, stride.at, side).map((row) => ({ name: row.name, does: row.does, how: row.how, note: row.note, source: row.source, parts: this.partsOfRow(row, side) })),
       })),
+      ground: animation.ground ? groundWords(onGround(animation, stride.at)) : null,
       notShown: [...stride.tracks.notShown.map((n) => n.says), ...animation.notShown.map((n) => n.says)],
-      sources: [...Object.entries(animation.sources).map(([key, text]) => `${key}: ${text}.`), `Time of a stride: ${animation.strideSeconds.source}.`],
+      sources: [
+        ...Object.entries(animation.sources).map(([key, text]) => `${key}: ${text}.`),
+        `Time of a stride: ${animation.strideSeconds.source}.`,
+        ...(animation.ground
+          ? [
+              `When a foot is on the ground: ${animation.ground.source}.`,
+              'While no foot is on the ground: the body follows the arc of a free fall, from the height at which the one foot left to the height at which the other lands. That is this app\'s reckoning, not a measure.',
+            ]
+          : []),
+      ],
     };
   }
 
@@ -1111,6 +1162,8 @@ export class App {
             lift: this.stride.lift,
             // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.
             clearance: this.stride.clearance,
+            // The sides whose foot is on the ground, as the file says it: both where the file says nothing, none in a float.
+            onGround: onGround(this.stride.animation, this.stride.at),
             // Poses a second over the last two seconds of the play, as they were drawn; null until two seconds have been played.
             posesPerSecond: this.stride.rate,
           }

@@ -36,3 +36,17 @@ Fukuchi, Fukuchi and Duarte, PeerJ 5:e3298, 2017, https://peerj.com/articles/329
 - The hip's count is not settled by the processed files. A number has to come off the hip's curve for a pelvis that stands upright, and the floor has to find it.
 - The body's rise and fall can be had without any angle: the upward force in newtons per kilogram, less gravity, is the body's upward acceleration; summed twice over a stride of 0.70 seconds it gives the height of the body's centre through the stride, up to a constant. That is the check on the arc of a free fall that the plan proposes for the time when no foot is on the ground.
 - Novacheck's own measures are at 3.2 m/s, with toe-off at 39 per cent; the data set's nearest speed is 3.5.
+
+## The download, refused on 2026-12-04
+
+After the owner session's approval the builder read Figshare's own listing of the files once more and named 40 of them: the 39 `RBDSnnnprocessed.txt` and the newer `RBDSinfo.txt` (142,235 bytes). The command that would have fetched them into `.cache/rbds/` was refused by the permission check of the builder's session. The builder stopped and tried no other way. No file of the data set is on this machine; `.cache/rbds/` does not exist. The human's allowance was given in the owner session; lifting the refusal in the builder's session is the human's.
+
+## The zero of the knee and of the ankle, from the paper only
+
+The owner session asked how the standing trial was used. Read again on 2026-12-04 in the paper's methods; `RBDSinfo.txt` could not be read, see above.
+
+- The standing trial is a calibration. The runner stands for one second with the feet set by a template, and the markers on the bony landmarks are recorded; from them the frames of the pelvis, thigh, shank and foot are set.
+- The angles are Cardan angles between those frames. The paper does not say that the angles of the standing trial were taken off, or that the standing body reads zero.
+- The builder's reading, not verified: the knee and the ankle are then counted between measured frames, not from this model's standing body, as the hip is. A standing runner's knee is likely to read a few degrees and the ankle may read more, by how the foot's frame is laid.
+- So the floor may have three numbers to find and not one. Slice 0 says which were found and how well they fit. Two checks need no floor: the knee's least bend through the stride, against Novacheck's words; and the ankle's angle at the middle of stance. If one number a joint does not do, the owner session is asked.
+- The standing trials themselves, `RBDSnnnstatic.txt`, would settle it, but they are marker files: only on a later word of the owner session.

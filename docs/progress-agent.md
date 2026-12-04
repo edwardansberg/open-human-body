@@ -1,13 +1,13 @@
 # Active workstream: feat-running
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The plan is written; nothing is built and nothing is downloaded before the owner session approves it.
-Next action: Owner session: approve the plan or change it, and answer its six questions. Agent: nothing on this goal until then. If the human's word on the merge of goal 6 comes first, that merge and the release go first.
+State revision: build-1
+Status: Implementing
+Current gate: Slice 0 needs 40 files of the data set. The builder's session refused their download; lifting that is the human's, in the builder's session.
+Next action: Human: allow the download in the builder's session, or say otherwise; the merge and the release of goal 6 wait there for the same word. Agent: nothing on slices 0, 2 and 3 until the files are there; no other way to them is tried.
 Workspace: /docs/workstreams/active/feat-running/
 Repository / branch: `open-human-body`, `dev/feat-running`, begun at `7251498`, the closeout of goal 6
 Implementation base: `7251498a17f1e011be1da34783109310bb64fdff`
-Snapshot observation: 2026-12-04, agent, local checkout at `7251498` with the plan uncommitted.
+Snapshot observation: 2026-12-04, agent, local checkout at `f404607` with slice 1 uncommitted.
 
 ## Goal and scope
 
@@ -17,43 +17,37 @@ Excluded: a pelvis that moves; other speeds than one; a second trial of the guid
 
 ## Decisions and authorization
 
-- The owner session, 2026-12-04, named running the next goal, before goal 7: "Begin it with the planning step and stop at "Awaiting plan approval"." Its reading of the sources is on the roadmap; the plan follows it and says where it asks.
-- The owner session, 2026-12-04, later: the plan goes on a branch of its own that begins at `7251498` and does not wait for the release. "No download before my approval." The plan names the 39 processed files and the table of the runners, about 4.6 MB; the marker files only on a later word of the owner session.
-- The data set: the human allowed the download of this one, Fukuchi, Fukuchi and Duarte at Figshare, doi 10.6084/m9.figshare.4543435, on 2026-12-04, as the owner session reports: kept outside the repository, only worked-out angles go in, with the credit; no other download.
+- The owner session approved the plan at plan-1 (`f404607`) on 2026-12-04: "Begin with slice 0." Its words: [approval](/docs/workstreams/active/feat-running/approval.md).
+- Its six answers: the 39 processed files and `RBDSinfo.txt` into `.cache/rbds/`, the marker files only on a later word; the hip's count by the floor, the marker files only on its word if that fails 2 centimetres through stance; the arms hang, said; the trunk is not leaned, said; the marks follow the measured activity, with one line on the push after it; tensor fasciae latae and adductor magnus are left out, with the reason.
+- Its additions: if the builder's permission check refuses the download, stop and say so; look how the standing trial was used, since the knee and the ankle may not count from the standing body either, and come to it if one number a joint does not do; before slice 0's first commit show by Git that nothing under `.cache/` is tracked or staged.
+- The data set: allowed by the human on 2026-12-04 in the owner session, this one only (doi 10.6084/m9.figshare.4543435), kept outside the repository; only worked-out angles go in, with the credit.
 - Novacheck's paper: cited as the paper, with where it was read; no copy kept anywhere.
-- The conditions of goal 6 hold: the view never moves by itself; a slider over the stride; every row its source; evidence at 380 by 719 and in a wide window; push early.
-- Observed 2026-12-04: the builder's session refused the merge of goal 6's pull request although the owner session had given the word. The owner session put it to the human. The builder tries neither merge nor release again until the human's word comes in its own session; then they go before this goal. This branch then takes the main version in by a merge.
-- Not authorized: any building, any download, before the plan is approved.
+- The conditions of goal 6 hold: the view never moves by itself; every row its source; evidence at 380 by 719 and in a wide window; every slice ends in a pushed commit.
+- Observed 2026-12-04: the builder's session refused the download, as it had refused the merge of goal 6. The builder stopped both times and asked nobody to act in its place. If the human's word on the merge comes, merge and release go first; this branch then takes the main version in by a merge.
+- The builder's own decision: slice 1 before slice 0, because it needs none of the data.
 
 ## Acceptance criteria and plan
 
-Proposed at plan-1; details, sources and slices: the [plan](/docs/workstreams/active/feat-running/plan.md).
+Criteria R1 to R9, sources and slices: the [plan](/docs/workstreams/active/feat-running/plan.md).
 
-- R1: "Running" can be chosen, played, paused and stepped by the slider, at the three speeds; the marked muscles change with the stride on both legs.
-- R2: twice in a stride no foot is on the floor, the app says so in words, and at no per cent is a foot under the floor; measured by script at every per cent.
-- R3: every angle cites the data set and its count of runners, or says "set by the builder" with the reason; every row of muscles cites its text and section; a test fails otherwise.
-- R4: the numbers are checked against the data set's own paper, Novacheck's knee and toe-off, and the body's rise from the ground's force; each difference is said.
-- R5: the hip's count is found by the floor and its fit is said; if no single number fits within 2 centimetres, the owner session is asked first.
-- R6: the view never moves by itself; walking is unchanged.
-- R7: the app and `DATA-LICENSE.md` credit the data set; the repository holds none of its files.
-- R8: the guide and the scripting page say how a file tells when a foot is on the ground.
-- R9: `npm run check` and `npm run smoke` pass; tried at 380 by 719 and 1280 by 800.
-
-Slices: 0 the numbers, downloaded and checked, no change of the app; 1 the float in the player; 2 running from the side with the hip's count, then the owner session's look; 3 muscles, texts, credit and the handover.
-
-Asked of the owner session, each a decision of its own: the files; the hip's count by the floor; the arms; the trunk; marks by measured activity; the two rows that stand on Physiopedia alone.
+- Slice 0, the numbers: waits for the files.
+- Slice 1, the float in the player: built. Covers R8, and of R2 and R6 what can be shown without running.
+- Slice 2, running from the side with the hip's count, then the owner session's look with links of a paused stride at the landing, in the float and at toe-off: waits.
+- Slice 3, muscles, texts, credit, handover: waits.
 
 ## Evidence and unresolved risks
 
-Read for the plan on 2026-12-04, nothing downloaded: the [notes of the sources](/docs/workstreams/active/feat-running/sources.md).
+Measures and what they do not cover: [evidence](/docs/workstreams/active/feat-running/evidence.md). Sources: [notes](/docs/workstreams/active/feat-running/sources.md).
 
-- Verified by reading: the data set offers its files singly; the processed files hold hip, knee and ankle and the ground's force at each per cent of the stride for three speeds; the hip is the thigh against the pelvis.
-- Inference requiring validation: that the columns are as the paper's Table 3 says; slice 0 checks it against the paper's Table 4.
-- Risk: the hip's count. The pelvis's lean is not in the processed files; the floor has to find one number, as in walking, and may not.
-- Risk: the muscles are as coarse as Novacheck's text, by halves of stance and swing; his bars are in a figure.
-- Risk: the arms and the trunk have no source with numbers.
-- No check was run for this plan: it changes documents only. `npm run check` and `npm run smoke` passed at `7251498` on the builder's machine and on the host.
+- Check: `npm run check` (261 tests) and `npm run smoke`. Basis: run by the agent, 2026-12-04, on the tree of this commit. Result: Passed.
+- Check: a made-up movement with a float, every per cent, at 380 by 719. Basis: script and look by the agent. Result: Passed. No foot under the floor; both feet off it in the floats; the arc as reckoned by hand. Scope: one made-up file; not a wide window.
+- Check: walking unchanged. Basis: script at every per cent, then real clicks. Result: Passed. Scope: 380 by 719.
+- Check: nothing of the data set in Git. Basis: `git ls-files .cache` and `git status --short .cache` print nothing; `git check-ignore -v .cache/rbds/x.txt` prints `.gitignore:3:.cache/`; `.cache/rbds/` does not exist. Result: Passed, 2026-12-04.
+- Pending: the host's jobs on this commit.
+- Risk: the zero of the knee and of the ankle. The paper calls the standing trial a calibration and does not say the standing body reads zero; `RBDSinfo.txt` is unread. The floor may have three numbers to find.
+- Risk: the hip's count; the muscles as coarse as Novacheck's text; no numbers for arms and trunk.
+- Not verified: the line under "Sources" on the arc has not been seen drawn, since no movement in the app has a float.
 
 ## Human review and next gate
 
-Next review: the owner session's approval of the plan at plan-1. After slice 2 its look at running from the side, in the preview at 380 by 719.
+Next: the human's word in the builder's session. Then slice 0, and after slice 2 the owner session's look in the preview at 380 by 719.

@@ -86,6 +86,20 @@ The key `builder` is not listed and means "set by the builder". Use it where no 
 
 How long one stride takes at the speed of life. The play keeps this time on every machine. Where no text gives it, it is yours to set: `builder`, with the sentence that no text gives it. Play it at "As in life" and change it until it does not look hurried or slowed; that is all the ground it has, and the source says so.
 
+### `ground`, only for a body that leaves the ground
+
+```
+"ground": { "from": 0, "to": 39, "source": "..." }
+```
+
+Leave it out for a movement in which a foot is always on the ground, as in walking: then the lower foot carries the body at every place, and that is all the app needs.
+
+Write it for a movement with a time in the air. It says from which per cent to which the right foot is on the ground; the left follows half a stride later, like everything else. It needs a source like any number: a text or a measure that says when the foot leaves. Where neither foot is on the ground, the app lets the body follow the arc of a free fall: from the height it had when the one foot left to the height it has when the other lands, in the true time between them, which the app works out from `strideSeconds`. The arc is the app's reckoning and the panel says so. No foot is drawn under the floor: where the arc would put one there, the foot's own height wins.
+
+Under the slider the panel then says in words which foot is on the ground, or "No foot on the ground".
+
+The test fails for a `ground` in which the foot is on the ground for half the stride or more: then nothing floats and the field says nothing.
+
 ### `phases`
 
 The named parts of the stride. Together they must cover every place from 0 to 100 once, without a gap and without overlap. A part runs from `from` up to `to`; its end does not belong to it. `name` is what the panel shows: the term, a colon, and a plain sentence ("Midstance: the body passes over the standing foot"). `id` is small letters and hyphens. The panel puts the leg before it ("Right leg: midstance: ..."), so word the name as a part of one leg's stride, also where arms move. Where the text has no terms, choose plain ones and say in the part's source that the word is yours.
@@ -153,7 +167,7 @@ Two things the app does by itself, and the panel says so: the body stays on the 
 - Two sides that are not half a stride apart (a jump with both legs, a throw with one arm).
 - A movement that does not repeat.
 - An angle that depends on another joint (the knee's turn, which the Move mode allows only while the knee is bent: a track for `knee` `medial rotation` is played without that rule).
-- A body that travels or leaves the ground.
+- A body that travels. (One that leaves the ground can be said: `ground`, above.)
 
 If your movement needs one of these, say so and ask before you build it. A pelvis that moves is not on this list: the model cannot move it, and the movement is drawn without it (above, "What the model lacks").
 
@@ -191,7 +205,8 @@ await app.chooseAnimation(null);      // leave it: the body goes back to rest
 - `pose`: the angle of every joint that the file moves, at this place, in degrees from the standing body: `{ joint: "right-hip", axis: "flexion", degrees: 20 }`. Compare it with your text at each named moment. An eye tells 85 degrees from 0, not from 90.
 - `working`: the rows that hold here, with their side. `marked`: the names of the parts that are marked. Deep muscles are hidden behind others in the picture; this list is how you know they are marked.
 - `clearance`: how high the lowest point of each foot is above the floor, in metres: `{ right: 0, left: 0.031 }`. The foot that stands has 0.
-- `lift`: by how much the app lifted the whole body so that the lower foot stands on the floor, in metres; below zero it lowered it.
+- `lift`: by how much the app lifted the whole body so that the lower foot stands on the floor, in metres; below zero it lowered it. In a float it is the height of the arc.
+- `onGround`: the sides whose foot is on the ground as your file says it: `["right"]`, and `[]` in a float. With no `ground` in the file it is always both.
 - `phases`, `at`, `playing`, `speed`, `posesPerSecond`.
 
 The floor is the check that finds what a look does not. Read `clearance` at every per cent of the stride:
@@ -202,7 +217,7 @@ for (let at = 0; at < 100; at++) { app.setStride(at); const c = app.state().stri
 rows.join('\n');
 ```
 
-A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
+A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. In a float both feet should be above 0; a foot at 0 there is one that the arc would have put under the floor, and it tells you that the angles or the time of the float are off. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
 
 Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" the feet and the floor stand above the legend.
 

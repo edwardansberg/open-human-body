@@ -814,3 +814,12 @@ Kind: Gap.
 The owner session accepted the result and gave the words to merge and to release, as the standing agreement lets it. The closeout was written, the host's three jobs passed, and the builder's own tool refused the merge command: to the tool the word had come from another session, not from the person at the keyboard. The same tool had let the builder merge and release five times before under the same agreement. The builder stopped, tried no other way, and did not ask the owner session to merge in its place, since a refusal in one session is not lifted by another. The owner session did not merge either and put it to the human.
 
 The framework says "Host and tool controls always apply", and that was enough to know what to do. What it has no word for is the state that followed: accepted, closed out on its branch, the record already reset to "No active workstream", and not merged for a reason that is nobody's decision yet. `close.md` asks that the closeout stay true after the merge and the release, and it did; but the next goal's plan then had to begin on a branch stacked on an unmerged closeout, which the owner session decided in one message. A copy of the plan's draft for the owner session in the shared notes folder was refused by the tool as well, so for one turn the draft lay only in a temporary folder.
+
+### 94. An allowance given in one session and refused in another, a second time
+
+File: `authority.md`; `collaboration.md`; `build.md`.
+Kind: Gap.
+
+The human allowed the download of one data set in the owner session. The owner session approved the plan, named the files, and added a sentence for the case that the builder's own permission check would refuse them: stop, say so, and it is the human's to lift there. The check did refuse. The sentence saved a turn: the builder did not have to ask what a refusal means for a thing the human had already allowed. It is the second time in one day that a word reached the builder through the owner session and the builder's tool did not take it; the first was the merge, note 93.
+
+What the builder could do alone: the plan had four slices, and one of them, the float, needed nothing of the data. It was built, measured on a made-up file and pushed while the download waits. `plan.md` asks for slices that can be checked one by one; that a plan with a step outside the builder's reach should name which slices do not hang on it is not a thing it says. Here it was luck of the order.

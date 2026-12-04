@@ -91,6 +91,8 @@ export interface StrideView {
   rate: number | null;
   /** The right leg first: the named part of the stride it is in, and the rows that work there. */
   legs: { side: string; phase: string; rows: StrideRow[] }[];
+  /** For a movement that leaves the ground: which foot is on the ground now, in words; null for one that never does. */
+  ground: string | null;
   notShown: string[];
   sources: string[];
 }
@@ -152,7 +154,7 @@ export class MovePanel {
   private readonly strideBox = byId('move-stride');
   private strideKey = 'not drawn yet';
   private strideRowsKey = '';
-  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[] } | null = null;
+  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[]; ground: HTMLElement | null } | null = null;
   /** The joint whose sliders are shown. */
   private chosen = '';
   /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
@@ -284,12 +286,15 @@ export class MovePanel {
         input.addEventListener('input', () => this.actions.setStride(Number(input.value)));
         const legs = stride.legs.map(() => h('p', { class: 'stride-leg' }));
         const rate = h('span', { class: 'stride-rate', title: 'How many poses of the stride this machine draws in a second. The stride takes its true time on any machine; a slow one shows fewer poses of it.' }, '');
-        this.strideParts = { play, input, output, rate, speed, legs };
+        // Said in words as well: on a small window the gap between the feet and the floor is two or three pixels.
+        const ground = stride.ground === null ? null : h('p', { class: 'stride-leg stride-ground', title: 'Which foot is on the ground at this place of the stride' });
+        this.strideParts = { play, input, output, rate, speed, legs, ground };
         this.strideBox.replaceChildren(
           h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
           h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, 'Stride ', output), rate),
           input,
           ...legs,
+          ...(ground ? [ground] : []),
           h(
             'div',
             { class: 'stride-buttons' },
@@ -313,7 +318,8 @@ export class MovePanel {
     if (parts.output.textContent !== percent) parts.output.textContent = percent;
     const rate = stride.rate === null ? '' : `${stride.rate} poses a second`;
     if (parts.rate.textContent !== rate) parts.rate.textContent = rate;
-    parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}`);
+    parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}${stride.ground ? `; ${stride.ground.toLowerCase()}` : ''}`);
+    if (parts.ground && parts.ground.textContent !== (stride.ground ?? '')) parts.ground.textContent = stride.ground ?? '';
     stride.legs.forEach((leg, n) => {
       const line = parts.legs[n]!;
       const [term, ...rest] = leg.phase.split(': ');
