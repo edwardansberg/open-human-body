@@ -10,7 +10,7 @@ import walking from './animations/walking.json';
 export interface AnimationKey {
   /** Per cent of the stride, from 0 up to but not 100. 0 is the moment the leading foot meets the ground. */
   at: number;
-  /** Degrees from the straight, upright position, counted in the direction the joint's axis is named after: a bent knee is positive. */
+  /** Degrees from the body as it stands, straight and upright, counted in the direction the joint's axis is named after: a bent knee is positive, a hip stretched back is negative. */
   degrees: number;
   /** A key of `sources`, a colon, and the heading or table where the number stands; or `builder: ` and why. */
   source: string;

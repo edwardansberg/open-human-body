@@ -7,7 +7,7 @@ import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
-import { LEADING_SIDE, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
+import { fromRest, LEADING_SIDE, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -857,9 +857,7 @@ export class App {
     if (!stride || !mover) return;
     mover.setAngles(
       poseAt(stride.tracks, stride.at).map(({ jointId, axis, degrees }) => {
-        // The file counts from the straight position; a joint of the model may stand a little bent at rest, and its angle counts from there.
-        const fromRest = degrees - (mover.joint(jointId)?.bentAtRest?.[axis] ?? 0);
-        return { jointId, axis, angle: (fromRest * Math.PI) / 180 };
+        return { jointId, axis, angle: (fromRest(degrees, mover.joint(jointId)?.bentAtRest, axis) * Math.PI) / 180 };
       }),
     );
     const working = [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(stride.animation, stride.at, side).map((row) => ({ side, row })));

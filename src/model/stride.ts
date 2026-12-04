@@ -60,6 +60,18 @@ export function curveAt(keys: readonly AnimationKey[], at: number): number {
   return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * m1;
 }
 
+/**
+ * A file counts its degrees from the body as it stands, straight and
+ * upright. A joint of the model may stand bent at rest, and the model turns
+ * it from there. The rule is the one of the joints' sliders (`fitted`): a
+ * bend under three degrees is left alone and the rest position is taken for
+ * straight; a larger one, as the elbow's, is taken off.
+ */
+export function fromRest(degrees: number, bentAtRest: Record<string, number> | undefined, axis: string): number {
+  const bent = Math.round(bentAtRest?.[axis] ?? 0);
+  return Math.abs(bent) < 3 ? degrees : degrees - bent;
+}
+
 /** One joint's turn in a pose: the joint's id with its side, the axis, and degrees as the file counts them. */
 export interface PoseTurn {
   jointId: string;

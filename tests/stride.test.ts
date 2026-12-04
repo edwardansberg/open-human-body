@@ -1,0 +1,299 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { ANIMATIONS, type Animation, type AnimationKey } from '../src/content/animations';
+import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
+import type { JointsFile } from '../src/model/movement';
+import { atOfSide, curveAt, fromRest, inStretch, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import type { ModelIndex } from '../src/model/types';
+import { decodeState, encodeState } from '../src/url-state';
+
+const dataDir = join(__dirname, '..', 'public', 'data');
+const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as ModelIndex;
+const joints = JSON.parse(readFileSync(join(dataDir, 'joints.json'), 'utf8')) as JointsFile;
+const has = (jointId: string, axis: string) => joints.joints.find((j) => j.id === jointId)?.axes[axis] !== undefined;
+const key = (at: number, degrees: number): AnimationKey => ({ at, degrees, source: 'builder: a test' });
+
+describe('the curve through the keys of a track', () => {
+  const keys = [key(0, 30), key(12, 30), key(50, -10), key(62, 0), key(75, 20), key(87, 30)];
+
+  it('passes through every key', () => {
+    for (const k of keys) expect(curveAt(keys, k.at)).toBeCloseTo(k.degrees, 9);
+  });
+
+  it('closes over the end of the stride: the last key leads on to the first', () => {
+    expect(curveAt(keys, 99.999)).toBeCloseTo(30, 2);
+    expect(curveAt(keys, 100)).toBeCloseTo(curveAt(keys, 0), 9);
+    expect(curveAt(keys, 112)).toBeCloseTo(curveAt(keys, 12), 9);
+    // A track whose first key is not at 0: before it the curve comes from the last key of the stride before.
+    const late = [key(35, 0), key(50, -20), key(62, -20), key(75, 0)];
+    expect(curveAt(late, 10)).toBeCloseTo(0, 9);
+    expect(curveAt(late, 56)).toBeCloseTo(-20, 9);
+  });
+
+  it('never goes beyond the two keys it runs between, and stays flat between two equal keys', () => {
+    for (let at = 0; at < 100; at += 0.25) {
+      const value = curveAt(keys, at);
+      let before = keys[keys.length - 1]!;
+      let after = keys[0]!;
+      for (let k = 0; k < keys.length; k++) {
+        if (keys[k]!.at <= at) {
+          before = keys[k]!;
+          after = keys[(k + 1) % keys.length]!;
+        }
+      }
+      expect(value, `at ${at}`).toBeGreaterThanOrEqual(Math.min(before.degrees, after.degrees) - 1e-9);
+      expect(value, `at ${at}`).toBeLessThanOrEqual(Math.max(before.degrees, after.degrees) + 1e-9);
+    }
+    expect(curveAt(keys, 6)).toBeCloseTo(30, 9);
+    expect(curveAt(keys, 95)).toBeCloseTo(30, 9);
+  });
+
+  it('is smooth: a small step along the stride is a small step of the angle', () => {
+    for (let at = 0; at < 100; at += 0.5) expect(Math.abs(curveAt(keys, at + 0.5) - curveAt(keys, at)), `at ${at}`).toBeLessThan(2.5);
+  });
+
+  it('takes one key as a fixed angle and none as zero', () => {
+    expect(curveAt([key(40, 7)], 3)).toBe(7);
+    expect(curveAt([], 3)).toBe(0);
+  });
+});
+
+describe('places and stretches of a stride', () => {
+  it('brings a place into 0 to 100 and sets the other leg half a stride later', () => {
+    expect(wrap(100)).toBe(0);
+    expect(wrap(-10)).toBe(90);
+    expect(wrap(250.5)).toBe(50.5);
+    expect(atOfSide(20, 'right')).toBe(20);
+    expect(atOfSide(20, 'left')).toBe(70);
+    expect(atOfSide(80, 'left')).toBe(30);
+  });
+
+  it('knows a stretch that runs over the end of the stride; the end of a stretch does not belong to it', () => {
+    expect(inStretch(5, 0, 12)).toBe(true);
+    expect(inStretch(12, 0, 12)).toBe(false);
+    expect(inStretch(99.9, 87, 100)).toBe(true);
+    expect(inStretch(95, 87, 12)).toBe(true);
+    expect(inStretch(5, 87, 12)).toBe(true);
+    expect(inStretch(50, 87, 12)).toBe(false);
+  });
+});
+
+describe('a joint that stands bent at rest', () => {
+  it('is turned from where it stands, by the rule of the sliders: under three degrees the rest position counts as straight', () => {
+    expect(fromRest(60, { flexion: 1.7 }, 'flexion')).toBe(60);
+    expect(fromRest(60, { flexion: 14.4 }, 'flexion')).toBe(46);
+    expect(fromRest(60, undefined, 'flexion')).toBe(60);
+    expect(fromRest(60, { flexion: 14 }, 'abduction')).toBe(60);
+  });
+});
+
+describe('a track that the model cannot follow', () => {
+  const animation: Animation = {
+    ...ANIMATIONS[0]!,
+    tracks: [
+      { joint: 'hip', axis: 'flexion', keys: [key(0, 10), key(50, -10)] },
+      { joint: 'trunk', axis: 'rotation', keys: [key(0, 4), key(50, -4)] },
+      { joint: 'pelvis', axis: 'tilt', says: 'The pelvis tilts by 4 degrees.', keys: [key(0, 4), key(50, 0)] },
+      { joint: 'hip', axis: 'gliding', keys: [key(0, 1), key(50, 0)] },
+    ],
+  };
+
+  it('is no error: it is listed with what the file says, and the rest is played', () => {
+    const tracks = sortTracks(animation, has);
+    expect(tracks.sided.map((t) => t.joint)).toEqual(['hip']);
+    expect(tracks.whole.map((t) => t.joint)).toEqual(['trunk']);
+    expect(tracks.notShown.map((n) => n.says)).toEqual(['The pelvis tilts by 4 degrees.', 'The model has no joint "hip" that turns in "gliding".']);
+    const pose = poseAt(tracks, 0);
+    expect(pose).toEqual([
+      { jointId: 'trunk', axis: 'rotation', degrees: 4 },
+      { jointId: 'right-hip', axis: 'flexion', degrees: 10 },
+      { jointId: 'left-hip', axis: 'flexion', degrees: -10 },
+    ]);
+  });
+});
+
+describe('the files of the predefined movements', () => {
+  it('have ids of their own, and walking is among them', () => {
+    const ids = ANIMATIONS.map((a) => a.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    expect(ids).toContain('walking');
+    for (const id of ids) expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/);
+  });
+
+  for (const animation of ANIMATIONS) {
+    describe(animation.id, () => {
+      const known = new Set([...Object.keys(animation.sources), 'builder']);
+      /** A source names a key of the file's sources, or "builder", and then says where or why. */
+      const cited = (source: string, where: string) => {
+        const match = /^([a-z]+): (.+)$/.exec(source);
+        expect(match, `${where}: "${source}"`).not.toBeNull();
+        expect(known.has(match![1]!), `${where}: the source "${match![1]}" is not in the file's list`).toBe(true);
+        expect(match![2]!.length, where).toBeGreaterThan(10);
+      };
+
+      it('names its sources in full and says how long a stride takes', () => {
+        expect(animation.name.length).toBeGreaterThan(3);
+        expect(animation.about.length).toBeGreaterThan(40);
+        expect(Object.keys(animation.sources)).not.toContain('builder');
+        for (const [name, text] of Object.entries(animation.sources)) {
+          expect(name).toMatch(/^[a-z]+$/);
+          expect(text.length, name).toBeGreaterThan(60);
+        }
+        expect(animation.strideSeconds.value).toBeGreaterThan(0.2);
+        expect(animation.strideSeconds.value).toBeLessThan(5);
+        cited(animation.strideSeconds.source, 'strideSeconds');
+      });
+
+      it('cuts the whole stride into named parts, each with its source', () => {
+        const ids = animation.phases.map((p) => p.id);
+        expect(new Set(ids).size).toBe(ids.length);
+        for (const phase of animation.phases) {
+          expect(phase.name.length, phase.id).toBeGreaterThan(5);
+          expect(phase.from, phase.id).toBeGreaterThanOrEqual(0);
+          expect(phase.to, phase.id).toBeLessThanOrEqual(100);
+          cited(phase.source, phase.id);
+        }
+        // Every place of the stride lies in exactly one part.
+        for (let at = 0; at < 100; at += 0.5) expect(animation.phases.filter((p) => inStretch(at, p.from, p.to)).length, `at ${at}`).toBe(1);
+      });
+
+      it('has tracks with keys in rising order, each with its source, and within the limits of the model\'s joints', () => {
+        expect(animation.tracks.length).toBeGreaterThan(0);
+        const tracks = sortTracks(animation, has);
+        for (const track of animation.tracks) {
+          const where = `${track.joint} ${track.axis}`;
+          expect(track.keys.length, where).toBeGreaterThanOrEqual(2);
+          track.keys.forEach((k, n) => {
+            expect(k.at, where).toBeGreaterThanOrEqual(0);
+            expect(k.at, where).toBeLessThan(100);
+            if (n > 0) expect(k.at, where).toBeGreaterThan(track.keys[n - 1]!.at);
+            expect(Number.isFinite(k.degrees), where).toBe(true);
+            cited(k.source, `${where} at ${k.at}`);
+          });
+        }
+        // A track of a joint that the model lacks must say what the app shows instead.
+        for (const { track } of tracks.notShown) expect(track.says, `${track.joint} ${track.axis}: the model cannot move it, so the track needs "says"`).toBeTruthy();
+        // The others stay within the joint's range, as the Move mode counts it: from the model's rest position.
+        for (const track of [...tracks.whole, ...tracks.sided]) {
+          for (const side of tracks.sided.includes(track) ? ['right-', 'left-'] : ['']) {
+            const joint = joints.joints.find((j) => j.id === `${side}${track.joint}`)!;
+            const table = MOVEMENTS.find((m) => m.joint === track.joint);
+            expect(table, `${track.joint}: no table of movements`).toBeDefined();
+            const pair = fitted(table!, joint.bentAtRest).pairs.find((p) => p.axis === track.axis);
+            expect(pair, `${track.joint} ${track.axis}: no pair of movements`).toBeDefined();
+            for (let at = 0; at < 100; at += 1) {
+              const turned = fromRest(curveAt(track.keys, at), joint.bentAtRest, track.axis);
+              expect(turned, `${joint.id} ${track.axis} at ${at}`).toBeLessThanOrEqual(pair!.forth.limit + 1e-6);
+              expect(turned, `${joint.id} ${track.axis} at ${at}`).toBeGreaterThanOrEqual(-pair!.back.limit - 1e-6);
+            }
+          }
+        }
+      });
+
+      it('names for every row of muscles parts of the model on both sides, when it works, what it does and its source', () => {
+        expect(animation.muscles.length).toBeGreaterThan(0);
+        const names = animation.muscles.map((row) => row.name);
+        expect(new Set(names).size, 'two rows with one name').toBe(names.length);
+        for (const row of animation.muscles) {
+          expect(row.parts.length, row.name).toBeGreaterThan(0);
+          for (const name of row.parts) {
+            for (const side of ['left', 'right']) {
+              const found = index.parts.filter((p) => p.side === side && plainName(p.name) === name);
+              expect(found.length, `${row.name}: ${side} ${name}`).toBe(1);
+              expect(found[0]!.group, `${row.name}: ${side} ${name}`).toBe('muscle');
+            }
+          }
+          expect(row.active.length, row.name).toBeGreaterThan(0);
+          for (const stretch of row.active) {
+            expect(stretch.from, row.name).toBeGreaterThanOrEqual(0);
+            expect(stretch.from, row.name).toBeLessThan(100);
+            expect(stretch.to, row.name).toBeGreaterThan(0);
+            expect(stretch.to, row.name).toBeLessThanOrEqual(100);
+            expect(stretch.to, row.name).not.toBe(stretch.from);
+          }
+          expect(row.does.length, row.name).toBeGreaterThan(20);
+          if (row.how) expect(['lengthening', 'shortening', 'holding'], row.name).toContain(row.how);
+          cited(row.source, row.name);
+          // A row that no listed text carries would be the builder's invention.
+          expect(row.source.startsWith('builder: '), row.name).toBe(false);
+        }
+      });
+
+      it('says what it does not show, each with its source', () => {
+        for (const item of animation.notShown) {
+          expect(item.says.length).toBeGreaterThan(20);
+          cited(item.source, item.says);
+        }
+      });
+    });
+  }
+});
+
+describe('walking, as the file has it', () => {
+  const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
+  const tracks = sortTracks(walking, has);
+  const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
+
+  it('moves hip, knee, ankle and toes of both legs and nothing that the model lacks', () => {
+    expect(tracks.notShown).toEqual([]);
+    expect(tracks.whole).toEqual([]);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion']);
+  });
+
+  it('lands on the right heel at 0 with the hip bent and the knee nearly straight, and on the left half a stride later', () => {
+    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(30, 6);
+    expect(turn(0, 'right-knee', 'flexion')).toBeCloseTo(3, 6);
+    expect(turn(0, 'right-ankle', 'dorsiflexion')).toBeCloseTo(0, 6);
+    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(30, 6);
+    expect(turn(0, 'left-hip', 'flexion')).toBeCloseTo(-10, 6);
+    // The knee bends most in initial swing, the ankle points down most at toe-off.
+    expect(turn(75, 'right-knee', 'flexion')).toBeCloseTo(60, 6);
+    expect(turn(62, 'right-ankle', 'dorsiflexion')).toBeCloseTo(-20, 6);
+    expect(turn(50, 'right-toes', 'flexion')).toBeCloseTo(-20, 6);
+    expect(turn(20, 'right-toes', 'flexion')).toBeCloseTo(0, 6);
+  });
+
+  it('has each leg in its own part of the stride', () => {
+    expect(phaseAt(walking, 5, 'right')?.id).toBe('loading-response');
+    expect(phaseAt(walking, 5, 'left')?.id).toBe('preswing');
+    expect(phaseAt(walking, 70, 'right')?.id).toBe('initial-swing');
+    expect(phaseAt(walking, 70, 'left')?.id).toBe('midstance');
+  });
+
+  it('marks the muscles of each leg by its own place in the stride', () => {
+    const names = (at: number, side: string) => workingAt(walking, at, side).map((row) => row.name);
+    // As the weight comes on: the shin's front, the quadriceps and the hip's extensors brake; the calf does not work.
+    expect(names(5, 'right')).toEqual(expect.arrayContaining(['muscles in front of the shin, as the foot comes down', 'quadriceps, as the weight comes on', 'gluteus maximus and adductor magnus', 'muscles at the side of the hip']));
+    expect(names(5, 'right')).not.toContain('soleus and gastrocnemius');
+    // The calf through single support, and no longer after the other foot has landed.
+    expect(names(40, 'right')).toContain('soleus and gastrocnemius');
+    expect(names(55, 'right')).not.toContain('soleus and gastrocnemius');
+    expect(names(55, 'right')).toEqual(expect.arrayContaining(['flexor hallucis longus', 'rectus femoris, about toe-off', 'iliacus, swinging the leg']));
+    // The hamstrings brake the leg before it lands.
+    expect(names(95, 'right')).toContain('hamstrings, before the landing');
+    expect(names(45, 'left')).toContain('hamstrings, before the landing');
+    // In midswing the chapter has the iliacus and the shin's front; nothing else.
+    expect(names(80, 'right').sort()).toEqual(['iliacus, swinging the leg', 'muscles in front of the shin, in swing']);
+  });
+
+  it('says where a muscle works while it is drawn out', () => {
+    const braking = walking.muscles.filter((row) => row.how === 'lengthening').map((row) => row.name);
+    expect(braking).toEqual(expect.arrayContaining(['muscles in front of the shin, as the foot comes down', 'quadriceps, as the weight comes on', 'soleus and gastrocnemius', 'hamstrings, before the landing']));
+  });
+});
+
+describe('a paused stride in a link', () => {
+  it('is written and read', () => {
+    expect(encodeState({ move: {}, stride: { id: 'walking', at: 34.96 } })).toBe('move=rest&stride=walking:35');
+    expect(decodeState('#move=rest&stride=walking:35')).toEqual({ move: {}, stride: { id: 'walking', at: 35 } });
+    expect(decodeState('#stride=walking:12.5').stride).toEqual({ id: 'walking', at: 12.5 });
+  });
+
+  it('is passed over when it is broken', () => {
+    expect(decodeState('#stride=walking').stride).toBeUndefined();
+    expect(decodeState('#stride=<x>:3').stride).toBeUndefined();
+    expect(decodeState('#stride=walking:101').stride).toBeUndefined();
+    expect(decodeState('#stride=walking:-3').stride).toBeUndefined();
+  });
+});
