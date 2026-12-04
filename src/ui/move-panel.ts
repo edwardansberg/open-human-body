@@ -87,6 +87,8 @@ export interface StrideView {
   speed: number;
   /** Seconds that one stride takes at the speed of life. */
   seconds: number;
+  /** While it plays: poses drawn a second on this machine; null when paused or not yet known. */
+  rate: number | null;
   /** The right leg first: the named part of the stride it is in, and the rows that work there. */
   legs: { side: string; phase: string; rows: StrideRow[] }[];
   notShown: string[];
@@ -150,7 +152,7 @@ export class MovePanel {
   private readonly strideBox = byId('move-stride');
   private strideKey = 'not drawn yet';
   private strideRowsKey = '';
-  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[] } | null = null;
+  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[] } | null = null;
   /** The joint whose sliders are shown. */
   private chosen = '';
   /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
@@ -281,10 +283,11 @@ export class MovePanel {
         const input = h('input', { id: 'move-stride-at', type: 'range', min: '0', max: '100', step: '0.5', value: '0' }) as HTMLInputElement;
         input.addEventListener('input', () => this.actions.setStride(Number(input.value)));
         const legs = stride.legs.map(() => h('p', { class: 'stride-leg' }));
-        this.strideParts = { play, input, output, speed, legs };
+        const rate = h('span', { class: 'stride-rate', title: 'How many poses of the stride this machine draws in a second. The stride takes its true time on any machine; a slow one shows fewer poses of it.' }, '');
+        this.strideParts = { play, input, output, rate, speed, legs };
         this.strideBox.replaceChildren(
           h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
-          h('label', { for: 'move-stride-at', class: 'stride-at' }, 'Stride ', output),
+          h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, 'Stride ', output), rate),
           input,
           ...legs,
           h(
@@ -308,6 +311,8 @@ export class MovePanel {
     if (Number(parts.input.value) !== at) parts.input.value = String(at);
     const percent = `${Math.round(stride.at)} %`;
     if (parts.output.textContent !== percent) parts.output.textContent = percent;
+    const rate = stride.rate === null ? '' : `${stride.rate} poses a second`;
+    if (parts.rate.textContent !== rate) parts.rate.textContent = rate;
     parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}`);
     stride.legs.forEach((leg, n) => {
       const line = parts.legs[n]!;

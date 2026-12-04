@@ -74,6 +74,8 @@ export class App {
     /** Poses made since the play began, and when it began: poses a second, for checks. */
     poses: number;
     since: number;
+    /** Poses a second over the last two seconds of the play; null until two seconds have been played. */
+    rate: number | null;
     /** The bones of the feet, and how low the lowest of them lies at rest: the body is lifted so that the lower foot stands on the floor. */
     feet: number[];
     restLowest: number;
@@ -753,6 +755,7 @@ export class App {
       marked: 'none yet',
       poses: 0,
       since: 0,
+      rate: null,
       feet,
       restLowest: Math.min(...feet.map((index) => this.catalog.parts[index]!.min[1])),
       lift: 0,
@@ -785,6 +788,7 @@ export class App {
     stride.clock = performance.now();
     stride.poses = 0;
     stride.since = stride.clock;
+    stride.rate = null;
     this.viewer.invalidate();
     this.queueUi();
     this.queueUrl();
@@ -796,8 +800,6 @@ export class App {
     if (!stride) throw new Error('No movement is chosen: chooseAnimation("walking") first.');
     if (!(speed > 0 && speed <= 4)) throw new Error(`"${speed}" is not a speed: 1 is the speed of life, 0.5 half of it.`);
     stride.speed = speed;
-    stride.poses = 0;
-    stride.since = performance.now();
     this.queueUi();
   }
 
@@ -806,7 +808,15 @@ export class App {
     const body = this.catalog.bodyBounds();
     // The legs swing about so far before and behind the body.
     const reach = 0.4;
-    this.navigation.flyTo(this.navigation.viewOfBox([body.min[0], 0, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], 0.92, from === 'side' ? [-1, 0, 0] : [0, 0, 1]), 0.7);
+    const fill = 0.92;
+    // On a narrow window the legend lies across the foot of the view: the box is drawn out downwards by as much,
+    // so that the feet and the floor stand above it.
+    const canvas = document.getElementById('view') as HTMLElement;
+    const legend = document.getElementById('move-legend');
+    const covered = legend && !legend.hidden && legend.offsetWidth > canvas.clientWidth * 0.6 ? Math.min(0.4, (legend.offsetHeight + 16) / Math.max(1, canvas.clientHeight)) : 0;
+    const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
+    const below = (body.max[1] * share) / (1 - share);
+    this.navigation.flyTo(this.navigation.viewOfBox([body.min[0], -below, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], fill, from === 'side' ? [-1, 0, 0] : [0, 0, 1]), 0.7);
   }
 
   /** One step of the play, at every frame: the stride goes on by the clock, not by the frames, so a slow machine shows fewer poses of the same stride. */
@@ -819,6 +829,11 @@ export class App {
     stride.clock = now;
     stride.at = wrap(stride.at + (passed * stride.speed * 100) / stride.animation.strideSeconds.value);
     this.poseStride();
+    if (now - stride.since >= 2000) {
+      stride.rate = (stride.poses * 1000) / (now - stride.since);
+      stride.poses = 0;
+      stride.since = now;
+    }
     this.queueUi();
     return true;
   }
@@ -881,6 +896,7 @@ export class App {
       playing: stride.playing,
       speed: stride.speed,
       seconds: animation.strideSeconds.value,
+      rate: stride.playing && stride.rate !== null ? Math.round(stride.rate) : null,
       legs: [LEADING_SIDE, OTHER_SIDE].map((side) => ({
         side,
         phase: phaseAt(animation, stride.at, side)?.name ?? '',
@@ -1070,9 +1086,8 @@ export class App {
             working: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).map((row) => `${side} ${row.name}`)),
             // By how much the body is lifted so that the lower foot stands on the floor, in metres.
             lift: this.stride.lift,
-            // Poses made since the play began or the speed was changed, and the seconds since: poses a second.
-            poses: this.stride.poses,
-            seconds: this.stride.playing ? (performance.now() - this.stride.since) / 1000 : 0,
+            // Poses a second over the last two seconds of the play, as they were drawn; null until two seconds have been played.
+            posesPerSecond: this.stride.rate,
           }
         : null,
     };
