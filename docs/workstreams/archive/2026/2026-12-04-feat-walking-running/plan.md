@@ -1,6 +1,6 @@
 # Plan: Walking and running
 
-The detailed plan for the goal `feat-walking-running`. The [work record](/docs/progress-agent.md) carries the summary, the criteria and the state. This file says what the user gets, where the numbers come from, what the model cannot do and what becomes of each such point, and how the work is cut.
+The detailed plan for the goal `feat-walking-running`. The [work record](/docs/workstreams/archive/2026/2026-12-04-feat-walking-running/workstream.md) carries the summary, the criteria and the state. This file says what the user gets, where the numbers come from, what the model cannot do and what becomes of each such point, and how the work is cut.
 
 State: approved by the owner session on 2026-12-04 at plan-1 (`d168d2a`); its words are in `approval.md`.
 
