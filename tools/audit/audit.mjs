@@ -214,7 +214,8 @@ function decide(object) {
     return { status: 'not a structure', basis: 'a region of the surface, a reference line or a term of movement in the atlas' };
   }
   // A person has looked at these and said what they are in the model.
-  const told = SAME_AS[object.base];
+  // A key with its side suffix holds for that side only: BodyParts3D has the longus colli on the left alone, so the right one is taken.
+  const told = SAME_AS[object.name] ?? SAME_AS[object.base];
   if (told) {
     const own =
       ownParts.find((p) => p.name === (object.side ? `${object.side} ${told}` : told)) ??
@@ -307,7 +308,7 @@ function decide(object) {
 const decided = real.map((object) => ({ object, ...decide(object) }));
 // A reviewed pair that no object uses is a spelling mistake or a leftover.
 {
-  const bases = new Set(real.map((object) => object.base));
+  const bases = new Set(real.flatMap((object) => [object.base, object.name]));
   const unused = Object.keys(SAME_AS).filter((name) => !bases.has(name));
   if (unused.length > 0) fail(`tools/audit/same-as.json has pairs for names that no object of Z-Anatomy has: ${unused.join('; ')}`);
 }

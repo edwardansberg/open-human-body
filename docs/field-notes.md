@@ -775,3 +775,60 @@ File: `release.md`; `collaboration.md`.
 Kind: Friction.
 
 Between the merge and the release the host's macOS job sat in a queue for a quarter of an hour and was then cancelled. The builder's tool does not let a turn wait longer than ten minutes on one command, so the turn ended with "merged, not yet released", and that report went to the owner session as if it were a result. The builder was brought back when the run ended, started the cancelled job again and went on. A state between two steps of one authorized sequence has no name in the framework: it is not a checkpoint, a handover or a failed release. The report said plainly what was done and what was not, and that seems to be all the page can ask.
+
+### 89. A plan that needs sources the agent cannot open
+
+File: `plan.md`; `evidence.md`.
+Kind: Friction.
+
+The plan had to name sources with page or table. Five hosts of open journals and data (PubMed Central, Figshare, PeerJ, MDPI, core.ac.uk) refused automated reading, and the builder left them alone. So "open access" was open to a person and closed to the agent, and the plan names for running a data set whose licence and size it could not verify. The playbook asks a plan to say what is assumed; it has no word for "a person could check this in a minute and the agent cannot". The plan says so in plain words and puts the check with the owner session. Two sources were read through a fetching sub-agent; the record calls that "not my own reading" and says each passage is read again when its row is written.
+
+### 90. A look that passed and a sentence that did not
+
+File: `build.md`; `evidence.md`.
+Kind: Gap.
+
+The builder had looked at seven poses of the stride from the side and written "the floor carries the lower foot", which was true. Only when it went to check one sentence of the README against a measure ("one of them may hang a few millimetres") did it find that the foot on the floor was the wrong one: the landing foot hung 103 mm for a quarter of the stride. The look had been a look for errors and overflow, not a comparison with what a stride is. What helped was a rule the builder follows from the records, not from the playbook: a number in a sentence for the user is measured before it is published. The playbook asks for checks of the criteria; it does not ask that each claim of the user's documents be traced to an observation. The same handover could not give the evidence the owner had asked for by name, poses a second with the page drawn: the agent's browser pane was not on a screen and drew two frames a second. The result is written as Pending, with what was measured in its place.
+
+### 91. A decision with its fallback named
+
+File: `collaboration.md`; `checkpoint.md`.
+Kind: Worked.
+
+The builder had put four choices about the hip's angle to the owner. The owner answered with one choice, a bound for it ("about half an hour") and the choice that follows if the bound is reached, "without a further question to me". The search found no text that said the thing plainly, the bound was reached, and the builder went on to the second choice in the same turn. With a bare "choice 1" the turn would have ended in a second question. The owner also wrote what it remembered of a book and that its memory was not a source, which kept the builder from citing it. One thing the builder had to settle alone: two texts gave the wished numbers without the reason; it counted them as support in the notes and not as the source of the keys.
+
+### 92. A trial of a document that found a fault of the app, and a scope cut at the handover
+
+File: `build.md`; `plan.md`; `checkpoint.md`.
+Kind: Worked.
+
+The guide for a new animation was given to a sub-agent with an invented text and nothing else. It was meant as a test of the guide. Its most useful finding was a fault of the app: the second movement ever written stood on one straight leg, which walking never does, and the floor's reckoning drew the body 35 cm too low. Every look of the builder and of the owner had been at walking, so no look could have found it. A second piece of content was the first real test of code that had one. The playbook asks for checks of the criteria; that a mechanism built for one piece of content has been tried with one only is not a thing it names.
+
+The same handover carried a change of scope that the owner had announced one message earlier with the words "so that you can prepare it and object if something speaks against it", and "change the documents with that handover, not before". The builder could draft the roadmap and the README while slice 4 ran and keep them out of the commits until the handover. The plan's text was not rewritten: it got a note at its head that says which of its parts belong to the new goal now. `plan.md` speaks of re-planning and of a material change that needs new approval; it has no word for a goal made smaller by its owner after most of it is built. The note at the head seemed the least that keeps an approved text true.
+
+### 93. A word to merge that the builder's tool did not take
+
+File: `authority.md`; `close.md`; `collaboration.md`.
+Kind: Gap.
+
+The owner session accepted the result and gave the words to merge and to release, as the standing agreement lets it. The closeout was written, the host's three jobs passed, and the builder's own tool refused the merge command: to the tool the word had come from another session, not from the person at the keyboard. The same tool had let the builder merge and release five times before under the same agreement. The builder stopped, tried no other way, and did not ask the owner session to merge in its place, since a refusal in one session is not lifted by another. The owner session did not merge either and put it to the human.
+
+The framework says "Host and tool controls always apply", and that was enough to know what to do. What it has no word for is the state that followed: accepted, closed out on its branch, the record already reset to "No active workstream", and not merged for a reason that is nobody's decision yet. `close.md` asks that the closeout stay true after the merge and the release, and it did; but the next goal's plan then had to begin on a branch stacked on an unmerged closeout, which the owner session decided in one message. A copy of the plan's draft for the owner session in the shared notes folder was refused by the tool as well, so for one turn the draft lay only in a temporary folder.
+
+### 94. An allowance given in one session and refused in another, a second time
+
+File: `authority.md`; `collaboration.md`; `build.md`.
+Kind: Gap.
+
+The human allowed the download of one data set in the owner session. The owner session approved the plan, named the files, and added a sentence for the case that the builder's own permission check would refuse them: stop, say so, and it is the human's to lift there. The check did refuse. The sentence saved a turn: the builder did not have to ask what a refusal means for a thing the human had already allowed. It is the second time in one day that a word reached the builder through the owner session and the builder's tool did not take it; the first was the merge, note 93.
+
+What the builder could do alone: the plan had four slices, and one of them, the float, needed nothing of the data. It was built, measured on a made-up file and pushed while the download waits. `plan.md` asks for slices that can be checked one by one; that a plan with a step outside the builder's reach should name which slices do not hang on it is not a thing it says. Here it was luck of the order.
+
+### 95. A passed-on word, tried once, refused again
+
+File: `authority.md`; `collaboration.md`; `close.md`; `release.md`.
+Kind: Gap.
+
+The human answered the owner session: "please tell the builder yourself, i want to stay away from interacting with it as much as possible". The owner session passed the word on with the question it had answered, said plainly that it was passed on, and set a rule for the try: once, in the ordinary way, and on a refusal stop and report the text. The builder's tool refused the merge and the download again. To the tool a word that comes through another session is not the person's, however exactly it is quoted.
+
+Two things of the framework meet here. It lets a human appoint an agent session as owner, and this human wrote that agreement in the builder's own session. And it says that host and tool controls always apply. Both held, and together they leave a state no page names: every decision is made, by the people entitled to make it, and the step can still be done only by a human hand, on the host or at the builder's keyboard. `close.md` and `release.md` each have a variation, "the human merges themselves" and "the human releases themselves". Those were the pages that told the builder what to prepare: the exact commit, the checks, the list of files. A human who wants few messages and an owner that is an agent need that variation named as the ordinary way out of a refusal, not as an exception.

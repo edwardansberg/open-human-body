@@ -54,6 +54,30 @@ export class Viewer {
     this.renderer.setAnimationLoop((time) => this.frame(time));
   }
 
+  private floor: THREE.Mesh | null = null;
+
+  /**
+   * Shows or hides a floor under the body: a thin slab at height 0, long in
+   * the direction of walking. It is drawn only; nothing can be picked on it.
+   */
+  setFloor(on: boolean): void {
+    if (on && !this.floor) {
+      this.floor = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.006, 1.7), new THREE.MeshBasicMaterial({ color: '#5d6672', transparent: true, opacity: 0.55, depthWrite: false }));
+      this.floor.position.set(0, -0.003, 0.05);
+      this.floor.name = 'floor';
+      this.scene.add(this.floor);
+    }
+    if (this.floor) this.floor.visible = on;
+    this.needsRender = true;
+  }
+
+  /** Lifts or lowers the whole body by so much, in metres, as one piece. The view does not follow. */
+  setBodyLift(metres: number): void {
+    if (this.model.root.position.y === metres) return;
+    this.model.root.position.y = metres;
+    this.needsRender = true;
+  }
+
   /** Asks for a new frame. */
   invalidate(): void {
     this.needsRender = true;

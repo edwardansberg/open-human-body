@@ -1,13 +1,15 @@
 // The app: connects the catalog, the body model, the 3D view, the camera
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
-import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, reachOf, type JointMovements, type MovementPair, type Standing, fitted } from './content/movements';
+import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
+import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
+import { arcLift, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
-import { WORKING, type MoveView } from './ui/move-panel';
+import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
 import { BodyModel } from './viewer/body-model';
@@ -56,6 +58,34 @@ export class App {
   /** By how much each marked part got longer with the last step of a joint, in metres. */
   private readonly trend = new Map<number, number>();
   private readyLayers = '';
+  /** The predefined movement that is chosen: where its stride stands and whether it plays. Null while the joints are moved by hand. */
+  private stride: {
+    animation: Animation;
+    tracks: ReturnType<typeof sortTracks>;
+    /** Per cent of the stride of the leading leg. */
+    at: number;
+    playing: boolean;
+    /** 1 is the speed of life. */
+    speed: number;
+    /** The clock at the last step of the play, in milliseconds. */
+    clock: number;
+    /** The rows that are marked now, as a key: the marks are set anew only when it changes. */
+    marked: string;
+    /** Poses made since the play began, and when it began: poses a second, for checks. */
+    poses: number;
+    since: number;
+    /** Poses a second over the last two seconds of the play; null until two seconds have been played. */
+    rate: number | null;
+    /** The bones of the feet, and how low the lowest of them lies at rest: the body is lifted so that the lower foot stands on the floor. */
+    feet: number[];
+    restLowest: number;
+    lift: number;
+    /** How high the lowest point of each foot lies above the floor, in metres, by the side of the body. */
+    clearance: Record<string, number>;
+    /** The floats of the stride, where no foot is on the ground, each with the body's lift at the leaving and at the landing. */
+    floats: { from: number; liftFrom: number; liftTo: number }[];
+  } | null = null;
+  private readonly strideParts = new Map<string, number[]>();
 
   private constructor(
     readonly catalog: Catalog,
@@ -91,7 +121,8 @@ export class App {
     };
     this.viewer.onFrame = (dt) => {
       this.updateHover();
-      return this.navigation.update(dt);
+      const moved = this.navigation.update(dt);
+      return this.stepStride() || moved;
     };
     // What is seen of a movement depends on the size of the view: "Show" beside a slider is judged anew.
     window.addEventListener('resize', () => this.queueUi());
@@ -339,6 +370,7 @@ export class App {
     const pair = movements?.pairs.find((p) => p.axis === axis);
     if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
     if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
+    if (this.stride) throw new Error(`The movement "${this.stride.animation.id}" is chosen and sets the joints. Leave it first: chooseAnimation(null).`);
     const reach = this.reach(jointId, pair);
     const held = Math.min(reach.forth, Math.max(-reach.back, degrees));
     const key = `${jointId} ${axis}`;
@@ -476,7 +508,8 @@ export class App {
 
   private grabLimb(clientX: number, clientY: number): ((x: number, y: number) => void) | null {
     const mover = this.mover;
-    if (!this.moveOn || !mover) return null;
+    // While a predefined movement is chosen, its stride sets the joints: a drag turns the view.
+    if (!this.moveOn || !mover || this.stride) return null;
     const hit = this.viewer.pick(clientX, clientY);
     const joint = hit ? mover.jointAt(hit.partIndex, hit.vertex, [hit.point.x, hit.point.y, hit.point.z]) : null;
     const pairs = joint ? (this.movementsOf(joint.id)?.pairs ?? []) : [];
@@ -696,8 +729,261 @@ export class App {
     return showHelps(now, seenFrom(there));
   }
 
-  /** Puts every joint back to its rest position. */
+  // ---- Predefined movements ---------------------------------------------------
+
+  /**
+   * Chooses a predefined movement, or leaves it with null. Choosing switches
+   * the Move mode on, puts every joint to rest and sets the body to the
+   * start of the stride, or to the per cent given, paused. The view is not
+   * moved. Resolves when the body stands in that pose.
+   */
+  async chooseAnimation(id: string | null, at = 0): Promise<void> {
+    if (id === null) {
+      this.restJoints();
+      return;
+    }
+    const animation = ANIMATIONS.find((a) => a.id === id);
+    if (!animation) throw new Error(`There is no movement "${id}". Known: ${ANIMATIONS.map((a) => a.id).join(', ')}.`);
+    if (!this.moveOn || !this.mover) await this.setMoveMode(true);
+    const mover = this.mover;
+    if (!mover) throw new Error(`The joints could not be loaded. ${this.moveError}`);
+    this.restJoints();
+    // The bones of the feet: everything of the skeleton that lies under the ankles at rest.
+    const feet = this.catalog.parts.flatMap((part, index) => (part.group === 'bone' && part.max[1] < 0.09 ? [index] : []));
+    this.stride = {
+      animation,
+      tracks: sortTracks(animation, (jointId, axis) => mover.joint(jointId)?.axes[axis] !== undefined),
+      at: Number.isFinite(at) ? Math.min(100, Math.max(0, at)) : 0,
+      playing: false,
+      speed: 1,
+      clock: 0,
+      marked: 'none yet',
+      poses: 0,
+      since: 0,
+      rate: null,
+      feet,
+      restLowest: Math.min(...feet.map((index) => this.catalog.parts[index]!.min[1])),
+      lift: 0,
+      clearance: {},
+      floats: [],
+    };
+    this.viewer.setFloor(true);
+    // The first pose sorts every point of the legs to a bone: the sign first.
+    // The promise holds until the body stands in that pose, so that a script may step and read at once after it.
+    const posed = new Promise<void>((resolve) =>
+      this.afterSign(() => {
+        try {
+          this.measureFloats();
+          this.poseStride();
+        } finally {
+          resolve();
+        }
+      }),
+    );
+    this.queueUi();
+    this.queueUrl();
+    await posed;
+  }
+
+  /** Sets the place in the stride by hand, in per cent of the stride of the right leg, and stops the play. */
+  setStride(percent: number): void {
+    const stride = this.stride;
+    if (!stride) throw new Error('No movement is chosen: chooseAnimation("walking") first.');
+    if (!Number.isFinite(percent)) throw new Error(`"${percent}" is not a per cent of the stride.`);
+    stride.playing = false;
+    stride.at = Math.min(100, Math.max(0, percent));
+    if (this.working) this.afterSign(() => this.poseStride());
+    else this.poseStride();
+    this.queueUi();
+    this.queueUrl();
+  }
+
+  /** Plays the chosen movement, or pauses it where it stands. */
+  playStride(on: boolean): void {
+    const stride = this.stride;
+    if (!stride) throw new Error('No movement is chosen: chooseAnimation("walking") first.');
+    stride.playing = on;
+    stride.clock = performance.now();
+    stride.poses = 0;
+    stride.since = stride.clock;
+    stride.rate = null;
+    this.viewer.invalidate();
+    this.queueUi();
+    this.queueUrl();
+  }
+
+  /** The speed of the play: 1 is the speed of life, 0.5 half of it. */
+  setStrideSpeed(speed: number): void {
+    const stride = this.stride;
+    if (!stride) throw new Error('No movement is chosen: chooseAnimation("walking") first.');
+    if (!(speed > 0 && speed <= 4)) throw new Error(`"${speed}" is not a speed: 1 is the speed of life, 0.5 half of it.`);
+    stride.speed = speed;
+    this.queueUi();
+  }
+
+  /** Turns the view to the whole body from its right side or from the front, on a click. Nothing else moves the view while a movement is chosen. */
+  showStride(from: 'side' | 'front'): void {
+    const body = this.catalog.bodyBounds();
+    // The legs swing about so far before and behind the body.
+    const reach = 0.4;
+    const fill = 0.92;
+    // On a narrow window the legend lies across the foot of the view: the box is drawn out downwards by as much,
+    // so that the feet and the floor stand above it.
+    const canvas = document.getElementById('view') as HTMLElement;
+    const legend = document.getElementById('move-legend');
+    const covered = legend && !legend.hidden && legend.offsetWidth > canvas.clientWidth * 0.6 ? Math.min(0.4, (legend.offsetHeight + 16) / Math.max(1, canvas.clientHeight)) : 0;
+    const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
+    const below = (body.max[1] * share) / (1 - share);
+    this.navigation.flyTo(this.navigation.viewOfBox([body.min[0], -below, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], fill, from === 'side' ? [-1, 0, 0] : [0, 0, 1]), 0.7);
+  }
+
+  /** One step of the play, at every frame: the stride goes on by the clock, not by the frames, so a slow machine shows fewer poses of the same stride. */
+  private stepStride(): boolean {
+    const stride = this.stride;
+    if (!stride || !stride.playing || this.working) return false;
+    const now = performance.now();
+    // Half a second at most: after the page was held or hidden, the stride goes on from where it stood.
+    const passed = Math.min(500, now - stride.clock) / 1000;
+    stride.clock = now;
+    stride.at = wrap(stride.at + (passed * stride.speed * 100) / stride.animation.strideSeconds.value);
+    this.poseStride();
+    if (now - stride.since >= 2000) {
+      stride.rate = (stride.poses * 1000) / (now - stride.since);
+      stride.poses = 0;
+      stride.since = now;
+    }
+    this.queueUi();
+    return true;
+  }
+
+  /** The model's parts that a row of muscles names, on one side of the body. */
+  private partsOfRow(row: AnimationMuscle, side: string): number[] {
+    const key = `${side} ${row.name}`;
+    let found = this.strideParts.get(key);
+    if (!found) {
+      const wanted = new Set(row.parts);
+      found = this.catalog.parts.flatMap((part, index) => (part.side === side && wanted.has(plainName(part.name)) ? [index] : []));
+      this.strideParts.set(key, found);
+    }
+    return found;
+  }
+
+  /**
+   * Bends every joint to a place in the stride and measures the feet: how low the lowest bone of each foot lies, by
+   * the side of the body, and by how much the body has to be lifted so that the lower foot stands on the floor.
+   */
+  private bendStride(at: number): { carried: number; low: Record<string, number> } {
+    const stride = this.stride!;
+    const mover = this.mover!;
+    mover.setAngles(
+      poseAt(stride.tracks, at).map(({ jointId, axis, degrees }) => {
+        return { jointId, axis, angle: (fromRest(degrees, mover.joint(jointId)?.bentAtRest, axis) * Math.PI) / 180 };
+      }),
+    );
+    // The floor: the whole body is lifted or lowered, as one piece, so that the lowest bone of the lower foot lies as
+    // high as the feet's lowest bone lies at rest. This is the app's own reckoning, not a number of a source.
+    const low: Record<string, number> = {};
+    for (const index of stride.feet) {
+      const part = this.catalog.parts[index]!;
+      const side = part.side ?? '';
+      const points = this.model.posed(index)?.positions;
+      // A bone that has never been bent has no points of its own yet and lies where it lies at rest: a leg that
+      // stands straight from the first pose on. Left out, the body sank until the lifted foot met the floor.
+      let lowest = points ? Infinity : part.min[1];
+      if (points) for (let i = 1; i < points.length; i += 3) if (points[i]! < lowest) lowest = points[i]!;
+      if (lowest < (low[side] ?? Infinity)) low[side] = lowest;
+    }
+    const lowest = Math.min(...Object.values(low));
+    return { carried: Number.isFinite(lowest) ? stride.restLowest - lowest : 0, low };
+  }
+
+  /**
+   * For a movement that leaves the ground: the body's lift where each float begins and where it ends, measured once
+   * when the movement is chosen. Between the two the body follows the arc of a free fall.
+   */
+  private measureFloats(): void {
+    const stride = this.stride;
+    if (!stride || !this.mover) return;
+    stride.floats = floatsOf(stride.animation).map((float) => ({
+      from: float.from,
+      liftFrom: this.bendStride(float.from).carried,
+      liftTo: this.bendStride(float.to).carried,
+    }));
+  }
+
+  /** Sets the body to the place in the stride: every joint in one call, the marks when a muscle begins or ends its work, and the floor under the lower foot, or under the body's arc while no foot is on the ground. */
+  private poseStride(): void {
+    const stride = this.stride;
+    const mover = this.mover;
+    if (!stride || !mover) return;
+    const { carried, low } = this.bendStride(stride.at);
+    const working = [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(stride.animation, stride.at, side).map((row) => ({ side, row })));
+    const key = working.map(({ side, row }) => `${side} ${row.name}`).join('|');
+    if (key !== stride.marked) {
+      stride.marked = key;
+      const marks = new Map<number, Mark>();
+      for (const { side, row } of working) for (const index of this.partsOfRow(row, side)) marks.set(index, 'works');
+      this.model.setMarks(marks);
+    }
+    // While a foot is on the ground the floor carries the lower foot. In a float nothing carries the body: it follows
+    // the arc of a free fall from its lift at the leaving to its lift at the landing, in the float's true time.
+    // No foot is drawn under the floor: where the arc would put one there, the foot's own height wins.
+    let lift = carried;
+    const floating = floatAt(stride.animation, stride.at);
+    const measured = floating && stride.floats.find((f) => f.from === floating.float.from);
+    if (floating && measured) {
+      const seconds = (floating.float.length / 100) * stride.animation.strideSeconds.value;
+      lift = Math.max(carried, arcLift(measured.liftFrom, measured.liftTo, floating.share, seconds));
+    }
+    stride.lift = lift;
+    // The height, in the body's own measure, that lies on the floor.
+    const floor = stride.restLowest - lift;
+    stride.clearance = Object.fromEntries(Object.entries(low).map(([side, y]) => [side, Math.round((y - floor) * 10000) / 10000]));
+    this.viewer.setBodyLift(stride.lift);
+    stride.poses++;
+    this.viewer.invalidate();
+  }
+
+  private strideView(): StrideView | null {
+    const stride = this.stride;
+    if (!stride) return null;
+    const { animation } = stride;
+    return {
+      id: animation.id,
+      name: animation.name,
+      about: animation.about,
+      at: stride.at,
+      playing: stride.playing,
+      speed: stride.speed,
+      seconds: animation.strideSeconds.value,
+      rate: stride.playing && stride.rate !== null ? Math.round(stride.rate) : null,
+      legs: [LEADING_SIDE, OTHER_SIDE].map((side) => ({
+        side,
+        phase: phaseAt(animation, stride.at, side)?.name ?? '',
+        rows: workingAt(animation, stride.at, side).map((row) => ({ name: row.name, does: row.does, how: row.how, note: row.note, source: row.source, parts: this.partsOfRow(row, side) })),
+      })),
+      ground: animation.ground ? groundWords(onGround(animation, stride.at)) : null,
+      notShown: [...stride.tracks.notShown.map((n) => n.says), ...animation.notShown.map((n) => n.says)],
+      sources: [
+        ...Object.entries(animation.sources).map(([key, text]) => `${key}: ${text}.`),
+        `Time of a stride: ${animation.strideSeconds.source}.`,
+        ...(animation.ground
+          ? [
+              `When a foot is on the ground: ${animation.ground.source}.`,
+              'While no foot is on the ground: the body follows the arc of a free fall, from the height at which the one foot left to the height at which the other lands. That is this app\'s reckoning, not a measure.',
+            ]
+          : []),
+      ],
+    };
+  }
+
+  /** Puts every joint back to its rest position, and leaves a predefined movement. */
   restJoints(): void {
+    if (this.stride) {
+      this.stride = null;
+      this.viewer.setFloor(false);
+      this.viewer.setBodyLift(0);
+    }
     this.mover?.rest();
     this.jointDegrees.clear();
     this.trend.clear();
@@ -717,7 +1003,8 @@ export class App {
     // In the order of the table: the arm from the shoulder outwards, then the leg, each side, then the jaw.
     const order = (id: string) => MOVEMENTS.findIndex((m) => id === m.joint || id.endsWith(`-${m.joint}`)) + (id.startsWith('right-') ? 100 : id.startsWith('left-') ? 0 : 200);
     const joints = [...(this.mover?.joints ?? [])].sort((a, b) => order(a.id) - order(b.id));
-    const sliders = joints.flatMap((joint) =>
+    // While a predefined movement is chosen the sliders of the joints are not offered: its stride sets them.
+    const sliders = (this.stride ? [] : joints).flatMap((joint) =>
       (this.movementsOf(joint.id)?.pairs ?? []).map((pair) => {
         const reach = this.reach(joint.id, pair);
         return {
@@ -821,6 +1108,8 @@ export class App {
         };
       }),
       notYet: NOT_YET,
+      animations: ANIMATIONS.map((a) => ({ id: a.id, name: a.name })),
+      stride: this.strideView(),
     };
   }
 
@@ -854,6 +1143,31 @@ export class App {
         // Every joint that is away from rest, in the order in which the marks count: "left-elbow flexion".
         marked: this.heldMoves().map((h) => `${h.joint.id} ${h.direction === 'forth' ? h.pair.forth.id : h.pair.back.id}`),
       },
+      // The predefined movement that is chosen; null while the joints are moved by hand.
+      stride: this.stride
+        ? {
+            id: this.stride.animation.id,
+            at: this.stride.at,
+            playing: this.stride.playing,
+            speed: this.stride.speed,
+            // The named part of the stride that each leg is in, by its id.
+            phases: Object.fromEntries([LEADING_SIDE, OTHER_SIDE].map((side) => [side, phaseAt(this.stride!.animation, this.stride!.at, side)?.id ?? null])),
+            // The rows that are marked: "right quadriceps, as the weight comes on".
+            working: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).map((row) => `${side} ${row.name}`)),
+            // The angle of every joint that the file moves, at this place: in degrees from the standing body, as the file counts.
+            pose: poseAt(this.stride.tracks, this.stride.at).map(({ jointId, axis, degrees }) => ({ joint: jointId, axis, degrees: Math.round(degrees * 10) / 10 })),
+            // The parts that are marked, by their names.
+            marked: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).flatMap((row) => this.partsOfRow(row, side).map((index) => this.catalog.parts[index]!.name))),
+            // By how much the body is lifted so that the lower foot stands on the floor, in metres; below zero it is lowered.
+            lift: this.stride.lift,
+            // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.
+            clearance: this.stride.clearance,
+            // The sides whose foot is on the ground, as the file says it: both where the file says nothing, none in a float.
+            onGround: onGround(this.stride.animation, this.stride.at),
+            // Poses a second over the last two seconds of the play, as they were drawn; null until two seconds have been played.
+            posesPerSecond: this.stride.rate,
+          }
+        : null,
     };
   }
 
@@ -892,6 +1206,7 @@ export class App {
       // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
       const wanted = state.move;
       void this.setMoveMode(true).then(() => {
+        if (state.stride) return;
         // Twice: a turn that needs another turn of its joint, the bent knee's, can be made only after that one,
         // wherever it stands in the link. A turn that is made already is passed over.
         for (let pass = 0; pass < 2; pass++) {
@@ -905,6 +1220,11 @@ export class App {
           }
         }
       });
+    }
+    if (state.stride) {
+      // A link with a paused stride: an unknown movement is passed over.
+      const wanted = state.stride;
+      void this.chooseAnimation(wanted.id, wanted.at).catch(() => undefined);
     }
     this.queueUi();
   }
@@ -932,6 +1252,11 @@ export class App {
       showMovement: (jointId, axis) => this.showMovement(jointId, axis),
       showHelps: (jointId, axis) => this.showHelps(jointId, axis),
       restJoints: () => this.restJoints(),
+      chooseAnimation: (id) => void this.chooseAnimation(id),
+      setStride: (percent) => this.setStride(percent),
+      playStride: (on) => this.playStride(on),
+      setStrideSpeed: (speed) => this.setStrideSpeed(speed),
+      showStride: (from) => this.showStride(from),
     };
   }
 
@@ -1037,6 +1362,7 @@ export class App {
         mode: this.navigation.mode,
         ghost: this.model.isGhost(),
         move: this.moveOn ? Object.fromEntries(this.jointDegrees) : undefined,
+        stride: this.stride ? { id: this.stride.animation.id, at: this.stride.at } : undefined,
       });
       history.replaceState(null, '', `#${hash}`);
     }, 500);

@@ -93,7 +93,7 @@ Read on 2026-12-03.
 - Today agrees: OpenStax has the sternocleidomastoid turn the head to the opposite side and flex it with both sides, the splenius capitis and the longissimus capitis turn it to their own side, the scalenes flex and bend to the side. StatPearls, "Anatomy, Head and Neck: Sternocleidomastoid Muscle", summary: "lateral neck flexion, contralateral head rotation, and bilateral cervical flexion or extension".
 - Not compared, because neither text read speaks of it: the longus capitis, the recti capitis anterior and lateralis, the short muscles under the skull, the upper fibres of the trapezius for the head, the semispinalis cervicis and the multifidus of the neck, the iliocostalis cervicis, all rows of ligaments.
 - Doubted by the reviewer of 2026-12-03, from memory and without a source: that books of today turn the head to the same side with the semispinalis capitis (other texts are remembered to say the opposite side, as Gray implies), and that the obliquus capitis superior turns the head at all (Gray names it on p. 295 and gives it no turn on p. 402). Both stay as they are until a text is read.
-- The model has a longus colli on the left side only; the row names the longus capitis alone and says so.
+- The longus colli has a row of its own in bending forwards since 2026-12-04, when its right side was taken from Z-Anatomy; cited from the passage of p. 292 above, not compared with a book of today.
 
 ## Ranges of the spine: 38 CFR 4.71a, General Rating Formula for Diseases and Injuries of the Spine, Note (2)
 
@@ -151,7 +151,7 @@ Read on 2026-12-03 for the second pair of `knee.json`, in the full text of the I
 
 ## Two rows the owner session asked about, looked up on 2026-12-03
 
-- The Longus colli in bending the head and neck forwards: Gray names it (pp. 292, 396). The model has it on the left side only, so the row is left out, and the table of the neck says so. No change.
+- The Longus colli in bending the head and neck forwards: Gray names it (pp. 292, 396). The model had it on the left side only, so the row was left out. Since 2026-12-04 the model has the right one from Z-Anatomy, and the row is there.
 - The rotator muscles in turning the trunk: Gray, p. 402: "The Rotatores assist the Multifidus to rotate the vertebral column, so that the front of the trunk is turned to the side opposite to that from which the muscles act". The model has the rotators of the chest as one part without a side, so one side cannot be marked alone; the row is left out, and both turns of the trunk say so since slice 4. StatPearls "Anatomy, Back, Muscles" says of the deep muscles only that they steady the column and help its movements.
 - Still open: what a textbook of today says about the side to which the internal oblique turns the trunk. No text was found on 2026-12-03 either.
 

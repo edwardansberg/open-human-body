@@ -42,7 +42,8 @@ Run all of them against the public address; a failure means a failed release.
    - the places "Inside the nose" and "Inside the ear" open;
    - the About dialog shows the version and the data credit;
    - the Move mode: after `await app.setMoveMode(true)` and `app.setJointAngle('left-elbow', 'flexion', 90)`, with `app` being `await ohbReady`, `app.state().move` shows the joint at 90 degrees, the forearm is bent in the picture and the list names the biceps brachii as working; `app.restJoints()` straightens the arm again;
-   - since version 0.5.0: `data/joints.json` is served with as many joints as the released commit has (89 in version 0.5.0); after `app.setJointAngle('left-fingers', 'flexion', 60)` the four fingers of the left hand are bent in the picture; in a window 380 pixels wide the sliders stand under the view, moving a slider leaves `app.getView()` as it was, and a click on "Show" beside a slider of the collarbone brings the collarbones near.
+   - since version 0.5.0: `data/joints.json` is served with as many joints as the released commit has (89 in version 0.5.0); after `app.setJointAngle('left-fingers', 'flexion', 60)` the four fingers of the left hand are bent in the picture; in a window 380 pixels wide the sliders stand under the view, moving a slider leaves `app.getView()` as it was, and a click on "Show" beside a slider of the collarbone brings the collarbones near;
+   - since version 0.6.0: after `await app.setMoveMode(true)` and `await app.chooseAnimation('walking', 25)`, `app.state().stride` shows `walking` at 25 with muscles under `working` and one foot at 0 under `clearance`, and the picture shows the body in a step on a floor; in a window 380 pixels wide a click on "Play" moves `at` on and leaves `app.getView()` as it was, "Pause" stops it, and "Leave" brings the body to rest (`stride` is gone from the state).
 
 ## Receipt
 

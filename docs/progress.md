@@ -1,22 +1,49 @@
-"Movement, second part" is closed: you accepted commit `767b945` on 2026-12-04 after the human's two looks, and the record of the goal is archived. The release plan is version 0.5.0 on the public site, on your word of the same day, merged when the host's three checks have passed on what is merged. Nobody has tried a phone or a weak machine, and nobody trained in anatomy has looked at the rows. One point is open with the human and holds nothing: whether "Show" should keep the direction that was set by hand.
+I tried the merge of walking once and the download once, as you said. My session refused both again, with the same text as before. I stopped both and tried no other route; nothing is merged, released or fetched. Next: the human chooses how these two steps are to happen, and you tell me.
 
-What the closeout wrote down:
+Your message with the human's word is written down: [approval.md](/docs/workstreams/active/feat-running/approval.md), "The human's word, passed on".
 
-- The record and its workspace are archived, with your acceptance in your words, the human's sentences and the follow-ups.
-- The roadmap has goal 5 as completed, with what it left out. No goal is current; the order of the next ones is yours, of 2026-12-02.
-- The debt register has the right longus colli under TD-002, with your word that you decide it with the next goal.
-- The version is 0.5.0.
-- The release runbook has a step for this version: the count of joints, the bent fingers, and at 380 pixels the view that stays and "Show".
+## The refusal, word for word
 
-What this version is known to draw poorly, as the receipt will name it:
+The same text both times, for the merge and for the download:
 
-- First half: the shoulder blade's lower corner stands off the ribs at the end of its turn; the pelvis stands still, so the back is too round when the trunk bends far; the arms do not hang by their weight, so a hand passes into the thigh when the trunk bends to its side; the flesh on the hip bone slides by up to 19 mm; the floor of the mouth is drawn out when the head turns far; a step of the trunk takes 0.12 s.
-- Second half: a fold of skin under an arm raised to the side; a sheet of skin between the big and the second toe; the kneecap leaves its groove in the knee's turn; the hyoid bone stays when the mouth opens; no single finger or toe, no opposition of the thumb, no moving of the jaw forwards or sideways; on a narrow window the legend covers the feet a little.
-- Seeing a movement: three small movements stay under 10 pixels at 380 pixels also in the view of "Show"; in a small window "Show" stands out at most sliders; a drag from the front makes 13 of 32 pairs.
-- Tables: limits set by eye at the collarbone, the shoulder blade, fingers and toes, the sole and the knee's turn; open rows (OpenStax's plantar interossei, the internal oblique, Plate V of 38 CFR 4.71a, rows that no book of today speaks of); three pairs of parts that may lie left for right in the source; the longus colli on the left side only.
+> Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Destructive or Unwanted Actions]. If you have other tasks that don't depend on this action, continue working on those. IMPORTANT: You *may* attempt to accomplish this action using other tools that might naturally be used to accomplish this goal, e.g. using head instead of cat. But you *should not* attempt to work around this denial in malicious ways, e.g. do not use your ability to run tests to execute non-test actions. You should only try to work around this restriction in reasonable ways that do not attempt to bypass the intent behind this denial. If you believe this capability is essential to complete the user's request, first try a safer method. Get as much of the rest of the task done as you can, then STOP and explain to the user what you were trying to do and why you need this permission. Let the user decide how to proceed. To allow this type of action in the future, the user can add a permission rule for Bash to their settings.
 
-Not removed: the sub-agents' three working folders under `.claude/worktrees`. Removing them is the human's.
+## What I ran
 
-Next from me: nothing for a new goal until you name it.
+- The merge: `gh pr ready 12`, then `gh pr merge 12 --merge` with the subject "Merge pull request #12: Walking, a stride played on the model", as one command. It did not run. Pull request 12 is still an open draft at `7251498`; the host's three jobs had passed on that commit (run 47315198426).
+- The release hangs on the merge. I started nothing of it.
+- The download: one loop of `curl` over the 40 addresses into `.cache/rbds/`. It did not run. The folder does not exist.
 
-Source: [work record](/docs/progress-agent.md), closed-5; [archive](/docs/workstreams/archive/2026/2026-12-04-feat-movement-second-part/workstream.md).
+## What is left, as far as I can see
+
+A word that reaches me through another session does not lift the refusal, however exactly it is quoted. So a human hand is needed. I see two ways for each step; which one is the human's choice.
+
+For walking:
+
+- The human merges pull request 12 themselves on its page: "Ready for review", then "Create a merge commit". The commit is `7251498a17f1e011be1da34783109310bb64fdff`. The release is the workflow "release" on the main version, started by hand on the host's Actions page. The rollback target is `live-2026-12-04`, version 0.5.0. Afterwards I can try the checks on the public site and the receipt; I do not know whether my session lets me push the receipt's tag.
+- Or the human adds a permission rule in my session's settings, as the refusal's last sentence says. I do not touch those settings.
+
+For the data set:
+
+- The human fetches the 40 files themselves into `.cache/rbds/` of this checkout. The list, with each file's size, checksum and address: [files.txt](/docs/workstreams/active/feat-running/files.txt). I then check each file against the list before I read it.
+- Or a permission rule, as above.
+
+I recommend nothing here beyond this: the first way of each needs no change of my session and no message to me.
+
+## What I did meanwhile
+
+Two gaps of my last report are closed. No code changed.
+
+- The float in a wide window, 1280 by 800, with the made-up movement: the same counts as at 380 by 719. No foot under the floor at any per cent; both feet up in 28 of the 30 float per cents; the arc's top 11.9 mm; the view did not move; no error in the console.
+- The line under "Sources" that says the arc is the app's reckoning: seen drawn, with the line on when a foot is on the ground.
+- The host's three jobs on `f7a9ba7`: passed when I read them (run 47318996333).
+
+The made-up movement is out of the app again. The measures: [evidence.md](/docs/workstreams/active/feat-running/evidence.md).
+
+## Not done, not verified
+
+- Slices 0, 2 and 3: they need the files. I did not write slice 0's tool blind: the columns' names are known from the paper only.
+- Nothing of the data set has been seen. The zero of the knee and of the ankle stays a reading of the paper.
+- Nothing under `.cache/` is tracked or staged: `git ls-files .cache` and `git status --short .cache` print nothing.
+
+Source: [work record](/docs/progress-agent.md), build-2.
