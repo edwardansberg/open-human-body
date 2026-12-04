@@ -1,0 +1,157 @@
+{
+  "id": "marching-on-the-spot",
+  "name": "Marching on the spot",
+  "about": "One cycle of marching on the spot, from the moment the right foot is set down to the next time it is set down. The angles at the named moments and the muscles are from one handout, which was invented to try out this app's guide and is not anatomy to be trusted; the curve between the moments is this app's.",
+  "sources": {
+    "trial": "Trial Text: \"Marching on the Spot\", a handout, 2026; no author, edition or publisher is named; read in the task that asked for this movement, where its whole text was given. All rights reserved, free to read; cited for facts in the builder's own words, by the number and heading of the section. The text was invented for a trial and is not anatomy to be trusted"
+  },
+  "strideSeconds": {
+    "value": 1.5,
+    "source": "builder: the handout says that it gives no time for a cycle; 1.5 seconds is set by the builder and rests on no text"
+  },
+  "phases": [
+    {
+      "id": "standing",
+      "name": "Standing: the leg is on the floor and carries the body",
+      "from": 0,
+      "to": 50,
+      "source": "trial: 1. The cycle (0 to 50 per cent); the handout gives this part no name, the word before the colon is the builder's"
+    },
+    {
+      "id": "lifting",
+      "name": "Lifting: the thigh rises and the knee bends",
+      "from": 50,
+      "to": 75,
+      "source": "trial: 1. The cycle (50 to 75 per cent) and 2. The lifted leg; the handout gives this part no name, the word before the colon is the builder's"
+    },
+    {
+      "id": "lowering",
+      "name": "Lowering: the leg is let down to the floor again",
+      "from": 75,
+      "to": 100,
+      "source": "trial: 1. The cycle (75 per cent to the end); the handout gives this part no name, the word before the colon is the builder's"
+    }
+  ],
+  "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 5, "source": "trial: 3. The standing leg (the hip bent by 5 degrees as the foot is set down). The handout counts the thigh from the upright in 2. The lifted leg and does not say from where it counts here; the file takes the 5 degrees from the upright too" },
+        { "at": 10, "degrees": 0, "source": "trial: 3. The standing leg (straight from 10 per cent on)" },
+        { "at": 50, "degrees": 0, "source": "trial: 3. The standing leg (straight from 10 per cent on); the standing ends at 50 per cent, 1. The cycle" },
+        { "at": 75, "degrees": 85, "source": "trial: 2. The lifted leg (the thigh 80 to 90 degrees forward of the upright, highest at 75 per cent; the file takes 85)" }
+      ]
+    },
+    {
+      "joint": "knee",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "trial: 3. The standing leg (straight at the knee); the standing begins at 0, 1. The cycle" },
+        { "at": 50, "degrees": 0, "source": "trial: 3. The standing leg (straight at the knee); the standing ends at 50 per cent, 1. The cycle" },
+        { "at": 75, "degrees": 90, "source": "trial: 2. The lifted leg (bent by 90 degrees when the thigh is highest, which is at 75 per cent)" }
+      ]
+    },
+    {
+      "joint": "ankle",
+      "axis": "dorsiflexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "builder: the handout gives no angle for the ankle of the standing leg; the ankle of a body that stands upright is set" },
+        { "at": 55, "degrees": 0, "source": "builder: the handout gives no angle for the ankle of the standing leg; the ankle of a body that stands upright is held until the foot has left the floor. With the foot pointed down from 50 per cent on, its toes were drawn up to 12 mm under the floor" },
+        { "at": 70, "degrees": -10, "source": "trial: 2. The lifted leg (in the air the ankle is pointed down by 10 degrees); how soon after the foot is lifted is not said, the place is set by the builder" },
+        { "at": 90, "degrees": -10, "source": "trial: 2. The lifted leg (in the air the ankle is pointed down by 10 degrees); how long before the foot is set down is not said, the place is set by the builder" }
+      ]
+    },
+    {
+      "joint": "shoulder",
+      "axis": "flexion",
+      "keys": [
+        { "at": 25, "degrees": 30, "source": "trial: 4. The arms (the arm is furthest forward, 30 degrees in front of the upright, when the thigh of the other side is highest); the left thigh is highest half a cycle after the right one, at 25 per cent, 1. The cycle and 2. The lifted leg" },
+        { "at": 75, "degrees": -10, "source": "trial: 4. The arms (the arm is furthest back, 10 degrees behind the upright, when the thigh of its own side is highest); that is at 75 per cent, 2. The lifted leg" }
+      ]
+    },
+    {
+      "joint": "elbow",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 90, "source": "trial: 4. The arms (bent by 90 degrees through the whole cycle); the two places of this track only carry a flat line and are set by the builder" },
+        { "at": 50, "degrees": 90, "source": "trial: 4. The arms (bent by 90 degrees through the whole cycle); the two places of this track only carry a flat line and are set by the builder" }
+      ]
+    },
+    {
+      "joint": "pelvis",
+      "axis": "backward tilt",
+      "says": "The pelvis tips backwards by about 5 degrees each time a thigh rises. This model has no joint for it, so the pelvis stands still.",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "builder: the handout does not say when the pelvis is level again; it is set level at the moment a foot is set down" },
+        { "at": 25, "degrees": 5, "source": "trial: 5. The pelvis (about 5 degrees backwards as a thigh rises); the left thigh is highest at 25 per cent, 1. The cycle and 2. The lifted leg" },
+        { "at": 50, "degrees": 0, "source": "builder: the handout does not say when the pelvis is level again; it is set level at the moment a foot is set down" },
+        { "at": 75, "degrees": 5, "source": "trial: 5. The pelvis (about 5 degrees backwards as a thigh rises); the right thigh is highest at 75 per cent, 2. The lifted leg" }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "name": "quadriceps, on the standing leg",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 0, "to": 50 }],
+      "does": "the four heads on the front of the thigh keep the knee of the standing leg straight; they work and the knee does not move",
+      "how": "holding",
+      "note": "The handout says \"quadriceps\" and names no heads; the four parts are the builder's reading.",
+      "source": "trial: 3. The standing leg; the stretch is 1. The cycle (the leg stands from 0 to 50 per cent)"
+    },
+    {
+      "name": "muscles at the side of the hip",
+      "parts": ["gluteus medius", "gluteus minimus"],
+      "active": [{ "from": 0, "to": 50 }],
+      "does": "while the other foot is in the air the pelvis would drop on that side; these two muscles of the standing leg keep it level. They work and nothing moves",
+      "how": "holding",
+      "note": "The handout says \"while the other foot is in the air\"; the other leg is lifted and lowered in this leg's first half, so the stretch is 0 to 50 per cent by the builder's reckoning from 1. The cycle.",
+      "source": "trial: 3. The standing leg"
+    },
+    {
+      "name": "iliopsoas and rectus femoris, lifting the thigh",
+      "parts": ["psoas major", "iliacus", "rectus femoris"],
+      "active": [{ "from": 50, "to": 75 }],
+      "does": "they run over the front of the hip and lift the thigh forwards and up until it is highest",
+      "how": "shortening",
+      "note": "The handout says \"iliopsoas\"; the model has no part of that name, and psoas major and iliacus are the builder's reading, taken from this app's own table of the hip.",
+      "source": "trial: 2. The lifted leg; the stretch is 1. The cycle (lifted from 50 to 75 per cent)"
+    },
+    {
+      "name": "hamstrings",
+      "parts": ["semimembranosus", "semitendinosus", "long head of biceps femoris"],
+      "active": [{ "from": 50, "to": 75 }],
+      "does": "the muscles on the back of the thigh bend the knee of the lifted leg",
+      "note": "The handout says \"hamstrings\" and names none of them; the three parts are the builder's reading, the same as in this app's walking, and the short head of the biceps femoris is left out. The handout does not say when they work; the stretch is the one in which it has the knee bend, as the thigh rises.",
+      "source": "trial: 2. The lifted leg"
+    },
+    {
+      "name": "iliopsoas and rectus femoris, letting the thigh down",
+      "parts": ["psoas major", "iliacus", "rectus femoris"],
+      "active": [{ "from": 75, "to": 100 }],
+      "does": "the same muscles that lifted the thigh now let it down slowly: the thigh sinks while they pull the other way, so that the leg does not drop",
+      "how": "lengthening",
+      "note": "The handout says \"iliopsoas\"; psoas major and iliacus are the builder's reading, taken from this app's own table of the hip.",
+      "source": "trial: 2. The lifted leg; the stretch is 1. The cycle (lowered from 75 per cent to the end)"
+    },
+    {
+      "name": "muscles in front of the shin",
+      "parts": ["tibialis anterior", "extensor digitorum longus", "extensor hallucis longus", "fibularis tertius"],
+      "active": [{ "from": 50, "to": 100 }],
+      "does": "while the foot hangs in the air they keep it from dropping further than it does",
+      "note": "The handout names the group and none of its muscles; the four parts are the builder's reading, the same as in this app's walking. It does not say when they work; the stretch is the whole time the foot is in the air, by the builder's reading.",
+      "source": "trial: 2. The lifted leg"
+    }
+  ],
+  "notShown": [
+    {
+      "says": "No muscle of the arms is marked, though the arms swing: the handout names none.",
+      "source": "trial: 4. The arms"
+    },
+    {
+      "says": "The trunk and the head do not move, and the arms and the legs move forwards and back only. The handout says nothing of the trunk, the head, the hands or the feet's toes, or of any movement sideways.",
+      "source": "builder: the handout is silent on these, so nothing is drawn for them"
+    }
+  ]
+}

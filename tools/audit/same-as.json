@@ -1,5 +1,5 @@
 {
- "about": "Structures that Z-Anatomy and the model both have under names that no rule brings together. Key: the name in Z-Anatomy without its side suffix. Value: the name of the part or set in the model, without its side. Add a pair only after looking at both. Reviewed on 2026-12-01 by the builder and by the owner session, neither with anatomical training: every pair the audit had made by shape was read; those that hold are here, the others are taken as parts of their own.",
+ "about": "Structures that Z-Anatomy and the model both have under names that no rule brings together. Key: the name in Z-Anatomy without its side suffix; with the suffix (\".l\", \".r\") where the pair holds for one side only. Value: the name of the part or set in the model, without its side. Add a pair only after looking at both. Reviewed on 2026-12-01 by the builder and by the owner session, neither with anatomical training: every pair the audit had made by shape was read; those that hold are here, the others are taken as parts of their own.",
  "pairs": {
   "Brachiocephalic trunk": "brachiocephalic artery",
   "Gastroduodenal artery": "trunk of gastroduodenal artery",
@@ -38,7 +38,7 @@
   "Lateral basal segmental bronchus of right lung": "lateral basal segmental bronchial tree",
   "Lateral basal segmental bronchus of left lung": "lateral basal segmental bronchial tree",
   "Lingular vein of left lung": "superior lingular vein",
-  "Longus colli muscle": "zone of longus colli",
+  "Longus colli muscle.l": "zone of longus colli",
   "Proper palmar digital arteries": "lateral proper palmar digital artery of little finger",
   "Superficial branch of medial plantar artery": "superficial medial plantar artery",
   "Superior lingular artery of left lung": "superior lingular artery",
