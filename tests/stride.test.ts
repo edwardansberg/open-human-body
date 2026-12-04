@@ -242,11 +242,11 @@ describe('walking, as the file has it', () => {
   });
 
   it('lands on the right heel at 0 with the hip bent and the knee nearly straight, and on the left half a stride later', () => {
-    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(30, 6);
+    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(20, 6);
     expect(turn(0, 'right-knee', 'flexion')).toBeCloseTo(3, 6);
     expect(turn(0, 'right-ankle', 'dorsiflexion')).toBeCloseTo(0, 6);
-    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(30, 6);
-    expect(turn(0, 'left-hip', 'flexion')).toBeCloseTo(-10, 6);
+    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(20, 6);
+    expect(turn(0, 'left-hip', 'flexion')).toBeCloseTo(-17, 6);
     // The knee bends most in initial swing, the ankle points down most at toe-off.
     expect(turn(75, 'right-knee', 'flexion')).toBeCloseTo(60, 6);
     expect(turn(62, 'right-ankle', 'dorsiflexion')).toBeCloseTo(-20, 6);

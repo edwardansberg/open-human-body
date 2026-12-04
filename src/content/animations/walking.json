@@ -1,7 +1,7 @@
 {
   "id": "walking",
   "name": "Walking",
-  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the curve between the moments is this app's.",
+  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's.",
   "sources": {
     "perry": "Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage",
     "thompson": "Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage"
@@ -66,12 +66,12 @@
       "joint": "hip",
       "axis": "flexion",
       "keys": [
-        { "at": 0, "degrees": 30, "source": "perry: Stance, Initial Contact (30 degrees bent)" },
-        { "at": 12, "degrees": 30, "source": "perry: Stance, Loading Response (the thigh hardly moves); the place is the end of that part, thompson: Loading Response" },
-        { "at": 50, "degrees": -10, "source": "perry: Stance, Terminal Stance (10 degrees beyond straight by the end); placed where single support ends, thompson: Terminal Stance" },
-        { "at": 62, "degrees": 0, "source": "perry: Stance, Preswing (the hip comes back to neutral); Swing, Initial Swing has it neutral at toe-off" },
-        { "at": 75, "degrees": 20, "source": "perry: Swing, Initial Swing (quickly to 20 degrees bent); the end of that part is set by the builder" },
-        { "at": 87, "degrees": 30, "source": "perry: Swing, Midswing (the peak of 30 degrees), held through Terminal Swing; the end of that part is set by the builder" }
+        { "at": 0, "degrees": 20, "source": "builder: the chapter has the hip bent 30 degrees here (perry: Stance, Initial Contact) and does not say from where it counts. Drawn so under this model's upright pelvis, the landing foot hung 103 mm above the floor and stayed off it for a quarter of the stride. With every angle of the hip 10 degrees less the feet stand, so the thigh is counted from the upright body, 10 degrees less than the chapter's hip, on the owner's word" },
+        { "at": 12, "degrees": 20, "source": "builder: the chapter has the thigh hardly move here (perry: Stance, Loading Response); 10 degrees less than its 30, as at the landing; the place is the end of that part, thompson: Loading Response" },
+        { "at": 50, "degrees": -17, "source": "builder: the chapter has the hip 10 degrees beyond straight by the end (perry: Stance, Terminal Stance); 10 degrees less, as at the landing, is 20 behind, and this model's hip goes 17 behind, so 17; placed where single support ends, thompson: Terminal Stance" },
+        { "at": 62, "degrees": -10, "source": "builder: the chapter has the hip back at neutral at toe-off (perry: Stance, Preswing; Swing, Initial Swing); 10 degrees less, as at the landing" },
+        { "at": 75, "degrees": 10, "source": "builder: the chapter has the hip quickly bent to 20 degrees (perry: Swing, Initial Swing); 10 degrees less, as at the landing; the end of that part is set by the builder too" },
+        { "at": 87, "degrees": 20, "source": "builder: the chapter has the hip at its peak of 30 degrees (perry: Swing, Midswing), held through Terminal Swing; 10 degrees less, as at the landing; the end of that part is set by the builder too" }
       ]
     },
     {
@@ -299,8 +299,8 @@
       "source": "builder: the view is never moved by the app, so the body stays where it is"
     },
     {
-      "says": "The landing foot does not reach the floor. From the landing until about a quarter of the stride it hangs above the floor, by about 10 centimetres at first, and the other foot, which is about to leave, still stands on it. The hip's angles are drawn as the chapter gives them, from a pelvis that stands upright; the chapter does not say from where it counts them.",
-      "source": "builder: measured in the app, the lowest point of each foot at every fourth per cent of the stride"
+      "says": "The feet meet the floor only nearly. The landing foot is still about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on; the leaving foot leaves at about 57 per cent, where the texts have 62; and late in its swing the swinging foot comes down to the floor's height for a moment, where a walking body clears it. The hip's angles are counted from the upright body, 10 degrees less than the chapter gives them: drawn as the chapter gives them, the landing foot hung 10 centimetres above the floor. The chapter does not say from where it counts, and no text that says so has been read.",
+      "source": "builder: measured in the app, the lowest point of each foot at every second per cent of the stride"
     },
     {
       "says": "The arms do not swing. No text with their angles has been read; the chapter calls their swing passive.",

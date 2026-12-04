@@ -67,3 +67,20 @@ Measured in the app, the lowest point of each foot above the floor at every four
 The chapter read again for this (the builder's sub-agent, the whole text): every number is of the "hip"; no angle of the thigh is given; the chapter does not say whether the angle is counted from the vertical, the trunk or the pelvis, and gives no standing tilt of the pelvis, only the 4 degrees by which it changes. The figures 13-8 and 13-16 to 13-18 were not opened.
 
 The builder's reading, not a source's: a front leg at 30 and a rear leg at 10 cannot both stand on a level floor under an upright pelvis, since the front one reaches about a tenth of its length less far down. The numbers fit a pelvis that leans forward by about 10 degrees, from which the thigh goes 20 forward and 20 back. No text read in this session says that. The file is left as the chapter has it; the fault is said under "Not shown" and in the README; the choice is the owner's.
+
+## The hip counted anew (2026-12-04, on the owner session's word)
+
+The owner session: look for a readable text that says the thigh goes 20 forward and 20 back against the upright while the hip's 30 and 10 are counted against a pelvis tilted by 10; if none is found in about half an hour, every key of the hip 10 less, marked as set by the builder.
+
+Read, and what each has:
+
+- Joe Godges, "Normal Gait Mechanics", a handout of the Kaiser Permanente Southern California physical therapy residency, 2007, citing Perry 1992 and the Rancho Los Amigos handbook of 1993: hip flexed 25 at initial contact and through loading, greatest extension 20 at terminal stance, about 0 at preswing, greatest flexion 25 in midswing. It does not say from where it counts. Also: the pelvis drops to the side of the swinging leg; the hip relatively adducted in midstance, greatest abduction 10 in midswing.
+- A course's slide deck "Gait Analysis Definitions" (SlideShare, uploader "eappel", no author or date; after the Rancho Los Amigos terms): hip 20 flexed at initial contact and loading, 0 in midstance, 20 of extension "apparent" at terminal stance and partly from the pelvis's turn, 10 of hyperextension "apparent" at preswing, 15 in initial swing, 25 in midswing, 20 in terminal swing. It does not say from where it counts.
+- A table of the American Academy of Physical Medicine and Rehabilitation (stance): the chapter's numbers, 30 and 10, and a turn of the pelvis of 5.
+- Perry, "Normal and pathologic gait", chapter 5 of the AAOS Atlas of Orthoses and Assistive Devices, as posted at musculoskeletalkey.com (free part): 10 of hyperextension at terminal stance, a flexed posture of 35 in terminal swing and loading. No reference named.
+- Wikipedia, "Gait (human)" and "Bipedal gait cycle": no angle of the hip in degrees.
+- Not readable: two lecture PDFs of the University of Missouri (not found), a revision deck of Newcastle and a lecture of the University of Washington (pictures only, not opened further), JOSPT 1998 (refused).
+
+None says the distinction plainly. Two give the second set of numbers, about 20 and 20, which is what the builder's reckoning asks for. So the fallback: the keys of the hip are 20, 20, -17, -10, 10, 20, each "builder:" with the chapter's number and the reason. The model's hip goes 17 behind (its table of movements), so 20 behind is drawn as 17.
+
+Measured again with these keys, every second per cent, millimetres above the floor: at 0 the right foot 28, at 6 it is 3, from 8 to 30 it stands; from 32 to 38 the swinging left foot is lower than it by up to 7 (the left is then at 82 to 88 of its own stride: the swinging foot touches the floor's height); from 40 to 56 the right stands; it leaves at 58 and clears the floor by up to 30; before the landing it is up to 36 above. No foot is further than 36 from the floor.
