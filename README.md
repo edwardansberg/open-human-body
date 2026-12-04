@@ -22,7 +22,7 @@ Then open the address that the last command prints, normally http://localhost:51
 ## What is in the model
 
 <!-- audit:start -->
-3,021 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. 1,658 are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. 1,331 are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): what it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. Not taken from it: its ear and kidney, the inside of its brain, nails and eyelashes; the audit says why. 32 are drawn by hand.
+3,022 named parts in six layers: skeleton, muscles, nervous system, vessels, organs and skin. 1,658 are from [BodyParts3D](https://dbarchive.biosciencedbc.jp/en/bodyparts3d/desc.html) 4.0, a model of one adult male. 1,332 are from [Z-Anatomy](https://github.com/Z-Anatomy/Models-of-human-anatomy): what it has and BodyParts3D lacks, moved to fit that body: the muscles of the face and of chewing, nerves, joints and ligaments, lymph nodes, the lobes of the lungs, the spinal cord, coverings and more. Not taken from it: its ear and kidney, the inside of its brain, nails and eyelashes; the audit says why. 32 are drawn by hand.
 
 **The model is not complete.** An [audit](docs/audit/README.md) compares it, structure by structure, with all of Z-Anatomy and with the standard list of anatomy, Terminologia Anatomica. Of the 2,975 structures that the list names and a model could show as a part, 1407 are missing; 442 of these are named branches of nerves and vessels, which neither source has in full. 17 more are in the model as a stretch of another part, such as the caecum in the ascending colon; the search finds them. Missing, by chapter of the list:
 
@@ -44,12 +44,12 @@ Then open the address that the last command prints, normally http://localhost:51
 
 Among them: anything of a female body; the finer parts of the brain; most of the small nerves of the head and neck; the muscles of the perineum; nails and the glands of the skin; the lining of the belly; and many smaller vessels, nerves and ligaments. Each one is named, with its reason, in the [standard list](docs/audit/standard-list.md). Coverings that hide what lies under them, such as fasciae, joint capsules and the pleura, are in the model and switched off at first.
 
-These figures are for the parts of the model with revision `fb6fd75858d2`.
+These figures are for the parts of the model with revision `5b95150a4ca3`.
 <!-- audit:end -->
 
 Where no open data exists, parts are drawn by hand and marked as schematic in the app: the middle and inner ear (eardrum, ossicles, cochlea, semicircular canals, auditory tube) and its nerve, the cartilages of the trachea, the pericardium, the thoracic duct with the cisterna chyli, the phrenic nerves and the patellar ligaments. They show a typical shape and course, placed by this body's own bones and organs; they are not measured from it.
 
-One muscle is in the model on one side only, and the audit does not show it: the longus colli, a deep muscle at the front of the neck, has its three parts on the left side and none on the right. The audit counts the right one as present, because it compares names and the model's set of that name has no side. The Move mode leaves the muscle out of the neck's rows and says so.
+The longus colli, a deep muscle at the front of the neck, is from two sources: its three parts on the left from BodyParts3D, and the whole muscle on the right from Z-Anatomy, as one part.
 
 Nobody with anatomical training has reviewed the hand-made parts, the fit of the Z-Anatomy parts or the audit. Treat all three as careful work by someone who is not an anatomist.
 

@@ -1,11 +1,11 @@
 {
- "modelRevision": "fb6fd75858d2",
+ "modelRevision": "5b95150a4ca3",
  "zAnatomy": {
   "objects": 7184,
   "labelsAndHelpers": 3948,
   "withShape": 3218,
-  "inTheModel": 1378,
-  "taken": 1331,
+  "inTheModel": 1377,
+  "taken": 1332,
   "missing": 206,
   "notStructures": 303,
   "perSystem": [
@@ -31,8 +31,8 @@
     "id": "muscles",
     "name": "Muscles, fasciae, bursae and tendon sheaths",
     "objects": 683,
-    "inTheModel": 395,
-    "taken": 288,
+    "inTheModel": 394,
+    "taken": 289,
     "missing": 0,
     "notStructures": 0
    },
@@ -86,8 +86,8 @@
  "standardList": {
   "terms": 7191,
   "structures": 2975,
-  "inTheModel": 856,
-  "taken": 695,
+  "inTheModel": 855,
+  "taken": 696,
   "drawnInside": 17,
   "missing": 1407
  },
@@ -1072,6 +1072,7 @@
   "ZA-right-lingual-vein",
   "ZA-right-long-posterior-ciliary-arteries",
   "ZA-right-long-thoracic-nerve",
+  "ZA-right-longus-colli-muscle",
   "ZA-right-lumbar-branch-of-iliolumbar-artery",
   "ZA-right-lunotriquetral-interosseous-ligament",
   "ZA-right-mandibular-node",

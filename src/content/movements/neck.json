@@ -36,6 +36,30 @@
             "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major"
           },
           {
+            "name": "left longus colli",
+            "parts": [
+              "superior oblique part of longus colli",
+              "vertical intermediate part of longus colli",
+              "inferior oblique part of longus colli"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "left",
+            "does": "on the front of the vertebrae of the neck and the upper chest, under the longus capitis; in this model three parts on the left",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major"
+          },
+          {
+            "name": "right longus colli",
+            "parts": [
+              "longus colli muscle"
+            ],
+            "role": "works",
+            "share": "main",
+            "side": "right",
+            "does": "the same muscle on the right, where this model has it as one part, from another source",
+            "source": "Gray 1918, p. 292: the principal muscles which produce flexion are the Sternocleidomastoideus, Longus capitis, and Longus colli; the Scaleni; the abdominal muscles and the Psoas major"
+          },
+          {
             "name": "scalene muscles",
             "parts": [
               "scalenus anterior",
@@ -81,8 +105,7 @@
         ],
         "notMarked": [
           "Gray names the muscles of the whole column in one sentence (p. 292): those of the trunk are marked when the trunk is moved.",
-          "Gray: bending forwards stops just beyond the point where the neck is straight, the bodies of the vertebrae meeting in front (p. 291).",
-          "Gray names the Longus colli with the Longus capitis (pp. 292, 396). This model has that muscle on the left side only, and it is not marked."
+          "Gray: bending forwards stops just beyond the point where the neck is straight, the bodies of the vertebrae meeting in front (p. 291)."
         ]
       },
       "back": {

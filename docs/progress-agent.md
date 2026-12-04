@@ -1,9 +1,9 @@
 # Active workstream: feat-walking-running
 
-State revision: build-0
+State revision: build-1
 Status: Implementing
 Current gate: Slice 0, then slice 1, handed over for the owner session's look
-Next action: Agent: take the right longus colli from Z-Anatomy as a commit of its own; then walking from the side with the marks; hand slice 1 over before running is begun.
+Next action: Agent: slice 1, walking from the side with the marks, beginning with the pose in one call; hand it over before running is begun.
 Workspace: /docs/workstreams/active/feat-walking-running/
 Repository / branch: `open-human-body`, `dev/feat-walking-running`
 Implementation base: `2e2fb79` (the main version after the release of 0.5.0 and its documents)
@@ -26,7 +26,7 @@ Excluded: anything of goal 7; a pelvis that moves; the other doubts of TD-002.
 
 Approved at plan-1. Details and slices: the [plan](/docs/workstreams/active/feat-walking-running/plan.md).
 
-- AC1: the right longus colli is in the model from Z-Anatomy, the audit counts it truly, the README's paragraph on it is gone; or the build could not take it, and the gap stays listed.
+- AC1, built: the right longus colli is in the model from Z-Anatomy, the audit counts it truly, the README's paragraph on the gap is gone.
 - AC2: "Walking" can be chosen, played, paused and stepped by a slider over the stride, at the speed of life, half and a quarter; the marked muscles change with the stride on both legs.
 - AC3: while a movement is chosen, only the view buttons and the person's hand move the view.
 - AC4: every angle and row of muscles names its source with heading or table, or says "set by the builder"; a test fails otherwise; the handover counts both.
@@ -42,8 +42,8 @@ Slices: 0 the longus colli; 1 walking from the side with the marks, then the loo
 
 - Measured, 2026-12-04, at `45e249e`, hidden pane, "skeleton" and "muscles": a pose of both legs by six calls takes 239 ms; a limb bent once about 20 ms (leg), 11 ms (arm). Not the evidence for AC7.
 - Risk: no source for the angles of running or of the arms has been read.
-- Not checked yet: whether the data build runs here from the local copy of Z-Anatomy; the pose in one call.
-- Checks: none run at this revision.
+- Slice 0, 2026-12-04, in the commit that carries this line: the right longus colli taken from Z-Anatomy with the Blender in the local cache, no download; model 3,022 parts, parts revision `5b95150a4ca3`. Its box mirrors the three left parts (y 1.390 to 1.551 m). The audit's pair now holds for the left side only; the neck's bending forwards has a row for each side, cited from `gray-passages.md` (p. 292), not from the book, and not compared with a book of today. Check: `npm run check` (233 tests) and `npm run smoke`, local, Passed. Not looked at in the app yet.
+- Not checked yet: the pose in one call.
 
 ## Human review and next gate
 
