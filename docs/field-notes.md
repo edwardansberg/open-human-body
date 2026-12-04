@@ -761,3 +761,17 @@ File: `checkpoint.md`.
 Kind: Worked.
 
 The builder had met "a person sees that it happened" by letting the view fly to the joint when a slider was moved, and had written under "what is not as it should be": the view moves by itself and there is no switch for it. The human tried it and called it disturbing. The owner session wrote that the builder's own line had made this a quick decision: nobody had to find out first whether it was a fault or a wish. The same line shows the other half: the builder knew it was doubtful and built it without asking. The requirement had named two thoughts, to offer a view or to go to it; the cheaper to undo was the button alone. A line under "not as it should be" that names a behaviour of the product, and not a limit of the work, is a decision that was taken alone.
+
+### 87. One acceptance, two branches
+
+File: `close.md`.
+Kind: Gap.
+
+The owner had the goal built in two halves, on a branch and on a second branch that began at the first one's tip, each with a draft pull request, and accepted once, for both. `close.md` speaks of "the workstream branch", one. What the builder did: wrote the closeout on the upper branch, merged the upper pull request into the lower branch and the lower one into the default branch, and waited each time for the host's runs on what was merged, three runs in all. The default branch had moved by a documents-only change; it was merged into the upper branch before the closeout, as the page says. It worked, and nothing in the page said to do it this way: whether the closeout belongs on the upper branch, and whether the first of two merges needs the same word as the second. The owner session's message had named both merges, so there was no doubt here.
+
+### 88. A turn that ends in the middle of a release
+
+File: `release.md`; `collaboration.md`.
+Kind: Friction.
+
+Between the merge and the release the host's macOS job sat in a queue for a quarter of an hour and was then cancelled. The builder's tool does not let a turn wait longer than ten minutes on one command, so the turn ended with "merged, not yet released", and that report went to the owner session as if it were a result. The builder was brought back when the run ended, started the cancelled job again and went on. A state between two steps of one authorized sequence has no name in the framework: it is not a checkpoint, a handover or a failed release. The report said plainly what was done and what was not, and that seems to be all the page can ask.
