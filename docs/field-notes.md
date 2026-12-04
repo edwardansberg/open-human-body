@@ -782,3 +782,10 @@ File: `plan.md`; `evidence.md`.
 Kind: Friction.
 
 The plan had to name sources with page or table. Five hosts of open journals and data (PubMed Central, Figshare, PeerJ, MDPI, core.ac.uk) refused automated reading, and the builder left them alone. So "open access" was open to a person and closed to the agent, and the plan names for running a data set whose licence and size it could not verify. The playbook asks a plan to say what is assumed; it has no word for "a person could check this in a minute and the agent cannot". The plan says so in plain words and puts the check with the owner session. Two sources were read through a fetching sub-agent; the record calls that "not my own reading" and says each passage is read again when its row is written.
+
+### 90. A look that passed and a sentence that did not
+
+File: `build.md`; `evidence.md`.
+Kind: Gap.
+
+The builder had looked at seven poses of the stride from the side and written "the floor carries the lower foot", which was true. Only when it went to check one sentence of the README against a measure ("one of them may hang a few millimetres") did it find that the foot on the floor was the wrong one: the landing foot hung 103 mm for a quarter of the stride. The look had been a look for errors and overflow, not a comparison with what a stride is. What helped was a rule the builder follows from the records, not from the playbook: a number in a sentence for the user is measured before it is published. The playbook asks for checks of the criteria; it does not ask that each claim of the user's documents be traced to an observation. The same handover could not give the evidence the owner had asked for by name, poses a second with the page drawn: the agent's browser pane was not on a screen and drew two frames a second. The result is written as Pending, with what was measured in its place.
