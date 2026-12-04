@@ -16,7 +16,9 @@ No real movement with a float exists yet. The trial used [hop-test.json](/docs/w
 - The arc of the first float: the lift 2.3 mm at the leaving, minus 8.4 mm at the landing, 11 mm at its top at 41 per cent. Reckoned by hand for 0.105 seconds in the air: 13.5 mm above the straight line between the two ends at the middle. The two agree.
 - The panel under the slider: "Right foot on the ground", "No foot on the ground", "Left foot on the ground" in turn; the slider's spoken value carries the same words. No sideways overflow.
 
-Not covered: a float longer than this one; a movement whose angles would put a foot under the floor in the float (the code then lets the foot win over the arc; a unit test covers the reckoning, no drawn pose does); a wide window for the made-up movement; the body's rise against the ground's force, which needs the data set.
+- Later the same day, at `f7a9ba7`, in a window of 1280 by 800, the made-up movement once more in the working tree and out again: the same counts at every per cent (no foot under the floor; the lower foot at 0 in stance; 28 of 30 float per cents with both feet up); the arc's top 11.9 mm, in the second float at 91 per cent; the view unchanged through all hundred places; no sideways overflow; no error in the console. The panel showed "No foot on the ground", and under "Sources" both lines: when a foot is on the ground, and that the arc is the app's reckoning and not a measure.
+
+Not covered: a float longer than this one; a movement whose angles would put a foot under the floor in the float (the code then lets the foot win over the arc; a unit test covers the reckoning, no drawn pose does); the body's rise against the ground's force, which needs the data set.
 
 ### Walking, measured again
 
@@ -31,5 +33,4 @@ Not covered: walking in a wide window after this change (only the checks ran the
 
 - `npm run check`: Passed, 261 tests, on the tree that was committed.
 - `npm run smoke`: Passed, same tree.
-
-Not covered: the line under "Sources" that says the arc is the app's reckoning was added after the trial with the made-up movement. No movement in the app has a float, so that line has not been seen drawn. Slice 2 sees it.
+- The host's jobs on `f7a9ba7`, read once by the agent on 2026-12-04: Linux, Windows and macOS passed (run 47318996333).

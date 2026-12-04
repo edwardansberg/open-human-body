@@ -41,6 +41,8 @@ Fukuchi, Fukuchi and Duarte, PeerJ 5:e3298, 2017, https://peerj.com/articles/329
 
 After the owner session's approval the builder read Figshare's own listing of the files once more and named 40 of them: the 39 `RBDSnnnprocessed.txt` and the newer `RBDSinfo.txt` (142,235 bytes). The command that would have fetched them into `.cache/rbds/` was refused by the permission check of the builder's session. The builder stopped and tried no other way. No file of the data set is on this machine; `.cache/rbds/` does not exist. The human's allowance was given in the owner session; lifting the refusal in the builder's session is the human's.
 
+Later on 2026-12-04 the owner session passed on the human's word for the download, typed in the owner session. The builder tried the same command once more; its session refused it again, with the same text. Nothing was fetched. The 40 files, each with its size, its checksum and its address as the listing gives them: [files.txt](/docs/workstreams/active/feat-running/files.txt).
+
 ## The zero of the knee and of the ankle, from the paper only
 
 The owner session asked how the standing trial was used. Read again on 2026-12-04 in the paper's methods; `RBDSinfo.txt` could not be read, see above.

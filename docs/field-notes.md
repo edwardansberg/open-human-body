@@ -823,3 +823,12 @@ Kind: Gap.
 The human allowed the download of one data set in the owner session. The owner session approved the plan, named the files, and added a sentence for the case that the builder's own permission check would refuse them: stop, say so, and it is the human's to lift there. The check did refuse. The sentence saved a turn: the builder did not have to ask what a refusal means for a thing the human had already allowed. It is the second time in one day that a word reached the builder through the owner session and the builder's tool did not take it; the first was the merge, note 93.
 
 What the builder could do alone: the plan had four slices, and one of them, the float, needed nothing of the data. It was built, measured on a made-up file and pushed while the download waits. `plan.md` asks for slices that can be checked one by one; that a plan with a step outside the builder's reach should name which slices do not hang on it is not a thing it says. Here it was luck of the order.
+
+### 95. A passed-on word, tried once, refused again
+
+File: `authority.md`; `collaboration.md`; `close.md`; `release.md`.
+Kind: Gap.
+
+The human answered the owner session: "please tell the builder yourself, i want to stay away from interacting with it as much as possible". The owner session passed the word on with the question it had answered, said plainly that it was passed on, and set a rule for the try: once, in the ordinary way, and on a refusal stop and report the text. The builder's tool refused the merge and the download again. To the tool a word that comes through another session is not the person's, however exactly it is quoted.
+
+Two things of the framework meet here. It lets a human appoint an agent session as owner, and this human wrote that agreement in the builder's own session. And it says that host and tool controls always apply. Both held, and together they leave a state no page names: every decision is made, by the people entitled to make it, and the step can still be done only by a human hand, on the host or at the builder's keyboard. `close.md` and `release.md` each have a variation, "the human merges themselves" and "the human releases themselves". Those were the pages that told the builder what to prepare: the exact commit, the checks, the list of files. A human who wants few messages and an owner that is an agent need that variation named as the ordinary way out of a refusal, not as an exception.

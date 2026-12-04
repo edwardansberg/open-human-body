@@ -1,0 +1,44 @@
+# The 40 files of the data set that slice 0 needs
+# Fukuchi, Fukuchi and Duarte, Figshare, doi 10.6084/m9.figshare.4543435, version 5, CC BY 4.0.
+# From Figshare's own listing, read on 2026-12-04. They belong in .cache/rbds/, which Git ignores; none belongs in the repository.
+# name, bytes, md5, address
+RBDS001processed.txt, 130438, 5ff0544b39c67cf8640c5aef4a804d50, https://ndownloader.figshare.com/files/7825024
+RBDS002processed.txt, 130005, cfd13771047b910b9719b0f212cf55f2, https://ndownloader.figshare.com/files/7825027
+RBDS003processed.txt, 130231, 957b96d3424050fc8924aca794eb6ea0, https://ndownloader.figshare.com/files/7825030
+RBDS004processed.txt, 131097, a8809432856a9bf93bc7470689db331d, https://ndownloader.figshare.com/files/7824949
+RBDS005processed.txt, 130837, 38c1d69529fc577610e5e44ea3c9e041, https://ndownloader.figshare.com/files/7824952
+RBDS006processed.txt, 130114, c078cb81bcc6c1df1b603d55ae3df815, https://ndownloader.figshare.com/files/7824955
+RBDS007processed.txt, 130474, 18290c1cf8dcad04941742f3176996ca, https://ndownloader.figshare.com/files/7824958
+RBDS008processed.txt, 130303, f9a1987fa71eb8d0fe4fff172299e165, https://ndownloader.figshare.com/files/7824961
+RBDS009processed.txt, 129758, 1624e9e07f0b490fec9a3593127e568a, https://ndownloader.figshare.com/files/7824964
+RBDS010processed.txt, 129978, 470439f0624deca7744afe2d55492717, https://ndownloader.figshare.com/files/7824967
+RBDS011processed.txt, 129854, b7da6c35ff6f24c6175f3c38cc07563f, https://ndownloader.figshare.com/files/7824970
+RBDS012processed.txt, 130160, da65a7cee7b093b209424d5e8753ecc4, https://ndownloader.figshare.com/files/7824973
+RBDS013processed.txt, 129578, c0dd693101b48013555769f149aa28bb, https://ndownloader.figshare.com/files/7824976
+RBDS014processed.txt, 130233, 599f8dc5617eecdad10add4babbad685, https://ndownloader.figshare.com/files/7824979
+RBDS015processed.txt, 131105, 9b394fade557415ce7f2ba7f8e618805, https://ndownloader.figshare.com/files/7824982
+RBDS016processed.txt, 130306, c8c65da61b3294573012089ebaaee4d9, https://ndownloader.figshare.com/files/7824985
+RBDS017processed.txt, 130072, 1963b147a02ce37c3aaf28b031eecf59, https://ndownloader.figshare.com/files/7824988
+RBDS018processed.txt, 129093, 43b4f369ad2985dc8a42106080262258, https://ndownloader.figshare.com/files/7824991
+RBDS019processed.txt, 129324, 18112c39dc08e0a4e9ef4f447105305c, https://ndownloader.figshare.com/files/7824994
+RBDS020processed.txt, 129567, d81c796be6bf3632a13dcaae624b05c1, https://ndownloader.figshare.com/files/7824997
+RBDS021processed.txt, 129282, 23ac8dc1229118b27ec76ccf4c2f544e, https://ndownloader.figshare.com/files/7825000
+RBDS022processed.txt, 129871, 8fcb601104bd77f2dc0cbf9f6255d339, https://ndownloader.figshare.com/files/7825003
+RBDS023processed.txt, 130109, d9b2aa780baedb048b318bdcb35d19da, https://ndownloader.figshare.com/files/7825006
+RBDS024processed.txt, 130227, 5fb4a5bdbf206622d4bb85a44cd7fde8, https://ndownloader.figshare.com/files/7825009
+RBDS025processed.txt, 129502, f16855f3ab3858b05c6b07ce23811505, https://ndownloader.figshare.com/files/7825012
+RBDS026processed.txt, 129848, 35719a4670598d2c20df5f585d648d17, https://ndownloader.figshare.com/files/7825015
+RBDS027processed.txt, 129545, 100cd9d30dd8d17cfb271fd65165153e, https://ndownloader.figshare.com/files/7825018
+RBDS028processed.txt, 129516, 9a2659ce1d4a7b70b05944c3325c1fe7, https://ndownloader.figshare.com/files/7825021
+RBDS029processed.txt, 130359, 10c5b516226dd96262d3e5295409a16f, https://ndownloader.figshare.com/files/39452677
+RBDS030processed.txt, 131461, 8fb3a6d83b31c56916002ba98fb3f83f, https://ndownloader.figshare.com/files/39452713
+RBDS031processed.txt, 44000, 15762b728718093655e36b945f4e3fd9, https://ndownloader.figshare.com/files/39452749
+RBDS032processed.txt, 131240, 191b135470ebbcc7c102fd09da4e15a2, https://ndownloader.figshare.com/files/39452767
+RBDS033processed.txt, 43785, 62b5b1c8e12421102c74bb71e4ed518b, https://ndownloader.figshare.com/files/39452803
+RBDS034processed.txt, 43888, 4f964614d4d2397dd304112614acacf0, https://ndownloader.figshare.com/files/39452821
+RBDS035processed.txt, 43562, d977ead8e1383f2b694e87db87337d79, https://ndownloader.figshare.com/files/39452839
+RBDS036processed.txt, 49984, 87292172022a27761f7d1b643899a62a, https://ndownloader.figshare.com/files/39452857
+RBDS037processed.txt, 50138, d6c5394d5a8cac7df4e3965ae04efc85, https://ndownloader.figshare.com/files/39452878
+RBDS038processed.txt, 50168, 8c00ea889181001e7985291ae9e441a6, https://ndownloader.figshare.com/files/39452896
+RBDS039processed.txt, 49726, 11b6b9e6b7c1486d4b351dce9da4fc34, https://ndownloader.figshare.com/files/39452914
+RBDSinfo.txt, 142235, 1a5ab43a3d90e018d0df4c5732f2af51, https://ndownloader.figshare.com/files/39452932

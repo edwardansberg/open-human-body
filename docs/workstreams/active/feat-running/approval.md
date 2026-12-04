@@ -22,3 +22,11 @@ The owner session, 2026-12-04, in its words. The [work record](/docs/progress-ag
 ## Unchanged
 
 The merge and the release of goal 6 wait for the human's word in the builder's session; if it comes while the builder works, they go first. The view never moves by itself. Every slice ends in a pushed commit with the record true. The handover after slice 2 is for the owner session's look, with links of a paused stride at the landing, in the float and at toe-off.
+
+## The human's word, passed on
+
+The owner session, later on 2026-12-04: the human had its briefing before them, which named the merge and release of walking and the download, and under it the question "Have you told the builder that it may download the 40 files and release walking?" The human typed, in the owner session: "please tell the builder yourself, i want to stay away from interacting with it as much as possible".
+
+The owner session on what follows: "your session's permission check judges for itself, and neither of us walks around it. Try each step once, in the ordinary way. If the check refuses a step again: stop that step, try no other route to the same end, and give me the refusal's text word for word". Order: walking first, then the download and slice 0, on to slice 2. "If one step is refused and the other passes, go on with what passed."
+
+What happened is in the [work record](/docs/progress-agent.md).
