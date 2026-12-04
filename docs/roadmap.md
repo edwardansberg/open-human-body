@@ -1,15 +1,14 @@
 # Product Roadmap
 
-Status: Confirmed by the owner session, 2026-12-02; goal 5 completed 2026-12-04
+Status: Confirmed by the owner session, 2026-12-04
 Authority: Direction, not implementation or release authorization. The human described the product and appointed the starting session as the project's owner ([agreement](context.md#standing-working-agreement)). On 2026-12-01 the human chose movement and named the animation of the body's processes for the time after it. On 2026-12-02 the human tried the Move mode and left the order of the next goals to the owner session: "proceed with whatever order you prefer. i can move arms, legs and jaw in move mode." The owner session set the order below on the same day.
 
 ## Current
 
-None. The owner session names the next goal; the order under "Next" is its order of 2026-12-02. With the next goal it decides whether the right longus colli is taken from Z-Anatomy ([debt register](techdebt.md), TD-002).
+6. Predefined movements: walking and running play on the model and show the active muscles through the cycle. From the human's first request. Exit evidence: both play in the app; an animation is one data file described by a document. Where a joint they need still cannot be moved, the app has to say so. Named as the current goal by the owner session on 2026-12-04, which decided with it that the right longus colli is taken from Z-Anatomy if Z-Anatomy has it as a part of its own ([debt register](techdebt.md), TD-002).
 
 ## Next
 
-6. Predefined movements: walking and running play on the model and show the active muscles through the cycle. From the human's first request. Exit evidence: both play in the app; an animation is one data file described by a document. Where a joint they need still cannot be moved, the app has to say so.
 7. The body's processes, animated: breathing, the work of the heart, metabolism. The human, 2026-12-01: "after movement we can schedule implementation of metabolic, breathing, and heart work processes animation." Exit evidence: each process plays in the app and names the parts that take part.
 8. Agent handbook: an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new movement or animation by following the documents.
 
