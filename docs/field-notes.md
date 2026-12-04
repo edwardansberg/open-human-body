@@ -775,3 +775,10 @@ File: `release.md`; `collaboration.md`.
 Kind: Friction.
 
 Between the merge and the release the host's macOS job sat in a queue for a quarter of an hour and was then cancelled. The builder's tool does not let a turn wait longer than ten minutes on one command, so the turn ended with "merged, not yet released", and that report went to the owner session as if it were a result. The builder was brought back when the run ended, started the cancelled job again and went on. A state between two steps of one authorized sequence has no name in the framework: it is not a checkpoint, a handover or a failed release. The report said plainly what was done and what was not, and that seems to be all the page can ask.
+
+### 89. A plan that needs sources the agent cannot open
+
+File: `plan.md`; `evidence.md`.
+Kind: Friction.
+
+The plan had to name sources with page or table. Five hosts of open journals and data (PubMed Central, Figshare, PeerJ, MDPI, core.ac.uk) refused automated reading, and the builder left them alone. So "open access" was open to a person and closed to the agent, and the plan names for running a data set whose licence and size it could not verify. The playbook asks a plan to say what is assumed; it has no word for "a person could check this in a minute and the agent cannot". The plan says so in plain words and puts the check with the owner session. Two sources were read through a fetching sub-agent; the record calls that "not my own reading" and says each passage is read again when its row is written.
