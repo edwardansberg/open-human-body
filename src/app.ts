@@ -80,6 +80,8 @@ export class App {
     feet: number[];
     restLowest: number;
     lift: number;
+    /** How high the lowest point of each foot lies above the floor, in metres, by the side of the body. */
+    clearance: Record<string, number>;
   } | null = null;
   private readonly strideParts = new Map<string, number[]>();
 
@@ -730,9 +732,10 @@ export class App {
   /**
    * Chooses a predefined movement, or leaves it with null. Choosing switches
    * the Move mode on, puts every joint to rest and sets the body to the
-   * start of the stride, paused. The view is not moved.
+   * start of the stride, or to the per cent given, paused. The view is not
+   * moved. Resolves when the body stands in that pose.
    */
-  async chooseAnimation(id: string | null): Promise<void> {
+  async chooseAnimation(id: string | null, at = 0): Promise<void> {
     if (id === null) {
       this.restJoints();
       return;
@@ -748,7 +751,7 @@ export class App {
     this.stride = {
       animation,
       tracks: sortTracks(animation, (jointId, axis) => mover.joint(jointId)?.axes[axis] !== undefined),
-      at: 0,
+      at: Number.isFinite(at) ? Math.min(100, Math.max(0, at)) : 0,
       playing: false,
       speed: 1,
       clock: 0,
@@ -759,12 +762,23 @@ export class App {
       feet,
       restLowest: Math.min(...feet.map((index) => this.catalog.parts[index]!.min[1])),
       lift: 0,
+      clearance: {},
     };
     this.viewer.setFloor(true);
     // The first pose sorts every point of the legs to a bone: the sign first.
-    this.afterSign(() => this.poseStride());
+    // The promise holds until the body stands in that pose, so that a script may step and read at once after it.
+    const posed = new Promise<void>((resolve) =>
+      this.afterSign(() => {
+        try {
+          this.poseStride();
+        } finally {
+          resolve();
+        }
+      }),
+    );
     this.queueUi();
     this.queueUrl();
+    await posed;
   }
 
   /** Sets the place in the stride by hand, in per cent of the stride of the right leg, and stops the play. */
@@ -870,13 +884,20 @@ export class App {
     }
     // The floor: the whole body is lifted or lowered, as one piece, so that the lowest bone of the lower foot lies as
     // high as the feet's lowest bone lies at rest. This is the app's own reckoning, not a number of a source.
-    let lowest = Infinity;
+    const low: Record<string, number> = {};
     for (const index of stride.feet) {
+      const part = this.catalog.parts[index]!;
+      const side = part.side ?? '';
       const points = this.model.posed(index)?.positions;
-      if (!points) continue;
-      for (let i = 1; i < points.length; i += 3) if (points[i]! < lowest) lowest = points[i]!;
+      // A bone that has never been bent has no points of its own yet and lies where it lies at rest: a leg that
+      // stands straight from the first pose on. Left out, the body sank until the lifted foot met the floor.
+      let lowest = points ? Infinity : part.min[1];
+      if (points) for (let i = 1; i < points.length; i += 3) if (points[i]! < lowest) lowest = points[i]!;
+      if (lowest < (low[side] ?? Infinity)) low[side] = lowest;
     }
+    const lowest = Math.min(...Object.values(low));
     stride.lift = Number.isFinite(lowest) ? stride.restLowest - lowest : 0;
+    stride.clearance = Object.fromEntries(Object.entries(low).map(([side, y]) => [side, Math.round((y - lowest) * 10000) / 10000]));
     this.viewer.setBodyLift(stride.lift);
     stride.poses++;
     this.viewer.invalidate();
@@ -1082,8 +1103,14 @@ export class App {
             phases: Object.fromEntries([LEADING_SIDE, OTHER_SIDE].map((side) => [side, phaseAt(this.stride!.animation, this.stride!.at, side)?.id ?? null])),
             // The rows that are marked: "right quadriceps, as the weight comes on".
             working: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).map((row) => `${side} ${row.name}`)),
-            // By how much the body is lifted so that the lower foot stands on the floor, in metres.
+            // The angle of every joint that the file moves, at this place: in degrees from the standing body, as the file counts.
+            pose: poseAt(this.stride.tracks, this.stride.at).map(({ jointId, axis, degrees }) => ({ joint: jointId, axis, degrees: Math.round(degrees * 10) / 10 })),
+            // The parts that are marked, by their names.
+            marked: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).flatMap((row) => this.partsOfRow(row, side).map((index) => this.catalog.parts[index]!.name))),
+            // By how much the body is lifted so that the lower foot stands on the floor, in metres; below zero it is lowered.
             lift: this.stride.lift,
+            // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.
+            clearance: this.stride.clearance,
             // Poses a second over the last two seconds of the play, as they were drawn; null until two seconds have been played.
             posesPerSecond: this.stride.rate,
           }
@@ -1144,10 +1171,7 @@ export class App {
     if (state.stride) {
       // A link with a paused stride: an unknown movement is passed over.
       const wanted = state.stride;
-      void this.chooseAnimation(wanted.id).then(
-        () => this.setStride(wanted.at),
-        () => undefined,
-      );
+      void this.chooseAnimation(wanted.id, wanted.at).catch(() => undefined);
     }
     this.queueUi();
   }

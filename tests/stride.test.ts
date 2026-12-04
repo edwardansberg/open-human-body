@@ -129,7 +129,7 @@ describe('the files of the predefined movements', () => {
         const match = /^([a-z]+): (.+)$/.exec(source);
         expect(match, `${where}: "${source}"`).not.toBeNull();
         expect(known.has(match![1]!), `${where}: the source "${match![1]}" is not in the file's list`).toBe(true);
-        expect(match![2]!.length, where).toBeGreaterThan(10);
+        expect(match![2]!.length, `${where}: after the key, the source says where in the text or why, in more than ten letters`).toBeGreaterThan(10);
       };
 
       it('names its sources in full and says how long a stride takes', () => {
@@ -216,7 +216,7 @@ describe('the files of the predefined movements', () => {
           if (row.how) expect(['lengthening', 'shortening', 'holding'], row.name).toContain(row.how);
           cited(row.source, row.name);
           // A row that no listed text carries would be the builder's invention.
-          expect(row.source.startsWith('builder: '), row.name).toBe(false);
+          expect(row.source.startsWith('builder: '), `${row.name}: a row of muscles needs a text; "builder" cannot carry one, so leave the row out`).toBe(false);
         }
       });
 
