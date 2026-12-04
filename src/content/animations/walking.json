@@ -311,8 +311,8 @@
       "source": "perry: Functional Elements"
     },
     {
-      "says": "The leg moves forwards and back only. The hip's small movement sideways, at most 4 degrees towards the middle in midstance, and the foot's turn under the ankle are not shown.",
-      "source": "perry: Stance, Midstance and Loading Response"
+      "says": "The leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.",
+      "source": "perry: Stance, Midstance (the unsupported pelvis falls and gives the hip its adduction) and Loading Response"
     }
   ]
 }

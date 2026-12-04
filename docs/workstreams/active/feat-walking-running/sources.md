@@ -84,3 +84,20 @@ Read, and what each has:
 None says the distinction plainly. Two give the second set of numbers, about 20 and 20, which is what the builder's reckoning asks for. So the fallback: the keys of the hip are 20, 20, -17, -10, 10, 20, each "builder:" with the chapter's number and the reason. The model's hip goes 17 behind (its table of movements), so 20 behind is drawn as 17.
 
 Measured again with these keys, every second per cent, millimetres above the floor: at 0 the right foot 28, at 6 it is 3, from 8 to 30 it stands; from 32 to 38 the swinging left foot is lower than it by up to 7 (the left is then at 82 to 88 of its own stride: the swinging foot touches the floor's height); from 40 to 56 the right stands; it leaves at 58 and clears the floor by up to 30; before the landing it is up to 36 above. No foot is further than 36 from the floor.
+
+## Slice 2: from the front, the arms, and running (2026-12-04)
+
+The hip's 4 degrees towards the middle are not drawn. Perry's chapter (Stance, Midstance) has the unsupported pelvis fall and so give the hip its adduction, at most 4 degrees, then reversed. Mark Guthrie, "Review of normal and pathologic gait", a lecture of the University of Washington, 2015 (read as extracted text), says the same in other words: in loading the pelvis drops on the other side, "thus" the hip of the standing leg adducts, and comes back to neutral with a level pelvis; about 7 degrees each way. It is the hip against the pelvis, as the 30 degrees were. This model's pelvis does not drop, so moving the thigh by 4 degrees would draw the pelvis's movement as the leg's. It stays under "Not shown", with the reason.
+
+The arms: no text read gives the shoulder's angle forward and back and the elbow's bend with their moments in the stride.
+
+- Wikipedia, "Arm swing in human locomotion" (CC BY-SA 4.0): no angle in degrees; passive at low speed, muscles with speed.
+- Kang, Jung, Kholinne, Jeon and Kwak, "The elbow is the load-bearing joint during arm swing", Clinics in Shoulder and Elbow 26(2), 2023, CC BY-NC 4.0: 15 people on a treadmill at 1.11 m/s; the elbow's whole range 29.7 degrees (dominant side); its table gives the shoulder 56.4 degrees forward and back, and its text gives the same number as a moment in Nm, so the paper is at odds with itself; no peak forward or back, no moment of the stride.
+- Not readable: a review in Gait and Posture at Hasselt's repository (the server did not answer), PubMed (asks for cookies).
+
+Running, which muscle works when: nothing that carries rows.
+
+- Wikipedia, "Running" (CC BY-SA 4.0): the stride in words (stance with absorption and propulsion, swing, a time with no foot on the ground), a few muscles in words, no per cent, no angle of the leg; the elbow at about 90 degrees and the upper arm back to about 45.
+- Koenig and others, "Wavelet analyses of electromyographic signals derived from lower extremity muscles while walking or running: a systematic review", PLOS ONE (CC BY): a review of a method of measuring; no table of muscles by the parts of a running stride.
+- Refused or closed: Physiopedia "Running Biomechanics" (403), PubMed (cookies).
+- Thompson's page is of walking only.
