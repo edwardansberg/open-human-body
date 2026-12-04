@@ -1,0 +1,122 @@
+// A stride of a predefined movement: where each joint stands at a place in
+// the stride, which named part of the stride each leg is in, and which rows
+// of muscles work there. Pure functions over an animation file; nothing here
+// knows the 3D view. docs/dev/add-an-animation.md describes the file.
+import type { Animation, AnimationKey, AnimationMuscle, AnimationPhase, AnimationTrack } from '../content/animations';
+
+/** The leg whose stride the file counts: it meets the ground at 0. The other leg runs half a stride later. */
+export const LEADING_SIDE = 'right';
+export const OTHER_SIDE = 'left';
+
+/** A place in the stride, brought into 0 to 100 (100 itself is 0 again). */
+export function wrap(at: number): number {
+  const w = at % 100;
+  return w < 0 ? w + 100 : w;
+}
+
+/** Where a side of the body stands in its own stride when the leading leg stands at `at`. */
+export function atOfSide(at: number, side: string): number {
+  return side === OTHER_SIDE ? wrap(at + 50) : wrap(at);
+}
+
+/**
+ * The value of a track at a place in the stride, in the degrees of its keys.
+ * Between two keys runs a smooth curve that never goes beyond them (a
+ * monotone cubic, after Fritsch and Carlson), and the curve closes over the
+ * end of the stride: the last key leads on to the first. The numbers at the
+ * keys are the source's; the curve between them is this app's.
+ */
+export function curveAt(keys: readonly AnimationKey[], at: number): number {
+  const n = keys.length;
+  if (n === 0) return 0;
+  if (n === 1) return keys[0]!.degrees;
+  const x = wrap(at);
+  // Keys counted on around the stride: key n is the first key again, a stride later; key -1 the last, a stride earlier.
+  const key = (k: number) => keys[((k % n) + n) % n]!;
+  const place = (k: number) => key(k).at + 100 * Math.floor(k / n);
+  // The key at or before x; -1 when x lies before the first key of the file.
+  let j = -1;
+  for (let k = 0; k < n; k++) if (keys[k]!.at <= x) j = k;
+  const x0 = place(j);
+  const span = place(j + 1) - x0;
+  const y0 = key(j).degrees;
+  const y1 = key(j + 1).degrees;
+  if (span <= 0) return y0;
+  const slope = (k: number) => (key(k + 1).degrees - key(k).degrees) / (place(k + 1) - place(k));
+  // The steepness at a key: none where the curve turns round or lies flat, else the weighted harmonic middle of its two sides.
+  const tangent = (k: number) => {
+    const before = slope(k - 1);
+    const after = slope(k);
+    if (before * after <= 0) return 0;
+    const w1 = 2 * (place(k + 1) - place(k)) + (place(k) - place(k - 1));
+    const w2 = place(k + 1) - place(k) + 2 * (place(k) - place(k - 1));
+    return (w1 + w2) / (w1 / before + w2 / after);
+  };
+  const t = (x - x0) / span;
+  const m0 = tangent(j) * span;
+  const m1 = tangent(j + 1) * span;
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * m1;
+}
+
+/** One joint's turn in a pose: the joint's id with its side, the axis, and degrees as the file counts them. */
+export interface PoseTurn {
+  jointId: string;
+  axis: string;
+  degrees: number;
+}
+
+/** A track that the model cannot follow: it names a joint or an axis that the model does not have. */
+export interface TrackNotShown {
+  track: AnimationTrack;
+  says: string;
+}
+
+/**
+ * The tracks of an animation sorted by what the model can do. `has` says
+ * whether the model has a joint with that id and axis. A track is tried with
+ * its name alone ("trunk") and with a side before it ("right-hip").
+ */
+export function sortTracks(animation: Animation, has: (jointId: string, axis: string) => boolean): { whole: AnimationTrack[]; sided: AnimationTrack[]; notShown: TrackNotShown[] } {
+  const whole: AnimationTrack[] = [];
+  const sided: AnimationTrack[] = [];
+  const notShown: TrackNotShown[] = [];
+  for (const track of animation.tracks) {
+    if (has(track.joint, track.axis)) whole.push(track);
+    else if (has(`${LEADING_SIDE}-${track.joint}`, track.axis) && has(`${OTHER_SIDE}-${track.joint}`, track.axis)) sided.push(track);
+    else notShown.push({ track, says: track.says ?? `The model has no joint "${track.joint}" that turns in "${track.axis}".` });
+  }
+  return { whole, sided, notShown };
+}
+
+/** Every joint's turn at a place in the stride, for both sides of the body. */
+export function poseAt(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, at: number): PoseTurn[] {
+  const turns: PoseTurn[] = [];
+  for (const track of tracks.whole) turns.push({ jointId: track.joint, axis: track.axis, degrees: curveAt(track.keys, at) });
+  for (const track of tracks.sided) {
+    for (const side of [LEADING_SIDE, OTHER_SIDE]) {
+      turns.push({ jointId: `${side}-${track.joint}`, axis: track.axis, degrees: curveAt(track.keys, atOfSide(at, side)) });
+    }
+  }
+  return turns;
+}
+
+/** Is a place inside a stretch of the stride? A stretch may run over the end: from 87 to 12. Its end does not belong to it. */
+export function inStretch(at: number, from: number, to: number): boolean {
+  const x = wrap(at);
+  if (from === to) return false;
+  return from < to ? x >= from && x < to : x >= from || x < to;
+}
+
+/** The named part of the stride that a side of the body is in. */
+export function phaseAt(animation: Animation, at: number, side: string): AnimationPhase | undefined {
+  const own = atOfSide(at, side);
+  return animation.phases.find((phase) => inStretch(own, phase.from, phase.to));
+}
+
+/** The rows of muscles that work on a side of the body at a place in the stride, in the order of the file. */
+export function workingAt(animation: Animation, at: number, side: string): AnimationMuscle[] {
+  const own = atOfSide(at, side);
+  return animation.muscles.filter((row) => row.active.some((stretch) => inStretch(own, stretch.from, stretch.to)));
+}

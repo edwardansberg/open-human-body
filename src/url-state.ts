@@ -16,6 +16,8 @@ export interface UrlState {
   ghost?: boolean;
   /** The Move mode is on; degrees of the joints that are not at rest, by "joint axis". */
   move?: Record<string, number>;
+  /** A predefined movement is chosen: its id and the place in its stride, in per cent. */
+  stride?: { id: string; at: number };
 }
 
 const round = (n: number): string => String(Number(n.toFixed(4)));
@@ -34,6 +36,8 @@ export function encodeState(state: UrlState): string {
     const joints = Object.entries(state.move).map(([key, degrees]) => `${key.replace(' ', '.').replace(/ /g, '_')}:${Number(degrees.toFixed(1))}`);
     pairs.push(`move=${joints.length > 0 ? joints.join(',') : 'rest'}`);
   }
+  // "walking" at 35 per cent of its stride becomes stride=walking:35
+  if (state.stride) pairs.push(`stride=${state.stride.id}:${Number(state.stride.at.toFixed(1))}`);
   return pairs.join('&');
 }
 
@@ -71,5 +75,7 @@ export function decodeState(hash: string): UrlState {
       if (match && Math.abs(Number(match[3])) <= 360) state.move[`${match[1]} ${match[2]!.replace(/_/g, ' ')}`] = Number(match[3]);
     }
   }
+  const stride = /^([a-z]+(?:-[a-z]+)*):(\d+(?:\.\d+)?)$/.exec(params.get('stride') ?? '');
+  if (stride && Number(stride[2]) <= 100) state.stride = { id: stride[1]!, at: Number(stride[2]) };
   return state;
 }

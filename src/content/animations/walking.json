@@ -1,0 +1,314 @@
+{
+  "id": "walking",
+  "name": "Walking",
+  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the curve between the moments is this app's.",
+  "sources": {
+    "perry": "Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage",
+    "thompson": "Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage"
+  },
+  "strideSeconds": {
+    "value": 1.1,
+    "source": "builder: neither text gives the time of a stride; 1.1 seconds is set by the builder for an easy pace"
+  },
+  "phases": [
+    {
+      "id": "loading-response",
+      "name": "Loading response: the heel has landed and the weight comes onto the leg",
+      "from": 0,
+      "to": 12,
+      "source": "thompson: Loading Response (0 to 12 per cent of the cycle); perry: Stance, Initial Contact and Loading Response"
+    },
+    {
+      "id": "midstance",
+      "name": "Midstance: the body passes over the standing foot",
+      "from": 12,
+      "to": 31,
+      "source": "thompson: Midstance (12 to 31 per cent); perry: Stance, Midstance"
+    },
+    {
+      "id": "terminal-stance",
+      "name": "Terminal stance: the heel rises and the body falls forwards",
+      "from": 31,
+      "to": 50,
+      "source": "thompson: Terminal Stance (31 to 50 per cent); perry: Stance, Terminal Stance"
+    },
+    {
+      "id": "preswing",
+      "name": "Preswing: the other foot has landed and this one is about to leave the floor",
+      "from": 50,
+      "to": 62,
+      "source": "thompson: Preswing (50 to 62 per cent); perry: Stance, Preswing"
+    },
+    {
+      "id": "initial-swing",
+      "name": "Initial swing: the foot leaves the floor and the knee bends most",
+      "from": 62,
+      "to": 75,
+      "source": "builder: the names of the three parts of swing are from perry: Swing; neither text gives their per cent, so swing is cut in three nearly equal parts"
+    },
+    {
+      "id": "midswing",
+      "name": "Midswing: the leg swings past the standing leg",
+      "from": 75,
+      "to": 87,
+      "source": "builder: the names of the three parts of swing are from perry: Swing; neither text gives their per cent, so swing is cut in three nearly equal parts"
+    },
+    {
+      "id": "terminal-swing",
+      "name": "Terminal swing: the knee straightens and the leg reaches forwards to land",
+      "from": 87,
+      "to": 100,
+      "source": "builder: the names of the three parts of swing are from perry: Swing; neither text gives their per cent, so swing is cut in three nearly equal parts"
+    }
+  ],
+  "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 30, "source": "perry: Stance, Initial Contact (30 degrees bent)" },
+        { "at": 12, "degrees": 30, "source": "perry: Stance, Loading Response (the thigh hardly moves); the place is the end of that part, thompson: Loading Response" },
+        { "at": 50, "degrees": -10, "source": "perry: Stance, Terminal Stance (10 degrees beyond straight by the end); placed where single support ends, thompson: Terminal Stance" },
+        { "at": 62, "degrees": 0, "source": "perry: Stance, Preswing (the hip comes back to neutral); Swing, Initial Swing has it neutral at toe-off" },
+        { "at": 75, "degrees": 20, "source": "perry: Swing, Initial Swing (quickly to 20 degrees bent); the end of that part is set by the builder" },
+        { "at": 87, "degrees": 30, "source": "perry: Swing, Midswing (the peak of 30 degrees), held through Terminal Swing; the end of that part is set by the builder" }
+      ]
+    },
+    {
+      "joint": "knee",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 3, "source": "perry: Stance, Initial Contact (0 to 5 degrees bent; the file takes 3)" },
+        { "at": 12, "degrees": 15, "source": "perry: Stance, Loading Response, and Joint Motion (15 degrees); Stance, Midstance says 18 as single support begins" },
+        { "at": 40, "degrees": 0, "source": "perry: Stance, Terminal Stance (straight, or up to 5 beyond; this model's knee stops at straight); where in that part is set by the builder" },
+        { "at": 62, "degrees": 40, "source": "perry: Stance, Preswing (passively to 40 degrees)" },
+        { "at": 75, "degrees": 60, "source": "perry: Swing, Initial Swing (60 degrees, to clear the floor); the end of that part is set by the builder" },
+        { "at": 87, "degrees": 30, "source": "perry: Swing, Midswing (30 degrees at its end); the end of that part is set by the builder" },
+        { "at": 97, "degrees": 0, "source": "perry: Swing, Terminal Swing (straight, or 5 beyond); placed just before the landing by the builder" }
+      ]
+    },
+    {
+      "joint": "ankle",
+      "axis": "dorsiflexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "perry: Stance, Initial Contact (about neutral, perhaps 3 degrees pointed down)" },
+        { "at": 7, "degrees": -10, "source": "perry: Stance, Loading Response (10 degrees pointed down, within the first 6 to 8 per cent of the cycle)" },
+        { "at": 12, "degrees": -5, "source": "perry: Stance, Midstance (5 degrees pointed down at its start); the place is thompson: Midstance" },
+        { "at": 35, "degrees": 10, "source": "perry: Stance, Midstance and Terminal Stance (10 degrees drawn up as the heel rises); the place is thompson: Terminal Stance (the heel lifts at about 35 to 40 per cent)" },
+        { "at": 50, "degrees": -5, "source": "perry: Stance, Terminal Stance (5 degrees pointed down by the end of single support)" },
+        { "at": 62, "degrees": -20, "source": "perry: Stance, Preswing (passively to 20 degrees pointed down)" },
+        { "at": 75, "degrees": -10, "source": "perry: Swing, Initial Swing (half of the 20 degrees recovered); Joint Motion has the foot raised to neutral quickly" },
+        { "at": 87, "degrees": 0, "source": "perry: Swing, Midswing (neutral, then held); Terminal Swing lets it drop 3 to 5 degrees at the very end, which the file leaves out" }
+      ]
+    },
+    {
+      "joint": "toes",
+      "axis": "flexion",
+      "says": "The toes bend up at the ball of the foot by about 20 degrees as the heel rises.",
+      "keys": [
+        { "at": 35, "degrees": 0, "source": "perry: Stance, Terminal Stance (the heel's rise begins to bend the toes up); placed with the ankle's key at heel rise" },
+        { "at": 50, "degrees": -20, "source": "perry: Stance, Terminal Stance (about 20 degrees bent up at the end of that part)" },
+        { "at": 62, "degrees": -20, "source": "builder: the chapter gives no angle of the toes in preswing; the last one given is held until the foot leaves the floor" },
+        { "at": 75, "degrees": 0, "source": "builder: the chapter does not say when the toes come back; set to the end of initial swing" }
+      ]
+    },
+    {
+      "joint": "big-toe",
+      "axis": "flexion",
+      "says": "The big toe bends up at the ball of the foot by about 20 degrees as the heel rises.",
+      "keys": [
+        { "at": 35, "degrees": 0, "source": "perry: Stance, Terminal Stance (the heel's rise begins to bend the toes up); placed with the ankle's key at heel rise" },
+        { "at": 50, "degrees": -20, "source": "perry: Stance, Terminal Stance (about 20 degrees bent up at the end of that part)" },
+        { "at": 62, "degrees": -20, "source": "builder: the chapter gives no angle of the toes in preswing; the last one given is held until the foot leaves the floor" },
+        { "at": 75, "degrees": 0, "source": "builder: the chapter does not say when the toes come back; set to the end of initial swing" }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "name": "muscles in front of the shin, as the foot comes down",
+      "parts": ["tibialis anterior", "extensor digitorum longus", "extensor hallucis longus", "fibularis tertius"],
+      "active": [{ "from": 0, "to": 12 }],
+      "does": "after the heel has landed they let the front of the foot down to the floor slowly instead of letting it slap: the ankle points down while they pull the other way",
+      "how": "lengthening",
+      "note": "The chapter names the tibialis anterior, the long extensors of the toes and the peroneus tertius; the two long extensors are written out by the builder.",
+      "source": "perry: Stance, Initial Contact and Loading Response; thompson: Loading Response (eccentric)"
+    },
+    {
+      "name": "muscles in front of the shin, in swing",
+      "parts": ["tibialis anterior", "extensor digitorum longus", "extensor hallucis longus", "fibularis tertius"],
+      "active": [{ "from": 62, "to": 100 }],
+      "does": "they lift the foot quickly when it leaves the floor so that the toes clear it, hold it up through the swing, and hold the ankle ready for the heel's landing, with less force towards the end",
+      "note": "Lifting the foot in initial swing is shortening work on Thompson's page (concentric); for the rest of swing neither text says.",
+      "source": "perry: Swing, Initial Swing, Midswing and Terminal Swing; thompson: Initial Swing, Midswing, Terminal Swing"
+    },
+    {
+      "name": "quadriceps, as the weight comes on",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 0, "to": 12 }],
+      "does": "the knee bends a little under the body's weight and the four heads hold it back: they keep the leg from folding",
+      "how": "lengthening",
+      "source": "perry: Stance, Loading Response (restrain the knee's bending); thompson: Loading Response (eccentric)"
+    },
+    {
+      "name": "quadriceps, at the start of midstance",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 12, "to": 20 }],
+      "does": "strongest as the other foot leaves the floor: they begin to straighten the knee and then let go, and the knee stays straight without them",
+      "how": "shortening",
+      "note": "The chapter says \"at the start of midstance\" and then relaxing; the end at 20 per cent is set by the builder. Shortening is from Thompson's page.",
+      "source": "perry: Stance, Midstance; thompson: Midstance (concentric), Terminal Stance (inactive)"
+    },
+    {
+      "name": "quadriceps, before the landing",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 87, "to": 100 }],
+      "does": "all four heads straighten the knee so that the leg is ready to take the weight",
+      "source": "perry: Swing, Terminal Swing (all heads active)"
+    },
+    {
+      "name": "rectus femoris, about toe-off",
+      "parts": ["rectus femoris"],
+      "active": [{ "from": 50, "to": 62 }],
+      "does": "the knee bends by itself as the leg is unloaded; this one head of the quadriceps may hold that bending back for a moment, and it helps the iliacus begin to bend the hip. The other three heads are not named here",
+      "how": "holding",
+      "note": "\"Holding\" is from Thompson's page (nearly isometric); the chapter says it restrains the knee \"if needed\". Thompson's page has it go on into initial swing; the chapter does not name it there, and the file follows the chapter.",
+      "source": "perry: Stance, Preswing; thompson: Preswing, Initial Swing"
+    },
+    {
+      "name": "gluteus maximus and adductor magnus",
+      "parts": ["gluteus maximus", "adductor magnus"],
+      "active": [{ "from": 0, "to": 12 }],
+      "does": "the landing would fold the body forwards at the hip; they hold the hip against that. They hold the trunk up over the leg more than they move it",
+      "how": "holding",
+      "note": "\"Holding\" is from Thompson's page (isometric, for the gluteus maximus); the chapter says they restrain the bending of the hip.",
+      "source": "perry: Stance, Loading Response; thompson: Loading Response"
+    },
+    {
+      "name": "long head of biceps femoris",
+      "parts": ["long head of biceps femoris"],
+      "active": [{ "from": 0, "to": 12 }],
+      "does": "of the three hamstrings this one keeps working after the landing, while the other two fall quiet",
+      "source": "perry: Stance, Loading Response; thompson: Loading Response (hamstrings, primarily biceps femoris)"
+    },
+    {
+      "name": "muscles at the side of the hip",
+      "parts": ["gluteus medius", "gluteus minimus", "tensor fasciae latae"],
+      "active": [{ "from": 0, "to": 31 }],
+      "does": "while the other leg is in the air the pelvis would drop on that side; these muscles hold it nearly level over the standing leg",
+      "how": "holding",
+      "note": "The chapter says \"hip abductors\"; the three names are from Thompson's page, and so is \"holding\" (nearly isometric). The chapter's Summary begins them in loading response, its section Midstance is the first to name them, and its section Terminal Stance has them stop; Thompson's page has them work on through terminal stance.",
+      "source": "perry: Summary, and Stance, Midstance and Terminal Stance; thompson: Loading Response, Midstance"
+    },
+    {
+      "name": "soleus and gastrocnemius",
+      "parts": ["soleus", "medial head of gastrocnemius", "lateral head of gastrocnemius"],
+      "active": [{ "from": 12, "to": 50 }],
+      "does": "the body falls forwards over the standing foot and the calf holds the shin back: the ankle is drawn up while the calf pulls the other way. It works hardest as the heel rises and stops when the other foot lands",
+      "how": "lengthening",
+      "note": "The two texts differ about push-off. The chapter has the calf stop when single support ends and the ankle point down passively in preswing; Thompson's page has the calf push the body off in preswing, shortening. The file follows the chapter, which gives the angles. Thompson's page has the calf hold without lengthening from the heel's rise on.",
+      "source": "perry: Stance, Midstance and Terminal Stance; thompson: Midstance, Terminal Stance, Preswing"
+    },
+    {
+      "name": "tibialis posterior",
+      "parts": ["tibialis posterior"],
+      "active": [{ "from": 31, "to": 50 }],
+      "does": "with the soleus it keeps the foot turned a little inwards, which locks the middle of the foot into a firm lever to rise on",
+      "note": "The chapter names it in terminal stance only; its Summary gives the muscles around the ankle bones to all of single support without naming them.",
+      "source": "perry: Stance, Terminal Stance"
+    },
+    {
+      "name": "fibularis longus and brevis",
+      "parts": ["fibularis longus", "fibularis brevis"],
+      "active": [{ "from": 31, "to": 50 }],
+      "does": "on the outer side of the shin: they hold against the foot's inward turn so that it does not go too far",
+      "note": "The chapter calls them peroneus longus and brevis and names them in terminal stance only.",
+      "source": "perry: Stance, Terminal Stance"
+    },
+    {
+      "name": "flexors of the toes",
+      "parts": ["flexor hallucis longus", "flexor digitorum longus", "flexor digitorum brevis", "medial head of flexor hallucis brevis", "lateral head of flexor hallucis brevis"],
+      "active": [{ "from": 31, "to": 50 }],
+      "does": "as the heel rises the weight rolls onto the ball of the foot; the long and the short flexors of the toes press the toes down, hold up the arch and steady the toes' joints",
+      "note": "The chapter says \"long and short toe flexors\" and names none of them here; the five parts are the builder's reading.",
+      "source": "perry: Stance, Terminal Stance"
+    },
+    {
+      "name": "flexor hallucis longus",
+      "parts": ["flexor hallucis longus"],
+      "active": [{ "from": 50, "to": 62 }],
+      "does": "the last muscle of the calf still at work: it keeps the big toe pressed to the floor for as long as the foot touches it",
+      "source": "perry: Stance, Preswing"
+    },
+    {
+      "name": "iliacus, at the end of stance",
+      "parts": ["iliacus"],
+      "active": [{ "from": 31, "to": 50 }],
+      "does": "the thigh trails behind the body and the front of the hip is stretched; the iliacus holds against that stretch",
+      "how": "lengthening",
+      "note": "The chapter says it \"commonly\" does so. Thompson's page speaks of the iliopsoas; the psoas major is not marked, because the chapter names the iliacus alone.",
+      "source": "perry: Stance, Terminal Stance; thompson: Terminal Stance (iliopsoas, eccentric)"
+    },
+    {
+      "name": "iliacus, swinging the leg",
+      "parts": ["iliacus"],
+      "active": [{ "from": 50, "to": 87 }],
+      "does": "it begins to bend the hip before the foot leaves the floor and is the main force that swings the thigh forwards, up to the hip's greatest bend in midswing",
+      "how": "shortening",
+      "note": "Thompson's page has only the muscles in front of the shin at work in midswing; the file follows the chapter. \"Shortening\" is from Thompson's page (iliopsoas, turning concentric in preswing).",
+      "source": "perry: Stance, Preswing; Swing, Initial Swing and Midswing; thompson: Preswing"
+    },
+    {
+      "name": "sartorius, gracilis and adductor longus",
+      "parts": ["sartorius", "gracilis", "adductor longus"],
+      "active": [{ "from": 62, "to": 75 }],
+      "does": "they add speed to the hip's bending as the foot leaves the floor; the sartorius and the gracilis also help the knee to bend",
+      "source": "perry: Swing, Initial Swing"
+    },
+    {
+      "name": "short head of biceps femoris",
+      "parts": ["short head of biceps femoris"],
+      "active": [{ "from": 62, "to": 75 }],
+      "does": "it helps the knee to bend far enough for the toes to clear the floor",
+      "source": "perry: Swing, Initial Swing"
+    },
+    {
+      "name": "hamstrings, before the landing",
+      "parts": ["semimembranosus", "semitendinosus", "long head of biceps femoris"],
+      "active": [{ "from": 87, "to": 100 }],
+      "does": "at their strongest here: they slow the swinging thigh and stop the knee before it is overstretched. The leg is still moving forwards while they pull back",
+      "how": "lengthening",
+      "source": "perry: Swing, Terminal Swing; thompson: Terminal Swing (eccentric)"
+    },
+    {
+      "name": "muscles along the spine",
+      "parts": ["iliocostalis lumborum", "iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
+      "active": [{ "from": 0, "to": 12 }, { "from": 50, "to": 62 }],
+      "does": "they steady the trunk as the weight passes from one leg to the other, and keep it from tipping forwards; they work again, and more, on the side of the leg that is about to leave the floor",
+      "note": "This row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. In this model the trunk does not move.",
+      "source": "thompson: Loading Response, Preswing"
+    }
+  ],
+  "notShown": [
+    {
+      "says": "The pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.",
+      "source": "perry: Functional Elements, Energy Conservation"
+    },
+    {
+      "says": "The body walks on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.",
+      "source": "builder: the view is never moved by the app, so the body stays where it is"
+    },
+    {
+      "says": "The arms do not swing. No text with their angles has been read; the chapter calls their swing passive.",
+      "source": "perry: Functional Elements"
+    },
+    {
+      "says": "The trunk and the head do not move. The chapter says the trunk stays upright with little change.",
+      "source": "perry: Functional Elements"
+    },
+    {
+      "says": "The leg moves forwards and back only. The hip's small movement sideways, at most 4 degrees towards the middle in midstance, and the foot's turn under the ankle are not shown.",
+      "source": "perry: Stance, Midstance and Loading Response"
+    }
+  ]
+}

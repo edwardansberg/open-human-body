@@ -37,6 +37,11 @@ export interface UiActions {
   showMovement(jointId: string, axis: string): void;
   showHelps(jointId: string, axis: string): boolean;
   restJoints(): void;
+  chooseAnimation(id: string | null): void;
+  setStride(percent: number): void;
+  playStride(on: boolean): void;
+  setStrideSpeed(speed: number): void;
+  showStride(from: 'side' | 'front'): void;
 }
 
 /** A snapshot of what the interface shows. */

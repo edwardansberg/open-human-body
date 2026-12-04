@@ -2,6 +2,7 @@
 // pair of movements, the list of the parts that are marked, and the legend
 // that stays on screen. It draws what the app hands it and holds no state of
 // the model.
+import { HOW_WORDS, type AnimationMuscle } from '../content/animations';
 import type { Mark } from '../content/movements';
 import { displayName } from '../model/catalog';
 import type { Selection } from '../model/types';
@@ -64,6 +65,40 @@ export interface MoveRow {
   drawnFor?: string;
 }
 
+/** One row of muscles that work at this place of a stride, on one leg. */
+export interface StrideRow {
+  name: string;
+  does: string;
+  how?: AnimationMuscle['how'];
+  note?: string;
+  source: string;
+  parts: number[];
+}
+
+/** The predefined movement that is chosen, as the panel draws it. */
+export interface StrideView {
+  id: string;
+  name: string;
+  about: string;
+  /** Per cent of the stride of the right leg. */
+  at: number;
+  playing: boolean;
+  /** 1 is the speed of life. */
+  speed: number;
+  /** Seconds that one stride takes at the speed of life. */
+  seconds: number;
+  /** The right leg first: the named part of the stride it is in, and the rows that work there. */
+  legs: { side: string; phase: string; rows: StrideRow[] }[];
+  notShown: string[];
+  sources: string[];
+}
+
+const SPEEDS: [number, string][] = [
+  [1, 'As in life'],
+  [0.5, 'Half speed'],
+  [0.25, 'A quarter'],
+];
+
 export interface MoveView {
   on: boolean;
   status: 'off' | 'loading' | 'ready' | 'error';
@@ -79,6 +114,10 @@ export interface MoveView {
   also: { name: string; term: string; rows: MoveRow[] }[];
   /** Joints the mode does not have yet. */
   notYet: { planned: string[]; later: string[] };
+  /** The predefined movements that can be chosen. */
+  animations: { id: string; name: string }[];
+  /** The one that is chosen; null while the joints are moved by hand. */
+  stride: StrideView | null;
 }
 
 export interface MoveActions {
@@ -91,6 +130,14 @@ export interface MoveActions {
   showHelps(jointId: string, axis: string): boolean;
   restJoints(): void;
   select(selection: Selection | null, focus: boolean): void;
+  /** Chooses a predefined movement, or leaves it with null. */
+  chooseAnimation(id: string | null): void;
+  /** The slider over the stride was moved by hand: per cent. */
+  setStride(percent: number): void;
+  playStride(on: boolean): void;
+  setStrideSpeed(speed: number): void;
+  /** Turns the view to the whole body from its side or from the front. */
+  showStride(from: 'side' | 'front'): void;
 }
 
 export class MovePanel {
@@ -99,6 +146,11 @@ export class MovePanel {
   private readonly statusLine = byId('move-status');
   private readonly sliderList = byId('move-sliders');
   private readonly jointSelect = byId<HTMLSelectElement>('move-joint');
+  private readonly jointLabel = byId('move-joint-label');
+  private readonly strideBox = byId('move-stride');
+  private strideKey = 'not drawn yet';
+  private strideRowsKey = '';
+  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[] } | null = null;
   /** The joint whose sliders are shown. */
   private chosen = '';
   /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
@@ -181,10 +233,20 @@ export class MovePanel {
         this.slidersKey = '';
       }
     }
+    this.renderStride(view);
+    // While a predefined movement is chosen its stride sets the joints: their chooser and sliders give way to it.
+    const chosen = view.stride !== null;
+    this.jointLabel.hidden = chosen;
+    this.sliderList.hidden = chosen;
     this.renderSliders(view.sliders);
-    this.restButton.hidden = view.status !== 'ready';
+    if (chosen) this.jointSelect.hidden = true;
+    this.restButton.hidden = view.status !== 'ready' || chosen;
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);
-    this.renderActive(view.active, view.also);
+    if (view.stride) this.renderStrideRows(view.stride);
+    else {
+      this.strideRowsKey = '';
+      this.renderActive(view.active, view.also);
+    }
     this.notYet.textContent =
       view.status === 'ready'
         ? `${view.notYet.planned.length > 0 ? `Not built yet: ${view.notYet.planned.join(', ')}. ` : ''}Cannot be moved here: ${view.notYet.later.join(', ')}.`
@@ -193,6 +255,126 @@ export class MovePanel {
 
   private lastSliders: MoveSlider[] = [];
   private measuredText: string | undefined;
+
+  /** The predefined movements: a button for each while none is chosen; the controls of the chosen one. */
+  private renderStride(view: MoveView): void {
+    const stride = view.stride;
+    const key = view.status !== 'ready' ? '' : stride ? `chosen ${stride.id}` : `list ${view.animations.map((a) => a.id).join(',')}`;
+    if (key !== this.strideKey) {
+      this.strideKey = key;
+      this.strideParts = null;
+      if (key === '') this.strideBox.replaceChildren();
+      else if (!stride) {
+        this.strideBox.replaceChildren(
+          h(
+            'p',
+            { class: 'stride-choose' },
+            h('span', { class: 'stride-label' }, 'Movements'),
+            ...view.animations.map((a) => h('button', { type: 'button', title: `Play ${a.name.toLowerCase()} on the body and see which muscles work when`, onclick: () => this.actions.chooseAnimation(a.id) }, a.name)),
+          ),
+        );
+      } else {
+        const play = h('button', { type: 'button', class: 'stride-play', onclick: () => this.actions.playStride(play.getAttribute('aria-pressed') !== 'true') }, 'Play') as HTMLButtonElement;
+        const speed = h('select', { 'aria-label': 'Speed', title: 'Speed of the play' }, ...SPEEDS.map(([value, label]) => h('option', { value: String(value) }, label))) as HTMLSelectElement;
+        speed.addEventListener('change', () => this.actions.setStrideSpeed(Number(speed.value)));
+        const output = h('output', { for: 'move-stride-at' }, '');
+        const input = h('input', { id: 'move-stride-at', type: 'range', min: '0', max: '100', step: '0.5', value: '0' }) as HTMLInputElement;
+        input.addEventListener('input', () => this.actions.setStride(Number(input.value)));
+        const legs = stride.legs.map(() => h('p', { class: 'stride-leg' }));
+        this.strideParts = { play, input, output, speed, legs };
+        this.strideBox.replaceChildren(
+          h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
+          h('label', { for: 'move-stride-at', class: 'stride-at' }, 'Stride ', output),
+          input,
+          ...legs,
+          h(
+            'div',
+            { class: 'stride-buttons' },
+            h('button', { type: 'button', title: 'Turn the view to the whole body from its right side', onclick: () => this.actions.showStride('side') }, 'From the side'),
+            h('button', { type: 'button', title: 'Turn the view to the whole body from the front', onclick: () => this.actions.showStride('front') }, 'From the front'),
+            h('button', { type: 'button', title: 'Put the body back to rest and move the joints by hand again', onclick: () => this.actions.chooseAnimation(null) }, 'Leave'),
+          ),
+        );
+      }
+    }
+    const parts = this.strideParts;
+    if (!stride || !parts) return;
+    parts.play.setAttribute('aria-pressed', String(stride.playing));
+    const playText = stride.playing ? 'Pause' : 'Play';
+    if (parts.play.textContent !== playText) parts.play.textContent = playText;
+    if (Number(parts.speed.value) !== stride.speed) parts.speed.value = String(stride.speed);
+    const at = Math.round(stride.at * 2) / 2;
+    // The slider is not set while a hand holds it at this value: a set value would take it out of the hand.
+    if (Number(parts.input.value) !== at) parts.input.value = String(at);
+    const percent = `${Math.round(stride.at)} %`;
+    if (parts.output.textContent !== percent) parts.output.textContent = percent;
+    parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}`);
+    stride.legs.forEach((leg, n) => {
+      const line = parts.legs[n]!;
+      const [term, ...rest] = leg.phase.split(': ');
+      const text = `${leg.side} leg|${term}|${rest.join(': ')}`;
+      if (line.dataset.text === text) return;
+      line.dataset.text = text;
+      line.title = leg.phase;
+      line.replaceChildren(h('span', { class: 'stride-side' }, `${leg.side.charAt(0).toUpperCase()}${leg.side.slice(1)} leg: `), h('strong', {}, (term ?? '').toLowerCase()), h('span', { class: 'stride-plain' }, rest.length > 0 ? `: ${rest.join(': ')}` : ''));
+    });
+  }
+
+  /** The muscles that work at this place of the stride, leg by leg, and what the model does not show. Drawn anew only when a muscle begins or ends its work. */
+  private renderStrideRows(stride: StrideView): void {
+    const key = `${stride.id}|${stride.legs.map((leg) => `${leg.phase}:${leg.rows.map((r) => r.name).join(',')}`).join('|')}`;
+    if (key === this.strideRowsKey) return;
+    this.strideRowsKey = key;
+    this.activeKey = 'a stride is drawn';
+    if (this.announce.textContent !== stride.name) this.announce.textContent = stride.name;
+    // "perry: Stance, Midstance" reads "Perry: Stance, Midstance"; "builder: " reads "Set by the builder: ".
+    const keys = new Set(stride.sources.map((text) => text.split(': ')[0]!));
+    const cite = (source: string) =>
+      source.replace(/\b([a-z]+): /g, (whole, name: string) => (name === 'builder' ? 'Set by the builder: ' : keys.has(name) ? `${name.charAt(0).toUpperCase()}${name.slice(1)}: ` : whole));
+    this.activeBox.replaceChildren(
+      h('p', { class: 'move-note' }, stride.about),
+      ...stride.legs.flatMap((leg) => [
+        h('h3', {}, `${leg.side.charAt(0).toUpperCase()}${leg.side.slice(1)} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`),
+        h('p', { class: 'move-term' }, leg.phase.split(': ').slice(1).join(': ')),
+        leg.rows.length === 0
+          ? h('p', { class: 'move-note' }, 'No muscle of this leg is named for this part of the stride.')
+          : h(
+              'ul',
+              { class: 'move-rows' },
+              ...leg.rows.map((row) =>
+                h(
+                  'li',
+                  { class: 'mark-works' },
+                  h(
+                    'button',
+                    {
+                      type: 'button',
+                      title: 'Select this part',
+                      onclick: () => {
+                        if (row.parts.length > 0) this.actions.select({ type: 'part', index: row.parts[0]! }, false);
+                      },
+                    },
+                    h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign),
+                    ` ${displayName(row.name)}`,
+                  ),
+                  h('span', { class: 'move-kind' }, row.how ? `${HOW_WORDS[row.how].charAt(0).toUpperCase()}${HOW_WORDS[row.how].slice(1)}` : 'Works'),
+                  h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.`),
+                  row.note ? h('p', { class: 'move-note' }, row.note) : '',
+                  h('small', {}, cite(row.source)),
+                ),
+              ),
+            ),
+      ]),
+      h('h3', {}, 'Not shown'),
+      h('ul', { class: 'stride-not-shown' }, ...stride.notShown.map((text) => h('li', {}, text))),
+      h(
+        'p',
+        { class: 'move-note' },
+        `Which muscle works when, and the angles at the named moments of the stride: from the texts below, each row by the heading of its passage. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked "set by the builder" are this app's. One stride takes ${stride.seconds} seconds at the speed of life. The bending is a drawing, not a simulation.`,
+      ),
+      ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
+    );
+  }
 
   /** One joint at a time: the chooser lists them all, the sliders are those of the chosen one. */
   private renderSliders(all: MoveSlider[]): void {
