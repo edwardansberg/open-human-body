@@ -1,9 +1,9 @@
 # Active workstream: feat-walking-running
 
-State revision: build-4
+State revision: build-5
 Status: Implementing
-Current gate: The owner session's look at slice 2 and at the hip's new count; the human's word on the data set of running
-Next action: Owner session: the look (the [briefing](/docs/progress.md)); say whether slice 4, the guide's trial by a sub-agent, goes ahead while running waits. Agent: nothing until then.
+Current gate: Slice 4, the guide tried by a sub-agent, then the handover of walking alone
+Next action: Agent: slice 4; with its handover, rescope the documents to walking, the guide and the right longus colli, running a goal of its own.
 Workspace: /docs/workstreams/active/feat-walking-running/
 Repository / branch: `open-human-body`, `dev/feat-walking-running`
 Implementation base: `2e2fb79` (the main version after the release of 0.5.0 and its documents)
@@ -18,9 +18,8 @@ Excluded: goal 7; a pelvis that moves; TD-002's other doubts.
 ## Decisions and authorization
 
 - Approval: the owner session, 2026-12-04: "I approve the plan for walking and running at plan-1 (`d168d2a`)". Begin with slice 0, then slice 1, and hand slice 1 over before running is begun.
-- Its answers: both sources for walking, facts only, each row citing heading or table; the pelvis, the trunk and the arms left and said under "Not shown"; running decided after its look at walking, no download now; TD-002's other doubts stay.
-- Its additions, in full in the workspace's `approval.md`: a floor as a wish, the builder's to decline; poses a second measured drawn, at 380 by 719; five passages read with special care; `does` says where a muscle brakes; three links of a paused stride at the handover.
-- The owner session, 2026-12-04, after its look at `21aa416`: slice 1 is good; the floor stays; the hip by a readable text if one is found in half an hour, else every key 10 less, set by the builder; then slice 2. It asks the human for the data set of running (770 MB, CC BY 4.0); no download until that word.
+- Its four answers and five additions, in full: the workspace's `approval.md`.
+- The owner session, 2026-12-04, after its looks at `21aa416` and `2efd9ea`: slices 1 and 2 pass; the floor stays; the hip 10 less than the chapter, the 4 degrees sideways not drawn and the arms still are confirmed. Slice 4 now; its movement is not shipped. It means to accept walking alone as 0.6.0, with running a goal of its own, begun when its angles and its muscles both have a source; the documents change with the handover after slice 4, and its acceptance and its words to merge and release come after that. No download: the human's word on the data set has not come.
 - Standing: the view never moves by itself; a slider over the stride; every slice ends in a pushed commit; evidence at 380 by 719 and a wide window; the sub-agents' three working folders stay.
 
 ## Acceptance criteria and plan
@@ -53,4 +52,4 @@ Slices 1 and 2, 2026-12-04, candidate `c571519`. Measures and what was read: `so
 
 ## Human review and next gate
 
-Next review: the owner session looks at slice 2 and the hip.
+Next review: the owner session, after slice 4.
