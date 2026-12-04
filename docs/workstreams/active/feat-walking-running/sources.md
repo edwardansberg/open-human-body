@@ -54,5 +54,16 @@ Not on the page: tibialis posterior, peroneals, long toe flexors; gastrocnemius 
 
 - Soleus and gastrocnemius at push-off: Perry has them stop when single support ends and the ankle fall passively; Thompson has them push off concentrically in preswing. The file follows Perry, whose chapter gives the angles, and the row says that the other page differs.
 - Quadriceps in midstance: both have them at work at its start; Perry then has them relax.
-- Hip abductors: Perry's sections begin them in midstance, his Summary in loading response, Thompson in loading response. The file begins them in loading response and cites Perry's Summary and Thompson.
+- Hip abductors: Perry's sections begin them in midstance, the chapter's Summary in loading response, Thompson in loading response. The file begins them in loading response and cites Perry's Summary and Thompson.
 - Iliacus in terminal stance: both (Thompson: iliopsoas).
+
+## The hip's angle and the floor (2026-12-04, at `e46686c` with the documents)
+
+Measured in the app, the lowest point of each foot above the floor at every fourth per cent of the stride, in millimetres, right and left:
+
+- As the file stands (hip 30, 30, -10, 0, 20, 30): at 0 the right foot 103 and the left 0; at 12, 75 and 0; at 24, 14 and 0; from 32 the right stands. So for the first quarter of its stride the landing foot hangs and the leaving foot stands, and the same half a stride later for the left.
+- Tried in the page only, every key of the hip 10 less (20, 20, -20, -10, 10, 20): at 0 the right 16 and the left 0; from 4 to 28 the right stands and the left is 17 to 34 above; from 40 to 52 the right stands; the left stands from 56 to 76 and the right is 6 to 30 above. No foot is further than 34 from the floor. Stance then ends near 54 where the page has 62.
+
+The chapter read again for this (the builder's sub-agent, the whole text): every number is of the "hip"; no angle of the thigh is given; the chapter does not say whether the angle is counted from the vertical, the trunk or the pelvis, and gives no standing tilt of the pelvis, only the 4 degrees by which it changes. The figures 13-8 and 13-16 to 13-18 were not opened.
+
+The builder's reading, not a source's: a front leg at 30 and a rear leg at 10 cannot both stand on a level floor under an upright pelvis, since the front one reaches about a tenth of its length less far down. The numbers fit a pelvis that leans forward by about 10 degrees, from which the thigh goes 20 forward and 20 back. No text read in this session says that. The file is left as the chapter has it; the fault is said under "Not shown" and in the README; the choice is the owner's.

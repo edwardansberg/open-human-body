@@ -71,6 +71,8 @@ For walking no data set is needed and none is asked for.
 
 Perry gives the pelvis about 4 degrees of drop, of turn and of tilt. A pelvis that moves is a new joint under the spine and above both legs; every part of the trunk and the legs would be sorted anew. That is a goal's worth of work for 4 degrees. So the body hangs from a still pelvis. What follows from it, all under "Not shown": the pelvis does not turn, drop or tilt; the body does not rise and fall; no floor is drawn, and the standing foot slides back under the body; in running nothing leaves the ground.
 
+Changed at the approval (2026-12-04): the owner wished a floor, tried in slice 1. It is built: a slab, and the whole body lifted or lowered in every pose so that the lower foot stands on it. What it showed is in `sources.md`, "The hip's angle and the floor".
+
 ### The arms: still in the first slice, swung from data when a source is read
 
 The arms hang at rest as the model stands. That they do not hang by their weight matters when the trunk bends, and walking does not bend it. They can be swung like the legs, by shoulder and elbow, as soon as a source gives the angles; none is read yet. Until then they stay still and "Not shown" says: "The arms do not swing: no source for their angles has been read." No muscle of the arm is marked.
