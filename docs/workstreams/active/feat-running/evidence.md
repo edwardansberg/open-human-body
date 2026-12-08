@@ -34,3 +34,16 @@ Not covered: walking in a wide window after this change (only the checks ran the
 - `npm run check`: Passed, 261 tests, on the tree that was committed.
 - `npm run smoke`: Passed, same tree.
 - The host's jobs on `f7a9ba7`, read once by the agent on 2026-12-04: Linux, Windows and macOS passed (run 47318996333).
+
+## Slice 0, the numbers
+
+Worked out on 2026-12-08, after the files were fetched on the human's own word of that day.
+
+- The files: 40, 4,550,973 bytes; every size and checksum equals Figshare's listing in [files.txt](/tools/running/files.txt). Checked by the builder with `md5sum`. `git ls-files .cache` and `git status --short .cache` print nothing.
+- The reading of the columns: the tool finds the paper's Table 4 again from the files, mean and spread, to the last digit (the right leg of the runners 1 to 28). `node tools/running/measures.mjs --check` fails if it does not. Run by the builder: Passed.
+- The same numbers three times over. The tool in the repository, written by the builder; a sub-agent in Python; a sub-agent in Node.js. The two sub-agents did not see each other's work or the tool. All three give the same mean curves, summits, each runner's own summits and the same leaving of the foot, to the last printed digit.
+- A fourth sub-agent was set to refute them and worked the numbers out once more in its own way. It found no fault in a column, a sign or a mean. It refuted three things that had been said too surely: that the leaving of the foot is known to one per cent (it is known as an upper end, 36.5); that the left leg may be taken half a stride after the right without a cost (it is the least case for the body's rise); and that the data set's toe-off agrees with Novacheck's 39.
+- The body's rise from the force: worked out by the builder in the tool (a range of 79.7 mm, 39 runners) and by two sub-agents in two other ways (80.8 and 80.9 mm, the 35 runners with two sound legs).
+- Tests: `tests/running-measures.test.ts`, 11 tests on made-up tables in the files' form and on the means in the repository.
+
+Not covered: the model file and the standing trials, which would give the hip's count and settle the ankle's zero; the two other speeds; anything about a single runner. The sub-agents' reports on the web sources are their reading, not the builder's: the builder read the paper's methods itself on 2026-12-04 and nothing more since.

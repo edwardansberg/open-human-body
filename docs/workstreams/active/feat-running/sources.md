@@ -41,7 +41,7 @@ Fukuchi, Fukuchi and Duarte, PeerJ 5:e3298, 2017, https://peerj.com/articles/329
 
 After the owner session's approval the builder read Figshare's own listing of the files once more and named 40 of them: the 39 `RBDSnnnprocessed.txt` and the newer `RBDSinfo.txt` (142,235 bytes). The command that would have fetched them into `.cache/rbds/` was refused by the permission check of the builder's session. The builder stopped and tried no other way. No file of the data set is on this machine; `.cache/rbds/` does not exist. The human's allowance was given in the owner session; lifting the refusal in the builder's session is the human's.
 
-Later on 2026-12-04 the owner session passed on the human's word for the download, typed in the owner session. The builder tried the same command once more; its session refused it again, with the same text. Nothing was fetched. The 40 files, each with its size, its checksum and its address as the listing gives them: [files.txt](/docs/workstreams/active/feat-running/files.txt).
+Later on 2026-12-04 the owner session passed on the human's word for the download, typed in the owner session. The builder tried the same command once more; its session refused it again, with the same text. Nothing was fetched. The 40 files, each with its size, its checksum and its address as the listing gives them: [files.txt](/tools/running/files.txt).
 
 ## The zero of the knee and of the ankle, from the paper only
 
@@ -52,3 +52,41 @@ The owner session asked how the standing trial was used. Read again on 2026-12-0
 - The builder's reading, not verified: the knee and the ankle are then counted between measured frames, not from this model's standing body, as the hip is. A standing runner's knee is likely to read a few degrees and the ankle may read more, by how the foot's frame is laid.
 - So the floor may have three numbers to find and not one. Slice 0 says which were found and how well they fit. Two checks need no floor: the knee's least bend through the stride, against Novacheck's words; and the ankle's angle at the middle of stance. If one number a joint does not do, the owner session is asked.
 - The standing trials themselves, `RBDSnnnstatic.txt`, would settle it, but they are marker files: only on a later word of the owner session.
+
+## The files, fetched and opened on 2026-12-08
+
+On the human's own word of 2026-12-08, typed in the builder's session, the 40 files of [files.txt](/tools/running/files.txt) were fetched into `.cache/rbds/`: 4,550,973 bytes, each file's size and checksum as the listing gives them. Nothing else of the data set was fetched. Git tracks none of them.
+
+What the files are, beyond what the paper says:
+
+- 39 processed files, one for a runner. 31 have 145 columns, three speeds; 8 (the runners 31 and 33 to 39) have 49, the speed 3.5 m/s alone. So 39 ran at 3.5 m/s and 31 at the two other speeds. Columns are read by their names.
+- Two makes of file. The runners 1 to 28: a missing number is written `NaN`, and the force is missing at 100 per cent. The runners 29 to 39: a missing number is an empty field, and the force is there again at 100 per cent.
+- The angles, moments and powers have a number at every per cent. The ground's force has numbers only while the foot is on the ground: from 0 up to some per cent, and none after. No number that is there lies under the paper's 20 newtons.
+- Four left legs, of the runners 36 to 39, hold no force as the paper describes it: a number at every per cent, about 1,500 to 1,900 newtons a kilogram, which is 123,456 newtons divided by the runner's mass. Their moments and powers are spoiled with it. Their angles are sound. The tool leaves the force of these four legs out and keeps their angles.
+- The bending in the plane of running is the angle about the axis called Z, for hip, knee and ankle: the only one with a wide range. A bent hip and knee and a foot drawn up are positive. The upward force is Y.
+- `RBDSinfo.txt` has one row for each file of the whole data set, 420 rows, 50 columns: the runner, the file, age, height, mass, sex, how and where the runner trains, injuries, shoes, how the foot lands at each speed, some measures of the hip's reach. It says nothing of the standing trial or of where an angle counts from. Over the 39 runners: 38 men and one woman; age 34.4 (6.9), height 175.8 cm (7.1), mass 70.5 kg (8.9); 14 with an injury written down. How the feet land at 3.5 m/s: on the heel with both feet 21 runners, on the middle 3, on the forefoot 5, the two feet differently 10.
+
+## The numbers at 3.5 m/s, worked out on 2026-12-08
+
+The tool `tools/running/measures.mjs` works them out and writes the means into `tools/running/measures.json`. A runner's curve is the mean of the two legs, each over its own stride from its own landing; the data set's curve is the mean of the 39 runners' curves.
+
+- The paper's Table 4 is found again in the files to the last digit, mean and spread, from the right leg alone of the runners 1 to 28: hip 52.76 (5.75) bent and 7.95 (4.58) stretched, knee 108.68 (10.65) bent. So the columns and the signs are read as the paper means them, and the paper's 28 runners are the first 28.
+- The hip, as the data set counts it, thigh against pelvis: 38.0 bent at the landing, least at 39 per cent with 6.5 beyond straight, most at 83 per cent with 52.5 bent. Each runner's own most and least, both legs, 39 runners: 52.8 (4.8) and 7.3 beyond straight (5.2).
+- The knee: 11.2 bent at the landing, 43.8 at 15 per cent while the weight is taken, 13.6 at 36 per cent in the push, 106.5 at 68 per cent in swing, 10.6 at 99 per cent. Each runner's own most: 106.9 (10.6); own least: 8.2 (4.8).
+- The ankle: 4.0 drawn up at the landing, 1.2 at 4 per cent, 23.5 drawn up at 21 per cent, through zero at 31, 21.6 pointed down at 41 per cent, through zero again at 77, about 5 drawn up before the landing. The ankle at the landing is where the runners differ most: a spread of 7.6 degrees.
+- When the foot leaves: the first per cent without a force is 36.5 on average (spread 2.2 between runners, from 30.5 to 41.5); the last per cent with one is 35.5. A sub-agent that tried to refute the numbers holds that the true leaving is earlier still, about 34.8: a file's curve is a mean over strides, and its last numbers look like the mean of the longer strides only. That is its estimate, not a measure. What is known: not later than 36.5.
+- The body's weight is nearly found again: the mean over the stride of the upward force of both legs is 9.69 newtons a kilogram against 9.81. The runners 1 to 28 fall short by 1.8 per cent, the later ones not; why is not known.
+- The body's rise and fall by the force alone, for a stride of 0.70 seconds and the left leg half a stride after the right: a range of 80 millimetres. The centre is 18 mm above its mean at the landing, sinks to 42 below at 15 per cent, is 32 above when the foot leaves at 36, tops at 37 above at 41 per cent and is back at 18 above when the other foot lands. So the body leaves the ground still rising, gains only about 5 mm more, and lands about 15 mm lower than it left. Two sub-agents found the same within a millimetre by two other ways of summing, for the 35 runners with two sound legs. If the legs are not exactly half a stride apart the range is greater: one per cent of difference adds 5 to 6 mm.
+
+## Against Novacheck's words
+
+His measures are at 3.2 m/s, of other people. The knee: he has about 45 while the weight is taken, about 25 in the push and about 90 in swing; the data set has 43.8, 13.6 and 106.5. The first agrees; in the push the data set's knee is 11 degrees straighter, in swing 17 more bent. His toe-off is at 39 per cent; the data set's is at 36.5 or before, and by the same measure at its other speeds it would be about 37.5 at 3.2 m/s. The order and the shape agree. Why the sizes differ the files cannot tell: other people, another speed, a treadmill, another zero.
+
+## The zero of each angle, after the files
+
+Asked by the owner session. `RBDSinfo.txt` is silent. A sub-agent read what could be read on the web: the paper's text again through Europe PMC, Figshare's description, a maker's notes on the program's usual running model. Several sites refused it and were left. The paper names the model file of the program as the place where the segments are defined; that file is in the data set and is not among the files allowed.
+
+- The knee: counted from the straight knee, within a few degrees. The least bend is 8 to 14 degrees, as a running knee is; five legs read a few degrees under zero, down to 6, which looks like each runner's own standing knee and not like another count.
+- The ankle: counted from about the standing right angle. A great offset is shut out by the curve itself: drawn up by 23 over the standing foot, pointed down by 22 after the push, near zero in swing. But the zero is unsure by 3 to 5 degrees. The paper's table at all three speeds reads the ankle 3.4 degrees higher than the files of its own 28 runners, and the 11 later runners read 4 to 5 degrees higher than the first 28 through the whole curve.
+- The hip: cannot be told from the running curves. It is the thigh against a pelvis that leans forward, by an amount that only the model file or the standing trials would give; makers of such models name 15 to 20 degrees for their own. The floor has to find it, as in walking.
+- So the floor has one number to find, the hip's, and two to confirm: a knee and an ankle taken as the data set counts them. Slice 2 says how well that fits.
