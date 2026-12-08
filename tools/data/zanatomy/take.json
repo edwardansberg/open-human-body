@@ -4856,6 +4856,14 @@
   "group": "nerve"
  },
  {
+  "name": "Longus colli muscle.r",
+  "id": "ZA-right-longus-colli-muscle",
+  "part": "right longus colli muscle",
+  "side": "right",
+  "layer": "muscles",
+  "group": "muscle"
+ },
+ {
   "name": "Lumbar branch of iliolumbar artery.l",
   "id": "ZA-left-lumbar-branch-of-iliolumbar-artery",
   "part": "left lumbar branch of iliolumbar artery",

@@ -476,7 +476,8 @@ describe('the table of movements', () => {
             for (const name of row.parts) {
               // A ligament of the spine lies in the middle of the body: one part, with no side.
               if (index.parts.filter((p) => !p.side && p.name === name).length === 1) continue;
-              for (const side of sides) {
+              // A row that means one side of the body needs its parts on that side only: the longus colli has other parts on the left than on the right.
+              for (const side of row.side ? [row.side] : sides) {
                 const found = index.parts.filter((p) => p.side === side && plainName(p.name) === name);
                 expect(found.length, `${side} ${name}`).toBe(1);
               }

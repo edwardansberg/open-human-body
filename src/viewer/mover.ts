@@ -146,6 +146,25 @@ export class Mover {
   }
 
   /**
+   * Turns many joints at once, to angles in radians, and bends each limb
+   * once: a pose of a stride. A joint that is not named keeps its angle.
+   * Six calls of `setAngle` for the two legs would bend each leg three times.
+   */
+  setAngles(turns: readonly { jointId: string; axis: string; angle: number }[]): void {
+    const chains = new Set<string>();
+    for (const { jointId, axis, angle } of turns) {
+      const joint = this.joint(jointId);
+      if (!joint || !joint.axes[axis]) throw new Error(`No joint "${jointId}" with the axis "${axis}".`);
+      const axes = (this.pose[jointId] ??= {});
+      if ((axes[axis] ?? 0) === angle) continue;
+      axes[axis] = angle;
+      chains.add(joint.chain);
+      this.sorted.add(jointId);
+    }
+    for (const chain of chains) this.apply(chain);
+  }
+
+  /**
    * Is this the joint's first turn since a layer arrived? Then every point of
    * its parts is sorted to a bone before anything moves, which can hold the
    * page for seconds; the app says so on the screen first.

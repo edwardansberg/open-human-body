@@ -2265,10 +2265,6 @@
    "target": "right longus capitis"
   },
   {
-   "name": "right longus colli muscle",
-   "target": "zone of longus colli"
-  },
-  {
    "name": "right lower canine",
    "target": "right lower secondary canine tooth"
   },
@@ -3323,6 +3319,7 @@
     "ZA-right-levator-labii-superioris",
     "ZA-left-levator-nasolabialis",
     "ZA-right-levator-nasolabialis",
+    "ZA-right-longus-colli-muscle",
     "ZA-left-masseteric-fascia",
     "ZA-right-masseteric-fascia",
     "ZA-left-medial-femoral-intermuscular-septum",
@@ -3950,6 +3947,7 @@
     "ZA-right-levator-labii-superioris",
     "ZA-left-levator-nasolabialis",
     "ZA-right-levator-nasolabialis",
+    "ZA-right-longus-colli-muscle",
     "ZA-left-medial-patellar-retinaculum",
     "ZA-right-medial-patellar-retinaculum",
     "ZA-left-medial-pterygoid-muscle",
@@ -4559,6 +4557,7 @@
     "ZA-ligamenta-flava",
     "ZA-left-long-thoracic-nerve",
     "ZA-right-long-thoracic-nerve",
+    "ZA-right-longus-colli-muscle",
     "ZA-left-lumbar-branch-of-iliolumbar-artery",
     "ZA-right-lumbar-branch-of-iliolumbar-artery",
     "ZA-medial-basal-segmental-artery-of-right-lung",
@@ -10909,6 +10908,7 @@
     "ZA-ligamenta-flava",
     "ZA-left-long-thoracic-nerve",
     "ZA-right-long-thoracic-nerve",
+    "ZA-right-longus-colli-muscle",
     "ZA-left-multifidus-colli-muscle",
     "ZA-right-multifidus-colli-muscle",
     "ZA-nuchal-ligament",
@@ -12409,7 +12409,9 @@
    ]
   },
   "Muscles of neck": {
-   "taken": [],
+   "taken": [
+    "ZA-right-longus-colli-muscle"
+   ],
    "model": [
     "left digastric",
     "right digastric",

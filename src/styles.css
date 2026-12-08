@@ -814,3 +814,101 @@ body.working * {
   border-radius: 4px;
   font: inherit;
 }
+
+/* ---- A predefined movement: its controls stand above the joints' sliders ---- */
+
+.stride {
+  margin: 0 0 10px;
+}
+
+.stride:empty {
+  display: none;
+}
+
+.stride-choose {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 0;
+}
+
+.stride-label {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stride button,
+.stride select {
+  padding: 4px 9px;
+  color: inherit;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.stride-head,
+.stride-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.stride-head strong {
+  margin-right: auto;
+}
+
+.stride-play {
+  min-width: 4.5em;
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+
+.stride-at {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stride input[type='range'] {
+  width: 100%;
+  margin: 2px 0 4px;
+}
+
+.stride-leg {
+  margin: 0 0 2px;
+  overflow: hidden;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.stride-side,
+.stride-plain {
+  color: var(--muted);
+}
+
+.stride-buttons {
+  margin-top: 6px;
+}
+
+.stride-not-shown {
+  margin: 4px 0 8px;
+  padding-left: 18px;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.stride-not-shown li {
+  margin-bottom: 4px;
+}
+
+.stride-source {
+  overflow-wrap: anywhere;
+}
