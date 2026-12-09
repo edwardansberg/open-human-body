@@ -832,3 +832,27 @@ Kind: Gap.
 The human answered the owner session: "please tell the builder yourself, i want to stay away from interacting with it as much as possible". The owner session passed the word on with the question it had answered, said plainly that it was passed on, and set a rule for the try: once, in the ordinary way, and on a refusal stop and report the text. The builder's tool refused the merge and the download again. To the tool a word that comes through another session is not the person's, however exactly it is quoted.
 
 Two things of the framework meet here. It lets a human appoint an agent session as owner, and this human wrote that agreement in the builder's own session. And it says that host and tool controls always apply. Both held, and together they leave a state no page names: every decision is made, by the people entitled to make it, and the step can still be done only by a human hand, on the host or at the builder's keyboard. `close.md` and `release.md` each have a variation, "the human merges themselves" and "the human releases themselves". Those were the pages that told the builder what to prepare: the exact commit, the checks, the list of files. A human who wants few messages and an owner that is an agent need that variation named as the ordinary way out of a refusal, not as an exception.
+
+### 96. The human's own message, once, and four days
+
+File: `authority.md`; `release.md`.
+Kind: Worked, with a gap.
+
+On 2026-12-08 the human typed one message in the builder's own session. The owner session had drafted it; the human sent it as their word. The merge and the download, refused twice on 2026-12-04, then ran at the first try, and the same message gave the owner session's word the human's weight for every release before version 1.0. So the state of note 95 has a way out that costs the human one message: the owner drafts, the human sends it where the tool can see who speaks. The framework could name that as the ordinary step.
+
+What it cost: four days between an accepted result and its release, and a release whose host job was cancelled twice in the host's queue. The framework's `release.md` says nothing of checks on the main version before a release, nor of a cancelled job. The project's own runbook has had both since 2026-12-02, and the builder followed it: it started the job again and released after the third start passed.
+
+### 97. A criterion whose measure shut out little, and a report that sceptics turned twice
+
+File: `plan.md`; `collaboration.md`.
+Kind: Gap, and Worked.
+
+The plan's fifth criterion read: the hip's count is found by the floor, and if no single number fits within 2 centimetres the owner session is asked before anything else is built. The builder wrote it and the owner session approved it. The builder had itself written into the same plan that the app lifts the body until its lower foot stands on the floor, and had not seen what that does to the criterion. On 2026-12-09 it measured: the criterion's measure is met with 0 mm at every count from 6 to 18 and within its 2 centimetres from 5 to 20. What picks a number is another reading, the float against the force. The flat sole says 6 to 7, and the body's height fits at no count.
+
+What `plan.md` could ask of a criterion with a number: say how it would look if it failed. Asked at planning, that question would have shown how little this one shuts out.
+
+The builder's first report said that no single number fits, and put three decisions to the owner session. Before it was sent, three sceptic sub-agents attacked it, each through one lens: the numbers, the reasoning, the documents' rules. They showed that the stop was the builder's own judgement and not the plan's rule; that every figure above count 10 had been measured with the hip held to a limit that the report did not name; that a sentence on the cause had nothing measured behind it; and that the builder's own rows pointed to one number once the hip was not held. Two more rounds of runs followed, and a second report: the count is 14, two questions. Two sceptics attacked that one. They showed that 14 holds only under the answers that the builder hoped for, that under the rules as approved the same reading gives 18 or nothing, and that the report had dropped what spoke against its number. Three more rounds of runs confirmed it. The third form gives the number with its conditions and asks three questions; it was not attacked again.
+
+So the first form claimed too little and the second too much, and both times the builder's own rows already held the correction. `collaboration.md` has sub-agents review "a candidate", which reads as code. Here the review paid most on a report, twice, at the moment before a decision was asked of the owner. The five sceptics used about 900,000 tokens.
+
+Two other sub-agents had estimated the number earlier, without seeing the builder's measure, one from the repository and one from published studies. Their ranges were 7 to 19 and 13 to 21; 14 and 18 lie in both. `AGENTS.md` and `collaboration.md` ask that another agent's report is not taken for one's own check. It was useful here for the opposite reason, as a second opinion that the builder could not have biased.
