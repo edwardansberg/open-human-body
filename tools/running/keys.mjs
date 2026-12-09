@@ -233,7 +233,7 @@ if (isMain) {
     if (track.beyond) console.log(`  beyond its limit, ${track.beyond.direction}, by ${track.beyond.degrees} degrees`);
   }
   const text = textOf(tracks);
-  const marks = /  "tracks": \[\n[\s\S]*?\n  \],/;
+  const marks = /  "tracks": \[\n(?:[\s\S]*?\n)?  \],/;
   if (process.argv.includes('--write')) {
     const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
     if (!marks.test(there)) throw new Error(`${FILE} has no list "tracks" to write into`);

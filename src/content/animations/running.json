@@ -172,6 +172,52 @@
       ]
     }
   ],
+  "muscles": [
+    {
+      "name": "quadriceps, from before the landing to the middle of stance",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 87, "to": 18 }],
+      "does": "the four heads at the front of the thigh work from late in the swing until about the middle of the time on the ground, while the knee bends under the body's weight",
+      "note": "The paper measured at 3.2 metres a second and has the quadriceps begin at 87 per cent of its stride; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are written out as in this app's file of walking. This is the only row yet: it is written from the builder's notes of 2026-12-04, and the other muscles of the paper follow.",
+      "source": "novacheck: section 3, EMG (the quadriceps and rectus femoris from late swing to midstance, beginning at 87 per cent); section 4.1 (the knee bends to about 45 degrees while the weight is taken)"
+    }
+  ],
   "notShown": [
+    {
+      "says": "PLACEHOLDER-HEIGHT, to be measured in the app",
+      "source": "builder: measured in the app at every per cent of the stride, against the rise of the body that the data set's force gives"
+    },
+    {
+      "says": "PLACEHOLDER-FLOAT, to be measured in the app",
+      "source": "builder: measured in the app, the lowest point of each foot at every per cent of the stride"
+    },
+    {
+      "says": "The pelvis stands still: it does not lean, drop to the side or turn. So the hip's sideways and turning angles, which the data set has, are not drawn: they are counted against the pelvis. The leg moves forwards and back only.",
+      "source": "builder: this model has no joint for the pelvis; the data set gives the hip in three planes"
+    },
+    {
+      "says": "The toes are bent by this app and not by a measure: the data set has no angle for them. They are bent up by as much as the foot is tilted on its ball while it is on the ground, so that they lie on the floor, up to 48 degrees as the foot leaves. How the foot lands, on the heel or further forward, is not shown truly: of the 39 runners 21 land on both heels, and the drawn foot is their mean with the others.",
+      "source": "builder: the toes' bend is set so that they lie on the floor; how the runners land is in the data set's table of the runners"
+    },
+    {
+      "says": "The arms hang still. No text that was read gives their angles with their moments in the stride.",
+      "source": "builder: the data set has no marker above the pelvis, and the paper on the muscles gives the arms' role in words only"
+    },
+    {
+      "says": "The trunk is not leaned. The paper says that the trunk and the pelvis lean further forward with speed and gives no degrees.",
+      "source": "novacheck: section 4.1 (the lean in words, without degrees)"
+    },
+    {
+      "says": "The body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.",
+      "source": "builder: the view is never moved by the app, so the body stays where it is"
+    },
+    {
+      "says": "One speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.",
+      "source": "fukuchi: the page of the data set and its table of the runners"
+    },
+    {
+      "says": "Only the quadriceps are marked yet. The paper names more muscles of a running stride; they are not written into this file yet.",
+      "source": "builder: the rows of the other muscles are the next part of the work"
+    }
   ]
 }

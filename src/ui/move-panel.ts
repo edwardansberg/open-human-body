@@ -93,6 +93,8 @@ export interface StrideView {
   legs: { side: string; phase: string; rows: StrideRow[] }[];
   /** For a movement that leaves the ground: which foot is on the ground now, in words; null for one that never does. */
   ground: string | null;
+  /** One line for each track that goes further than the model's joint does; empty for a movement that stays within the joints' limits. */
+  beyond: string[];
   notShown: string[];
   sources: string[];
 }
@@ -376,6 +378,7 @@ export class MovePanel {
               ),
             ),
       ]),
+      ...(stride.beyond.length > 0 ? [h('h3', {}, 'Further than the sliders go'), h('ul', { class: 'stride-not-shown stride-beyond' }, ...stride.beyond.map((text) => h('li', {}, text)))] : []),
       h('h3', {}, 'Not shown'),
       h('ul', { class: 'stride-not-shown' }, ...stride.notShown.map((text) => h('li', {}, text))),
       h(

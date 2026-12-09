@@ -7,7 +7,7 @@ import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
-import { arcLift, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
+import { arcLift, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -963,6 +963,7 @@ export class App {
         rows: workingAt(animation, stride.at, side).map((row) => ({ name: row.name, does: row.does, how: row.how, note: row.note, source: row.source, parts: this.partsOfRow(row, side) })),
       })),
       ground: animation.ground ? groundWords(onGround(animation, stride.at)) : null,
+      beyond: beyondWords(stride.tracks, animation),
       notShown: [...stride.tracks.notShown.map((n) => n.says), ...animation.notShown.map((n) => n.says)],
       sources: [
         ...Object.entries(animation.sources).map(([key, text]) => `${key}: ${text}.`),
@@ -1162,6 +1163,8 @@ export class App {
             lift: this.stride.lift,
             // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.
             clearance: this.stride.clearance,
+            // The tracks that go further than the model's joint does, as the file says it: "hip flexion back 3.5".
+            beyond: beyondWords(this.stride.tracks, this.stride.animation).length === 0 ? [] : this.stride.animation.tracks.flatMap((track) => (track.beyond ? [`${track.joint} ${track.axis} ${track.beyond.direction} ${track.beyond.degrees}`] : [])),
             // The sides whose foot is on the ground, as the file says it: both where the file says nothing, none in a float.
             onGround: onGround(this.stride.animation, this.stride.at),
             // Poses a second over the last two seconds of the play, as they were drawn; null until two seconds have been played.

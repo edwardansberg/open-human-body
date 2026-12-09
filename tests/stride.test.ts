@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANIMATIONS, type Animation, type AnimationKey } from '../src/content/animations';
+import { ANIMATIONS, type Animation, type AnimationKey, type AnimationTrack } from '../src/content/animations';
 import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
 import type { JointsFile } from '../src/model/movement';
-import { arcLift, atOfSide, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
 
@@ -13,6 +13,81 @@ const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as M
 const joints = JSON.parse(readFileSync(join(dataDir, 'joints.json'), 'utf8')) as JointsFile;
 const has = (jointId: string, axis: string) => joints.joints.find((j) => j.id === jointId)?.axes[axis] !== undefined;
 const key = (at: number, degrees: number): AnimationKey => ({ at, degrees, source: 'builder: a test' });
+
+/**
+ * What is wrong with a track against the limits of the model's joint; nothing for a track that stays within them, or
+ * that passes one of them and says so truly. `limits` are those of the axis as the Move mode counts them.
+ */
+function limitFaults(track: AnimationTrack, limits: { forth: number; back: number }, bentAtRest?: Record<string, number>): string[] {
+  const faults: string[] = [];
+  const beyond = track.beyond;
+  const turned = (degrees: number) => fromRest(degrees, bentAtRest, track.axis);
+  // The curve never goes beyond the two keys it runs between, so the keys and every whole per cent are all of it.
+  const values = [...track.keys.map((k) => turned(k.degrees)), ...Array.from({ length: 100 }, (_, at) => turned(curveAt(track.keys, at)))];
+  const over = { forth: Math.max(...values) - limits.forth, back: -limits.back - Math.min(...values) };
+  for (const direction of ['forth', 'back'] as const) {
+    const by = over[direction];
+    if (beyond?.direction !== direction) {
+      if (by > 1e-6) faults.push(`goes ${by.toFixed(1)} degrees beyond the joint's limit ${direction} and does not say so`);
+    } else if (by <= 1e-6) faults.push(`says that it passes the joint's limit ${direction} and does not`);
+    else if (by > beyond.degrees + 1e-6) faults.push(`passes the joint's limit ${direction} by ${by.toFixed(1)} degrees and says ${beyond.degrees}`);
+    else if (by < beyond.degrees - 0.5) faults.push(`says that it passes the joint's limit ${direction} by ${beyond.degrees} degrees and passes it by ${by.toFixed(1)}`);
+  }
+  if (!beyond) return faults;
+  if (!(beyond.degrees > 0)) faults.push('says that it passes a limit by nothing');
+  if (beyond.says.length <= 80) faults.push('says too little for the user: the joint, how far, and why');
+  if (beyond.source.startsWith('builder: ')) faults.push('rests its pass on the builder alone');
+  for (const k of track.keys) {
+    const v = turned(k.degrees);
+    const out = beyond.direction === 'forth' ? v > limits.forth + 1e-6 : v < -limits.back - 1e-6;
+    if (out && k.source.startsWith('builder: ')) faults.push(`has a key at ${k.at} beyond the limit that is set by the builder alone`);
+  }
+  return faults;
+}
+
+describe('a track against the limits of the joint', () => {
+  const limits = { forth: 13, back: 55 };
+  const measured = (at: number, degrees: number): AnimationKey => ({ at, degrees, source: 'study: a made-up table of measures' });
+  const pass = { direction: 'forth' as const, degrees: 10.5, says: 'Ankle: the runners draw it up by 23.5 degrees, measured, 10.5 more than the slider of this model goes; why is not known.', source: 'study: a made-up table of measures' };
+  const track = (keys: AnimationKey[], beyond?: AnimationTrack['beyond']): AnimationTrack => ({ joint: 'ankle', axis: 'dorsiflexion', keys, ...(beyond ? { beyond } : {}) });
+
+  it('has no fault within the limits, and none where it passes one and says so truly', () => {
+    expect(limitFaults(track([key(0, 13), key(50, -55)]), limits)).toEqual([]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5), measured(40, -20)], pass), limits)).toEqual([]);
+    // The number may be up to half a degree more than what the keys do, not less.
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.1), measured(40, -20)], pass), limits)).toEqual([]);
+  });
+
+  it('fails a key beyond a limit in a track that does not say so', () => {
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)]), limits)).toEqual(["goes 10.5 degrees beyond the joint's limit forth and does not say so"]);
+    expect(limitFaults(track([key(0, 0), key(50, -56)]), limits)).toEqual(["goes 1.0 degrees beyond the joint's limit back and does not say so"]);
+    // A pass that is said for one direction does not cover the other.
+    expect(limitFaults(track([measured(0, -60), measured(21, 23.5)], pass), limits)).toEqual(["goes 5.0 degrees beyond the joint's limit back and does not say so"]);
+  });
+
+  it('holds a track that says so to the limit plus its number, and the number to what the keys do', () => {
+    expect(limitFaults(track([measured(0, 4), measured(21, 24)], pass), limits)).toEqual(["passes the joint's limit forth by 11.0 degrees and says 10.5"]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 20)], pass), limits)).toEqual(["says that it passes the joint's limit forth by 10.5 degrees and passes it by 7.0"]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 13)], pass), limits)).toEqual(["says that it passes the joint's limit forth and does not"]);
+  });
+
+  it('never lets a key that is set by the builder alone pass a limit', () => {
+    expect(limitFaults(track([measured(0, 4), key(21, 23.5)], pass), limits)).toEqual(['has a key at 21 beyond the limit that is set by the builder alone']);
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, source: 'builder: it looks better so' }), limits)).toEqual(['rests its pass on the builder alone']);
+    // A key of the builder inside the limits is no fault of the pass.
+    expect(limitFaults(track([key(0, 4), measured(21, 23.5)], pass), limits)).toEqual([]);
+  });
+
+  it('asks the pass for a number and for words that a user can read', () => {
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, says: 'It goes further.' }), limits)).toEqual(['says too little for the user: the joint, how far, and why']);
+  });
+
+  it('counts a joint that stands bent at rest as the Move mode does', () => {
+    // Bent by 14 at rest: the file's 150 is a turn of 136 from rest.
+    expect(limitFaults({ joint: 'elbow', axis: 'flexion', keys: [key(0, 150), key(50, 20)] }, { forth: 136, back: 14 }, { flexion: 14.4 })).toEqual([]);
+    expect(limitFaults({ joint: 'elbow', axis: 'flexion', keys: [key(0, 151), key(50, 20)] }, { forth: 136, back: 14 }, { flexion: 14.4 })).toEqual(["goes 1.0 degrees beyond the joint's limit forth and does not say so"]);
+  });
+});
 
 describe('the curve through the keys of a track', () => {
   const keys = [key(0, 30), key(12, 30), key(50, -10), key(62, 0), key(75, 20), key(87, 30)];
@@ -191,6 +266,7 @@ describe('the files of the predefined movements', () => {
     const ids = ANIMATIONS.map((a) => a.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain('walking');
+    expect(ids).toContain('running');
     for (const id of ids) expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/);
   });
 
@@ -244,7 +320,7 @@ describe('the files of the predefined movements', () => {
         for (let at = 0; at < 100; at += 0.5) expect(animation.phases.filter((p) => inStretch(at, p.from, p.to)).length, `at ${at}`).toBe(1);
       });
 
-      it('has tracks with keys in rising order, each with its source, and within the limits of the model\'s joints', () => {
+      it('has tracks with keys in rising order, each with its source, and within the limits of the model\'s joints, or beyond one only where the track says so', () => {
         expect(animation.tracks.length).toBeGreaterThan(0);
         const tracks = sortTracks(animation, has);
         for (const track of animation.tracks) {
@@ -257,10 +333,18 @@ describe('the files of the predefined movements', () => {
             expect(Number.isFinite(k.degrees), where).toBe(true);
             cited(k.source, `${where} at ${k.at}`);
           });
+          if (track.beyond) {
+            expect(['forth', 'back'], where).toContain(track.beyond.direction);
+            cited(track.beyond.source, `${where}, beyond`);
+          }
         }
-        // A track of a joint that the model lacks must say what the app shows instead.
-        for (const { track } of tracks.notShown) expect(track.says, `${track.joint} ${track.axis}: the model cannot move it, so the track needs "says"`).toBeTruthy();
+        // A track of a joint that the model lacks must say what the app shows instead; it is not drawn, so it passes no limit.
+        for (const { track } of tracks.notShown) {
+          expect(track.says, `${track.joint} ${track.axis}: the model cannot move it, so the track needs "says"`).toBeTruthy();
+          expect(track.beyond, `${track.joint} ${track.axis}: the model does not move it, so it passes no limit of the model`).toBeUndefined();
+        }
         // The others stay within the joint's range, as the Move mode counts it: from the model's rest position.
+        // A track may pass one limit only if it says so: by how much, in words for the user, and on what measure.
         for (const track of [...tracks.whole, ...tracks.sided]) {
           for (const side of tracks.sided.includes(track) ? ['right-', 'left-'] : ['']) {
             const joint = joints.joints.find((j) => j.id === `${side}${track.joint}`)!;
@@ -268,11 +352,7 @@ describe('the files of the predefined movements', () => {
             expect(table, `${track.joint}: no table of movements`).toBeDefined();
             const pair = fitted(table!, joint.bentAtRest).pairs.find((p) => p.axis === track.axis);
             expect(pair, `${track.joint} ${track.axis}: no pair of movements`).toBeDefined();
-            for (let at = 0; at < 100; at += 1) {
-              const turned = fromRest(curveAt(track.keys, at), joint.bentAtRest, track.axis);
-              expect(turned, `${joint.id} ${track.axis} at ${at}`).toBeLessThanOrEqual(pair!.forth.limit + 1e-6);
-              expect(turned, `${joint.id} ${track.axis} at ${at}`).toBeGreaterThanOrEqual(-pair!.back.limit - 1e-6);
-            }
+            expect(limitFaults(track, { forth: pair!.forth.limit, back: pair!.back.limit }, joint.bentAtRest), `${joint.id} ${track.axis}`).toEqual([]);
           }
         }
       });
@@ -366,6 +446,86 @@ describe('walking, as the file has it', () => {
   it('says where a muscle works while it is drawn out', () => {
     const braking = walking.muscles.filter((row) => row.how === 'lengthening').map((row) => row.name);
     expect(braking).toEqual(expect.arrayContaining(['muscles in front of the shin, as the foot comes down', 'quadriceps, as the weight comes on', 'soleus and gastrocnemius', 'hamstrings, before the landing']));
+  });
+});
+
+describe('running, as the file has it', () => {
+  const running = ANIMATIONS.find((a) => a.id === 'running')!;
+  const tracks = sortTracks(running, has);
+  const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
+  const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
+
+  it('moves hip, knee, ankle and toes of both legs and nothing that the model lacks', () => {
+    expect(tracks.notShown).toEqual([]);
+    expect(tracks.whole).toEqual([]);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion']);
+  });
+
+  it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {
+    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(24, 6);
+    expect(turn(0, 'right-knee', 'flexion')).toBeCloseTo(11.2, 6);
+    expect(turn(0, 'right-ankle', 'dorsiflexion')).toBeCloseTo(4, 6);
+    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(24, 6);
+    expect(turn(68, 'right-knee', 'flexion')).toBeCloseTo(106.5, 6);
+    expect(turn(18, 'left-knee', 'flexion')).toBeCloseTo(106.5, 6);
+  });
+
+  it('leaves the ground twice in a stride: a foot is on it for 36 per cent, and a stride takes 0.7 seconds', () => {
+    expect(running.strideSeconds.value).toBe(0.7);
+    expect(onGround(running, 10)).toEqual(['right']);
+    expect(onGround(running, 36)).toEqual([]);
+    expect(onGround(running, 49.5)).toEqual([]);
+    expect(onGround(running, 60)).toEqual(['left']);
+    expect(onGround(running, 90)).toEqual([]);
+    expect(floatsOf(running).map((f) => f.length)).toEqual([14, 14]);
+  });
+
+  it('takes the hip 3.5 degrees past the model\'s limit and the ankle 10.5, and says both; no other track passes a limit', () => {
+    expect(Math.min(...track('hip').keys.map((k) => k.degrees))).toBe(-20.5);
+    expect(track('hip').beyond).toMatchObject({ direction: 'back', degrees: 3.5 });
+    expect(Math.max(...track('ankle').keys.map((k) => k.degrees))).toBe(23.5);
+    expect(track('ankle').beyond).toMatchObject({ direction: 'forth', degrees: 10.5 });
+    expect(running.tracks.filter((t) => t.beyond).map((t) => t.joint)).toEqual(['hip', 'ankle']);
+    const lines = beyondWords(tracks, running);
+    expect(lines.length).toBe(2);
+    expect(lines[0]).toMatch(/^Hip: .*20\.5 degrees behind the upright body, 3\.5 more than .*\(17\).*pelvis leans forward/);
+    expect(lines[1]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\).*not established/);
+    // Walking passes no limit and says nothing of the kind.
+    const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
+    expect(walking.tracks.some((t) => t.beyond)).toBe(false);
+    expect(beyondWords(sortTracks(walking, has), walking)).toEqual([]);
+  });
+
+  it('cites the data set for every key of hip, knee and ankle, the hip\'s with the count taken off; the toes are the builder\'s and stay within their limit', () => {
+    for (const joint of ['hip', 'knee', 'ankle']) for (const k of track(joint).keys) expect(k.source, `${joint} at ${k.at}`).toMatch(/^fukuchi: the mean of 39 runners at 3\.5 m\/s/);
+    for (const k of track('hip').keys) expect(k.source, `hip at ${k.at}`).toContain('less the count of 14 degrees that is set by the builder');
+    for (const joint of ['toes', 'big-toe']) {
+      for (const k of track(joint).keys) {
+        expect(k.source, `${joint} at ${k.at}`).toMatch(/^builder: the data set has no angle of the toes/);
+        expect(k.degrees, `${joint} at ${k.at}`).toBeGreaterThanOrEqual(-50);
+        expect(k.degrees, `${joint} at ${k.at}`).toBeLessThanOrEqual(0);
+      }
+    }
+    // The toes lie straight while the foot swings.
+    expect(turn(60, 'right-toes', 'flexion')).toBeCloseTo(0, 6);
+    expect(turn(36, 'right-toes', 'flexion')).toBeLessThan(-45);
+  });
+
+  it('has each leg in its own half of stance or of swing', () => {
+    expect(phaseAt(running, 10, 'right')?.id).toBe('stance-first-half');
+    expect(phaseAt(running, 10, 'left')?.id).toBe('swing-first-half');
+    expect(phaseAt(running, 30, 'right')?.id).toBe('stance-second-half');
+    expect(phaseAt(running, 30, 'left')?.id).toBe('swing-second-half');
+  });
+
+  it('marks the quadriceps from before the landing to the middle of stance, on each leg by its own place', () => {
+    const names = (at: number, side: string) => workingAt(running, at, side).map((row) => row.name);
+    const row = 'quadriceps, from before the landing to the middle of stance';
+    expect(names(95, 'right')).toContain(row);
+    expect(names(5, 'right')).toContain(row);
+    expect(names(25, 'right')).not.toContain(row);
+    expect(names(55, 'left')).toContain(row);
+    expect(names(5, 'left')).not.toContain(row);
   });
 });
 
