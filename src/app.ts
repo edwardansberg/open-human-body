@@ -1333,7 +1333,17 @@ export class App {
         this.readyLayers = ready;
         this.mover?.partsArrived();
         // Bending a whole layer that has just arrived can take seconds: the sign first.
-        if (this.mover && !this.mover.atRest()) this.afterSign(() => this.mover?.refresh());
+        // A chosen movement measured its feet on the bones that were there: with the new ones it measures again,
+        // the floats too, or a stride opened by a link would keep the lift of a body whose feet had not arrived.
+        if (this.mover && (this.stride || !this.mover.atRest())) {
+          this.afterSign(() => {
+            this.mover?.refresh();
+            if (this.stride) {
+              this.measureFloats();
+              this.poseStride();
+            }
+          });
+        }
       }
       const groupVisible: Record<string, boolean> = {};
       for (const id of Object.keys(this.catalog.index.groups)) groupVisible[id] = this.model.isGroupVisible(id);

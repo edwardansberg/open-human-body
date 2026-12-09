@@ -184,11 +184,11 @@
   ],
   "notShown": [
     {
-      "says": "PLACEHOLDER-HEIGHT, to be measured in the app",
+      "says": "The thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured foot keeps one angle as a foot that stands flat does. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; and the force gives the height of the body's centre, not of the pelvis.",
       "source": "builder: measured in the app at every per cent of the stride, against the rise of the body that the data set's force gives"
     },
     {
-      "says": "PLACEHOLDER-FLOAT, to be measured in the app",
+      "says": "Twice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first third of that time the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.",
       "source": "builder: measured in the app, the lowest point of each foot at every per cent of the stride"
     },
     {
