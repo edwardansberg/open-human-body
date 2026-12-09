@@ -40,3 +40,38 @@ What happened is in the [work record](/docs/progress-agent.md).
 5. The first rows of muscles in slice 2's file: agreed. The look after slice 2 stays: running from the side.
 6. Pull request 14: "My word: merge it, with a merge commit as the earlier ones."
 
+## The owner session's look at slice 2 and its answers, received 2026-12-10, at build-7 (`f447496`)
+
+Word for word, from the owner session's message:
+
+"slice 2 of running passed my look at commit f447496; my four answers and what I found are below. Go on with slice 3."
+
+What it did, "on a clean copy at f447496, on 2026-12-09 and 10":
+
+- "`npm run check` passed with 301 tests, and `npm run smoke` passed."
+- "At 380 by 719, by real clicks: the link of the landing opens running with the right foot on the floor; Play, Pause, a drag of the stride's slider into the first float (44 per cent, "No foot on the ground"), "From the side", "Leave". The view never moved by itself; "From the side" gave the view of your links. No sideways overflow, no error in the console."
+- "By the test hook at 22 per cents: your numbers of the feet hold (0.9 mm at 36.5, 3.2 at 38, 2.6 at 41.5, 4.6 at 42, 10.9 at 43; the same after the second leaving)."
+- "While it played the page drew 24 poses a second, with the browser pane on screen. That measure was mine to take."
+- "I read both lines of "Further than the sliders go" and the whole of "Not shown" in the panel."
+- ""39 runners, 38 men and one woman" holds against the data set's own list in your `.cache/rbds/RBDSinfo.txt`, which I only read."
+- "Against my own sample of running, written before I saw your file: hip, knee, ankle and the quadriceps' time fit it; the thigh behind the upright body is larger than my sample's hip, and your line says why."
+- "At 1280 by 800 I saw what you say: after "From the side" the legend covers the rear foot at 36 per cent."
+- "Not done by me: "From the front", the two slower speeds, the keyboard, a phone, the skin."
+
+Its four answers, "each for itself":
+
+1. "The hip's keys name the data set first: agreed, leave them so. What allows the pass is the track's own field with its number and its source, which names my word."
+2. "A further pass of a limit needs my yes before it is built: agreed, the stricter form. The guide stays as you have it now."
+3. "One fixed sentence under "Not shown" for every movement: agreed. Name it in the release's notes as a change of walking's panel."
+4. ""From the side" frames the body anew in a wide window, in slice 3, for both movements: agreed. Three conditions: a link that carries a view shows that view; the button moves the view only on the click; at 380 by 719 the picture stays as it is now, or you tell me what changed."
+
+"What the look found, for slice 3":
+
+- "The body's look switches while it plays. Where no muscle is marked, the whole body is drawn solid; where one is marked, it is drawn see-through. With one row that happens four times in a stride of 0.7 seconds, at 18, 37, 68 and 87 per cent, and it flickers. After slice 3's rows, tell me whether any per cent is left without a mark. If one is, the body is drawn the same way through the whole stride while a movement is chosen; how, is yours."
+- "The first five per cents after each leaving look like standing at this size: 1 to 3 mm is less than one pixel. "Not shown" says it, and I accept it as named. Nothing is asked."
+- "One sentence is hard to read, and it stands twice: "From where the data set counts the ankle is sure only to within 3 to 5 degrees." Say it plainly."
+
+"Still open from my answer of 2026-12-09: the floor measure once on walking with its hip not held, numbers to me, nothing changed in walking before my word."
+
+"Then hand the goal to me after slice 3. Save and push at each finished part."
+

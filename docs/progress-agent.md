@@ -1,9 +1,9 @@
 # Active workstream: feat-running
 
-State revision: build-7
+State revision: build-8
 Status: Implementing
-Current gate: the owner session's look at slice 2, running from the side, as the plan has it after slice 2. The goal's own handover follows slice 3.
-Next action: Owner session: the look, and its word on the four points of the [briefing](/docs/progress.md). Agent: then slice 3.
+Current gate: slice 3, then the goal's handover to the owner session. The owner session's look at slice 2 passed at `f447496`; its answers of 2026-12-10 are in the [approval](/docs/workstreams/active/feat-running/approval.md), last section.
+Next action: Agent: slice 3. Done so far: the paper read again, its notes in the [sources](/docs/workstreams/active/feat-running/sources.md), last section. Open: the rows of muscles from those notes; one look of the body through the stride; "From the side" in a wide window; credit, `DATA-LICENSE.md`, README, help text; walking's floor measure with its hip not held; evidence; the handover.
 Workspace: /docs/workstreams/active/feat-running/
 Repository / branch: `open-human-body`, `dev/feat-running`, begun at `7251498`, the closeout of goal 6
 Implementation base: `7251498a17f1e011be1da34783109310bb64fdff`

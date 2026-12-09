@@ -108,3 +108,57 @@ Reported by a sub-agent, not read by the builder:
 - Not read by anyone here: Schache's papers of 2000 to 2003 and Novacheck's numbers for the pelvis.
 
 With the data set's hip of 38.0 at the landing, a thigh of 21 there is a count of 17, a thigh of 24.3 a count of 13.7.
+
+## Novacheck, read again on 2026-12-10 for the rows of muscles
+
+The same copy as on 2026-12-04, at the physiotherapist's site (`niccostiff.co.uk`, not the publisher's): the fetcher was served the file, and its text was extracted with `pdftotext` outside the repository. Read by the builder in this session: sections 2 to 5.5, with the captions of Figures 2 to 6 and 9; the figures themselves are pictures and were not read. The file that the fetcher left in the session's folder and the two extracts were removed after the reading; no copy is kept. What follows is in the builder's words.
+
+Section 3, "EMG", its opening:
+
+- The measured activity is shown in the paper's Figure 4, adapted from Mann and Hagy: bars, which were not read.
+- Muscles are most active shortly before and shortly after the landing, less around the leaving.
+- About 50 milliseconds lie between the beginning of the measured activity and the muscle's force.
+- The measured activity of the calf (gastrocnemius with soleus) and of the quadriceps ends in midstance. The paper warns that this must not mislead: the muscle's force is still there after the measured activity has ended.
+
+Section 3.1:
+
+- The quadriceps and rectus femoris are both active from late swing to midstance: they make the leg ready for the landing and take up its shock.
+- The cycle of the figure's data takes 0.6 seconds. The quadriceps begin at 87 per cent, 78 milliseconds before the landing.
+- In midswing only rectus femoris is active: it holds back the shank's swing to the rear while the knee bends. No per cent is given.
+
+Section 3.2:
+
+- The hamstrings, the hip's extensors and the calf have times of activity "similar" to those just described. So the measured times of all three are given by reference to the quadriceps' and by no number of their own.
+- The hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The hamstrings also brake the shank as the knee straightens just before the landing.
+- The hamstrings and the calf work both while lengthening and while shortening; the hip's extensors probably only while shortening.
+
+Section 3.3:
+
+- Tibialis anterior draws the foot up in swing, so that it clears the ground; it lets the heel land first; and it controls how the forefoot is lowered in the first part of stance, lengthening. No per cent.
+
+Section 4.1, beyond the notes of 2026-12-04:
+
+- With speed the pelvis and the trunk tilt further forward; no degrees. So the lean stands in 4.1, as the file's first form had it.
+- Running lands on the heel; sprinting on the forefoot.
+
+Section 5.3, the joints' moments and powers in the plane of the stride. These are reckoned from the movement and the ground's force, and are not measured activity:
+
+- The forefoot is lowered under the control of the muscles at the front of the shin, which lengthen. The ankle's moment turns to the calf's side at 5 to 10 per cent of the cycle.
+- At the knee the hamstrings lead in the second half of swing, and the quadriceps from shortly after the landing. While the knee bends after the landing the quadriceps lengthen and take up the shock. In the second half of stance the knee straightens, the quadriceps shorten and give power.
+- In early swing rectus femoris lengthens and keeps the knee from bending too far. In late swing the hamstrings lengthen and control the shank.
+- At the hip the extensors lead shortly before and after the landing. The flexors lead from the second half of stance through the first half of swing. After the hip's greatest bend, in the second half of swing, the extensors shorten and stretch the hip, and go on giving power through the first half of stance. Then the flexors brake the thigh that swings back; the tendon of the psoas is stretched, and what it took up comes back at toe-off.
+
+Section 5.4, the moments seen from the front: through stance the hip's abductors hold, chiefly gluteus medius: lengthening in the first part, while the hip gives way inward, and shortening in the push.
+
+Section 5.5, what the paper concludes from the moments:
+
+- Power comes from the hip's extensors in the second half of swing and the first half of stance; from the hip's flexors after toe-off; and from the knee's extensors, the hip's abductors and the calf in the pushing part of stance.
+- The hamstrings and gluteus maximus are named for the hip's stretching. In the second half of stance the quadriceps and the calf push the body forward. The psoas pulls the thigh forward into swing.
+- The arms: their role in words, lift and a counterweight to the legs; no angles.
+
+What this changes against the plan of 2026-12-04:
+
+- The plan put the calf "with" the hamstrings, from the second half of swing. The text gives the calf no time of its own; it says that the three groups' times are similar to the quadriceps', and the opening has the calf's activity end in midstance with the quadriceps'. The second half of swing is said of what the hamstrings and the hip's extensors do. So the calf's row takes the quadriceps' beginning, 87 per cent, and says that it is the builder's reading.
+- The line that the calf and the quadriceps push on after their measured activity stands on two places: section 3 (force after the activity ends) and section 5.5 (they push in the second half of stance, from the moments).
+- "Midswing" for rectus femoris alone and "the first part of stance" for tibialis anterior have no per cent; each row says where the builder put them.
+
