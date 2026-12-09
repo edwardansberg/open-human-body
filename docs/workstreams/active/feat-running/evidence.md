@@ -145,3 +145,37 @@ The third form, this one, was not attacked again.
 - Why, is not established. What the model lacks, not told apart: the shoe; a pelvis whose lean changes within the stride and that drops to the side; the body's centre moving against the pelvis; the ankle's zero. The marker files of way 2 would measure the pelvis's lean.
 
 Not covered: nothing was drawn or clicked as running, since no file exists, and the fit is that of the mean curve at every per cent, not of a file with keys. No run with a lean that changes through the stride, with a shoe, or with the pelvis's drop or turn was made in the app. No fit runner by runner or for the heel-landers alone, which the 39 allowed files would give. The foot's leaving was not tried earlier than 36 per cent. 26 rows of round 1 were not kept.
+
+## Slice 2, the file: built and measured on 2026-12-09
+
+After the owner session's answers of 2026-12-09 ([approval](/docs/workstreams/active/feat-running/approval.md), last section): count 14, the hip and the ankle as measured and past their limits where the track says so, the toes bent.
+
+### What was built
+
+- `tools/running/keys.mjs` writes the five tracks of `src/content/animations/running.json` out of `tools/running/measures.json`: a key at every fifth per cent and at every turning point of the mean curve, and more until the app's curve through the keys lies within 0.5 degrees of the mean at every whole per cent. Hip 24 keys (worst 0.23 degrees), knee 24 (0.49), ankle 23 (0.47); toes and big toe 10 each, set by the builder from the drawn foot's tilt, 48.4 degrees at the most, inside the limit of 50.
+- The rule for a track that passes a limit: the field `beyond` of a track (`src/content/animations.ts`), the test's `limitFaults` (`tests/stride.test.ts`) with made-up tracks for every way to fail, the panel's list "Further than the sliders go", `state().stride.beyond`, and the guide's section "A track that goes further than the joint" with the ankle's track as the example.
+- The hip passes its limit of 17 behind by 3.5 degrees, from 34 to 47 per cent; the ankle its limit of 13 by 10.5, from 12 to 27 per cent. Walking has no such track and is unchanged.
+- The rest of the file by hand: two sources, the stride's time, the ground from 0 to 36, four parts of the stride by plain arithmetic, one row of muscles (the quadriceps, from the builder's notes of 2026-12-04; the paper was not read again), nine entries of "Not shown".
+- A fault of slice 1, found by the first link of a paused stride: a movement opened by a link was chosen before the layers had arrived, the floats were measured on feet that were not there, and the body stood 24 mm too high at the leaving and fell 41 mm at the landing. Now the floats and the pose are measured again when a layer arrives while a movement is chosen (`src/app.ts`, `queueUi`). No test covers it: it was tried by loading the link twice, in the narrow and in the wide window, and reading `floats`.
+- The debt item TD-003 for the marker files.
+
+### The measure of the file
+
+Made in the preview on the tree that holds this text, with the file and not with the mean curves: [rows](/docs/workstreams/active/feat-running/trial/running-file-rows.txt), 200 poses, every half per cent.
+
+- R5 and R2: through stance the standing foot is 0.0 mm above the floor at every half per cent; no foot is under the floor anywhere.
+- The float: the body lands 16.5 mm lower than it left in the first float and 15.9 in the second; the force says 14.3. The trial with the mean curves had 16.1.
+- The feet in the float. The trial had a foot at the floor's height for 4 of 13 per cents. With the file no foot is at 0 except at the leaving itself, but the foot that has left stays 0.9 to 3.3 mm above the floor from 36 to 41.5 per cent, which no eye tells from standing, while the line says "No foot on the ground". It is 4.6 mm up at 42, 10.9 at 43 and 31.3 at 45. The difference from the trial is the toes' way back, which the file's curve draws smoothly.
+- The body's height: a rise and fall of 29.5 mm against the force's 79.7; against the force's curve the largest difference is 35.3 mm through stance, at the landing, and 31.8 through the stride; the body is 5.8 mm higher at the landing than at 15 per cent, where the force says 59.7.
+- The heel in the middle of stance: 17.1 to 18.3 mm above the floor from 12 to 18 per cent, 23.0 at 21. The foot lands on its heel: the heel is at 0 from 0 to 5 per cent.
+
+### Looked at, by clicks
+
+In the app's browser pane, hidden, so nothing here is a measure of speed.
+
+- 380 by 719: "Move", then the button "Running" in "Movements": the view stayed; "From the side": the body from its right side, the feet and the floor above the legend; paused at 0, 21, 36 and 43; "Play" and "Pause" by clicks; a drag of the stride's slider from 61 to 42.5 per cent, where the line read "No foot on the ground", the view unchanged; a drag in the view turned it, as before; "Leave": the body at rest, the view unchanged. The list "Further than the sliders go" with its two lines; no sideways overflow.
+- 1280 by 800: opened by the link of a paused stride at 36; "From the side"; 0, 36 and 43 looked at; no sideways overflow.
+- What the sliders of hip and ankle show at such a pose: none is offered. While a movement is chosen the panel has the stride's slider alone; after "Leave" every joint is at rest and its sliders stand at rest.
+- Seen and not changed: at 1280 by 800 the legend lies over the lower left corner of the view and hides the rear foot at the leaving. Walking, as released, has the same there at its own toe-off. At 380 the feet stand above the legend.
+- Not tried: "From the front" by a click, the three speeds, a play watched for its smoothness, a real phone.
+

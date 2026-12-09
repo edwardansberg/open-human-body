@@ -8,7 +8,7 @@ Read first what an animation is and is not. It is a drawing from numbers that a 
 
 ## The pieces
 
-- `src/content/animations/<id>.json`: your file. One file per movement. `walking.json` is the example to copy from.
+- `src/content/animations/<id>.json`: your file. One file per movement. `walking.json` is the example to copy from; `running.json` is the example of a movement from measured curves, in which the body leaves the ground and two joints go further than the model's.
 - `src/content/animations.ts`: the list `ANIMATIONS` and the meaning of every field. Add your file there: one `import` line and its name in the list. The order of the list is the order of the buttons.
 - `tests/stride.test.ts`: checks every file of the list. Run it alone with `npx vitest run tests/stride.test.ts`. A failure names the row or the key; some say only "expected 0 to be 1" after the name, which means: this part, or this place of the stride, was found that many times and should be found once. A file that passes is well formed. The test cannot tell whether your reading of the text is right.
 - `src/model/stride.ts`, `src/app.ts`, `src/ui/move-panel.ts`: the curve, the play and the panel. A new file does not touch them. If your movement needs something they cannot do (below, "What a file cannot say"), stop and say so before you change them.
@@ -124,13 +124,46 @@ A key says: at this per cent of the stride the joint stands at this angle.
 - `at`: 0 up to but not 100, in rising order. Do not write a key at 100: the curve closes by itself from the last key to the first.
 - `degrees`: counted from the body as it stands, straight and upright. A positive number is the movement the axis is named after: `flexion` 60 is a knee bent by 60 degrees; `flexion` -10 at the hip is the thigh 10 degrees behind the upright; `dorsiflexion` -20 is the foot pointed down by 20. For the toes, `flexion` is curling down and a negative number is bending up.
 - From where a text counts is not always from where the file counts. The file wants the part against the standing body: the thigh against the upright. A text may count the hip against a pelvis that leans forward, and not say so. Walking's chapter gave the hip 30 degrees at the landing; drawn so, the landing foot hung 10 centimetres above the floor. The floor is your check: if a foot that should stand hangs, or a foot that should swing stands, suspect the count before the curve, look for a text that states it, and ask the owner before you change a number.
-- How far a joint goes is in its table, `src/content/movements/<joint>.json`: the list `pairs`, one entry for each axis, with `axis`, `forth.limit` (the positive direction) and `back.limit` (the negative one), in degrees. A key beyond them fails the test. If your text has the joint go further than the model, write the limit and say so in the key's source.
+- How far a joint goes is in its table, `src/content/movements/<joint>.json`: the list `pairs`, one entry for each axis, with `axis`, `forth.limit` (the positive direction) and `back.limit` (the negative one), in degrees. A key beyond them fails the test. If your text has the joint go further than the model, write the limit and say so in the key's source. Only a measure may go further, and only where the track says so: below, "A track that goes further than the joint".
 - A joint of this model may stand a little bent at rest (the knee by under two degrees, the elbow by 14). The app deals with that; you write the angles of a straight body.
 - A track has at least two keys. A joint that keeps one angle through the whole stride ("the elbows stay bent by 90 degrees") gets two keys with that angle at any two places, and the source says that the places only carry a flat line.
 - A fact that holds over a stretch ("in the air the ankle is pointed down by 10 degrees") gets a key at each end of the stretch. Where the text does not say where the stretch begins and ends, you place the ends and say so, and you check them by the floor (below, "Prove it"): a foot pointed down too early goes through the floor.
 - Between two keys the app draws a smooth curve that never goes beyond them. Two keys with the same angle give a flat stretch. If the text says where a joint stands in the middle of a part, write a key there; do not trust the curve to find it.
 - Where the text gives a range ("0 to 5 degrees"), choose a value in it and say so in the source. Where two places of one text disagree, choose one and name the other.
 - Where the text gives an angle and not the per cent, place the key yourself and say so: `"perry: Swing, Midswing (30 degrees at its end); the end of that part is set by the builder"`.
+
+### A track that goes further than the joint
+
+The rule is the one above: hold the joint at the model's limit and say so in the key's source. Walking does: its text less its count has the thigh 20 degrees behind the upright, the model's hip goes 17, and the key says 17 and why.
+
+One case may pass a limit: the keys are a measure, numbers of measured people from a table or a data set, and holding them at the limit would draw something the measure contradicts. Running's ankle is drawn up by 23.5 degrees in the mean of 39 runners and the model's ankle goes 13; held at 13, the heel stood up to 46 millimetres off a floor on which the measured foot stands. Then the track says that it passes, in a field `beyond`, and the test holds it to what it says:
+
+```json
+{
+  "joint": "ankle",
+  "axis": "dorsiflexion",
+  "beyond": {
+    "direction": "forth",
+    "degrees": 10.5,
+    "says": "Ankle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27 per cent of each leg's stride. The 23.5 are measured on runners; the slider's 13 are a reference value for how far the joint goes. Why the runners' ankle goes further is not established here.",
+    "source": "fukuchi: the mean of 39 runners at 3.5 m/s; the ankle's most is 23.45 degrees at 21 per cent, as the data set counts it"
+  },
+  "keys": [
+    { "at": 20, "degrees": 23.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 20 per cent of the stride: 23.44 degrees, as the data set counts it" },
+    { "at": 21, "degrees": 23.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 21 per cent of the stride: 23.45 degrees, as the data set counts it" }
+  ]
+}
+```
+
+- `direction`: which limit the track passes. `forth` is the direction the axis is named after, the positive numbers; `back` is the other. A track passes one limit, not both.
+- `degrees`: by how many degrees it passes that limit at most: the furthest key less the limit. The test fails a track that goes further than the limit plus this number, one that says more than half a degree too much, and one that says it passes and does not.
+- `says`: one line for the user, which the panel shows under "Further than the sliders go". Begin with the joint's name. Say how far the joint goes in the movement, how far the model's slider goes, where in the stride, and why the two differ, as far as your source bears a reason. Where it bears none, say that the reason is not established. Do not offer a reason of your own as a fact.
+- `source`: on what the pass rests, as every source: a key of `sources`, a colon, and where the measure stands. Never `builder`.
+- Every key beyond the limit cites a text or a data set. A key that is "set by the builder" never passes a limit: the test fails it, and it fails every key beyond a limit in a track without `beyond`.
+- A count that you take off a measure is yours, although the measure is not. Running's hip is the second example: the keys are the measured hip less 14 degrees for the pelvis's lean. The source of each key names the data set first and says that the count is set by the builder; the line for the user says that a runner's hip does not stretch so far, and that it is the model's upright pelvis that sends the thigh further behind. Say such a thing as plainly: the user sees a joint go where a joint does not go.
+- A text that says "about 20 degrees" in words is no measure in this sense: hold the joint at the limit.
+
+In the handover, name every track that passes a limit, with its number. The owner allowed these two on 2026-12-09, for running; a third is yours to justify by the same conditions, and the owner will look at it.
 
 ### What the model lacks: three cases
 
@@ -207,6 +240,7 @@ await app.chooseAnimation(null);      // leave it: the body goes back to rest
 - `clearance`: how high the lowest point of each foot is above the floor, in metres: `{ right: 0, left: 0.031 }`. The foot that stands has 0.
 - `lift`: by how much the app lifted the whole body so that the lower foot stands on the floor, in metres; below zero it lowered it. In a float it is the height of the arc.
 - `onGround`: the sides whose foot is on the ground as your file says it: `["right"]`, and `[]` in a float. With no `ground` in the file it is always both.
+- `beyond`: the tracks that go further than the model's joint does, as the file says it: `"ankle dorsiflexion forth 10.5"`. Empty for a file that stays within the limits.
 - `phases`, `at`, `playing`, `speed`, `posesPerSecond`.
 
 The floor is the check that finds what a look does not. Read `clearance` at every per cent of the stride:
@@ -228,6 +262,7 @@ Say in it:
 - the texts, and that you read each passage yourself in this session; which passages you could not read (figures, pages behind a refusal);
 - how many keys and rows rest on a text and how many are set by the builder, and each of the latter by name. Count by the first word of the source; a key with the text's angle at a place you set counts as the text's, and you give the number of those too;
 - where the texts disagree and whom the file follows;
+- every track that passes a limit of the model's joint, with its number and what it rests on;
 - what you looked at in the app, at which window sizes, and what you did not try;
 - what the model does not show.
 

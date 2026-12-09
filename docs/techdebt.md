@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Two items, 2026-12-01
+Status: Three items, 2026-12-09
 
-Last substantive update: 2026-12-04, the longus colli taken out of TD-002: the model has its right side from Z-Anatomy
+Last substantive update: 2026-12-09, TD-003 added: the pelvis's lean in running is one number set by the builder
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -33,6 +33,18 @@ Reason for postponement: none changes what a user sees much, and movement comes 
 Revisit trigger: the next change to `tools/audit/` or `tools/data/` after 2026-12-04. That moment came once, on 2026-12-04, when the right longus colli was taken from Z-Anatomy; the owner session's word of that day: the other doubts stay as they are, they are no part of walking and running.
 Evidence: the owner session's message of 2026-12-01, quoted in the [archive](workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md); `tools/audit/same-as.json`; `docs/audit/same-place.md`.
 Dependencies and cautions: nobody with anatomical training has read the pairs.
+
+### TD-003: Running's hip is counted by one number that is not measured
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-09
+Problem and impact: the data set counts the hip as the thigh against the pelvis, a runner's pelvis leans forward, and the model's stands upright. `src/content/animations/running.json` takes 14 degrees off the hip's whole curve, a number set by the builder (`tools/running/keys.mjs`, `COUNT`). With it the drawn body's height differs from the height that the runners' force gives by up to 35 mm through stance, the body rises and falls 30 mm in a stride where the force says 80, and the heel is drawn 17 to 18 mm off the floor in the middle of stance. The thigh goes 3.5 degrees past the model's hip limit, which the file says. A user sees a runner whose body hardly rises and whose heel hangs; the app says so under "Not shown".
+Accepted remedy: none now. The way to replace the number by a measure: the marker files of the same data set at 3.5 m/s and its standing trials, 164 MB, same licence, and a tool that works the pelvis's lean at every per cent out of the markers, proved by finding the processed files' angles again. Then the count is a curve of these runners and not a number. The download is the human's to allow.
+Reason for postponement: the owner session, 2026-12-09: "One number now, not the marker files", with "the marker files into the debt register as the way to replace the number by a measure. No new download is asked of the human." What the marker files would gain is a reckoning of sub-agents and not a measure: at best the height's misfit came down to 20 to 24 mm.
+Revisit trigger: the pelvis becomes a joint of the model; a user or the owner finds the running body's height misleading; before version 1.0.
+Evidence: [evidence](workstreams/active/feat-running/evidence.md), "Slice 2, the hip's count"; `docs/workstreams/active/feat-running/trial/running-file-rows.txt`.
+Dependencies and cautions: why the height does not fit is not established: no shoe, a pelvis that neither leans more at the landing nor drops to the side, the body's centre against the pelvis, and the ankle's zero were not told apart. A measured lean may leave most of the misfit. The paths in this entry move when the workstream is archived.
 
 ## Resolved or Closed Debt
 
