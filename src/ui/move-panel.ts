@@ -89,6 +89,8 @@ export interface StrideView {
   seconds: number;
   /** While it plays: poses drawn a second on this machine; null when paused or not yet known. */
   rate: number | null;
+  /** Whether the movement has times in which no foot is on the ground. */
+  floats: boolean;
   /** The right leg first: the named part of the stride it is in, and the rows that work there. */
   legs: { side: string; phase: string; rows: StrideRow[] }[];
   /** For a movement that leaves the ground: which foot is on the ground now, in words; null for one that never does. */
@@ -384,7 +386,7 @@ export class MovePanel {
       h(
         'p',
         { class: 'move-note' },
-        `Which muscle works when, and the angles at the named moments of the stride: from the texts below, each row by the heading of its passage. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked "set by the builder" are this app's. One stride takes ${stride.seconds} seconds at the speed of life. The bending is a drawing, not a simulation.`,
+        `Which muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor${stride.floats ? ' and carries the body through the air while no foot is on the ground' : ''}, and everything marked "set by the builder" are this app's. One stride takes ${stride.seconds} seconds at the speed of life. The bending is a drawing, not a simulation.`,
       ),
       ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
     );

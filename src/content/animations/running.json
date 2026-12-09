@@ -1,7 +1,7 @@
 {
   "id": "running",
   "name": "Running",
-  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number, the toes' bend and the curve between the keys are this app's.",
+  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.",
   "sources": {
     "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435. Licence CC BY 4.0. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
     "novacheck": "Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section"
@@ -39,17 +39,17 @@
     },
     {
       "id": "swing-second-half",
-      "name": "Swing, second half: the knee straightens and the leg comes back under the body to land",
+      "name": "Swing, second half: the knee straightens, and from 83 per cent the thigh comes back for the landing",
       "from": 68,
       "to": 100,
-      "source": "builder: the second half of the time off the ground, by plain arithmetic; the knee's straightening and the hip's way back are the data set's curves"
+      "source": "builder: the second half of the time off the ground, by plain arithmetic; the knee's straightening and the hip's way back from its greatest bend at 83 per cent are the data set's curves; the foot lands in front of the hip"
     }
   ],
   "tracks": [
     {
       "joint": "hip",
       "axis": "flexion",
-      "beyond": {"direction":"back","degrees":3.5,"says":"Hip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 34 to 47 per cent of each leg's stride. A runner's hip does not stretch that far: measured against the runner's own pelvis it is 6.5 degrees at most. A runner's pelvis leans forward and this model's stands upright, so the thigh is drawn 14 degrees further back than the hip was measured, and the pelvis's lean shows as a stretch of the hip.","source":"fukuchi: the mean of 39 runners at 3.5 m/s; the hip's least is -6.53 degrees against the pelvis at 39 per cent, and the keys are that measure less the count of 14 degrees, which is set by the builder; the pass is allowed on the owner session's word of 2026-12-09"},
+      "beyond": {"direction":"back","degrees":3.5,"says":"Hip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 33.5 to 47.5 per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the 39 runners the hip is stretched by 6.5 degrees at most, counted against the runner's own pelvis. This app draws the thigh 14 degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.","source":"fukuchi: the mean of 39 runners at 3.5 m/s; the hip's least is -6.53 degrees against the pelvis at 39 per cent, and the keys are that measure less the count of 14 degrees, which is set by the builder and not measured; novacheck has, in words and without degrees, that the thigh against the pelvis and the thigh against the vertical differ by the pelvis (the captions of its Figures 5 and 6c) and that the pelvis leans further forward with speed; the pass is allowed on the owner session's word of 2026-12-09"},
       "keys": [
         { "at": 0, "degrees": 24, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 0 per cent of the stride: 38.04 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
         { "at": 5, "degrees": 21.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 5 per cent of the stride: 35.89 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
@@ -110,7 +110,7 @@
     {
       "joint": "ankle",
       "axis": "dorsiflexion",
-      "beyond": {"direction":"forth","degrees":10.5,"says":"Ankle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27 per cent of each leg's stride. The 23.5 are measured on runners; the slider's 13 are a reference value for how far the joint goes. Why the runners' ankle goes further is not established here.","source":"fukuchi: the mean of 39 runners at 3.5 m/s; the ankle's most is 23.45 degrees at 21 per cent, as the data set counts it; the pass is allowed on the owner session's word of 2026-12-09"},
+      "beyond": {"direction":"forth","degrees":10.5,"says":"Ankle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. From where the data set counts the ankle is sure only to within 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.","source":"fukuchi: the mean of 39 runners at 3.5 m/s; the ankle's most is 23.45 degrees at 21 per cent, as the data set counts it; its zero is unsure by 3 to 5 degrees, by the builder's comparison of the paper's table with the files; the pass is allowed on the owner session's word of 2026-12-09"},
       "keys": [
         { "at": 0, "degrees": 4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 0 per cent of the stride: 3.95 degrees, as the data set counts it" },
         { "at": 4, "degrees": 1.2, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 4 per cent of the stride: 1.22 degrees, as the data set counts it" },
@@ -177,18 +177,18 @@
       "name": "quadriceps, from before the landing to the middle of stance",
       "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
       "active": [{ "from": 87, "to": 18 }],
-      "does": "the four heads at the front of the thigh work from late in the swing until about the middle of the time on the ground, while the knee bends under the body's weight",
-      "note": "The paper measured at 3.2 metres a second and has the quadriceps begin at 87 per cent of its stride; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are written out as in this app's file of walking. This is the only row yet: it is written from the builder's notes of 2026-12-04, and the other muscles of the paper follow.",
-      "source": "novacheck: section 3, EMG (the quadriceps and rectus femoris from late swing to midstance, beginning at 87 per cent); section 4.1 (the knee bends to about 45 degrees while the weight is taken)"
+      "does": "the four heads at the front of the thigh work from late in the swing until about the middle of the time on the ground. In the first part of that time on the ground the knee bends as the weight is taken",
+      "note": "The paper has the quadriceps begin at 87 per cent of a stride of 0.6 seconds. This file's stride takes 0.7 seconds at 3.5 metres a second, with the foot leaving at 36 per cent where the paper's own runners leave at 39, and the 87 is taken as it stands. \"To midstance\" is put at the middle of this file's time on the ground by the builder. That the mark ends there does not say that the muscle rests after it: by the builder's reading of the paper on 2026-12-04, which is not yet checked again, the quadriceps and the calf go on pushing in the second half of the time on the ground. The paper also has rectus femoris work alone in the middle of the swing; that is not marked yet. The four parts are written out as in this app's file of walking. This is the only row yet: it is written from the builder's notes of 2026-12-04, and the other muscles of the paper follow.",
+      "source": "novacheck: section 3, EMG (the quadriceps and rectus femoris from late swing to midstance, the quadriceps beginning at 87 per cent of a cycle of 0.6 seconds; in midswing rectus femoris alone); section 4.1 (the knee bends to about 45 degrees while the weight is taken); its own measures of running are at 3.2 metres a second with toe-off at 39 per cent"
     }
   ],
   "notShown": [
     {
-      "says": "The thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured foot keeps one angle as a foot that stands flat does. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; and the force gives the height of the body's centre, not of the pelvis.",
+      "says": "The thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force, with the toes bent as this app bends them. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres, with the two curves laid over each other at their means; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured angles keep the foot at one tilt against the pelvis, as a foot that stands flat would be. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; from where the data set counts the ankle is sure only to within 3 to 5 degrees; and the force gives the height of the body's centre, not of the pelvis.",
       "source": "builder: measured in the app at every per cent of the stride, against the rise of the body that the data set's force gives"
     },
     {
-      "says": "Twice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first third of that time the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.",
+      "says": "Twice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first 5 of those 14 per cent the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.",
       "source": "builder: measured in the app, the lowest point of each foot at every per cent of the stride"
     },
     {
@@ -201,11 +201,11 @@
     },
     {
       "says": "The arms hang still. No text that was read gives their angles with their moments in the stride.",
-      "source": "builder: the data set has no marker above the pelvis, and the paper on the muscles gives the arms' role in words only"
+      "source": "builder: the data set has no marker above the pelvis, and novacheck, the paper on the muscles, gives the arms' role in words only"
     },
     {
-      "says": "The trunk is not leaned. The paper says that the trunk and the pelvis lean further forward with speed and gives no degrees.",
-      "source": "novacheck: section 4.1 (the lean in words, without degrees)"
+      "says": "The trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.",
+      "source": "novacheck: in what was read of it, sections 2 to 5 (the lean in words, without degrees; the section was not noted when it was read)"
     },
     {
       "says": "The body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.",
@@ -216,7 +216,7 @@
       "source": "fukuchi: the page of the data set and its table of the runners"
     },
     {
-      "says": "Only the quadriceps are marked yet. The paper names more muscles of a running stride; they are not written into this file yet.",
+      "says": "Only the quadriceps are marked yet. Novacheck's paper on running names more muscles of a running stride; they are not written into this file yet.",
       "source": "builder: the rows of the other muscles are the next part of the work"
     }
   ]

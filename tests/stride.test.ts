@@ -21,6 +21,10 @@ const key = (at: number, degrees: number): AnimationKey => ({ at, degrees, sourc
 function limitFaults(track: AnimationTrack, limits: { forth: number; back: number }, bentAtRest?: Record<string, number>): string[] {
   const faults: string[] = [];
   const beyond = track.beyond;
+  // A file is cast to its type and not checked by the compiler: a number in quotes would compare as a word and hold nothing.
+  if (beyond && !(typeof beyond.degrees === 'number' && Number.isFinite(beyond.degrees) && typeof beyond.says === 'string' && typeof beyond.source === 'string')) {
+    return ['has a pass whose degrees are no number, or whose line or source is no text'];
+  }
   const turned = (degrees: number) => fromRest(degrees, bentAtRest, track.axis);
   // The curve never goes beyond the two keys it runs between, so the keys and every whole per cent are all of it.
   const values = [...track.keys.map((k) => turned(k.degrees)), ...Array.from({ length: 100 }, (_, at) => turned(curveAt(track.keys, at)))];
@@ -31,11 +35,16 @@ function limitFaults(track: AnimationTrack, limits: { forth: number; back: numbe
       if (by > 1e-6) faults.push(`goes ${by.toFixed(1)} degrees beyond the joint's limit ${direction} and does not say so`);
     } else if (by <= 1e-6) faults.push(`says that it passes the joint's limit ${direction} and does not`);
     else if (by > beyond.degrees + 1e-6) faults.push(`passes the joint's limit ${direction} by ${by.toFixed(1)} degrees and says ${beyond.degrees}`);
-    else if (by < beyond.degrees - 0.5) faults.push(`says that it passes the joint's limit ${direction} by ${beyond.degrees} degrees and passes it by ${by.toFixed(1)}`);
+    else if (by < beyond.degrees - 0.05 - 1e-6) faults.push(`says that it passes the joint's limit ${direction} by ${beyond.degrees} degrees and passes it by ${by.toFixed(1)}`);
   }
   if (!beyond) return faults;
   if (!(beyond.degrees > 0)) faults.push('says that it passes a limit by nothing');
+  // The user's line: more than a few words, and the number of the pass in it as the field has it. Whether it gives
+  // the reason truly no test can tell: that is read by a person.
   if (beyond.says.length <= 80) faults.push('says too little for the user: the joint, how far, and why');
+  else if (!beyond.says.includes(String(beyond.degrees))) faults.push(`does not name its ${beyond.degrees} degrees in the line for the user`);
+  // "Set by the builder alone" is read from the first word of a source: a source that names a text or a data set and
+  // then a number of the builder's, as running's hip does, is let through here and judged by the owner.
   if (beyond.source.startsWith('builder: ')) faults.push('rests its pass on the builder alone');
   for (const k of track.keys) {
     const v = turned(k.degrees);
@@ -54,8 +63,9 @@ describe('a track against the limits of the joint', () => {
   it('has no fault within the limits, and none where it passes one and says so truly', () => {
     expect(limitFaults(track([key(0, 13), key(50, -55)]), limits)).toEqual([]);
     expect(limitFaults(track([measured(0, 4), measured(21, 23.5), measured(40, -20)], pass), limits)).toEqual([]);
-    // The number may be up to half a degree more than what the keys do, not less.
-    expect(limitFaults(track([measured(0, 4), measured(21, 23.1), measured(40, -20)], pass), limits)).toEqual([]);
+    // The number is the furthest pass of the keys, to a tenth of a degree.
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.46), measured(40, -20)], pass), limits)).toEqual([]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.1), measured(40, -20)], pass), limits)).toEqual(["says that it passes the joint's limit forth by 10.5 degrees and passes it by 10.1"]);
   });
 
   it('fails a key beyond a limit in a track that does not say so', () => {
@@ -80,6 +90,11 @@ describe('a track against the limits of the joint', () => {
 
   it('asks the pass for a number and for words that a user can read', () => {
     expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, says: 'It goes further.' }), limits)).toEqual(['says too little for the user: the joint, how far, and why']);
+    // The line names the number of the field, not another.
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, says: pass.says.replace('10.5', '2') }), limits)).toEqual(['does not name its 10.5 degrees in the line for the user']);
+    // A pass by nothing, and a number in quotes, which a file can hold though the type forbids it.
+    expect(limitFaults(track([measured(0, 4), measured(21, 13)], { ...pass, degrees: 0, says: pass.says.replace('10.5', '0') }), limits)).toEqual(["says that it passes the joint's limit forth and does not", 'says that it passes a limit by nothing']);
+    expect(limitFaults(track([measured(0, 4), measured(21, 43)], { ...pass, degrees: '10.5' as unknown as number }), limits)).toEqual(['has a pass whose degrees are no number, or whose line or source is no text']);
   });
 
   it('counts a joint that stands bent at rest as the Move mode does', () => {
@@ -488,8 +503,13 @@ describe('running, as the file has it', () => {
     expect(running.tracks.filter((t) => t.beyond).map((t) => t.joint)).toEqual(['hip', 'ankle']);
     const lines = beyondWords(tracks, running);
     expect(lines.length).toBe(2);
-    expect(lines[0]).toMatch(/^Hip: .*20\.5 degrees behind the upright body, 3\.5 more than .*\(17\).*pelvis leans forward/);
-    expect(lines[1]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\).*not established/);
+    expect(lines[0]).toMatch(/^Hip: .*20\.5 degrees behind the upright body, 3\.5 more than .*\(17\), from 33\.5 to 47\.5 per cent.*in the mean of the 39 runners.*set by the builder and not measured.*pelvis leans forward/);
+    expect(lines[1]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\), from 12 to 27\.5 per cent.*within 3 to 5 degrees.*not established/);
+    // The stretches that the lines name are all of it, at every step of the stride's slider.
+    for (let at = 0; at < 100; at += 0.5) {
+      expect(curveAt(track('hip').keys, at) < -17, `hip at ${at}`).toBe(at >= 33.5 && at <= 47.5);
+      expect(curveAt(track('ankle').keys, at) > 13, `ankle at ${at}`).toBe(at >= 12 && at <= 27.5);
+    }
     // Walking passes no limit and says nothing of the kind.
     const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
     expect(walking.tracks.some((t) => t.beyond)).toBe(false);

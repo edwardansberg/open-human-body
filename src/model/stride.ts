@@ -102,10 +102,15 @@ export function sortTracks(animation: Animation, has: (jointId: string, axis: st
   return { whole, sided, notShown };
 }
 
-/** The lines of the tracks that are played and go further than the model's joint does, in the order of the file: what the panel says of them. */
-export function beyondWords(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, animation: Animation): string[] {
+/** The tracks that are played and go further than the model's joint does, in the order of the file. */
+export function beyondTracks(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, animation: Animation): AnimationTrack[] {
   const played = new Set([...tracks.whole, ...tracks.sided]);
-  return animation.tracks.flatMap((track) => (track.beyond && played.has(track) ? [track.beyond.says] : []));
+  return animation.tracks.filter((track) => track.beyond !== undefined && played.has(track));
+}
+
+/** The lines of those tracks: what the panel says of them. */
+export function beyondWords(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, animation: Animation): string[] {
+  return beyondTracks(tracks, animation).map((track) => track.beyond!.says);
 }
 
 /** Every joint's turn at a place in the stride, for both sides of the body. */

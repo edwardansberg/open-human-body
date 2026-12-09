@@ -1,78 +1,52 @@
-Walking was released as version 0.6.0 on 2026-12-08; the receipt is `live-2026-12-08`. Running is blocked before its first file: the number that the plan asks for, the hip's count, comes out as 14 if two rules that you approved are changed, as 18 if one of them stays, and cannot be found if both stay. In every run the body's height stays 26 mm or more off what the runners' force says, and I cannot say why. I need three decisions from you, and your word on the pull request with the release's documents.
+Slice 2 of running is built and waits for your look: one stride at 3.5 metres a second plays on the model from the side, with a body that leaves the ground twice, one row of muscles and its texts. Measured at every half per cent of the stride, no foot goes under the floor and the standing foot stays on it; the body's height does not fit the runners' force, as the trial said, and the file says so under "Not shown". Four small decisions of mine need your word, below; slice 3 does not wait for them.
 
-## The release of 0.6.0
+## The look
 
-- The receipt: the tag `live-2026-12-08`, on commit `f4e129d`, the merge of pull request 12 into the main version.
-- What the public site served when I checked it on 2026-12-08: revision `77ae86f74999`, which is `f4e129d`; "About" said 0.6.0.
-- Checked by me on the public site after the release, by the runbook: the page answers; the revision equals the main version's; the licence files; 89 joints; five layers; femur; caecum; the places nose, ear and face; the elbow at 90 with its two muscles; the fingers at 60; walking at 25 per cent with the right foot on the floor; at 380 by 719 the sliders under the view, a drag of a slider with the view unchanged, "Show", then Walking, Play, Pause and Leave with the view unchanged; no error in the console, no sideways overflow.
-- Not checked after the release: "From the side" and "From the front", a drag of the stride's slider, the three speeds, a drag in the view.
-- What did not come out as planned: the release waited four days, from your acceptance on 2026-12-04 to the human's own message on 2026-12-08, because my session refused the merge until then, and the release hung on the merge. And the host cancelled its macOS job on the main version twice in its queue; I started it again each time, as the runbook says, and released only after all three jobs had passed.
-- The documents of the release are on pull request 14, a draft when I read it on 2026-12-09, with its three jobs passed: https://github.com/edwardansberg/open-human-body/pull/14. Merging it needs your word.
+On the branch `dev/feat-running`, with `npm run dev`, in a window 380 by 719. The view in these links is the one that "From the side" gave me there.
 
-## Running: what the measure found
+- The landing: http://localhost:5173/#layers=skeleton,muscles&view=-3.1457,0.6583,0.1008,-0.0006,0.6583,0.1008&move=rest&stride=running:0
+- In the float: http://localhost:5173/#layers=skeleton,muscles&view=-3.1457,0.6583,0.1008,-0.0006,0.6583,0.1008&move=rest&stride=running:43
+- Toe-off, the per cent at which the foot leaves: http://localhost:5173/#layers=skeleton,muscles&view=-3.1457,0.6583,0.1008,-0.0006,0.6583,0.1008&move=rest&stride=running:36
+- The hip furthest past its limit is at 40 per cent, the ankle at 21: change the last number of a link.
 
-The hip's count is the number of degrees that I take off the data set's hip angle. The data set counts the thigh against the pelvis; a runner's pelvis leans forward, and the model's stands upright. The plan's criterion R5: the count is found by the floor, its fit is said in millimetres, and if no single number fits within 2 centimetres you are asked before anything else is built.
+## What you asked me to name
 
-I drew the stride on the model in the preview at every per cent, in 107 runs with different settings, and read where the bones of the feet lie. Sceptic sub-agents, other agents that I set to refute my report, attacked its first two forms. This is the third; it was not attacked again.
+- The count is 14, and this is its fit, measured on the file: the body lands 16.5 mm lower than it left in the first float and 15.9 in the second, where the force says 14.3. The height does not fit otherwise: over a stride the body rises and falls 29.6 mm where the force says 79.7; laid over the force's curve it is up to 35.3 mm off, at the landing; the heel is drawn 17 to 18 mm off the floor from 12 to 18 per cent.
+- The per cents after each leaving. No foot is at the floor's height in a float any more, except at the leaving itself. But the foot that has just left stays 0.9 to 3.3 mm above the floor for 5 per cent of the stride, from 36.5 to 41.5 and from 86.5 to 91.5, while the line says "No foot on the ground". It is 4.6 mm up at 42 and 10.9 at 43. The link at 36 and a step to 40 show it.
+- What the sliders of hip and ankle show at a pose past the limit: nothing, because no joint's slider is offered while a movement is chosen. After "Leave" every joint is at rest and its sliders stand at rest. What a person sees instead is a list in the panel, "Further than the sliders go", with one line for each of the two joints.
+- The two lines. The hip's says that the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than the slider's 17, from 33.5 to 47.5 per cent; that the runners' hips were measured at 6.5 degrees at most in the mean; that the 14 degrees are this app's number and not measured; and that most of what shows as a stretch of the hip stands for the pelvis's lean. The ankle's says 23.5 degrees against the slider's 13, from 12 to 27.5 per cent, that the data set's zero for the ankle is sure only to within 3 to 5 degrees, and that the reason for the rest is not established.
+- The possible reasons for the height are in the file as possible and not established: no shoe, a pelvis that neither leans more at the landing nor drops, the ankle's zero, and that the force gives the body's centre and not the pelvis.
+- The marker files are in the debt register as TD-003.
 
-- R5's own measure does not choose. It asks that the standing foot is at the floor through stance, the part of the stride in which a foot is on the ground. The app lifts the body until the lower foot stands, so every count from 6 to 18 meets it with 0 mm, and 5 to 20 within 2 centimetres.
-- One reading picks a count: the float, the part of the stride with no foot on the ground. By the force that the runners put on the ground, the body is 14 mm lower when it lands than when it left. I looked for the count at which the model's body does the same. It depends on two rules:
-  - the hip as measured and the toes bent: 14;
-  - the hip held at its limit, the toes bent: 18;
-  - the hip as measured, the toes stiff: 18;
-  - both as you approved them, the hip held and the toes stiff: no count. The body falls 37 to 52 mm at every count that I ran, 18 to 24.
-- The sole speaks for 14 among these. In the middle of stance the data show a foot that stands flat. On the model the sole lies flat at 6 to 7, and the heel rises 2.4 mm for each degree more. At 14 the heel is 17 to 19 mm up where the data's foot stands; at the two 18s it is 27 to 36 mm up.
-- The body's height fits at no count. By the force the body is 60 mm higher at the landing than in the middle of stance; on the model at 14 it is 6 mm higher. Over the whole stride the model's body rises and falls 31 mm at 14; the force says 80. Laid over each other through stance, the two differ by 35 mm at 14 and by 30 and 35 mm at the two 18s.
-- The float's reading comes from that same curve of the body's height, so it is weak. 14 is the count at which the misfit at the landing and the misfit at the leaving are equal. One degree moves the reading by 10 mm, and I cannot give its error.
-- Against 14: for 4 of a float's 13 per cents after each leaving a foot stays at the floor's height, while the words will say "No foot on the ground". At 15 that is one per cent and at 16 none; but at 15 the body lands only 6 mm lower than it left, and at 16 it lands 4 mm higher.
-- The ankle. With its whole curve 4 degrees higher, which is inside the doubt that my notes hold about its zero, 14 fits a little better: the heel 8 to 10 mm up, the height 29 mm off. I leave the ankle and the knee as the data set counts them, because the number would be mine, put on a measured curve, for a gain of 6 to 9 mm. Say so if you see it otherwise.
-- Two sub-agents had estimated the count without seeing my measure: 12, between 7 and 19, from the model's bones; 17, between 13 and 21, from published measures of runners. 14 and 18 lie in both ranges.
+## Four decisions of mine that need your word
 
-Why the height does not fit is not established. The model has no shoe, its pelvis neither leans more at the landing nor drops to the side, and I read the pelvis where the force gives the body's centre. I told none of these apart.
+They are separate; each needs its own answer.
 
-All of it, with the numbers: [evidence](/docs/workstreams/active/feat-running/evidence.md), "Slice 2, the hip's count"; the kept rows, 81 of the 107 runs: [results](/docs/workstreams/active/feat-running/trial/floor-results.txt).
+1. The hip's keys name the data set first. Each says "the mean of 39 runners ... less the count of 14 degrees that is set by the builder". The test reads only the first word of a source to tell a builder's key from a measured one, so it lets these keys pass the limit; it cannot tell a count on a measure from a measure. If the keys began with "builder", as walking's hip keys do, the test would fail the pass that you allowed. I recommend leaving them so: the line, the source and the guide all say that the count is mine.
+2. A further pass of a limit needs your yes before it is built. My first text of the guide let a later agent justify a third pass itself and have you look afterwards. A sceptic showed that you had said yes to two joints and no more. The guide now says: ask the owner first, and it calls the hip no pattern to copy. I recommend this stricter form; say so if goal 8's agent should have more room.
+3. One sentence of the panel changed for walking too. The fixed sentence under "Not shown" spoke of "the texts below, each row by the heading of its passage", which is untrue of running's data set. It now speaks of "the sources below" for every movement. Walking's file, marks and measure are untouched, but its panel shows other words than the released ones. I recommend keeping the one sentence for all; the other way is the old sentence for walking and a second one for running.
+4. In a window 1280 by 800 the legend covers the rear foot at the leaving. Walking as released has the same at its own toe-off; at 380 by 719 the feet stand above the legend. I recommend that I change in slice 3 how "From the side" frames the body in a wide window, for both movements. It changes what walking's button shows there.
 
-## Three decisions, each needs its own answer
+## What was built, and two faults of mine
 
-### 1. One number now, or the marker files first: two alternatives
+- The file `src/content/animations/running.json`. Its five tracks are written by a tool from the mean curves of the 39 runners, 24, 24 and 23 keys for hip, knee and ankle, and the app's curve through them lies within half a degree of the means. The toes are bent by this app, 48.4 degrees at the most, inside their limit of 50.
+- The rule for a track past a limit, in the test, in the panel and in the guide, with the ankle's track as the guide's example.
+- One row of muscles, the quadriceps, from my notes of 2026-12-04; I did not read the paper again. Its note says that the mark's end is not the muscle's rest. The other rows come in slice 3 with the paper read again.
+- A fault of slice 1 that the first link showed: a stride opened by a link stood 24 mm too high, because the float was measured before the feet had loaded. It is repaired; no test covers it. The repair also poses walking again when it is opened by a link.
+- A fault of this slice: the checkpoint `837fc52` had lost the row of muscles, and my message then said that the file had it. The tool had written over it. The tool now refuses a write that would change more than its tracks.
 
-1. One number now, set by the builder and marked so, as the plan's way 1 says, with the misfit said in the file and under "Not shown". The marker files go into the debt register as the way to replace the number by a measure. Slice 2 and your look follow at once.
-2. Way 2 of the plan first: the marker files at 3.5 m/s and the standing trials of the same data set, 164 MB, same licence; perhaps also its model file and its force files, which I would name with their sizes before the human is asked. They give the pelvis's lean at every per cent, of these runners. By the letter of your approval way 2 is not called for, since R5's measure cannot fail between 6 and 20; so this would be a new word of yours, and the download is the human's to allow, in your session. It costs a tool that works the body's segments out of markers, proved by finding the processed files' angles again, and at least one more slice. What it may gain: two sceptics tried a lean that changes within the stride in reckonings of their own, and at best the height's misfit came down to 20 to 24 mm. Nothing of that is measured on the model.
+## What the checks establish
 
-I recommend the first. Your look does not wait, the number can be replaced later without building the rest again, and the second's gain is a reckoning and not a measure.
-
-### 2. May a key pass a joint's limit: yes or no, for each of two joints
-
-A key is one angle at one moment of the stride in the movement's file. The guide's rule, which you approved with walking: a key beyond a joint's limit fails the test, and a file whose source goes further writes the limit and says so.
-
-- The ankle. The model's limit is 13 degrees drawn up, the CDC's reference value. The runners' ankle, measured, goes to 23.5 and is above 13 for a sixth of the stride. Held at 13 at count 14, the heel stands 18 to 46 mm up from 12 to 21 per cent of the stride, against 17 to 23 as measured, and the height is 40 mm off, against 35.
-- The hip. The model's limit is 17 degrees behind the upright. The runners' hip never passes it against their own pelvis; it is the model's upright pelvis that sends the thigh 20.5 degrees behind at count 14. So this key is the measure less my count, not a bare measure. Held at 17, the count becomes 18, the heel stands 27 to 29 mm up in the middle of stance, and the thigh's measured curve is cut by up to 7.5 degrees for nearly a quarter of the stride. Walking has the same case and holds its hip at 17 where its text less its count gives 20; it stays so unless you say otherwise.
-
-1. Yes: a track, one joint's keys, may pass a limit where its keys rest on a measure and say that they pass it. The guide changes by a sentence, the test by a rule for such keys. The app then shows in running an ankle, or a hip, that goes further than its own slider does, and says why.
-2. No: the joint is held at its limit, as the rule stands, with what is named above.
-
-I recommend yes for the ankle: its key is a measure of runners, and the hold lifts the heel off a floor on which the data's foot stands. I recommend yes for the hip because of what the hold costs here. It is the weaker case of the two, and it leaves walking and running under different rules.
-
-### 3. The toes: bent by the floor, or stiff
-
-The plan says that the toes are not moved, because the data set has no angle for them.
-
-1. Bent: I bend them up by as much as the foot is tilted on its ball, so that they lie on the floor. That is 49 degrees at the leaving at count 14, one degree inside the model's limit of 50. Each such key is marked "set by the builder" with that reason; no text and no measure stands behind the 49. Walking's file bends its toes by 20 degrees, from its text.
-2. Stiff, as the plan has it: the foot stands on the tips of its toes at the leaving, and at count 14 the body is 37 mm higher there. The float then gives 18 with the hip as measured, where the heel stands 35 to 36 mm up in the middle of stance and the thigh goes 24.5 degrees behind the upright; with the hip held it gives no count.
-
-I recommend the bend: a foot on the tips of stiff toes lifts the body at the leaving, and it pushes the count to where the heel stands 35 mm off the floor in the middle of stance.
-
-After your answers I build with the count that the list above gives for them, and say its fit. If the hip is held and the toes stay stiff, the float gives no count, and I come back to you first.
-
-## Not done, not verified
-
-- No file of running exists; nothing was drawn or clicked as running; there are no links of a paused stride yet. The fit is that of the mean curve at every per cent, not of a file with keys.
-- The first form of this report said that no single number fits; the second said that the count is 14. Sceptics turned both, each time with my own rows. This third form has not been attacked.
-- An earlier leaving of the foot than 36 per cent was not tried. The data set gives the leaving only as "by 36.5 per cent".
-- The sub-agents' reading of the web is theirs. I read one of their studies myself; the others are named as reported. A sub-agent's trial with a shoe's sole, in a reckoning of its own, took about a third of the height's misfit away; I did not repeat it.
-- No fit runner by runner, which the 39 files would allow. 26 rows of the first round were not kept.
-- The test of the files asks every movement for at least one row of muscles. So slice 2's file will carry its first rows from Novacheck, earlier than the plan's order; the look after slice 2 stays as agreed.
+- Passed: `npm run check` with 301 tests and `npm run smoke`, on 2026-12-09, on the tree that is saved with this briefing.
+- Passed: the floor at every half per cent, 200 poses, all kept in the repository.
+- Failed, and said in the file: the body's height against the force, with the numbers above. The cause is not established.
+- Four sceptic sub-agents attacked the slice and four checked them: 37 of 41 findings held. Two were serious, both wording: the hip's line said of "a runner" what holds of a mean, and point 2 above. I changed and tested each myself, or name it here as left.
+- Tried by real clicks at 380 by 719: "Move", "Running", "From the side", "Play", "Pause", a drag of the stride's slider into a float, "Leave"; the view never moved by itself. At 1280 by 800: a link and one click, "From the side".
+- Not tried: "From the front", the three speeds, a play watched for smoothness, the keyboard on the slider, a phone, the final texts in the wide window.
 - On 2026-12-09 `git ls-files .cache` and `git status --short .cache` printed nothing: nothing under `.cache/` was tracked or staged.
-- `npm run check` passed on 2026-12-09 with 272 tests, on the tree that is saved with this report; no code has changed since slice 0.
 
-Source: [work record](/docs/progress-agent.md), build-6.
+## Next
+
+Slice 3: the other muscles with the paper read again, the parts of the stride, the credit and `DATA-LICENSE.md`, the README and the help text, and the floor measure once on walking with its hip not held, whose numbers go to you. Nothing in walking's file changes before your word.
+
+Source: [work record](/docs/progress-agent.md), build-7.

@@ -105,9 +105,14 @@ export function placesOf(values, fit = FIT) {
   return sorted();
 }
 
-/** The toes' bend at every whole per cent, in the file's count: below zero is bent up. `tilt` is the foot's own angle against the floor, toes up positive. */
+/**
+ * The toes' bend at every whole per cent, in the file's count: below zero is bent up. `tilt` is the foot's own angle
+ * against the floor, toes up positive. Nothing is cut off here: `tracksOf` stops where the toes would have to bend
+ * further than the model's toes go. After the leaving only the two ends count, the leaving and the per cent at which
+ * the toes are straight again: the app draws its own curve between those two keys, not this straight line.
+ */
 export function toesBend(tilt) {
-  const up = (at) => Math.min(LIMITS.toesUp, Math.max(0, -tilt[at]));
+  const up = (at) => Math.max(0, -tilt[at]);
   return tilt.map((_, at) => {
     if (at <= LEAVES) return -up(at);
     if (at < LEAVES + TOES_BACK) return (-up(LEAVES) * (LEAVES + TOES_BACK - at)) / TOES_BACK;
@@ -115,14 +120,19 @@ export function toesBend(tilt) {
   });
 }
 
-/** The stretches of whole per cents, as "34 to 47", in which a test holds. A stretch may run over the end of the stride. */
-function stretches(test) {
+/**
+ * The stretches of the stride, as "33.5 to 47.5", in which a test holds: by half per cents, the steps of the stride's
+ * slider, so that a person finds the track beyond its limit at no place that the line does not name. A stretch may
+ * run over the end of the stride.
+ */
+export function stretches(test) {
   const found = [];
-  for (let at = 0; at < 100; at++) {
-    if (!test(at) || test(wrap(at - 1))) continue;
-    let end = at;
-    while (test(wrap(end + 1)) && end - at < 100) end++;
-    found.push(`${at} to ${wrap(end)}`);
+  const half = (n) => ((n % 200) + 200) % 200;
+  for (let n = 0; n < 200; n++) {
+    if (!test(n / 2) || test(half(n - 1) / 2)) continue;
+    let end = n;
+    while (test(half(end + 1) / 2) && end - n < 200) end++;
+    found.push(`${n / 2} to ${half(end) / 2}`);
   }
   return found.join(' and ');
 }
@@ -143,6 +153,8 @@ export function tracksOf(measures) {
   // The foot's tilt as the app will draw it: from the curves through the keys, not from the means.
   const tilt = Array.from({ length: 100 }, (_, at) => curveAt(hipKeys, at) - curveAt(kneeKeys, at) + curveAt(ankleKeys, at));
   const bend = toesBend(tilt);
+  const bentMost = Math.max(...bend.map((v) => -v));
+  if (bentMost > LIMITS.toesUp) throw new Error(`the toes would be bent up by ${bentMost.toFixed(1)} degrees to lie on the floor, beyond the model's ${LIMITS.toesUp}: the foot leaves at ${LEAVES} per cent, and a later leaving tilts the foot further`);
   // Keys of the toes: the last straight per cent before the heel rises, then every per cent in which the curve would
   // differ from the bend by more than FIT, the leaving, and the per cent at which they are straight again.
   const rises = bend.findIndex((v) => v < 0);
@@ -167,12 +179,8 @@ export function tracksOf(measures) {
     else source = `builder: the data set has no angle of the toes; straight again ${TOES_BACK} per cent of the stride after the foot has left, a time that is set by the builder`;
     return { at, degrees, source };
   });
-  const toesMost = Math.max(...toeKeys.map((k) => -k.degrees));
-  if (toesMost > LIMITS.toesUp) throw new Error(`the toes would be bent up by ${toesMost} degrees, beyond the model's ${LIMITS.toesUp}`);
 
   // Where the tracks pass the model's limits, from the curve as it is drawn.
-  const hipDrawn = Array.from({ length: 100 }, (_, at) => curveAt(hipKeys, at));
-  const ankleDrawn = Array.from({ length: 100 }, (_, at) => curveAt(ankleKeys, at));
   const hipLeast = Math.min(...hipKeys.map((k) => k.degrees));
   const hipLeastAt = hipKeys.find((k) => k.degrees === hipLeast).at;
   const ankleMost = Math.max(...ankleKeys.map((k) => k.degrees));
@@ -189,8 +197,8 @@ export function tracksOf(measures) {
       beyond: {
         direction: 'back',
         degrees: hipBy,
-        says: `Hip: the thigh goes up to ${(-hipLeast).toFixed(1)} degrees behind the upright body, ${hipBy.toFixed(1)} more than this model's hip goes by its slider (${LIMITS.hipBack}), from ${stretches((at) => hipDrawn[at] < -LIMITS.hipBack)} per cent of each leg's stride. A runner's hip does not stretch that far: measured against the runner's own pelvis it is ${(-measuredLeast).toFixed(1)} degrees at most. A runner's pelvis leans forward and this model's stands upright, so the thigh is drawn ${COUNT} degrees further back than the hip was measured, and the pelvis's lean shows as a stretch of the hip.`,
-        source: `fukuchi: ${who}; the hip's least is ${measuredLeast.toFixed(2)} degrees against the pelvis at ${hipLeastAt} per cent, and the keys are that measure less the count of ${COUNT} degrees, which is set by the builder; the pass is allowed on the owner session's word of 2026-12-09`,
+        says: `Hip: the thigh goes up to ${(-hipLeast).toFixed(1)} degrees behind the upright body, ${hipBy.toFixed(1)} more than this model's hip goes by its slider (${LIMITS.hipBack}), from ${stretches((at) => curveAt(hipKeys, at) < -LIMITS.hipBack)} per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the ${runners} runners the hip is stretched by ${(-measuredLeast).toFixed(1)} degrees at most, counted against the runner's own pelvis. This app draws the thigh ${COUNT} degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.`,
+        source: `fukuchi: ${who}; the hip's least is ${measuredLeast.toFixed(2)} degrees against the pelvis at ${hipLeastAt} per cent, and the keys are that measure less the count of ${COUNT} degrees, which is set by the builder and not measured; novacheck has, in words and without degrees, that the thigh against the pelvis and the thigh against the vertical differ by the pelvis (the captions of its Figures 5 and 6c) and that the pelvis leans further forward with speed; the pass is allowed on the owner session's word of 2026-12-09`,
       },
       keys: hipKeys,
     },
@@ -201,8 +209,8 @@ export function tracksOf(measures) {
       beyond: {
         direction: 'forth',
         degrees: ankleBy,
-        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => ankleDrawn[at] > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are measured on runners; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. Why the runners' ankle goes further is not established here.`,
-        source: `fukuchi: ${who}; the ankle's most is ${Math.max(...ankle).toFixed(2)} degrees at ${ankleMostAt} per cent, as the data set counts it; the pass is allowed on the owner session's word of 2026-12-09`,
+        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => curveAt(ankleKeys, at) > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are the mean of ${runners} measured runners; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. From where the data set counts the ankle is sure only to within 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.`,
+        source: `fukuchi: ${who}; the ankle's most is ${Math.max(...ankle).toFixed(2)} degrees at ${ankleMostAt} per cent, as the data set counts it; its zero is unsure by 3 to 5 degrees, by the builder's comparison of the paper's table with the files; the pass is allowed on the owner session's word of 2026-12-09`,
       },
       keys: ankleKeys,
     },
@@ -237,12 +245,19 @@ if (isMain) {
   if (process.argv.includes('--write')) {
     const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
     if (!marks.test(there)) throw new Error(`${FILE} has no list "tracks" to write into`);
-    writeFileSync(FILE, there.replace(marks, () => text));
+    const next = there.replace(marks, () => text);
+    // Nothing but the tracks may change: the first form of this tool once took the list of muscles with them.
+    const before = JSON.parse(there);
+    const after = JSON.parse(next);
+    const rest = (file) => JSON.stringify({ ...file, tracks: null });
+    if (rest(before) !== rest(after)) throw new Error(`the write would change more of ${FILE} than its tracks; nothing was written`);
+    if (JSON.stringify(after.tracks) !== JSON.stringify(tracks)) throw new Error(`the write would not leave this tool's tracks in ${FILE}; nothing was written`);
+    writeFileSync(FILE, next);
     console.log(`wrote the tracks into ${FILE}`);
   }
   if (process.argv.includes('--check')) {
     const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
-    if (marks.exec(there)?.[0] !== text) { console.error(`the tracks in ${FILE} are not what this tool gives; run with --write and look at the difference`); process.exit(1); }
+    if (marks.exec(there)?.[0] !== text || JSON.stringify(JSON.parse(there).tracks) !== JSON.stringify(tracks)) { console.error(`the tracks in ${FILE} are not what this tool gives; run with --write and look at the difference`); process.exit(1); }
     console.log('the tracks in running.json are what this tool gives');
   }
 }

@@ -1,7 +1,9 @@
-// The predefined movements of the Move mode: walking, and later others. An
-// animation is one JSON file in ./animations, written by hand from named
-// sources: the angles of the joints through one stride, the named parts of
-// the stride, and which muscles work in which part. The app plays it, lets a
+// The predefined movements of the Move mode: walking and running. An
+// animation is one JSON file in ./animations, written from named sources:
+// the angles of the joints through one stride, the named parts of the
+// stride, and which muscles work in which part. Walking's is written by
+// hand; running's tracks are written by tools/running/keys.mjs from measured
+// curves, the rest of its file by hand. The app plays it, lets a
 // person step through it, and marks the muscles. docs/dev/add-an-animation.md
 // says how to add one.
 import running from './animations/running.json';

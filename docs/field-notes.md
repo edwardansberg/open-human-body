@@ -856,3 +856,14 @@ The builder's first report said that no single number fits, and put three decisi
 So the first form claimed too little and the second too much, and both times the builder's own rows already held the correction. `collaboration.md` has sub-agents review "a candidate", which reads as code. Here the review paid most on a report, twice, at the moment before a decision was asked of the owner. The five sceptics used about 900,000 tokens.
 
 Two other sub-agents had estimated the number earlier, without seeing the builder's measure, one from the repository and one from published studies. Their ranges were 7 to 19 and 13 to 21; 14 and 18 lie in both. `AGENTS.md` and `collaboration.md` ask that another agent's report is not taken for one's own check. It was useful here for the opposite reason, as a second opinion that the builder could not have biased.
+
+### 98. A tool that wrote more than its part, a fault that only a link showed, and sceptics on a finished slice
+
+2026-12-09, goal 9, slice 2. Three things, each small, each found late.
+
+The tool that writes running's keys replaces one list in a JSON file. Its first pattern for that list ran on to the end of the next list, and the write took the row of muscles with it. The result was valid JSON, the tool reported success, and the builder's message at the checkpoint said that the file had its row. The type check found it at the next step. The tool now parses the file before and after and writes nothing if more than its own list would change. A tool that edits a part of a hand-written file should prove that it left the rest alone; "it parsed" proves nothing of the kind.
+
+The float of slice 1 was measured, tested and looked at, always by choosing the movement after the page had loaded. The first link of a paused stride, made for the handover, opened the movement before the model's parts had arrived, and the body stood 24 mm too high. No test covers the order of arrival, and the builder's own way of trying never produced it. The handover's links were the first use that a person would make.
+
+Before the handover four sceptic sub-agents attacked the finished slice, one part each, and four more checked their findings: 41 findings, 37 held, about 1.2 million tokens. None was a fault of the drawing. The two that mattered were sentences: a line in the app that said of "a runner" what holds of a mean, and a sentence in the guide that turned the owner's yes to two joints into leave for a third. The builder had written both hours after quoting the owner's words into the record. `checkpoint.md` asks that the strength of a permission is kept exact in a briefing; the same slip happened one step earlier, in a guide written for the next agent, where no playbook asks for that check.
+

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import running from '../src/content/animations/running.json';
 import type { AnimationKey } from '../src/content/animations';
 import { curveAt } from '../src/model/stride';
-import { COUNT, curveAt as toolCurveAt, FIT, LEAVES, LIMITS, placesOf, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
+import { COUNT, curveAt as toolCurveAt, FIT, LEAVES, LIMITS, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
 import measures from '../tools/running/measures.json';
 
 const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
@@ -35,15 +35,30 @@ describe('the tool that writes the keys of running', () => {
     expect(worst(wave, [0, 25, 50, 75]).most).toBeGreaterThan(FIT);
   });
 
-  it('bends the toes by the foot\'s tilt while the foot is on the ground, never beyond their limit, and brings them back after', () => {
-    const tilt = Array.from({ length: 100 }, (_, at) => (at < 10 ? 5 : at <= LEAVES ? -(at - 10) * 3 : -80));
+  it('bends the toes by the foot\'s tilt while the foot is on the ground and brings them back after; the tool stops where they would pass their limit', () => {
+    const tilt = Array.from({ length: 100 }, (_, at) => (at < 10 ? 5 : at <= LEAVES ? -(at - 10) * 1.5 : -80));
     const bend = toesBend(tilt);
     expect(bend[5]).toBeCloseTo(0, 12);
-    expect(bend[20]).toBe(-30);
-    expect(bend[LEAVES]).toBe(-LIMITS.toesUp);
-    expect(bend[LEAVES + TOES_BACK / 2]).toBeCloseTo(-LIMITS.toesUp / 2, 9);
+    expect(bend[20]).toBe(-15);
+    expect(bend[LEAVES]).toBe(-(LEAVES - 10) * 1.5);
+    expect(bend[LEAVES + TOES_BACK / 2]).toBeCloseTo((-(LEAVES - 10) * 1.5) / 2, 9);
     expect(bend[LEAVES + TOES_BACK]).toBe(0);
     expect(bend[80]).toBe(0);
+    // Nothing is cut off: a knee that is bent 40 degrees more as the foot leaves tilts the foot beyond what the toes can follow.
+    const more = { ...measures, knee: { ...measures.knee, mean: measures.knee.mean.map((v: number, at: number) => (at >= 26 && at <= LEAVES ? v + 40 : v)) } };
+    expect(() => tracksOf(more)).toThrow(/the toes would be bent up by .* beyond the model's 50/);
+  });
+
+  it('takes the foot from the ground where the file says that it leaves', () => {
+    expect(LEAVES).toBe(running.ground!.to);
+    expect(running.ground!.from).toBe(0);
+  });
+
+  it('names a stretch by half per cents, the steps of the stride\'s slider', () => {
+    expect(stretches((at: number) => at >= 33.5 && at <= 47.5)).toBe('33.5 to 47.5');
+    expect(stretches((at: number) => at >= 95 || at <= 3)).toBe('95 to 3');
+    expect(stretches((at: number) => at === 10 || (at >= 20 && at < 21))).toBe('10 to 10 and 20 to 20.5');
+    expect(stretches(() => false)).toBe('');
   });
 });
 
