@@ -1,0 +1,248 @@
+// Writes the tracks of running, src/content/animations/running.json, out of the mean curves in
+// tools/running/measures.json: the keys of hip, knee and ankle, and the toes' bend.
+//
+//   node tools/running/keys.mjs            prints the keys' places and how well the curve through them fits
+//   node tools/running/keys.mjs --write    also writes the tracks into running.json; the rest of that file is by hand
+//   node tools/running/keys.mjs --check    fails if the tracks in running.json are not what this tool gives
+//
+// What is a measure and what is not:
+// - Knee and ankle: the data set's mean at the key's per cent, as the data set counts it, rounded to a tenth.
+// - Hip: the data set's mean less COUNT. The data set counts the thigh against the pelvis, a runner's pelvis
+//   leans forward, and this model's pelvis stands upright. COUNT is one number for the whole stride, set by the
+//   builder; docs/workstreams/.../feat-running/evidence.md says how it was found and how badly it fits.
+// - Toes: no measure. They are bent up by as much as the foot is tilted on its ball while it is on the ground,
+//   so that they lie on the floor, and brought back after the foot has left. Set by the builder.
+// - A key stands at every fifth per cent and at every turning point of the curve; further keys are added where
+//   the app's curve through the keys would differ from the mean by more than FIT degrees.
+
+import { readFileSync, writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const MEASURES = join(ROOT, 'tools', 'running', 'measures.json');
+const FILE = join(ROOT, 'src', 'content', 'animations', 'running.json');
+
+/** Degrees taken off the data set's hip angle: the pelvis's lean, as one number. Set by the builder on the owner session's word of 2026-12-09. */
+export const COUNT = 14;
+/** The per cent at which the foot has left the ground, as the file has it: measures.json gives 36.5 as the mean of the first per cent without a force. */
+export const LEAVES = 36;
+/** Over so many per cent after the leaving the toes come back to straight. */
+export const TOES_BACK = 10;
+/** The curve through the keys stays within so many degrees of the mean at every whole per cent. */
+export const FIT = 0.5;
+/** The model's limits that the tracks meet, src/content/movements/<joint>.json: degrees. */
+export const LIMITS = { hipBack: 17, ankleUp: 13, toesUp: 50 };
+
+const round1 = (value) => Math.round(value * 10) / 10;
+const wrap = (at) => ((at % 100) + 100) % 100;
+
+/** The app's curve through keys, src/model/stride.ts `curveAt`, written again here because a tool does not load the app's TypeScript. tests/running-keys.test.ts holds the two together. */
+export function curveAt(keys, at) {
+  const n = keys.length;
+  if (n === 0) return 0;
+  if (n === 1) return keys[0].degrees;
+  const x = wrap(at);
+  const key = (k) => keys[((k % n) + n) % n];
+  const place = (k) => key(k).at + 100 * Math.floor(k / n);
+  let j = -1;
+  for (let k = 0; k < n; k++) if (keys[k].at <= x) j = k;
+  const x0 = place(j);
+  const span = place(j + 1) - x0;
+  const y0 = key(j).degrees;
+  const y1 = key(j + 1).degrees;
+  if (span <= 0) return y0;
+  const slope = (k) => (key(k + 1).degrees - key(k).degrees) / (place(k + 1) - place(k));
+  const tangent = (k) => {
+    const before = slope(k - 1);
+    const after = slope(k);
+    if (before * after <= 0) return 0;
+    const w1 = 2 * (place(k + 1) - place(k)) + (place(k) - place(k - 1));
+    const w2 = place(k + 1) - place(k) + 2 * (place(k) - place(k - 1));
+    return (w1 + w2) / (w1 / before + w2 / after);
+  };
+  const t = (x - x0) / span;
+  const m0 = tangent(j) * span;
+  const m1 = tangent(j + 1) * span;
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return (2 * t3 - 3 * t2 + 1) * y0 + (t3 - 2 * t2 + t) * m0 + (-2 * t3 + 3 * t2) * y1 + (t3 - t2) * m1;
+}
+
+/** The whole per cents at which a curve of 100 values turns round: higher, or lower, than both its neighbours. */
+export function turns(values) {
+  const found = [];
+  for (let at = 0; at < 100; at++) {
+    const before = values[wrap(at - 1)];
+    const after = values[wrap(at + 1)];
+    if ((values[at] > before && values[at] >= after) || (values[at] < before && values[at] <= after)) found.push(at);
+  }
+  return found;
+}
+
+/** How far the curve through keys at `places` lies from the values, at its worst whole per cent. */
+export function worst(values, places) {
+  const keys = places.map((at) => ({ at, degrees: round1(values[at]) }));
+  let most = 0;
+  let where = 0;
+  for (let at = 0; at < 100; at++) {
+    const off = Math.abs(curveAt(keys, at) - values[at]);
+    if (off > most) { most = off; where = at; }
+  }
+  return { most, where };
+}
+
+/** The places of a curve's keys: every fifth per cent, every turning point, and then the worst place again and again until the curve fits. */
+export function placesOf(values, fit = FIT) {
+  const places = new Set(turns(values));
+  for (let at = 0; at < 100; at += 5) places.add(at);
+  const sorted = () => [...places].sort((a, b) => a - b);
+  for (let round = 0; round < 100; round++) {
+    const { most, where } = worst(values, sorted());
+    if (most <= fit) break;
+    places.add(where);
+  }
+  return sorted();
+}
+
+/** The toes' bend at every whole per cent, in the file's count: below zero is bent up. `tilt` is the foot's own angle against the floor, toes up positive. */
+export function toesBend(tilt) {
+  const up = (at) => Math.min(LIMITS.toesUp, Math.max(0, -tilt[at]));
+  return tilt.map((_, at) => {
+    if (at <= LEAVES) return -up(at);
+    if (at < LEAVES + TOES_BACK) return (-up(LEAVES) * (LEAVES + TOES_BACK - at)) / TOES_BACK;
+    return 0;
+  });
+}
+
+/** The stretches of whole per cents, as "34 to 47", in which a test holds. A stretch may run over the end of the stride. */
+function stretches(test) {
+  const found = [];
+  for (let at = 0; at < 100; at++) {
+    if (!test(at) || test(wrap(at - 1))) continue;
+    let end = at;
+    while (test(wrap(end + 1)) && end - at < 100) end++;
+    found.push(`${at} to ${wrap(end)}`);
+  }
+  return found.join(' and ');
+}
+
+/** The five tracks of running, as running.json holds them. */
+export function tracksOf(measures) {
+  const runners = measures.runners;
+  const hip = measures.hip.mean.map((v) => v - COUNT);
+  const knee = measures.knee.mean;
+  const ankle = measures.ankle.mean;
+  const who = `the mean of ${runners} runners at ${measures.speed} m/s`;
+  const keysOf = (values, source) => placesOf(values).map((at) => ({ at, degrees: round1(values[at]), source: source(at) }));
+
+  const hipKeys = keysOf(hip, (at) => `fukuchi: ${who}, the hip at ${at} per cent of the stride: ${measures.hip.mean[at].toFixed(2)} degrees against the pelvis, less the count of ${COUNT} degrees that is set by the builder for the pelvis's lean`);
+  const kneeKeys = keysOf(knee, (at) => `fukuchi: ${who}, the knee at ${at} per cent of the stride: ${knee[at].toFixed(2)} degrees, as the data set counts it`);
+  const ankleKeys = keysOf(ankle, (at) => `fukuchi: ${who}, the ankle at ${at} per cent of the stride: ${ankle[at].toFixed(2)} degrees, as the data set counts it`);
+
+  // The foot's tilt as the app will draw it: from the curves through the keys, not from the means.
+  const tilt = Array.from({ length: 100 }, (_, at) => curveAt(hipKeys, at) - curveAt(kneeKeys, at) + curveAt(ankleKeys, at));
+  const bend = toesBend(tilt);
+  // Keys of the toes: the last straight per cent before the heel rises, then every per cent in which the curve would
+  // differ from the bend by more than FIT, the leaving, and the per cent at which they are straight again.
+  const rises = bend.findIndex((v) => v < 0);
+  const toePlaces = new Set([Math.max(0, rises - 1), LEAVES, LEAVES + TOES_BACK]);
+  const sortedToes = () => [...toePlaces].sort((a, b) => a - b);
+  for (let round = 0; round < 100; round++) {
+    const keys = sortedToes().map((at) => ({ at, degrees: round1(bend[at]) }));
+    let most = 0;
+    let where = 0;
+    for (let at = 0; at <= LEAVES; at++) {
+      const off = Math.abs(curveAt(keys, at) - bend[at]);
+      if (off > most) { most = off; where = at; }
+    }
+    if (most <= FIT) break;
+    toePlaces.add(where);
+  }
+  const toeKeys = sortedToes().map((at) => {
+    const degrees = round1(bend[at]);
+    let source;
+    if (at < rises) source = `builder: the data set has no angle of the toes; straight until the heel rises, which the drawn foot does after ${at} per cent of the stride`;
+    else if (at <= LEAVES) source = `builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at ${at} per cent of the stride, ${Math.abs(degrees).toFixed(1)} degrees, so that they lie on the floor`;
+    else source = `builder: the data set has no angle of the toes; straight again ${TOES_BACK} per cent of the stride after the foot has left, a time that is set by the builder`;
+    return { at, degrees, source };
+  });
+  const toesMost = Math.max(...toeKeys.map((k) => -k.degrees));
+  if (toesMost > LIMITS.toesUp) throw new Error(`the toes would be bent up by ${toesMost} degrees, beyond the model's ${LIMITS.toesUp}`);
+
+  // Where the tracks pass the model's limits, from the curve as it is drawn.
+  const hipDrawn = Array.from({ length: 100 }, (_, at) => curveAt(hipKeys, at));
+  const ankleDrawn = Array.from({ length: 100 }, (_, at) => curveAt(ankleKeys, at));
+  const hipLeast = Math.min(...hipKeys.map((k) => k.degrees));
+  const hipLeastAt = hipKeys.find((k) => k.degrees === hipLeast).at;
+  const ankleMost = Math.max(...ankleKeys.map((k) => k.degrees));
+  const ankleMostAt = ankleKeys.find((k) => k.degrees === ankleMost).at;
+  const hipBy = round1(-hipLeast - LIMITS.hipBack);
+  const ankleBy = round1(ankleMost - LIMITS.ankleUp);
+  if (!(hipBy > 0 && ankleBy > 0)) throw new Error('a track that is said to pass its limit does not pass it');
+  const measuredLeast = Math.min(...measures.hip.mean);
+
+  return [
+    {
+      joint: 'hip',
+      axis: 'flexion',
+      beyond: {
+        direction: 'back',
+        degrees: hipBy,
+        says: `Hip: the thigh goes up to ${(-hipLeast).toFixed(1)} degrees behind the upright body, ${hipBy.toFixed(1)} more than this model's hip goes by its slider (${LIMITS.hipBack}), from ${stretches((at) => hipDrawn[at] < -LIMITS.hipBack)} per cent of each leg's stride. A runner's hip does not stretch that far: measured against the runner's own pelvis it is ${(-measuredLeast).toFixed(1)} degrees at most. A runner's pelvis leans forward and this model's stands upright, so the thigh is drawn ${COUNT} degrees further back than the hip was measured, and the pelvis's lean shows as a stretch of the hip.`,
+        source: `fukuchi: ${who}; the hip's least is ${measuredLeast.toFixed(2)} degrees against the pelvis at ${hipLeastAt} per cent, and the keys are that measure less the count of ${COUNT} degrees, which is set by the builder; the pass is allowed on the owner session's word of 2026-12-09`,
+      },
+      keys: hipKeys,
+    },
+    { joint: 'knee', axis: 'flexion', keys: kneeKeys },
+    {
+      joint: 'ankle',
+      axis: 'dorsiflexion',
+      beyond: {
+        direction: 'forth',
+        degrees: ankleBy,
+        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => ankleDrawn[at] > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are measured on runners; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. Why the runners' ankle goes further is not established here.`,
+        source: `fukuchi: ${who}; the ankle's most is ${Math.max(...ankle).toFixed(2)} degrees at ${ankleMostAt} per cent, as the data set counts it; the pass is allowed on the owner session's word of 2026-12-09`,
+      },
+      keys: ankleKeys,
+    },
+    { joint: 'toes', axis: 'flexion', says: 'The toes bend up at the ball of the foot while the heel is off the ground and the foot still on it.', keys: toeKeys },
+    { joint: 'big-toe', axis: 'flexion', says: 'The big toe bends up at the ball of the foot while the heel is off the ground and the foot still on it.', keys: toeKeys.map((k) => ({ ...k })) },
+  ];
+}
+
+/** A track as the file holds it: the keys one to a line. */
+function textOf(tracks) {
+  const lines = tracks.map((track) => {
+    const head = Object.entries(track).filter(([name]) => name !== 'keys').map(([name, value]) => `      ${JSON.stringify(name)}: ${JSON.stringify(value)},`);
+    const keys = track.keys.map((k) => `        { "at": ${k.at}, "degrees": ${k.degrees}, "source": ${JSON.stringify(k.source)} }`);
+    return ['    {', ...head, '      "keys": [', keys.join(',\n'), '      ]', '    }'].join('\n');
+  });
+  return `  "tracks": [\n${lines.join(',\n')}\n  ],`;
+}
+
+const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
+if (isMain) {
+  const measures = JSON.parse(readFileSync(MEASURES, 'utf8'));
+  const tracks = tracksOf(measures);
+  const means = { hip: measures.hip.mean.map((v) => v - COUNT), knee: measures.knee.mean, ankle: measures.ankle.mean };
+  for (const track of tracks) {
+    const values = means[track.joint];
+    const fit = values ? worst(values, track.keys.map((k) => k.at)) : null;
+    console.log(`${track.joint}: ${track.keys.length} keys at ${track.keys.map((k) => k.at).join(' ')}${fit ? `; the curve lies within ${fit.most.toFixed(2)} degrees of the mean, worst at ${fit.where} per cent` : `; from ${Math.min(...track.keys.map((k) => k.degrees))} to ${Math.max(...track.keys.map((k) => k.degrees))} degrees`}`);
+    if (track.beyond) console.log(`  beyond its limit, ${track.beyond.direction}, by ${track.beyond.degrees} degrees`);
+  }
+  const text = textOf(tracks);
+  const marks = /  "tracks": \[\n[\s\S]*?\n  \],/;
+  if (process.argv.includes('--write')) {
+    const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
+    if (!marks.test(there)) throw new Error(`${FILE} has no list "tracks" to write into`);
+    writeFileSync(FILE, there.replace(marks, () => text));
+    console.log(`wrote the tracks into ${FILE}`);
+  }
+  if (process.argv.includes('--check')) {
+    const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
+    if (marks.exec(there)?.[0] !== text) { console.error(`the tracks in ${FILE} are not what this tool gives; run with --write and look at the difference`); process.exit(1); }
+    console.log('the tracks in running.json are what this tool gives');
+  }
+}

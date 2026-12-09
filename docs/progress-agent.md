@@ -1,8 +1,8 @@
 # Active workstream: feat-running
 
 State revision: build-6
-Status: Blocked
-Current gate: The owner session's three decisions: one number now or the marker files first; whether a key may pass a joint's limit; whether the toes bend. No file of running is built before them.
+Status: Implementing
+Current gate: none. The owner session answered on 2026-12-09 ([approval](/docs/workstreams/active/feat-running/approval.md), last section): count 14, hip and ankle may pass their limits where the track says so, toes bent. Slice 2 is begun and unfinished: `tools/running/keys.mjs` and `src/content/animations/running.json` exist; the file is not yet in the list `ANIMATIONS`, its "Not shown" is empty, the rule for a pass is not yet in the test, the app or the guide, nothing is measured or looked at. Next: those, the debt item for the marker files, the measure at every per cent, the handover.
 Next action: Owner session: the three decisions of the [briefing](/docs/progress.md), and its word on the release documents' pull request 14. Agent: then slice 2.
 Workspace: /docs/workstreams/active/feat-running/
 Repository / branch: `open-human-body`, `dev/feat-running`, begun at `7251498`, the closeout of goal 6
