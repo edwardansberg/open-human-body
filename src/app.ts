@@ -828,14 +828,22 @@ export class App {
     const reach = 0.4;
     const fill = 0.92;
     // The legend lies at the foot of the view: across it on a narrow window, in its left corner on a wide one, where
-    // from the side the rear foot and the floor's rear end are. The box is drawn out downwards by as much, so that
-    // the feet and the floor stand above it.
+    // from the side the rear foot is at its leaving. The box is drawn out downwards by as much, so that the feet and
+    // the floor stand above it.
     const canvas = document.getElementById('view') as HTMLElement;
     const legend = document.getElementById('move-legend');
-    const covered = legendShare(from, legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight } : null, { width: canvas.clientWidth, height: canvas.clientHeight });
+    const frame = (below: number): View => this.navigation.viewOfBox([body.min[0], -below, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], fill, from === 'side' ? [-1, 0, 0] : [0, 0, 1]);
+    // How far to the left the feet come when nothing is taken off: the lower corners of the box, seen from there.
+    const plain = frame(0);
+    const probe = this.viewer.camera.clone();
+    probe.position.set(...plain.position);
+    probe.lookAt(...plain.target);
+    probe.updateMatrixWorld();
+    const feet = Math.min(...[body.min[0], body.max[0]].flatMap((x) => [body.min[2] - reach, body.max[2] + reach].map((z) => ((probe.position.clone().set(x, 0, z).project(probe).x + 1) / 2) * canvas.clientWidth)));
+    const lies = legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight, right: legend.getBoundingClientRect().right - canvas.getBoundingClientRect().left } : null;
+    const covered = legendShare(from, lies, { width: canvas.clientWidth, height: canvas.clientHeight }, feet);
     const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
-    const below = (body.max[1] * share) / (1 - share);
-    this.navigation.flyTo(this.navigation.viewOfBox([body.min[0], -below, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], fill, from === 'side' ? [-1, 0, 0] : [0, 0, 1]), 0.7);
+    this.navigation.flyTo(share > 0 ? frame((body.max[1] * share) / (1 - share)) : plain, 0.7);
   }
 
   /** One step of the play, at every frame: the stride goes on by the clock, not by the frames, so a slow machine shows fewer poses of the same stride. */

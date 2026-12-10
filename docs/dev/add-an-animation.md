@@ -264,7 +264,7 @@ rows.join('\n');
 
 A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. In a float both feet should be above 0; a foot at 0 there is one that the arc would have put under the floor, and it tells you that the angles or the time of the float are off. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
 
-Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" the feet and the floor stand above the legend.
+Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" no part of the body lies under the legend.
 
 ## Your handover
 

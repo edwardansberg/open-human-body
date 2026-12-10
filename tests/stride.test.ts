@@ -619,6 +619,19 @@ describe('the legend at the foot of the view, for "From the side" and "From the 
     expect(legendShare('front', { width: 250, height: 175 }, { width: 720, height: 725 })).toBe(0);
   });
 
+  it('is not taken off on a wide window where the feet do not come as far to the left as the box', () => {
+    // A window 820 by 760, as measured on 2026-12-10: a view 820 by 351, the box 250 by 175 ending 260 pixels from the
+    // left, and the feet coming to 308 pixels from the left at the most.
+    const box = { width: 250, height: 175, right: 260 };
+    expect(legendShare('side', box, { width: 820, height: 351 }, 308)).toBe(0);
+    expect(legendShare('side', box, { width: 820, height: 351 }, 268)).toBe(0);
+    expect(legendShare('side', box, { width: 820, height: 351 }, 267)).toBe(0.4);
+    // 1280 by 800: a view 720 by 725, where the feet come to 150 pixels, under the box.
+    expect(legendShare('side', box, { width: 720, height: 725 }, 150)).toBeCloseTo(199 / 725, 10);
+    // The strip of a narrow window lies under the feet wherever they are.
+    expect(legendShare('side', { width: 368, height: 39, right: 374 }, { width: 380, height: 253 }, 500)).toBeCloseTo(55 / 253, 10);
+  });
+
   it('is nothing without a legend, and never more than four tenths of the view', () => {
     expect(legendShare('side', null, { width: 720, height: 725 })).toBe(0);
     expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 300 })).toBe(0.4);

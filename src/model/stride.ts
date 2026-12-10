@@ -210,12 +210,16 @@ export function arcLift(liftAtLeaving: number, liftAtLanding: number, share: num
  * The share of the view's height that the Move mode's legend takes from below, for "From the side" and "From the
  * front": the floor is put above it. On a narrow window the legend is a strip across the whole lower edge, whichever
  * way the body is seen. On a wide one it is a box in the lower left corner: from the side that is where the rear foot
- * and the rear end of the floor are; from the front the feet stand clear of it, and nothing is taken off.
+ * is at its leaving; from the front the feet stand clear of it, and nothing is taken off.
  * Null is no legend on the screen. At most 0.4: on a low window the body is not made smaller than that leaves it.
+ * @param feet from the side on a wide window: how far from the view's left edge, in pixels, the feet come at the
+ *   most when nothing is taken off. Where that is right of the box (`legend.right`, by the same count) by 8 pixels or
+ *   more, the box hides no foot and nothing is taken off: the body is not made smaller for nothing.
  */
-export function legendShare(from: 'side' | 'front', legend: { width: number; height: number } | null, view: { width: number; height: number }): number {
+export function legendShare(from: 'side' | 'front', legend: { width: number; height: number; right?: number } | null, view: { width: number; height: number }, feet?: number): number {
   if (!legend) return 0;
   const strip = legend.width > view.width * 0.6;
   if (!strip && from !== 'side') return 0;
+  if (!strip && feet !== undefined && legend.right !== undefined && feet >= legend.right + 8) return 0;
   return Math.min(0.4, (legend.height + (strip ? 16 : 24)) / Math.max(1, view.height));
 }
