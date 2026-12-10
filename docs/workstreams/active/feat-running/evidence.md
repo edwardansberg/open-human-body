@@ -278,6 +278,7 @@ The owner session's word of 2026-12-10: name the fixed sentence under "Not shown
 
 - `npm run check` on the tree of the commit that holds this text: the types, 314 tests in 15 files and the build. Passed. `npm run smoke`: passed on the tree of `7038517`, which differs from this one in two test lines and in notes.
 - The time to work out one pose, which R9 leaves to the builder: 41.45 ms a call of `setStride`, over 400 calls at 380 by 719 in the hidden pane, on the tree of `0c586dd`; the code of the pose has not changed since. Poses a second as drawn were not measured: the pane draws only when a picture is taken.
+- R4, the knee against Novacheck's words, worked out on 2026-12-10 from the kept [rows](/docs/workstreams/active/feat-running/trial/running-file-rows.txt) of the file. His text has the knee bend to about 45 degrees as the weight is taken, stretch to about 25 in the push and bend to about 90 in swing; his own runners ran at 3.2 metres a second. The file: 43.8 at 15 per cent, 13.6 at the leaving, 106.5 at 68 per cent. So the drawn knee is 11 degrees straighter at the leaving and 16 more bent in swing than his words; for the swing the data set's own paper has 108.68 at 3.5 metres a second. Toe-off: his 39 per cent, the file's 36. The other parts of R4 are in slice 0 and in "Slice 2, the file".
 
 ### The sceptics on slice 3
 
