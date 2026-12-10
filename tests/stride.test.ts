@@ -504,7 +504,7 @@ describe('running, as the file has it', () => {
     const lines = beyondWords(tracks, running);
     expect(lines.length).toBe(2);
     expect(lines[0]).toMatch(/^Hip: .*20\.5 degrees behind the upright body, 3\.5 more than .*\(17\), from 33\.5 to 47\.5 per cent.*in the mean of the 39 runners.*set by the builder and not measured.*pelvis leans forward/);
-    expect(lines[1]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\), from 12 to 27\.5 per cent.*within 3 to 5 degrees.*not established/);
+    expect(lines[1]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\), from 12 to 27\.5 per cent.*uncertain by 3 to 5 degrees.*not established/);
     // The stretches that the lines name are all of it, at every step of the stride's slider.
     for (let at = 0; at < 100; at += 0.5) {
       expect(curveAt(track('hip').keys, at) < -17, `hip at ${at}`).toBe(at >= 33.5 && at <= 47.5);
@@ -546,6 +546,55 @@ describe('running, as the file has it', () => {
     expect(names(25, 'right')).not.toContain(row);
     expect(names(55, 'left')).toContain(row);
     expect(names(5, 'left')).not.toContain(row);
+  });
+
+  it('marks nine rows from the paper, each at its own time; the rows of the calf and of the quadriceps end in the middle of stance', () => {
+    const names = (at: number, side: string) => workingAt(running, at, side).map((row) => row.name).sort();
+    expect(running.muscles.map((row) => row.name)).toEqual([
+      'quadriceps, from before the landing to the middle of stance',
+      'rectus femoris alone, in the middle of the swing',
+      'hamstrings, from the second half of swing to the middle of stance',
+      'gluteus maximus, with the hamstrings',
+      'gastrocnemius and soleus, around the landing',
+      'tibialis anterior, in the swing',
+      'tibialis anterior, as the forefoot comes down',
+      'psoas major and iliacus, from the push into the swing',
+      'gluteus medius, while the foot is on the ground',
+    ]);
+    // Just after the landing: everything that takes the weight, and the shin's muscle that lowers the forefoot.
+    expect(names(3, 'right')).toEqual([
+      'gastrocnemius and soleus, around the landing',
+      'gluteus maximus, with the hamstrings',
+      'gluteus medius, while the foot is on the ground',
+      'hamstrings, from the second half of swing to the middle of stance',
+      'quadriceps, from before the landing to the middle of stance',
+      'tibialis anterior, as the forefoot comes down',
+    ]);
+    // The push: the measured activity of calf and quadriceps has ended, and "Not shown" says that this is no rest.
+    expect(names(25, 'right')).toEqual(['gluteus medius, while the foot is on the ground', 'psoas major and iliacus, from the push into the swing']);
+    expect(running.notShown.some((n) => /quadriceps and the calf are not marked in the second half/.test(n.says) && n.source.startsWith('novacheck: section 3 '))).toBe(true);
+    // Early swing, the middle of the swing, late swing.
+    expect(names(45, 'right')).toEqual(['psoas major and iliacus, from the push into the swing', 'tibialis anterior, in the swing']);
+    expect(names(60, 'right')).toEqual(['psoas major and iliacus, from the push into the swing', 'rectus femoris alone, in the middle of the swing', 'tibialis anterior, in the swing']);
+    expect(names(90, 'right')).toContain('hamstrings, from the second half of swing to the middle of stance');
+    expect(names(90, 'right')).toContain('gastrocnemius and soleus, around the landing');
+    expect(names(90, 'right')).not.toContain('rectus femoris alone, in the middle of the swing');
+    // The left leg half a stride later.
+    expect(names(75, 'left')).toEqual(names(25, 'right'));
+    // The two rows that are reckoned from moments say so; no part stands in two rows that hold at one place.
+    for (const name of ['psoas major and iliacus, from the push into the swing', 'gluteus medius, while the foot is on the ground']) {
+      expect(running.muscles.find((row) => row.name === name)!.note).toMatch(/joints' moments, not from measured activity/);
+    }
+    for (let at = 0; at < 100; at += 0.5) {
+      const parts = workingAt(running, at, 'right').flatMap((row) => row.parts);
+      expect(new Set(parts).size, `at ${at}`).toBe(parts.length);
+    }
+  });
+
+  it('has a row at work on each leg at every step of the slider, so that the look of the body never switches while it plays', () => {
+    for (let at = 0; at < 100; at += 0.5) {
+      for (const side of ['right', 'left']) expect(workingAt(running, at, side).length, `${side} at ${at}`).toBeGreaterThan(0);
+    }
   });
 });
 

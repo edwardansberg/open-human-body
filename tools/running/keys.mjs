@@ -209,7 +209,7 @@ export function tracksOf(measures) {
       beyond: {
         direction: 'forth',
         degrees: ankleBy,
-        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => curveAt(ankleKeys, at) > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are the mean of ${runners} measured runners; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. From where the data set counts the ankle is sure only to within 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.`,
+        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => curveAt(ankleKeys, at) > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are the mean of ${runners} measured runners; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.`,
         source: `fukuchi: ${who}; the ankle's most is ${Math.max(...ankle).toFixed(2)} degrees at ${ankleMostAt} per cent, as the data set counts it; its zero is unsure by 3 to 5 degrees, by the builder's comparison of the paper's table with the files; the pass is allowed on the owner session's word of 2026-12-09`,
       },
       keys: ankleKeys,
