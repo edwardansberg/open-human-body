@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type Animation, type AnimationKey, type AnimationTrack } from '../src/content/animations';
 import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
 import type { JointsFile } from '../src/model/movement';
-import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, legendShare, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
 
@@ -372,6 +372,14 @@ describe('the files of the predefined movements', () => {
         }
       });
 
+      it('marks a muscle at every step of the slider, so that the look of the body does not switch while it plays', () => {
+        // Where nothing is marked the model draws the whole body solid, and see-through where something is
+        // (BodyModel.setMarks). A place without a row on either leg would switch the look within the stride.
+        for (let at = 0; at < 100; at += 0.5) {
+          expect(workingAt(animation, at, 'right').length + workingAt(animation, at, 'left').length, `at ${at}`).toBeGreaterThan(0);
+        }
+      });
+
       it('names for every row of muscles parts of the model on both sides, when it works, what it does and its source', () => {
         expect(animation.muscles.length).toBeGreaterThan(0);
         const names = animation.muscles.map((row) => row.name);
@@ -591,10 +599,30 @@ describe('running, as the file has it', () => {
     }
   });
 
-  it('has a row at work on each leg at every step of the slider, so that the look of the body never switches while it plays', () => {
+  it('has a row at work on each leg at every step of the slider', () => {
     for (let at = 0; at < 100; at += 0.5) {
       for (const side of ['right', 'left']) expect(workingAt(running, at, side).length, `${side} at ${at}`).toBeGreaterThan(0);
     }
+  });
+});
+
+describe('the legend at the foot of the view, for "From the side" and "From the front"', () => {
+  it('takes what it took on a narrow window, where it is a strip, from either side', () => {
+    // A window 380 by 719, as measured on 2026-12-10: a view 380 by 253 and a strip 368 by 39.
+    expect(legendShare('side', { width: 368, height: 39 }, { width: 380, height: 253 })).toBeCloseTo(55 / 253, 10);
+    expect(legendShare('front', { width: 368, height: 39 }, { width: 380, height: 253 })).toBeCloseTo(55 / 253, 10);
+  });
+
+  it('is taken off on a wide window from the side only, where its box lies over the rear foot and the floor', () => {
+    // A window 1280 by 800, as measured on 2026-12-10: a view 720 by 725 and a box 250 by 175.
+    expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 725 })).toBeCloseTo(199 / 725, 10);
+    expect(legendShare('front', { width: 250, height: 175 }, { width: 720, height: 725 })).toBe(0);
+  });
+
+  it('is nothing without a legend, and never more than four tenths of the view', () => {
+    expect(legendShare('side', null, { width: 720, height: 725 })).toBe(0);
+    expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 300 })).toBe(0.4);
+    expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 0 })).toBe(0.4);
   });
 });
 

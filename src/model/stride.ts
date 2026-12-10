@@ -205,3 +205,17 @@ export function floatAt(animation: Animation, at: number): { float: Float; share
 export function arcLift(liftAtLeaving: number, liftAtLanding: number, share: number, seconds: number): number {
   return liftAtLeaving + (liftAtLanding - liftAtLeaving) * share + (GRAVITY / 2) * seconds * seconds * share * (1 - share);
 }
+
+/**
+ * The share of the view's height that the Move mode's legend takes from below, for "From the side" and "From the
+ * front": the floor is put above it. On a narrow window the legend is a strip across the whole lower edge, whichever
+ * way the body is seen. On a wide one it is a box in the lower left corner: from the side that is where the rear foot
+ * and the rear end of the floor are; from the front the feet stand clear of it, and nothing is taken off.
+ * Null is no legend on the screen. At most 0.4: on a low window the body is not made smaller than that leaves it.
+ */
+export function legendShare(from: 'side' | 'front', legend: { width: number; height: number } | null, view: { width: number; height: number }): number {
+  if (!legend) return 0;
+  const strip = legend.width > view.width * 0.6;
+  if (!strip && from !== 'side') return 0;
+  return Math.min(0.4, (legend.height + (strip ? 16 : 24)) / Math.max(1, view.height));
+}

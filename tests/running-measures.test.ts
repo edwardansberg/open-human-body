@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { asFile, BEND, leaving, measure, readTable, STRIDE_SECONDS, TABLE_4, UPWARD_FORCE } from '../tools/running/measures.mjs';
 import measures from '../tools/running/measures.json';
@@ -113,6 +115,28 @@ describe('the measures of running that are in the repository', () => {
     expect(measures.credit).toContain('Changes:');
     expect(measures.speed).toBe(3.5);
     expect(measures.runners).toBe(39);
+  });
+
+  it('have their credit where the app and the repository credit their other sources', () => {
+    // The file of running itself, the About dialog, the licence file and the list of downloads: each names the
+    // authors, where the data is, its licence and that it was changed.
+    const root = join(__dirname, '..');
+    const read = (path: string) => readFileSync(join(root, path), 'utf8').replace(/\s+/g, ' ');
+    const running = JSON.parse(readFileSync(join(root, 'src/content/animations/running.json'), 'utf8')) as { sources: Record<string, string> };
+    const about = read('index.html');
+    const places = {
+      'running.json': running.sources.fukuchi!,
+      'the About dialog': about.slice(about.indexOf('id="about-dialog"')),
+      'DATA-LICENSE.md': read('DATA-LICENSE.md'),
+      'docs/data-sources.md': read('docs/data-sources.md'),
+    };
+    for (const [place, text] of Object.entries(places)) {
+      expect(text, place).toContain('Fukuchi');
+      expect(text, place).toContain('https://doi.org/10.6084/m9.figshare.4543435');
+      expect(text, place).toMatch(/CC BY 4\.0|Creative Commons Attribution 4\.0 International/);
+      expect(text, place).toMatch(/14 degrees (were|are) taken off the hip's angle/);
+      expect(text, place).toMatch(/mean over (the|39) runners and both legs/);
+    }
   });
 
   it('hold a hundred means for each curve and none of a single runner', () => {

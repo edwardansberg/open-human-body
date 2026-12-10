@@ -19,7 +19,7 @@ Every number and every row of muscles needs a text that says it, and you must ha
 
 - A new text is a new source, and a new source needs the owner's word before you use it. Ask, and name: author, title, year, where it can be read, and what its licence allows.
 - Take facts only: a number of degrees, a per cent of the stride, which muscle works when and what it does. Say them in your own words. Copy none of the text's sentences, tables or figures into the repository, unless its licence allows it and the owner has said yes.
-- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download.
+- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download. A data set whose licence asks for credit is named with its licence and with what you changed in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog in `index.html`. Its own files stay in `.cache/`, which Git ignores.
 - If a site answers an automated reader with a refusal or a check for robots, leave it alone and say so. Do not go around it.
 - Two texts may be read to compare, and never as a source of rows: OpenStax "Anatomy and Physiology" and StatPearls.
 
@@ -197,6 +197,8 @@ One row for a muscle or a group in one role. The same muscle may have several ro
 - `source`: as above. A row that rests on one text alone, where another text of the file is silent or says otherwise, says so in `note`.
 
 Ligaments are not marked in an animation.
+
+At every place of the stride at least one row must hold, on either leg, and a test asks for it. The reason is the model's look: while something is marked it draws every other soft part see-through, and where nothing is marked it draws the body solid, so a stretch without a row makes the whole body switch its look twice in every stride. If your texts name no muscle for a stretch, do not invent a row: say so to the owner, because the app must then first learn to keep the look. Where a muscle's mark ends although the muscle still works, as with running's quadriceps in the push, say that under `notShown`: a learner reads a missing mark as a resting muscle.
 
 ### `notShown`
 

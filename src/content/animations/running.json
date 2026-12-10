@@ -243,7 +243,7 @@
       "name": "gluteus medius, while the foot is on the ground",
       "parts": ["gluteus medius"],
       "active": [{ "from": 0, "to": 36 }],
-      "does": "it holds the hip from the side: while the weight is taken the hip gives way inward and it lengthens, and in the push it shortens",
+      "does": "it holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens",
       "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. Gluteus minimus, which this app's table of the hip names beside it, is not marked: the paper names gluteus medius alone.",
       "source": "novacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)"
     }

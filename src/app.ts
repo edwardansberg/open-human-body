@@ -7,7 +7,7 @@ import { PLACES, type PlaceDefinition } from './content/places';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
-import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
+import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, legendShare, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -827,11 +827,12 @@ export class App {
     // The legs swing about so far before and behind the body.
     const reach = 0.4;
     const fill = 0.92;
-    // On a narrow window the legend lies across the foot of the view: the box is drawn out downwards by as much,
-    // so that the feet and the floor stand above it.
+    // The legend lies at the foot of the view: across it on a narrow window, in its left corner on a wide one, where
+    // from the side the rear foot and the floor's rear end are. The box is drawn out downwards by as much, so that
+    // the feet and the floor stand above it.
     const canvas = document.getElementById('view') as HTMLElement;
     const legend = document.getElementById('move-legend');
-    const covered = legend && !legend.hidden && legend.offsetWidth > canvas.clientWidth * 0.6 ? Math.min(0.4, (legend.offsetHeight + 16) / Math.max(1, canvas.clientHeight)) : 0;
+    const covered = legendShare(from, legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight } : null, { width: canvas.clientWidth, height: canvas.clientHeight });
     const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
     const below = (body.max[1] * share) / (1 - share);
     this.navigation.flyTo(this.navigation.viewOfBox([body.min[0], -below, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], fill, from === 'side' ? [-1, 0, 0] : [0, 0, 1]), 0.7);

@@ -53,6 +53,24 @@ Also downloaded on 2026-12-01 from the same commit: `TA2.csv`, 1,510,396 bytes, 
 
 Also allowed by the human on 2026-12-01, as a second source of share-alike data. Not needed so far: Z-Anatomy had every structure that was wanted.
 
+## Movement data
+
+### The running data set of Fukuchi, Fukuchi and Duarte
+
+Publisher: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte; described in "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics", PeerJ 5:e3298, 2017.
+Source: Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435
+Licence: Creative Commons Attribution 4.0 International: credit only, no share-alike. The download of these 40 files, and of nothing else of the data set, is the human's own word of 2026-12-08 ([context](context.md#standing-working-agreement)).
+Required credit: the authors, the title, the source, the licence and what was changed. It stands in `src/content/animations/running.json`, in `tools/running/measures.json`, in [DATA-LICENSE.md](../DATA-LICENSE.md) and in the app's About dialog.
+Downloaded: 2026-12-08, 40 of the 428 files that the data set's page lists, 4,550,973 bytes: the 39 files `RBDSnnnprocessed.txt` and `RBDSinfo.txt`. Names, sizes, checksums and addresses: [`tools/running/files.txt`](../tools/running/files.txt). The page gives the whole data set as 770.58 MB; the rest was not fetched.
+
+Where it lives: the download stays in `.cache/rbds/`, which Git ignores. The repository holds none of its files, only what was worked out from them: the mean curves of 39 runners at 3.5 m/s in `tools/running/measures.json`, written by `tools/running/measures.mjs`, and the keys of hip, knee and ankle in `src/content/animations/running.json`, written by `tools/running/keys.mjs`.
+
+What the tools change: the mean over the runners and both legs is taken and rounded; 14 degrees are taken off the hip's angle, a number set by the builder ([debt register](techdebt.md), TD-003).
+
+Not downloaded: the marker files at 3.5 m/s and the standing trials, 164 MB. TD-003 names them as the way to replace that number by a measure; their download is the human's to allow.
+
+Texts that were read and not kept are no downloads and are not listed here; each movement's file names its texts under `sources`.
+
 ## Software
 
 Installed with `npm install` from the npm registry, https://registry.npmjs.org; `node_modules/` is about 140 MB and is not committed. Exact versions: `package-lock.json`.
