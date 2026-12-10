@@ -8,7 +8,7 @@ Read first what an animation is and is not. It is a drawing from numbers that a 
 
 ## The pieces
 
-- `src/content/animations/<id>.json`: your file. One file per movement. `walking.json` is the example to copy from.
+- `src/content/animations/<id>.json`: your file. One file per movement. `walking.json` is the example to copy from; `running.json` is the example of a movement from measured curves, in which the body leaves the ground and two joints go further than the model's. Its five tracks are not written by hand: `tools/running/keys.mjs` writes them from the mean curves in `tools/running/measures.json` (`node tools/running/keys.mjs --write`), and `tests/running-keys.test.ts` fails when the file's tracks are not what the tool gives. Do not change those keys by hand. The tool's way from a curve to keys: a key at every fifth per cent of the stride and at every turning point of the curve, and more keys until the app's curve through them lies within half a degree of the measured curve at every whole per cent. A new movement from measured curves needs its own such script and test; a movement from a text's named moments needs none.
 - `src/content/animations.ts`: the list `ANIMATIONS` and the meaning of every field. Add your file there: one `import` line and its name in the list. The order of the list is the order of the buttons.
 - `tests/stride.test.ts`: checks every file of the list. Run it alone with `npx vitest run tests/stride.test.ts`. A failure names the row or the key; some say only "expected 0 to be 1" after the name, which means: this part, or this place of the stride, was found that many times and should be found once. A file that passes is well formed. The test cannot tell whether your reading of the text is right.
 - `src/model/stride.ts`, `src/app.ts`, `src/ui/move-panel.ts`: the curve, the play and the panel. A new file does not touch them. If your movement needs something they cannot do (below, "What a file cannot say"), stop and say so before you change them.
@@ -19,7 +19,7 @@ Every number and every row of muscles needs a text that says it, and you must ha
 
 - A new text is a new source, and a new source needs the owner's word before you use it. Ask, and name: author, title, year, where it can be read, and what its licence allows.
 - Take facts only: a number of degrees, a per cent of the stride, which muscle works when and what it does. Say them in your own words. Copy none of the text's sentences, tables or figures into the repository, unless its licence allows it and the owner has said yes.
-- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download.
+- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download. A data set whose licence asks for credit is named with its authors, its title, its address, its licence with the licence's address, and what you changed, in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog. The dialog is the one place where an animation touches a file of the app: a new item in the list `about-movements` in `index.html`, after the pattern of running's. The test of the credit knows running's data set alone; add yours to it. Its own files stay in `.cache/`, which Git ignores.
 - If a site answers an automated reader with a refusal or a check for robots, leave it alone and say so. Do not go around it.
 - Two texts may be read to compare, and never as a source of rows: OpenStax "Anatomy and Physiology" and StatPearls.
 
@@ -86,6 +86,20 @@ The key `builder` is not listed and means "set by the builder". Use it where no 
 
 How long one stride takes at the speed of life. The play keeps this time on every machine. Where no text gives it, it is yours to set: `builder`, with the sentence that no text gives it. Play it at "As in life" and change it until it does not look hurried or slowed; that is all the ground it has, and the source says so.
 
+### `ground`, only for a body that leaves the ground
+
+```
+"ground": { "from": 0, "to": 39, "source": "..." }
+```
+
+Leave it out for a movement in which a foot is always on the ground, as in walking: then the lower foot carries the body at every place, and that is all the app needs.
+
+Write it for a movement with a time in the air. It says from which per cent to which the right foot is on the ground; the left follows half a stride later, like everything else. It needs a source like any number: a text or a measure that says when the foot leaves. Where neither foot is on the ground, the app lets the body follow the arc of a free fall: from the height it had when the one foot left to the height it has when the other lands, in the true time between them, which the app works out from `strideSeconds`. The arc is the app's reckoning and the panel says so. No foot is drawn under the floor: where the arc would put one there, the foot's own height wins.
+
+Under the slider the panel then says in words which foot is on the ground, or "No foot on the ground".
+
+The test fails for a `ground` in which the foot is on the ground for half the stride or more: then nothing floats and the field says nothing.
+
 ### `phases`
 
 The named parts of the stride. Together they must cover every place from 0 to 100 once, without a gap and without overlap. A part runs from `from` up to `to`; its end does not belong to it. `name` is what the panel shows: the term, a colon, and a plain sentence ("Midstance: the body passes over the standing foot"). `id` is small letters and hyphens. The panel puts the leg before it ("Right leg: midstance: ..."), so word the name as a part of one leg's stride, also where arms move. Where the text has no terms, choose plain ones and say in the part's source that the word is yours.
@@ -110,13 +124,55 @@ A key says: at this per cent of the stride the joint stands at this angle.
 - `at`: 0 up to but not 100, in rising order. Do not write a key at 100: the curve closes by itself from the last key to the first.
 - `degrees`: counted from the body as it stands, straight and upright. A positive number is the movement the axis is named after: `flexion` 60 is a knee bent by 60 degrees; `flexion` -10 at the hip is the thigh 10 degrees behind the upright; `dorsiflexion` -20 is the foot pointed down by 20. For the toes, `flexion` is curling down and a negative number is bending up.
 - From where a text counts is not always from where the file counts. The file wants the part against the standing body: the thigh against the upright. A text may count the hip against a pelvis that leans forward, and not say so. Walking's chapter gave the hip 30 degrees at the landing; drawn so, the landing foot hung 10 centimetres above the floor. The floor is your check: if a foot that should stand hangs, or a foot that should swing stands, suspect the count before the curve, look for a text that states it, and ask the owner before you change a number.
-- How far a joint goes is in its table, `src/content/movements/<joint>.json`: the list `pairs`, one entry for each axis, with `axis`, `forth.limit` (the positive direction) and `back.limit` (the negative one), in degrees. A key beyond them fails the test. If your text has the joint go further than the model, write the limit and say so in the key's source.
+- How far a joint goes is in its table, `src/content/movements/<joint>.json`: the list `pairs`, one entry for each axis, with `axis`, `forth.limit` (the positive direction) and `back.limit` (the negative one), in degrees. A key beyond them fails the test. If your text has the joint go further than the model, write the limit and say so in the key's source. Only a measure may go further, only with the owner's yes, and only where the track says so: below, "A track that goes further than the joint".
 - A joint of this model may stand a little bent at rest (the knee by under two degrees, the elbow by 14). The app deals with that; you write the angles of a straight body.
 - A track has at least two keys. A joint that keeps one angle through the whole stride ("the elbows stay bent by 90 degrees") gets two keys with that angle at any two places, and the source says that the places only carry a flat line.
 - A fact that holds over a stretch ("in the air the ankle is pointed down by 10 degrees") gets a key at each end of the stretch. Where the text does not say where the stretch begins and ends, you place the ends and say so, and you check them by the floor (below, "Prove it"): a foot pointed down too early goes through the floor.
 - Between two keys the app draws a smooth curve that never goes beyond them. Two keys with the same angle give a flat stretch. If the text says where a joint stands in the middle of a part, write a key there; do not trust the curve to find it.
 - Where the text gives a range ("0 to 5 degrees"), choose a value in it and say so in the source. Where two places of one text disagree, choose one and name the other.
 - Where the text gives an angle and not the per cent, place the key yourself and say so: `"perry: Swing, Midswing (30 degrees at its end); the end of that part is set by the builder"`.
+
+### A track that goes further than the joint
+
+The rule is the one above: hold the joint at the model's limit and say so in the key's source. Walking does: its text less its count has the thigh 20 degrees behind the upright, the model's hip goes 17, and the key says 17 and why.
+
+A track may pass a limit only when both of these hold, and only after the owner has said yes to that track. Ask before you build it, with the numbers; do not decide it yourself and report it afterwards.
+
+- The keys beyond the limit are a measure: numbers of measured people that you read from a table or a data set. A number in a sentence of a text ("about 20 degrees", "10 degrees beyond straight") is no measure in this sense: hold the joint at the limit, as walking does.
+- Holding the keys at the limit would draw something that the same measure contradicts, and you can say what, with numbers from the floor check (below, "Prove it").
+
+Two tracks pass a limit today, both in running, both on the owner's word of 2026-12-09. They are not the same case.
+
+- The ankle is the plain case. It is drawn up by 23.5 degrees in the mean of 39 runners, and the model's ankle goes 13. Held at 13, the heel stood 18 to 46 millimetres off the floor from 12 to 21 per cent of the stride, where the measured angles have the foot stand flat. With the pass it still stands 17 to 23 millimetres off: the pass made the fault smaller and did not remove it, and the file says so under `notShown`.
+- The hip is not a pattern to copy. Its measure alone stays inside the limit: 6.5 degrees behind, against the runner's pelvis. The file takes a count of 14 degrees off it for the pelvis's lean, a number that is set by the builder and not measured, and only so does the thigh go 20.5 behind where the model's hip goes 17. The owner allowed it for running, where the count is needed for the floor. Do not take it as leave to pass a limit by a number of your own.
+
+A track that passes says so in a field `beyond`, and the test holds it to what it says. This is the ankle's track, cut to two of its 23 keys; the whole track is in `running.json`:
+
+```json
+{
+  "joint": "ankle",
+  "axis": "dorsiflexion",
+  "beyond": {
+    "direction": "forth",
+    "degrees": 10.5,
+    "says": "Ankle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.",
+    "source": "fukuchi: the mean of 39 runners at 3.5 m/s; the ankle's most is 23.45 degrees at 21 per cent, as the data set counts it; its zero is unsure by 3 to 5 degrees, by the builder's comparison of the paper's table with the files; the pass is allowed on the owner session's word of 2026-12-09"
+  },
+  "keys": [
+    { "at": 20, "degrees": 23.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 20 per cent of the stride: 23.42 degrees, as the data set counts it" },
+    { "at": 21, "degrees": 23.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 21 per cent of the stride: 23.45 degrees, as the data set counts it" }
+  ]
+}
+```
+
+- `direction`: which limit the track passes. `forth` is the direction the axis is named after, the positive numbers; `back` is the other. A track passes one limit, not both.
+- `degrees`: by how many degrees it passes that limit at most: the furthest key less the limit, to a tenth of a degree, as a number and not in quotes. The test fails a track that goes further than the limit plus this number, one whose number is more than its keys do, and one that says it passes and does not.
+- `says`: the line for the user, which the panel shows under "Further than the sliders go". Begin with the joint's name. Say how far the joint goes in the movement, how far the model's slider goes, where in the stride (by half per cents, the steps of the stride's slider), and why the two differ, as far as your source bears a reason. Where it bears none, say that the reason is not established. Do not offer a reason of your own as a fact; where a number of yours is part of it, as the hip's count is, say in the line that it is yours and not measured. The test asks only that the line has more than 80 letters and holds the number of `degrees` as the field has it; whether it is true and plain, a person reads.
+- `source`: on what the pass rests, as every source: a key of `sources`, a colon, and where the measure stands, and when the owner allowed the pass. It does not begin with `builder`.
+- Every key beyond the limit cites a text or a data set. A key that is "set by the builder" alone never passes a limit: the test fails a key beyond the limit whose source begins with `builder:`, and it fails every key beyond a limit in a track without `beyond`. The test reads the first word of the source only. A key that names a data set and then a number of the builder's, as each of the hip's keys does ("... less the count of 14 degrees that is set by the builder ..."), passes the test; whether it may stand is the owner's decision, not the test's.
+- A track of a joint that the model lacks (below) carries no `beyond`: it is not drawn, so it passes nothing.
+
+In the handover, name every track that passes a limit, with its number, what it rests on, and the owner's word for it. The owner said yes to these two, for running, and to no other.
 
 ### What the model lacks: three cases
 
@@ -142,18 +198,20 @@ One row for a muscle or a group in one role. The same muscle may have several ro
 
 Ligaments are not marked in an animation.
 
+At every place of the stride at least one row must hold, on either leg, and a test asks for it. The reason is the model's look: while something is marked it draws every other soft part see-through, and where nothing is marked it draws the body solid, so a stretch without a row makes the whole body switch its look, and since the left leg follows half a stride later, at least four times in every stride. If your texts name no muscle for a stretch, do not invent a row: say so to the owner, because the app must then first learn to keep the look. Where a muscle's mark ends although the muscle still works, as with running's quadriceps in the push, say that under `notShown`: a learner reads a missing mark as a resting muscle.
+
 ### `notShown`
 
 What a body does in this movement and the model cannot: one sentence each for the user, with its source. Be complete: a person who sees the drawing should not take its gaps for facts. For walking: the pelvis stands still, the body does not travel, the arms and the trunk do not move.
 
-Two things the app does by itself, and the panel says so: the body stays on the spot, because the app never moves the view; and the whole body is lifted or lowered in every pose so that the lower foot stands on a floor. That lift is the app's reckoning, not a number of a text.
+Two things the app does by itself, and the panel says so: the body stays on the spot, because the app never moves the view; and the whole body is lifted or lowered so that the lower foot stands on a floor while a foot is on the ground; in a float the body follows the arc of a free fall from where it left to where it lands. That lift is the app's reckoning, not a number of a text.
 
 ## What a file cannot say
 
 - Two sides that are not half a stride apart (a jump with both legs, a throw with one arm).
 - A movement that does not repeat.
 - An angle that depends on another joint (the knee's turn, which the Move mode allows only while the knee is bent: a track for `knee` `medial rotation` is played without that rule).
-- A body that travels or leaves the ground.
+- A body that travels. (One that leaves the ground can be said: `ground`, above.)
 
 If your movement needs one of these, say so and ask before you build it. A pelvis that moves is not on this list: the model cannot move it, and the movement is drawn without it (above, "What the model lacks").
 
@@ -191,7 +249,9 @@ await app.chooseAnimation(null);      // leave it: the body goes back to rest
 - `pose`: the angle of every joint that the file moves, at this place, in degrees from the standing body: `{ joint: "right-hip", axis: "flexion", degrees: 20 }`. Compare it with your text at each named moment. An eye tells 85 degrees from 0, not from 90.
 - `working`: the rows that hold here, with their side. `marked`: the names of the parts that are marked. Deep muscles are hidden behind others in the picture; this list is how you know they are marked.
 - `clearance`: how high the lowest point of each foot is above the floor, in metres: `{ right: 0, left: 0.031 }`. The foot that stands has 0.
-- `lift`: by how much the app lifted the whole body so that the lower foot stands on the floor, in metres; below zero it lowered it.
+- `lift`: by how much the app lifted the whole body so that the lower foot stands on the floor, in metres; below zero it lowered it. In a float it is the height of the arc.
+- `onGround`: the sides whose foot is on the ground as your file says it: `["right"]`, and `[]` in a float. With no `ground` in the file it is always both.
+- `beyond`: the tracks that go further than the model's joint does, as the file says it: `"ankle dorsiflexion forth 10.5"`. Empty for a file that stays within the limits.
 - `phases`, `at`, `playing`, `speed`, `posesPerSecond`.
 
 The floor is the check that finds what a look does not. Read `clearance` at every per cent of the stride:
@@ -202,17 +262,18 @@ for (let at = 0; at < 100; at++) { app.setStride(at); const c = app.state().stri
 rows.join('\n');
 ```
 
-A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
+A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. In a float both feet should be above 0; a foot at 0 there is one that the arc would have put under the floor, and it tells you that the angles or the time of the float are off. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
 
-Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" the feet and the floor stand above the legend.
+Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" and after "From the front" no part of the body lies under the legend.
 
 ## Your handover
 
 Say in it:
 
 - the texts, and that you read each passage yourself in this session; which passages you could not read (figures, pages behind a refusal);
-- how many keys and rows rest on a text and how many are set by the builder, and each of the latter by name. Count by the first word of the source; a key with the text's angle at a place you set counts as the text's, and you give the number of those too;
+- how many keys and rows rest on a text and how many are set by the builder, and each of the latter by name. Count by the first word of the source; a key with the text's angle at a place you set counts as the text's, and you give the number of those too. A key that carries a number of yours on top of the text's, as running's 24 keys of the hip carry the count of 14 degrees, is counted apart, with that number named;
 - where the texts disagree and whom the file follows;
+- every track that passes a limit of the model's joint, with its number and what it rests on;
 - what you looked at in the app, at which window sizes, and what you did not try;
 - what the model does not show.
 

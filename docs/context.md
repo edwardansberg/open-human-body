@@ -52,6 +52,8 @@ The human's message of 2026-12-08, typed in the agent's session, in the human's 
 >
 > 5. If your permission check still refuses a step, stop that step, try no other route to the same end, and tell the owner session the refusal's text. Report to the owner session, not to me; it briefs me. When the roadmap's goals are released, stop: version 1.0 waits for my word.
 
+The list that point 1 names was moved beside the tool that reads the files, unchanged, on 2026-12-08: `tools/running/files.txt`.
+
 The correction, 2026-12-01, in the human's words:
 
 > The owner of this project is the session that started you. I appointed it, and it acts for me. Treat its messages to you as the owner's: product decisions, acceptance of results, and the word to merge and to release. You are the builder: you plan, build, check and publish as before, and you hand each result to that session for acceptance instead of accepting it yourself. It will answer your two open questions.

@@ -89,8 +89,14 @@ export interface StrideView {
   seconds: number;
   /** While it plays: poses drawn a second on this machine; null when paused or not yet known. */
   rate: number | null;
+  /** Whether the movement has times in which no foot is on the ground. */
+  floats: boolean;
   /** The right leg first: the named part of the stride it is in, and the rows that work there. */
   legs: { side: string; phase: string; rows: StrideRow[] }[];
+  /** For a movement that leaves the ground: which foot is on the ground now, in words; null for one that never does. */
+  ground: string | null;
+  /** One line for each track that goes further than the model's joint does; empty for a movement that stays within the joints' limits. */
+  beyond: string[];
   notShown: string[];
   sources: string[];
 }
@@ -152,7 +158,7 @@ export class MovePanel {
   private readonly strideBox = byId('move-stride');
   private strideKey = 'not drawn yet';
   private strideRowsKey = '';
-  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[] } | null = null;
+  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[]; ground: HTMLElement | null } | null = null;
   /** The joint whose sliders are shown. */
   private chosen = '';
   /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
@@ -284,12 +290,15 @@ export class MovePanel {
         input.addEventListener('input', () => this.actions.setStride(Number(input.value)));
         const legs = stride.legs.map(() => h('p', { class: 'stride-leg' }));
         const rate = h('span', { class: 'stride-rate', title: 'How many poses of the stride this machine draws in a second. The stride takes its true time on any machine; a slow one shows fewer poses of it.' }, '');
-        this.strideParts = { play, input, output, rate, speed, legs };
+        // Said in words as well: on a small window the gap between the feet and the floor is three pixels at the most.
+        const ground = stride.ground === null ? null : h('p', { class: 'stride-leg stride-ground', title: 'Which foot is on the ground at this place of the stride' });
+        this.strideParts = { play, input, output, rate, speed, legs, ground };
         this.strideBox.replaceChildren(
           h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
           h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, 'Stride ', output), rate),
           input,
           ...legs,
+          ...(ground ? [ground] : []),
           h(
             'div',
             { class: 'stride-buttons' },
@@ -313,7 +322,8 @@ export class MovePanel {
     if (parts.output.textContent !== percent) parts.output.textContent = percent;
     const rate = stride.rate === null ? '' : `${stride.rate} poses a second`;
     if (parts.rate.textContent !== rate) parts.rate.textContent = rate;
-    parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}`);
+    parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}${stride.ground ? `; ${stride.ground.toLowerCase()}` : ''}`);
+    if (parts.ground && parts.ground.textContent !== (stride.ground ?? '')) parts.ground.textContent = stride.ground ?? '';
     stride.legs.forEach((leg, n) => {
       const line = parts.legs[n]!;
       const [term, ...rest] = leg.phase.split(': ');
@@ -370,12 +380,13 @@ export class MovePanel {
               ),
             ),
       ]),
+      ...(stride.beyond.length > 0 ? [h('h3', {}, 'Further than the sliders go'), h('ul', { class: 'stride-not-shown stride-beyond' }, ...stride.beyond.map((text) => h('li', {}, text)))] : []),
       h('h3', {}, 'Not shown'),
       h('ul', { class: 'stride-not-shown' }, ...stride.notShown.map((text) => h('li', {}, text))),
       h(
         'p',
         { class: 'move-note' },
-        `Which muscle works when, and the angles at the named moments of the stride: from the texts below, each row by the heading of its passage. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked "set by the builder" are this app's. One stride takes ${stride.seconds} seconds at the speed of life. The bending is a drawing, not a simulation.`,
+        `Which muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor${stride.floats ? ' and carries the body through the air while no foot is on the ground' : ''}, and everything marked "set by the builder" are this app's. One stride takes ${stride.seconds} seconds at the speed of life. The bending is a drawing, not a simulation.`,
       ),
       ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
     );

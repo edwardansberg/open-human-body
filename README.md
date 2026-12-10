@@ -1,10 +1,10 @@
 # Open Human Body
 
-An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten.
+An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it.
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
-**Status: early.** The body can be explored and moved at its large joints, and it has gaps, listed below. Animations such as walking are the next goals; see the [roadmap](docs/roadmap.md).
+**Status: early.** The body can be explored, moved at its joints and set walking and running on the spot, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
 
 ## Run it
 
@@ -79,7 +79,21 @@ What this is and is not:
 - The hip's angles are the chapter's less 10 degrees, and that is this app's doing. The chapter has the hip 30 degrees forward at the landing and 10 behind at the end of stance and does not say from where it counts. Drawn so under a pelvis that stands upright, the floor showed a fault: the landing foot hung 10 centimetres above it for a quarter of the stride. With every angle of the hip 10 degrees less, as if the chapter counted from a pelvis that leans forward by as much, the feet stand: the landing foot is about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on, the leaving foot leaves at about 57 per cent where the texts have 62, and late in its swing the swinging foot touches the floor's height for a moment. No text that states the count has been read; each key of the hip says "set by the builder" and why. The model's hip goes 17 degrees behind, so the 20 at the end of stance is drawn as 17.
 - The play keeps the true time of a stride on any machine; a slow machine shows fewer poses of it, and the panel says how many a second.
 - Nobody with anatomical training has checked the file.
-- Running is not in the app. It is the next goal on the [roadmap](docs/roadmap.md). Its angles are to be worked out from an open data set of measured runners, whose download is allowed and not yet made; it also needs a body that can leave the ground.
+
+## Running
+
+In the Move mode, "Running" under "Movements" sets the body running on the spot at 3.5 metres a second, with the same controls as walking. One stride takes 0.7 seconds at the speed of life, a number from the data set's paper. Twice in a stride no foot is on the ground. A line under the slider says which foot is on the ground, or "No foot on the ground", because in a small window the gap under the feet is three pixels at the most.
+
+What this is and is not:
+
+- The angles of hip, knee and ankle are worked out from an open data set of measured runners: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics", PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5, licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). They are the mean over 39 runners and both legs, on a treadmill in neutral shoes, 38 men and one woman; the paper describes the first 28 of them, and version 5 of the data has 39. No runner runs like the mean. The file keeps the mean at 23 or 24 places of the stride, rounded to a tenth of a degree, and the curve between them is the app's. The means are in `tools/running/measures.json`, the keys of the file are written from them by `tools/running/keys.mjs`, and none of the data set's own files is in the repository.
+- When a foot is on the ground is from the same data set, by its force on the ground: from the landing to 36 per cent of each leg's stride. While no foot is on the ground the body follows the arc of a free fall; that is the app's reckoning, not a measure.
+- The thigh is drawn 14 degrees further back than the hip was measured, and that is this app's doing. The data set counts the hip against the runner's pelvis, which leans forward; this model's pelvis stands upright. The 14 is one number for the whole stride, set by the builder and not measured. With it the body's height fits the runners' force poorly: in a stride the drawn body rises and falls 30 millimetres where the force says 80, and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor. Why is not established. The [debt register](docs/techdebt.md), TD-003, says how the number could become a measure.
+- Two joints go further than their sliders do, and the app says so under "Further than the sliders go". The ankle is drawn up by 23.5 degrees where its slider goes 13, as the runners were measured. The thigh goes 20.5 degrees behind the upright body where the hip's slider goes 17: that is the measure less the 14 degrees.
+- Which muscle works when is from one text: Tom F. Novacheck, "The biomechanics of running", Gait and Posture 7 (1998) 77-95. It is not under an open licence: it is cited for facts, by its section; no passage and no figure of it is in this repository, only single quoted words, and no copy of it is kept. It was read as text from a copy that is not the publisher's, and its figures were not read, so the nine rows are as coarse as its words: by halves of the time on the ground and of the time off it, with one per cent for the measured activity, the beginning of the quadriceps. That activity is from an older study with a stride of 0.6 seconds; the paper's own runners ran at 3.2 metres a second; the angles here are at 3.5, with a stride of 0.7 seconds. Seven rows are from its sections on the measured activity; two, the hip's flexors and gluteus medius, follow what it reckons from the joints' moments, and say so. Only the quadriceps' beginning is a number of the paper. Every other end of a row is a half that the builder reckoned or a place that the builder chose, and the row's note says which: the middle of stance, the middle of the swing, the whole swing for tibialis anterior, the end of "the first part of stance", and the times of the calf, which are taken from the quadriceps.
+- A mark's end is not a muscle's rest. The quadriceps and the calf are not marked in the second half of the time on the ground, because their measured activity has ended; the text says that their force is still there and that they push the body forward then. The app says so under "Not shown".
+- The toes are bent by the app so that they lie on the floor; the data set has no angle for them. The pelvis stands still, the trunk is not leaned, the arms hang and the body does not travel. The app lists these under "Not shown".
+- Nobody with anatomical training has checked the file.
 
 ## For developers and AI agents
 
@@ -87,7 +101,7 @@ What this is and is not:
 - [docs/dev/architecture.md](docs/dev/architecture.md): how the app is put together and where to change what.
 - [docs/dev/scripting-api.md](docs/dev/scripting-api.md): drive the running app from the browser console or a script.
 - [docs/dev/add-a-movement.md](docs/dev/add-a-movement.md): add a movement or a joint to the Move mode, from a passage of the reference to the test.
-- [docs/dev/add-an-animation.md](docs/dev/add-an-animation.md): add a predefined movement such as walking: one data file, written from a named text.
+- [docs/dev/add-an-animation.md](docs/dev/add-an-animation.md): add a predefined movement such as walking or running: one data file, written from a named text or from measured curves.
 - [docs/dev/add-a-place.md](docs/dev/add-a-place.md): add an entry to the "Places" list; the smallest complete change, good as a first one.
 - [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md): rebuild the model from the source data.
 - [docs/data-sources.md](docs/data-sources.md): every download and tool with its source, size and licence.
@@ -97,4 +111,5 @@ What this is and is not:
 
 - Code and documents: [MIT](LICENSE).
 - Body model data in `public/data/`: each source has a directory of its own for its model files and keeps its licence; the index beside them describes the parts of all sources. BodyParts3D is © The Database Center for Life Science, CC BY 4.0. The Z-Anatomy parts are CC BY-SA 4.0, share-alike: what you make from those files keeps that licence. See [DATA-LICENSE.md](DATA-LICENSE.md).
+- The angles of running in `src/content/animations/running.json` and the means in `tools/running/measures.json` are worked out from the running data set of Fukuchi, Fukuchi and Duarte, CC BY 4.0: keep its credit when you pass them on. See [DATA-LICENSE.md](DATA-LICENSE.md).
 - The process documents in `docs/framework/` come from [Progress-Driven SDLC](https://github.com/edwardansberg/progress-driven-sdlc) and keep [their notice](docs/framework/LICENSE).

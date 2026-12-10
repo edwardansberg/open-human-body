@@ -102,6 +102,17 @@ export function sortTracks(animation: Animation, has: (jointId: string, axis: st
   return { whole, sided, notShown };
 }
 
+/** The tracks that are played and go further than the model's joint does, in the order of the file. */
+export function beyondTracks(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, animation: Animation): AnimationTrack[] {
+  const played = new Set([...tracks.whole, ...tracks.sided]);
+  return animation.tracks.filter((track) => track.beyond !== undefined && played.has(track));
+}
+
+/** The lines of those tracks: what the panel says of them. */
+export function beyondWords(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, animation: Animation): string[] {
+  return beyondTracks(tracks, animation).map((track) => track.beyond!.says);
+}
+
 /** Every joint's turn at a place in the stride, for both sides of the body. */
 export function poseAt(tracks: { whole: readonly AnimationTrack[]; sided: readonly AnimationTrack[] }, at: number): PoseTurn[] {
   const turns: PoseTurn[] = [];
@@ -131,4 +142,87 @@ export function phaseAt(animation: Animation, at: number, side: string): Animati
 export function workingAt(animation: Animation, at: number, side: string): AnimationMuscle[] {
   const own = atOfSide(at, side);
   return animation.muscles.filter((row) => row.active.some((stretch) => inStretch(own, stretch.from, stretch.to)));
+}
+
+/** Metres a second, each second: how fast a falling body gains speed. */
+export const GRAVITY = 9.81;
+
+/**
+ * The sides of the body that have a foot on the ground at a place in the
+ * stride, as the file says it. A file without `ground` says nothing, and a
+ * foot carries the body at every place.
+ */
+export function onGround(animation: Animation, at: number): string[] {
+  const ground = animation.ground;
+  if (!ground) return [LEADING_SIDE, OTHER_SIDE];
+  return [LEADING_SIDE, OTHER_SIDE].filter((side) => inStretch(atOfSide(at, side), ground.from, ground.to));
+}
+
+/** In words for the panel: which foot is on the ground. */
+export function groundWords(sides: readonly string[]): string {
+  if (sides.length === 0) return 'No foot on the ground';
+  if (sides.length > 1) return 'Both feet on the ground';
+  const side = sides[0]!;
+  return `${side.charAt(0).toUpperCase()}${side.slice(1)} foot on the ground`;
+}
+
+/** A stretch of the stride in which no foot is on the ground: from the leaving of one foot to the landing of the other. */
+export interface Float {
+  from: number;
+  to: number;
+  /** Its length in per cent of the stride. */
+  length: number;
+}
+
+/** The floats of a stride: two when a foot is on the ground for less than half of it, else none. */
+export function floatsOf(animation: Animation): Float[] {
+  const ground = animation.ground;
+  if (!ground) return [];
+  const stance = wrap(ground.to - ground.from);
+  if (stance <= 0 || stance >= 50) return [];
+  const length = 50 - stance;
+  return [
+    { from: wrap(ground.to), to: wrap(ground.from + 50), length },
+    { from: wrap(ground.to + 50), to: wrap(ground.from), length },
+  ];
+}
+
+/** The float that a place of the stride lies in, and how far through it the place is, from 0 to 1. */
+export function floatAt(animation: Animation, at: number): { float: Float; share: number } | null {
+  for (const float of floatsOf(animation)) {
+    if (inStretch(at, float.from, float.to)) return { float, share: wrap(at - float.from) / float.length };
+  }
+  return null;
+}
+
+/**
+ * How high the body is lifted at a place in a float, in metres. Between the
+ * leaving of one foot and the landing of the other nothing carries the body,
+ * and it follows the arc of a thing thrown: from the lift it had at the
+ * leaving to the lift it has at the landing, in `seconds`, under gravity.
+ * The arc is this app's reckoning, from the time of the float alone.
+ */
+export function arcLift(liftAtLeaving: number, liftAtLanding: number, share: number, seconds: number): number {
+  return liftAtLeaving + (liftAtLanding - liftAtLeaving) * share + (GRAVITY / 2) * seconds * seconds * share * (1 - share);
+}
+
+/**
+ * The share of the view's height that the Move mode's legend takes from below, for "From the side" and "From the
+ * front": the floor is put above it. On a narrow window the legend is a strip across the whole lower edge, whichever
+ * way the body is seen. On a wide one it is a box in the lower left corner: from the side that is where the rear foot
+ * is at its leaving in most windows; from the front the feet stand clear of it unless the view is narrow.
+ * Null is no legend on the screen. At most 0.4: on a low window the body is not made smaller than that leaves it.
+ * @param feet on a wide window: how far from the view's left edge, in pixels, the feet come at the most when
+ *   nothing is taken off. Where that is right of the box (`legend.right`, by the same count) by 8 pixels or more, the
+ *   box hides no foot and nothing is taken off: the body is not made smaller for nothing. Where it is not given, the
+ *   box counts as hiding a foot from the side and none from the front.
+ */
+export function legendShare(from: 'side' | 'front', legend: { width: number; height: number; right?: number } | null, view: { width: number; height: number }, feet?: number): number {
+  if (!legend) return 0;
+  const strip = legend.width > view.width * 0.6;
+  if (!strip) {
+    const known = feet !== undefined && legend.right !== undefined;
+    if (known ? feet >= legend.right! + 8 : from !== 'side') return 0;
+  }
+  return Math.min(0.4, (legend.height + (strip ? 16 : 24)) / Math.max(1, view.height));
 }
