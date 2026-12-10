@@ -3,7 +3,7 @@
   "name": "Running",
   "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.",
   "sources": {
-    "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435. Licence CC BY 4.0. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
+    "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
     "novacheck": "Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section"
   },
   "strideSeconds": {
@@ -186,7 +186,7 @@
       "parts": ["rectus femoris"],
       "active": [{ "from": 57, "to": 79 }],
       "does": "of the four heads only this one works in the middle of the swing: it holds back the shank's swing to the rear as the knee bends",
-      "note": "The paper says \"midswing\" and gives no per cent: the middle third of the time off the ground is the builder's. In this file's curve the knee bends until 68 per cent.",
+      "note": "The paper says \"midswing\" and gives no per cent: the middle third of the time off the ground is the builder's. Its sentence that only rectus femoris is active then stands in its section on the quadriceps: that it speaks of the four heads, and not of every muscle, is the builder's reading. In this file's curve the knee bends until 68 per cent and straightens after it.",
       "source": "novacheck: section 3.1 (in midswing rectus femoris alone is active)"
     },
     {
@@ -194,49 +194,48 @@
       "parts": ["long head of biceps femoris", "semitendinosus", "semimembranosus"],
       "active": [{ "from": 68, "to": 18 }],
       "does": "the muscles at the back of the thigh stretch the hip, and just before the landing they brake the shank as the knee straightens",
-      "note": "The paper gives the two halves and no per cent. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.",
-      "source": "novacheck: section 3.2 (they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing)"
+      "note": "The paper calls the measured times of the hamstrings, the hip's extensors and the calf \"similar\" to those of the quadriceps, and it says that the hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The row takes these two halves, which is the builder's choice between the two; the paper gives no per cent. In this file's curve the thigh still comes forward until 83 per cent; the paper has the hip's extensors shorten after the hip's greatest bend. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.",
+      "source": "novacheck: section 3.2 (times similar to those of the quadriceps; they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing); section 5.3 (the extensors shorten after the hip's greatest bend)"
     },
     {
       "name": "gluteus maximus, with the hamstrings",
       "parts": ["gluteus maximus"],
       "active": [{ "from": 68, "to": 18 }],
-      "does": "the great muscle of the buttock stretches the hip and pulls the body forward over the foot; the paper thinks it likely that the hip's extensors work only while they shorten",
-      "note": "The paper says \"the hip extensors\" and names gluteus maximus beside the hamstrings. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.",
-      "source": "novacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named)"
+      "does": "the great muscle of the buttock stretches the hip; the paper thinks it likely that the hip's extensors work only while they shorten",
+      "note": "Where the paper speaks of the measured activity it says \"the hip extensors\"; it names gluteus maximus, beside the hamstrings, only where it concludes from the joints' moments. The row's times are taken as the hamstrings' are, and their note says how. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.",
+      "source": "novacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named for the hip's stretching)"
     },
     {
       "name": "gastrocnemius and soleus, around the landing",
       "parts": ["soleus", "medial head of gastrocnemius", "lateral head of gastrocnemius"],
       "active": [{ "from": 87, "to": 18 }],
       "does": "the calf works from before the landing to the middle of the time on the ground; the paper says that it works both while it lengthens and while it shortens",
-      "note": "The paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, which is the builder's reading. The gastrocnemius is two heads in this model, as in this app's table of the ankle.",
+      "note": "The paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, and their end at the middle of this file's time on the ground; both are the builder's reading. Marked are the soleus and the two heads of the gastrocnemius, from this app's table of the ankle, \"Point the foot down\"; the plantaris and the table's other muscles are not marked, because the paper names gastrocnemius and soleus alone.",
       "source": "novacheck: section 3 (the calf's measured activity ends in midstance); section 3.2 (times similar to those of the quadriceps; lengthening and shortening)"
     },
     {
       "name": "tibialis anterior, in the swing",
       "parts": ["tibialis anterior"],
       "active": [{ "from": 36, "to": 100 }],
-      "how": "shortening",
       "does": "the muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first",
-      "note": "The paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. The other muscles that this app's table of the ankle names for lifting the foot are not marked, because the paper names tibialis anterior alone.",
-      "source": "novacheck: section 3.3 (it draws the foot up in swing, shortening, and lets the hindfoot land first)"
+      "note": "The paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.",
+      "source": "novacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)"
     },
     {
       "name": "tibialis anterior, as the forefoot comes down",
       "parts": ["tibialis anterior"],
       "active": [{ "from": 0, "to": 6 }],
       "how": "lengthening",
-      "does": "it controls how the forefoot is lowered to the ground after the heel has landed",
-      "note": "The paper says \"the first part of stance\" and gives no per cent: the row ends at 6 per cent, where the forefoot is on the floor in this file's drawing. The paper's reckoned moment at the ankle turns to the calf's side at 5 to 10 per cent.",
-      "source": "novacheck: section 3.3 (it controls the lowering of the forefoot in the first part of stance, lengthening); section 5.3 (the ankle's moment)"
+      "does": "it controls how the forefoot is lowered to the ground after the heel has landed, and it is drawn longer while it works",
+      "note": "The paper says \"the first part of stance\" and gives no per cent: the row ends at 6 per cent, set by the builder; in this file's drawing the forefoot reaches the floor at 5.5. The paper's reckoned moment at the ankle turns to the calf's side at 5 to 10 per cent. Where it reckons the moments it speaks of the muscles at the front of the shin, more than one, and names none: marked is the one that its section on the measured activity names.",
+      "source": "novacheck: section 3.3 (it controls the lowering of the forefoot in the first part of stance, lengthening); section 5.3 (the muscles at the front of the shin lengthen as the forefoot is lowered; the ankle's moment)"
     },
     {
       "name": "psoas major and iliacus, from the push into the swing",
       "parts": ["psoas major", "iliacus"],
       "active": [{ "from": 18, "to": 68 }],
       "does": "the hip's flexors first brake the thigh as it swings back, which stretches the tendon of the psoas; as the foot leaves the tendon gives that back, and the psoas pulls the thigh forward into the swing",
-      "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it. The table's other flexors are not marked: the paper names none of them here, and its measured activity has rectus femoris at other times.",
+      "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas alone: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it, and so the iliacus with it, on the table's word and not on the paper's. The table's other flexors, tensor fasciae latae among them, are not marked as flexors, because the paper names none of them so; one of them, rectus femoris, has its own two rows from the measured activity, and the second of those overlaps this row from 57 to 68 per cent.",
       "source": "novacheck: section 5.3 (the hip's flexors lead from the second half of stance through the first half of swing; the tendon of the psoas); section 5.5 (the psoas pulls the thigh forward)"
     },
     {
@@ -244,7 +243,7 @@
       "parts": ["gluteus medius"],
       "active": [{ "from": 0, "to": 36 }],
       "does": "it holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens",
-      "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. Gluteus minimus, which this app's table of the hip names beside it, is not marked: the paper names gluteus medius alone.",
+      "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. The paper says the hip's abductors, chiefly gluteus medius. Gluteus minimus, which this app's table of the hip, \"Move the leg out sideways\", names beside it, and that table's helpers are not marked: gluteus medius is the only one that the paper names.",
       "source": "novacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)"
     }
   ],
@@ -286,8 +285,8 @@
       "source": "novacheck: section 3 (the force is still present after the measured activity of the calf and the quadriceps ends in midstance); section 5.5 (in the second half of stance the quadriceps and the calf push)"
     },
     {
-      "says": "The muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, and one per cent, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.",
-      "source": "novacheck: sections 3 to 3.3 (the measured activity, with its figure adapted from an older study), 4.1 and the captions of its figures 5 and 6 (its own runners), 5.3 and 5.4 (the moments)"
+      "says": "The muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, with one per cent for the measured activity, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.",
+      "source": "novacheck: sections 3 to 3.3 (the measured activity, with its figure adapted from an older study), the speed and the toe-off of its own runners as read on 2026-12-04, the place in the paper not noted; 5.3 and 5.4 (the moments)"
     }
   ]
 }

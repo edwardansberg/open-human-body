@@ -375,7 +375,11 @@ describe('the files of the predefined movements', () => {
       it('marks a muscle at every step of the slider, so that the look of the body does not switch while it plays', () => {
         // Where nothing is marked the model draws the whole body solid, and see-through where something is
         // (BodyModel.setMarks). A place without a row on either leg would switch the look within the stride.
-        for (let at = 0; at < 100; at += 0.5) {
+        // The play stands at any place, not only on the slider's steps: so also at, just before and just after every
+        // place where a row begins or ends, on either leg.
+        const ends = animation.muscles.flatMap((row) => row.active.flatMap((a) => [a.from, a.to, a.from + 50, a.to + 50]));
+        const places = [...Array.from({ length: 200 }, (_, i) => i / 2), ...ends.flatMap((end) => [end - 0.001, end, end + 0.001])].map((at) => ((at % 100) + 100) % 100);
+        for (const at of places) {
           expect(workingAt(animation, at, 'right').length + workingAt(animation, at, 'left').length, `at ${at}`).toBeGreaterThan(0);
         }
       });
@@ -604,6 +608,28 @@ describe('running, as the file has it', () => {
       for (const side of ['right', 'left']) expect(workingAt(running, at, side).length, `${side} at ${at}`).toBeGreaterThan(0);
     }
   });
+
+  it('holds every row to its stretch, to its word for how the muscle works, to a section of the paper and to a note', () => {
+    // 87 is the paper's one per cent for the measured activity. 0, 18, 36 and 68 are the landing, the leaving and the
+    // halves of this file's time on and off the ground; 57, 79 and 6 are places that the builder chose.
+    expect(running.muscles.map((row) => [row.name.split(',')[0], row.active.map((a) => `${a.from} to ${a.to}`).join('; '), row.how ?? 'not said'])).toEqual([
+      ['quadriceps', '87 to 18', 'not said'],
+      ['rectus femoris alone', '57 to 79', 'not said'],
+      ['hamstrings', '68 to 18', 'not said'],
+      ['gluteus maximus', '68 to 18', 'not said'],
+      ['gastrocnemius and soleus', '87 to 18', 'not said'],
+      ['tibialis anterior', '36 to 100', 'not said'],
+      ['tibialis anterior', '0 to 6', 'lengthening'],
+      ['psoas major and iliacus', '18 to 68', 'not said'],
+      ['gluteus medius', '0 to 36', 'not said'],
+    ]);
+    for (const row of running.muscles) {
+      expect(row.source, row.name).toMatch(/^novacheck: section \d/);
+      expect((row.note ?? '').length, row.name).toBeGreaterThan(60);
+    }
+    // Only the two rows from the moments say that they are not from measured activity.
+    expect(running.muscles.filter((row) => /not from measured activity/.test(row.note ?? '')).map((row) => row.name.split(',')[0])).toEqual(['psoas major and iliacus', 'gluteus medius']);
+  });
 });
 
 describe('the legend at the foot of the view, for "From the side" and "From the front"', () => {
@@ -613,21 +639,29 @@ describe('the legend at the foot of the view, for "From the side" and "From the 
     expect(legendShare('front', { width: 368, height: 39 }, { width: 380, height: 253 })).toBeCloseTo(55 / 253, 10);
   });
 
-  it('is taken off on a wide window from the side only, where its box lies over the rear foot and the floor', () => {
+  it('counts, where nobody says how far the feet come, as hiding a foot from the side and none from the front', () => {
     // A window 1280 by 800, as measured on 2026-12-10: a view 720 by 725 and a box 250 by 175.
     expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 725 })).toBeCloseTo(199 / 725, 10);
     expect(legendShare('front', { width: 250, height: 175 }, { width: 720, height: 725 })).toBe(0);
   });
 
+  it('is taken off from the front too where the view is so narrow that a foot would stand under the box', () => {
+    const box = { width: 250, height: 175, right: 260 };
+    // 1024 by 768, as measured on 2026-12-10: a view 464 by 693, where the right foot comes to 168 pixels from the left.
+    expect(legendShare('front', box, { width: 464, height: 693 }, 168)).toBeCloseTo(199 / 693, 10);
+    // 1280 by 800: a view 720 by 725, where it comes to 293 pixels, clear of the box.
+    expect(legendShare('front', box, { width: 720, height: 725 }, 293)).toBe(0);
+  });
+
   it('is not taken off on a wide window where the feet do not come as far to the left as the box', () => {
     // A window 820 by 760, as measured on 2026-12-10: a view 820 by 351, the box 250 by 175 ending 260 pixels from the
-    // left, and the feet coming to 308 pixels from the left at the most.
+    // left, and the feet coming to 299 pixels from the left at the most, the swing's reach and 5 cm more counted in.
     const box = { width: 250, height: 175, right: 260 };
-    expect(legendShare('side', box, { width: 820, height: 351 }, 308)).toBe(0);
+    expect(legendShare('side', box, { width: 820, height: 351 }, 299)).toBe(0);
     expect(legendShare('side', box, { width: 820, height: 351 }, 268)).toBe(0);
     expect(legendShare('side', box, { width: 820, height: 351 }, 267)).toBe(0.4);
-    // 1280 by 800: a view 720 by 725, where the feet come to 150 pixels, under the box.
-    expect(legendShare('side', box, { width: 720, height: 725 }, 150)).toBeCloseTo(199 / 725, 10);
+    // 1280 by 800: a view 720 by 725, where the feet come to 130 pixels, under the box.
+    expect(legendShare('side', box, { width: 720, height: 725 }, 130)).toBeCloseTo(199 / 725, 10);
     // The strip of a narrow window lies under the feet wherever they are.
     expect(legendShare('side', { width: 368, height: 39, right: 374 }, { width: 380, height: 253 }, 500)).toBeCloseTo(55 / 253, 10);
   });

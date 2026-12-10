@@ -85,7 +85,7 @@ export class App {
     /** The floats of the stride, where no foot is on the ground, each with the body's lift at the leaving and at the landing. */
     floats: { from: number; liftFrom: number; liftTo: number }[];
   } | null = null;
-  private readonly strideParts = new Map<string, number[]>();
+  private readonly strideParts = new Map<AnimationMuscle, Map<string, number[]>>();
 
   private constructor(
     readonly catalog: Catalog,
@@ -827,19 +827,24 @@ export class App {
     // The legs swing about so far before and behind the body.
     const reach = 0.4;
     const fill = 0.92;
-    // The legend lies at the foot of the view: across it on a narrow window, in its left corner on a wide one, where
-    // from the side the rear foot is at its leaving. The box is drawn out downwards by as much, so that the feet and
-    // the floor stand above it.
+    // The legend lies at the foot of the view: across it on a narrow window, in its left corner on a wide one. Where
+    // it would lie over the feet, the box is drawn out downwards by as much, so that the feet and the floor stand
+    // above it; where it would not, the body keeps its size, and an end of the floor may lie under the legend.
     const canvas = document.getElementById('view') as HTMLElement;
     const legend = document.getElementById('move-legend');
     const frame = (below: number): View => this.navigation.viewOfBox([body.min[0], -below, body.min[2] - reach], [body.max[0], body.max[1], body.max[2] + reach], fill, from === 'side' ? [-1, 0, 0] : [0, 0, 1]);
-    // How far to the left the feet come when nothing is taken off: the lower corners of the box, seen from there.
+    // How far to the left the feet come when nothing is taken off, seen from there. From the side: the lower corners
+    // of the body's box, drawn out a little further than the view's own box, so that a toe at the end of its swing is
+    // inside. From the front the legs do not swing sideways: as wide as the parts that lie wholly below the ankles.
+    const swing = reach + 0.05;
+    const low = this.catalog.boundsOf(this.catalog.parts.flatMap((part, index) => (part.max[1] < 0.15 ? [index] : [])));
+    const across = from === 'side' ? [body.min[0], body.max[0]] : [low.min[0], low.max[0]];
     const plain = frame(0);
     const probe = this.viewer.camera.clone();
     probe.position.set(...plain.position);
     probe.lookAt(...plain.target);
     probe.updateMatrixWorld();
-    const feet = Math.min(...[body.min[0], body.max[0]].flatMap((x) => [body.min[2] - reach, body.max[2] + reach].map((z) => ((probe.position.clone().set(x, 0, z).project(probe).x + 1) / 2) * canvas.clientWidth)));
+    const feet = Math.min(...across.flatMap((x) => [body.min[2] - swing, body.max[2] + swing].map((z) => ((probe.position.clone().set(x, 0, z).project(probe).x + 1) / 2) * canvas.clientWidth)));
     const lies = legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight, right: legend.getBoundingClientRect().right - canvas.getBoundingClientRect().left } : null;
     const covered = legendShare(from, lies, { width: canvas.clientWidth, height: canvas.clientHeight }, feet);
     const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
@@ -867,12 +872,17 @@ export class App {
 
   /** The model's parts that a row of muscles names, on one side of the body. */
   private partsOfRow(row: AnimationMuscle, side: string): number[] {
-    const key = `${side} ${row.name}`;
-    let found = this.strideParts.get(key);
+    // Kept by the row itself, not by its name: two movements may each have a row of one name with other parts.
+    let sides = this.strideParts.get(row);
+    if (!sides) {
+      sides = new Map();
+      this.strideParts.set(row, sides);
+    }
+    let found = sides.get(side);
     if (!found) {
       const wanted = new Set(row.parts);
       found = this.catalog.parts.flatMap((part, index) => (part.side === side && wanted.has(plainName(part.name)) ? [index] : []));
-      this.strideParts.set(key, found);
+      sides.set(side, found);
     }
     return found;
   }

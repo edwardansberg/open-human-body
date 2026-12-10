@@ -19,7 +19,7 @@ Every number and every row of muscles needs a text that says it, and you must ha
 
 - A new text is a new source, and a new source needs the owner's word before you use it. Ask, and name: author, title, year, where it can be read, and what its licence allows.
 - Take facts only: a number of degrees, a per cent of the stride, which muscle works when and what it does. Say them in your own words. Copy none of the text's sentences, tables or figures into the repository, unless its licence allows it and the owner has said yes.
-- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download. A data set whose licence asks for credit is named with its licence and with what you changed in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog in `index.html`. Its own files stay in `.cache/`, which Git ignores.
+- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download. A data set whose licence asks for credit is named with its authors, its title, its address, its licence with the licence's address, and what you changed, in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog. The dialog is the one place where an animation touches a file of the app: a new item in the list `about-movements` in `index.html`, after the pattern of running's. The test of the credit knows running's data set alone; add yours to it. Its own files stay in `.cache/`, which Git ignores.
 - If a site answers an automated reader with a refusal or a check for robots, leave it alone and say so. Do not go around it.
 - Two texts may be read to compare, and never as a source of rows: OpenStax "Anatomy and Physiology" and StatPearls.
 
@@ -198,7 +198,7 @@ One row for a muscle or a group in one role. The same muscle may have several ro
 
 Ligaments are not marked in an animation.
 
-At every place of the stride at least one row must hold, on either leg, and a test asks for it. The reason is the model's look: while something is marked it draws every other soft part see-through, and where nothing is marked it draws the body solid, so a stretch without a row makes the whole body switch its look twice in every stride. If your texts name no muscle for a stretch, do not invent a row: say so to the owner, because the app must then first learn to keep the look. Where a muscle's mark ends although the muscle still works, as with running's quadriceps in the push, say that under `notShown`: a learner reads a missing mark as a resting muscle.
+At every place of the stride at least one row must hold, on either leg, and a test asks for it. The reason is the model's look: while something is marked it draws every other soft part see-through, and where nothing is marked it draws the body solid, so a stretch without a row makes the whole body switch its look, and since the left leg follows half a stride later, at least four times in every stride. If your texts name no muscle for a stretch, do not invent a row: say so to the owner, because the app must then first learn to keep the look. Where a muscle's mark ends although the muscle still works, as with running's quadriceps in the push, say that under `notShown`: a learner reads a missing mark as a resting muscle.
 
 ### `notShown`
 
@@ -264,7 +264,7 @@ rows.join('\n');
 
 A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. In a float both feet should be above 0; a foot at 0 there is one that the arc would have put under the floor, and it tells you that the angles or the time of the float are off. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
 
-Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" no part of the body lies under the legend.
+Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" and after "From the front" no part of the body lies under the legend.
 
 ## Your handover
 

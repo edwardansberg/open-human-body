@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import running from '../src/content/animations/running.json';
 import type { AnimationKey } from '../src/content/animations';
@@ -59,6 +61,15 @@ describe('the tool that writes the keys of running', () => {
     expect(stretches((at: number) => at >= 95 || at <= 3)).toBe('95 to 3');
     expect(stretches((at: number) => at === 10 || (at >= 20 && at < 21))).toBe('10 to 10 and 20 to 20.5');
     expect(stretches(() => false)).toBe('');
+  });
+});
+
+describe('the example of the guide', () => {
+  it('is the ankle\'s line as the file has it, word for word', () => {
+    const guide = readFileSync(join(__dirname, '..', 'docs', 'dev', 'add-an-animation.md'), 'utf8');
+    const ankle = running.tracks.find((track) => track.joint === 'ankle')!.beyond!;
+    expect(guide).toContain(JSON.stringify(ankle.says));
+    expect(guide).toContain(JSON.stringify(ankle.source));
   });
 });
 

@@ -123,16 +123,24 @@ describe('the measures of running that are in the repository', () => {
     const root = join(__dirname, '..');
     const read = (path: string) => readFileSync(join(root, path), 'utf8').replace(/\s+/g, ' ');
     const running = JSON.parse(readFileSync(join(root, 'src/content/animations/running.json'), 'utf8')) as { sources: Record<string, string> };
-    const about = read('index.html');
+    // Of each document only the part on this data set is read, so that another source's words cannot stand in.
+    const part = (text: string, from: string, to?: string) => {
+      const start = text.indexOf(from);
+      expect(start, from).toBeGreaterThan(-1);
+      const end = to ? text.indexOf(to, start) : -1;
+      return text.slice(start, end > start ? end : undefined);
+    };
     const places = {
       'running.json': running.sources.fukuchi!,
-      'the About dialog': about.slice(about.indexOf('id="about-dialog"')),
-      'DATA-LICENSE.md': read('DATA-LICENSE.md'),
-      'docs/data-sources.md': read('docs/data-sources.md'),
+      'the About dialog': part(read('index.html'), 'id="about-movements"', '</ul>'),
+      'DATA-LICENSE.md': part(read('DATA-LICENSE.md'), '## `src/content/animations/running.json`'),
+      'docs/data-sources.md': part(read('docs/data-sources.md'), '### The running data set', '## Software'),
     };
     for (const [place, text] of Object.entries(places)) {
-      expect(text, place).toContain('Fukuchi');
-      expect(text, place).toContain('https://doi.org/10.6084/m9.figshare.4543435');
+      expect(text, place).toContain('Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte');
+      expect(text, place).toContain('A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics');
+      expect(text, place).toContain('https://doi.org/10.6084/m9.figshare.4543435.v5');
+      expect(text, place).toContain('https://creativecommons.org/licenses/by/4.0/');
       expect(text, place).toMatch(/CC BY 4\.0|Creative Commons Attribution 4\.0 International/);
       expect(text, place).toMatch(/14 degrees (were|are) taken off the hip's angle/);
       expect(text, place).toMatch(/mean over (the|39) runners and both legs/);

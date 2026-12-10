@@ -1,6 +1,6 @@
 {
-  "about": "Worked out by tools/running/measures.mjs: means over the runners of a public data set, at each per cent of a leg's stride from its landing. No runner's own numbers are here.",
-  "credit": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435, licence CC BY 4.0. Changes: the mean over the runners and both legs was taken and rounded.",
+  "about": "Worked out by tools/running/measures.mjs: means over the runners of a public data set, at each per cent of a leg's stride from its landing. No runner's own curve is here; the least and the greatest leaving of the foot are each one runner's number.",
+  "credit": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded.",
   "speed": 3.5,
   "runners": 39,
   "strideSeconds": {

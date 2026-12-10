@@ -290,7 +290,7 @@ export class MovePanel {
         input.addEventListener('input', () => this.actions.setStride(Number(input.value)));
         const legs = stride.legs.map(() => h('p', { class: 'stride-leg' }));
         const rate = h('span', { class: 'stride-rate', title: 'How many poses of the stride this machine draws in a second. The stride takes its true time on any machine; a slow one shows fewer poses of it.' }, '');
-        // Said in words as well: on a small window the gap between the feet and the floor is two or three pixels.
+        // Said in words as well: on a small window the gap between the feet and the floor is three pixels at the most.
         const ground = stride.ground === null ? null : h('p', { class: 'stride-leg stride-ground', title: 'Which foot is on the ground at this place of the stride' });
         this.strideParts = { play, input, output, rate, speed, legs, ground };
         this.strideBox.replaceChildren(

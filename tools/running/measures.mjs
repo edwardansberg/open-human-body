@@ -178,7 +178,7 @@ export function measure(files) {
 }
 
 function readData() {
-  if (!existsSync(DATA)) throw new Error(`${DATA} is not there: the files of the data set are not in the repository; docs/dev/running-data.md says which they are`);
+  if (!existsSync(DATA)) throw new Error(`${DATA} is not there: the files of the data set are not in the repository; tools/running/files.txt names them and docs/data-sources.md says where they are from`);
   const names = readdirSync(DATA).filter((name) => /^RBDS\d+processed\.txt$/.test(name));
   const files = Object.fromEntries(names.map((name) => [name, readFileSync(join(DATA, name), 'utf8')]));
   return measure(files);
@@ -187,8 +187,8 @@ function readData() {
 /** The file that goes into the repository: means over the runners, with the credit. */
 export function asFile(m) {
   return {
-    about: 'Worked out by tools/running/measures.mjs: means over the runners of a public data set, at each per cent of a leg\'s stride from its landing. No runner\'s own numbers are here.',
-    credit: 'Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435, licence CC BY 4.0. Changes: the mean over the runners and both legs was taken and rounded.',
+    about: 'Worked out by tools/running/measures.mjs: means over the runners of a public data set, at each per cent of a leg\'s stride from its landing. No runner\'s own curve is here; the least and the greatest leaving of the foot are each one runner\'s number.',
+    credit: 'Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5, licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded.',
     speed: SPEED_METRES_A_SECOND,
     runners: m.runners,
     strideSeconds: { value: STRIDE_SECONDS, says: "from the paper's Table 4, 85.68 strides a minute, 28 runners; the files hold no time" },
