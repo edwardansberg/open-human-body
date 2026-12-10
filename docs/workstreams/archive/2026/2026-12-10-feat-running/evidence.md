@@ -1,6 +1,6 @@
 # Running: what was measured
 
-Measures of goal 9, slice by slice, each with its date, its revision and what it does not cover. The plan is [plan.md](/docs/workstreams/active/feat-running/plan.md).
+Measures of goal 9, slice by slice, each with its date, its revision and what it does not cover. The plan is [plan.md](/docs/workstreams/archive/2026/2026-12-10-feat-running/plan.md).
 
 ## Slice 1, the float in the player
 
@@ -8,7 +8,7 @@ Built before slice 0 because it needs none of the data set. Measured on 2026-12-
 
 ### The made-up movement
 
-No real movement with a float exists yet. The trial used [hop-test.json](/docs/workstreams/active/feat-running/trial/hop-test.json): walking's angles and rows, a stride of 0.7 seconds, and `ground` from 0 to 35. It is not a movement of a body; walking's legs do not push off. It was put into the app's list for the trial and taken out again before the checks and the commit.
+No real movement with a float exists yet. The trial used [hop-test.json](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/hop-test.json): walking's angles and rows, a stride of 0.7 seconds, and `ground` from 0 to 35. It is not a movement of a body; walking's legs do not push off. It was put into the app's list for the trial and taken out again before the checks and the commit.
 
 - Read by script at every whole per cent, 0 to 99: no foot under the floor anywhere (the lowest `clearance` is 0).
 - In stance, 0 to 34 and 50 to 84: the lower foot at 0, as in walking.
@@ -54,7 +54,7 @@ No file of running is written. The float finds a count, but which one depends on
 
 ### How it was measured
 
-On the working tree on top of `07f0fa0`, whose code is that of `75a894e`, in the preview, with the app's own posing and the model's bones. For each run the stride was drawn from the mean curves of [measures.json](/tools/running/measures.json), the hip less the count, at every whole per cent, and the lowest point of the heel bone, of the bones of the ball and of the toes of both feet was read. The script in its last form: [floor-measure.js](/docs/workstreams/active/feat-running/trial/floor-measure.js); run again for count 14 it gave a kept row digit for digit. The kept rows: [floor-results.txt](/docs/workstreams/active/feat-running/trial/floor-results.txt), 81 of 107 runs; of round 1 four rows and two sentences are kept.
+On the working tree on top of `07f0fa0`, whose code is that of `75a894e`, in the preview, with the app's own posing and the model's bones. For each run the stride was drawn from the mean curves of [measures.json](/tools/running/measures.json), the hip less the count, at every whole per cent, and the lowest point of the heel bone, of the bones of the ball and of the toes of both feet was read. The script in its last form: [floor-measure.js](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/floor-measure.js); run again for count 14 it gave a kept row digit for digit. The kept rows: [floor-results.txt](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/floor-results.txt), 81 of 107 runs; of round 1 four rows and two sentences are kept.
 
 - Round 1: counts 0 to 28 in steps of 2, the ankle as measured and held to the model's 13 degrees, the toes stiff.
 - Rounds 2 and 3: counts 7, 10, 12, 14 and 17, the toes bent up by the floor (one run stiff), the ankle both ways.
@@ -125,7 +125,7 @@ Reported evidence; the builder checked what it names.
 Two sub-agents estimated the count at the same time, each without the builder's numbers and without the other's.
 
 - A reckoning of the leg as stiff links, from the repository alone, in the plane and once more in three dimensions: the flat foot at 6 to 7, mid-stance alone 10, the body's height 11 to 14 by its mean error and 15 to 19 by its largest, the float 16 to 17 by heel and ball. Its pick 12, its range 7 to 19. It found the same failure at the landing at every count. With a shoe's sole of its own setting, and the hip held, its best largest difference in the height went from 29.5 mm, at count 19, to 19.0 mm, at count 17: about a third less. And from 12 to 18 per cent its linked leg carries the hip over the ankle at 2.7 metres a second against the belt's 3.5, which nobody here has explained. For the right foot at its landing its numbers agree with the builder's within 2 mm (71.1 and 16.8 mm at counts 0 and 4 against 69.8 and 17.0); elsewhere the two ways differ by up to about 8 mm.
-- Published measures, read on the web: its pick 17, its range 13 to 21. The range is the sub-agent's own; the two sums in the [notes](/docs/workstreams/active/feat-running/sources.md), "The pelvis's lean, read on 2026-12-09", give 17 and 13.7.
+- Published measures, read on the web: its pick 17, its range 13 to 21. The range is the sub-agent's own; the two sums in the [notes](/docs/workstreams/archive/2026/2026-12-10-feat-running/sources.md), "The pelvis's lean, read on 2026-12-09", give 17 and 13.7.
 
 Three sceptic sub-agents attacked the first form of this section, which said that no single number fits, and two attacked the second, which said that the count is 14. What they showed, and what was done:
 
@@ -148,7 +148,7 @@ Not covered: nothing was drawn or clicked as running, since no file exists, and 
 
 ## Slice 2, the file: built and measured on 2026-12-09
 
-After the owner session's answers of 2026-12-09 ([approval](/docs/workstreams/active/feat-running/approval.md), last section): count 14, the hip and the ankle as measured and past their limits where the track says so, the toes bent.
+After the owner session's answers of 2026-12-09 ([approval](/docs/workstreams/archive/2026/2026-12-10-feat-running/approval.md), the section of that date): count 14, the hip and the ankle as measured and past their limits where the track says so, the toes bent.
 
 ### What was built
 
@@ -162,7 +162,7 @@ After the owner session's answers of 2026-12-09 ([approval](/docs/workstreams/ac
 
 ### The measure of the file
 
-Made in the preview with the file and not with the mean curves: [rows](/docs/workstreams/active/feat-running/trial/running-file-rows.txt), 200 poses, every half per cent, all kept. It was made twice: after the first build, and again after the sceptics' findings, when the file's texts had changed and its keys had not. The figures are the same.
+Made in the preview with the file and not with the mean curves: [rows](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/running-file-rows.txt), 200 poses, every half per cent, all kept. It was made twice: after the first build, and again after the sceptics' findings, when the file's texts had changed and its keys had not. The figures are the same.
 
 - R5 and R2: while a foot is on the ground by the file, it is 0.0 mm above the floor at every half per cent; no foot is under the floor anywhere.
 - The float: the body lands 16.5 mm lower than it left in the first float and 15.9 in the second; the force says 14.3. The trial with the mean curves had 16.1.
@@ -196,7 +196,7 @@ The eight sub-agents' reports are not the builder's check: each change above was
 
 ## Slice 3: the muscles, the credit, the framing; built and measured on 2026-12-10
 
-After the owner session's look at slice 2 and its four answers of 2026-12-10 ([approval](/docs/workstreams/active/feat-running/approval.md), last section). The paper was read again on that day; the builder's notes of it are in [sources](/docs/workstreams/active/feat-running/sources.md), last section.
+After the owner session's look at slice 2 and its four answers of 2026-12-10 ([approval](/docs/workstreams/archive/2026/2026-12-10-feat-running/approval.md), the section on the look at slice 2). The paper was read again on that day; the builder's notes of it are in [sources](/docs/workstreams/archive/2026/2026-12-10-feat-running/sources.md), last section.
 
 ### What was built
 
@@ -212,7 +212,7 @@ After the owner session's look at slice 2 and its four answers of 2026-12-10 ([a
 ### Where this differs from the plan
 
 - The calf begins at 87 per cent with the quadriceps. The plan had it "with" the hamstrings and the hip's extensors, from 68. The paper read again gives the calf no time of its own; its times are "similar" to those just described, which are the quadriceps', and its measured activity ends in midstance.
-- "The hip's extensors" are drawn as gluteus maximus alone, beside the hamstrings' own row. That adductor magnus and tensor fasciae latae have no row is the owner session's sixth answer of 2026-12-04 and no departure; the [sources](/docs/workstreams/active/feat-running/sources.md), last section, say why.
+- "The hip's extensors" are drawn as gluteus maximus alone, beside the hamstrings' own row. That adductor magnus and tensor fasciae latae have no row is the owner session's sixth answer of 2026-12-04 and no departure; the [sources](/docs/workstreams/archive/2026/2026-12-10-feat-running/sources.md), last section, say why.
 - "The hip's flexors" are drawn as psoas major and iliacus, the one row of the app's table that holds the psoas, which the paper names; the iliacus is marked on the table's word, not on the paper's. The table's other flexors are not marked as flexors.
 - Tibialis anterior has two rows: the paper gives it two tasks, to draw the foot up in swing and to control the lowering of the forefoot after the landing, the second lengthening. The first row has no word for how the muscle works, because the notes of the paper have none for it.
 - The plan said that each row names the copy of the paper that was read. It is named once, under the file's `sources`, and each row cites the paper by its section.
@@ -249,7 +249,7 @@ Measured in the preview: by real clicks on the buttons at 380 by 719, 1024 by 76
 
 ### Walking with its hip not held
 
-The owner session asked for it once, numbers only. Made in the preview on the tree of `1821e2d`; walking's file was not changed, and its hip's key at 50 per cent was set from 17 to 20 degrees behind in the page's memory alone and set back. All 200 rows of both runs: [rows](/docs/workstreams/active/feat-running/trial/walking-hip-not-held.txt).
+The owner session asked for it once, numbers only. Made in the preview on the tree of `1821e2d`; walking's file was not changed, and its hip's key at 50 per cent was set from 17 to 20 degrees behind in the page's memory alone and set back. All 200 rows of both runs: [rows](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/walking-hip-not-held.txt).
 
 - The landing foot at the landing: 28.4 mm above the floor as released, 15.7 with the hip not held (the left foot at 50 per cent: 28.9 and 16.2).
 - It reaches the floor at 6.5 per cent as released, at 5.5 not held.
@@ -266,7 +266,7 @@ In the app's browser pane, which was hidden: every look is a picture that the to
 - 380 by 719, by real clicks: a link of running at 36 per cent; "From the side"; "Play" and "Pause"; a click on the slider's middle, which set 50 per cent; "From the front"; "Leave", after which the body is solid and at rest and the address has no stride; "Walking" under "Movements", which left the view where it was; "From the side" for walking; "About", which shows the data set's credit with its two links inside the dialog's width; "Help", which shows the entry "Running". No sideways overflow of the page, the panel or the dialogs.
 - The three speeds, set by the tool's form fill on the list and not by a click in the list: while playing, a stride took 0.705 seconds as in life, 1.401 at half speed and 2.824 at a quarter, timed over 0.9 to 1.3 seconds each.
 - 1280 by 800, by real clicks: "From the side", "Play", "Pause", "From the front". The marks change on both legs; no sideways overflow.
-- Running's 200 rows, measured again on the tree of `2364dee`: figure for figure those of slice 2 ([rows](/docs/workstreams/active/feat-running/trial/running-file-rows.txt)). No standing foot off the floor, none under it.
+- Running's 200 rows, measured again on the tree of `2364dee`: figure for figure those of slice 2 ([rows](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/running-file-rows.txt)). No standing foot off the floor, none under it.
 - The list of rows is long: at 380 by 719 the panel under the slider is about 4,700 pixels high at 3 per cent of the stride, with six rows on the right leg and two on the left. While it plays the list is built anew where a row begins or ends, 14 times in a stride of running; walking's is, 12 times. It lies below the fold at this size. Not changed.
 - Not tried: the keyboard on the slider and the buttons, a real phone, a browser other than the app's pane, the skin and the other layers switched on, a play watched by a person, the speeds by a click in the list, a window wider than 1600 pixels.
 
@@ -278,7 +278,7 @@ The owner session's word of 2026-12-10: name the fixed sentence under "Not shown
 
 - `npm run check` on the tree of the commit that holds this text: the types, 314 tests in 15 files and the build. Passed. `npm run smoke`: passed on the tree of `7038517`, which differs from this one in two test lines and in notes.
 - The time to work out one pose, which R9 leaves to the builder: 41.45 ms a call of `setStride`, over 400 calls at 380 by 719 in the hidden pane, on the tree of `0c586dd`; the code of the pose has not changed since. Poses a second as drawn were not measured: the pane draws only when a picture is taken.
-- R4, the knee against Novacheck's words, worked out on 2026-12-10 from the kept [rows](/docs/workstreams/active/feat-running/trial/running-file-rows.txt) of the file. His text has the knee bend to about 45 degrees as the weight is taken, stretch to about 25 in the push and bend to about 90 in swing; his own runners ran at 3.2 metres a second. The file: 43.8 at 15 per cent, 13.6 at the leaving, 106.5 at 68 per cent. So the drawn knee is 11 degrees straighter at the leaving and 16 more bent in swing than his words; for the swing the data set's own paper has 108.68 at 3.5 metres a second. Toe-off: his 39 per cent, the file's 36. The other parts of R4 are in slice 0 and in "Slice 2, the file".
+- R4, the knee against Novacheck's words, worked out on 2026-12-10 from the kept [rows](/docs/workstreams/archive/2026/2026-12-10-feat-running/trial/running-file-rows.txt) of the file. His text has the knee bend to about 45 degrees as the weight is taken, stretch to about 25 in the push and bend to about 90 in swing; his own runners ran at 3.2 metres a second. The file: 43.8 at 15 per cent, 13.6 at the leaving, 106.5 at 68 per cent. So the drawn knee is 11 degrees straighter at the leaving and 16 more bent in swing than his words; for the swing the data set's own paper has 108.68 at 3.5 metres a second. Toe-off: his 39 per cent, the file's 36. The other parts of R4 are in slice 0 and in "Slice 2, the file".
 
 ### The sceptics on slice 3
 

@@ -1,6 +1,6 @@
 # Plan: Running
 
-The detailed plan for the goal `feat-running`, goal 9 of the [roadmap](/docs/roadmap.md). The [work record](/docs/progress-agent.md) carries the summary, the criteria and the state. This file says what the user gets, where the numbers come from, how a body leaves the ground, what stays unshown, and how the work is cut. What was read, with its places: the [notes of the sources](/docs/workstreams/active/feat-running/sources.md).
+The detailed plan for the goal `feat-running`, goal 9 of the [roadmap](/docs/roadmap.md). The [work record](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md) carries the summary, the criteria and the state. This file says what the user gets, where the numbers come from, how a body leaves the ground, what stays unshown, and how the work is cut. What was read, with its places: the [notes of the sources](/docs/workstreams/archive/2026/2026-12-10-feat-running/sources.md).
 
 State: proposed, 2026-12-04, at plan-1. Nothing is built and nothing is downloaded before the owner session approves it.
 

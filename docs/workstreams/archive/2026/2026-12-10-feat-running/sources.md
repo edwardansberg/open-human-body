@@ -1,6 +1,6 @@
 # Running: notes of the sources
 
-What was read for goal 9, where, and what it says. Numbers and facts only; no wording and no figure of a text is kept here. The plan is [plan.md](/docs/workstreams/active/feat-running/plan.md).
+What was read for goal 9, where, and what it says. Numbers and facts only; no wording and no figure of a text is kept here. The plan is [plan.md](/docs/workstreams/archive/2026/2026-12-10-feat-running/plan.md).
 
 What goal 6 had already read of running, with its places, stays in its archive and is not repeated: the [notes of goal 6](/docs/workstreams/archive/2026/2026-12-04-feat-walking-running/sources.md), "Running: what goal 9 takes over" and under it "Two texts read on 2026-12-04" (Physiopedia's page and Novacheck's review, section by section).
 
@@ -90,7 +90,7 @@ Asked by the owner session. `RBDSinfo.txt` is silent. A sub-agent read what coul
 - The knee: counted from the straight knee, within a few degrees. The least bend is 8 to 14 degrees, as a running knee is; five legs read a few degrees under zero, down to 6, which looks like each runner's own standing knee and not like another count.
 - The ankle: counted from about the standing right angle. A great offset is shut out by the curve itself: drawn up by 23 over the standing foot, pointed down by 22 after the push, near zero in swing. But the zero is unsure by 3 to 5 degrees. The paper's table at all three speeds reads the ankle 3.4 degrees higher than the files of its own 28 runners, and the 11 later runners read 4 to 5 degrees higher than the first 28 through the whole curve.
 - The hip: cannot be told from the running curves. It is the thigh against a pelvis that leans forward, by an amount that only the model file or the standing trials would give; makers of such models name 15 to 20 degrees for their own. The floor has to find it, as in walking.
-- So the floor has one number to find, the hip's, and two to confirm: a knee and an ankle taken as the data set counts them. How well that fits: [evidence](/docs/workstreams/active/feat-running/evidence.md), "Other zeros for the ankle and the knee".
+- So the floor has one number to find, the hip's, and two to confirm: a knee and an ankle taken as the data set counts them. How well that fits: [evidence](/docs/workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Other zeros for the ankle and the knee".
 
 ## The pelvis's lean, read on 2026-12-09
 

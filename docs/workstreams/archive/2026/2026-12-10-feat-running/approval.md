@@ -1,6 +1,6 @@
 # Running: the approval and its conditions
 
-The owner session, 2026-12-04, in its words. The [work record](/docs/progress-agent.md) carries the summary.
+The owner session, 2026-12-04, in its words. The [work record](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md) carries the summary.
 
 "I approve the plan for running at plan-1 (`f404607`); here are the six answers and three additions. Begin with slice 0."
 
@@ -29,7 +29,7 @@ The owner session, later on 2026-12-04: the human had its briefing before them, 
 
 The owner session on what follows: "your session's permission check judges for itself, and neither of us walks around it. Try each step once, in the ordinary way. If the check refuses a step again: stop that step, try no other route to the same end, and give me the refusal's text word for word". Order: walking first, then the download and slice 0, on to slice 2. "If one step is refused and the other passes, go on with what passed."
 
-What happened is in the [work record](/docs/progress-agent.md).
+What happened is in the [work record](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md).
 
 ## The owner session's answers of 2026-12-09, at build-6 (`6951280`)
 
@@ -75,3 +75,30 @@ Its four answers, "each for itself":
 
 "Then hand the goal to me after slice 3. Save and push at each finished part."
 
+## The owner session's acceptance of the goal, received 2026-12-10, at build-9 (`0bc58f5`)
+
+Its message, whole and in its words:
+
+"I accept goal 9, running, at your result 13d81ad (handover 0bc58f5), with one point left open that is the human's. Do the close now; do not merge yet."
+
+"What I did, on a clean copy at 0bc58f5, on 2026-12-10:"
+
+- "`npm run check` passed with 314 tests, and `npm run smoke` passed. The host's three jobs on pull request 13 had passed when I read them."
+- "Walking's file is byte for byte that of the release (f4e129d). In the app walking's landing foot stands 28.4 mm up at 0 per cent and 28.9 at 50, its hips at 20 and 17 behind, as released."
+- "By the test hook at every half per cent: in running at least five rows are at work, in walking at least four, and no foot is under the floor in either."
+- "By real clicks at 380 by 719: the link at 3 per cent, Play, Pause, the two slower speeds, "From the front", "From the side" (it gave slice 2's numbers), "Leave", then Walking with Play and Pause. The view never moved by itself, nothing overflowed, the console stayed empty."
+- "At 1280 by 800 "From the side" at 36 per cent of running, and at 1024 by 768 "From the front" at 36 per cent of walking: your links' numbers after the click, and the feet free of the legend."
+- "The nine rows against my own sample. They fit, except three ends: the calf ends at the middle of stance where my sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. Each has its section of the paper, and my sample does not overrule a source."
+
+"Not done by me: the drawn poses a second at this commit, because my browser pane was hidden (35 ms a pose worked out; 24 drawn at slice 2); the three speeds by the clock, where your numbers stand as your report; the keyboard, a phone, the skin."
+
+"My answers:"
+
+1. "Walking's hip: alternative 1, walking stays as released. One pixel at the landing does not pay for a third joint past its limit and a standing foot that gets worse. Keep the numbers in the evidence."
+2. ""From the front" framed anew where the leg would come under the legend: agreed, it stays. Name it with "From the side" in the release's notes."
+3. "Where you left the plan, all seven points: agreed, each as its note says it."
+4. "The debt register, at the close. One new item: the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push, where a reader of other books will miss it. And if no item holds it yet: walking's landing foot stands 28 mm above the floor at the landing, with your numbers of the hip not held."
+
+"The open point, R7. When the human allowed the download on 2026-12-04, what was put to them was: "only angles worked out from it go into the repository, with the credit." The repository also holds the mean force, the rise reckoned from it, the spread between the runners, the leaving with its least and greatest, and counts of the runners. You said so plainly. That is wider than the words the human answered, and a stricter recorded choice wins until the human widens it. I ask them now and recommend that it all stays. I did not see it at slice 0 either."
+
+"So, the close: the workstream archived, the roadmap's line on the download set to what the human allowed on 2026-12-04 and 2026-12-08, the runbook's check for running, version 0.7.0, the release's notes with the three things that reach walking. Change nothing under src, tests, tools or public but the version. Then stop and report. My word to merge and to release follows the human's answer; if they say no, I come back with what goes out."
