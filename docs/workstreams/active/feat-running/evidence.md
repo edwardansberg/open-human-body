@@ -193,3 +193,81 @@ Four sub-agents attacked the tree of `fab2cc5`, each one part: the code, the fil
 Held and not changed: the hip's pass is the builder's number on a measure, which the test cannot tell from a measured pass; it stands on the owner's word and is said in the line, the source and the guide. Not held, 4: that the leaving at 36 is presented as exact (the source gives the spread), that the example hides its cuts, that the guide draws no line between a measure and a text, and one on the stretches' ends, which the half per cents then settled.
 
 The eight sub-agents' reports are not the builder's check: each change above was made and tested by the builder.
+
+## Slice 3: the muscles, the credit, the framing; built and measured on 2026-12-10
+
+After the owner session's look at slice 2 and its four answers of 2026-12-10 ([approval](/docs/workstreams/active/feat-running/approval.md), last section). The paper was read again on that day; the builder's notes of it are in [sources](/docs/workstreams/active/feat-running/sources.md), last section.
+
+### What was built
+
+- Nine rows of muscles in `src/content/animations/running.json`, each citing Novacheck's paper by its section: quadriceps 87 to 18; rectus femoris alone 57 to 79; hamstrings 68 to 18; gluteus maximus 68 to 18; gastrocnemius and soleus 87 to 18; tibialis anterior in two rows, 36 to 100 shortening and 0 to 6 lengthening; psoas major and iliacus 18 to 68; gluteus medius 0 to 36. Seven follow the measured activity (sections 3 to 3.3); two, the hip's flexors and gluteus medius, follow the paper's reckoning from the joints' moments (5.3, 5.4), and each says so in its note.
+- What a text gives and what the builder set. The paper gives one per cent, the quadriceps' beginning at 87. Every other end of a row is either a half of this file's time on or off the ground (0, 18, 36, 68), which the paper names in words and the builder reckoned, or a place the builder chose and the row's note names: the middle third of swing for "midswing" (57 to 79), 6 per cent for "the first part of stance", the whole time off the ground for "in swing", and the calf's beginning, taken from the quadriceps because the paper says only that the times are "similar".
+- Groups are written out from the app's own tables of the joints, and the note names the table: the quadriceps from the knee's "Straighten the knee", the hamstrings and gluteus maximus from the hip's "Move the thigh back", psoas major and iliacus from the hip's "Lift the thigh forwards", the two heads of the gastrocnemius as the ankle's table has them.
+- Two entries of "Not shown" are new: that the quadriceps and the calf are not marked in the push although the paper has their force still there (sections 3 and 5.5), and that the muscles' times are coarse and from a stride of another length and speed. The entry "Only the quadriceps are marked yet" is gone. The trunk's entry cites section 4.1 again.
+- The sentence on the ankle that the owner session found hard to read now says: "Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees." It stands in the tool, in the file's line for the ankle, in the guide's example and, in other words, in the first entry of "Not shown".
+- "From the side" in a wide window: `legendShare` in `src/model/stride.ts`, used by `showStride`. On a narrow window, where the legend is a strip, the reckoning is word for word what it was. On a wide one the legend's height and 24 pixels are taken off below when the body is seen from the side; "From the front" in a wide window is as it was.
+- The credit of the data set: the About dialog (static text in `index.html`), `DATA-LICENSE.md`, `docs/data-sources.md`, the README's licences and its new section "Running"; the help's entry "Running"; the scripting page, the architecture page and the guide. A test reads the four places of the credit.
+- A test for every listed movement: a muscle is marked at every half per cent of the stride.
+
+### Where this differs from the plan
+
+- The calf begins at 87 per cent with the quadriceps. The plan had it "with" the hamstrings and the hip's extensors, from 68. The paper read again gives the calf no time of its own; its times are "similar" to those just described, which are the quadriceps', and its measured activity ends in midstance.
+- "The hip's extensors" are drawn as gluteus maximus alone. The app's table also has adductor magnus as a helper; it is not marked, because the paper does not name it. The hamstrings have their own row.
+- "The hip's flexors" are drawn as psoas major and iliacus, the one row of the app's table that holds the psoas, which the paper names. The table's other flexors are not marked.
+- Tibialis anterior has two rows, because it shortens in swing and lengthens after the landing.
+- No row was sharpened from Physiopedia: no per cent in the file is uncited for that reason.
+- The line that a missing mark is not a resting muscle is an entry of "Not shown", which the panel shows under the list, and a sentence of the help and of the README; it is not a fixed line of the panel.
+
+### The count for R3
+
+- Keys: 91. 71 cite the data set: hip 24, knee 24, ankle 23. The hip's 24 carry the builder's count of 14 degrees on top of the measure. 20 are set by the builder: the toes 10 and the big toe 10.
+- Rows of muscles: 9, each citing the paper and its section; none is set by the builder alone. In 5 of them the builder placed a time that the paper gives only in words, and the note says which: the quadriceps' end, rectus femoris, the calf's beginning, and the two rows of tibialis anterior.
+- The stride's time and the time on the ground cite the data set. The four parts of the stride are the builder's arithmetic.
+- "Not shown": 10 entries; 6 by the builder, 3 cite the paper, 1 the data set.
+- Two tracks pass a limit of the model's joint, as in slice 2: the hip by 3.5 degrees and the ankle by 10.5.
+
+### The body's look while it plays
+
+The owner session asked whether any per cent is left without a mark. None is, in running or in walking: at every half per cent each leg has at least one row at work (running: at least two on each leg; walking: 11 to 25 marked parts at once, running 8 to 16). So the drawing was not changed. The mechanism is in `BodyModel.setMarks`: an empty set of marks ends the see-through look. A test now fails for any listed movement that leaves a place without a row, and the guide says why. Played at 380 by 719 and at 1280 by 800, the pictures taken while it played all show the body see-through with marks.
+
+### "From the side" in a wide window
+
+Measured in the preview on the tree of `2364dee`, by real clicks on the button.
+
+- 1280 by 800, the view 720 by 725, the legend a box 250 by 175 in the lower left corner. Before: the view `-2.6036,0.8649,0.1008,-0.0006,0.8649,0.1008`. After the click: `-3.3799,0.569,0.1008,-0.0006,0.569,0.1008`. The floor's lowest point is drawn 11 pixels above the legend's upper edge (578.1 against 589.4). The body is drawn at 77 per cent of its former size.
+- Nothing of the body under the legend: at every half per cent of both strides the legend's rectangle was sampled every 8 pixels with `app.partAt`, 136,400 picks for each movement, and none met a part. The same sampling with the former view met a part at 77 of 100 per cents in running and 59 of 100 in walking, so the sampling does find what the legend hid.
+- "From the front" at 1280 by 800: `-0.0006,0.8649,2.9163,-0.0007,0.8649,0.1008`, as in slice 2; no part under the legend at 50 places of running. The floor's near left corner lies under the legend there, as before.
+- 380 by 719, the view 380 by 253, the legend a strip 368 by 39: the click gives `-3.1457,0.6583,0.1008,-0.0006,0.6583,0.1008`, the numbers of slice 2; "From the front" gives `-0.0006,0.6583,3.4584,-0.0007,0.6583,0.1008`. No part under the legend at any half per cent of running and of walking from the side, and of running from the front.
+- The three conditions. A link that carried the view `-2.2,0.9,0.3,0,0.9,0.1` showed that view until the click, and so did a link with the former wide view. Choosing a movement, leaving it, the play, the slider and the speeds left the view's numbers as they were. At 380 by 719 the picture is the one of slice 2.
+- Limits. The share taken off is at most four tenths of the view's height: in a wide window whose view is lower than about 500 pixels the floor's near edge can still touch the legend. Widths between 761 and 900 pixels, where the panel stands under the view and the legend is a box, were not tried.
+
+### Walking with its hip not held
+
+The owner session asked for it once, numbers only. Made in the preview on the tree of `1821e2d`; walking's file was not changed, and its hip's key at 50 per cent was set from 17 to 20 degrees behind in the page's memory alone and set back. All 200 rows of both runs: [rows](/docs/workstreams/active/feat-running/trial/walking-hip-not-held.txt).
+
+- The landing foot at the landing: 28.4 mm above the floor as released, 15.7 with the hip not held (the left foot at 50 per cent: 28.9 and 16.2).
+- It reaches the floor at 6.5 per cent as released, at 5.5 not held.
+- The rear foot, which the texts keep down until 12 per cent, leaves the floor at 6.5 as released and rises to 18.3 mm by 11.5; not held it leaves at 5.5 and rises to 20.0 by 10.
+- In single support the standing foot is off the floor from 30.5 to 38 per cent, where the swinging foot is the lower one: up to 7.6 mm as released, up to 10.3 not held.
+- The body's rise and fall: 35.8 mm as released, 39.6 not held.
+- No foot under the floor in either run. A third run with the key back gave the first run's rows.
+- After slice 3's changes walking was measured once more, chosen by a click: its 200 rows are the released run's, figure for figure, and its file is byte for byte that of the release tag `live-2026-12-08`.
+
+### Looked at
+
+In the app's browser pane, which was hidden: every look is a picture that the tool took of the page, and the pane draws a frame only when a picture is taken. Nothing here says how smooth the play looks to a person.
+
+- 380 by 719, by real clicks: a link of running at 36 per cent; "From the side"; "Play" and "Pause"; a click on the slider's middle, which set 50 per cent; "From the front"; "Leave", after which the body is solid and at rest and the address has no stride; "Walking" under "Movements", which left the view where it was; "From the side" for walking; "About", which shows the data set's credit with its two links inside the dialog's width; "Help", which shows the entry "Running". No sideways overflow of the page, the panel or the dialogs.
+- The three speeds, set by the tool's form fill on the list and not by a click in the list: while playing, a stride took 0.705 seconds as in life, 1.401 at half speed and 2.824 at a quarter, timed over 0.9 to 1.3 seconds each.
+- 1280 by 800, by real clicks: "From the side", "Play", "Pause", "From the front". The marks change on both legs; no sideways overflow.
+- Running's 200 rows, measured again on the tree of `2364dee`: figure for figure those of slice 2 ([rows](/docs/workstreams/active/feat-running/trial/running-file-rows.txt)). No standing foot off the floor, none under it.
+- The list of rows is long: at 380 by 719 the panel under the slider is about 4,000 pixels high at 3 per cent of the stride, with six rows on the right leg and two on the left. While it plays the list is built anew where a row begins or ends, 14 times in a stride of running; walking's is, 12 times. It lies below the fold at this size. Not changed.
+- Not tried: the keyboard on the slider and the buttons, a real phone, a browser other than the app's pane, the skin and the other layers switched on, a play watched by a person, the speeds by a click in the list, windows between 761 and 900 pixels wide, a wide window with a low view.
+
+### For the release's receipt
+
+The owner session's word of 2026-12-10: name the fixed sentence under "Not shown" in the release's notes as a change of walking's panel. Version 0.6.0 said "the angles at the named moments of the stride: from the texts below, each row by the heading of its passage"; it now says "the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there". Two more changes reach walking: "From the side" in a wide window draws the body smaller, with the feet and the floor above the legend; and a movement opened by a link is posed again when its layers arrive. Walking's file, marks and floor measure are as released.
+
+### Git and the cache
+
+`git ls-files .cache` and `git status --short .cache` print nothing: none of the data set's files is tracked or staged. No copy of Novacheck's paper is kept: what the reading of 2026-12-10 left in the session's folders outside the repository was removed.
