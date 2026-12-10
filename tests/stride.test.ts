@@ -670,6 +670,14 @@ describe('the legend at the foot of the view, for "From the side" and "From the 
     expect(legendShare('side', null, { width: 720, height: 725 })).toBe(0);
     expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 300 })).toBe(0.4);
     expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 0 })).toBe(0.4);
+    // A strip too: 39 pixels and 16 more are over four tenths of a view 120 pixels high.
+    expect(legendShare('front', { width: 368, height: 39 }, { width: 380, height: 120 })).toBe(0.4);
+  });
+
+  it('takes a legend for a strip where it is wider than six tenths of the view, and for a box where it is not', () => {
+    // 250 pixels are more than six tenths of 416 and less than six tenths of 417.
+    expect(legendShare('front', { width: 250, height: 175 }, { width: 416, height: 725 })).toBeCloseTo(191 / 725, 10);
+    expect(legendShare('front', { width: 250, height: 175 }, { width: 417, height: 725 })).toBe(0);
   });
 });
 

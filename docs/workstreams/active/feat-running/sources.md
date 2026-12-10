@@ -8,6 +8,7 @@ What goal 6 had already read of running, with its places, stays in its archive a
 
 Fukuchi, Fukuchi and Duarte, "A public data set of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics", Figshare, doi 10.6084/m9.figshare.4543435. Nothing was downloaded. The page and the list of its files were read; no file was opened.
 
+- Asked on 2026-12-10: the address `https://doi.org/10.6084/m9.figshare.4543435.v5` is answered by the resolver with a redirect to the data set's page at Figshare, its path ending in `/4543435/5`. Only that answer was read, not the page again. The credits use this address since slice 3.
 - The page: version 5, posted 2023-03-02; licence CC BY 4.0; "Download all" 770.58 MB; 428 files, each with its own "Download file". Its text: raw and processed signals of 39 runners, in two formats; a table of the runners; treadmill, three speeds, 2.5, 3.5 and 4.5 m/s, in standard neutral shoes.
 - The list of files, as Figshare's own listing gives it, 770.76 MB in all:
   - `RBDSnnnprocessed.txt`: 39 files, 4.41 MB together.
