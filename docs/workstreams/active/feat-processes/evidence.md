@@ -26,7 +26,8 @@ What I found:
 - No sentence, no table and no figure of OpenStax.
 - Short quoted words of its tables, in `docs/dev/gray-passages.md`: one word (line 65), seven words on the two obliques (line 78), four words on the multifidus (line 79), and nine words on the semispinalis capitis (line 92).
 - The same nine words stand in `src/content/movements/neck.json`, twice, at the end of a row's `today.source`, without quotation marks. The app shows a row's `today` with its source in brackets, so these nine words are shown in the released app, in the two rows of the semispinalis capitis under "1918 and today differ".
-- One page's notice, quoted in this workspace's plan and approval: eleven words on language models.
+- One page's notice, quoted in this workspace's plan and notes: its sentence on language models.
+- Three numbers read in OpenStax by a sub-agent on 2026-12-10, a heartbeat's times, stood in this workspace's notes of what was read. They were taken out on 2026-12-15; Gray's times stand there now. Git's history keeps the old line.
 
 Released rows that rest on a comparison with OpenStax:
 
@@ -36,3 +37,23 @@ Released rows that rest on a comparison with OpenStax:
 - Not established: whether the wording of a row that carries no `today` was shaped by a reading of OpenStax. The notes name none.
 
 What this means, as far as I can say it: the released app cites OpenStax by name in 24 places as the book of today, and its rule against being taken into language models was not known to me when those rows were written; my reading of 2026-12-03 looked at the visible text of one section and did not find the notice, which stands in a folded block. Whether those rows stay, are carried over to another text, or lose their mark is not mine to decide, and nothing of them was changed.
+
+### The texts, read by the builder itself
+
+Read on 2026-12-15 in the builder's own browser pane, with no sub-agent and no download; what each says is in the [notes](/docs/workstreams/active/feat-processes/sources.md), section "The texts".
+
+- Gray 1918, public domain: the mechanism of the thorax (pp. 304 to 306), the diaphragm and the muscles of breathing (pp. 406 to 408), the cardiac cycle (pp. 538 to 539).
+- Motamedi-Fakhr and others, 2017, CC BY: the times of a quiet breath, as the sub-agent reported them on 2026-12-10. Confirmed.
+- Boussuges and others, 2021, CC BY-NC: the diaphragm's way, as reported. Confirmed; the licence is not credit-only.
+- Wilson and others, 2001, free to read, no open licence: the ribs' turn between the resting level and full lungs, for ribs two to nine.
+- Zhan and others, 2016, CC BY: how far a ventricle empties.
+
+What the texts settle, and what they leave open:
+
+- The heart's times have a source that may be one: Gray gives a cycle of 8 tenths of a second and its parts in tenths. The plan's risk "no text for the times of a beat's parts" is gone.
+- The diaphragm's way has a public-domain number: Gray, after Halls Dally, 12.5 mm on the right in quiet breathing and 30 mm in the deepest. The paper of 2021 measures more, 19 mm and 66 mm, seated, by ultrasound at the hinder part. The two are different measures of different places. Recommended: the file takes Gray's numbers, and the paper of 2021 is named in words as today's measure only if the human allows a thing from a non-commercial text.
+- The ribs, the first of the three ways: a measured source exists for the deepest breath, ribs two to nine, 14 degrees at the second rib falling to 6 at the ninth. For a quiet breath no number was found. A quiet breath's ribs would be a number of the builder's, marked so, or the ribs stand still and "Not shown" says it; Gray says that the first two pairs hardly move in quiet breathing and the others are raised.
+- A quiet breath's size: no number in a text that could be read. The 0.3 litres of criterion P5 stays a number of the builder's.
+- The intercostal muscles: Gray says that they probably do not move the ribs. A row that names them for raising the ribs cannot cite Gray; it needs a text of today, which slice 2 has to find, or the row says what Gray says.
+- Metabolism: nothing read in slice 0; its search belongs to slice 5.
+- Not read as a picture: the one garbled word on page 305, where Gray says how much the first ribs move in quiet breathing.
