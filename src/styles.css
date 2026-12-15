@@ -739,6 +739,26 @@ body.working * {
   color: #b58fd9;
 }
 
+/* A process's long sections: folded until opened. The heading is the handle. */
+.move-fold {
+  margin: 0;
+}
+
+.move-fold > summary {
+  cursor: pointer;
+  list-style-position: outside;
+  margin-left: 1.1em;
+}
+
+.move-fold > summary h3 {
+  display: inline;
+}
+
+.move-fold > summary:focus-visible {
+  outline: 2px solid var(--accent, #8ab4f8);
+  outline-offset: 2px;
+}
+
 .move-legend {
   position: absolute;
   left: 10px;

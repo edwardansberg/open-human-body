@@ -99,6 +99,8 @@ export interface StrideView {
   body: { phase: string; rows: StrideRow[] } | null;
   /** A process: the marks that its file uses, for the legend. Empty for a movement. */
   marks: ('works' | 'differs')[];
+  /** A process: the colours of its own, for the legend, each as the page draws it. Empty for a movement. */
+  colours: { name: string; colour: string }[];
   /** A process: the parts that its text names, by the names of its file; and why some of them are drawn see-through. Empty for a movement. */
   takesPart: { name: string; parts: number[]; seeThrough: string | null; source: string }[];
   /** A process: one line for each change of its file, what the drawing does, with its origin. Empty for a movement. */
@@ -210,13 +212,15 @@ export class MovePanel {
   }
 
   private legendKey = 'not drawn yet';
+  /** The folded sections of a process that have been opened: the process's id and the section's title. */
+  private readonly unfolded = new Set<string>();
 
   /**
    * The legend in the view: the marks of a moved joint, or, while a process is chosen, only the marks that its file
    * uses. A process has no helpers, no ligaments and nothing that gives way.
    */
-  private renderLegend(process: { word: string; marks: ('works' | 'differs')[] } | null): void {
-    const key = process ? `${process.word}|${process.marks.join(',')}` : '';
+  private renderLegend(process: { word: string; marks: ('works' | 'differs')[]; colours: { name: string; colour: string }[] } | null): void {
+    const key = process ? `${process.word}|${process.marks.join(',')}|${process.colours.map((c) => `${c.name}=${c.colour}`).join(',')}` : '';
     if (key === this.legendKey) return;
     this.legendKey = key;
     const entries: [Mark, string, string][] = process
@@ -234,6 +238,10 @@ export class MovePanel {
       h(
         'ul',
         {},
+        // A process's own colours first: a filled square in the colour, and the name that its file gives it.
+        ...(process?.colours ?? []).map((entry) =>
+          h('li', { title: 'a colour of this process: see "How it is drawn"' }, h('span', { class: 'mark-sign', style: `color:${entry.colour}` }, '■'), h('span', {}, ` ${entry.name}`)),
+        ),
         ...entries.map(([mark, text, short]) =>
           // The short words are for a narrow window, where the legend is one strip.
           h(
@@ -252,8 +260,8 @@ export class MovePanel {
   render(view: MoveView): void {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
-    // A process whose file marks nothing has no legend: an empty box would lie over the view.
-    this.legend.hidden = !view.on || (view.stride?.body !== undefined && view.stride.body !== null && view.stride.marks.length === 0);
+    // A process whose file marks nothing and colours nothing has no legend: an empty box would lie over the view.
+    this.legend.hidden = !view.on || (view.stride?.body !== undefined && view.stride.body !== null && view.stride.marks.length === 0 && view.stride.colours.length === 0);
     document.body.classList.toggle('working', view.working);
     // On a narrow window the chooser and the sliders stand under the view while the mode is on (styles.css).
     byId('app').classList.toggle('move-on', view.on);
@@ -278,7 +286,7 @@ export class MovePanel {
         this.slidersKey = '';
       }
     }
-    this.renderLegend(view.stride?.body ? { word: view.stride.word, marks: view.stride.marks } : null);
+    this.renderLegend(view.stride?.body ? { word: view.stride.word, marks: view.stride.marks, colours: view.stride.colours } : null);
     this.renderStride(view);
     // While a predefined movement is chosen its stride sets the joints: their chooser and sliders give way to it.
     const chosen = view.stride !== null;
@@ -481,6 +489,13 @@ export class MovePanel {
     const select = (parts: number[]) => () => {
       if (parts.length > 0) this.actions.select({ type: 'part', index: parts[0]! }, false);
     };
+    // A process's long sections stand folded until they are opened; what was opened stays open when the rows are drawn anew.
+    const fold = (title: string, ...content: (Node | string)[]) => {
+      const key = `${stride.id}|${title}`;
+      const details = h('details', { class: 'move-fold', open: this.unfolded.has(key) }, h('summary', {}, h('h3', {}, title)), ...content) as HTMLDetailsElement;
+      details.addEventListener('toggle', () => (details.open ? this.unfolded.add(key) : this.unfolded.delete(key)));
+      return details;
+    };
     const [term, ...plain] = body.phase.split(': ');
     this.activeBox.replaceChildren(
       h('p', { class: 'move-note' }, stride.about),
@@ -509,8 +524,9 @@ export class MovePanel {
               ),
             ),
           ),
-      h('h3', {}, 'Takes part'),
-      h(
+      fold(
+        'Takes part',
+        h(
         'ul',
         { class: 'move-rows' },
         ...stride.takesPart.map((entry) =>
@@ -523,20 +539,23 @@ export class MovePanel {
             h('small', {}, cite(entry.source)),
           ),
         ),
+        ),
       ),
       ...(stride.drawn.length > 0
-        ? [h('h3', {}, 'How it is drawn'), h('ul', { class: 'stride-not-shown stride-drawn' }, ...stride.drawn.map((change) => h('li', {}, sentence(change.says), ' ', h('small', {}, cite(change.source)))))]
+        ? [fold('How it is drawn', h('ul', { class: 'stride-not-shown stride-drawn' }, ...stride.drawn.map((change) => h('li', {}, sentence(change.says), ' ', h('small', {}, cite(change.source))))))]
         : []),
-      h('h3', {}, 'Not shown'),
-      h('ul', { class: 'stride-not-shown' }, ...stride.notShown.map((text) => h('li', {}, text))),
-      h(
+      fold('Not shown', h('ul', { class: 'stride-not-shown' }, ...stride.notShown.map((text) => h('li', {}, text)))),
+      fold(
+        'Sources',
+        h(
         'p',
         { class: 'move-note' },
         `Which part works when, and the numbers at the moments of the ${stride.word} that the file names: from the sources below, each by the place that it names there. The curve between those moments, the way the parts are moved to follow it, and everything marked "set by the builder" are this app's. ${
           stride.life === null ? `One ${stride.word} takes ${stride.seconds} seconds at the speed of life.` : `One ${stride.word} is played in ${stride.seconds} seconds. In life: ${stride.life}`
         } ${stride.drawn.length > 0 ? 'The movement is a drawing, not a simulation.' : 'Nothing moves: the parts are marked in their turn.'}`,
+        ),
+        ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
       ),
-      ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
     );
   }
 

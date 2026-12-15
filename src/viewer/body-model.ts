@@ -49,6 +49,25 @@ export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
   differs: { color: '#c39aea', glow: 0.15 },
 };
 const DIM_OPACITY = 0.1;
+/** Fainter than see-through: what takes no part in a process whose file asks for it, so that what takes part stands out. By the builder's eye. */
+const FAINT_OPACITY = 0.04;
+
+/**
+ * The colours that a process may give to parts for as long as it is chosen, by the names its file uses. The blue
+ * and the red of the blood are a convention of drawing.
+ */
+export const PROCESS_COLOURS = { blue: '#3f7be0', red: '#d93a34' } as const;
+export type ProcessColourName = keyof typeof PROCESS_COLOURS;
+
+/** How a process is drawn beyond its marks. */
+export interface ProcessLook {
+  /** The parts that take part and are drawn see-through. */
+  seeThrough: ReadonlySet<number>;
+  /** Whether every part that takes no part is drawn fainter than see-through. */
+  faint: boolean;
+  /** The parts that are drawn in a colour of the process's own, solid or see-through as they are. */
+  colours: ReadonlyMap<number, ProcessColourName>;
+}
 
 /** A part's points in the model's space, to be bent in place. */
 export interface PoseBuffers {
@@ -68,6 +87,8 @@ interface GroupMaterials {
   layer: string;
   /** Nearly see-through: what is not marked while the Move mode marks parts. */
   dim: THREE.MeshStandardMaterial;
+  /** Fainter still: what takes no part in a process that asks for it. */
+  faint: THREE.MeshStandardMaterial;
   base: THREE.MeshStandardMaterial;
   selected: THREE.MeshStandardMaterial;
   hovered: THREE.MeshStandardMaterial;
@@ -93,6 +114,8 @@ export class BodyModel {
   private marks: Map<number, Mark> | null = null;
   /** While a process is chosen: the parts that it draws solid. Every other part is drawn see-through then, the hard ones too. */
   private solid: ReadonlySet<number> | null = null;
+  private look: ProcessLook | null = null;
+  private readonly colourMaterials = new Map<string, THREE.MeshStandardMaterial>();
   private readonly markMaterials = new Map<Mark, THREE.MeshStandardMaterial>();
   private readonly poses = new Map<number, PoseBuffers>();
   private readonly loader: GLTFLoader;
@@ -131,7 +154,10 @@ export class BodyModel {
       dim.transparent = true;
       dim.opacity = DIM_OPACITY;
       dim.depthWrite = false;
-      this.materials.set(id, { layer: group.layer, dim, base, selected, hovered });
+      const faint = dim.clone();
+      faint.name = `${id}:faint`;
+      faint.opacity = FAINT_OPACITY;
+      this.materials.set(id, { layer: group.layer, dim, faint, base, selected, hovered });
     }
     for (const [mark, look] of Object.entries(MARK_COLORS) as [Mark, { color: string; glow: number }][]) {
       const material = new THREE.MeshStandardMaterial({ name: `mark:${mark}`, color: new THREE.Color(look.color), roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
@@ -323,9 +349,10 @@ export class BodyModel {
    * marked is dimmed, the bones too, whether or not anything is marked just now. So the look of the body does not
    * switch when a row begins or ends.
    */
-  setMarks(marks: Map<number, Mark> | null, solid: ReadonlySet<number> | null = null): void {
+  setMarks(marks: Map<number, Mark> | null, solid: ReadonlySet<number> | null = null, look: ProcessLook | null = null): void {
     this.marks = marks && marks.size > 0 ? marks : null;
     this.solid = solid;
+    this.look = solid ? look : null;
     this.applyVisibility();
     this.applyPartMaterials();
     this.onChange();
@@ -475,6 +502,22 @@ export class BodyModel {
     this.applyPartMaterials();
   }
 
+  /** The material of a process's own colour: solid, or see-through as the dimmed parts are. Made once for each. */
+  private colourMaterial(name: ProcessColourName, solid: boolean): THREE.MeshStandardMaterial {
+    const key = `${name}:${solid ? 'solid' : 'dim'}`;
+    let material = this.colourMaterials.get(key);
+    if (!material) {
+      material = new THREE.MeshStandardMaterial({ name: `colour:${solid ? 'solid' : 'dim'}:${name}`, color: new THREE.Color(PROCESS_COLOURS[name]), roughness: 0.62, metalness: 0, side: THREE.DoubleSide });
+      if (!solid) {
+        material.transparent = true;
+        material.opacity = DIM_OPACITY;
+        material.depthWrite = false;
+      }
+      this.colourMaterials.set(key, material);
+    }
+    return material;
+  }
+
   private applyPartMaterials(): void {
     for (let i = 0; i < this.meshes.length; i++) {
       const mesh = this.meshes[i];
@@ -482,7 +525,18 @@ export class BodyModel {
       const set = this.materials.get(this.catalog.parts[i]!.group)!;
       const selected = this.selected.has(i);
       const mark = this.marks?.get(i);
-      const unmarked = this.solid ? (this.solid.has(i) ? set.base : set.dim) : this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group) ? set.dim : set.base;
+      const colour = this.look?.colours.get(i);
+      const unmarked = this.solid
+        ? colour
+          ? this.colourMaterial(colour, this.solid.has(i))
+          : this.solid.has(i)
+            ? set.base
+            : this.look?.faint && !this.look.seeThrough.has(i)
+              ? set.faint
+              : set.dim
+        : this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group)
+          ? set.dim
+          : set.base;
       mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered ? set.hovered : unmarked;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;

@@ -132,6 +132,20 @@ export interface ProcessShrink {
 
 export type ProcessChange = ProcessShift | ProcessFollow | ProcessShrink;
 
+/** Parts that are drawn in a colour of the process's own for as long as it is chosen: the legend names it. */
+export interface ProcessColour {
+  /** As the legend shows it: "Blood that comes from the body". */
+  name: string;
+  /** One of the colours that the app has for this. */
+  colour: 'blue' | 'red';
+  /** Names of the model's parts; each of them stands under `takesPart`, and under one colour only. A part that is drawn see-through stays see-through, in the colour. */
+  parts: string[];
+  /** One line for the panel, under "How it is drawn": what the colour stands for, and whether it is a convention of drawing. */
+  says: string;
+  /** Where the text says what the colour stands for; or `builder: ` and why. */
+  source: string;
+}
+
 export interface Process {
   id: string;
   /** As the panel shows it: "Quiet breathing". */
@@ -159,6 +173,13 @@ export interface Process {
   curves: ProcessCurve[];
   /** In the order in which they are worked out: a change that follows or is held by a part comes after every change that moves that part. May be empty. */
   changes: ProcessChange[];
+  /** May be left out: the parts that the process draws in a colour of its own. */
+  colours?: ProcessColour[];
+  /**
+   * May be left out. With it, every part that takes no part is drawn fainter than see-through for as long as the
+   * process is chosen, so that what takes part stands out; `says` is the line for the panel under "How it is drawn".
+   */
+  faint?: { says: string; source: string };
   /** The layers that the choice switches on, if they are off. It switches none off. */
   layers: string[];
   /** What the button "Go to …" frames: "the chest" and the parts whose box is shown. The view moves on that click alone. */
@@ -169,23 +190,3 @@ export interface Process {
 
 /** In the order of the panel. */
 export const PROCESSES: readonly Process[] = [breathing as Process, heartbeat as Process];
-
-
-/**
- * Other looks of a process, for a look at them before one is chosen: opened by a link or by `chooseAnimation`, and
- * not on the panel's list. Each is the process itself with something drawn otherwise. Taken out when the look is
- * over, so that none is released.
- */
-export const LOOKS: readonly Process[] = [
-  {
-    ...(heartbeat as Process),
-    id: 'heartbeat-plain',
-    name: 'The heart\'s beat, the walls not marked',
-    // The walls stay see-through through the whole beat, and only the list names the wall at work.
-    rows: (heartbeat as Process).rows.map((row) =>
-      // One note for every row: the file's own notes give reasons that hold only where a wall is marked.
-      ({ ...row, marks: false as const, note: 'Named in words and not marked, so that the blood inside is seen through the whole beat.' }),
-    ),
-    takesPart: (heartbeat as Process).takesPart.map((entry) => (entry.seeThrough ? { ...entry, seeThrough: entry.seeThrough.replace(/ While (they work they are|it works it is) drawn in the mark's colour\./, '') } : entry)),
-  },
-];

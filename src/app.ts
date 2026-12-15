@@ -4,7 +4,7 @@
 import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
-import { LOOKS, PROCESSES, type Process } from './content/processes';
+import { PROCESSES, type Process } from './content/processes';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { PreparedChanges } from './model/changes';
@@ -15,7 +15,7 @@ import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
-import { BodyModel, type PoseBuffers } from './viewer/body-model';
+import { BodyModel, PROCESS_COLOURS, type PoseBuffers, type ProcessLook } from './viewer/body-model';
 import { Mover } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
@@ -75,6 +75,8 @@ interface PlayedProcess extends Played {
   animation?: undefined;
   /** The parts that are drawn solid through the whole round: those under `takesPart` that are not said to be see-through. */
   solid: Set<number>;
+  /** How the process is drawn beyond its marks: the see-through parts that take part, the fainter look, the colours of its own. */
+  look: ProcessLook;
   /** The file's changes made ready for the parts that are loaded, and for which loaded layers: made anew when a layer arrives. Null before the first pose, and for a process that moves nothing. */
   changes: PreparedChanges | null;
   changesFor: string;
@@ -332,7 +334,7 @@ export class App {
    * and shows bones and muscles, which are what moves and what is marked.
    * Off: puts every joint back to rest.
    */
-  async setMoveMode(on: boolean): Promise<void> {
+  async setMoveMode(on: boolean, layers = true): Promise<void> {
     this.moveOn = on;
     if (!on) {
       this.restJoints();
@@ -363,7 +365,7 @@ export class App {
         return;
       }
     }
-    for (const layer of ['skeleton', 'muscles']) {
+    for (const layer of layers ? ['skeleton', 'muscles'] : []) {
       if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
     }
     this.queueUi();
@@ -775,9 +777,10 @@ export class App {
       return;
     }
     const animation = ANIMATIONS.find((a) => a.id === id);
-    const process = animation ? undefined : [...PROCESSES, ...LOOKS].find((p) => p.id === id);
+    const process = animation ? undefined : PROCESSES.find((p) => p.id === id);
     if (!animation && !process) throw new Error(`There is no movement "${id}". Known: ${[...ANIMATIONS, ...PROCESSES].map((a) => a.id).join(', ')}.`);
-    if (!this.moveOn || !this.mover) await this.setMoveMode(true);
+    // A process switches on the layers of its own file, and not the bones and muscles that a moved joint needs.
+    if (!this.moveOn || !this.mover) await this.setMoveMode(true, !process);
     const mover = this.mover;
     if (!mover) throw new Error(`The joints could not be loaded. ${this.moveError}`);
     this.restJoints();
@@ -835,6 +838,11 @@ export class App {
       seconds: process.round.seconds,
       process,
       solid: new Set(this.partsNamed(takingPart(process, 'solid'))),
+      look: {
+        seeThrough: new Set(this.partsNamed(takingPart(process, 'see-through'))),
+        faint: process.faint !== undefined,
+        colours: new Map((process.colours ?? []).flatMap((entry) => this.partsNamed(entry.parts).map((index) => [index, entry.colour] as const))),
+      },
       changes: null,
       changesFor: '',
       moved: [],
@@ -879,7 +887,7 @@ export class App {
       stride.marked = key;
       const marks = new Map<number, Mark>();
       for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, row.today ? 'differs' : 'works');
-      this.model.setMarks(marks, stride.solid);
+      this.model.setMarks(marks, stride.solid, stride.look);
     }
     if (stride.process.changes.length > 0) {
       // The changes are made ready once for the parts that are there, and anew when a layer has arrived: finding
@@ -1135,6 +1143,7 @@ export class App {
       word: 'stride',
       body: null,
       marks: [],
+      colours: [],
       takesPart: [],
       drawn: [],
       frame: null,
@@ -1188,6 +1197,7 @@ export class App {
         })),
       },
       marks: marksOf(process),
+      colours: (process.colours ?? []).map((entry) => ({ name: entry.name, colour: PROCESS_COLOURS[entry.colour] })),
       takesPart: process.takesPart.map((entry) => ({ name: entry.name, parts: this.partsNamed(entry.parts), seeThrough: entry.seeThrough ?? null, source: entry.source })),
       drawn: process.changes.map((change) => ({
         says: change.says,
@@ -1199,7 +1209,7 @@ export class App {
             : change.kind === 'follow' && change.reach
               ? `${change.source}. How far it reaches: ${change.reach.source}`
               : change.source,
-      })),
+      })).concat((process.colours ?? []).map((entry) => ({ says: entry.says, source: entry.source })), process.faint ? [process.faint] : []),
       frame: process.frame.name,
       life: process.round.life ?? null,
       floats: false,
@@ -1486,7 +1496,8 @@ export class App {
     if (state.move) {
       // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
       const wanted = state.move;
-      void this.setMoveMode(true).then(() => {
+      // With a process in the link, the mode leaves the layers as the link has them: the process switches on its own.
+      void this.setMoveMode(true, !PROCESSES.some((p) => p.id === state.stride?.id)).then(() => {
         if (state.stride) return;
         // Twice: a turn that needs another turn of its joint, the bent knee's, can be made only after that one,
         // wherever it stands in the link. A turn that is made already is passed over.

@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type AnimationKey } from '../src/content/animations';
-import { LOOKS, PROCESSES, type Process } from '../src/content/processes';
+import { PROCESSES, type Process } from '../src/content/processes';
 import { curveValue, curveValues, DIRECTIONS, ledBy, marksOf, movedAlong, processFaults, roundPhaseAt, rowsAt, sentencesOf, takingPart } from '../src/model/process';
 import { curveAt } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
@@ -199,6 +199,27 @@ describe('the rules of a process file', () => {
     expect(twice.join('\n')).toMatch(/"spleen" is shrunk by a change before this one already/);
   });
 
+  it('hold a colour of the process\'s own to parts that take part, one colour to a part, and the fainter look to a reason', () => {
+    const coloured = (change: (entry: NonNullable<Process['colours']>[number]) => void, twice = false) =>
+      faults(
+        changed((p) => {
+          const entry = { name: 'Made up', colour: 'blue' as 'blue' | 'red', parts: [p.takesPart[0]!.parts[0]!], says: 'A colour made up for the tests, and it stands for nothing.', source: 'builder: made up for the tests' };
+          change(entry);
+          p.colours = twice ? [entry, { ...entry, name: 'Made up again', colour: 'red' }] : [entry];
+        }),
+      );
+    expect(coloured(() => undefined)).toEqual([]);
+    expect(coloured((entry) => void ((entry.colour as string) = 'green')).join('\n')).toMatch(/its colour is "blue" or "red"/);
+    expect(coloured((entry) => void (entry.parts = ['spleen'])).join('\n')).toMatch(/"spleen" does not stand under "takesPart"/);
+    expect(coloured((entry) => void (entry.says = 'Blue.')).join('\n')).toMatch(/tells what the colour stands for/);
+    expect(coloured((entry) => void (entry.source = 'nobody: nowhere')).length).toBeGreaterThan(0);
+    expect(coloured(() => undefined, true).join('\n')).toMatch(/has a colour already: one part, one colour/);
+    const faint = (says: string, source: string) => faults(changed((p) => void (p.faint = { says, source })));
+    expect(faint('Everything that takes no part is drawn fainter, as a test.', 'builder: made up for the tests')).toEqual([]);
+    expect(faint('Fainter.', 'builder: made up for the tests').join('\n')).toMatch(/"faint" says why/);
+    expect(faint('Everything that takes no part is drawn fainter, as a test.', 'nobody: nowhere').length).toBeGreaterThan(0);
+  });
+
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {
     expect(faults(changed((p) => void (p.round.life = 'In life this takes about four hours.')))).toEqual([]);
     expect(faults(changed((p) => void (p.round.life = 'Hours.'))).join('\n')).toMatch(/"life" says life's time/);
@@ -207,11 +228,11 @@ describe('the rules of a process file', () => {
 
 describe('the files of the processes', () => {
   it('have ids of their own, also against the predefined movements: one key of a link opens either', () => {
-    const ids = [...ANIMATIONS, ...PROCESSES, ...LOOKS].map((file) => file.id);
+    const ids = [...ANIMATIONS, ...PROCESSES].map((file) => file.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  for (const process of [...PROCESSES, ...LOOKS]) {
+  for (const process of PROCESSES) {
     it(`${process.id} keeps every rule`, () => {
       expect(faults(process)).toEqual([]);
     });
@@ -313,6 +334,12 @@ describe('quiet breathing', () => {
     expect(belly.today?.source).toMatch(/^statpearls: /);
     expect(belly.marks).toBe(false);
     expect(marksOf(breathing)).toEqual(['works', 'differs']);
+    // The intercostal muscles' row carries the same mark: Gray has them probably not move the ribs, the text of today has the outer ones raise them.
+    const between = breathing.rows.find((row) => row.name === 'The intercostal muscles')!;
+    expect(between.today?.source).toMatch(/^statpearls: /);
+    expect(between.marks).toBe(false);
+    expect(between.source).toMatch(/^gray: p\. 407/);
+    expect(breathing.rows.filter((row) => row.today).map((row) => row.name)).toHaveLength(2);
     // The second look of the handover, with the intercostal sheets marked, is not in the app.
     expect(PROCESSES.map((p) => p.id)).not.toContain('breathing-marked');
   });
@@ -413,26 +440,41 @@ describe('the heart\'s beat', () => {
     ]);
   });
 
-  it('marks the walls while they work, and has a second look for the handover in which nothing is marked', () => {
-    const marked = (process: Process, at: number) => rowsAt(process, at).filter((row) => row.marks !== false).flatMap((row) => row.parts);
-    expect(marked(heart, 6)).toEqual(['wall of left atrium', 'wall of right atrium']);
-    expect(marked(heart, 30)).toEqual(['wall of ventricle']);
-    expect(marked(heart, 75)).toEqual([]);
-    expect(marksOf(heart)).toEqual(['works']);
-    const plain = LOOKS.find((look) => look.id === 'heartbeat-plain')!;
-    expect(faults(plain)).toEqual([]);
-    for (let at = 0; at < 100; at += 0.5) expect(marked(plain, at)).toEqual([]);
-    expect(marksOf(plain)).toEqual([]);
-    // The look says nowhere that a wall is drawn in the mark's colour or that a mark is not seen.
-    expect(JSON.stringify([plain.takesPart, plain.rows])).not.toMatch(/mark's colour|mark is not seen|marked apart/);
-    expect(JSON.stringify(heart.takesPart)).toMatch(/mark's colour/);
-    expect(plain.curves).toEqual(heart.curves);
-    expect(plain.changes).toEqual(heart.changes);
-    // A look is not on the panel's list.
-    expect(PROCESSES.map((process) => process.id)).toEqual(['breathing', 'heartbeat']);
+  it('marks no part: the walls stay see-through through the whole beat, and the marked way is out of the app', () => {
+    for (let at = 0; at < 100; at += 0.5) expect(rowsAt(heart, at).filter((row) => row.marks !== false)).toEqual([]);
+    expect(marksOf(heart)).toEqual([]);
+    for (const row of heart.rows) expect(row.note).toMatch(/^Named in words and not marked/);
+    // Nothing in the file says that a wall is drawn in a mark's colour.
+    expect(JSON.stringify([heart.takesPart, heart.rows])).not.toMatch(/mark's colour|mark is not seen|marked apart/);
+    // No second look is left in the app: a link with the old key opens nothing.
+    expect(PROCESSES.map((process) => process.id)).not.toContain('heartbeat-plain');
+  });
+
+  it('draws the blood that comes from the body blue and the blood that comes from the lungs red, and says that the blue is a convention', () => {
+    const colours = heart.colours!;
+    expect(colours.map((entry) => [entry.name, entry.colour])).toEqual([
+      ['Blood from the body', 'blue'],
+      ['Blood from the lungs', 'red'],
+    ]);
+    // Gray, p. 497: the right half holds the blood that the veins bring from the body and the pulmonary arteries carry on;
+    // the left half the blood that the pulmonary veins bring from the lungs and the aorta carries on.
+    expect([...colours[0]!.parts].sort()).toEqual(['cavity of right atrium', 'cavity of right ventricle', 'inferior vena cava', 'pulmonary trunk', 'superior vena cava']);
+    expect([...colours[1]!.parts].sort()).toEqual(
+      ['ascending aorta', 'cavity of left atrium', 'cavity of left ventricle', ...['left inferior', 'left superior', 'right inferior', 'right superior'].map((vein) => `${vein} pulmonary vein`)].sort(),
+    );
+    // Every blood space and every vessel of the file has a colour; the walls, the valves and the papillary muscles have none.
+    const coloured = colours.flatMap((entry) => entry.parts);
+    expect(coloured).toHaveLength(12);
+    for (const name of walls) expect(coloured).not.toContain(name);
+    expect(colours[0]!.says).toMatch(/convention of drawing: in life this blood is dark red/);
+    for (const entry of colours) expect(entry.source).toMatch(/^gray: p\. 497/);
+    // What takes no part is drawn fainter, by the builder's eye.
+    expect(heart.faint!.source).toMatch(/^builder: /);
+    // The beat does not switch the muscles on: every part that takes part lies in the organs or the vessels.
+    expect(heart.layers).not.toContain('muscles');
   });
 
   it('keeps every note in the panel to three sentences', () => {
-    for (const process of [heart, ...LOOKS]) for (const row of process.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
+    for (const row of heart.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
   });
 });

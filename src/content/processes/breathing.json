@@ -231,8 +231,12 @@
       ],
       "does": "tighten together and keep the spaces between the ribs from being drawn in or pushed out; Gray, in 1918, holds that they probably do not move the ribs",
       "marks": false,
-      "note": "Named in words and not marked: the ribs stand still in this drawing. The text of today has the outer muscles raise the ribs in breathing in and the inner ones lower them in forced breathing out, and does not say whether that holds for a quiet breath. No text read for this app says when in a quiet breath these muscles work: that the row stands through the whole breath is this app's choice.",
-      "source": "gray: p. 407, the actions of the Intercostales; the text of today is StatPearls, \"Anatomy, Thorax, Muscles\", under \"Structure and Function\""
+      "today": {
+        "says": "The text of today has the outer muscles raise the ribs in breathing in and the inner ones lower them in forced breathing out, and does not say whether that holds for a quiet breath",
+        "source": "statpearls: \"Anatomy, Thorax, Muscles\", under \"Structure and Function\""
+      },
+      "note": "Not marked: the ribs stand still in this drawing. No text read for this app says when in a quiet breath these muscles work: that the row stands through the whole breath is this app's choice.",
+      "source": "gray: p. 407, the actions of the Intercostales"
     },
     {
       "name": "The muscles of the belly's wall, by Gray in 1918",

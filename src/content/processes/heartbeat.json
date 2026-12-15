@@ -54,7 +54,7 @@
         "wall of left atrium",
         "wall of right atrium"
       ],
-      "seeThrough": "Drawn see-through, so that the blood inside them is seen. While they work they are drawn in the mark's colour.",
+      "seeThrough": "Drawn see-through through the whole beat, so that the blood inside them is seen.",
       "source": "gray: pp. 538 to 539, a short contraction of both atria together"
     },
     {
@@ -62,7 +62,7 @@
       "parts": [
         "wall of ventricle"
       ],
-      "seeThrough": "Drawn see-through, so that the blood inside it is seen. While it works it is drawn in the mark's colour. The model holds the wall of both ventricles as one part.",
+      "seeThrough": "Drawn see-through through the whole beat, so that the blood inside it is seen. The model holds the wall of both ventricles as one part.",
       "source": "gray: pp. 538 to 539, a longer contraction of both ventricles together"
     },
     {
@@ -106,7 +106,7 @@
         "pulmonary trunk",
         "ascending aorta"
       ],
-      "seeThrough": "Drawn see-through, so that the chambers behind them are seen.",
+      "seeThrough": "Drawn see-through, so that the chambers behind them are seen, and in the colour of the blood that they carry.",
       "source": "gray: pp. 538 to 539, the blood is driven from the right ventricle into the pulmonary artery and from the left into the aorta"
     },
     {
@@ -119,7 +119,7 @@
         "right superior pulmonary vein",
         "right inferior pulmonary vein"
       ],
-      "seeThrough": "Drawn see-through, so that the chambers are seen.",
+      "seeThrough": "Drawn see-through, so that the chambers are seen, and in the colour of the blood that they carry.",
       "source": "gray: pp. 538 to 539, blood flows from the veins into the atria; the passage does not name them one by one, and this app counts the two venae cavae and the four pulmonary veins"
     }
   ],
@@ -137,6 +137,8 @@
         }
       ],
       "does": "contract together, beginning around the openings of the veins, and press their blood on into the ventricles",
+      "marks": false,
+      "note": "Named in words and not marked, so that the blood inside is seen through the whole beat.",
       "source": "gray: pp. 538 to 539, the atrial contraction"
     },
     {
@@ -151,7 +153,8 @@
         }
       ],
       "does": "contracts, both ventricles together and for longer than the atria, and drives the blood of the right ventricle into the pulmonary artery and that of the left into the aorta",
-      "note": "The two ventricles cannot be marked apart: the model holds their wall as one part.",
+      "marks": false,
+      "note": "Named in words and not marked, so that the blood inside is seen through the whole beat. The model holds the wall of both ventricles as one part.",
       "source": "gray: pp. 538 to 539, the ventricular systole"
     },
     {
@@ -172,7 +175,7 @@
       ],
       "does": "shorten while the ventricles contract and, pulling on the tendinous cords, keep the valves from turning inside out into the atria",
       "marks": false,
-      "note": "Named in words and not marked: they lie inside the ventricles, where a mark is not seen. The tendinous cords are not in the model.",
+      "note": "Named in words and not marked, as the walls are. The tendinous cords are not in the model.",
       "source": "gray: pp. 538 to 539, the musculi papillares"
     }
   ],
@@ -369,6 +372,40 @@
       "source": "builder: drawn and not measured, so that no gap opens where the vessels leave the heart"
     }
   ],
+  "colours": [
+    {
+      "name": "Blood from the body",
+      "colour": "blue",
+      "parts": [
+        "cavity of right atrium",
+        "cavity of right ventricle",
+        "superior vena cava",
+        "inferior vena cava",
+        "pulmonary trunk"
+      ],
+      "says": "The blood that comes from the body is drawn blue: in the right atrium and the right ventricle, in the two venae cavae that bring it, and in the pulmonary artery that carries it on to the lungs. The blue is a convention of drawing: in life this blood is dark red.",
+      "source": "gray: p. 497, the right half of the heart contains the venous blood, which the veins return to the right atrium and the pulmonary arteries carry to the lungs; p. 502, the blood is dark red or purple when it flows from the veins. That it is drawn blue is this app's choice"
+    },
+    {
+      "name": "Blood from the lungs",
+      "colour": "red",
+      "parts": [
+        "cavity of left atrium",
+        "cavity of left ventricle",
+        "left superior pulmonary vein",
+        "left inferior pulmonary vein",
+        "right superior pulmonary vein",
+        "right inferior pulmonary vein",
+        "ascending aorta"
+      ],
+      "says": "The blood that comes from the lungs is drawn red: in the left atrium and the left ventricle, in the four pulmonary veins that bring it, and in the aorta that carries it to the body. In life it is bright red.",
+      "source": "gray: p. 497, the left half of the heart contains the arterial blood, which the pulmonary veins carry to the left atrium and the aorta to the body; p. 502, the blood is bright red or scarlet when it flows from the arteries"
+    }
+  ],
+  "faint": {
+    "says": "Everything that takes no part in the beat is drawn fainter than see-through, so that the heart stands out from what lies in front of it.",
+    "source": "builder: by eye, so that the blood in the chambers is seen from the front"
+  },
   "layers": [
     "organs",
     "vessels"

@@ -269,6 +269,29 @@ export function processFaults(process: Process, parts: readonly { name: string; 
   });
   for (const id of curveIds) if (!used.has(id)) fault(`the curve "${id}" drives no change`);
 
+  // The colours of the process's own, and the fainter look of what takes no part.
+  const coloured = new Set<string>();
+  const colourNames = new Set<string>();
+  for (const entry of process.colours ?? []) {
+    const where = `colour, "${entry.name}"`;
+    if (!isText(entry.name) || entry.name.length <= 2) fault(`${where}: its name is too short`);
+    if (colourNames.has(entry.name)) fault(`${where}: the name stands twice`);
+    colourNames.add(entry.name);
+    if (entry.colour !== 'blue' && entry.colour !== 'red') fault(`${where}: its colour is "blue" or "red"`);
+    if (!isList(entry.parts) || entry.parts.length === 0) fault(`${where}: names no part`);
+    for (const name of found(entry.parts, where)) {
+      if (!taking.has(name)) fault(`${where}: "${name}" does not stand under "takesPart"`);
+      if (coloured.has(name)) fault(`${where}: "${name}" has a colour already: one part, one colour`);
+      coloured.add(name);
+    }
+    if (!isText(entry.says) || entry.says.length <= 20) fault(`${where}: "says" tells what the colour stands for, in more than 20 letters`);
+    cited(entry.source, where);
+  }
+  if (process.faint !== undefined) {
+    if (!isText(process.faint.says) || process.faint.says.length <= 20) fault('"faint" says why what takes no part is drawn fainter, in more than 20 letters');
+    cited(process.faint.source, 'the fainter look');
+  }
+
   // The layers, the frame, and what is not shown.
   for (const layer of process.layers) if (!layers.includes(layer)) fault(`the model has no layer "${layer}"`);
   if (!isText(process.frame.name) || process.frame.name.length <= 2) fault('the frame has no name: "the chest"');

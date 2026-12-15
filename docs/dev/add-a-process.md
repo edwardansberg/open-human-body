@@ -106,6 +106,8 @@ A whole file that keeps every rule. Its texts and numbers are made up; a test re
 }
 ```
 
+In the panel, the rows of the part of the round that plays stand open. "Takes part", "How it is drawn", "Not shown" and the sources stand folded under their headings until a learner opens them, so write each of them to be read on its own.
+
 ### `id`, `name`, `about`
 
 The id is small letters, with hyphens between words, and no movement or process has it yet: it is the key of the link. The name is what the button shows. `about` says in one or two sentences what is played and from what.
@@ -153,9 +155,17 @@ Each change has `says`, one line for the panel under "How it is drawn", and its 
 
 While a part that holds or leads a change is not loaded yet, the change waits and moves nothing.
 
+### `colours` and `faint`
+
+Both may be left out.
+
+`colours` gives parts a colour of the process's own for as long as it is chosen: a name for the legend, `blue` or `red`, the parts, a line for the panel under "How it is drawn", and its source. Each part stands under `takesPart` and has one colour only; a part that is drawn see-through stays see-through, in the colour. If the colour is a convention of drawing and not what the part looks like, the line says so: the heart's beat draws the blood that comes from the body blue and says that in life it is dark red.
+
+`faint` draws everything that takes no part fainter than see-through, so that what takes part stands out. It has the line for the panel and its source, which is yours. Use it where what matters lies behind much else, as the heart lies behind the ribs.
+
 ### `layers`, `frame`, `notShown`
 
-`layers` are switched on when the process is chosen, if they are off; every part that the file names lies in one of them. `frame` is what the button "Go to …" shows: a name, and the parts whose box is framed. The view moves on that click alone. `notShown` says, in words for the user, what the process needs and the drawing leaves out. Write it last and write it honestly: what stands still that moves in life, what the model does not have, which number is one group's or one side's.
+`layers` are switched on when the process is chosen, if they are off; every part that the file names lies in one of them. A process opened by a link switches on these layers and no other: the bones and the muscles come on only with the Move mode's own switch. `frame` is what the button "Go to …" shows: a name, and the parts whose box is framed. The view moves on that click alone. `notShown` says, in words for the user, what the process needs and the drawing leaves out. Write it last and write it honestly: what stands still that moves in life, what the model does not have, which number is one group's or one side's.
 
 ## What a file cannot say
 
