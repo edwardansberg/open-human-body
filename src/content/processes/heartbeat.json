@@ -4,14 +4,15 @@
   "about": "One beat of the heart of a person at rest: both atria contract, then both ventricles, then the whole heart rests and fills. The times are Gray's; how far each chamber empties was measured in groups of healthy adults.",
   "sources": {
     "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray",
-    "zhan": "Zhan, Friedrich, Friedrich and Chetrit, Derivation of consolidated normal reference values for right and left ventricular quantification by cardiac magnetic resonance using a novel meta-analytic approach, Journal of Cardiovascular Magnetic Resonance 18(Suppl 1):O75, 2016, doi 10.1186/1532-429X-18-S1-O75, Creative Commons Attribution licence",
+    "zhan": "Zhan and others, Derivation of consolidated normal reference values for right and left ventricular quantification by cardiac magnetic resonance using a novel meta-analytic approach, Journal of Cardiovascular Magnetic Resonance 18(Suppl 1):O75, 2016, doi 10.1186/1532-429X-18-S1-O75, Creative Commons Attribution licence",
     "maceira": "Maceira, Cosin-Sales, Prasad and Pennell, Characterization of left and right atrial function in healthy volunteers by cardiovascular magnetic resonance, Journal of Cardiovascular Magnetic Resonance 18:64, 2016, doi 10.1186/s12968-016-0284-8, Creative Commons Attribution 4.0 licence",
+    "kawel": "Kawel-Boehm and others, Reference ranges (\"normal values\") for cardiovascular magnetic resonance (CMR) in adults and children: 2020 update, Journal of Cardiovascular Magnetic Resonance 22:87, 2020, doi 10.1186/s12968-020-00683-3, Creative Commons Attribution 4.0 licence; read for when an atrium is largest and smallest, and the source of no number here",
     "statpearls": "StatPearls, the article \"Physiology, Cardiac Cycle\" (updated 3 October 2022), StatPearls Publishing; read through Europe PMC on 2026-12-15; under a licence that allows no changed copy and no commercial use, so named as the text of today for what it says, in this app's own words"
   },
   "round": {
     "word": "beat",
     "seconds": 0.8,
-    "source": "gray: p. 539, the average duration of a cardiac cycle is about 8 tenths of a second"
+    "source": "gray: pp. 538 to 539, the average duration of a cardiac cycle is about 8 tenths of a second"
   },
   "phases": [
     {
@@ -26,14 +27,14 @@
       "name": "Ventricular systole: both ventricles contract; the valves to the atria are shut, and the valves to the arteries open as the pressure rises",
       "from": 12.5,
       "to": 50,
-      "source": "gray: p. 539, the second phase, 3 tenths of a second; the tricuspid and bicuspid valves are closed, the valves of the two arteries are opened"
+      "source": "gray: pp. 538 to 539, the second phase, 3 tenths of a second; the tricuspid and bicuspid valves are closed, the valves of the two arteries are opened"
     },
     {
       "id": "rest",
-      "name": "Rest of the whole heart: the walls are slack, the valves to the arteries are shut, and blood flows in from the veins",
+      "name": "Rest of the whole heart: the walls are slack, the valves to the arteries are shut, and blood flows from the veins into the atria and, slightly, on into the ventricles",
       "from": 50,
       "to": 100,
-      "source": "gray: p. 539, the third phase, 4 tenths of a second; the semilunar valves are closed, the tricuspid and bicuspid valves are slack"
+      "source": "gray: pp. 538 to 539, the third phase, 4 tenths of a second; the semilunar valves are closed, the tricuspid and bicuspid valves are slack, and blood flows from the veins into the atria and slightly also into the ventricles"
     }
   ],
   "takesPart": [
@@ -45,7 +46,7 @@
         "cavity of left ventricle",
         "cavity of right ventricle"
       ],
-      "source": "gray: p. 539, the atria force their contents into the ventricles, and the ventricles drive the blood into the pulmonary artery and the aorta"
+      "source": "gray: pp. 538 to 539, the atria force their contents into the ventricles, and the ventricles drive the blood into the pulmonary artery and the aorta"
     },
     {
       "name": "The walls of the two atria",
@@ -62,10 +63,10 @@
         "wall of ventricle"
       ],
       "seeThrough": "Drawn see-through, so that the blood inside it is seen. While it works it is drawn in the mark's colour. The model holds the wall of both ventricles as one part.",
-      "source": "gray: p. 539, a longer contraction of both ventricles together"
+      "source": "gray: pp. 538 to 539, a longer contraction of both ventricles together"
     },
     {
-      "name": "The valves between atria and ventricles: the tricuspid and the bicuspid",
+      "name": "The valves between atria and ventricles: the tricuspid, and the mitral, which Gray calls the bicuspid",
       "parts": [
         "anterior leaflet of tricuspid valve",
         "posterior leaflet of tricuspid valve",
@@ -73,7 +74,7 @@
         "anterior leaflet of mitral valve",
         "posterior leaflet of mitral valve"
       ],
-      "source": "gray: p. 539, closed while the ventricles contract, slack in the rest"
+      "source": "gray: pp. 538 to 539, closed while the ventricles contract, slack in the rest"
     },
     {
       "name": "The valves of the pulmonary artery and of the aorta",
@@ -85,7 +86,7 @@
         "left posterior cusp of aortic valve",
         "right posterior cusp of aortic valve"
       ],
-      "source": "gray: p. 539, opened by the ventricles' pressure, closed by the blood in the arteries when the contraction ends"
+      "source": "gray: pp. 538 to 539, opened by the ventricles' pressure, closed by the blood in the arteries when the contraction ends"
     },
     {
       "name": "The papillary muscles",
@@ -97,7 +98,7 @@
         "lateral papillary muscle of left ventricle",
         "inferior papillary muscle of left ventricle"
       ],
-      "source": "gray: p. 539, they shorten while the ventricles contract"
+      "source": "gray: pp. 538 to 539, they shorten while the ventricles contract"
     },
     {
       "name": "The pulmonary artery and the aorta, where they leave the heart",
@@ -106,7 +107,7 @@
         "ascending aorta"
       ],
       "seeThrough": "Drawn see-through, so that the chambers behind them are seen.",
-      "source": "gray: p. 539, the blood is driven from the right ventricle into the pulmonary artery and from the left into the aorta"
+      "source": "gray: pp. 538 to 539, the blood is driven from the right ventricle into the pulmonary artery and from the left into the aorta"
     },
     {
       "name": "The veins that open into the atria",
@@ -119,7 +120,7 @@
         "right inferior pulmonary vein"
       ],
       "seeThrough": "Drawn see-through, so that the chambers are seen.",
-      "source": "gray: p. 539, blood flows from the veins into the atria; the passage does not name them one by one, and this app counts the two venae cavae and the four pulmonary veins"
+      "source": "gray: pp. 538 to 539, blood flows from the veins into the atria; the passage does not name them one by one, and this app counts the two venae cavae and the four pulmonary veins"
     }
   ],
   "rows": [
@@ -135,8 +136,8 @@
           "to": 12.5
         }
       ],
-      "does": "contract together, beginning around the openings of the veins, and press their blood through the openings into the ventricles",
-      "source": "gray: p. 539, the atrial contraction"
+      "does": "contract together, beginning around the openings of the veins, and press their blood on into the ventricles",
+      "source": "gray: pp. 538 to 539, the atrial contraction"
     },
     {
       "name": "The wall of the two ventricles",
@@ -151,7 +152,7 @@
       ],
       "does": "contracts, both ventricles together and for longer than the atria, and drives the blood of the right ventricle into the pulmonary artery and that of the left into the aorta",
       "note": "The two ventricles cannot be marked apart: the model holds their wall as one part.",
-      "source": "gray: p. 539, the ventricular systole"
+      "source": "gray: pp. 538 to 539, the ventricular systole"
     },
     {
       "name": "The papillary muscles",
@@ -172,49 +173,49 @@
       "does": "shorten while the ventricles contract and, pulling on the tendinous cords, keep the valves from turning inside out into the atria",
       "marks": false,
       "note": "Named in words and not marked: they lie inside the ventricles, where a mark is not seen. The tendinous cords are not in the model.",
-      "source": "gray: p. 539, the musculi papillares"
+      "source": "gray: pp. 538 to 539, the musculi papillares"
     }
   ],
   "curves": [
     {
       "id": "leftatrium",
-      "says": "The share of its largest volume that the left atrium's blood has given up: 0 at its largest, 0.59 at its smallest.",
+      "says": "The share of its largest volume that the left atrium's blood has given up: 0 at its largest, 0.59 at its smallest. The atrium fills while the ventricles contract, and has passed on a third of its blood before it contracts itself.",
       "keys": [
         {
           "at": 0,
           "value": 0.35,
-          "source": "maceira: table 1, what the atrium has given up before it contracts, 35 per cent of its largest volume (24 to 47); drawn where the atria begin to contract"
+          "source": "maceira: table 1, what the atrium has given up before it contracts, 35 per cent of its largest volume (95 per cent interval 24 to 47); drawn where the atria begin to contract"
         },
         {
           "at": 12.5,
           "value": 0.59,
-          "source": "maceira: table 1, what it has given up in all, 59 per cent (47 to 70); drawn where the atria's contraction ends, by Gray's time, p. 539"
+          "source": "maceira: table 1, what it has given up in all, 59 per cent (95 per cent interval 47 to 70); drawn where the atria's contraction ends, by Gray's time, pp. 538 to 539"
         },
         {
           "at": 50,
           "value": 0,
-          "source": "maceira: the largest of the three volumes measured; an atrium is largest when the ventricles' contraction ends, drawn there by Gray's time, p. 539"
+          "source": "maceira: the largest of the three volumes measured, of which nothing is given up yet. That an atrium is largest in the ventricles' contraction, just before the valve to its ventricle opens, is Kawel-Boehm's; that it is drawn where that contraction ends, by Gray's tenths, is this app's"
         }
       ]
     },
     {
       "id": "rightatrium",
-      "says": "The share of its largest volume that the right atrium's blood has given up: 0 at its largest, 0.56 at its smallest.",
+      "says": "The share of its largest volume that the right atrium's blood has given up: 0 at its largest, 0.56 at its smallest. The atrium fills while the ventricles contract, and has passed on a third of its blood before it contracts itself.",
       "keys": [
         {
           "at": 0,
           "value": 0.36,
-          "source": "maceira: table 6, what the atrium has given up before it contracts, 36 per cent of its largest volume (22 to 51); drawn where the atria begin to contract"
+          "source": "maceira: table 6, what the atrium has given up before it contracts, 36 per cent of its largest volume (95 per cent interval 22 to 51); drawn where the atria begin to contract"
         },
         {
           "at": 12.5,
           "value": 0.56,
-          "source": "maceira: table 6, what it has given up in all, 56 per cent (42 to 70); drawn where the atria's contraction ends, by Gray's time, p. 539"
+          "source": "maceira: table 6, what it has given up in all, 56 per cent (95 per cent interval 42 to 70); drawn where the atria's contraction ends, by Gray's time, pp. 538 to 539"
         },
         {
           "at": 50,
           "value": 0,
-          "source": "maceira: the largest of the three volumes measured; an atrium is largest when the ventricles' contraction ends, drawn there by Gray's time, p. 539"
+          "source": "maceira: the largest of the three volumes measured, of which nothing is given up yet. That an atrium is largest in the ventricles' contraction, just before the valve to its ventricle opens, is Kawel-Boehm's; that it is drawn where that contraction ends, by Gray's tenths, is this app's"
         }
       ]
     },
@@ -225,12 +226,12 @@
         {
           "at": 12.5,
           "value": 0,
-          "source": "zhan: the filling is the volume at the end of the ventricle's rest; it is drawn where the ventricles begin to contract, which is Gray's time, p. 539"
+          "source": "zhan: the filling, of which nothing is thrown out yet; drawn where the ventricles begin to contract, by Gray's time, pp. 538 to 539"
         },
         {
           "at": 50,
           "value": 0.64,
-          "source": "zhan: the left ventricle throws out 64 per cent of its filling, limits of normal 53 to 74; drawn where the ventricles' contraction ends, by Gray's time, p. 539"
+          "source": "zhan: the left ventricle throws out 64 per cent of its filling, limits of normal 53 to 74; drawn where the ventricles' contraction ends, by Gray's time, pp. 538 to 539"
         }
       ]
     },
@@ -241,12 +242,12 @@
         {
           "at": 12.5,
           "value": 0,
-          "source": "zhan: the filling is the volume at the end of the ventricle's rest; it is drawn where the ventricles begin to contract, which is Gray's time, p. 539"
+          "source": "zhan: the filling, of which nothing is thrown out yet; drawn where the ventricles begin to contract, by Gray's time, pp. 538 to 539"
         },
         {
           "at": 50,
           "value": 0.58,
-          "source": "zhan: the right ventricle throws out 58 per cent of its filling, limits of normal 47 to 69; drawn where the ventricles' contraction ends, by Gray's time, p. 539"
+          "source": "zhan: the right ventricle throws out 58 per cent of its filling, limits of normal 47 to 69; drawn where the ventricles' contraction ends, by Gray's time, pp. 538 to 539"
         }
       ]
     }
@@ -297,8 +298,8 @@
         "cavity of left ventricle",
         "cavity of right ventricle"
       ],
-      "says": "The wall of the two ventricles follows the blood inside it, point by point, and so grows smaller and larger with it. This is drawn, not measured: in life a wall grows thicker as it shortens, and here it keeps its thickness.",
-      "source": "builder: drawn and not measured; that the ventricles contract on their contents is Gray, p. 539"
+      "says": "The wall of the two ventricles follows the blood inside it, point by point, and so grows smaller and larger with it. This is drawn, not measured. The outer wall keeps its thickness; the wall between the two ventricles is drawn thicker as they empty, by 2 to 8 millimetres at the emptiest place, because each side of it follows its own ventricle.",
+      "source": "builder: drawn and not measured; that the ventricles contract on their contents is Gray, pp. 538 to 539"
     },
     {
       "kind": "follow",
@@ -311,8 +312,8 @@
         "cavity of right atrium",
         "wall of ventricle"
       ],
-      "says": "The walls of the two atria follow the blood inside them in the same way, and where they are joined to the ventricles they go with the ventricles' wall, so that the heart stays one piece. This is drawn, not measured.",
-      "source": "builder: drawn and not measured; that the atria contract on their contents is Gray, p. 539"
+      "says": "The walls of the two atria follow the blood inside them in the same way, and where they are joined to the ventricles they go with the ventricles' wall. This is drawn, not measured; at the right atrium the two walls come up to 4 millimetres apart.",
+      "source": "builder: drawn and not measured; that the atria contract on their contents is Gray, pp. 538 to 539"
     },
     {
       "kind": "follow",
@@ -386,15 +387,15 @@
   },
   "notShown": [
     {
-      "says": "The valves do not open or shut here: the line under the slider says which are open. The model holds their leaflets as parts, and no text read gives their way.",
+      "says": "The valves do not open or shut here: the line under the slider says of each part of the beat what Gray says of the valves. The model holds their leaflets as parts, and no text read gives their way.",
       "source": "builder: from what this drawing leaves out"
     },
     {
       "says": "How the ventricles fill. Gray has blood pass \"slightly\" into the ventricles during the rest, and the atria's contraction force their contents in; the text of today has the ventricles fill from the moment the valves open. No text read says how full they are before the atria contract: the drawing goes smoothly from the emptiest ventricle to the fullest, and that curve is this app's.",
-      "source": "gray: p. 539, the period of rest; the text of today is StatPearls, \"Physiology, Cardiac Cycle\", under \"Mechanism\""
+      "source": "gray: pp. 538 to 539, the period of rest; the text of today is StatPearls, \"Physiology, Cardiac Cycle\", under \"Mechanism\""
     },
     {
-      "says": "Each chamber shrinks toward its own middle, the same in every direction. In life the heart shortens from its base toward its tip and twists, and its wall grows thicker; none of that is drawn.",
+      "says": "Each chamber shrinks toward its own middle, the same in every direction. How the wall of the living heart moves is not drawn: no text read gives a way for any point of it.",
       "source": "builder: from what this drawing leaves out"
     },
     {
@@ -402,15 +403,19 @@
       "source": "builder: from what the model holds"
     },
     {
-      "says": "The pause between the atria's contraction and the ventricles', and the spread of the signal that sets the beat going: Gray names the pause and gives it no time, and the model has no part of the conduction system.",
-      "source": "gray: p. 539, after a slight pause; the bundle of His"
+      "says": "The pause between the atria's contraction and the ventricles': Gray names it and gives it no time.",
+      "source": "gray: pp. 538 to 539, after a slight pause"
     },
     {
-      "says": "The time is Gray's round number, about 8 tenths of a second; by his own count of about seventy beats a minute a beat would last a little longer. How far the chambers empty are the middle values of groups of healthy adults lying in a scanner; the atria were measured with their appendages, which the model does not have.",
-      "source": "gray: p. 538, about seventy a minute; the measures are Zhan's and Maceira's, named below"
+      "says": "What sets the beat going and carries it from the atria to the ventricles: the model has no part of the conduction system.",
+      "source": "builder: from what the model holds"
     },
     {
-      "says": "The left and the right half beat as one here. The blood's own movement, the pressures, the heart's sounds, and the heart's own vessels on its surface, which stand still.",
+      "says": "The time is Gray's round number, about 8 tenths of a second; by his own count of about seventy beats a minute a beat would last a little longer. How far the chambers empty are the mean values of groups of healthy adults, measured by magnetic resonance; the atria were measured with their appendages, which the model does not have.",
+      "source": "gray: pp. 538 to 539, about seventy a minute; the measures are Zhan's and Maceira's, named below"
+    },
+    {
+      "says": "The blood's own movement, the pressures, the heart's sounds, and the heart's own vessels on its surface, which stand still.",
       "source": "builder: from what this drawing leaves out"
     }
   ]

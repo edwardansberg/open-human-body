@@ -183,7 +183,8 @@ export const LOOKS: readonly Process[] = [
     name: 'The heart\'s beat, the walls not marked',
     // The walls stay see-through through the whole beat, and only the list names the wall at work.
     rows: (heartbeat as Process).rows.map((row) =>
-      row.marks === false ? row : { ...row, marks: false as const, note: `Named in words and not marked, so that the blood inside is seen through the whole beat.${row.note ? ` ${row.note}` : ''}` },
+      // One note for every row: the file's own notes give reasons that hold only where a wall is marked.
+      ({ ...row, marks: false as const, note: 'Named in words and not marked, so that the blood inside is seen through the whole beat.' }),
     ),
     takesPart: (heartbeat as Process).takesPart.map((entry) => (entry.seeThrough ? { ...entry, seeThrough: entry.seeThrough.replace(/ While (they work they are|it works it is) drawn in the mark's colour\./, '') } : entry)),
   },

@@ -1,58 +1,63 @@
-# Briefing: quiet breathing is ready for your look
+# Briefing: the heart's beat is ready for your look
 
-Date: 2026-12-15. Status: Implementing; slice 2 of the goal "the body's processes" is handed over for the owner session's look.
+Date: 2026-12-16. Status: Implementing; slice 4 of the goal "the body's processes" is handed over for the owner session's look.
 
-Quiet breathing plays in the app and is ready for your look at both window sizes. Its measures hold, with the one failure of criterion P5 that you accepted as a named exception; two readers attacked the work, and what they found wrong is repaired. Your look decides the ribs, the organs under the dome, the deep breath and three smaller points below.
+The heart's beat plays in the app from one file, with both ways to show the walls. Your four repairs to quiet breathing are done and the guide has its first version for a process. One thing I could not measure: the played clock, because the pane drew its pictures unevenly while I worked.
 
 ## How to look
 
-Start the app from the branch `dev/feat-processes` and put one of these after the address:
+Start the app from the branch `dev/feat-processes` and put one of these after the address. In the Move panel the line "Processes" now holds "The heart's beat"; "Go to the heart" frames it.
 
-- At rest: `#layers=skeleton,muscles,organs&move=rest&stride=breathing:0`
-- At the deepest place: `#layers=skeleton,muscles,organs&move=rest&stride=breathing:43`. At exactly 43 the panel already says "Breathing out" and the diaphragm's mark is off; at 42.5 it is still marked.
-- The first way to mark is the file as it stands, by the two links above: only the diaphragm is marked while it works, and the panel names the intercostal muscles in words.
-- The second way to mark: `#layers=skeleton,muscles,organs&move=rest&stride=breathing-marked:20`. The two intercostal sheets are marked through the whole breath; they are then drawn solid in the mark's colour and stand in front of the lungs, which are seen through the gaps between the ribs and from below.
-- The place of the failing point, seen from behind and from the right: `#layers=skeleton,muscles,organs&view=-0.2,1.16,-0.28,-0.037,1.211,0.059&move=rest&stride=breathing:43`
-
-In the Move panel the new line "Processes" holds "Quiet breathing"; "Go to the chest" frames the chest above the legend.
+- The first way, the walls marked while they work. The atria at work: `#layers=skeleton,muscles,organs&move=rest&stride=heartbeat:6`. The ventricles at work: the same with `heartbeat:30`. The ventricles emptiest: `heartbeat:50`.
+- The second way, the walls see-through through the whole beat: the same three with `heartbeat-plain` in place of `heartbeat`. It is opened by link only and is not on the panel's list.
 
 ## What is drawn
 
-The dome goes down 12.5 mm (Gray) in a breath of 4.27 seconds, with breathing in to 43 per cent (one open paper). The lungs' base follows it. The liver, the stomach, the spleen and the heart in its pericardium follow the dome point by point; the app says that this is drawn and not measured. The ribs stand still, and "Not shown" says that in life they rise.
+A beat of 0.8 seconds: the atria contract for the first tenth of a second, the ventricles for the next three, then the whole heart rests (Gray). The blood of each chamber is a part of the model, drawn solid; it grows smaller and larger again, and the walls, the valves' leaflets and the papillary muscles follow it. The left ventricle gives up 64 per cent of its blood and the right 58 (one open paper); the atria 59 and 56 per cent in all, of which 35 and 36 before they contract (a second open paper). The aorta, the pulmonary artery and the six veins follow the wall at their roots, so that no gap opens.
+
+For this the form has a third kind of change: a part shrinks toward its own middle by a share of its volume.
+
+## The two ways to show the walls
+
+- Marked: you see at once which wall works, but the wall is then solid in the mark's colour and hides the blood inside it just while that blood is pressed out. The emptying is seen only as the whole heart growing smaller.
+- Not marked: the blood is seen shrinking inside the see-through walls through the whole beat; which wall works is said only in the panel's list and in the line under the slider.
+
+Recommended: the second way, since the process is about the blood being pressed out. A third way is possible and not built: the working wall tinted in the mark's colour and still see-through. That needs a new way to draw a mark.
 
 ## What the measures say
 
-- Passed: the controls by real clicks at 380 by 719; the parts that take part; no part switches between solid and see-through at any of 200 places; every number's origin; nothing left behind after "Leave"; a pose takes 13 thousandths of a second.
-- Passed: the dome is lowest at 43 per cent, 12.5 mm down. The play's clock, measured with the pane shown: 4.2692 seconds a breath against 4.27.
-- P5: the lungs gain 0.211 litre and never step back; no bone moves; the rim stays at the bones; the lungs' base stays at the diaphragm on 98.9 of 100 points. The fifth mark stays Failed as worded: 8 of 3,392 points of the diaphragm lie inside the liver, against 7 at rest. The eighth point lies on the back slope of the dome's right half, beside the spine, 37 mm right of the midline and about 34 mm above the twelfth thoracic vertebra; it is inside the liver's segment viii from 34 to 55 per cent.
-- Walking and running show what they showed before, at all 200 places, in the panel, by their links and by the clock; the one difference is the planned line "Processes" in the chooser.
-- The project's check passed with 394 tests, and the smoke check passed, on the tree that is handed over.
-
-## Breathing out
-
-As you said, the file no longer gives it as a fact that the belly's muscles help. The row is named "by Gray in 1918", gives his sentence with its page, and then what the text of today says: StatPearls calls breathing out at rest passive. Nothing is marked. A text of today was found, so no debt item was written. Its pages at the bookshelf answered with a check against automated reading, and I stopped there; I read the same articles through Europe PMC's public interface, as this project has read StatPearls before.
+- Passed: the atria's walls are at work only from 0 to 12.5 per cent, the ventricles' wall only from 12.5 to 50, never both, at all 200 places.
+- Passed: the left ventricle's blood at its smallest has 0.36 of its largest volume, as the file gives it.
+- Passed: no point of either ventricle's blood stands beyond the wall; the atria's stand no farther beyond than at rest (14.3 and 16.4 mm against 14.3 and 16.5).
+- Passed: the 32 parts the text names take part and no other moves; the controls by real clicks at 380 by 719; nothing is left behind after "Leave" and the view never moves by itself; a pose takes 3 thousandths of a second.
+- The look of a part, as the plan words it: Failed for the first way on the three walls, which change between see-through and the mark's colour; Passed for the second way. This is the choice you kept open.
+- Walking and running show what they showed before at all 200 places; the one difference is the line "Processes".
+- The project's check passed with 409 tests, and the smoke check passed, on the tree that is handed over.
 
 ## What the two readers found
 
-Ten findings; I checked each one myself. Repaired: while the skeleton was still loading, the diaphragm and the lungs went down as one block, and now a change waits until what holds it has arrived; the light on a reshaped part was wrong at some points; one rule and its tests were missing; seven sentences of the file were held to their texts again, and one that Gray's page does not bear is out; the scripting page said the wrong thing about which parts are solid. Left and named in the evidence: small folds in the light at the deepest place, on 44 of 85,050 points; and the liver, which is pressed more than "a little".
+Sixteen findings; I checked each one myself and repaired all. The ones that matter for your look: three sentences on the living heart, that it shortens from base to tip, twists and thickens, were written from memory with no text in the notes, and are out; the wall between the two ventricles is drawn 2 to 8 mm thicker as they empty, because each side follows its own ventricle, and the panel now says so; when an atrium is largest stood under the wrong paper's name; the line under the slider now gives Gray's whole sentence on the rest. Two shrinkings of one part are now refused by a rule. The repairs changed words, one rule and tests, and no number that moves a part.
+
+## Your four repairs to quiet breathing
+
+The liver's number is said; a row's note has three sentences at most, by a rule; the legend in a process shows only the marks that the process uses. The fourth: with the layer of vessels on, at the end of breathing in the heart lies 12.5 mm lower and the vessels stand still, so their roots come away from it by up to 12 mm. Breathing does not switch the vessels on. This is now said under "Not shown" with its number.
 
 ## For your decision
 
 These are separate decisions.
 
-1. The ribs in a quiet breath: still, as now, or a share of the deep breath's rise.
-2. The organs under the dome. They follow point by point. At the deepest place the liver's right lower segments have gone only 2.7 to 4.1 mm while its top has gone 12.5 mm, so the liver is pressed by up to 10 mm. If that looks wrong, the other way is open: the organs hidden while breathing plays.
-3. The deep breath, and with it the human's answer on the table of the paper of 2001. Nothing of that table is in a file of the app.
-4. The intercostal muscles. StatPearls has the outer ones tighten in breathing in and raise the ribs; it does not say whether in a quiet breath. The row marks nothing, as you agreed before this text was read. Recommended: leave it unmarked while the ribs stand still.
-5. The row of the belly's muscles still stands in breathing out, from 43 to 100 per cent, under its name with Gray's year. Recommended: keep it, since the panel says plainly that it is not given as a fact; the other way is to move the sentence under "Not shown".
-6. Which of the two ways to mark stays.
+1. Which way to show the walls stays: marked, not marked, or the third way built first.
+2. The gap at the great vessels in quiet breathing: said under "Not shown", as now, or the roots follow, which switches the layer of vessels on in a process you accepted.
+3. The panel for one beat holds about 11,600 characters, the one for a breath 9,500. Recommended: "Takes part", "How it is drawn", "Not shown" and the sources stand folded until a learner opens them. I have not built this.
+4. The row of the intercostal muscles has the same kind of difference as the belly's row: Gray has them probably not move the ribs, the text of today has the outer ones raise them. It carries no mark "1918 and today differ", because you named the belly's row alone.
+5. My own choices in the heart's file, each marked as mine: the model's chambers are taken as fullest; each blood space shrinks toward its own middle, the same in every direction, and no text read gives how the living wall moves; the vessels stand still 30 mm from the wall; "the veins" of Gray's passage are counted as the two venae cavae and the four pulmonary veins.
 
 ## Not verified
 
-Real clicks and pictures at 1280 by 800, which your look covers. Your own measure of the clock and of the poses drawn a second; I read 16 a second at 380 by 719, against 11 for walking in the same window.
+The played clock of the beat and the pictures drawn a second: while I worked the pane drew about two pictures a second in bursts, walking too, so every clock ran slow by the same share. The beat's time comes from the file by the code that gave quiet breathing 4.2692 seconds against 4.27. Pictures at 1280 by 800 beyond one, and real clicks there. The host's check on macOS did not run for the last two pushes: the host found no runner and cancelled it; Ubuntu and Windows passed.
 
 ## Your next step
 
-Look at quiet breathing at 380 by 719 and at 1280 by 800, and give your word on the six points. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md).
+Look at the heart's beat in both ways at 380 by 719 and at 1280 by 800, and give your word on the five points. Then I go on to metabolism, beginning with its sources. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md).
 
-Source: [the work record](progress-agent.md), build-7.
+Source: [the work record](progress-agent.md), build-10.

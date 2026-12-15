@@ -333,7 +333,7 @@ The bookshelf's check against automated reading was not passed: the reading of i
 - The second look, `breathing-marked`, is out of the app: the list of looks is gone from `src/content/processes.ts`, the player knows the processes of the panel alone, and a test holds that quiet breathing is the one process. Only the diaphragm is marked.
 - The row of the belly's muscles carries the mark "1918 and today differ". For this the form has one new field on a row, `today`: what the text of today says, and where; it needs a text. The row keeps `marks: false`, so nothing of the belly's wall is drawn in a mark's colour: the owner session's word of 22:25, "marks nothing", stands. In the list the row has the sign of that mark and the words "1918 and today differ; not marked", Gray's sentence, then StatPearls' with its article and heading.
 - The liver's line under "How it is drawn" says the numbers: under the dome 12.5 mm, three lower right segments no more than 2.7 to 4.1, and so pressed together by about 10 mm.
-- A row's note has three sentences at most, and a rule of the form holds every file to it. The notes of quiet breathing now have 1, 3 and 2 sentences; the note of the intercostal row had 882 characters and has 390. The weighing of Gray, the paper of 2001 and StatPearls stands in the [notes](sources.md).
+- A row's note has three sentences at most, and a rule of the form holds every file to it. The notes of quiet breathing now have 1, 3 and 2 sentences; the note of the intercostal row had 882 characters and has 391. The weighing of Gray, the paper of 2001 and StatPearls stands in the [notes](sources.md).
 - The legend in the view, while a process is chosen, has the heading "In one breath" and the two marks that the file uses: "Works in this part of the breath" and "1918 and today differ". For a joint, for walking and for running it is as it was.
 - A source's key is shown in the panel as the source writes its name: "StatPearls", not "Statpearls".
 
@@ -361,3 +361,101 @@ Nothing new. The sentence of StatPearls on breathing out moved inside quiet brea
 `npm run check`: Passed, 17 test files, 395 tests, before the guide's test was added; with it the tests of the form alone were run, 65 Passed, and the typecheck Passed. `npm run smoke`: Passed.
 
 Not verified: the legend and the panel at 1280 by 800; real clicks on the changed panel.
+
+## Slice 4: the heart's beat, built and handed over for the owner session's look
+
+Date: 2026-12-15. Built on `278e7aa`, where the texts read and the list of the parts stand in the [notes](sources.md); the build is `58e72e3` and what follows it.
+
+### What was built
+
+- A third kind of change in the form, `shrink`: each named part grows smaller toward its own middle, the same in every direction, by the share of its volume at rest that a curve gives. A rule holds every key of such a curve from 0 up to but not 1. The middle is the middle of the part's volume. It adds to what earlier changes did to the part, and a part that follows a shrunk part sees it shrunk. Tests on a closed box hold the volume to the share.
+- The file `src/content/processes/heartbeat.json`, "The heart's beat". A beat of 0.8 seconds; the atria at work from 0 to 12.5 per cent, the ventricles from 12.5 to 50, the rest from 50 to 100: Gray's tenths, p. 539. Three rows, each from Gray: the walls of the two atria, the wall of the two ventricles, the papillary muscles, which are named in words and not marked.
+- Four curves, one for the blood of each chamber. The ventricles: fullest at 12.5 per cent, and at 50 per cent the left has given up 0.64 of its volume and the right 0.58 (Zhan 2016). The atria: largest at 50 per cent; at 0 the left has given up 0.35 and the right 0.36, and at 12.5 the left 0.59 and the right 0.56 (Maceira 2016, tables 1 and 6). The places in the beat are Gray's phases; each key says which text gives the share and which the place.
+- What follows: the ventricles' wall follows the two ventricles' blood; the atria's walls follow the atria's blood and, where they are joined to the ventricles, the ventricles' wall; the eleven leaflets and cusps and the six papillary muscles follow the ventricles' blood; the two arteries and the six veins follow the walls at their roots and stand still 30 mm away. The 30 is the builder's, by eye, and marked so.
+- The file switches on the layers of organs and vessels and frames the heart.
+- The two ways to show the walls. `heartbeat`, on the panel's list: the walls are see-through and drawn in the mark's colour while they work. `heartbeat-plain`, by link only: the walls stay see-through through the whole beat and only the list names the wall at work. The second stands in the list `LOOKS` of `src/content/processes.ts`, to be taken out after the look.
+- A process whose file marks nothing has no legend box; before, an empty box lay over the view.
+- Quiet breathing, the fourth repair: looked at with the layer of vessels on. At 43 per cent the heart lies 12.5 mm lower and the vessels stand still; their roots, 2 mm from the wall at rest, stand 6.0 to 13.7 mm from it (pulmonary trunk 13.7, superior vena cava 12.9, aorta 12.7, the pulmonary veins 6.2 to 10.8, inferior vena cava 6.0). Breathing does not switch the vessels on, and in the framed chest they are see-through. The gap is said under "Not shown" with its number. The other way, the roots following, would add the layer of vessels to an accepted process; it is left to the owner session.
+
+### How the walls came to follow, tried three ways in the page
+
+A choice of which parts lead, not of a number. All three were measured at the same places.
+
+- Every wall after all four blood spaces: the atria's walls stayed within 3.3 mm of the ventricles' wall, but at 12 per cent eight points of the right ventricle's blood stood beyond the wall by up to 1.41 mm: where the atria are small and the ventricles full, the ventricles' wall near the atria went with the atria.
+- Each wall after its own blood alone: at most 0.57 mm beyond, but the atria's walls came away from the ventricles' wall by up to 13 mm at 50 per cent.
+- As built: no point of either ventricle's blood beyond the wall, and the atria's walls within 1.8 and 4.9 mm of the ventricles' wall, where 1 mm is the rest value by the instrument's own choice of points.
+
+### Measured in the page, pane shown, at 380 by 719
+
+Instrument: `trial/heart-measures.js`; its answers are saved as `trial/heart-round.json` and `trial/heart-leave.json`. Every half per cent of the beat, 200 places; the nesting by rays at every eighth of them, 25 places.
+
+- P6, the order. Passed. At no place is a wall at work outside its stretch, and never both.
+- P6, the size. Passed. The left ventricle's blood at its smallest, at 50 per cent, has 0.36 of its largest volume, which the file gives as 1 less 0.64. The others, measured the same way: right ventricle 0.42, left atrium 0.41, right atrium 0.44; each at the place the file gives.
+- P6, the nesting. Passed at the 25 places measured. Left ventricle and right ventricle: no point beyond the walls, as at rest. Left atrium: 14.28 mm at most, the rest value. Right atrium: 16.39 mm at most, against 16.53 at rest. The rest values, measured again by this instrument, are slice 0's: 95 of 534 points and 106 of 1,124.
+- Beside the mark: the vessels' roots stay within 3.7 mm of the walls (pulmonary trunk 3.7, inferior vena cava 2.9, aorta 2.8, the others 2.0 to 2.8), where 2 mm is the rest value by the instrument's choice of points.
+- P2. Passed. A test holds the file's `takesPart` to the 32 parts of the notes' list, each found in the model; in the page the panel's state names the same 32, and no moved part is unnamed.
+- P3, as worded: Failed for `heartbeat` on three parts, Passed for `heartbeat-plain`. In `heartbeat` the three walls change between see-through and the mark's colour, which is what the plan left open for this look. No other part changes its kind: 21 parts solid through the whole beat, every other loaded part see-through, none of the solid ones ever see-through.
+- P3's report for the look, the heart framed, what `partAt` answers at five places of the view (the middle, a tenth to each side, above and below): at 12.5 per cent "wall of ventricle" at all five; at 50 per cent the right ventricle's blood at three, the left ventricle's at one, a papillary muscle at one. A see-through wall does not answer.
+- P1. Passed, by real clicks. The link `stride=heartbeat:12.5`, reloaded: that id and place. "Play": `playing` true and the place moved on. "Pause": false, and the place stood for 1.2 seconds. The slider dragged to seven tenths of its track: 70, and the view unmoved. The speeds: 0.5, 0.25, 1. "Go to the heart": the view goes to the heart. "Leave": nothing chosen, the legend has its six marks, the list names "The heart's beat".
+- P10. Passed. After "Leave" every touched part lies at rest, 0 mm, 32 parts; the view is the same before the choice, after it and after "Leave", and choosing one look after the other does not move it. `app.state()` differs in the layer of vessels alone, which the process switched on and which stays on.
+- P11. Passed. One pose takes 3.0 ms in the middle and 9.0 at most; prepared in 61 to 89 ms.
+- At 1280 by 800, by numbers and one picture: nothing runs over the side; the legend reads "In one beat", "Works in this part of the beat" and the line on the drawing, in a box of 250 by 92; in `heartbeat-plain` there is no legend.
+- The panel for one beat held 10,947 characters at 12.5 per cent before the review and holds 11,566 at 50 per cent after it.
+
+### The review, by two readers, and what the builder did with it
+
+Two readers, each alone and reading only: one the code of `shrink` and what changed around it, one the heart's file against the notes on the texts. Sixteen findings. The builder checked each one itself.
+
+The code:
+
+- The test of the middle could not tell the middle of what a surface encloses from the mean of its points, since the test's box has its corners evenly. True. A box with a ninth point on one face now holds the two apart (mean 108.889, middle 110), and a box turned inside out is tested.
+- Two shrinkings of one part add their ways, not their shares, and past a total the part turns inside out; the rules accepted such a file. True; no file does it. A rule now refuses it, a test holds the rule, and the guide says it.
+- Several parts in one shrinking, and a value from outside the curve's range, were reached by no test. True; the code was right. Both are tested now.
+- The comment on an open surface said more than the code does. Reworded; the four blood spaces are closed surfaces, which the reader counted.
+- The second look took a sentence out of the file's text by its exact words, and no test held that. A test holds it now.
+
+The file:
+
+- "Not shown" said that the line under the slider says which valves are open; for two of the three parts of the beat it names only shut ones. True. It now says that the line gives what Gray says of the valves. The notes have Gray call the valves to the ventricles "slack" in the rest and record no moment of which he says that they are open; the file does not go beyond the notes.
+- "Here it keeps its thickness" was wrong for the wall between the two ventricles. True, and measured by the builder in the page: over 324 pairs of points on its two sides, 11.8 mm apart at rest in the middle of the pairs, the wall is drawn 2.1 to 8.0 mm thicker at 50 per cent, 6.1 in the middle; the outer wall keeps its thickness (0.0 in the middle of 2,370 points, 0.3 at the ninth tenth). The panel now says so with the numbers.
+- That an atrium is largest when the ventricles' contraction ends stood under Maceira's name; it is Kawel-Boehm's finding and the builder's placing. True. The key now says which is whose, and the file names the paper.
+- Three sentences on the living heart, that it shortens from base to tip, twists and thickens, had no text in the notes. True: written from memory. They are out; the file says that no text read gives how the wall moves.
+- "The bundle of His" was cited to Gray's passage, which the notes do not bear. True. It is out, and the line on what sets the beat going is the builder's, from what the model holds. The single page numbers are now the passage's two pages, as the notes have them.
+- "So that the heart stays one piece" against 4.9 mm at the right atrium in the builder's own record. True. The panel now says that the two walls come up to 4 mm apart there: 4.9 less the 1 mm of the instrument's rest.
+- In the rest the line said "blood flows in from the veins" while the drawn atria grow smaller. True. The line now gives Gray's whole sentence, into the atria and slightly on into the ventricles, and each atrium's curve says that it fills while the ventricles contract and has passed on a third before it contracts.
+- The second look kept two notes whose reason holds only where a wall is marked. True. Its rows have one note now.
+- Breathing's new line said a gap of up to 12 mm where the roots stand up to 13.7 mm from the wall. True as a distance. It now says that the roots come away by up to 12 mm, and its origin gives 6 to 14 against 2 at rest.
+- "Lying in a scanner", "middle values" for means, the names of Zhan's co-authors, limits without their kind. True: the first and the third were from memory. Now "mean values, measured by magnetic resonance", "Zhan and others" as the notes have it, and "95 per cent interval" at Maceira's limits.
+- Two "openings" in one sentence; "bicuspid" in the panel against "mitral" in the parts' names; "beat as one" under "Not shown". True. Reworded: the entry is "the tricuspid, and the mitral, which Gray calls the bicuspid"; the last sentence is out.
+
+Not acted on: none. The repairs changed words, one rule and tests; no curve, no change and no number that moves a part, so the measures above stand. Read again in the page after them: the panel shows the new lines, the second look says nothing of a mark, and breathing's line reads as reworded. Left as it is and named: the atria's blood stands beyond their walls at rest by up to 14 and 17 mm in the model itself, as slice 0 measured; the drawing does not add to it.
+
+### Not measured: the played clock
+
+Pending. While these measures were made the pane drew its pictures in an uneven rhythm: two about a second apart, then three about 20 ms apart, and so on, with the page's own work never held longer than 120 ms. Walking and quiet breathing, played in the same minutes, showed the same. The player counts half a second at most for one picture, so every played clock ran slow by the same share: walking 1.68 seconds a stride against 1.10, running 1.07 against 0.70. That is the pane, which draws so when the app's window is not in view; it is not a time of the app. So the beat's 0.8 seconds by the page's clock and the poses a second are not measured. When the pictures came evenly they were about 20 ms apart with the heart framed.
+
+### P9, the released movements
+
+Recorded again from the record's own address (five layers, the view in the address) and compared with `trial/released-before.json`: the same at all 200 half per cents of walking and of running, in how every part is drawn, where every bent point lies, the panel's words, the speeds and the state after "Leave". Two differences: the planned line "Processes", which now names "Quiet breathing" and "The heart's beat"; and the clock, void for the reason above. P9: Passed but for the clock, which is Pending.
+
+### The owner session's four repairs, the fourth
+
+Done as said under "What was built": the gap is measured and said under "Not shown". In the heart's own process the roots follow.
+
+### What entered the repository in slice 4 from a text or a data set
+
+- Gray 1918. Conditions: public domain. Entered: the three phases and their tenths of a second, the beat's 0.8 seconds, what the walls, the valves and the papillary muscles do, in this app's own words; his "slightly" quoted as one word under "Not shown".
+- Zhan and others 2016. Conditions: Creative Commons Attribution; the authors, the title, the journal and the licence are named. Entered: two numbers, 64 and 58 per cent, with their limits of normal. The paper is named in full in the file, which the panel shows. Kept.
+- Maceira and others 2016. Conditions: Creative Commons Attribution 4.0; named as above. Entered: four numbers from its tables 1 and 6, 35 and 59, 36 and 56 per cent, with their limits. Named in full in the file, which the panel shows. Kept.
+- StatPearls, "Physiology, Cardiac Cycle". Conditions: Attribution-NonCommercial-NoDerivatives 4.0; a text to compare with, never the source of a row; only facts cited. Entered: its name in the file's list of sources and once under "Not shown", as the text of today on how the ventricles fill, in this app's words; no sentence and no number of it. Kept.
+- Kawel-Boehm and others 2020. Conditions: Creative Commons Attribution 4.0; named as above. Entered after the review: one fact in this app's words, that an atrium is largest in the ventricles' contraction, just before the valve to its ventricle opens; no number. Named in full in the file. Kept.
+- No file was downloaded. OpenStax was not read. Nothing of the table of 2001 is in a file of the app.
+
+The file's origins, counted: 3 rows, 3 phases, the beat's time and 8 entries of "Takes part" from Gray; 10 keys from Zhan and Maceira; 8 changes and one reach set by the builder, each with its reason; of 8 lines under "Not shown", 3 from Gray and 5 the builder's.
+
+### Checks
+
+At `58e72e3`: `npm run check` Passed, 17 test files, 408 tests; `npm run smoke` Passed. After the review's repairs, on the tree that is handed over: `npm run check` Passed, 17 test files, 409 tests; `npm run smoke` Passed.
+
+The host's checks of the pull request, read on 2026-12-15 for `3770fe1`: Ubuntu and Windows Passed; the macOS job was cancelled by the host, which found no runner for it ("The job was not acquired by Runner of type hosted even after multiple attempts"), so that result is Skipped, and the run as a whole shows as failed. The same happened for `2470382`.
+

@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: build-9
+State revision: build-10
 Status: Implementing
 Current gate: the heart's beat, slice 4, handed over for the owner session's look
-Next action: Agent: the heart's file is built with both ways for the walls; its review, the evidence and the handover.
+Next action: Owner session: look at the heart's beat in both ways and give its word on the five points of the briefing. Then Agent: slice 5, metabolism, its sources first.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -30,7 +30,7 @@ Criteria P1 to P13, each with its instrument, the sources and the slices: the [p
 - [x] Slice 1: the form and the player made general, nothing new to see; the released movements compared.
 - [x] Slice 2: quiet breathing shown; accepted.
 - [x] Slice 3: the owner's repairs; "Not shown"; the guide's first version for a process.
-- [ ] Slice 4: the heart's beat; then the owner session's look.
+- [x] Slice 4: the heart's beat, handed over; the owner session's look is open.
 - [ ] Slice 5: metabolism, beginning with its sources.
 - [ ] Slice 6: the deep breath.
 - [ ] Slice 7: the guide, the documents, the evidence at both sizes, the handover.
@@ -42,11 +42,10 @@ Kept from goals 6 and 9: the view never moves by itself; evidence at both sizes;
 All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md); what was read, in the [notes](/docs/workstreams/active/feat-processes/sources.md).
 
 - Slices 0 and 1, 2026-12-15: OpenStax out of the two guides and its quoted words (`384b73d`), debt item TD-006 for the 24 rows that name it; Gray and four papers read; the trial of the chest; P9 Passed against the record made at `c4518f5`.
-- Slice 2, 2026-12-15, handed over at `2470382`. P1, P2, P3, P8, P10, P11 Passed. P4 Passed: 12.5 mm at 43 per cent; the clock 4.2692 s a breath against 4.27, pane shown. P5: four marks Passed; the fifth Failed by one point of 3,392 and is the owner's named exception of 2026-12-15 (right half's back slope, 34 to 55 per cent). P9 Passed, clock within 0.2 per cent, but for the planned line "Processes".
-- Two readers, ten findings, each checked by the builder; repaired in `c101b09`. Left and named in the evidence: small folds in the light at the deepest place.
-- Slice 3, 2026-12-15, `3770fe1`: the four repairs but the great vessels; the guide's first version, its example held by a test (P12). 396 tests Passed.
-- Slice 4, 2026-12-15, in work: the heart's texts read (`278e7aa`); a third kind of change, `shrink`; the file and a second look, `heartbeat-plain`; in the page P6's order, sizes (left ventricle 0.36) and nesting hold; check (408 tests) and smoke Passed. The played clock is Pending: the pane drew 2 to 4 pictures a second, walking too.
-- Not verified by the owner in slice 2: Play, the clock, the poses a second (the builder read 16).
+- Slice 2, 2026-12-15, `2470382`, accepted: P1 to P4 and P8 to P11 Passed, the clock 4.2692 s a breath against 4.27; P5's fifth mark Failed by one point of 3,392, the owner's named exception. Two readers, ten findings, repaired in `c101b09`.
+- Slice 3, 2026-12-15, `3770fe1`: the repairs but the great vessels; the guide's first version, its example held by a test (P12).
+- Slice 4, 2026-12-15: the heart's texts read (`278e7aa`); a third kind of change, `shrink`; the file and a second look, `heartbeat-plain`, to be taken out after the look. P1, P2, P6, P10, P11 Passed in the page; P3 Failed as worded on the three walls where they are marked, Passed in the second look: the open choice. P9 Passed but for the clock. The played clock is Pending: the pane drew 2 to 4 pictures a second, walking too. Two readers, sixteen findings, each checked and repaired; check (409 tests) and smoke Passed. Breathing's fourth repair: the gap at the vessels' roots, up to 12 mm, said under "Not shown".
+- Not verified by the owner in slice 2: Play, the clock, the poses a second.
 - Risk: the 2001 table's numbers, from a text without an open licence, stand in the trial's script and notes, in no file of the app.
 - Pull request 13, 2026-12-15 by `gh`: open draft, unmerged.
 

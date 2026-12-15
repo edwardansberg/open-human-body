@@ -299,6 +299,17 @@ describe('a part that shrinks', () => {
   it('finds the middle of what a closed surface encloses, and the mean of points that enclose nothing', () => {
     const made = box();
     expect(middleOf(made.rest, made.triangles).map((v) => Math.round(v * 1e6) / 1000)).toEqual([110, 15, 20]);
+    // The box's corners lie evenly, so their mean is the same place. With a ninth point on the face at x = 100 the mean
+    // moves to 108.889 and the middle of what is enclosed stays.
+    const uneven = part([...[100, 120].flatMap((x) => [0, 30].flatMap((y) => [0, 40].map((z) => [x, y, z] as [number, number, number]))), [100, 15, 20]]);
+    // The face at x = 100, corners 0 to 3, as four triangles about the ninth point; the other faces as the box has them.
+    uneven.triangles = [0, 1, 8, 1, 3, 8, 3, 2, 8, 2, 0, 8, ...Array.from(made.triangles!).slice(6)];
+    expect(middleOf(uneven.rest).map((v) => Math.round(v * 1e6) / 1000)).toEqual([108.889, 15, 20]);
+    expect(middleOf(uneven.rest, uneven.triangles).map((v) => Math.round(v * 1e6) / 1000)).toEqual([110, 15, 20]);
+    // Inside out, every triangle turned over: the same middle.
+    const box3 = Array.from(made.triangles!);
+    const turned = box3.flatMap((_, i) => (i % 3 === 0 ? [box3[i]!, box3[i + 2]!, box3[i + 1]!] : []));
+    expect(middleOf(made.rest, turned).map((v) => Math.round(v * 1e6) / 1000)).toEqual([110, 15, 20]);
     // Points alone: their mean. Here they lie unevenly, so the mean is not the middle of their box.
     const loose = part([[0, 0, 0], [10, 0, 0], [10, 0, 0], [10, 6, 0]]);
     expect(middleOf(loose.rest).map((v) => Math.round(v * 1e6) / 1000)).toEqual([7.5, 1.5, 0]);
@@ -323,6 +334,27 @@ describe('a part that shrinks', () => {
     expect(gone(made, 0)).toEqual([10 * less, 15 * less, 20 * less].map((v) => Math.round(v * 1000) / 1000));
     ready.rest();
     expect(Array.from(made.positions)).toEqual(Array.from(made.rest));
+  });
+
+  it('shrinks each part of one change about its own middle, and holds a value from outside to what a part can give up', () => {
+    const near = box();
+    const far = box();
+    for (let o = 0; o < far.rest.length; o += 3) {
+      far.rest[o]! += 0.2;
+      far.positions[o]! += 0.2;
+    }
+    const ready = prepare([{ ...shrink, parts: ['near', 'far'] }], { near, far });
+    ready.pose({ given: 0.64 });
+    for (const [made, x] of [[near, 110], [far, 310]] as const) {
+      expect(volumeOf(made) / 24000).toBeCloseTo(0.36, 4);
+      expect(middleOf(made.positions, made.triangles).map((v) => Math.round(v * 1e5) / 100)).toEqual([x, 15, 20]);
+    }
+    // A value that no file may give: below 0 is 0, and 1 or more leaves a thousandth of the volume, never nothing.
+    for (const [given, left] of [[-0.3, 1], [1, 0.001], [1.7, 0.001]] as const) {
+      ready.pose({ given });
+      expect(volumeOf(near) / 24000).toBeCloseTo(left, 4);
+      expect(Array.from(near.positions).every(Number.isFinite)).toBe(true);
+    }
   });
 
   it('is added to a change that moved the part before it, and leads a part that follows it', () => {

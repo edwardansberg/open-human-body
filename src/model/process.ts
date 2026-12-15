@@ -222,6 +222,8 @@ export function processFaults(process: Process, parts: readonly { name: string; 
 
   // The changes.
   const used = new Set<string>();
+  /** The parts that a change before has shrunk: two shrinkings of one part would add their ways, not their shares. */
+  const shrunk = new Set<string>();
   process.changes.forEach((change, n) => {
     const where = `change ${n + 1}`;
     if (change.kind !== 'shift' && change.kind !== 'follow' && change.kind !== 'shrink') return fault(`${where}: its kind is "shift", "follow" or "shrink"`);
@@ -251,6 +253,10 @@ export function processFaults(process: Process, parts: readonly { name: string; 
       // A part cannot give up its whole volume, and a part that grows beyond the model's is not a shrinking.
       else if (isList(curve.keys) && curve.keys.some((key) => !isNumber(key.value) || key.value < 0 || key.value >= 1)) fault(`${where}: the keys of its curve "${change.curve}" lie from 0 up to but not 1: the share of its volume that a part has given up`);
       used.add(change.curve);
+      for (const name of isList(change.parts) ? change.parts : []) {
+        if (shrunk.has(name)) fault(`${where}: "${name}" is shrunk by a change before this one already: one part, one shrinking`);
+        shrunk.add(name);
+      }
     } else {
       if (change.whole !== undefined && change.whole !== true) fault(`${where}: "whole" is left out or true`);
       if (change.reach) {

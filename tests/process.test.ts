@@ -188,6 +188,15 @@ describe('the rules of a process file', () => {
     expect(shrinking(0.64)).toEqual([]);
     expect(shrinking(1).join('\n')).toMatch(/lie from 0 up to but not 1/);
     expect(shrinking(0.5, 'breadth').join('\n')).toMatch(/there is no curve "breadth"/);
+    expect(shrinking(-0.1).join('\n')).toMatch(/lie from 0 up to but not 1/);
+    // One part, one shrinking: a second one would add its way to the first and could turn the part inside out.
+    const twice = faults(
+      changed((p) => {
+        for (const says of ['The spleen grows smaller about its middle and comes back; made up.', 'The spleen grows smaller a second time; made up, to be refused.'])
+          p.changes.push({ kind: 'shrink', curve: 'depth', parts: ['spleen'], says, source: 'builder: made up for the tests, as the rest of this file' });
+      }),
+    );
+    expect(twice.join('\n')).toMatch(/"spleen" is shrunk by a change before this one already/);
   });
 
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {
@@ -414,6 +423,9 @@ describe('the heart\'s beat', () => {
     expect(faults(plain)).toEqual([]);
     for (let at = 0; at < 100; at += 0.5) expect(marked(plain, at)).toEqual([]);
     expect(marksOf(plain)).toEqual([]);
+    // The look says nowhere that a wall is drawn in the mark's colour or that a mark is not seen.
+    expect(JSON.stringify([plain.takesPart, plain.rows])).not.toMatch(/mark's colour|mark is not seen|marked apart/);
+    expect(JSON.stringify(heart.takesPart)).toMatch(/mark's colour/);
     expect(plain.curves).toEqual(heart.curves);
     expect(plain.changes).toEqual(heart.changes);
     // A look is not on the panel's list.

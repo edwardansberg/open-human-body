@@ -488,8 +488,10 @@ export class PreparedChanges {
 }
 
 /**
- * The middle of a part: of a surface with triangles, the middle of what it encloses, reckoned from its triangles
- * as if it were closed; of points alone, or of a surface that encloses nothing, their mean.
+ * The middle of a part: of a closed surface, the middle of what it encloses, reckoned from its triangles, whichever
+ * way they look; of points alone, or of a surface that encloses nothing, their mean. An open surface is reckoned as
+ * if a fan of triangles from the mean of its points closed it, which sets its middle a little away from the opening:
+ * the model's four blood spaces of the heart are closed.
  */
 export function middleOf(points: Float32Array, triangles?: ArrayLike<number> | null): [number, number, number] {
   const count = points.length / 3;
