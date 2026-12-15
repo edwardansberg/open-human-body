@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Five items, 2026-12-10
+Status: Six items, 2026-12-15
 
-Last substantive update: 2026-12-10, TD-004 and TD-005 added on the owner session's word: the times of running's muscles, and walking's landing foot
+Last substantive update: 2026-12-15, TD-006 added on the owner session's word: the rows that name OpenStax as today's text
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -69,6 +69,18 @@ Reason for postponement: the owner session, 2026-12-10: "alternative 1, walking 
 Revisit trigger: the pelvis becomes a joint of the model; a text that says from where the hip is counted in walking; a user or the owner finds the landing misleading.
 Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Walking with its hip not held"; `docs/workstreams/archive/2026/2026-12-10-feat-running/trial/walking-hip-not-held.txt`, all 200 rows of both runs.
 Dependencies and cautions: the measure was made in the page's memory alone; walking's file was not changed. The app's own entry under "Not shown" says that the landing foot stands from 8 per cent on, because it was measured at every second per cent; this measure, at every half per cent, has 6.5. A hip at 20 degrees would pass the model's limit, and walking's hip keys are set by the builder: a further pass of a limit needs the owner's yes before it is built (the owner session, 2026-12-10).
+
+### TD-006: 24 rows marked "1918 and today differ" name OpenStax as today's text
+
+State: Deferred
+Area: movements of joints, the comparison with textbooks of today
+Date: 2026-12-15
+Problem and impact: of the 36 rows in `src/content/movements/` that the app marks "1918 and today differ", 24 name OpenStax "Anatomy and Physiology 2e" in `today.source`, three of them beside an article of StatPearls: hip 6; elbow, fingers, neck, shoulder, sole, thumb and toes 2 each; forearm, jaw, knee and wrist 1 each. Each was added or marked because of a comparison with that book in goals 4 and 5. Its pages say, in a folded block that the builder's reading of 2026-12-03 did not open, that the book may not be taken into language models without its publisher's written permission. The app shows the book's name in those 24 places. What a row says of today's books is in this project's own words.
+Accepted remedy: none now. Carrying the 24 rows to another text, row by row, is a goal of its own: where StatPearls or another text that may be read says the same, the row names that text; where none does, the row loses its mark or its place, and the count in the README and in the test changes with it.
+Reason for postponement: the owner session, 2026-12-15: "The 24 rows stay as released until the human has spoken"; "carrying them to another text is a goal of its own." OpenStax is not read, to compare or otherwise, until the human says otherwise.
+Revisit trigger: the human's word on OpenStax; a permission of its publisher; before version 1.0.
+Evidence: [evidence](workstreams/active/feat-processes/evidence.md), "OpenStax: out of the guides, and what of it stands in the repository"; the notes of what was compared, [gray-passages.md](dev/gray-passages.md).
+Dependencies and cautions: the README says that the rows were compared with OpenStax, and `tests/movement.test.ts` lets `today.source` begin with its name; both stand until the rows are carried over. On 2026-12-15 the nine words of its table that two rows of the neck carried in their source line were taken out, and the quoted words of its tables in the notes on Gray's passages were put in the builder's own words. The link to the evidence moves when goal 7 is archived.
 
 ## Resolved or Closed Debt
 

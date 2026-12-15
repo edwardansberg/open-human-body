@@ -128,3 +128,15 @@ So the ventricles' blood lies inside the wall at rest, and the atria's blood sta
 - Check: `npm run check`. Basis: the trial's two script files lie under `docs` and must not break the project's checks. Scope: the working tree with the trial's two files, before this evidence was finished, this machine, 2026-12-15. Result: Passed, 314 tests. Limitations: slice 0 changes no code of the app, so this says nothing new about the app.
 - Check: the smoke check. Result: Skipped; no code and no page of the app changed.
 - Check: links of this evidence and the notes. Result: Passed, none broken.
+
+## After the owner session's word on slice 0
+
+The word and its five answers, 2026-12-15: [approval](/docs/workstreams/active/feat-processes/approval.md), last section.
+
+### OpenStax's quoted words, taken out
+
+- A correction of slice 0's count: the notes on Gray's passages held 23 quoted words of OpenStax's tables in four places (1, 8, 5 and 9), not 21.
+- Commit `384b73d`, for the next release's notes: the two source lines of the neck's rows for the semispinalis capitis no longer carry the nine words; they name the book, the table and its title. The four quotations in `docs/dev/gray-passages.md` are in the builder's own words now. A search of `src` and `docs/dev` for three of the quoted phrases finds none.
+- Check: `tests/movement.test.ts`, 32 tests, on that tree: Passed.
+- The 24 rows stay as released. The debt register has them as TD-006.
+- Still quoting OpenStax in the repository: its notice on language models, in this workspace's notes and plan; Git's history.

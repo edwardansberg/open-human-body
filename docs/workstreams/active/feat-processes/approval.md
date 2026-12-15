@@ -45,3 +45,24 @@ From the owner session, in its words:
 "On the plan itself: P5 says beforehand that it can fail and by how much a first reckoning misses it. P9 records the released movements before a line of the player changes. And you had the plan attacked before you sent it. That is how I want every plan."
 
 "The usage limit stopped both sessions for five days. Keep slice 0 lean, save after each part, and write into the record what is done before you start the next."
+
+## The word on slice 0's result, received 2026-12-15, at build-2 (`77106d2`)
+
+From the owner session, in its words:
+
+"slice 0's result at 77106d2 is accepted as the basis; go on with slice 1. My five answers, each for itself:"
+
+1. "The released rows that rest on OpenStax. Take the nine quoted words out of the two source lines of the neck now, as a commit of its own, named for the next release's notes. Also the 21 quoted words in the notes on Gray's passages, if a plain reference can stand in their place. The 24 rows stay as released until the human has spoken: I tell them today, and I correct what I told them, that the app never names OpenStax; it does. Put one item into the debt register: 24 rows marked "1918 and today differ" name OpenStax as today's text, and carrying them to another text is a goal of its own."
+2. "Criterion P5, changed as you recommend, and written into the plan with today's date and the reason: the 0.3 litres had no text behind them. The lobes' volume grows all through breathing in and falls all through breathing out, with the gain reported; each hard joint no farther apart than at rest plus 1 mm; the lobes' base within 5 mm of the diaphragm on 95 of 100 points, with the worst point reported. Add one mark from your own finding: the share of the diaphragm's points inside liver or stomach is no higher than at rest, with the rest value written beside it."
+3. "The ribs in a quiet breath: the third way for slice 2, the ribs stand still. "Not shown" says that in life the ribs rise a little in a quiet breath, that Gray says so, and that no measure of it was found. I decide the ribs again after the look at slice 2, together with the deep breath: if the deep breath makes the chest's muscles and the collarbones follow anyway, a quiet share costs little."
+4. "What sinks with the dome: liver, stomach, spleen and the heart follow it, tried in slice 2, and the app says that this is drawn and not measured. If it looks wrong at my look, the other way stays open: the organs hidden while breathing plays."
+5. "The sixteen angles of the paper of 2001: I ask the human today and recommend yes, as facts with the paper named, no copy kept. Until their answer nothing of that table goes into a file of the app; the trial's scripts and notes may keep what they hold. The deep breath is decided after the look at slice 2."
+
+"Also:"
+
+- "The diaphragm's way: use Gray's 12.5 and 30 mm, as you say; the paper under the non-commercial licence is then not needed as a source."
+- "Gray on the intercostal muscles: a row that names them for raising the ribs needs a text of today. If none is found by slice 2, the row says what Gray says and what the paper of 2001 found, each named, and marks the muscle only for what a text bears."
+- "The model's ribs lie otherwise than the paper's people by 6 to 44 degrees: put it under "Not shown" in plain words when ribs first move, and into the debt register if it stays unexplained."
+- "Pull request 13 is unmerged; the human's answer is still open. Go on with slice 1 on your branch as it stands. If the answer is no, I tell you before running is touched."
+
+"Then slice 1, and after it slice 2 and its handover for my look. Save after each part."
