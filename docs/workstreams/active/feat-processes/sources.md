@@ -124,3 +124,50 @@ A reader of the builder's found four sentences of the file that cite a page of G
 - p. 407: the organs' going down "is permitted by the elasticity of the abdominal wall", up to a limit that is soon reached. The file had "the front wall of the belly gives way", cited to pp. 407 to 408; Gray says the wall and not its front, on p. 407. Worded and cited anew.
 - p. 407, the quiet breath: the last pair of ribs is fixed, "and through it the eleventh, by the Quadratus lumborum". The file added "against the diaphragm's pull", which this page does not say. Taken out.
 - Table 5 of the paper of 2017 gives 10.02 to 20.27 breaths a minute; the file had rounded to "between 10 and 20". It now gives the two numbers.
+
+## The heart's beat: what was read on 2026-12-15 for slice 4, and the parts the text names, listed before the file's rows were written
+
+### Gray, read again
+
+Gray 1918, pp. 538 to 539, "The Cardiac Cycle and the Actions of the Valves", in the Internet Archive's text of the item `anatomyofhumanbo1918gray`, read by the builder in its browser pane. The scan's text garbles the fractions of the cycle; they stand as read from the page's picture in slice 0 (above): a cycle of about 8 tenths of a second, the atria's contraction 1 tenth, the ventricles' 3, the rest of the whole heart 4. The page's picture did not load in the pane this time, so the fractions were not read a second time.
+
+What the passage says, in this app's words, and what it names:
+
+- About seventy contractions a minute; each period of activity is followed by a period of rest, and the two make one cycle.
+- Three phases: a short contraction of both atria together; after a slight pause a longer contraction of both ventricles together; a rest in which the whole heart is slack. The sum of the tenths leaves no time for the pause.
+- The atria's contraction begins around the openings of the veins, sweeps over the atria and forces their contents through the openings into the ventricles; the veins' own muscle keeps the blood from going back into them.
+- When the ventricles contract, the tricuspid and bicuspid valves are closed; the papillary muscles shorten at the same time and, pulling on the tendinous cords, keep the valves from turning inside out into the atria.
+- When the pressure in the ventricles passes that in the pulmonary artery and the aorta, the valves of these vessels open, and the blood is driven from the right ventricle into the pulmonary artery and from the left into the aorta.
+- When the ventricles' contraction ends, the blood's pressure in the two arteries closes the pulmonary and aortic semilunar valves; they stay shut until the next contraction of the ventricles.
+- In the rest the tricuspid and bicuspid valves are slack; blood flows from the veins into the atria, "and slightly also" from the atria into the ventricles.
+
+The parts the passage names, and the model's parts for them. Criterion P2 holds the file to this list:
+
+- Both atria: `wall of left atrium`, `wall of right atrium`; their contents: `cavity of left atrium`, `cavity of right atrium`.
+- Both ventricles: `wall of ventricle`, one part for both; their contents: `cavity of left ventricle`, `cavity of right ventricle`.
+- The tricuspid valve: `anterior leaflet of tricuspid valve`, `posterior leaflet of tricuspid valve`, `septal leaflet of tricuspid valve`. The bicuspid valve: `anterior leaflet of mitral valve`, `posterior leaflet of mitral valve`.
+- The papillary muscles: `anterior papillary muscle of right ventricle`, `posterior papillary muscle of right ventricle`, `septal papillary muscle of right ventricle`, `anterolateral head of lateral papillary muscle of left ventricle`, `lateral papillary muscle of left ventricle`, `inferior papillary muscle of left ventricle`. The tendinous cords: not in the model.
+- The pulmonary artery: `pulmonary trunk`. The aorta: `ascending aorta`, the part that leaves the heart; the arch and the descending parts are not taken.
+- The pulmonary semilunar valve: `left anterior cusp of pulmonary valve`, `right anterior cusp of pulmonary valve`, `posterior cusp of pulmonary valve`. The aortic: `anterior cusp of aortic valve`, `left posterior cusp of aortic valve`, `right posterior cusp of aortic valve`.
+- "The veins", which the passage does not name one by one. Counted by this app, and said so at their entry: `superior vena cava`, `inferior vena cava`, `left superior pulmonary vein`, `left inferior pulmonary vein`, `right superior pulmonary vein`, `right inferior pulmonary vein`.
+
+That is 24 parts of the heart and 8 vessels, 32 parts. The vessels lie in the layer "vessels".
+
+### How far the chambers empty
+
+- The ventricles: Zhan and others, 2016, read in slice 0 (above): the left ventricle throws out 64 per cent of its filling (53 to 74), the right 58 per cent (47 to 69).
+- The atria: Maceira, Cosin-Sales, Prasad and Pennell, "Characterization of left and right atrial function in healthy volunteers by cardiovascular magnetic resonance", Journal of Cardiovascular Magnetic Resonance 18:64, 2016, doi 10.1186/s12968-016-0284-8, PubMed Central PMC5056480; the page states the Creative Commons Attribution 4.0 licence. Read by the builder on 2026-12-15 through Europe PMC's interface, tables 1 and 6 and the methods. 120 healthy people, 60 men and 60 women, 20 to 80 years, measured between 2002 and 2003; three volumes of each atrium: the largest, the one before the atrium contracts, the smallest. The whole group, mean with the 95 per cent interval: the left atrium gives up 35 per cent of its largest volume before it contracts (24 to 47) and 59 per cent in all (47 to 70); the right atrium 36 per cent (22 to 51) and 56 per cent in all (42 to 70). The atria's appendages were counted in, the veins not. The model has no appendages.
+- Read beside it, for when the volumes are largest and smallest, and not a source of a number: Kawel-Boehm and others, "Reference ranges ("normal values") for cardiovascular magnetic resonance (CMR) in adults and children: 2020 update", Journal of Cardiovascular Magnetic Resonance 22:87, 2020, doi 10.1186/s12968-020-00683-3, PMC7734766, CC BY 4.0. An atrium is largest during the ventricles' contraction, at the last picture before the valve to its ventricle opens, and smallest at the first picture after that valve has closed. Its table 2 gives the left ventricle 64 per cent in men (49 to 79; 875 people) and 66 in women, which agrees with Zhan.
+
+### The text of today on the cycle
+
+StatPearls, "Physiology, Cardiac Cycle" (last update 3 October 2022), read through Europe PMC as before; CC BY-NC-ND 4.0, named for what it says and no source of a row. Under "Cellular Level", "Function" and "Mechanism": the atria contract together and, after a short pause at the node between atria and ventricles, the ventricles together; diastole runs from the closing of the aortic valve to the closing of the mitral valve and is the ventricles' slackening and filling; the mitral valve opens and the ventricle begins to fill, the blood forced in by the pressure of the vessels; a healthy ventricle throws out more than 60 per cent of its volume. It gives no time in seconds and no share of the filling for the atria's contraction.
+
+Where the two stand apart: Gray has blood pass "slightly" into the ventricles during the rest and has the atria's contraction force their contents in. The text of today has the ventricles fill from the moment the valves open, and Maceira's measure has each atrium give up a good third of its blood before it contracts. No row of which wall works when is touched by this; the file says it where it says how the filling is drawn.
+
+### Not found, and what the file does about it
+
+- How full the ventricles are before the atria contract: no number in a text read. The curve of each ventricle has two keys, the fullest and the emptiest, and the way between them is the app's curve.
+- The pause between the atria's contraction and the ventricles': Gray names it and gives it no time.
+- At what moment of a beat the model's heart was made. Its blood spaces hold 98, 117, 52 and 85 millilitres. The file takes each chamber, as the model has it, as that chamber at its fullest; that is the builder's.
+- How the wall moves: no text read gives a way in millimetres for any point of the heart's wall.
