@@ -198,7 +198,7 @@ Gray's passages were read again at the source on 2026-12-15, and the parts they 
 
 - Gray names the pericardium as drawn down with the central tendon, and the liver and the stomach as what the dome pushes before it. So the organs that follow the dome stand under "Takes part" with Gray's page, drawn see-through. The spleen and the heart's own parts are not named by the passage; the file says so at their entries.
 - Gray names the quadratus lumborum as holding the last ribs in a quiet breath. It has a row, in words.
-- Gray says that breathing out is done by the walls' recoil and by the muscles of the belly. The plan had "in quiet breathing out, nothing: it is passive", from a text that is no source now. The file follows Gray: the belly's muscles have a row in breathing out, in words and not marked, and the row says that Gray is the only text read for it.
+- Gray says that breathing out is done by the walls' recoil and by the muscles of the belly. The plan had "in quiet breathing out, nothing: it is passive", from a text that is no source now. As first built, the file followed Gray. On the owner session's word of 2026-12-15 it no longer gives that as a fact: see "Breathing out, after the owner session's word" below.
 
 A text of today on the intercostal muscles was looked for once more and not found: one open review could be read and says nothing plain, two more could not be read because the interface answered with an error. The row says what Gray says and what the paper of 2001 found by its abstract, each named, and marks nothing.
 
@@ -218,7 +218,8 @@ P5, the chest stays whole. Four marks Passed, one Failed, each read at all 200 h
 - The lobes' points inside a bone or a cartilage: Passed. 0.0051 at rest and 0.0053 at the most, against a limit of 0.02. The plan's rest value of 0.007 came from the trial's wider set of bones; this instrument counts ribs, cartilages, sternum, thoracic and lumbar vertebrae.
 - The hard joints: Passed. No point of a rib, a cartilage, the sternum or a vertebra moves at all, 0 mm. The diaphragm's rim, 1,335 points within 2 mm of a bone at rest: 2.0 mm at rest and 2.0 at the most.
 - The lobes' base: Passed. Of the 2,597 points within 4 mm of the diaphragm at rest, 98.9 of 100 are within 5 mm at the worst place; the worst point is 7.5 mm away.
-- The diaphragm's points inside the liver, the stomach or the spleen: Failed, by one point. 7 of 3,392 at rest, 8 from 34 to about 55 per cent. The eighth is a point in the band between rim and dome that has gone 4.3 mm of the 12.5; it crosses the surface of the liver's segment viii, whose nearest point lies 3.0 mm from it at rest and 2.7 at the deepest place. The plan says that the builder asks before building further when a mark fails: this is put to the owner session.
+- The diaphragm's points inside the liver, the stomach or the spleen: Failed, by one point. 7 of 3,392 at rest, 8 from 34 to about 55 per cent. The eighth is a point in the band between rim and dome that has gone 4.3 mm of the 12.5; it crosses the surface of the liver's segment viii, whose nearest point lies 3.0 mm from it at rest and 2.7 at the deepest place. The plan says that the builder asks before building further when a mark fails: it was put to the owner session.
+- The owner session, 2026-12-15: the mark stays as worded and stays Failed; this one failure is accepted as a named exception, and the building goes on. Where the point lies, read again in the page on 2026-12-15 at `a0fbdf6`: on the back slope of the right half of the dome, beside the spine: 37 mm to the right of the midline, 1,213.6 mm above the floor at rest and 1,209.3 mm at the deepest place, 33 mm in front of the sheet's hindmost point and about 34 mm above the top of the twelfth thoracic vertebra. It lies inside the liver's segment viii from 34 to 55 per cent of the breath, both ends counted, at 43 of the 201 places read; no point that is inside at rest comes out. A link that looks at the place from behind and from the right, at the deepest place: `#layers=skeleton,muscles,organs&view=-0.2,1.16,-0.28,-0.037,1.211,0.059&move=rest&stride=breathing:43`.
 
 How the fifth mark got there, because two ways of drawing were tried. First the liver, the stomach, the spleen and the heart went down as stiff pieces by the largest way of what touches them: 15 of 3,392 points inside, and the liver's lower edge ran through the diaphragm's held rim. Then they were made to follow the dome point by point, as the lungs do, with no number of the builder's in it: 8. And the rim first failed its mark at 4.4 mm, because the model's sheet also lies on the twelfth thoracic vertebra, which Gray's list of the muscle's origins does not name; that bone was added to what holds the sheet, and the file says so.
 
@@ -243,7 +244,7 @@ A first run differed also in the view's numbers after "Leave", by rounding: that
 
 ### What changed from the plan and from the owner session's word, for its decision
 
-- Breathing out: the plan had no muscle at work; the file follows Gray and names the belly's muscles, in words.
+- Breathing out: the plan had no muscle at work; Gray names the belly's muscles. Decided by the owner session on 2026-12-15 and built: see below.
 - The organs that follow the dome are under "Takes part", by Gray, and follow point by point and not as pieces. Criterion P2's clause holds as it was written: every moved part is under "Takes part".
 - Criterion P3 reads in practice: a part under "Takes part" is solid, unless its entry says that it is drawn see-through, and then always.
 - P5's fifth mark fails by one point.
@@ -251,14 +252,29 @@ A first run differed also in the view's numbers after "Leave", by rounding: that
 - The legend at the foot of the view names "helps", "gives way" and the ligaments' marks also while a process is chosen, where only "works" can occur. Not changed.
 - The other look marks the two intercostal sheets through the whole breath, since Gray's sentence gives no part of the breath; a marked sheet is drawn solid in the mark's colour and stands in front of the lungs.
 
-### What entered the repository in slice 2 from a text or a data set
+### Breathing out, after the owner session's word
 
-- Gray, 1918, public domain: 12.5 and 12 mm for the dome in quiet breathing (after Halls Dally, 1908); in the builder's own words, what the diaphragm, the ribs, the quadratus lumborum, the intercostal muscles, the belly's muscles, the lungs, the pericardium and the organs under the dome do in a quiet breath; page numbers. In the notes, a few short quotations with their pages.
-- Motamedi-Fakhr and others, 2017, Creative Commons Attribution: from its table 5 the breath's time with its least and most (4.27, 2.97, 6.01 s), the share of breathing in with its least and most (0.43, 0.34, 0.54), the time of breathing in (1.70 s), the count of 21 people and "between 10 and 20 times a minute"; the paper is named with its authors, title, journal and licence in the file, which the panel shows.
-- Wilson and others, 2001, no open licence: one finding of its abstract in the builder's own words, in a row's note; the paper named. Nothing of its table.
-- Hudson and others, 2025, Creative Commons Attribution: named in the notes as read, nothing taken.
+The owner session, 2026-12-15: the file does not state as a fact that the belly's muscles help a quiet breath out; it gives Gray's sentence under his name and year and what texts of today say; one short search for a text of today. Built in `a0fbdf6` and the commit that carries this section.
+
+- The search: one web search with OpenStax shut out, then one reading. StatPearls, the text of today that this repository names, says under "Mechanism" of its article "Physiology, Tidal Volume" that breathing out is in general passive, from the lungs' elastic properties once the diaphragm slackens. How it was read, and what else it says, is in the [notes](sources.md#breathing-out-and-the-text-of-today-read-on-2026-12-15-after-the-owner-sessions-word). The bookshelf's own pages answered with a check against automated reading, and that reading stopped there; the articles were read through Europe PMC's public interface, as this repository has read StatPearls before.
+- The row: "The muscles of the belly's wall, by Gray in 1918". Its text begins "by Gray, in 1918" and ends with what the text of today says; its note reads "Not marked, and not given as a fact", then Gray's sentence with its page, then StatPearls with its article and heading. Nothing is marked. The entry under "Takes part" is named "named by Gray in 1918" and says that the two texts differ.
+- So no debt item was written: a text of today is cited. What stays open is the owner session's to decide: the row still stands in breathing out with its stretch from 43 to 100, so `app.state().stride.working` names it there, under the name that carries Gray's year.
+- The same reading found what StatPearls says of the intercostal muscles: the outer ones tighten in breathing in and raise the ribs, the inner ones lower them in forced breathing out; whether in a quiet breath, it does not say. The row's note now says so beside Gray and the paper of 2001. The row marks nothing, as the owner session agreed before this text was read. Put to it: whether the outer sheet is marked in breathing in, now that a text of today bears it for breathing in at large.
+- Read from the page at 380 by 719 on 2026-12-15: the panel shows the new note and the new entry word for word, and lists StatPearls among the sources.
+
+### What entered the repository in slices 1 and 2 from a text or a data set, held against each source's recorded conditions
+
+Slice 1: nothing. Its made-up file names a book that does not exist and says so.
+
+Slice 2:
+
+- Gray, 1918. Conditions: public domain. Entered: 12.5 and 12 mm for the dome in quiet breathing (after Halls Dally, 1908); in the builder's own words, what the diaphragm, the ribs, the quadratus lumborum, the intercostal muscles, the belly's muscles, the lungs, the pericardium and the organs under the dome do in a quiet breath; page numbers. In the notes, a few short quotations with their pages. Kept.
+- Motamedi-Fakhr and others, 2017. Conditions: Creative Commons Attribution; the authors, the title, the journal and the licence are named. Entered, from its table 5: the breath's time with its least and most (4.27, 2.97, 6.01 s), the share of breathing in with its least and most (0.43, 0.34, 0.54), the time of breathing in (1.70 s), the count of 21 people and "between 10 and 20 times a minute". The paper is named in full in the file, which the panel shows. Kept.
+- Wilson and others, 2001. Conditions: no open licence; cited for facts, no copy kept; nothing of its table in a file of the app until the human answers. Entered: one finding of its abstract in the builder's own words, in a row's note, with the paper named. Looked for on 2026-12-15 in `src/` and `public/`: no number of its table. The table's numbers stand where they stood after slice 0, in the trial's script and notes. Kept.
+- StatPearls, two articles. Conditions: Creative Commons Attribution-NonCommercial-NoDerivatives; this repository's guide has it as a text to compare with and not as a row's source. Entered: in the builder's own words, that breathing out is in general passive and what the intercostal muscles do, in two rows' notes and in one source line, with the articles' titles, their headings and the dates of their last change; in the notes, three quoted words. No row has it as its source. Kept.
+- Hudson and others, 2025. Conditions: Creative Commons Attribution. Named in the notes as read; nothing taken.
 - The model's own names of parts, from this repository's data.
-- OpenStax: not read, not named, not quoted in anything of this slice.
+- OpenStax: not read, not named, not quoted in anything of these two slices.
 
 ### The review
 

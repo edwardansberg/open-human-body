@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: build-5
+State revision: build-6
 Status: Implementing
 Current gate: slice 2's review by two readers, then its handover for the owner session's look
-Next action: Agent: reword breathing out, one search for a text of today, check and smoke, two readers, repair, the list of what entered from texts, hand over.
+Next action: Agent: check the two readers' findings, repair, check and smoke again, hand over.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -26,7 +26,7 @@ Excluded: two processes at once; sound; the heart's electrical spread; a second 
 
 Criteria P1 to P13, each with its instrument, the sources and the slices: the [plan](/docs/workstreams/active/feat-processes/plan.md).
 
-- [x] Slice 0: OpenStax out of the two guides and looked for in the repository; the sources read by the builder; a trial of the chest and a measure of the heart at rest in the page's memory; no change of the app.
+- [x] Slice 0: OpenStax out of the guides; the sources read; a trial of the chest; no change of the app.
 - [x] Slice 1: the form and the player made general, nothing new to see; the released movements compared.
 - [ ] Slice 2: quiet breathing shown; then the owner session's look.
 - [ ] Slice 3: breathing finished, with the deep breath as a second file.
@@ -34,18 +34,19 @@ Criteria P1 to P13, each with its instrument, the sources and the slices: the [p
 - [ ] Slice 5: metabolism in the form the owner session chooses, beginning with its sources.
 - [ ] Slice 6: the guide, the documents, the evidence at both sizes, the handover.
 
-Kept from goals 6 and 9: the view never moves by itself; evidence at 380 by 719 and in a wide window; every slice ends in a pushed commit; whatever reaches a released movement is put to the owner under its own heading.
+Kept from goals 6 and 9: the view never moves by itself; evidence at both sizes; what reaches a released movement is put to the owner under its own heading.
 
 ## Evidence and unresolved risks
 
 All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md); what was read, in the [notes](/docs/workstreams/active/feat-processes/sources.md).
 
 - Slice 0, 2026-12-15: OpenStax out of the two guides; Gray and four papers read; the trial of the chest. Found: the sinking dome runs into the liver; a rising chest needs collarbones and chest muscles to follow; the model's ribs lie otherwise than the 2001 table's.
-- After the owner's word: OpenStax's quoted words out of two source lines of the neck (`384b73d`) and of the notes on Gray; debt item TD-006 for the 24 rows that name it.
+- After the owner's word: OpenStax's quoted words out (`384b73d`); debt item TD-006 for the 24 rows that name it.
 - Slice 1, 2026-12-15: P9 Passed against the record made at `c4518f5` before a line changed: no difference at 200 half per cents, in the panel, the speeds, the clock, after "Leave" and by the two links. 52 tests of the rules; check and smoke Passed.
-- Slice 2, 2026-12-15, `a9d4b6b`: quiet breathing drawn. P1, P2, P3, P8, P10, P11 Passed; P4's dome Passed (12.5 mm at 43 per cent), its clock Pending, the pane was hidden; P5 four marks Passed, the fifth Failed by one point of 3,392 (8 dome points inside the liver against 7 at rest); P9 the same but for the planned line "Processes" and the clock, Pending. For the owner: Gray names the belly's muscles in breathing out; the organs follow point by point.
-- Not done: the review of slices 1 and 2; tests after the last change of `src/app.ts`.
-- Risk: the numbers of the 2001 table come from a text without an open licence; they are in the trial's script and notes, in no file of the app.
+- Slice 2, 2026-12-15, `a9d4b6b`: quiet breathing drawn. P1, P2, P3, P8, P10, P11 Passed; P4's dome Passed (12.5 mm at 43 per cent), its clock Pending, the pane was hidden; P5 four marks Passed, the fifth Failed by one point of 3,392 (8 dome points inside the liver against 7 at rest); P9 the same but for the planned line "Processes" and the clock, Pending.
+- After the owner's word, 2026-12-15: breathing out reworded (`a0fbdf6`); StatPearls read through Europe PMC as the text of today, it calls breathing out passive, cited, no debt item; the failing point of P5 placed (right half's back slope, 34 to 55 per cent); check (386 tests) and smoke Passed on `a0fbdf6`.
+- Not done: the two readers' findings checked and repaired.
+- Risk: the 2001 table's numbers, from a text without an open licence, stand in the trial's script and notes, in no file of the app.
 - Pull request 13, 2026-12-15 by `gh`: open draft, unmerged.
 
 ## Human review and next gate
