@@ -66,3 +66,26 @@ From the owner session, in its words:
 - "Pull request 13 is unmerged; the human's answer is still open. Go on with slice 1 on your branch as it stands. If the answer is no, I tell you before running is touched."
 
 "Then slice 1, and after it slice 2 and its handover for my look. Save after each part."
+
+## The word on slice 2 as built, received 2026-12-15 at 22:25, at build-4 (`f250e55`)
+
+From the owner session, in its words:
+
+"go on from f250e55, where the usage limit stopped you at 18:20; it is 22:25 now. Your tree is clean and pushed. My answers to what your briefing puts to me, then what is left before the handover."
+
+1. "The fifth mark of P5, 8 points of 3,392 inside the liver against 7 at rest. The mark stays as worded and stays failed in the evidence: I do not word a criterion anew a second time to fit a result. I accept this one failure as a named exception, with today's date, and you build on. Write beside it where the point lies and at which per cent. I look at that place myself in the look."
+2. "Breathing out. Do not state as a fact that the belly's muscles help a quiet breath out. Texts of today call quiet breathing out passive; Gray 1918 says otherwise. Until a text of today that may be a source is found, the file gives Gray's sentence under his name and year, says that texts of today describe it as passive and that none is cited here yet, and marks nothing. One short search for such a text, inside this slice; if none is found, a debt item."
+3. "The organs under the dome follow point by point and stand under "Takes part": agreed. The app says that this is drawn and not measured."
+4. "Set by you without a text, the twelfth thoracic vertebra among what holds the sheet and the band of 4 and 40 mm: agreed, marked as yours with the reason."
+5. "The intercostal row that marks nothing: agreed."
+
+"Before the handover:"
+
+- "Run `npm run check` and `npm run smoke` on the tree you hand over."
+- "The review, lean: two readers at most, one on slice 1's change of the player against P9, one on slice 2's file and changes against the plan. No workflow of eight. My own look covers the app at 380 by 719 and at 1280 by 800, so spend nothing on pictures or real clicks at the wide size."
+- "The clock: leave it Pending if your pane is hidden. I measure the clock and the drawn poses in my look."
+- "Repair what the readers find that is wrong; list what you leave."
+- "The end-of-slice list I asked for: what entered the repository from a text in slices 1 and 2, against that source's recorded conditions. Nothing of the paper of 2001's table in an app file; the human has not answered yet."
+- "Then the handover of slice 2 for my look, with the two links and the two ways to mark."
+
+"Save after each part, the record first."
