@@ -89,6 +89,8 @@ export class BodyModel {
   private hovered: number | null = null;
   private ghost = false;
   private marks: Map<number, Mark> | null = null;
+  /** While a process is chosen: the parts that it draws solid. Every other part is drawn see-through then, the hard ones too. */
+  private solid: ReadonlySet<number> | null = null;
   private readonly markMaterials = new Map<Mark, THREE.MeshStandardMaterial>();
   private readonly poses = new Map<number, PoseBuffers>();
   private readonly loader: GLTFLoader;
@@ -315,9 +317,13 @@ export class BodyModel {
   /**
    * Marks parts by their role in a movement and dims everything else that
    * is soft; bones stay as they are. Null ends the marking.
+   * A process names the parts that it draws `solid`: they keep their own colour, and every other part that is not
+   * marked is dimmed, the bones too, whether or not anything is marked just now. So the look of the body does not
+   * switch when a row begins or ends.
    */
-  setMarks(marks: Map<number, Mark> | null): void {
+  setMarks(marks: Map<number, Mark> | null, solid: ReadonlySet<number> | null = null): void {
     this.marks = marks && marks.size > 0 ? marks : null;
+    this.solid = solid;
     this.applyVisibility();
     this.applyPartMaterials();
     this.onChange();
@@ -406,7 +412,7 @@ export class BodyModel {
     const part = this.catalog.parts[index]!;
     return (
       this.layerState(part.layer).visible &&
-      (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true) &&
+      (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true || this.solid?.has(index) === true) &&
       !this.hidden.has(index) &&
       (this.isolated === null || this.isolated.has(index))
     );
@@ -424,11 +430,18 @@ export class BodyModel {
       if (!mesh || !mesh.visible) continue;
       if (!this.selected.has(i)) {
         if (this.ghost) continue;
+        // In a process a click goes through what is drawn see-through, to the parts that take part.
+        if (this.solid && !this.solid.has(i) && this.marks?.has(i) !== true) continue;
         if (this.layerState(this.catalog.parts[i]!.layer).opacity <= PICK_THROUGH_OPACITY) continue;
       }
       out.push(mesh);
     }
     return out;
+  }
+
+  /** Whether parts are drawn see-through that a click passes: in see-through mode, and while a process is chosen. A click that meets no solid part then takes the see-through part under it. */
+  passesThrough(): boolean {
+    return this.ghost || this.solid !== null;
   }
 
   /** Every visible mesh, also the see-through ones: for camera navigation. */
@@ -466,7 +479,7 @@ export class BodyModel {
       const set = this.materials.get(this.catalog.parts[i]!.group)!;
       const selected = this.selected.has(i);
       const mark = this.marks?.get(i);
-      const unmarked = this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group) ? set.dim : set.base;
+      const unmarked = this.solid ? (this.solid.has(i) ? set.base : set.dim) : this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group) ? set.dim : set.base;
       mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered ? set.hovered : unmarked;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;

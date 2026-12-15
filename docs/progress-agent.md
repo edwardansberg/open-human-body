@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: build-2
+State revision: build-3
 Status: Implementing
-Current gate: slice 0's result, for the owner session's word before slice 1
-Next action: Owner session: its word on slice 0's result and the five decisions of the [briefing](/docs/progress.md). Agent, after that word: slice 1, and before it touches the player, where pull request 13 stands.
+Current gate: slice 2 and its handover for the owner session's look
+Next action: Agent: slice 2, quiet breathing shown with still ribs, then the handover.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -18,7 +18,7 @@ Excluded: two processes at once; sound; the heart's electrical spread; a second 
 ## Decisions and authorization
 
 - The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) names this goal after running and makes the owner session's approval, acceptance and word to merge and release the human's, for every release before 1.0. A download beyond the named ones is the human's; none is asked. A refused step is stopped and its text goes to the owner session.
-- The owner session approved the plan at `0f3f708` on 2026-12-15, "up to the result of slice 0": [approval](/docs/workstreams/active/feat-processes/approval.md). Slice 1 waits for its word on that result. Its conditions: after every slice a list of what entered the repository from a text or a data set, held against that source's conditions; before slice 1 touches the player, where pull request 13 stands; its look at the heart in slice 4. Its answers: metabolism as "After a meal", fat in words only; the ribs' three ways in the plan's order, a number of the builder's never chosen to make P5 pass; a second line "Processes" in the Move panel.
+- The owner session approved the plan at `0f3f708` on 2026-12-15 up to slice 0's result, and on that result at `77106d2` gave its word for slices 1 and 2: [approval](/docs/workstreams/active/feat-processes/approval.md). Its standing conditions: after every slice a list of what entered the repository from a text or a data set; its look at the heart in slice 4. Decided: P5 worded anew in the [plan](/docs/workstreams/active/feat-processes/plan.md); the ribs stand still in slice 2 and are decided again after its look; liver, stomach, spleen and heart follow the dome, said to be drawn; the diaphragm's way is Gray's; nothing of the 2001 table goes into a file of the app until the human answers; metabolism as "After a meal", fat in words only.
 - Running was accepted at `13d81ad` with one point left open for the human, on the runners' data: its [archive](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md). The owner session, 2026-12-10, of running's pull request: "Do not merge it before my word." A change that the human's answer brings to running must be brought here too.
 - OpenStax, the owner session, 2026-12-15: "no source, and no further reading of it, to compare or otherwise, until the human says otherwise." A row needs a text; "set by the builder" is for keys, changes and times.
 
@@ -27,7 +27,7 @@ Excluded: two processes at once; sound; the heart's electrical spread; a second 
 Criteria P1 to P13, each with its instrument, the sources and the slices: the [plan](/docs/workstreams/active/feat-processes/plan.md).
 
 - [x] Slice 0: OpenStax out of the two guides and looked for in the repository; the sources read by the builder; a trial of the chest and a measure of the heart at rest in the page's memory; no change of the app.
-- [ ] Slice 1: the form and the player made general, nothing new to see; the released movements compared.
+- [x] Slice 1: the form and the player made general, nothing new to see; the released movements compared.
 - [ ] Slice 2: quiet breathing shown; then the owner session's look.
 - [ ] Slice 3: breathing finished, with the deep breath as a second file.
 - [ ] Slice 4: the heart's beat.
@@ -38,18 +38,17 @@ Kept from goals 6 and 9: the view never moves by itself; evidence at 380 by 719 
 
 ## Evidence and unresolved risks
 
-Slice 0, 2026-12-15, all of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md); what was read, in the [notes](/docs/workstreams/active/feat-processes/sources.md).
+All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md); what was read, in the [notes](/docs/workstreams/active/feat-processes/sources.md).
 
-- OpenStax: taken out of the two guides. No sentence, table or figure of it in the repository. 24 of the 36 released rows marked "1918 and today differ" name it as today's text; two rows of the neck show nine words of its table in the app. Nothing of that was changed.
-- Read by the builder itself: Gray 1918 on the chest and the heart's cycle with its times; two papers on breathing; one that measured the ribs' turn in the deepest breath. Not found: a rib's turn or a breath's size in a quiet breath. Nothing read for metabolism.
-- The trial of the chest, criterion P5: the lobes' points inside bone stay at 0.007 in four poses, Passed. Failed as worded: the gain of 0.3 litres in a quiet breath (0.17 by the texts alone); a rib and its cartilage 3.1 mm apart at rest already; the lobes' base 5.3 mm from the diaphragm at the worst point. P11: Passed, 7 to 24 thousandths of a second a pose.
-- Found by the trial: the sinking dome runs into the liver and leaves the heart behind; a rising chest needs the collarbones and the chest's muscles to follow; the model's ribs at rest lie otherwise than the table's; P4 must name the dome's own point.
-- The heart at rest, for P6: the ventricles' blood lies inside the wall; the atria's stands out by up to 14 and 17 mm.
-- Check: `npm run check` on the tree with the trial's files: Passed, 314 tests. Smoke: Skipped.
-- Not verified: a pose between the four; a look at 380 by 719. No second reader attacked the trial.
-- Risk: the numbers of the 2001 table come from a text without an open licence; the paper of 2021 on the diaphragm is non-commercial. Neither is in a file of the app.
-- Risk: slice 1 changes the player for both kinds of file; P9 compares the released movements after every slice.
+- Slice 0, 2026-12-15: OpenStax out of the two guides; Gray and four papers read by the builder; the trial of the chest. The lobes' points inside bone stay at 0.007; a pose takes 7 to 24 thousandths of a second. Found: the sinking dome runs into the liver; a rising chest needs collarbones and chest muscles to follow; the model's ribs lie otherwise than the 2001 table's.
+- After the owner's word: OpenStax's quoted words out of two source lines of the neck (`384b73d`) and of the notes on Gray; debt item TD-006 for the 24 rows that name it.
+- Slice 1, 2026-12-15: P9 Passed. Walking and running were recorded at `c4518f5` before a line changed (`f43951d`); a second record differed in nothing; after slice 1's code no difference at 200 half per cents in state, look and points, in the panel's words, the speeds, the clock, the state after "Leave" and the two links.
+- Slice 1: 52 new tests of the rules on a made-up file, 41 broken copies each found. In the page with that file put in by hand: no part changes between solid and see-through over a round.
+- Checks on slice 1's tree: `npm run check` Passed, 366 tests; `npm run smoke` Passed.
+- Not verified yet: a process that moves parts; the panel's line "Processes" with a real file; a look at 380 by 719 by the owner. No second reader has attacked slices 0 and 1.
+- Risk: the numbers of the 2001 table come from a text without an open licence; they are in the trial's script and notes, in no file of the app.
+- Pull request 13, read with `gh` on 2026-12-15: an open draft, not merged, its three checks passed.
 
 ## Human review and next gate
 
-The owner session gives its word on slice 0's result and its five decisions before slice 1. Nothing is built into the app before that. How a result is tried: the builder's preview and links, as for goals 6 and 9; the human looks at the app at 380 by 719.
+After slice 2 the owner session looks at quiet breathing at 380 by 719 and decides the ribs, the organs under the dome and the deep breath. How a result is tried: the builder's preview and links, as for goals 6 and 9.

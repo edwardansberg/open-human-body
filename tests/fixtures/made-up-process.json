@@ -1,0 +1,87 @@
+{
+  "id": "made-up",
+  "name": "A made-up round",
+  "about": "A small process that no body has, written for the tests alone: its texts and its numbers are made up.",
+  "sources": {
+    "nobody": "Nobody, A Book That Does Not Exist, 1900, a made-up source for the tests of this repository and for nothing else"
+  },
+  "round": {
+    "word": "round",
+    "seconds": 4,
+    "source": "nobody: the first chapter, where the time stands"
+  },
+  "phases": [
+    { "id": "down", "name": "Going down: the made-up sheet sinks", "from": 0, "to": 40, "source": "nobody: the first chapter, second paragraph" },
+    { "id": "back", "name": "Coming back: nothing works", "from": 40, "to": 100, "source": "nobody: the first chapter, third paragraph" }
+  ],
+  "takesPart": [
+    { "name": "The sheet", "parts": ["diaphragm"], "source": "nobody: the second chapter, where the sheet is named" },
+    { "name": "The lower lobes", "parts": ["inferior lobe of left lung", "inferior lobe of right lung"], "source": "nobody: the second chapter, where the lobes are named" },
+    {
+      "name": "The lowest ribs",
+      "parts": ["left twelfth rib", "right twelfth rib"],
+      "seeThrough": "Drawn see-through, so that the sheet behind them is seen.",
+      "source": "nobody: the second chapter, where the ribs are named"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The sheet",
+      "parts": ["diaphragm"],
+      "active": [{ "from": 0, "to": 40 }],
+      "does": "pulls itself flat and goes down, as the made-up book says",
+      "source": "nobody: the third chapter, on the sheet"
+    },
+    {
+      "name": "The lowest ribs",
+      "parts": ["left twelfth rib", "right twelfth rib"],
+      "active": [{ "from": 90, "to": 10 }],
+      "does": "are named by the made-up book as holding the sheet's edge",
+      "marks": false,
+      "note": "Named in words alone: marked, they would hide the sheet.",
+      "source": "nobody: the third chapter, on the ribs"
+    }
+  ],
+  "curves": [
+    {
+      "id": "depth",
+      "says": "How far the round has gone: 0 at its start, 1 at its deepest.",
+      "keys": [
+        { "at": 0, "value": 0, "source": "nobody: the fourth chapter, the start" },
+        { "at": 40, "value": 1, "source": "nobody: the fourth chapter, the deepest place" }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "depth",
+      "parts": ["diaphragm"],
+      "direction": "down",
+      "millimetres": 10,
+      "held": { "by": ["left twelfth rib", "right twelfth rib"], "from": 4, "to": 30, "source": "builder: made up for the tests, as the rest of this file" },
+      "says": "The sheet goes down by 10 millimetres; where it lies at the lowest ribs it stays with them.",
+      "source": "nobody: the fourth chapter, how far the sheet goes"
+    },
+    {
+      "kind": "follow",
+      "parts": ["inferior lobe of left lung", "inferior lobe of right lung"],
+      "after": ["diaphragm", "left twelfth rib", "right twelfth rib"],
+      "says": "The lower lobes follow the sheet under them, point by point.",
+      "source": "builder: made up for the tests, as the rest of this file"
+    },
+    {
+      "kind": "follow",
+      "parts": ["stomach"],
+      "after": ["diaphragm"],
+      "whole": true,
+      "says": "The stomach is carried down with the sheet as one piece; this is drawn, not measured.",
+      "source": "builder: made up for the tests, as the rest of this file"
+    }
+  ],
+  "layers": ["skeleton", "muscles", "organs"],
+  "frame": { "name": "the chest", "parts": ["diaphragm", "inferior lobe of left lung", "inferior lobe of right lung"] },
+  "notShown": [
+    { "says": "Everything: this round is made up, and no body does it.", "source": "builder: made up for the tests, as the rest of this file" }
+  ]
+}

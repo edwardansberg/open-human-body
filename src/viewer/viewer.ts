@@ -92,8 +92,8 @@ export class Viewer {
   pick(clientX: number, clientY: number): PickResult | null {
     const ray = this.rayAt(clientX, clientY);
     const solid = this.cast(ray, this.model.pickable());
-    if (solid || !this.model.isGhost()) return solid;
-    // See-through mode: a click that misses the solid selection selects the
+    if (solid || !this.model.passesThrough()) return solid;
+    // See-through mode, or a process: a click that misses what is solid selects the
     // see-through part under the cursor.
     return this.cast(ray, this.model.visibleMeshes());
   }

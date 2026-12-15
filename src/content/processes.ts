@@ -1,0 +1,140 @@
+// The body's processes of the Move mode: things that the body does in a
+// round that repeats, as a breath. A process is one JSON file in ./processes,
+// written from named sources: the parts that take part, the named parts of
+// the round, which parts work in which of them, and how far the drawing moves
+// which parts. The app plays it with the player of the predefined movements:
+// it is chosen, played, paused and stepped the same way, and opened by the
+// same key of a link. Where a movement turns joints, a process moves named
+// parts by its `changes`.
+import type { AnimationPhase } from './animations';
+
+/** A number that a source gives for a place in the round. */
+export interface ProcessKey {
+  /** Per cent of the round, from 0 up to but not 100. */
+  at: number;
+  /** The number, in the measure that the curve's `says` names. */
+  value: number;
+  /** A key of `sources`, a colon, and the place in the text where the number stands; or `builder: ` and why. */
+  source: string;
+}
+
+/** One number that goes through the round, for the changes to follow: how far a breath has gone in. */
+export interface ProcessCurve {
+  /** A short name for the changes to use: "depth". Small letters. */
+  id: string;
+  /** What the number is, in plain words: "How far the breath has gone in: 0 at rest, 1 at the end of breathing in." The panel shows it with the sources. */
+  says: string;
+  /** At least two, in rising order of `at`. Between them runs the same smooth curve as between a movement's keys, closed over the end of the round. */
+  keys: ProcessKey[];
+}
+
+/** Parts that the text names for the process, under one name for the panel. */
+export interface ProcessTakesPart {
+  /** As the panel shows it: "The lungs". */
+  name: string;
+  /** Names of the model's parts as the model has them, with the side written out where a part has one: "inferior lobe of left lung". */
+  parts: string[];
+  /**
+   * Left out, the parts are drawn solid in their own colour through the whole round. With it, they are drawn
+   * see-through like the rest of the body, and the panel shows this line with their name: why they are not drawn solid.
+   */
+  seeThrough?: string;
+  /** Where the text names them. Never `builder`. */
+  source: string;
+}
+
+/** A part that works in a stretch of the round. */
+export interface ProcessRow {
+  /** The name as the list shows it. */
+  name: string;
+  /** Names of the model's parts, as under `takesPart`; each of them stands there too. A row may name none: then it marks nothing and only its words show. */
+  parts: string[];
+  /** The stretches of the round in which the row holds, in per cent. A stretch may run over the end of the round. */
+  active: { from: number; to: number }[];
+  /** What the source says the part does there, in plain words. */
+  does: string;
+  /** Only `false`: the row's parts are not marked while it holds, and only the list names them. The `note` says why. */
+  marks?: false;
+  /** Where the sources disagree, or what the drawing leaves out of the row: said under it. */
+  note?: string;
+  /** A key of `sources`, a colon, and the place in the text. Never `builder`: a row needs a text. */
+  source: string;
+}
+
+/** The six directions of the body as it stands. */
+export type ProcessDirection = 'up' | 'down' | 'forward' | 'backward' | 'left' | 'right';
+
+/** Parts go along a straight line, as far as a curve says. */
+export interface ProcessShift {
+  kind: 'shift';
+  /** The `id` of the curve that drives it. */
+  curve: string;
+  parts: string[];
+  direction: ProcessDirection;
+  /** How far the parts go where the curve stands at 1. */
+  millimetres: number;
+  /**
+   * For a part that is fastened at its edge: its points that lie within `from` millimetres of the parts named under
+   * `by` stay with them, its points farther away than `to` millimetres go the whole way, and between the two the way
+   * grows smoothly. The two numbers need their own origin.
+   */
+  held?: { by: string[]; from: number; to: number; source: string };
+  /** One line for the panel, under "How it is drawn": what the drawing does here, in plain words, with every moved part named that does not stand under `takesPart`. */
+  says: string;
+  /** Where the millimetres stand in the text; or `builder: ` and why. */
+  source: string;
+}
+
+/** Parts follow what lies beside them: each of their points goes with the nearest points of the parts named under `after`. */
+export interface ProcessFollow {
+  kind: 'follow';
+  parts: string[];
+  /** The parts that lead. One that no change moves holds its neighbours where they are. */
+  after: string[];
+  /** Only `true`: the parts go as one stiff piece, by the largest way that any of their points would go alone. Left out, each point goes its own way and the parts change their shape. */
+  whole?: true;
+  /** One line for the panel, under "How it is drawn": what the drawing does here, in plain words, with every moved part named that does not stand under `takesPart`. */
+  says: string;
+  /** Following is this app's way to draw, so this is `builder: ` and why; or a text that says that the parts go together. */
+  source: string;
+}
+
+export type ProcessChange = ProcessShift | ProcessFollow;
+
+export interface Process {
+  id: string;
+  /** As the panel shows it: "Quiet breathing". */
+  name: string;
+  /** One or two sentences for the panel: what is played and from what. */
+  about: string;
+  /** Each source once, under a short key that the rows use. The key `builder` is not listed: it means "set by the builder". */
+  sources: Record<string, string>;
+  /** One round of the process. */
+  round: {
+    /** What one round is called: "breath", "beat". Small letters; the panel writes "Breath 35 %". */
+    word: string;
+    /** How long the round is played at the first speed. */
+    seconds: number;
+    source: string;
+    /** Only where the played time is not life's: life's time in words. The first speed is then not called "As in life". */
+    life?: string;
+  };
+  /** The named parts of the round; every place of the round lies in exactly one. A name reads "Breathing in: the diaphragm draws the lungs down". */
+  phases: AnimationPhase[];
+  /** The parts that the text names for the process. Every part of a row stands here. A part that a change moves and that does not stand here is named in that change's line `says`. */
+  takesPart: ProcessTakesPart[];
+  rows: ProcessRow[];
+  /** May be empty: a process in which nothing moves. */
+  curves: ProcessCurve[];
+  /** In the order in which they are worked out: a change that follows or is held by a part comes after every change that moves that part. May be empty. */
+  changes: ProcessChange[];
+  /** The layers that the choice switches on, if they are off. It switches none off. */
+  layers: string[];
+  /** What the button "Go to …" frames: "the chest" and the parts whose box is shown. The view moves on that click alone. */
+  frame: { name: string; parts: string[] };
+  /** What the process needs and the model cannot do, in words for the user. */
+  notShown: { says: string; source: string }[];
+}
+
+/** In the order of the panel. */
+export const PROCESSES: readonly Process[] = [];

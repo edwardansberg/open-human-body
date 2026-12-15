@@ -140,3 +140,41 @@ The word and its five answers, 2026-12-15: [approval](/docs/workstreams/active/f
 - Check: `tests/movement.test.ts`, 32 tests, on that tree: Passed.
 - The 24 rows stay as released. The debt register has them as TD-006.
 - Still quoting OpenStax in the repository: its notice on language models, in this workspace's notes and plan; Git's history.
+
+## Slice 1: the form of a process file, and the player made general
+
+2026-12-15. Nothing new is to be seen in the app: the list of processes is empty until slice 2.
+
+### What was built
+
+- `src/content/processes.ts`: the form of a process file. Beside what the plan named: a part under `takesPart` may be drawn see-through if its entry says why; a row may be named in words alone (`marks: false`); every change carries one line for the panel, `says`. The kinds of change are `shift`, with an edge that is held, and `follow`, point by point or as one stiff piece. `turn` and `swell` of the plan are not in the form yet: quiet breathing with still ribs needs neither, and they come with the file that needs them.
+- `src/model/process.ts`: where a curve stands, the named part of the round, the rows that hold, and the rules of a file as one function, `processFaults`.
+- The curve of a movement reads a key's number through a function handed to it (`curveThrough`); the clock reads the round's seconds from either kind of file; the panel takes the round's word.
+- The body model draws, while a process is chosen, the parts that take part solid and every other part see-through, bones and cartilages too; a click passes through what is see-through.
+- The App keeps one state for a movement or a process; `chooseAnimation`, the slider, play, the speeds and the link's key `stride=` serve both.
+
+### Criterion P9, the released movements
+
+Instrument: `trial/released-movements.js` in the page, `trial/compare-released.mjs` on its records; the preview at 380 by 719 with the pane shown; model `77ae86f74999`.
+
+- Before a line of the player changed, at `c4518f5`: the record `trial/released-before.json` (saved in `f43951d`), in the short form: for walking and running, at each of the 200 half per cents, one number for the whole of `state().stride`, one for the material and visibility of every part, one for the place of every bent point to a hundredth of a millimetre; in full the panel's words at 0, 12, 37.5 and 62 per cent, the state at the three speeds, the clock, the state after "Leave". The full records, a megabyte each, are not kept.
+- The instrument against itself: a second record made right after the first differed in nothing.
+- A fault of the instrument, found and corrected before the baseline was kept: the first clock counted from the click and came out 3 per cent slow for running, by one pose's work. It now counts from the third frame read.
+- After slice 1's code: Passed, no difference in any of these. The clock: walking 1.0973 s a stride (before 1.0998; the file 1.1), running 0.6974 s (before 0.7014; the file 0.7).
+- The links `stride=walking:35` and `stride=running:43`, opened and reloaded: what they gave is byte for byte what `trial/link-walking-before.json` and `trial/link-running-before.json` hold.
+- So nothing is listed under "what reached the released movements": no difference was found by this instrument.
+
+### The rules and the made-up file
+
+- `tests/process.test.ts`, 52 tests: the curve of a process is the curve of a movement, number for number, at 201 places; the made-up file `tests/fixtures/made-up-process.json` keeps every rule; 41 copies of it, each broken in one way, are each found with a fault that names the break.
+- In the page, with the made-up file put into the list by hand and taken out again before the commit: the panel shows the line "Processes"; over the 200 half per cents no part changes between solid and see-through (0 changes); 3 parts are solid, the three of `takesPart` that are not said to be see-through, and 3,013 are see-through, every bone among them; one part is marked in 80 of the 200 half per cents. A click on the chest takes the diaphragm through the ribs in front of it. The view stayed until "Go to the chest" was clicked. After "Leave" all 3,016 loaded parts are drawn as before.
+
+### Checks
+
+- `npm run check`, 2026-12-15, on the tree of slice 1: Passed, 366 tests, exit 0.
+- `npm run smoke`: Passed.
+- Not done in slice 1: no change moves a part yet; "Go to …" does not yet keep its frame clear of the legend; the scripting page and the guide do not name a process yet.
+
+### What entered the repository in slice 1 from a text or a data set
+
+Nothing. The made-up file names a book that does not exist and says so in its own words.

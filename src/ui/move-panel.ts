@@ -73,9 +73,11 @@ export interface StrideRow {
   note?: string;
   source: string;
   parts: number[];
+  /** A process's row that the file names in words alone: its parts are not marked in the view. */
+  unmarked?: boolean;
 }
 
-/** The predefined movement that is chosen, as the panel draws it. */
+/** The predefined movement or the process that is chosen, as the panel draws it. */
 export interface StrideView {
   id: string;
   name: string;
@@ -89,6 +91,18 @@ export interface StrideView {
   seconds: number;
   /** While it plays: poses drawn a second on this machine; null when paused or not yet known. */
   rate: number | null;
+  /** What one round is called: "stride" for a movement; for a process the word of its file, "breath". */
+  word: string;
+  /** A process: the named part of the round that the body is in, and the rows that hold there. Null for a movement, which has `legs`. */
+  body: { phase: string; rows: StrideRow[] } | null;
+  /** A process: the parts that its text names, by the names of its file; and why some of them are drawn see-through. Empty for a movement. */
+  takesPart: { name: string; parts: number[]; seeThrough: string | null; source: string }[];
+  /** A process: one line for each change of its file, what the drawing does, with its origin. Empty for a movement. */
+  drawn: { says: string; source: string }[];
+  /** A process: what its button "Go to …" frames, "the chest". Null for a movement. */
+  frame: string | null;
+  /** A process whose played time is not life's: life's time in words. Null otherwise. */
+  life: string | null;
   /** Whether the movement has times in which no foot is on the ground. */
   floats: boolean;
   /** The right leg first: the named part of the stride it is in, and the rows that work there. */
@@ -124,6 +138,8 @@ export interface MoveView {
   notYet: { planned: string[]; later: string[] };
   /** The predefined movements that can be chosen. */
   animations: { id: string; name: string }[];
+  /** The processes that can be chosen. */
+  processes: { id: string; name: string }[];
   /** The one that is chosen; null while the joints are moved by hand. */
   stride: StrideView | null;
 }
@@ -146,6 +162,8 @@ export interface MoveActions {
   setStrideSpeed(speed: number): void;
   /** Turns the view to the whole body from its side or from the front. */
   showStride(from: 'side' | 'front'): void;
+  /** Turns the view to what the chosen process names as its frame. */
+  showFrame(): void;
 }
 
 export class MovePanel {
@@ -267,7 +285,7 @@ export class MovePanel {
   /** The predefined movements: a button for each while none is chosen; the controls of the chosen one. */
   private renderStride(view: MoveView): void {
     const stride = view.stride;
-    const key = view.status !== 'ready' ? '' : stride ? `chosen ${stride.id}` : `list ${view.animations.map((a) => a.id).join(',')}`;
+    const key = view.status !== 'ready' ? '' : stride ? `chosen ${stride.id}` : `list ${[...view.animations, ...view.processes].map((a) => a.id).join(',')}`;
     if (key !== this.strideKey) {
       this.strideKey = key;
       this.strideParts = null;
@@ -280,30 +298,48 @@ export class MovePanel {
             h('span', { class: 'stride-label' }, 'Movements'),
             ...view.animations.map((a) => h('button', { type: 'button', title: `Play ${a.name.toLowerCase()} on the body and see which muscles work when`, onclick: () => this.actions.chooseAnimation(a.id) }, a.name)),
           ),
+          // The second line, while there is a process to choose.
+          ...(view.processes.length > 0
+            ? [
+                h(
+                  'p',
+                  { class: 'stride-choose' },
+                  h('span', { class: 'stride-label' }, 'Processes'),
+                  ...view.processes.map((p) => h('button', { type: 'button', title: `Play ${p.name.toLowerCase()} on the body and see which parts take part`, onclick: () => this.actions.chooseAnimation(p.id) }, p.name)),
+                ),
+              ]
+            : []),
         );
       } else {
         const play = h('button', { type: 'button', class: 'stride-play', onclick: () => this.actions.playStride(play.getAttribute('aria-pressed') !== 'true') }, 'Play') as HTMLButtonElement;
-        const speed = h('select', { 'aria-label': 'Speed', title: 'Speed of the play' }, ...SPEEDS.map(([value, label]) => h('option', { value: String(value) }, label))) as HTMLSelectElement;
+        // A round that is not played in life's time does not call its first speed "As in life".
+        const speed = h('select', { 'aria-label': 'Speed', title: 'Speed of the play' }, ...SPEEDS.map(([value, label]) => h('option', { value: String(value) }, stride.life !== null && value === 1 ? 'As played' : label))) as HTMLSelectElement;
         speed.addEventListener('change', () => this.actions.setStrideSpeed(Number(speed.value)));
         const output = h('output', { for: 'move-stride-at' }, '');
         const input = h('input', { id: 'move-stride-at', type: 'range', min: '0', max: '100', step: '0.5', value: '0' }) as HTMLInputElement;
         input.addEventListener('input', () => this.actions.setStride(Number(input.value)));
-        const legs = stride.legs.map(() => h('p', { class: 'stride-leg' }));
-        const rate = h('span', { class: 'stride-rate', title: 'How many poses of the stride this machine draws in a second. The stride takes its true time on any machine; a slow one shows fewer poses of it.' }, '');
+        // One line for each leg of a movement; one line for the body in a process.
+        const legs = (stride.body ? [stride.body] : stride.legs).map(() => h('p', { class: 'stride-leg' }));
+        const word = stride.word;
+        const rate = h('span', { class: 'stride-rate', title: `How many poses of the ${word} this machine draws in a second. The ${word} takes its true time on any machine; a slow one shows fewer poses of it.` }, '');
         // Said in words as well: on a small window the gap between the feet and the floor is three pixels at the most.
         const ground = stride.ground === null ? null : h('p', { class: 'stride-leg stride-ground', title: 'Which foot is on the ground at this place of the stride' });
         this.strideParts = { play, input, output, rate, speed, legs, ground };
         this.strideBox.replaceChildren(
           h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
-          h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, 'Stride ', output), rate),
+          h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, `${word.charAt(0).toUpperCase()}${word.slice(1)} `, output), rate),
           input,
           ...legs,
           ...(ground ? [ground] : []),
           h(
             'div',
             { class: 'stride-buttons' },
-            h('button', { type: 'button', title: 'Turn the view to the whole body from its right side', onclick: () => this.actions.showStride('side') }, 'From the side'),
-            h('button', { type: 'button', title: 'Turn the view to the whole body from the front', onclick: () => this.actions.showStride('front') }, 'From the front'),
+            ...(stride.frame !== null
+              ? [h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.actions.showFrame() }, `Go to ${stride.frame}`)]
+              : [
+                  h('button', { type: 'button', title: 'Turn the view to the whole body from its right side', onclick: () => this.actions.showStride('side') }, 'From the side'),
+                  h('button', { type: 'button', title: 'Turn the view to the whole body from the front', onclick: () => this.actions.showStride('front') }, 'From the front'),
+                ]),
             h('button', { type: 'button', title: 'Put the body back to rest and move the joints by hand again', onclick: () => this.actions.chooseAnimation(null) }, 'Leave'),
           ),
         );
@@ -322,6 +358,18 @@ export class MovePanel {
     if (parts.output.textContent !== percent) parts.output.textContent = percent;
     const rate = stride.rate === null ? '' : `${stride.rate} poses a second`;
     if (parts.rate.textContent !== rate) parts.rate.textContent = rate;
+    if (stride.body) {
+      // A process: one line, the named part of the round and its plain words.
+      const [term, ...rest] = stride.body.phase.split(': ');
+      parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the ${stride.word}; ${(term ?? '').toLowerCase()}`);
+      const line = parts.legs[0]!;
+      if (line.dataset.text !== stride.body.phase) {
+        line.dataset.text = stride.body.phase;
+        line.title = stride.body.phase;
+        line.replaceChildren(h('strong', {}, term ?? ''), h('span', { class: 'stride-plain' }, rest.length > 0 ? `: ${rest.join(': ')}` : ''));
+      }
+      return;
+    }
     parts.input.setAttribute('aria-valuetext', `${Math.round(stride.at)} per cent of the stride; ${stride.legs.map((leg) => `${leg.side} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`).join('; ')}${stride.ground ? `; ${stride.ground.toLowerCase()}` : ''}`);
     if (parts.ground && parts.ground.textContent !== (stride.ground ?? '')) parts.ground.textContent = stride.ground ?? '';
     stride.legs.forEach((leg, n) => {
@@ -337,6 +385,7 @@ export class MovePanel {
 
   /** The muscles that work at this place of the stride, leg by leg, and what the model does not show. Drawn anew only when a muscle begins or ends its work. */
   private renderStrideRows(stride: StrideView): void {
+    if (stride.body) return this.renderRoundRows(stride, stride.body);
     const key = `${stride.id}|${stride.legs.map((leg) => `${leg.phase}:${leg.rows.map((r) => r.name).join(',')}`).join('|')}`;
     if (key === this.strideRowsKey) return;
     this.strideRowsKey = key;
@@ -387,6 +436,73 @@ export class MovePanel {
         'p',
         { class: 'move-note' },
         `Which muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor${stride.floats ? ' and carries the body through the air while no foot is on the ground' : ''}, and everything marked "set by the builder" are this app's. One stride takes ${stride.seconds} seconds at the speed of life. The bending is a drawing, not a simulation.`,
+      ),
+      ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
+    );
+  }
+
+  /** A process: the rows that hold at this place of the round, the parts that take part, how it is drawn and what is not shown. Drawn anew only when a row begins or ends. */
+  private renderRoundRows(stride: StrideView, body: NonNullable<StrideView['body']>): void {
+    const key = `${stride.id}|${body.phase}:${body.rows.map((r) => r.name).join(',')}`;
+    if (key === this.strideRowsKey) return;
+    this.strideRowsKey = key;
+    this.activeKey = 'a stride is drawn';
+    if (this.announce.textContent !== stride.name) this.announce.textContent = stride.name;
+    const keys = new Set(stride.sources.map((text) => text.split(': ')[0]!));
+    const cite = (source: string) =>
+      source.replace(/\b([a-z]+): /g, (whole, name: string) => (name === 'builder' ? 'Set by the builder: ' : keys.has(name) ? `${name.charAt(0).toUpperCase()}${name.slice(1)}: ` : whole));
+    const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'}`;
+    const select = (parts: number[]) => () => {
+      if (parts.length > 0) this.actions.select({ type: 'part', index: parts[0]! }, false);
+    };
+    const [term, ...plain] = body.phase.split(': ');
+    this.activeBox.replaceChildren(
+      h('p', { class: 'move-note' }, stride.about),
+      h('h3', {}, term ?? ''),
+      h('p', { class: 'move-term' }, plain.join(': ')),
+      body.rows.length === 0
+        ? h('p', { class: 'move-note' }, `No part is named as working in this part of the ${stride.word}.`)
+        : h(
+            'ul',
+            { class: 'move-rows' },
+            ...body.rows.map((row) =>
+              h(
+                'li',
+                { class: row.unmarked ? '' : 'mark-works' },
+                h('button', { type: 'button', title: 'Select this part', onclick: select(row.parts) }, ...(row.unmarked ? [] : [h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign), ' ']), displayName(row.name)),
+                h('span', { class: 'move-kind' }, row.unmarked ? 'Named, not marked' : 'Works'),
+                h('p', {}, sentence(row.does)),
+                row.note ? h('p', { class: 'move-note' }, row.note) : '',
+                h('small', {}, cite(row.source)),
+              ),
+            ),
+          ),
+      h('h3', {}, 'Takes part'),
+      h(
+        'ul',
+        { class: 'move-rows' },
+        ...stride.takesPart.map((entry) =>
+          h(
+            'li',
+            {},
+            h('button', { type: 'button', title: 'Select the first of these parts', onclick: select(entry.parts) }, displayName(entry.name)),
+            h('span', { class: 'move-kind' }, entry.seeThrough === null ? 'Drawn solid' : 'Drawn see-through'),
+            entry.seeThrough === null ? '' : h('p', { class: 'move-note' }, entry.seeThrough),
+            h('small', {}, cite(entry.source)),
+          ),
+        ),
+      ),
+      ...(stride.drawn.length > 0
+        ? [h('h3', {}, 'How it is drawn'), h('ul', { class: 'stride-not-shown stride-drawn' }, ...stride.drawn.map((change) => h('li', {}, sentence(change.says), ' ', h('small', {}, cite(change.source)))))]
+        : []),
+      h('h3', {}, 'Not shown'),
+      h('ul', { class: 'stride-not-shown' }, ...stride.notShown.map((text) => h('li', {}, text))),
+      h(
+        'p',
+        { class: 'move-note' },
+        `Which part works when, and the numbers at the moments of the ${stride.word} that the file names: from the sources below, each by the place that it names there. The curve between those moments, the way the parts are moved to follow it, and everything marked "set by the builder" are this app's. ${
+          stride.life === null ? `One ${stride.word} takes ${stride.seconds} seconds at the speed of life.` : `One ${stride.word} is played in ${stride.seconds} seconds. In life: ${stride.life}`
+        } ${stride.drawn.length > 0 ? 'The movement is a drawing, not a simulation.' : 'Nothing moves: the parts are marked in their turn.'}`,
       ),
       ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
     );

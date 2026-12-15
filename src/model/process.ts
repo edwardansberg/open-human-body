@@ -1,0 +1,246 @@
+// A round of a process: which named part of the round the body is in, which
+// rows hold, where each curve stands, and the rules that a process file has
+// to keep. Pure functions over a process file; nothing here knows the 3D
+// view. src/content/processes.ts describes the file.
+import type { AnimationPhase } from '../content/animations';
+import type { Process, ProcessChange, ProcessCurve, ProcessDirection, ProcessKey, ProcessRow } from '../content/processes';
+import { curveThrough, inStretch } from './stride';
+
+const valueOf = (key: ProcessKey): number => key.value;
+
+/** Where a curve stands at a place in the round. The numbers at the keys are the source's; the curve between them is this app's. */
+export function curveValue(curve: ProcessCurve, at: number): number {
+  return curveThrough(curve.keys, at, valueOf);
+}
+
+/** Every curve of a process at a place in the round, by the curve's id. */
+export function curveValues(process: Process, at: number): Record<string, number> {
+  return Object.fromEntries(process.curves.map((curve) => [curve.id, curveValue(curve, at)]));
+}
+
+/** The named part of the round that a place lies in. */
+export function roundPhaseAt(process: Process, at: number): AnimationPhase | undefined {
+  return process.phases.find((phase) => inStretch(at, phase.from, phase.to));
+}
+
+/** The rows that hold at a place in the round, in the order of the file. */
+export function rowsAt(process: Process, at: number): ProcessRow[] {
+  return process.rows.filter((row) => row.active.some((stretch) => inStretch(at, stretch.from, stretch.to)));
+}
+
+/** The directions of the body in the model's own measure: x to the body's left, y up, z to the front. */
+export const DIRECTIONS: Record<ProcessDirection, readonly [number, number, number]> = {
+  up: [0, 1, 0],
+  down: [0, -1, 0],
+  forward: [0, 0, 1],
+  backward: [0, 0, -1],
+  left: [1, 0, 0],
+  right: [-1, 0, 0],
+};
+
+/** The parts that a change moves. */
+export function movedBy(change: ProcessChange): string[] {
+  return change.parts;
+}
+
+/** The parts that a change looks at and does not move: those it follows, those that hold it. */
+export function ledBy(change: ProcessChange): string[] {
+  return change.kind === 'follow' ? change.after : (change.held?.by ?? []);
+}
+
+/** The names of the parts under `takesPart`, all of them or only those drawn solid. */
+export function takingPart(process: Process, only?: 'solid' | 'see-through'): string[] {
+  return process.takesPart.flatMap((entry) => (only === undefined || (only === 'solid') === (entry.seeThrough === undefined) ? entry.parts : []));
+}
+
+/** The parts that a change moves without their standing under `takesPart`: the change's own line has to name them. */
+export function movedAlong(process: Process): string[] {
+  const named = new Set(takingPart(process));
+  return [...new Set(process.changes.flatMap((change) => movedBy(change).filter((name) => !named.has(name))))];
+}
+
+const isText = (value: unknown): value is string => typeof value === 'string';
+const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
+const isList = (value: unknown): value is unknown[] => Array.isArray(value);
+
+/**
+ * What is wrong with a process file: nothing for a file that keeps every rule. A file is cast to its type and not
+ * checked by the compiler, so the rules look at the kinds of the values too. `parts` are the model's parts by name
+ * and layer; `layers` the model's layers.
+ */
+export function processFaults(process: Process, parts: readonly { name: string; layer: string }[], layers: readonly string[]): string[] {
+  const faults: string[] = [];
+  const fault = (text: string) => void faults.push(text);
+  const p = process as unknown as Record<string, unknown>;
+  for (const field of ['id', 'name', 'about']) if (!isText(p[field])) fault(`"${field}" is no text`);
+  for (const field of ['phases', 'takesPart', 'rows', 'curves', 'changes', 'layers', 'notShown']) if (!isList(p[field])) fault(`"${field}" is no list`);
+  for (const field of ['sources', 'round', 'frame']) if (typeof p[field] !== 'object' || p[field] === null || isList(p[field])) fault(`"${field}" is missing`);
+  if (faults.length > 0) return faults;
+
+  if (!/^[a-z]+(-[a-z]+)*$/.test(process.id)) fault(`the id "${process.id}" is not small letters, with hyphens between words`);
+  if (process.name.length <= 3) fault('the name is too short');
+  if (process.about.length <= 40) fault('"about" says what is played and from what, in more than 40 letters');
+
+  // The sources, and how a number or a row names one of them.
+  const known = new Set(['builder']);
+  for (const [key, text] of Object.entries(process.sources)) {
+    if (key === 'builder') fault('the key "builder" is not listed under the sources: it means "set by the builder"');
+    else if (!/^[a-z]+$/.test(key)) fault(`the source key "${key}" is not one word of small letters`);
+    if (!isText(text) || text.length <= 60) fault(`the source "${key}" is not named in full: author, title, year and where it is read`);
+    known.add(key);
+  }
+  const cited = (source: unknown, where: string, text = false): void => {
+    const match = isText(source) ? /^([a-z]+): (.+)$/.exec(source) : null;
+    if (!match) return fault(`${where}: the source is not a key of the sources, a colon and a place`);
+    if (!known.has(match[1]!)) return fault(`${where}: the source "${match[1]}" is not in the file's list`);
+    if (match[2]!.length <= 10) fault(`${where}: after the key, the source says where in the text or why, in more than ten letters`);
+    if (text && match[1] === 'builder') fault(`${where}: needs a text; "set by the builder" cannot carry it`);
+  };
+
+  // The model's parts by their names.
+  const count = new Map<string, number>();
+  const layerOf = new Map<string, string>();
+  for (const part of parts) {
+    count.set(part.name, (count.get(part.name) ?? 0) + 1);
+    layerOf.set(part.name, part.layer);
+  }
+  const switchedOn = new Set(process.layers);
+  const found = (names: unknown, where: string, needsOne = true): string[] => {
+    if (!isList(names) || !names.every(isText)) {
+      fault(`${where}: the parts are no list of names`);
+      return [];
+    }
+    if (needsOne && names.length === 0) fault(`${where}: names no part`);
+    if (new Set(names).size !== names.length) fault(`${where}: names a part twice`);
+    for (const name of names) {
+      const times = count.get(name) ?? 0;
+      if (times === 0) fault(`${where}: the model has no part "${name}"`);
+      else if (times > 1) fault(`${where}: the model has ${times} parts named "${name}"`);
+      else if (!switchedOn.has(layerOf.get(name)!)) fault(`${where}: "${name}" lies in the layer "${layerOf.get(name)}", which "layers" does not switch on`);
+    }
+    return names;
+  };
+
+  // The round.
+  const round = process.round;
+  if (!isText(round.word) || !/^[a-z]{3,}$/.test(round.word)) fault('the round\'s word is one word of small letters: "breath"');
+  if (!isNumber(round.seconds) || round.seconds <= 0.2 || round.seconds > 60) fault('the round is played in more than 0.2 and at most 60 seconds');
+  cited(round.source, 'the round\'s time');
+  if (round.life !== undefined && (!isText(round.life) || round.life.length <= 20)) fault('the round\'s "life" says life\'s time in words, in more than 20 letters');
+
+  // The named parts of the round: every half per cent lies in exactly one.
+  const phaseIds = new Set<string>();
+  for (const phase of process.phases) {
+    const where = `the part of the round "${phase.id}"`;
+    if (!isText(phase.id) || !/^[a-z]+(-[a-z]+)*$/.test(phase.id)) fault(`${where}: its id is not small letters`);
+    if (phaseIds.has(phase.id)) fault(`${where}: its id stands twice`);
+    phaseIds.add(phase.id);
+    if (!isText(phase.name) || phase.name.length <= 5) fault(`${where}: its name is too short`);
+    if (!isNumber(phase.from) || !isNumber(phase.to) || phase.from < 0 || phase.from >= 100 || phase.to <= 0 || phase.to > 100 || phase.from === phase.to) fault(`${where}: runs from a per cent in 0 to under 100 up to another in over 0 to 100`);
+    cited(phase.source, where);
+  }
+  for (let step = 0; step < 200; step++) {
+    const inside = process.phases.filter((phase) => inStretch(step / 2, phase.from, phase.to)).length;
+    if (inside !== 1) {
+      fault(`${step / 2} per cent of the round lies in ${inside} named parts of it, not in one`);
+      break;
+    }
+  }
+
+  // The parts that take part.
+  if (process.takesPart.length === 0) fault('"takesPart" names no part: a process needs the parts that its text names');
+  const taking = new Set<string>();
+  const entryNames = new Set<string>();
+  for (const entry of process.takesPart) {
+    const where = `takes part, "${entry.name}"`;
+    if (!isText(entry.name) || entry.name.length <= 2) fault(`${where}: its name is too short`);
+    if (entryNames.has(entry.name)) fault(`${where}: the name stands twice`);
+    entryNames.add(entry.name);
+    for (const name of found(entry.parts, where)) {
+      if (taking.has(name)) fault(`${where}: "${name}" stands under "takesPart" twice`);
+      taking.add(name);
+    }
+    if (entry.seeThrough !== undefined && (!isText(entry.seeThrough) || entry.seeThrough.length <= 20)) fault(`${where}: "seeThrough" says why the parts are not drawn solid, in more than 20 letters`);
+    cited(entry.source, where, true);
+  }
+
+  // The rows.
+  if (process.rows.length === 0) fault('"rows" is empty: a process names at least one part that works, with its text');
+  const rowNames = new Set<string>();
+  for (const row of process.rows) {
+    const where = `the row "${row.name}"`;
+    if (!isText(row.name) || row.name.length <= 2) fault(`${where}: its name is too short`);
+    if (rowNames.has(row.name)) fault(`${where}: the name stands twice`);
+    rowNames.add(row.name);
+    for (const name of found(row.parts, where, false)) if (!taking.has(name)) fault(`${where}: "${name}" does not stand under "takesPart"`);
+    if (!isList(row.active) || row.active.length === 0) fault(`${where}: holds in no stretch of the round`);
+    else {
+      for (const stretch of row.active) {
+        if (!isNumber(stretch.from) || !isNumber(stretch.to) || stretch.from < 0 || stretch.from >= 100 || stretch.to <= 0 || stretch.to > 100 || stretch.from === stretch.to) fault(`${where}: a stretch runs from a per cent in 0 to under 100 up to another in over 0 to 100`);
+      }
+    }
+    if (!isText(row.does) || row.does.length <= 20) fault(`${where}: "does" says what the part does there, in more than 20 letters`);
+    if (row.marks !== undefined && row.marks !== false) fault(`${where}: "marks" is left out or false`);
+    if (row.note !== undefined && (!isText(row.note) || row.note.length <= 10)) fault(`${where}: its note is too short`);
+    if ((row.marks === false || (isList(row.parts) && row.parts.length === 0)) && row.note === undefined) fault(`${where}: marks nothing, and its note has to say why`);
+    cited(row.source, where, true);
+  }
+
+  // The curves.
+  const curveIds = new Set<string>();
+  for (const curve of process.curves) {
+    const where = `the curve "${curve.id}"`;
+    if (!isText(curve.id) || !/^[a-z]+$/.test(curve.id)) fault(`${where}: its id is not one word of small letters`);
+    if (curveIds.has(curve.id)) fault(`${where}: its id stands twice`);
+    curveIds.add(curve.id);
+    if (!isText(curve.says) || curve.says.length <= 20) fault(`${where}: "says" names what the number is, in more than 20 letters`);
+    if (!isList(curve.keys) || curve.keys.length < 2) {
+      fault(`${where}: needs at least two keys`);
+      continue;
+    }
+    curve.keys.forEach((key, n) => {
+      if (!isNumber(key.at) || key.at < 0 || key.at >= 100) fault(`${where}: a key stands at a per cent from 0 up to but not 100`);
+      if (n > 0 && isNumber(key.at) && key.at <= curve.keys[n - 1]!.at) fault(`${where}: its keys do not stand in rising order`);
+      if (!isNumber(key.value)) fault(`${where}: the key at ${key.at} has no number`);
+      cited(key.source, `${where}, the key at ${key.at}`);
+    });
+  }
+
+  // The changes.
+  const used = new Set<string>();
+  process.changes.forEach((change, n) => {
+    const where = `change ${n + 1}`;
+    if (change.kind !== 'shift' && change.kind !== 'follow') return fault(`${where}: its kind is "shift" or "follow"`);
+    const moved = found(change.parts, where);
+    if (!isText(change.says) || change.says.length <= 40) fault(`${where}: "says" tells the panel what the drawing does here, in more than 40 letters`);
+    const led = found(ledBy(change), `${where}, the parts it goes by`, change.kind === 'follow');
+    for (const name of led) if (moved.includes(name)) fault(`${where}: "${name}" is moved by the change and leads it`);
+    // What leads a change has to be moved before it.
+    process.changes.slice(n + 1).forEach((later, m) => {
+      const both = isList(later.parts) ? later.parts.filter((name) => led.includes(name)) : [];
+      if (both.length > 0) fault(`${where}: goes by "${both[0]}", which change ${n + m + 2} moves only afterwards`);
+    });
+    if (change.kind === 'shift') {
+      if (!curveIds.has(change.curve)) fault(`${where}: there is no curve "${change.curve}"`);
+      used.add(change.curve);
+      if (!(change.direction in DIRECTIONS)) fault(`${where}: its direction is one of ${Object.keys(DIRECTIONS).join(', ')}`);
+      if (!isNumber(change.millimetres) || change.millimetres <= 0 || change.millimetres > 300) fault(`${where}: goes more than 0 and at most 300 millimetres`);
+      if (change.held) {
+        if (!isNumber(change.held.from) || !isNumber(change.held.to) || change.held.from < 0 || change.held.to <= change.held.from) fault(`${where}: is held from a distance of 0 or more up to a larger one`);
+        cited(change.held.source, `${where}, how it is held`);
+      }
+    } else if (change.whole !== undefined && change.whole !== true) fault(`${where}: "whole" is left out or true`);
+    cited(change.source, where);
+  });
+  for (const id of curveIds) if (!used.has(id)) fault(`the curve "${id}" drives no change`);
+
+  // The layers, the frame, and what is not shown.
+  for (const layer of process.layers) if (!layers.includes(layer)) fault(`the model has no layer "${layer}"`);
+  if (!isText(process.frame.name) || process.frame.name.length <= 2) fault('the frame has no name: "the chest"');
+  found(process.frame.parts, 'the frame');
+  for (const entry of process.notShown) {
+    if (!isText(entry.says) || entry.says.length <= 20) fault('a line under "notShown" is too short');
+    cited(entry.source, `not shown, "${isText(entry.says) ? entry.says.slice(0, 30) : ''}"`);
+  }
+  return faults;
+}
