@@ -3,7 +3,7 @@
 State revision: build-1
 Status: Implementing
 Current gate: slice 0's result, for the owner session's word before slice 1
-Next action: Agent: slice 0 of the [plan](/docs/workstreams/active/feat-processes/plan.md), part by part, each saved; then its result to the owner session. Done so far: the approval recorded.
+Next action: Agent: slice 0 of the [plan](/docs/workstreams/active/feat-processes/plan.md), part by part, each saved; then its result to the owner session. Done so far: the approval recorded; OpenStax out of the two guides and the check of the repository, in the [evidence](/docs/workstreams/active/feat-processes/evidence.md).
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`

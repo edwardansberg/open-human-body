@@ -21,7 +21,7 @@ Every number and every row of muscles needs a text that says it, and you must ha
 - Take facts only: a number of degrees, a per cent of the stride, which muscle works when and what it does. Say them in your own words. Copy none of the text's sentences, tables or figures into the repository, unless its licence allows it and the owner has said yes.
 - A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download. A data set whose licence asks for credit is named with its authors, its title, its address, its licence with the licence's address, and what you changed, in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog. The dialog is the one place where an animation touches a file of the app: a new item in the list `about-movements` in `index.html`, after the pattern of running's. The test of the credit knows running's data set alone; add yours to it. Its own files stay in `.cache/`, which Git ignores.
 - If a site answers an automated reader with a refusal or a check for robots, leave it alone and say so. Do not go around it.
-- Two texts may be read to compare, and never as a source of rows: OpenStax "Anatomy and Physiology" and StatPearls.
+- One text may be read to compare, and never as a source of rows: StatPearls. Do not read OpenStax "Anatomy and Physiology" at all, to compare or otherwise: its pages say that the book may not be taken into language models without its publisher's permission (the owner session, 2026-12-15, until the human says otherwise).
 
 ## The file
 
