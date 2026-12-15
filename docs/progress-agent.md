@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: build-3
+State revision: build-4
 Status: Implementing
-Current gate: slice 2 and its handover for the owner session's look
-Next action: Agent: slice 2, quiet breathing shown with still ribs, then the handover.
+Current gate: slice 2 built and measured; its review and handover are open
+Next action: Agent: run the review of slices 1 and 2 again, repair, measure the clock with the pane shown, then hand over. Stopped on 2026-12-15 at the usage limit.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -45,7 +45,8 @@ All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md)
 - Slice 1, 2026-12-15: P9 Passed. Walking and running were recorded at `c4518f5` before a line changed (`f43951d`); a second record differed in nothing; after slice 1's code no difference at 200 half per cents in state, look and points, in the panel's words, the speeds, the clock, the state after "Leave" and the two links.
 - Slice 1: 52 new tests of the rules on a made-up file, 41 broken copies each found. In the page with that file put in by hand: no part changes between solid and see-through over a round.
 - Checks on slice 1's tree: `npm run check` Passed, 366 tests; `npm run smoke` Passed.
-- Not verified yet: a process that moves parts; the panel's line "Processes" with a real file; a look at 380 by 719 by the owner. No second reader has attacked slices 0 and 1.
+- Slice 2, 2026-12-15, `a9d4b6b`: quiet breathing drawn. P1, P2, P3, P8, P10, P11 Passed; P4's dome Passed (12.5 mm at 43 per cent), its clock Pending, the pane was hidden; P5 four marks Passed, the fifth Failed by one point of 3,392 (8 dome points inside the liver against 7 at rest); P9 the same but for the planned line "Processes" and the clock, Pending. For the owner: Gray names the belly's muscles in breathing out; the organs follow point by point.
+- Not done: the review of slices 1 and 2, stopped unread at the usage limit; tests after the last change of `src/app.ts`.
 - Risk: the numbers of the 2001 table come from a text without an open licence; they are in the trial's script and notes, in no file of the app.
 - Pull request 13, read with `gh` on 2026-12-15: an open draft, not merged, its three checks passed.
 

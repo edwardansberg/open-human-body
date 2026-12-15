@@ -986,15 +986,22 @@ export class App {
     if (!process) throw new Error('No process is chosen.');
     const box = this.catalog.boundsOf(this.partsNamed(process.frame.parts));
     const fill = 0.8;
-    // Where the legend lies across the foot of the view, the box is drawn out downwards by as much, as for a
-    // stride, so that the framed parts stand above it.
+    // Where the legend lies across the foot of the view, or as a box in its corner under the framed parts, the box
+    // of the frame is drawn out downwards by as much, as for a stride, so that the framed parts stand above it.
     const canvas = document.getElementById('view') as HTMLElement;
     const legend = document.getElementById('move-legend');
-    const lies = legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight } : null;
-    const covered = legendShare('front', lies, { width: canvas.clientWidth, height: canvas.clientHeight });
+    const frame = (below: number): View => this.navigation.viewOfBox([box.min[0], box.min[1] - below, box.min[2]], box.max, fill, [0, 0, 1]);
+    const plain = frame(0);
+    const probe = this.viewer.camera.clone();
+    probe.position.set(...plain.position);
+    probe.lookAt(...plain.target);
+    probe.updateMatrixWorld();
+    // How far from the view's left edge the framed parts come at their lower end, when nothing is taken off.
+    const left = Math.min(...[box.min[0], box.max[0]].flatMap((x) => [box.min[2], box.max[2]].map((z) => ((probe.position.clone().set(x, box.min[1], z).project(probe).x + 1) / 2) * canvas.clientWidth)));
+    const lies = legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight, right: legend.getBoundingClientRect().right - canvas.getBoundingClientRect().left } : null;
+    const covered = legendShare('front', lies, { width: canvas.clientWidth, height: canvas.clientHeight }, left);
     const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
-    const below = share > 0 ? ((box.max[1] - box.min[1]) * share) / (1 - share) : 0;
-    this.navigation.flyTo(this.navigation.viewOfBox([box.min[0], box.min[1] - below, box.min[2]], box.max, fill, [0, 0, 1]), 0.7);
+    this.navigation.flyTo(share > 0 ? frame(((box.max[1] - box.min[1]) * share) / (1 - share)) : plain, 0.7);
   }
 
   /** One step of the play, at every frame: the stride goes on by the clock, not by the frames, so a slow machine shows fewer poses of the same stride. */
