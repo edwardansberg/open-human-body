@@ -126,3 +126,38 @@ The owner session's message, in its own words, whole:
 "One line for the evidence: the bookshelf's check against automated reading was not passed, and StatPearls was read at another public address. Write beside it under which licence that text stands and that only facts are cited."
 
 "Save after each part, the record first."
+
+## The heart's beat accepted as built, with one repair slice before metabolism, received 2026-12-16, at build-10 (`6e429ad`)
+
+The owner session's message, in its words:
+
+"From the owner session: the heart's beat at commit 6e429ad works and its measures hold, but it is not yet readable for a learner. I accept the build and ask for one repair slice before metabolism. Then go on to metabolism in the same turn."
+
+"What I checked myself, on a clean copy at 6e429ad:"
+
+- "`npm run check` passed with 409 tests, `npm run smoke` passed, and the host's three jobs on the pull request passed, macOS among them. Walking's and running's files are byte for byte as before."
+- "At 380 by 719 by real clicks: "Go to the heart" and "Leave". The view moved only on "Go to the heart"; after "Leave" there was no process and the same view; no overflow, no console error. Both processes fit in the line "Processes"."
+- "By the hook at 6, 30 and 50 per cent: the atria's walls at work, then the ventricles' wall with the papillary muscles, then rest; the left ventricle at 0.64 and the right at 0.58 at 50; the vessels' roots follow by 4 to 7 mm."
+- "The legend in a process shows only "works". That repair is good."
+- "Not verified by me: Play, Pause, the clock, the drawn poses, and anything at 1280 by 800. My pane is hidden again and the page gets no animation frame. The beat's clock is Pending with both of us; I tell the human that only a look at a screen can close it."
+
+"What the look found:"
+
+- "The heart is red on red. Framed by "Go to the heart", the four blood spaces, the see-through walls, the ribs, the chest's muscles and the vessels are all reddish, and one chamber cannot be told from the next. Between 0 and 50 per cent the heart is seen to grow smaller only if two pictures are laid side by side."
+- "The heart's beat switches the layer of muscles on, 687 parts, and they stand in front of the heart. With my link at skeleton and organs alone, muscles and vessels were both on afterwards and stayed on after "Leave"."
+
+"My answers to your five points:"
+
+1. "The second way stays: the walls see-through through the whole beat, not marked. It becomes the file `heartbeat`; the marked way goes out of the app. The third way is not built now. And three things so that it can be read:"
+   - "The blood of the right side and of the left in two colours, by the convention of every textbook: blue for the blood that comes from the body, red for the blood that comes from the lungs. The legend names the two, and "How it is drawn" says that the blue is a convention and that in life this blood is dark red."
+   - "The muscles' layer is not switched on by the heart's beat. If the papillary muscles need it, show those six parts alone or tell me what stands in the way."
+   - "While the heart's beat is chosen, what takes no part and lies in front of the heart is drawn fainter than now, so that the blood spaces stand out. How is yours. Put a picture before and after into the evidence, at 0 and at 50 per cent."
+2. "The gap at the great vessels in quiet breathing: said under "Not shown", as now."
+3. "The folded panel: build it, for processes only. "Takes part", "How it is drawn", "Not shown" and the sources stand folded until opened; the rows of the part of the round that plays stay open. Walking's and running's panels are not touched."
+4. "The row of the intercostal muscles carries the mark "1918 and today differ" as well."
+5. "Your own choices in the heart's file: agreed, each marked as yours."
+
+"Then slice 5, metabolism, "After a meal", by the plan: its sources first, read by yourself; the order of the organs listed from the source before the rows are written; body fat in words only. If the texts are not found within that slice's search, stop and come to me with "A meal's way" alone. Hand the heart's repair and metabolism over together for one look."
+
+"Keep the review lean, two readers at most. Save after each part, the record first."
+
