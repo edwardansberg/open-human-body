@@ -1,0 +1,1283 @@
+{
+ "short": true,
+ "revision": "77ae86f74999",
+ "window": [
+  380,
+  719
+ ],
+ "shown": "visible",
+ "movements": {
+  "walking": {
+   "steps": [
+    "0 state c2742705 look 3679c282 points 52cb047c of 618 parts",
+    "0.5 state 703f40e7 look 3679c282 points 3a6ab33e of 618 parts",
+    "1 state 89c1d87b look 3679c282 points 295a762e of 618 parts",
+    "1.5 state 88945b2e look 3679c282 points 69b49e0d of 618 parts",
+    "2 state c92d1836 look 3679c282 points 825e5cb2 of 618 parts",
+    "2.5 state df05ec49 look 3679c282 points 3109ac36 of 618 parts",
+    "3 state d785637c look 3679c282 points fefc9c24 of 618 parts",
+    "3.5 state 7cacdacf look 3679c282 points 4cb042d2 of 618 parts",
+    "4 state b1312045 look 3679c282 points b71557f6 of 618 parts",
+    "4.5 state 6a023f1d look 3679c282 points 653896ce of 618 parts",
+    "5 state 759e6a89 look 3679c282 points 613a9a2a of 618 parts",
+    "5.5 state 18790306 look 3679c282 points fc842d20 of 618 parts",
+    "6 state a22d1625 look 3679c282 points 105c7ed1 of 618 parts",
+    "6.5 state 8492bf06 look 3679c282 points 46e0e3e4 of 618 parts",
+    "7 state 96c4afff look 3679c282 points 8b717e1a of 618 parts",
+    "7.5 state 25fc16f1 look 3679c282 points 71841009 of 618 parts",
+    "8 state 975b9c8d look 3679c282 points d95c7638 of 618 parts",
+    "8.5 state a16ecddc look 3679c282 points 575dfbe7 of 618 parts",
+    "9 state a828dce8 look 3679c282 points 6142313c of 618 parts",
+    "9.5 state aa803326 look 3679c282 points a7f68be8 of 618 parts",
+    "10 state a48791f5 look 3679c282 points 7ed2cb6b of 618 parts",
+    "10.5 state 5e1e7137 look 3679c282 points 553b4242 of 618 parts",
+    "11 state eeaf2f93 look 3679c282 points 1ec98a29 of 618 parts",
+    "11.5 state 1149b12f look 3679c282 points f606a518 of 618 parts",
+    "12 state 8a0fa1e9 look a6097d22 points cb334746 of 618 parts",
+    "12.5 state 1a41b3e0 look a6097d22 points a1292f2a of 618 parts",
+    "13 state e6700d0c look a6097d22 points 8c8cfbb3 of 618 parts",
+    "13.5 state 15221e16 look a6097d22 points 067f561b of 618 parts",
+    "14 state 3a6a5d3a look a6097d22 points 6c7cc0fb of 618 parts",
+    "14.5 state da7d1bca look a6097d22 points e8e5321b of 618 parts",
+    "15 state 15921a67 look a6097d22 points 7efca59b of 618 parts",
+    "15.5 state 00964eb1 look a6097d22 points 34e0e733 of 618 parts",
+    "16 state 644ca85c look a6097d22 points bacf8dc3 of 618 parts",
+    "16.5 state 43ace2a9 look a6097d22 points d79ae1d2 of 618 parts",
+    "17 state a97d320b look a6097d22 points a3d100cb of 618 parts",
+    "17.5 state 0e4f0801 look a6097d22 points b4c0712d of 618 parts",
+    "18 state a19de2bc look a6097d22 points d6fe70f8 of 618 parts",
+    "18.5 state 5c0d9298 look a6097d22 points 4d601b65 of 618 parts",
+    "19 state 69d8a91d look a6097d22 points 65f74ad5 of 618 parts",
+    "19.5 state 4cf3162b look a6097d22 points 1c797125 of 618 parts",
+    "20 state ae6346eb look 2e40d2b6 points 578c383e of 618 parts",
+    "20.5 state 67a699f2 look 2e40d2b6 points 2035533a of 618 parts",
+    "21 state 1f1347a4 look 2e40d2b6 points 3791faa5 of 618 parts",
+    "21.5 state 2504b1b3 look 2e40d2b6 points e6afe7d8 of 618 parts",
+    "22 state e3141fad look 2e40d2b6 points b9e0e9b6 of 618 parts",
+    "22.5 state 30edb1ae look 2e40d2b6 points e34cb2f6 of 618 parts",
+    "23 state e5721e0b look 2e40d2b6 points 1e921afe of 618 parts",
+    "23.5 state ab5dfe1c look 2e40d2b6 points fb1bd95f of 618 parts",
+    "24 state 381846de look 2e40d2b6 points b5797d51 of 618 parts",
+    "24.5 state 9e43986b look 2e40d2b6 points 21d6d427 of 618 parts",
+    "25 state 5e50180c look 07cb44ee points b72b383a of 618 parts",
+    "25.5 state c6a9a789 look 07cb44ee points 3b9904c7 of 618 parts",
+    "26 state cdf59479 look 07cb44ee points 14f86819 of 618 parts",
+    "26.5 state 38711a24 look 07cb44ee points 59566ec8 of 618 parts",
+    "27 state e69410da look 07cb44ee points fb65c474 of 618 parts",
+    "27.5 state 88172dc4 look 07cb44ee points 6ec67205 of 618 parts",
+    "28 state 276c00f3 look 07cb44ee points b9f8b2a8 of 618 parts",
+    "28.5 state d3b98faf look 07cb44ee points 536e29d4 of 618 parts",
+    "29 state 1872f67d look 07cb44ee points e67bc681 of 618 parts",
+    "29.5 state 2bbd5bad look 07cb44ee points 31159ace of 618 parts",
+    "30 state 5ae227df look 07cb44ee points 6a86d3f1 of 618 parts",
+    "30.5 state e14e0a15 look 07cb44ee points 813b76a9 of 618 parts",
+    "31 state 6b2e772a look be2fe6f6 points 0bc7968d of 618 parts",
+    "31.5 state f386f334 look be2fe6f6 points aa592abc of 618 parts",
+    "32 state 71787d56 look be2fe6f6 points 4a702613 of 618 parts",
+    "32.5 state 0169163f look be2fe6f6 points 9c0b05e5 of 618 parts",
+    "33 state 947ec49f look be2fe6f6 points e2032b3c of 618 parts",
+    "33.5 state c84a73ce look be2fe6f6 points 9d0e4499 of 618 parts",
+    "34 state 126d1269 look be2fe6f6 points 6a5c35b4 of 618 parts",
+    "34.5 state 5a72b144 look be2fe6f6 points 192c4419 of 618 parts",
+    "35 state 040f8499 look be2fe6f6 points 0a8af043 of 618 parts",
+    "35.5 state 6098f5c4 look be2fe6f6 points f2185a94 of 618 parts",
+    "36 state 869939f9 look be2fe6f6 points bb9ce3dd of 618 parts",
+    "36.5 state cf3ce6e6 look be2fe6f6 points 37b0fdef of 618 parts",
+    "37 state e50420ae look 1ae63cee points 5a3fce5e of 618 parts",
+    "37.5 state 81673393 look 1ae63cee points 264b7e2a of 618 parts",
+    "38 state dfb8ac58 look 1ae63cee points f04d199f of 618 parts",
+    "38.5 state 2a20a01d look 1ae63cee points 90f48bf0 of 618 parts",
+    "39 state df60237e look 1ae63cee points 116ec525 of 618 parts",
+    "39.5 state 4fdc98be look 1ae63cee points 015dbe5b of 618 parts",
+    "40 state ef5fcdda look 1ae63cee points 5b4e731f of 618 parts",
+    "40.5 state 08f52593 look 1ae63cee points 1be43071 of 618 parts",
+    "41 state 48b95065 look 1ae63cee points f814e25e of 618 parts",
+    "41.5 state 68b997ad look 1ae63cee points 4d3af1c7 of 618 parts",
+    "42 state e6b4773e look 1ae63cee points 9b30ab2e of 618 parts",
+    "42.5 state 3873361c look 1ae63cee points ca17b0ee of 618 parts",
+    "43 state f86f20f8 look 1ae63cee points 63d7a7b5 of 618 parts",
+    "43.5 state 9a18c1a4 look 1ae63cee points acabc4d8 of 618 parts",
+    "44 state 4da648d0 look 1ae63cee points d6b112c2 of 618 parts",
+    "44.5 state e2d170c5 look 1ae63cee points 4a5bf607 of 618 parts",
+    "45 state 2c96c571 look 1ae63cee points 1b49605b of 618 parts",
+    "45.5 state a9a6b307 look 1ae63cee points c0e9ba6e of 618 parts",
+    "46 state 818b4720 look 1ae63cee points 35bb0486 of 618 parts",
+    "46.5 state 0043f8d3 look 1ae63cee points ccb04d59 of 618 parts",
+    "47 state 6782ae41 look 1ae63cee points f671fe03 of 618 parts",
+    "47.5 state cebd80d2 look 1ae63cee points a1ae2081 of 618 parts",
+    "48 state 4cbc6371 look 1ae63cee points a986b664 of 618 parts",
+    "48.5 state 4a8488e7 look 1ae63cee points eb80f0fd of 618 parts",
+    "49 state 7debbbcd look 1ae63cee points 8e849004 of 618 parts",
+    "49.5 state 9c020be8 look 1ae63cee points 731c8b50 of 618 parts",
+    "50 state 6ede4f5d look 4a231146 points d4f20f37 of 618 parts",
+    "50.5 state 09b7103b look 4a231146 points 6ad1b9b5 of 618 parts",
+    "51 state 329d2da0 look 4a231146 points 939cba82 of 618 parts",
+    "51.5 state 2216e07f look 4a231146 points d6eeb518 of 618 parts",
+    "52 state d64f909e look 4a231146 points bcf7ce69 of 618 parts",
+    "52.5 state be98b04c look 4a231146 points a60fe662 of 618 parts",
+    "53 state 68545be9 look 4a231146 points d4596643 of 618 parts",
+    "53.5 state 6eb8f8df look 4a231146 points b7bd7190 of 618 parts",
+    "54 state 2cfdcf93 look 4a231146 points d8a04667 of 618 parts",
+    "54.5 state 0ec9c4e0 look 4a231146 points 6cbd8ac5 of 618 parts",
+    "55 state 4a6b50d8 look 4a231146 points e69fadee of 618 parts",
+    "55.5 state b1539cb8 look 4a231146 points ba42b17e of 618 parts",
+    "56 state f0104c17 look 4a231146 points c1bda604 of 618 parts",
+    "56.5 state ebbac17e look 4a231146 points fe4cac91 of 618 parts",
+    "57 state 1f407d75 look 4a231146 points 7e646b83 of 618 parts",
+    "57.5 state b5a30b82 look 4a231146 points 2cd0f3e5 of 618 parts",
+    "58 state 3af44c7a look 4a231146 points 430769f9 of 618 parts",
+    "58.5 state ce68127a look 4a231146 points 1c74ff92 of 618 parts",
+    "59 state def902da look 4a231146 points fde8281b of 618 parts",
+    "59.5 state d9a398c0 look 4a231146 points 18ff0979 of 618 parts",
+    "60 state b39ea89c look 4a231146 points 6c5a73c6 of 618 parts",
+    "60.5 state 0edb7122 look 4a231146 points cd11b913 of 618 parts",
+    "61 state 4fb82265 look 4a231146 points afad9b2a of 618 parts",
+    "61.5 state 749dbd13 look 4a231146 points 1b779708 of 618 parts",
+    "62 state a7701491 look a47f5df6 points 7fb73f35 of 618 parts",
+    "62.5 state 8a7c0d11 look a47f5df6 points bfc66ed4 of 618 parts",
+    "63 state bdd43014 look a47f5df6 points 8049a12b of 618 parts",
+    "63.5 state a133ad18 look a47f5df6 points ecf0b2c6 of 618 parts",
+    "64 state c8160f3b look a47f5df6 points a5f88b0d of 618 parts",
+    "64.5 state 11cf1ba7 look a47f5df6 points c70d3ae3 of 618 parts",
+    "65 state 842a0908 look a47f5df6 points 7fbc6712 of 618 parts",
+    "65.5 state 86227390 look a47f5df6 points 833ec2ea of 618 parts",
+    "66 state 5577bc0c look a47f5df6 points 7a782591 of 618 parts",
+    "66.5 state 2aeaa987 look a47f5df6 points e3e020d5 of 618 parts",
+    "67 state 5002d978 look a47f5df6 points 4ca1729c of 618 parts",
+    "67.5 state 3ce12445 look a47f5df6 points ac4d1bc1 of 618 parts",
+    "68 state a652dd8d look a47f5df6 points 3b7b0297 of 618 parts",
+    "68.5 state 9df127c0 look a47f5df6 points de350396 of 618 parts",
+    "69 state a3ca6234 look a47f5df6 points a998adc0 of 618 parts",
+    "69.5 state f3a0211a look a47f5df6 points 3c4cdd18 of 618 parts",
+    "70 state a6c2c0e9 look fdbb5d82 points e12eacd9 of 618 parts",
+    "70.5 state 2e952958 look fdbb5d82 points e7a4399c of 618 parts",
+    "71 state a62d2486 look fdbb5d82 points b818f440 of 618 parts",
+    "71.5 state af550709 look fdbb5d82 points e810442c of 618 parts",
+    "72 state 0c1de2d2 look fdbb5d82 points 40375b25 of 618 parts",
+    "72.5 state 26805ffc look fdbb5d82 points 76e87234 of 618 parts",
+    "73 state 1e2ad480 look fdbb5d82 points 0d9d21e7 of 618 parts",
+    "73.5 state 0bd9b9b5 look fdbb5d82 points fc406b07 of 618 parts",
+    "74 state 4da70505 look fdbb5d82 points eae0fa99 of 618 parts",
+    "74.5 state 05ecabe5 look fdbb5d82 points fc9e5b18 of 618 parts",
+    "75 state 2369b490 look 889c3486 points 44cbd8e6 of 618 parts",
+    "75.5 state 4f2ba37f look 889c3486 points efebf6b1 of 618 parts",
+    "76 state 7108ee7c look 889c3486 points 2aa4e6a4 of 618 parts",
+    "76.5 state 65b9b9df look 889c3486 points d2b4e534 of 618 parts",
+    "77 state 2edba07f look 889c3486 points b1e1fe7b of 618 parts",
+    "77.5 state 34e823ee look 889c3486 points 5d27e55e of 618 parts",
+    "78 state e4af8d5c look 889c3486 points 872ecb85 of 618 parts",
+    "78.5 state 5370ade6 look 889c3486 points bb34fc6d of 618 parts",
+    "79 state 9e9152e0 look 889c3486 points 9bf57796 of 618 parts",
+    "79.5 state 74727957 look 889c3486 points 96de860f of 618 parts",
+    "80 state fabeb831 look 889c3486 points 44aefb65 of 618 parts",
+    "80.5 state a9f3a249 look 889c3486 points 95bfd609 of 618 parts",
+    "81 state 56bc6b24 look 3efaf346 points 6ea09e2c of 618 parts",
+    "81.5 state 065da9e6 look 3efaf346 points 286490a4 of 618 parts",
+    "82 state 3227a429 look 3efaf346 points 3e066892 of 618 parts",
+    "82.5 state 15d7620f look 3efaf346 points 5a575621 of 618 parts",
+    "83 state edf5634e look 3efaf346 points de0c19c8 of 618 parts",
+    "83.5 state 9566f7ad look 3efaf346 points 9af8d4ee of 618 parts",
+    "84 state 4646396a look 3efaf346 points a7f6f0f8 of 618 parts",
+    "84.5 state b4a5f81a look 3efaf346 points 708f2f06 of 618 parts",
+    "85 state 9010a103 look 3efaf346 points 3a7f84c6 of 618 parts",
+    "85.5 state 3ad720fb look 3efaf346 points b9b6f369 of 618 parts",
+    "86 state 20aa2d44 look 3efaf346 points 8a53fd46 of 618 parts",
+    "86.5 state c86c535c look 3efaf346 points a7c9f079 of 618 parts",
+    "87 state 43c21b46 look 7acc985a points 8a18aa1c of 618 parts",
+    "87.5 state 71815f1a look 7acc985a points d4ac0e8a of 618 parts",
+    "88 state 09dcfd8f look 7acc985a points 34a50a4b of 618 parts",
+    "88.5 state 8080fd43 look 7acc985a points 3633a89f of 618 parts",
+    "89 state 57bed9ed look 7acc985a points 702c1dc2 of 618 parts",
+    "89.5 state bdc07a50 look 7acc985a points 4e7678af of 618 parts",
+    "90 state 46cffa7b look 7acc985a points e3d468f8 of 618 parts",
+    "90.5 state a0a16825 look 7acc985a points ddfe813d of 618 parts",
+    "91 state a245b4c1 look 7acc985a points c6f9e1fb of 618 parts",
+    "91.5 state 02c0031d look 7acc985a points fa7c43ed of 618 parts",
+    "92 state 76d6e15d look 7acc985a points 86342d22 of 618 parts",
+    "92.5 state 9133de4a look 7acc985a points 4e873766 of 618 parts",
+    "93 state 10e58907 look 7acc985a points f0864ab8 of 618 parts",
+    "93.5 state fb90b813 look 7acc985a points f96a32ae of 618 parts",
+    "94 state e6cfc4a6 look 7acc985a points 98b5818f of 618 parts",
+    "94.5 state 50ff4865 look 7acc985a points 122fd9ea of 618 parts",
+    "95 state 4af5a18f look 7acc985a points 2f5a22b1 of 618 parts",
+    "95.5 state cddc53b9 look 7acc985a points c913232d of 618 parts",
+    "96 state ce0006c5 look 7acc985a points 006ba133 of 618 parts",
+    "96.5 state 9679f124 look 7acc985a points 331ef0e4 of 618 parts",
+    "97 state 76830179 look 7acc985a points 517b9fa1 of 618 parts",
+    "97.5 state c5202726 look 7acc985a points 7072d837 of 618 parts",
+    "98 state 143897cd look 7acc985a points 22fda1ee of 618 parts",
+    "98.5 state 837e277e look 7acc985a points a9d12529 of 618 parts",
+    "99 state fa59490d look 7acc985a points e77c1102 of 618 parts",
+    "99.5 state 2bfb62de look 7acc985a points ad8eebad of 618 parts"
+   ],
+   "looks": [
+    "{\"dim\":2463,\"base\":295,\"dim hidden\":233,\"mark:works\":25,\"not loaded\":6}",
+    "{\"dim\":2469,\"base\":295,\"dim hidden\":233,\"mark:works\":19,\"not loaded\":6}",
+    "{\"dim\":2473,\"base\":295,\"dim hidden\":233,\"mark:works\":15,\"not loaded\":6}",
+    "{\"dim\":2477,\"base\":295,\"dim hidden\":233,\"mark:works\":11,\"not loaded\":6}",
+    "{\"dim\":2471,\"base\":295,\"dim hidden\":233,\"mark:works\":17,\"not loaded\":6}",
+    "{\"dim\":2465,\"base\":295,\"dim hidden\":233,\"mark:works\":23,\"not loaded\":6}"
+   ],
+   "panels": {
+    "0": {
+     "stride": "Walking\nPlay\nAs in life\nHalf speed\nA quarter\nStride 0 %\n\nRight leg: loading response: the heel has landed and the weight comes onto the leg\n\nLeft leg: preswing: the other foot has landed and this one is about to leave the floor\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's.\n\nRight leg: loading response\n\nthe heel has landed and the weight comes onto the leg\n\n▲ Muscles in front of the shin, as the foot comes downWorks while it is drawn out: it brakes\n\nAfter the heel has landed they let the front of the foot down to the floor slowly instead of letting it slap: the ankle points down while they pull the other way.\n\nThe chapter names the tibialis anterior, the long extensors of the toes and the peroneus tertius; the two long extensors are written out by the builder.\n\nPerry: Stance, Initial Contact and Loading Response; Thompson: Loading Response (eccentric)\n▲ Quadriceps, as the weight comes onWorks while it is drawn out: it brakes\n\nThe knee bends a little under the body's weight and the four heads hold it back: they keep the leg from folding.\n\nPerry: Stance, Loading Response (restrain the knee's bending); Thompson: Loading Response (eccentric)\n▲ Gluteus maximus and adductor magnusWorks without changing its length: it holds\n\nThe landing would fold the body forwards at the hip; they hold the hip against that. They hold the trunk up over the leg more than they move it.\n\n\"Holding\" is from Thompson's page (isometric, for the gluteus maximus); the chapter says they restrain the bending of the hip.\n\nPerry: Stance, Loading Response; Thompson: Loading Response\n▲ Long head of biceps femorisWorks\n\nOf the three hamstrings this one keeps working after the landing, while the other two fall quiet.\n\nPerry: Stance, Loading Response; Thompson: Loading Response (hamstrings, primarily biceps femoris)\n▲ Muscles at the side of the hipWorks without changing its length: it holds\n\nWhile the other leg is in the air the pelvis would drop on that side; these muscles hold it nearly level over the standing leg.\n\nThe chapter says \"hip abductors\"; the three names are from Thompson's page, and so is \"holding\" (nearly isometric). The chapter's Summary begins them in loading response, its section Midstance is the first to name them, and its section Terminal Stance has them stop; Thompson's page has them work on through terminal stance.\n\nPerry: Summary, and Stance, Midstance and Terminal Stance; Thompson: Loading Response, Midstance\n▲ Muscles along the spineWorks\n\nThey steady the trunk as the weight passes from one leg to the other, and keep it from tipping forwards; they work again, and more, on the side of the leg that is about to leave the floor.\n\nThis row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. In this model the trunk does not move.\n\nThompson: Loading Response, Preswing\nLeft leg: preswing\n\nthe other foot has landed and this one is about to leave the floor\n\n▲ Rectus femoris, about toe-offWorks without changing its length: it holds\n\nThe knee bends by itself as the leg is unloaded; this one head of the quadriceps may hold that bending back for a moment, and it helps the iliacus begin to bend the hip. The other three heads are not named here.\n\n\"Holding\" is from Thompson's page (nearly isometric); the chapter says it restrains the knee \"if needed\". Thompson's page has it go on into initial swing; the chapter does not name it there, and the file follows the chapter.\n\nPerry: Stance, Preswing; Thompson: Preswing, Initial Swing\n▲ Flexor hallucis longusWorks\n\nThe last muscle of the calf still at work: it keeps the big toe pressed to the floor for as long as the foot touches it.\n\nPerry: Stance, Preswing\n▲ Iliacus, swinging the legWorks and shortens: it pulls\n\nIt begins to bend the hip before the foot leaves the floor and is the main force that swings the thigh forwards, up to the hip's greatest bend in midswing.\n\nThompson's page has only the muscles in front of the shin at work in midswing; the file follows the chapter. \"Shortening\" is from Thompson's page (iliopsoas, turning concentric in preswing).\n\nPerry: Stance, Preswing; Swing, Initial Swing and Midswing; Thompson: Preswing\n▲ Muscles along the spineWorks\n\nThey steady the trunk as the weight passes from one leg to the other, and keep it from tipping forwards; they work again, and more, on the side of the leg that is about to leave the floor.\n\nThis row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. In this model the trunk does not move.\n\nThompson: Loading Response, Preswing\nNot shown\nThe pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.\nThe body walks on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nThe feet meet the floor only nearly. The landing foot is still about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on; the leaving foot leaves at about 57 per cent, where the texts have 62; and late in its swing the swinging foot comes down to the floor's height for a moment, where a walking body clears it. The hip's angles are counted from the upright body, 10 degrees less than the chapter gives them: drawn as the chapter gives them, the landing foot hung 10 centimetres above the floor. The chapter does not say from where it counts, and no text that says so has been read.\nThe arms do not swing. No text with their angles has been read; the chapter calls their swing passive.\nThe trunk and the head do not move. The chapter says the trunk stays upright with little change.\nThe leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked \"set by the builder\" are this app's. One stride takes 1.1 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nPerry: Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nThompson: Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nTime of a stride: Set by the builder: neither text gives the time of a stride; 1.1 seconds is set by the builder for an easy pace.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    },
+    "12": {
+     "stride": "Walking\nPlay\nAs in life\nHalf speed\nA quarter\nStride 12 %\n\nRight leg: midstance: the body passes over the standing foot\n\nLeft leg: initial swing: the foot leaves the floor and the knee bends most\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's.\n\nRight leg: midstance\n\nthe body passes over the standing foot\n\n▲ Quadriceps, at the start of midstanceWorks and shortens: it pulls\n\nStrongest as the other foot leaves the floor: they begin to straighten the knee and then let go, and the knee stays straight without them.\n\nThe chapter says \"at the start of midstance\" and then relaxing; the end at 20 per cent is set by the builder. Shortening is from Thompson's page.\n\nPerry: Stance, Midstance; Thompson: Midstance (concentric), Terminal Stance (inactive)\n▲ Muscles at the side of the hipWorks without changing its length: it holds\n\nWhile the other leg is in the air the pelvis would drop on that side; these muscles hold it nearly level over the standing leg.\n\nThe chapter says \"hip abductors\"; the three names are from Thompson's page, and so is \"holding\" (nearly isometric). The chapter's Summary begins them in loading response, its section Midstance is the first to name them, and its section Terminal Stance has them stop; Thompson's page has them work on through terminal stance.\n\nPerry: Summary, and Stance, Midstance and Terminal Stance; Thompson: Loading Response, Midstance\n▲ Soleus and gastrocnemiusWorks while it is drawn out: it brakes\n\nThe body falls forwards over the standing foot and the calf holds the shin back: the ankle is drawn up while the calf pulls the other way. It works hardest as the heel rises and stops when the other foot lands.\n\nThe two texts differ about push-off. The chapter has the calf stop when single support ends and the ankle point down passively in preswing; Thompson's page has the calf push the body off in preswing, shortening. The file follows the chapter, which gives the angles. Thompson's page has the calf hold without lengthening from the heel's rise on.\n\nPerry: Stance, Midstance and Terminal Stance; Thompson: Midstance, Terminal Stance, Preswing\nLeft leg: initial swing\n\nthe foot leaves the floor and the knee bends most\n\n▲ Muscles in front of the shin, in swingWorks\n\nThey lift the foot quickly when it leaves the floor so that the toes clear it, hold it up through the swing, and hold the ankle ready for the heel's landing, with less force towards the end.\n\nLifting the foot in initial swing is shortening work on Thompson's page (concentric); for the rest of swing neither text says.\n\nPerry: Swing, Initial Swing, Midswing and Terminal Swing; Thompson: Initial Swing, Midswing, Terminal Swing\n▲ Iliacus, swinging the legWorks and shortens: it pulls\n\nIt begins to bend the hip before the foot leaves the floor and is the main force that swings the thigh forwards, up to the hip's greatest bend in midswing.\n\nThompson's page has only the muscles in front of the shin at work in midswing; the file follows the chapter. \"Shortening\" is from Thompson's page (iliopsoas, turning concentric in preswing).\n\nPerry: Stance, Preswing; Swing, Initial Swing and Midswing; Thompson: Preswing\n▲ Sartorius, gracilis and adductor longusWorks\n\nThey add speed to the hip's bending as the foot leaves the floor; the sartorius and the gracilis also help the knee to bend.\n\nPerry: Swing, Initial Swing\n▲ Short head of biceps femorisWorks\n\nIt helps the knee to bend far enough for the toes to clear the floor.\n\nPerry: Swing, Initial Swing\nNot shown\nThe pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.\nThe body walks on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nThe feet meet the floor only nearly. The landing foot is still about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on; the leaving foot leaves at about 57 per cent, where the texts have 62; and late in its swing the swinging foot comes down to the floor's height for a moment, where a walking body clears it. The hip's angles are counted from the upright body, 10 degrees less than the chapter gives them: drawn as the chapter gives them, the landing foot hung 10 centimetres above the floor. The chapter does not say from where it counts, and no text that says so has been read.\nThe arms do not swing. No text with their angles has been read; the chapter calls their swing passive.\nThe trunk and the head do not move. The chapter says the trunk stays upright with little change.\nThe leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked \"set by the builder\" are this app's. One stride takes 1.1 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nPerry: Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nThompson: Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nTime of a stride: Set by the builder: neither text gives the time of a stride; 1.1 seconds is set by the builder for an easy pace.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    },
+    "62": {
+     "stride": "Walking\nPlay\nAs in life\nHalf speed\nA quarter\nStride 62 %\n\nRight leg: initial swing: the foot leaves the floor and the knee bends most\n\nLeft leg: midstance: the body passes over the standing foot\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's.\n\nRight leg: initial swing\n\nthe foot leaves the floor and the knee bends most\n\n▲ Muscles in front of the shin, in swingWorks\n\nThey lift the foot quickly when it leaves the floor so that the toes clear it, hold it up through the swing, and hold the ankle ready for the heel's landing, with less force towards the end.\n\nLifting the foot in initial swing is shortening work on Thompson's page (concentric); for the rest of swing neither text says.\n\nPerry: Swing, Initial Swing, Midswing and Terminal Swing; Thompson: Initial Swing, Midswing, Terminal Swing\n▲ Iliacus, swinging the legWorks and shortens: it pulls\n\nIt begins to bend the hip before the foot leaves the floor and is the main force that swings the thigh forwards, up to the hip's greatest bend in midswing.\n\nThompson's page has only the muscles in front of the shin at work in midswing; the file follows the chapter. \"Shortening\" is from Thompson's page (iliopsoas, turning concentric in preswing).\n\nPerry: Stance, Preswing; Swing, Initial Swing and Midswing; Thompson: Preswing\n▲ Sartorius, gracilis and adductor longusWorks\n\nThey add speed to the hip's bending as the foot leaves the floor; the sartorius and the gracilis also help the knee to bend.\n\nPerry: Swing, Initial Swing\n▲ Short head of biceps femorisWorks\n\nIt helps the knee to bend far enough for the toes to clear the floor.\n\nPerry: Swing, Initial Swing\nLeft leg: midstance\n\nthe body passes over the standing foot\n\n▲ Quadriceps, at the start of midstanceWorks and shortens: it pulls\n\nStrongest as the other foot leaves the floor: they begin to straighten the knee and then let go, and the knee stays straight without them.\n\nThe chapter says \"at the start of midstance\" and then relaxing; the end at 20 per cent is set by the builder. Shortening is from Thompson's page.\n\nPerry: Stance, Midstance; Thompson: Midstance (concentric), Terminal Stance (inactive)\n▲ Muscles at the side of the hipWorks without changing its length: it holds\n\nWhile the other leg is in the air the pelvis would drop on that side; these muscles hold it nearly level over the standing leg.\n\nThe chapter says \"hip abductors\"; the three names are from Thompson's page, and so is \"holding\" (nearly isometric). The chapter's Summary begins them in loading response, its section Midstance is the first to name them, and its section Terminal Stance has them stop; Thompson's page has them work on through terminal stance.\n\nPerry: Summary, and Stance, Midstance and Terminal Stance; Thompson: Loading Response, Midstance\n▲ Soleus and gastrocnemiusWorks while it is drawn out: it brakes\n\nThe body falls forwards over the standing foot and the calf holds the shin back: the ankle is drawn up while the calf pulls the other way. It works hardest as the heel rises and stops when the other foot lands.\n\nThe two texts differ about push-off. The chapter has the calf stop when single support ends and the ankle point down passively in preswing; Thompson's page has the calf push the body off in preswing, shortening. The file follows the chapter, which gives the angles. Thompson's page has the calf hold without lengthening from the heel's rise on.\n\nPerry: Stance, Midstance and Terminal Stance; Thompson: Midstance, Terminal Stance, Preswing\nNot shown\nThe pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.\nThe body walks on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nThe feet meet the floor only nearly. The landing foot is still about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on; the leaving foot leaves at about 57 per cent, where the texts have 62; and late in its swing the swinging foot comes down to the floor's height for a moment, where a walking body clears it. The hip's angles are counted from the upright body, 10 degrees less than the chapter gives them: drawn as the chapter gives them, the landing foot hung 10 centimetres above the floor. The chapter does not say from where it counts, and no text that says so has been read.\nThe arms do not swing. No text with their angles has been read; the chapter calls their swing passive.\nThe trunk and the head do not move. The chapter says the trunk stays upright with little change.\nThe leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked \"set by the builder\" are this app's. One stride takes 1.1 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nPerry: Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nThompson: Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nTime of a stride: Set by the builder: neither text gives the time of a stride; 1.1 seconds is set by the builder for an easy pace.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    },
+    "37.5": {
+     "stride": "Walking\nPlay\nAs in life\nHalf speed\nA quarter\nStride 38 %\n\nRight leg: terminal stance: the heel rises and the body falls forwards\n\nLeft leg: terminal swing: the knee straightens and the leg reaches forwards to land\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's.\n\nRight leg: terminal stance\n\nthe heel rises and the body falls forwards\n\n▲ Soleus and gastrocnemiusWorks while it is drawn out: it brakes\n\nThe body falls forwards over the standing foot and the calf holds the shin back: the ankle is drawn up while the calf pulls the other way. It works hardest as the heel rises and stops when the other foot lands.\n\nThe two texts differ about push-off. The chapter has the calf stop when single support ends and the ankle point down passively in preswing; Thompson's page has the calf push the body off in preswing, shortening. The file follows the chapter, which gives the angles. Thompson's page has the calf hold without lengthening from the heel's rise on.\n\nPerry: Stance, Midstance and Terminal Stance; Thompson: Midstance, Terminal Stance, Preswing\n▲ Tibialis posteriorWorks\n\nWith the soleus it keeps the foot turned a little inwards, which locks the middle of the foot into a firm lever to rise on.\n\nThe chapter names it in terminal stance only; its Summary gives the muscles around the ankle bones to all of single support without naming them.\n\nPerry: Stance, Terminal Stance\n▲ Fibularis longus and brevisWorks\n\nOn the outer side of the shin: they hold against the foot's inward turn so that it does not go too far.\n\nThe chapter calls them peroneus longus and brevis and names them in terminal stance only.\n\nPerry: Stance, Terminal Stance\n▲ Flexors of the toesWorks\n\nAs the heel rises the weight rolls onto the ball of the foot; the long and the short flexors of the toes press the toes down, hold up the arch and steady the toes' joints.\n\nThe chapter says \"long and short toe flexors\" and names none of them here; the five parts are the builder's reading.\n\nPerry: Stance, Terminal Stance\n▲ Iliacus, at the end of stanceWorks while it is drawn out: it brakes\n\nThe thigh trails behind the body and the front of the hip is stretched; the iliacus holds against that stretch.\n\nThe chapter says it \"commonly\" does so. Thompson's page speaks of the iliopsoas; the psoas major is not marked, because the chapter names the iliacus alone.\n\nPerry: Stance, Terminal Stance; Thompson: Terminal Stance (iliopsoas, eccentric)\nLeft leg: terminal swing\n\nthe knee straightens and the leg reaches forwards to land\n\n▲ Muscles in front of the shin, in swingWorks\n\nThey lift the foot quickly when it leaves the floor so that the toes clear it, hold it up through the swing, and hold the ankle ready for the heel's landing, with less force towards the end.\n\nLifting the foot in initial swing is shortening work on Thompson's page (concentric); for the rest of swing neither text says.\n\nPerry: Swing, Initial Swing, Midswing and Terminal Swing; Thompson: Initial Swing, Midswing, Terminal Swing\n▲ Quadriceps, before the landingWorks\n\nAll four heads straighten the knee so that the leg is ready to take the weight.\n\nPerry: Swing, Terminal Swing (all heads active)\n▲ Hamstrings, before the landingWorks while it is drawn out: it brakes\n\nAt their strongest here: they slow the swinging thigh and stop the knee before it is overstretched. The leg is still moving forwards while they pull back.\n\nPerry: Swing, Terminal Swing; Thompson: Terminal Swing (eccentric)\nNot shown\nThe pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.\nThe body walks on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nThe feet meet the floor only nearly. The landing foot is still about 3 centimetres above the floor at the landing and stands from 8 per cent of the stride on; the leaving foot leaves at about 57 per cent, where the texts have 62; and late in its swing the swinging foot comes down to the floor's height for a moment, where a walking body clears it. The hip's angles are counted from the upright body, 10 degrees less than the chapter gives them: drawn as the chapter gives them, the landing foot hung 10 centimetres above the floor. The chapter does not say from where it counts, and no text that says so has been read.\nThe arms do not swing. No text with their angles has been read; the chapter calls their swing passive.\nThe trunk and the head do not move. The chapter says the trunk stays upright with little change.\nThe leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor, and everything marked \"set by the builder\" are this app's. One stride takes 1.1 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nPerry: Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nThompson: Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage.\n\nTime of a stride: Set by the builder: neither text gives the time of a stride; 1.1 seconds is set by the builder for an easy pace.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    }
+   },
+   "speeds": {
+    "1": {
+     "stride": {
+      "id": "walking",
+      "at": 20,
+      "playing": false,
+      "speed": 1,
+      "phases": {
+       "right": "midstance",
+       "left": "initial-swing"
+      },
+      "working": [
+       "right muscles at the side of the hip",
+       "right soleus and gastrocnemius",
+       "left muscles in front of the shin, in swing",
+       "left iliacus, swinging the leg",
+       "left sartorius, gracilis and adductor longus",
+       "left short head of biceps femoris"
+      ],
+      "pose": [
+       {
+        "joint": "right-hip",
+        "axis": "flexion",
+        "degrees": 15.8
+       },
+       {
+        "joint": "left-hip",
+        "axis": "flexion",
+        "degrees": 2.4
+       },
+       {
+        "joint": "right-knee",
+        "axis": "flexion",
+        "degrees": 12
+       },
+       {
+        "joint": "left-knee",
+        "axis": "flexion",
+        "degrees": 55.4
+       },
+       {
+        "joint": "right-ankle",
+        "axis": "dorsiflexion",
+        "degrees": 2
+       },
+       {
+        "joint": "left-ankle",
+        "axis": "dorsiflexion",
+        "degrees": -14.8
+       },
+       {
+        "joint": "right-toes",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "left-toes",
+        "axis": "flexion",
+        "degrees": -6.6
+       },
+       {
+        "joint": "right-big-toe",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "left-big-toe",
+        "axis": "flexion",
+        "degrees": -6.6
+       }
+      ],
+      "marked": [
+       "right gluteus medius",
+       "right gluteus minimus",
+       "right tensor fasciae latae",
+       "lateral head of right gastrocnemius",
+       "medial head of right gastrocnemius",
+       "right soleus",
+       "left extensor digitorum longus",
+       "left extensor hallucis longus",
+       "left fibularis tertius",
+       "left tibialis anterior",
+       "left iliacus",
+       "left adductor longus",
+       "left gracilis",
+       "left sartorius",
+       "short head of left biceps femoris"
+      ],
+      "lift": -0.015608629339933396,
+      "clearance": {
+       "left": 0.0303,
+       "right": 0
+      },
+      "beyond": [],
+      "onGround": [
+       "right",
+       "left"
+      ],
+      "posesPerSecond": null
+     },
+     "select": "1"
+    },
+    "0.5": {
+     "stride": {
+      "id": "walking",
+      "at": 20,
+      "playing": false,
+      "speed": 0.5,
+      "phases": {
+       "right": "midstance",
+       "left": "initial-swing"
+      },
+      "working": [
+       "right muscles at the side of the hip",
+       "right soleus and gastrocnemius",
+       "left muscles in front of the shin, in swing",
+       "left iliacus, swinging the leg",
+       "left sartorius, gracilis and adductor longus",
+       "left short head of biceps femoris"
+      ],
+      "pose": [
+       {
+        "joint": "right-hip",
+        "axis": "flexion",
+        "degrees": 15.8
+       },
+       {
+        "joint": "left-hip",
+        "axis": "flexion",
+        "degrees": 2.4
+       },
+       {
+        "joint": "right-knee",
+        "axis": "flexion",
+        "degrees": 12
+       },
+       {
+        "joint": "left-knee",
+        "axis": "flexion",
+        "degrees": 55.4
+       },
+       {
+        "joint": "right-ankle",
+        "axis": "dorsiflexion",
+        "degrees": 2
+       },
+       {
+        "joint": "left-ankle",
+        "axis": "dorsiflexion",
+        "degrees": -14.8
+       },
+       {
+        "joint": "right-toes",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "left-toes",
+        "axis": "flexion",
+        "degrees": -6.6
+       },
+       {
+        "joint": "right-big-toe",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "left-big-toe",
+        "axis": "flexion",
+        "degrees": -6.6
+       }
+      ],
+      "marked": [
+       "right gluteus medius",
+       "right gluteus minimus",
+       "right tensor fasciae latae",
+       "lateral head of right gastrocnemius",
+       "medial head of right gastrocnemius",
+       "right soleus",
+       "left extensor digitorum longus",
+       "left extensor hallucis longus",
+       "left fibularis tertius",
+       "left tibialis anterior",
+       "left iliacus",
+       "left adductor longus",
+       "left gracilis",
+       "left sartorius",
+       "short head of left biceps femoris"
+      ],
+      "lift": -0.015608629339933396,
+      "clearance": {
+       "left": 0.0303,
+       "right": 0
+      },
+      "beyond": [],
+      "onGround": [
+       "right",
+       "left"
+      ],
+      "posesPerSecond": null
+     },
+     "select": "0.5"
+    },
+    "0.25": {
+     "stride": {
+      "id": "walking",
+      "at": 20,
+      "playing": false,
+      "speed": 0.25,
+      "phases": {
+       "right": "midstance",
+       "left": "initial-swing"
+      },
+      "working": [
+       "right muscles at the side of the hip",
+       "right soleus and gastrocnemius",
+       "left muscles in front of the shin, in swing",
+       "left iliacus, swinging the leg",
+       "left sartorius, gracilis and adductor longus",
+       "left short head of biceps femoris"
+      ],
+      "pose": [
+       {
+        "joint": "right-hip",
+        "axis": "flexion",
+        "degrees": 15.8
+       },
+       {
+        "joint": "left-hip",
+        "axis": "flexion",
+        "degrees": 2.4
+       },
+       {
+        "joint": "right-knee",
+        "axis": "flexion",
+        "degrees": 12
+       },
+       {
+        "joint": "left-knee",
+        "axis": "flexion",
+        "degrees": 55.4
+       },
+       {
+        "joint": "right-ankle",
+        "axis": "dorsiflexion",
+        "degrees": 2
+       },
+       {
+        "joint": "left-ankle",
+        "axis": "dorsiflexion",
+        "degrees": -14.8
+       },
+       {
+        "joint": "right-toes",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "left-toes",
+        "axis": "flexion",
+        "degrees": -6.6
+       },
+       {
+        "joint": "right-big-toe",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "left-big-toe",
+        "axis": "flexion",
+        "degrees": -6.6
+       }
+      ],
+      "marked": [
+       "right gluteus medius",
+       "right gluteus minimus",
+       "right tensor fasciae latae",
+       "lateral head of right gastrocnemius",
+       "medial head of right gastrocnemius",
+       "right soleus",
+       "left extensor digitorum longus",
+       "left extensor hallucis longus",
+       "left fibularis tertius",
+       "left tibialis anterior",
+       "left iliacus",
+       "left adductor longus",
+       "left gracilis",
+       "left sartorius",
+       "short head of left biceps femoris"
+      ],
+      "lift": -0.015608629339933396,
+      "clearance": {
+       "left": 0.0303,
+       "right": 0
+      },
+      "beyond": [],
+      "onGround": [
+       "right",
+       "left"
+      ],
+      "posesPerSecond": null
+     },
+     "select": "0.25"
+    }
+   },
+   "clock": {
+    "strides": 5.347454545443708,
+    "seconds": 5.881300000011921,
+    "secondsAStride": 1.0998316956285445,
+    "frames": 46
+   },
+   "viewKept": true,
+   "leave": {
+    "state": {
+     "layers": [
+      {
+       "id": "skeleton",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "muscles",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "nervous",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "vessels",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "organs",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "skin",
+       "status": "idle",
+       "visible": false,
+       "opacity": 1,
+       "progress": 0,
+       "error": null
+      }
+     ],
+     "selection": null,
+     "mode": "orbit",
+     "ghost": false,
+     "hiddenParts": 0,
+     "isolating": false,
+     "view": {
+      "position": [
+       -0.0005,
+       0.9123,
+       2.7141
+      ],
+      "target": [
+       -0.0005,
+       0.86,
+       0.10099999999999998
+      ]
+     },
+     "flying": false,
+     "visibleMeshes": 2783,
+     "move": {
+      "on": true,
+      "status": "ready",
+      "joints": {},
+      "movement": null,
+      "marked": []
+     },
+     "stride": null
+    },
+    "look": {
+     "digest": "10999264",
+     "counts": {
+      "base": 3016,
+      "not loaded": 6
+     }
+    },
+    "points": {
+     "digest": "291bdbe9",
+     "parts": 618
+    },
+    "panel": {
+     "stride": "Movements\nWalking\nRunning",
+     "active": "At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    }
+   }
+  },
+  "running": {
+   "steps": [
+    "0 state c6e0e6b3 look 38b39334 points 2c5bef40 of 618 parts",
+    "0.5 state 0258e10a look 38b39334 points ca8760e7 of 618 parts",
+    "1 state 6c12b1fd look 38b39334 points b48a4d63 of 618 parts",
+    "1.5 state b374bb10 look 38b39334 points a6eaf947 of 618 parts",
+    "2 state 18201400 look 38b39334 points 2dfce99a of 618 parts",
+    "2.5 state 13153ba5 look 38b39334 points 0d0a2fec of 618 parts",
+    "3 state e2e7b7a4 look 38b39334 points 824d39f4 of 618 parts",
+    "3.5 state 62ca246e look 38b39334 points db3a272d of 618 parts",
+    "4 state ce07f2e8 look 38b39334 points f54ef2ac of 618 parts",
+    "4.5 state 51f0654d look 38b39334 points 203ca18c of 618 parts",
+    "5 state 4c0f37d8 look 38b39334 points ba6a5871 of 618 parts",
+    "5.5 state d78560da look 38b39334 points c27eedd1 of 618 parts",
+    "6 state 033dc63a look 065e6192 points 0146f13c of 618 parts",
+    "6.5 state 42c16157 look 065e6192 points e3d27023 of 618 parts",
+    "7 state 1bcaa6e9 look d23aaa90 points 78ac9db9 of 618 parts",
+    "7.5 state 3018266f look d23aaa90 points 9dd3c281 of 618 parts",
+    "8 state f3e9228f look d23aaa90 points 9409415d of 618 parts",
+    "8.5 state 53563340 look d23aaa90 points a9e904d1 of 618 parts",
+    "9 state ec9a7005 look d23aaa90 points 5ad63e70 of 618 parts",
+    "9.5 state 760205b4 look d23aaa90 points f9ec7999 of 618 parts",
+    "10 state e9306875 look d23aaa90 points 3130764f of 618 parts",
+    "10.5 state a915b094 look d23aaa90 points 52aad0a5 of 618 parts",
+    "11 state ae8e82b4 look d23aaa90 points d9931187 of 618 parts",
+    "11.5 state 38e1abc7 look d23aaa90 points d7a275fc of 618 parts",
+    "12 state 1eaab835 look d23aaa90 points db750298 of 618 parts",
+    "12.5 state 18239ab4 look d23aaa90 points 92583450 of 618 parts",
+    "13 state af3a32c0 look d23aaa90 points 09710eee of 618 parts",
+    "13.5 state 0dd44bfa look d23aaa90 points 851367f4 of 618 parts",
+    "14 state 2a214025 look d23aaa90 points 9cac203c of 618 parts",
+    "14.5 state 3e72dff0 look d23aaa90 points 4122fdda of 618 parts",
+    "15 state 905700d7 look d23aaa90 points 1f8a0de3 of 618 parts",
+    "15.5 state 438a6415 look d23aaa90 points 03e266e7 of 618 parts",
+    "16 state 34ba1932 look d23aaa90 points f18de8c7 of 618 parts",
+    "16.5 state fbdf9f14 look d23aaa90 points 7d307a7a of 618 parts",
+    "17 state c2d797dc look d23aaa90 points d81f2cae of 618 parts",
+    "17.5 state 1f960275 look d23aaa90 points 2259a221 of 618 parts",
+    "18 state 0debc40d look 4c393c0a points 30ec0898 of 618 parts",
+    "18.5 state 80378f8a look 4c393c0a points 449d118f of 618 parts",
+    "19 state d6b87a34 look 4c393c0a points e2d5265c of 618 parts",
+    "19.5 state 588c3dbd look 4c393c0a points 924edee0 of 618 parts",
+    "20 state b19e24f2 look 4c393c0a points 71e0d647 of 618 parts",
+    "20.5 state a0683b69 look 4c393c0a points 8d0f8be6 of 618 parts",
+    "21 state 67e32497 look 4c393c0a points a846682f of 618 parts",
+    "21.5 state 46aee47c look 4c393c0a points 042dad0c of 618 parts",
+    "22 state 912a6a65 look 4c393c0a points e4e4ea0d of 618 parts",
+    "22.5 state 4bea1949 look 4c393c0a points d2abb4fb of 618 parts",
+    "23 state a2f58cf4 look 4c393c0a points 445ce483 of 618 parts",
+    "23.5 state 15c08197 look 4c393c0a points 3ca3a757 of 618 parts",
+    "24 state 808ac1c0 look 4c393c0a points 99972921 of 618 parts",
+    "24.5 state 6db33cf8 look 4c393c0a points fffca67a of 618 parts",
+    "25 state 1db213a9 look 4c393c0a points 2443f560 of 618 parts",
+    "25.5 state 9f8fdb00 look 4c393c0a points b5d6ef94 of 618 parts",
+    "26 state a09f9ee2 look 4c393c0a points 2c9fbb01 of 618 parts",
+    "26.5 state 0e573b76 look 4c393c0a points 8ea780aa of 618 parts",
+    "27 state ace6da6a look 4c393c0a points f804bc93 of 618 parts",
+    "27.5 state 04edc8b6 look 4c393c0a points c352b7c9 of 618 parts",
+    "28 state 08e1bd64 look 4c393c0a points a17c125c of 618 parts",
+    "28.5 state ab0d72ae look 4c393c0a points 4c683be3 of 618 parts",
+    "29 state 0fcad40b look 1b4fcb88 points 72f9e2f8 of 618 parts",
+    "29.5 state 34dd8b0f look 1b4fcb88 points d026e72c of 618 parts",
+    "30 state 7dd4b838 look 1b4fcb88 points 841c0558 of 618 parts",
+    "30.5 state 356fd840 look 1b4fcb88 points 0bd053ad of 618 parts",
+    "31 state a642c8b9 look 1b4fcb88 points 62732399 of 618 parts",
+    "31.5 state 04306377 look 1b4fcb88 points af239327 of 618 parts",
+    "32 state 31573b1f look 1b4fcb88 points 64f9e4fb of 618 parts",
+    "32.5 state 6b266885 look 1b4fcb88 points 0fe685fd of 618 parts",
+    "33 state 459939b6 look 1b4fcb88 points 057d6511 of 618 parts",
+    "33.5 state c1f16d48 look 1b4fcb88 points 25546e2b of 618 parts",
+    "34 state 07d6afb7 look 1b4fcb88 points 84b493cd of 618 parts",
+    "34.5 state 2e96ca5e look 1b4fcb88 points ff21b8bc of 618 parts",
+    "35 state 9ba7bfa2 look 1b4fcb88 points f29cc724 of 618 parts",
+    "35.5 state 0579ab53 look 1b4fcb88 points 33586c04 of 618 parts",
+    "36 state ce7875f5 look 046d0744 points 6311437c of 618 parts",
+    "36.5 state 18c883ad look 046d0744 points 456e2d52 of 618 parts",
+    "37 state 3b307c18 look bf0111ea points 38c6cbe9 of 618 parts",
+    "37.5 state 84ad07cc look bf0111ea points 20b3ceca of 618 parts",
+    "38 state 150fa005 look bf0111ea points f90ef10d of 618 parts",
+    "38.5 state fdbf6449 look bf0111ea points 4312b847 of 618 parts",
+    "39 state e72b8e01 look bf0111ea points be8d398b of 618 parts",
+    "39.5 state 9efaa8a8 look bf0111ea points 25ed1e2e of 618 parts",
+    "40 state da560c93 look bf0111ea points f593c96c of 618 parts",
+    "40.5 state c42ef4ad look bf0111ea points 8904659d of 618 parts",
+    "41 state b50c8243 look bf0111ea points fc21e882 of 618 parts",
+    "41.5 state 8013e696 look bf0111ea points 284aa7c7 of 618 parts",
+    "42 state f1151574 look bf0111ea points c21dd994 of 618 parts",
+    "42.5 state 9fc9f5e9 look bf0111ea points bcfa8088 of 618 parts",
+    "43 state 4d37edf4 look bf0111ea points 4d240886 of 618 parts",
+    "43.5 state 57a8d248 look bf0111ea points da55b7dd of 618 parts",
+    "44 state 75578e55 look bf0111ea points 8b9e906d of 618 parts",
+    "44.5 state 0383e3ca look bf0111ea points 2f165d64 of 618 parts",
+    "45 state 2870ab06 look bf0111ea points 0d4c71d2 of 618 parts",
+    "45.5 state 02724c32 look bf0111ea points 64d97a0c of 618 parts",
+    "46 state 91eeeda5 look bf0111ea points 5ca89d66 of 618 parts",
+    "46.5 state 8d130322 look bf0111ea points 51520b65 of 618 parts",
+    "47 state f865a259 look bf0111ea points 3dfc29bc of 618 parts",
+    "47.5 state 3a9a41b3 look bf0111ea points 170dccad of 618 parts",
+    "48 state 5bac5ae6 look bf0111ea points 012da745 of 618 parts",
+    "48.5 state 57c8da44 look bf0111ea points a1cbf18c of 618 parts",
+    "49 state 053175fb look bf0111ea points 12f1192a of 618 parts",
+    "49.5 state abb31a80 look bf0111ea points ef1c9470 of 618 parts",
+    "50 state c80f6c9e look 8d9b5af8 points 4ac952c9 of 618 parts",
+    "50.5 state 60b2a2f2 look 8d9b5af8 points 4293406d of 618 parts",
+    "51 state 63213a26 look 8d9b5af8 points 883d2c74 of 618 parts",
+    "51.5 state b11230d6 look 8d9b5af8 points 51ba1473 of 618 parts",
+    "52 state 156a6059 look 8d9b5af8 points da499859 of 618 parts",
+    "52.5 state 4f712fa8 look 8d9b5af8 points b731c4ae of 618 parts",
+    "53 state 0d7aa597 look 8d9b5af8 points c2fca20e of 618 parts",
+    "53.5 state a2edc867 look 8d9b5af8 points e8f309ee of 618 parts",
+    "54 state e7d14ba7 look 8d9b5af8 points cf7b090d of 618 parts",
+    "54.5 state cbfac54a look 8d9b5af8 points b0824047 of 618 parts",
+    "55 state ed722908 look 8d9b5af8 points c3f746e2 of 618 parts",
+    "55.5 state 4c718848 look 8d9b5af8 points b6ab6234 of 618 parts",
+    "56 state 1c23ac90 look 031eb9ce points 2e16eff5 of 618 parts",
+    "56.5 state 0af09f82 look 031eb9ce points 9ae7b325 of 618 parts",
+    "57 state bf4fde49 look 9d146ee4 points 99aeacee of 618 parts",
+    "57.5 state 4542cd51 look 9d146ee4 points b3215838 of 618 parts",
+    "58 state 795a22b5 look 9d146ee4 points a2ddd28f of 618 parts",
+    "58.5 state e8487368 look 9d146ee4 points 964d5496 of 618 parts",
+    "59 state e54f4405 look 9d146ee4 points 70c4ca5a of 618 parts",
+    "59.5 state 701f32b8 look 9d146ee4 points e38e4193 of 618 parts",
+    "60 state 5df3fa3c look 9d146ee4 points dcc5bf0c of 618 parts",
+    "60.5 state e5d862c3 look 9d146ee4 points 94b242b1 of 618 parts",
+    "61 state ba8d36d3 look 9d146ee4 points 39bc1312 of 618 parts",
+    "61.5 state 0fd8c7b9 look 9d146ee4 points 24a9dc30 of 618 parts",
+    "62 state 05208995 look 9d146ee4 points 6ed9b55d of 618 parts",
+    "62.5 state 831b7ff0 look 9d146ee4 points ba85364a of 618 parts",
+    "63 state 8d216682 look 9d146ee4 points 9839484a of 618 parts",
+    "63.5 state dc51b3db look 9d146ee4 points cc4bb343 of 618 parts",
+    "64 state 0388a8e5 look 9d146ee4 points 92161e96 of 618 parts",
+    "64.5 state 84bc353b look 9d146ee4 points a224e02d of 618 parts",
+    "65 state 9d5863ca look 9d146ee4 points 4871a643 of 618 parts",
+    "65.5 state 3aa24b88 look 9d146ee4 points 3b81cabf of 618 parts",
+    "66 state 6c48c0c9 look 9d146ee4 points 366746f7 of 618 parts",
+    "66.5 state d525144b look 9d146ee4 points a5638715 of 618 parts",
+    "67 state fa06eb33 look 9d146ee4 points 6a28d147 of 618 parts",
+    "67.5 state 1d3f1220 look 9d146ee4 points 512d9159 of 618 parts",
+    "68 state 4170f2da look cd94aefe points 504fb900 of 618 parts",
+    "68.5 state 86956d7a look cd94aefe points c947123b of 618 parts",
+    "69 state 4cbb5dca look cd94aefe points f087c16f of 618 parts",
+    "69.5 state 8b4cdfe0 look cd94aefe points 2a981ada of 618 parts",
+    "70 state b4b36e4d look cd94aefe points 215f3dd5 of 618 parts",
+    "70.5 state c31821c5 look cd94aefe points 6b3a5d79 of 618 parts",
+    "71 state ab4eb12e look cd94aefe points bf6345a8 of 618 parts",
+    "71.5 state 12dd2e1f look cd94aefe points 90ce6ffe of 618 parts",
+    "72 state 9c08518d look cd94aefe points c90dba81 of 618 parts",
+    "72.5 state 6aaba7d0 look cd94aefe points cb11b7cc of 618 parts",
+    "73 state b5bc00f9 look cd94aefe points b8aa1a4f of 618 parts",
+    "73.5 state 20260003 look cd94aefe points 78161909 of 618 parts",
+    "74 state a8cc8a52 look cd94aefe points fe9438c9 of 618 parts",
+    "74.5 state 1902d6e6 look cd94aefe points 50d0c692 of 618 parts",
+    "75 state 785616ae look cd94aefe points 75784450 of 618 parts",
+    "75.5 state f4cf6026 look cd94aefe points 4c18665c of 618 parts",
+    "76 state 3323482f look cd94aefe points b5c4f767 of 618 parts",
+    "76.5 state 59f073f3 look cd94aefe points c9a9deb0 of 618 parts",
+    "77 state 1f954487 look cd94aefe points a32f8b4d of 618 parts",
+    "77.5 state b3060e32 look cd94aefe points ae08b14e of 618 parts",
+    "78 state 8a75e770 look cd94aefe points 9bae37a6 of 618 parts",
+    "78.5 state 0cd8f24d look cd94aefe points ca579676 of 618 parts",
+    "79 state f91ac3cd look 42b029dc points c6505f45 of 618 parts",
+    "79.5 state dd61216f look 42b029dc points 7411ee7e of 618 parts",
+    "80 state 9398600c look 42b029dc points 7d3c8ee4 of 618 parts",
+    "80.5 state eb5dbaaa look 42b029dc points 8af04b60 of 618 parts",
+    "81 state 590e6402 look 42b029dc points bac9bb86 of 618 parts",
+    "81.5 state 2b2b6cb0 look 42b029dc points 44b6bc00 of 618 parts",
+    "82 state cb75cd8f look 42b029dc points d9b39e53 of 618 parts",
+    "82.5 state 936789ca look 42b029dc points 56e4a644 of 618 parts",
+    "83 state 5f28757c look 42b029dc points 741974c6 of 618 parts",
+    "83.5 state 782e3f29 look 42b029dc points 726ba73e of 618 parts",
+    "84 state d6a27005 look 42b029dc points be2b3772 of 618 parts",
+    "84.5 state f3749c77 look 42b029dc points cf44a901 of 618 parts",
+    "85 state 8eddf50c look 42b029dc points 58272551 of 618 parts",
+    "85.5 state 77ea714d look 42b029dc points d99e8ccd of 618 parts",
+    "86 state 725e1518 look 8aa98f70 points 3bf58f76 of 618 parts",
+    "86.5 state 85b528ec look 8aa98f70 points 680896ed of 618 parts",
+    "87 state 239cbeea look 58d0d0d6 points 531d7642 of 618 parts",
+    "87.5 state 9fc53843 look 58d0d0d6 points 214dd691 of 618 parts",
+    "88 state 1d55309f look 58d0d0d6 points bf13397d of 618 parts",
+    "88.5 state d38f75e3 look 58d0d0d6 points 3df9108b of 618 parts",
+    "89 state 081dd8c7 look 58d0d0d6 points 7c1bf131 of 618 parts",
+    "89.5 state d064a867 look 58d0d0d6 points 8857299a of 618 parts",
+    "90 state 237cde71 look 58d0d0d6 points 09b04c91 of 618 parts",
+    "90.5 state ce5c2f1b look 58d0d0d6 points 3ebc75f0 of 618 parts",
+    "91 state 03b100bd look 58d0d0d6 points a8a21c67 of 618 parts",
+    "91.5 state bda9304e look 58d0d0d6 points c163e459 of 618 parts",
+    "92 state 4265efb6 look 58d0d0d6 points 3ad85b8f of 618 parts",
+    "92.5 state e5044404 look 58d0d0d6 points 3cb40564 of 618 parts",
+    "93 state 6555af26 look 58d0d0d6 points da748c19 of 618 parts",
+    "93.5 state 6dbc2703 look 58d0d0d6 points d06edb82 of 618 parts",
+    "94 state f9617f0d look 58d0d0d6 points 5c99c16f of 618 parts",
+    "94.5 state b2ff3e64 look 58d0d0d6 points 38ec1904 of 618 parts",
+    "95 state 23044b04 look 58d0d0d6 points 97f91ded of 618 parts",
+    "95.5 state dc885914 look 58d0d0d6 points 253e6829 of 618 parts",
+    "96 state ec6e8a7a look 58d0d0d6 points c8a06bd9 of 618 parts",
+    "96.5 state 01faf9b8 look 58d0d0d6 points e4398800 of 618 parts",
+    "97 state 96360932 look 58d0d0d6 points b5558dc2 of 618 parts",
+    "97.5 state 015ee27c look 58d0d0d6 points 0ff78ccb of 618 parts",
+    "98 state d5398ef9 look 58d0d0d6 points 48225781 of 618 parts",
+    "98.5 state b3b8d1b3 look 58d0d0d6 points 75ad470b of 618 parts",
+    "99 state 5e0176a3 look 58d0d0d6 points d341e97a of 618 parts",
+    "99.5 state 8eb0aea8 look 58d0d0d6 points dbb9d52c of 618 parts"
+   ],
+   "looks": [
+    "{\"dim\":2472,\"base\":295,\"dim hidden\":233,\"mark:works\":16,\"not loaded\":6}",
+    "{\"dim\":2473,\"base\":295,\"dim hidden\":233,\"mark:works\":15,\"not loaded\":6}",
+    "{\"dim\":2479,\"base\":295,\"dim hidden\":233,\"mark:works\":9,\"not loaded\":6}",
+    "{\"dim\":2480,\"base\":295,\"dim hidden\":233,\"mark:works\":8,\"not loaded\":6}"
+   ],
+   "panels": {
+    "0": {
+     "stride": "Running\nPlay\nAs in life\nHalf speed\nA quarter\nStride 0 %\n\nRight leg: stance, first half: the foot has landed and the leg gives way under the body's weight\n\nLeft leg: swing, first half: the foot is off the ground, the knee bends and the thigh comes forward\n\nRight foot on the ground\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.\n\nRight leg: stance, first half\n\nthe foot has landed and the leg gives way under the body's weight\n\n▲ Quadriceps, from before the landing to the middle of stanceWorks\n\nThe four heads at the front of the thigh make the leg ready for the landing and take up its shock: after the landing the knee bends and they lengthen.\n\nThe paper has them begin at 87 per cent of the stride, which is taken as it stands; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are from this app's table of the knee, \"Straighten the knee\".\n\nNovacheck: section 3.1 (from late swing to midstance, beginning at 87 per cent); section 5.3 (they lengthen as the knee bends after the landing)\n▲ Hamstrings, from the second half of swing to the middle of stanceWorks\n\nThe muscles at the back of the thigh stretch the hip, and just before the landing they brake the shank as the knee straightens.\n\nThe paper calls the measured times of the hamstrings, the hip's extensors and the calf \"similar\" to those of the quadriceps, and it says that the hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The row takes these two halves, which is the builder's choice between the two; the paper gives no per cent. In this file's curve the thigh still comes forward until 83 per cent; the paper has the hip's extensors shorten after the hip's greatest bend. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.\n\nNovacheck: section 3.2 (times similar to those of the quadriceps; they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing); section 5.3 (the extensors shorten after the hip's greatest bend)\n▲ Gluteus maximus, with the hamstringsWorks\n\nThe great muscle of the buttock stretches the hip; the paper thinks it likely that the hip's extensors work only while they shorten.\n\nWhere the paper speaks of the measured activity it says \"the hip extensors\"; it names gluteus maximus, beside the hamstrings, only where it concludes from the joints' moments. The row's times are taken as the hamstrings' are, and their note says how. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.\n\nNovacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named for the hip's stretching)\n▲ Gastrocnemius and soleus, around the landingWorks\n\nThe calf works from before the landing to the middle of the time on the ground; the paper says that it works both while it lengthens and while it shortens.\n\nThe paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, and their end at the middle of this file's time on the ground; both are the builder's reading. Marked are the soleus and the two heads of the gastrocnemius, from this app's table of the ankle, \"Point the foot down\"; the plantaris and the table's other muscles are not marked, because the paper names gastrocnemius and soleus alone.\n\nNovacheck: section 3 (the calf's measured activity ends in midstance); section 3.2 (times similar to those of the quadriceps; lengthening and shortening)\n▲ Tibialis anterior, as the forefoot comes downWorks while it is drawn out: it brakes\n\nIt controls how the forefoot is lowered to the ground after the heel has landed, and it is drawn longer while it works.\n\nThe paper says \"the first part of stance\" and gives no per cent: the row ends at 6 per cent, set by the builder; in this file's drawing the forefoot reaches the floor at 5.5. The paper's reckoned moment at the ankle turns to the calf's side at 5 to 10 per cent. Where it reckons the moments it speaks of the muscles at the front of the shin, more than one, and names none: marked is the one that its section on the measured activity names.\n\nNovacheck: section 3.3 (it controls the lowering of the forefoot in the first part of stance, lengthening); section 5.3 (the muscles at the front of the shin lengthen as the forefoot is lowered; the ankle's moment)\n▲ Gluteus medius, while the foot is on the groundWorks\n\nIt holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says the hip's abductors, chiefly gluteus medius. Gluteus minimus, which this app's table of the hip, \"Move the leg out sideways\", names beside it, and that table's helpers are not marked: gluteus medius is the only one that the paper names.\n\nNovacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)\nLeft leg: swing, first half\n\nthe foot is off the ground, the knee bends and the thigh comes forward\n\n▲ Tibialis anterior, in the swingWorks\n\nThe muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first.\n\nThe paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.\n\nNovacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)\n▲ Psoas major and iliacus, from the push into the swingWorks\n\nThe hip's flexors first brake the thigh as it swings back, which stretches the tendon of the psoas; as the foot leaves the tendon gives that back, and the psoas pulls the thigh forward into the swing.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas alone: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it, and so the iliacus with it, on the table's word and not on the paper's. The table's other flexors, tensor fasciae latae among them, are not marked as flexors, because the paper names none of them so; one of them, rectus femoris, has its own two rows from the measured activity, and the second of those overlaps this row from 57 to 68 per cent.\n\nNovacheck: section 5.3 (the hip's flexors lead from the second half of stance through the first half of swing; the tendon of the psoas); section 5.5 (the psoas pulls the thigh forward)\nFurther than the sliders go\nHip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 33.5 to 47.5 per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the 39 runners the hip is stretched by 6.5 degrees at most, counted against the runner's own pelvis. This app draws the thigh 14 degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.\nAnkle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.\nNot shown\nThe thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force, with the toes bent as this app bends them. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres, with the two curves laid over each other at their means; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured angles keep the foot at one tilt against the pelvis, as a foot that stands flat would be. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees; and the force gives the height of the body's centre, not of the pelvis.\nTwice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first 5 of those 14 per cent the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.\nThe pelvis stands still: it does not lean, drop to the side or turn. So the hip's sideways and turning angles, which the data set has, are not drawn: they are counted against the pelvis. The leg moves forwards and back only.\nThe toes are bent by this app and not by a measure: the data set has no angle for them. They are bent up by as much as the foot is tilted on its ball while it is on the ground, so that they lie on the floor, up to 48 degrees as the foot leaves. How the foot lands, on the heel or further forward, is not shown truly: of the 39 runners 21 land on both heels, and the drawn foot is their mean with the others.\nThe arms hang still. No text that was read gives their angles with their moments in the stride.\nThe trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.\nThe body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nOne speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.\nThe quadriceps and the calf are not marked in the second half of the time on the ground, where their measured activity has ended. That is no rest: Novacheck's paper says that a muscle's force is still there after its measured activity ends, and it reckons from the joints' moments that these two push the body forward in that half.\nThe muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, with one per cent for the measured activity, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor and carries the body through the air while no foot is on the ground, and everything marked \"set by the builder\" are this app's. One stride takes 0.7 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nFukuchi: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app.\n\nNovacheck: Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section.\n\nTime of a stride: Fukuchi: the paper's Table 4 has 85.68 strides a minute at 3.5 m/s, of 28 runners, which is 0.70 seconds a stride; the files hold no time.\n\nWhen a foot is on the ground: Fukuchi: the upward force on the ground, which the files give while it is above 20 newtons; in the mean of 39 runners the first per cent of the stride without a force is 36.5, between runners from 30.5 to 41.5, and the file takes 36.\n\nWhile no foot is on the ground: the body follows the arc of a free fall, from the height at which the one foot left to the height at which the other lands. That is this app's reckoning, not a measure.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    },
+    "12": {
+     "stride": "Running\nPlay\nAs in life\nHalf speed\nA quarter\nStride 12 %\n\nRight leg: stance, first half: the foot has landed and the leg gives way under the body's weight\n\nLeft leg: swing, first half: the foot is off the ground, the knee bends and the thigh comes forward\n\nRight foot on the ground\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.\n\nRight leg: stance, first half\n\nthe foot has landed and the leg gives way under the body's weight\n\n▲ Quadriceps, from before the landing to the middle of stanceWorks\n\nThe four heads at the front of the thigh make the leg ready for the landing and take up its shock: after the landing the knee bends and they lengthen.\n\nThe paper has them begin at 87 per cent of the stride, which is taken as it stands; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are from this app's table of the knee, \"Straighten the knee\".\n\nNovacheck: section 3.1 (from late swing to midstance, beginning at 87 per cent); section 5.3 (they lengthen as the knee bends after the landing)\n▲ Hamstrings, from the second half of swing to the middle of stanceWorks\n\nThe muscles at the back of the thigh stretch the hip, and just before the landing they brake the shank as the knee straightens.\n\nThe paper calls the measured times of the hamstrings, the hip's extensors and the calf \"similar\" to those of the quadriceps, and it says that the hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The row takes these two halves, which is the builder's choice between the two; the paper gives no per cent. In this file's curve the thigh still comes forward until 83 per cent; the paper has the hip's extensors shorten after the hip's greatest bend. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.\n\nNovacheck: section 3.2 (times similar to those of the quadriceps; they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing); section 5.3 (the extensors shorten after the hip's greatest bend)\n▲ Gluteus maximus, with the hamstringsWorks\n\nThe great muscle of the buttock stretches the hip; the paper thinks it likely that the hip's extensors work only while they shorten.\n\nWhere the paper speaks of the measured activity it says \"the hip extensors\"; it names gluteus maximus, beside the hamstrings, only where it concludes from the joints' moments. The row's times are taken as the hamstrings' are, and their note says how. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.\n\nNovacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named for the hip's stretching)\n▲ Gastrocnemius and soleus, around the landingWorks\n\nThe calf works from before the landing to the middle of the time on the ground; the paper says that it works both while it lengthens and while it shortens.\n\nThe paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, and their end at the middle of this file's time on the ground; both are the builder's reading. Marked are the soleus and the two heads of the gastrocnemius, from this app's table of the ankle, \"Point the foot down\"; the plantaris and the table's other muscles are not marked, because the paper names gastrocnemius and soleus alone.\n\nNovacheck: section 3 (the calf's measured activity ends in midstance); section 3.2 (times similar to those of the quadriceps; lengthening and shortening)\n▲ Gluteus medius, while the foot is on the groundWorks\n\nIt holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says the hip's abductors, chiefly gluteus medius. Gluteus minimus, which this app's table of the hip, \"Move the leg out sideways\", names beside it, and that table's helpers are not marked: gluteus medius is the only one that the paper names.\n\nNovacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)\nLeft leg: swing, first half\n\nthe foot is off the ground, the knee bends and the thigh comes forward\n\n▲ Rectus femoris alone, in the middle of the swingWorks\n\nOf the four heads only this one works in the middle of the swing: it holds back the shank's swing to the rear as the knee bends.\n\nThe paper says \"midswing\" and gives no per cent: the middle third of the time off the ground is the builder's. Its sentence that only rectus femoris is active then stands in its section on the quadriceps: that it speaks of the four heads, and not of every muscle, is the builder's reading. In this file's curve the knee bends until 68 per cent and straightens after it.\n\nNovacheck: section 3.1 (in midswing rectus femoris alone is active)\n▲ Tibialis anterior, in the swingWorks\n\nThe muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first.\n\nThe paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.\n\nNovacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)\n▲ Psoas major and iliacus, from the push into the swingWorks\n\nThe hip's flexors first brake the thigh as it swings back, which stretches the tendon of the psoas; as the foot leaves the tendon gives that back, and the psoas pulls the thigh forward into the swing.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas alone: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it, and so the iliacus with it, on the table's word and not on the paper's. The table's other flexors, tensor fasciae latae among them, are not marked as flexors, because the paper names none of them so; one of them, rectus femoris, has its own two rows from the measured activity, and the second of those overlaps this row from 57 to 68 per cent.\n\nNovacheck: section 5.3 (the hip's flexors lead from the second half of stance through the first half of swing; the tendon of the psoas); section 5.5 (the psoas pulls the thigh forward)\nFurther than the sliders go\nHip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 33.5 to 47.5 per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the 39 runners the hip is stretched by 6.5 degrees at most, counted against the runner's own pelvis. This app draws the thigh 14 degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.\nAnkle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.\nNot shown\nThe thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force, with the toes bent as this app bends them. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres, with the two curves laid over each other at their means; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured angles keep the foot at one tilt against the pelvis, as a foot that stands flat would be. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees; and the force gives the height of the body's centre, not of the pelvis.\nTwice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first 5 of those 14 per cent the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.\nThe pelvis stands still: it does not lean, drop to the side or turn. So the hip's sideways and turning angles, which the data set has, are not drawn: they are counted against the pelvis. The leg moves forwards and back only.\nThe toes are bent by this app and not by a measure: the data set has no angle for them. They are bent up by as much as the foot is tilted on its ball while it is on the ground, so that they lie on the floor, up to 48 degrees as the foot leaves. How the foot lands, on the heel or further forward, is not shown truly: of the 39 runners 21 land on both heels, and the drawn foot is their mean with the others.\nThe arms hang still. No text that was read gives their angles with their moments in the stride.\nThe trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.\nThe body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nOne speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.\nThe quadriceps and the calf are not marked in the second half of the time on the ground, where their measured activity has ended. That is no rest: Novacheck's paper says that a muscle's force is still there after its measured activity ends, and it reckons from the joints' moments that these two push the body forward in that half.\nThe muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, with one per cent for the measured activity, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor and carries the body through the air while no foot is on the ground, and everything marked \"set by the builder\" are this app's. One stride takes 0.7 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nFukuchi: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app.\n\nNovacheck: Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section.\n\nTime of a stride: Fukuchi: the paper's Table 4 has 85.68 strides a minute at 3.5 m/s, of 28 runners, which is 0.70 seconds a stride; the files hold no time.\n\nWhen a foot is on the ground: Fukuchi: the upward force on the ground, which the files give while it is above 20 newtons; in the mean of 39 runners the first per cent of the stride without a force is 36.5, between runners from 30.5 to 41.5, and the file takes 36.\n\nWhile no foot is on the ground: the body follows the arc of a free fall, from the height at which the one foot left to the height at which the other lands. That is this app's reckoning, not a measure.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    },
+    "62": {
+     "stride": "Running\nPlay\nAs in life\nHalf speed\nA quarter\nStride 62 %\n\nRight leg: swing, first half: the foot is off the ground, the knee bends and the thigh comes forward\n\nLeft leg: stance, first half: the foot has landed and the leg gives way under the body's weight\n\nLeft foot on the ground\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.\n\nRight leg: swing, first half\n\nthe foot is off the ground, the knee bends and the thigh comes forward\n\n▲ Rectus femoris alone, in the middle of the swingWorks\n\nOf the four heads only this one works in the middle of the swing: it holds back the shank's swing to the rear as the knee bends.\n\nThe paper says \"midswing\" and gives no per cent: the middle third of the time off the ground is the builder's. Its sentence that only rectus femoris is active then stands in its section on the quadriceps: that it speaks of the four heads, and not of every muscle, is the builder's reading. In this file's curve the knee bends until 68 per cent and straightens after it.\n\nNovacheck: section 3.1 (in midswing rectus femoris alone is active)\n▲ Tibialis anterior, in the swingWorks\n\nThe muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first.\n\nThe paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.\n\nNovacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)\n▲ Psoas major and iliacus, from the push into the swingWorks\n\nThe hip's flexors first brake the thigh as it swings back, which stretches the tendon of the psoas; as the foot leaves the tendon gives that back, and the psoas pulls the thigh forward into the swing.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas alone: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it, and so the iliacus with it, on the table's word and not on the paper's. The table's other flexors, tensor fasciae latae among them, are not marked as flexors, because the paper names none of them so; one of them, rectus femoris, has its own two rows from the measured activity, and the second of those overlaps this row from 57 to 68 per cent.\n\nNovacheck: section 5.3 (the hip's flexors lead from the second half of stance through the first half of swing; the tendon of the psoas); section 5.5 (the psoas pulls the thigh forward)\nLeft leg: stance, first half\n\nthe foot has landed and the leg gives way under the body's weight\n\n▲ Quadriceps, from before the landing to the middle of stanceWorks\n\nThe four heads at the front of the thigh make the leg ready for the landing and take up its shock: after the landing the knee bends and they lengthen.\n\nThe paper has them begin at 87 per cent of the stride, which is taken as it stands; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are from this app's table of the knee, \"Straighten the knee\".\n\nNovacheck: section 3.1 (from late swing to midstance, beginning at 87 per cent); section 5.3 (they lengthen as the knee bends after the landing)\n▲ Hamstrings, from the second half of swing to the middle of stanceWorks\n\nThe muscles at the back of the thigh stretch the hip, and just before the landing they brake the shank as the knee straightens.\n\nThe paper calls the measured times of the hamstrings, the hip's extensors and the calf \"similar\" to those of the quadriceps, and it says that the hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The row takes these two halves, which is the builder's choice between the two; the paper gives no per cent. In this file's curve the thigh still comes forward until 83 per cent; the paper has the hip's extensors shorten after the hip's greatest bend. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.\n\nNovacheck: section 3.2 (times similar to those of the quadriceps; they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing); section 5.3 (the extensors shorten after the hip's greatest bend)\n▲ Gluteus maximus, with the hamstringsWorks\n\nThe great muscle of the buttock stretches the hip; the paper thinks it likely that the hip's extensors work only while they shorten.\n\nWhere the paper speaks of the measured activity it says \"the hip extensors\"; it names gluteus maximus, beside the hamstrings, only where it concludes from the joints' moments. The row's times are taken as the hamstrings' are, and their note says how. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.\n\nNovacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named for the hip's stretching)\n▲ Gastrocnemius and soleus, around the landingWorks\n\nThe calf works from before the landing to the middle of the time on the ground; the paper says that it works both while it lengthens and while it shortens.\n\nThe paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, and their end at the middle of this file's time on the ground; both are the builder's reading. Marked are the soleus and the two heads of the gastrocnemius, from this app's table of the ankle, \"Point the foot down\"; the plantaris and the table's other muscles are not marked, because the paper names gastrocnemius and soleus alone.\n\nNovacheck: section 3 (the calf's measured activity ends in midstance); section 3.2 (times similar to those of the quadriceps; lengthening and shortening)\n▲ Gluteus medius, while the foot is on the groundWorks\n\nIt holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says the hip's abductors, chiefly gluteus medius. Gluteus minimus, which this app's table of the hip, \"Move the leg out sideways\", names beside it, and that table's helpers are not marked: gluteus medius is the only one that the paper names.\n\nNovacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)\nFurther than the sliders go\nHip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 33.5 to 47.5 per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the 39 runners the hip is stretched by 6.5 degrees at most, counted against the runner's own pelvis. This app draws the thigh 14 degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.\nAnkle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.\nNot shown\nThe thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force, with the toes bent as this app bends them. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres, with the two curves laid over each other at their means; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured angles keep the foot at one tilt against the pelvis, as a foot that stands flat would be. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees; and the force gives the height of the body's centre, not of the pelvis.\nTwice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first 5 of those 14 per cent the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.\nThe pelvis stands still: it does not lean, drop to the side or turn. So the hip's sideways and turning angles, which the data set has, are not drawn: they are counted against the pelvis. The leg moves forwards and back only.\nThe toes are bent by this app and not by a measure: the data set has no angle for them. They are bent up by as much as the foot is tilted on its ball while it is on the ground, so that they lie on the floor, up to 48 degrees as the foot leaves. How the foot lands, on the heel or further forward, is not shown truly: of the 39 runners 21 land on both heels, and the drawn foot is their mean with the others.\nThe arms hang still. No text that was read gives their angles with their moments in the stride.\nThe trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.\nThe body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nOne speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.\nThe quadriceps and the calf are not marked in the second half of the time on the ground, where their measured activity has ended. That is no rest: Novacheck's paper says that a muscle's force is still there after its measured activity ends, and it reckons from the joints' moments that these two push the body forward in that half.\nThe muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, with one per cent for the measured activity, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor and carries the body through the air while no foot is on the ground, and everything marked \"set by the builder\" are this app's. One stride takes 0.7 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nFukuchi: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app.\n\nNovacheck: Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section.\n\nTime of a stride: Fukuchi: the paper's Table 4 has 85.68 strides a minute at 3.5 m/s, of 28 runners, which is 0.70 seconds a stride; the files hold no time.\n\nWhen a foot is on the ground: Fukuchi: the upward force on the ground, which the files give while it is above 20 newtons; in the mean of 39 runners the first per cent of the stride without a force is 36.5, between runners from 30.5 to 41.5, and the file takes 36.\n\nWhile no foot is on the ground: the body follows the arc of a free fall, from the height at which the one foot left to the height at which the other lands. That is this app's reckoning, not a measure.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    },
+    "37.5": {
+     "stride": "Running\nPlay\nAs in life\nHalf speed\nA quarter\nStride 38 %\n\nRight leg: swing, first half: the foot is off the ground, the knee bends and the thigh comes forward\n\nLeft leg: swing, second half: the knee straightens, and from 83 per cent the thigh comes back for the landing\n\nNo foot on the ground\n\nFrom the side\nFrom the front\nLeave",
+     "active": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.\n\nRight leg: swing, first half\n\nthe foot is off the ground, the knee bends and the thigh comes forward\n\n▲ Tibialis anterior, in the swingWorks\n\nThe muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first.\n\nThe paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.\n\nNovacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)\n▲ Psoas major and iliacus, from the push into the swingWorks\n\nThe hip's flexors first brake the thigh as it swings back, which stretches the tendon of the psoas; as the foot leaves the tendon gives that back, and the psoas pulls the thigh forward into the swing.\n\nThis is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas alone: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it, and so the iliacus with it, on the table's word and not on the paper's. The table's other flexors, tensor fasciae latae among them, are not marked as flexors, because the paper names none of them so; one of them, rectus femoris, has its own two rows from the measured activity, and the second of those overlaps this row from 57 to 68 per cent.\n\nNovacheck: section 5.3 (the hip's flexors lead from the second half of stance through the first half of swing; the tendon of the psoas); section 5.5 (the psoas pulls the thigh forward)\nLeft leg: swing, second half\n\nthe knee straightens, and from 83 per cent the thigh comes back for the landing\n\n▲ Quadriceps, from before the landing to the middle of stanceWorks\n\nThe four heads at the front of the thigh make the leg ready for the landing and take up its shock: after the landing the knee bends and they lengthen.\n\nThe paper has them begin at 87 per cent of the stride, which is taken as it stands; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are from this app's table of the knee, \"Straighten the knee\".\n\nNovacheck: section 3.1 (from late swing to midstance, beginning at 87 per cent); section 5.3 (they lengthen as the knee bends after the landing)\n▲ Hamstrings, from the second half of swing to the middle of stanceWorks\n\nThe muscles at the back of the thigh stretch the hip, and just before the landing they brake the shank as the knee straightens.\n\nThe paper calls the measured times of the hamstrings, the hip's extensors and the calf \"similar\" to those of the quadriceps, and it says that the hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The row takes these two halves, which is the builder's choice between the two; the paper gives no per cent. In this file's curve the thigh still comes forward until 83 per cent; the paper has the hip's extensors shorten after the hip's greatest bend. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.\n\nNovacheck: section 3.2 (times similar to those of the quadriceps; they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing); section 5.3 (the extensors shorten after the hip's greatest bend)\n▲ Gluteus maximus, with the hamstringsWorks\n\nThe great muscle of the buttock stretches the hip; the paper thinks it likely that the hip's extensors work only while they shorten.\n\nWhere the paper speaks of the measured activity it says \"the hip extensors\"; it names gluteus maximus, beside the hamstrings, only where it concludes from the joints' moments. The row's times are taken as the hamstrings' are, and their note says how. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.\n\nNovacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named for the hip's stretching)\n▲ Gastrocnemius and soleus, around the landingWorks\n\nThe calf works from before the landing to the middle of the time on the ground; the paper says that it works both while it lengthens and while it shortens.\n\nThe paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, and their end at the middle of this file's time on the ground; both are the builder's reading. Marked are the soleus and the two heads of the gastrocnemius, from this app's table of the ankle, \"Point the foot down\"; the plantaris and the table's other muscles are not marked, because the paper names gastrocnemius and soleus alone.\n\nNovacheck: section 3 (the calf's measured activity ends in midstance); section 3.2 (times similar to those of the quadriceps; lengthening and shortening)\n▲ Tibialis anterior, in the swingWorks\n\nThe muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first.\n\nThe paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.\n\nNovacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)\nFurther than the sliders go\nHip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 33.5 to 47.5 per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the 39 runners the hip is stretched by 6.5 degrees at most, counted against the runner's own pelvis. This app draws the thigh 14 degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.\nAnkle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.\nNot shown\nThe thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force, with the toes bent as this app bends them. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres, with the two curves laid over each other at their means; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured angles keep the foot at one tilt against the pelvis, as a foot that stands flat would be. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees; and the force gives the height of the body's centre, not of the pelvis.\nTwice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first 5 of those 14 per cent the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.\nThe pelvis stands still: it does not lean, drop to the side or turn. So the hip's sideways and turning angles, which the data set has, are not drawn: they are counted against the pelvis. The leg moves forwards and back only.\nThe toes are bent by this app and not by a measure: the data set has no angle for them. They are bent up by as much as the foot is tilted on its ball while it is on the ground, so that they lie on the floor, up to 48 degrees as the foot leaves. How the foot lands, on the heel or further forward, is not shown truly: of the 39 runners 21 land on both heels, and the drawn foot is their mean with the others.\nThe arms hang still. No text that was read gives their angles with their moments in the stride.\nThe trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.\nThe body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.\nOne speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.\nThe quadriceps and the calf are not marked in the second half of the time on the ground, where their measured activity has ended. That is no rest: Novacheck's paper says that a muscle's force is still there after its measured activity ends, and it reckons from the joints' moments that these two push the body forward in that half.\nThe muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, with one per cent for the measured activity, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.\n\nWhich muscle works when, and the angles at the moments of the stride that the file names: from the sources below, each by the place that it names there. The curve between those moments, the lift of the body that keeps the lower foot on the floor and carries the body through the air while no foot is on the ground, and everything marked \"set by the builder\" are this app's. One stride takes 0.7 seconds at the speed of life. The bending is a drawing, not a simulation.\n\nFukuchi: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app.\n\nNovacheck: Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section.\n\nTime of a stride: Fukuchi: the paper's Table 4 has 85.68 strides a minute at 3.5 m/s, of 28 runners, which is 0.70 seconds a stride; the files hold no time.\n\nWhen a foot is on the ground: Fukuchi: the upward force on the ground, which the files give while it is above 20 newtons; in the mean of 39 runners the first per cent of the stride without a force is 36.5, between runners from 30.5 to 41.5, and the file takes 36.\n\nWhile no foot is on the ground: the body follows the arc of a free fall, from the height at which the one foot left to the height at which the other lands. That is this app's reckoning, not a measure.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    }
+   },
+   "speeds": {
+    "1": {
+     "stride": {
+      "id": "running",
+      "at": 20,
+      "playing": false,
+      "speed": 1,
+      "phases": {
+       "right": "stance-second-half",
+       "left": "swing-second-half"
+      },
+      "working": [
+       "right psoas major and iliacus, from the push into the swing",
+       "right gluteus medius, while the foot is on the ground",
+       "left rectus femoris alone, in the middle of the swing",
+       "left hamstrings, from the second half of swing to the middle of stance",
+       "left gluteus maximus, with the hamstrings",
+       "left tibialis anterior, in the swing"
+      ],
+      "pose": [
+       {
+        "joint": "right-hip",
+        "axis": "flexion",
+        "degrees": 9.7
+       },
+       {
+        "joint": "left-hip",
+        "axis": "flexion",
+        "degrees": 24
+       },
+       {
+        "joint": "right-knee",
+        "axis": "flexion",
+        "degrees": 40.8
+       },
+       {
+        "joint": "left-knee",
+        "axis": "flexion",
+        "degrees": 105.9
+       },
+       {
+        "joint": "right-ankle",
+        "axis": "dorsiflexion",
+        "degrees": 23.4
+       },
+       {
+        "joint": "left-ankle",
+        "axis": "dorsiflexion",
+        "degrees": -3.6
+       },
+       {
+        "joint": "right-toes",
+        "axis": "flexion",
+        "degrees": -7.4
+       },
+       {
+        "joint": "left-toes",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "right-big-toe",
+        "axis": "flexion",
+        "degrees": -7.4
+       },
+       {
+        "joint": "left-big-toe",
+        "axis": "flexion",
+        "degrees": 0
+       }
+      ],
+      "marked": [
+       "right iliacus",
+       "right psoas major",
+       "right gluteus medius",
+       "left rectus femoris",
+       "left semimembranosus",
+       "left semitendinosus",
+       "long head of left biceps femoris",
+       "left gluteus maximus",
+       "left tibialis anterior"
+      ],
+      "lift": -0.04781839078068733,
+      "clearance": {
+       "left": 0.2181,
+       "right": 0
+      },
+      "beyond": [
+       "hip flexion back 3.5",
+       "ankle dorsiflexion forth 10.5"
+      ],
+      "onGround": [
+       "right"
+      ],
+      "posesPerSecond": null
+     },
+     "select": "1"
+    },
+    "0.5": {
+     "stride": {
+      "id": "running",
+      "at": 20,
+      "playing": false,
+      "speed": 0.5,
+      "phases": {
+       "right": "stance-second-half",
+       "left": "swing-second-half"
+      },
+      "working": [
+       "right psoas major and iliacus, from the push into the swing",
+       "right gluteus medius, while the foot is on the ground",
+       "left rectus femoris alone, in the middle of the swing",
+       "left hamstrings, from the second half of swing to the middle of stance",
+       "left gluteus maximus, with the hamstrings",
+       "left tibialis anterior, in the swing"
+      ],
+      "pose": [
+       {
+        "joint": "right-hip",
+        "axis": "flexion",
+        "degrees": 9.7
+       },
+       {
+        "joint": "left-hip",
+        "axis": "flexion",
+        "degrees": 24
+       },
+       {
+        "joint": "right-knee",
+        "axis": "flexion",
+        "degrees": 40.8
+       },
+       {
+        "joint": "left-knee",
+        "axis": "flexion",
+        "degrees": 105.9
+       },
+       {
+        "joint": "right-ankle",
+        "axis": "dorsiflexion",
+        "degrees": 23.4
+       },
+       {
+        "joint": "left-ankle",
+        "axis": "dorsiflexion",
+        "degrees": -3.6
+       },
+       {
+        "joint": "right-toes",
+        "axis": "flexion",
+        "degrees": -7.4
+       },
+       {
+        "joint": "left-toes",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "right-big-toe",
+        "axis": "flexion",
+        "degrees": -7.4
+       },
+       {
+        "joint": "left-big-toe",
+        "axis": "flexion",
+        "degrees": 0
+       }
+      ],
+      "marked": [
+       "right iliacus",
+       "right psoas major",
+       "right gluteus medius",
+       "left rectus femoris",
+       "left semimembranosus",
+       "left semitendinosus",
+       "long head of left biceps femoris",
+       "left gluteus maximus",
+       "left tibialis anterior"
+      ],
+      "lift": -0.04781839078068733,
+      "clearance": {
+       "left": 0.2181,
+       "right": 0
+      },
+      "beyond": [
+       "hip flexion back 3.5",
+       "ankle dorsiflexion forth 10.5"
+      ],
+      "onGround": [
+       "right"
+      ],
+      "posesPerSecond": null
+     },
+     "select": "0.5"
+    },
+    "0.25": {
+     "stride": {
+      "id": "running",
+      "at": 20,
+      "playing": false,
+      "speed": 0.25,
+      "phases": {
+       "right": "stance-second-half",
+       "left": "swing-second-half"
+      },
+      "working": [
+       "right psoas major and iliacus, from the push into the swing",
+       "right gluteus medius, while the foot is on the ground",
+       "left rectus femoris alone, in the middle of the swing",
+       "left hamstrings, from the second half of swing to the middle of stance",
+       "left gluteus maximus, with the hamstrings",
+       "left tibialis anterior, in the swing"
+      ],
+      "pose": [
+       {
+        "joint": "right-hip",
+        "axis": "flexion",
+        "degrees": 9.7
+       },
+       {
+        "joint": "left-hip",
+        "axis": "flexion",
+        "degrees": 24
+       },
+       {
+        "joint": "right-knee",
+        "axis": "flexion",
+        "degrees": 40.8
+       },
+       {
+        "joint": "left-knee",
+        "axis": "flexion",
+        "degrees": 105.9
+       },
+       {
+        "joint": "right-ankle",
+        "axis": "dorsiflexion",
+        "degrees": 23.4
+       },
+       {
+        "joint": "left-ankle",
+        "axis": "dorsiflexion",
+        "degrees": -3.6
+       },
+       {
+        "joint": "right-toes",
+        "axis": "flexion",
+        "degrees": -7.4
+       },
+       {
+        "joint": "left-toes",
+        "axis": "flexion",
+        "degrees": 0
+       },
+       {
+        "joint": "right-big-toe",
+        "axis": "flexion",
+        "degrees": -7.4
+       },
+       {
+        "joint": "left-big-toe",
+        "axis": "flexion",
+        "degrees": 0
+       }
+      ],
+      "marked": [
+       "right iliacus",
+       "right psoas major",
+       "right gluteus medius",
+       "left rectus femoris",
+       "left semimembranosus",
+       "left semitendinosus",
+       "long head of left biceps femoris",
+       "left gluteus maximus",
+       "left tibialis anterior"
+      ],
+      "lift": -0.04781839078068733,
+      "clearance": {
+       "left": 0.2181,
+       "right": 0
+      },
+      "beyond": [
+       "hip flexion back 3.5",
+       "ankle dorsiflexion forth 10.5"
+      ],
+      "onGround": [
+       "right"
+      ],
+      "posesPerSecond": null
+     },
+     "select": "0.25"
+    }
+   },
+   "clock": {
+    "strides": 5.129428571420055,
+    "seconds": 3.5979000000059607,
+    "secondsAStride": 0.701423160476899,
+    "frames": 28
+   },
+   "viewKept": true,
+   "leave": {
+    "state": {
+     "layers": [
+      {
+       "id": "skeleton",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "muscles",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "nervous",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "vessels",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "organs",
+       "status": "ready",
+       "visible": true,
+       "opacity": 1,
+       "progress": 1,
+       "error": null
+      },
+      {
+       "id": "skin",
+       "status": "idle",
+       "visible": false,
+       "opacity": 1,
+       "progress": 0,
+       "error": null
+      }
+     ],
+     "selection": null,
+     "mode": "orbit",
+     "ghost": false,
+     "hiddenParts": 0,
+     "isolating": false,
+     "view": {
+      "position": [
+       -0.0005,
+       0.9123,
+       2.7141
+      ],
+      "target": [
+       -0.0005,
+       0.86,
+       0.10099999999999998
+      ]
+     },
+     "flying": false,
+     "visibleMeshes": 2783,
+     "move": {
+      "on": true,
+      "status": "ready",
+      "joints": {},
+      "movement": null,
+      "marked": []
+     },
+     "stride": null
+    },
+    "look": {
+     "digest": "10999264",
+     "counts": {
+      "base": 3016,
+      "not loaded": 6
+     }
+    },
+    "points": {
+     "digest": "291bdbe9",
+     "parts": 618
+    },
+    "panel": {
+     "stride": "Movements\nWalking\nRunning",
+     "active": "At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.",
+     "legend": "▲ works\n△ helps\n▽ gives way\n● ligament tight\n○ ligament slack\n◆ 1918 and today differ"
+    }
+   }
+  }
+ }
+}
