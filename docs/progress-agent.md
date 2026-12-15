@@ -47,7 +47,7 @@ All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md)
 - Slice 2, 2026-12-15, `a9d4b6b`: quiet breathing drawn. P1, P2, P3, P8, P10, P11 Passed; P4's dome Passed (12.5 mm at 43 per cent), its clock Pending, the pane was hidden; P5 four marks Passed, the fifth Failed by one point of 3,392 (8 dome points inside the liver against 7 at rest); P9 the same but for the planned line "Processes" and the clock, Pending. For the owner: Gray names the belly's muscles in breathing out; the organs follow point by point.
 - Not done: the review of slices 1 and 2, stopped unread at the usage limit; tests after the last change of `src/app.ts`.
 - Risk: the numbers of the 2001 table come from a text without an open licence; they are in the trial's script and notes, in no file of the app.
-- Pull request 13, read with `gh` on 2026-12-15: an open draft, not merged, its three checks passed.
+- Pull request 13, 2026-12-15 by `gh`: open draft, unmerged.
 
 ## Human review and next gate
 
