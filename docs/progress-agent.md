@@ -46,7 +46,7 @@ Slice 0, 2026-12-15, all of it in the [evidence](/docs/workstreams/active/feat-p
 - Found by the trial: the sinking dome runs into the liver and leaves the heart behind; a rising chest needs the collarbones and the chest's muscles to follow; the model's ribs at rest lie otherwise than the table's; P4 must name the dome's own point.
 - The heart at rest, for P6: the ventricles' blood lies inside the wall; the atria's stands out by up to 14 and 17 mm.
 - Check: `npm run check` on the tree with the trial's files: Passed, 314 tests. Smoke: Skipped.
-- Not verified: a pose between the four; any look at 380 by 719; how a marked organ looks. The trial was not attacked by a second reader.
+- Not verified: a pose between the four; a look at 380 by 719. No second reader attacked the trial.
 - Risk: the numbers of the 2001 table come from a text without an open licence; the paper of 2021 on the diaphragm is non-commercial. Neither is in a file of the app.
 - Risk: slice 1 changes the player for both kinds of file; P9 compares the released movements after every slice.
 
