@@ -57,3 +57,74 @@ What the texts settle, and what they leave open:
 - The intercostal muscles: Gray says that they probably do not move the ribs. A row that names them for raising the ribs cannot cite Gray; it needs a text of today, which slice 2 has to find, or the row says what Gray says.
 - Metabolism: nothing read in slice 0; its search belongs to slice 5.
 - Not read as a picture: the one garbled word on page 305, where Gray says how much the first ribs move in quiet breathing.
+
+### The trial of the chest
+
+Done on 2026-12-15 in the page's memory of the app as it runs from this branch, model revision `77ae86f74999`, with no change of the app's code: [chest-trial.js](/docs/workstreams/active/feat-processes/trial/chest-trial.js) and [more-measures.js](/docs/workstreams/active/feat-processes/trial/more-measures.js). The app hands out the points of a part through the door the Move mode uses; the script writes them anew, measures, and a reload undoes it. The numbers below were read twice, the second time on a freshly loaded page from the saved files.
+
+What the trial does:
+
+- Each rib turns about its head: first so that its front end rises, then so that its side rises. Ribs two to nine by the table of Wilson and others, 2001, for the deepest breath. The builder's: the first rib as the second, the tenth as the ninth, the last two still; the place of the axes; the order of the two turns.
+- The sternum moves as one stiff piece that follows the front ends of ribs one to seven. Each costal cartilage goes with its rib at one end and with what it sits on at the other.
+- The diaphragm's rim goes with the wall it lies on; its dome goes straight down by a length; between them a band of 4 to 40 mm from the wall blends the two. The band is the builder's.
+- Each point of a lobe follows the sixteen nearest points of ribs, cartilages, sternum, spine and diaphragm. Sixteen is the builder's.
+- The heart, the liver and everything else stand still.
+
+At rest, to hold against what the plan's two sceptics measured: the five lobes hold 3.117 litres by their triangles as they are and 3.130 with their open edges closed (14, 34, 16, 20 and 60 open edges, in 10 loops). Closing them changes the sum by 0.013 litres, one lobe by up to 0.025. Of every fourth point of the lobes, 37 of 5,287 lie inside a rib, cartilage, sternum or vertebra: 0.007. Both agree with the sceptics.
+
+Four poses. The volume is the closed one; "inside" is the share of the lobes' points inside bone or cartilage; a gap is the farthest that points which touched at rest stand apart.
+
+- A quiet breath by the texts alone: the dome 12.5 mm down (Gray), the ribs still. Lobes 3.303 litres, a gain of 0.17. Inside 0.0070. Rib to cartilage and cartilage to sternum as at rest. Rim to wall 2.0 mm, as at rest. Lobes to diaphragm: 5.3 mm at the worst point, 3.9 for 95 of 100 points; at rest 4.0 and 3.9.
+- A quiet breath with the ribs at 0.14 of the deepest turn, a share of the builder's (half a litre of 3.5, and the half litre has no source): lobes 3.407, a gain of 0.28. Inside 0.0068. The manubrium rises 4.1 mm; a rib's point travels 5.8 mm at most.
+- A quiet breath with the ribs at 0.42, the share that the dome takes of its own deepest way (12.5 of 30 mm), also the builder's: lobes 3.605, a gain of 0.48. Inside 0.0064. The manubrium rises 12.6 mm; a rib's point travels 17.5 mm.
+- The deepest breath: the ribs by the table, the dome 30 mm down (Gray). Lobes 4.239, a gain of 1.11. Inside 0.0068. Rib to cartilage 3.1 mm, which is its value at rest; cartilage to sternum 0.5; rim to wall 2.2; lobes to diaphragm 6.7 at the worst point and 4.7 for 95 of 100; lobes to wall 6.4. The chest is 9.7 mm wider, the sternum's front 17.7 mm farther forward; a rib's point travels 41.8 mm at most.
+
+One thing that two texts agree on without knowing of each other: with the ribs turned by the table of 2001, the manubrium rises 31.2 mm and goes 13.5 mm forward. Gray, after an X-ray study of 1908, gives 30 mm and 14 mm for the deepest breath.
+
+Held against criterion P5 as the plan words it:
+
+- The lobes' points inside bone, at most 0.02: Passed in all four poses, 0.007 or less. Not tried at every half per cent of a round.
+- At least 0.3 litres more at the end of breathing in: Failed for the quiet breath by the texts alone (0.17) and with the share of 0.14 (0.28); 0.48 with the share of 0.42, and 1.11 in the deepest breath. No text gives a quiet breath's size, so the 0.3 has nothing to stand on. A share was not chosen and is not chosen here.
+- Rib to cartilage at most 2 mm: Failed as worded, because one pair stands 3.1 mm apart at rest (the right eighth). No pair comes farther apart than it was at rest.
+- Cartilage to sternum at most 2 mm: Passed, 0.5.
+- Diaphragm's rim to the ribs at most 2 mm: 2.0 in the quiet poses, 2.2 in the deepest.
+- Diaphragm to the lobes' base at most 5 mm: 5.3 at the worst point in a quiet breath, 6.7 in the deepest; 95 of 100 points within 3.9 and 4.7.
+
+Criterion P11, a pose within 50 thousandths of a second: Passed for the chest. Writing the points of 24 ribs, 20 cartilages, the sternum, the diaphragm and five lobes takes 6.6 thousandths; with new normals for all of them and the app's redraw 24. Forty poses each, this machine, the pane not shown.
+
+What the trial found beside the criteria:
+
+- The sinking dome runs into what lies under it, and leaves the heart behind. With the organs still, 0.002 of the diaphragm's points lie inside the liver, the stomach or the spleen at rest, 0.082 in a quiet breath and 0.123 in the deepest. The diaphragm's points that touch the heart at rest stand 13 mm from it in a quiet breath and 30 mm in the deepest. Gray says both: the dome pushes the viscera before it, and it draws the pericardium down.
+- A chest that rises needs all that hangs on it to rise. In the picture of the deepest breath the collarbones stay where they were while the manubrium has gone 31 mm up; the muscles of the chest were switched off for the picture, and none of them follows a rib today.
+- The model's ribs at rest do not lie as the table's ribs at the resting level. By the same naming of a rib's plane, the model's ribs two to nine slope forward by 34 to 20 degrees and the table's by 40 to 51; sideways the model's slope by 7 to 34 degrees downward and the table's go from 23 downward to 10 upward. Not explained: another body, or a naming I read differently. The table's changes were applied to the model's ribs as they lie.
+- The plan's measure for criterion P4, the diaphragm's highest point, does not hold when the ribs move: the rim rises with the ribs and becomes the highest point. The dome's own top sank 12.1 mm of the 12.5 asked. P4 has to name the dome's point.
+
+Not done: no pose between the four; no look at 380 by 719; no muscle moved; nothing attacked by a second reader. The picture of the deepest breath was looked at once by the builder, from the front left, with skeleton and organs shown: the chest is whole, ribs and cartilages joined, the lobes fill it.
+
+### The heart at rest
+
+By rays, the same day and page, `heartAtRest` in [more-measures.js](/docs/workstreams/active/feat-processes/trial/more-measures.js): from the middle of each blood space a ray through each of its points, against the three wall parts.
+
+- Left ventricle: 863 points. 833 have wall beyond them; 30 look out where no wall is on the ray, the openings of the valves; none stands beyond the wall.
+- Right ventricle: 961 points. 883 covered, 78 at openings, none beyond the wall.
+- Left atrium: 534 points. 434 covered, 5 at openings, 95 beyond the wall: by 6 mm in the middle of them, by 14.3 mm at most.
+- Right atrium: 1,124 points. 931 covered, 87 at openings, 106 beyond the wall: by 3.1 mm in the middle, by 16.5 mm at most.
+
+So the ventricles' blood lies inside the wall at rest, and the atria's blood stands out through their walls in places, by up to 14 and 17 mm. These are the rest values that criterion P6 asks for. The two sceptics' numbers, 2 mm and 9 mm, were other measures; neither is this one.
+
+### What entered the repository in slice 0, held against each source's conditions
+
+- Gray 1918, public domain: facts and numbers in the notes and this evidence, and a few of its words in quotation marks. Condition: none. Nothing in a file of the app.
+- Motamedi-Fakhr and others, 2017, CC BY: five numbers of its table 5 in the notes, with the paper named. Condition: credit, which the notes give; a file of the app that takes them must give it too. Nothing in a file of the app.
+- Boussuges and others, 2021, CC BY-NC: ten numbers in the notes, with the paper named, and two of them in this evidence. Condition: non-commercial, which this repository's licence does not promise; the context asks the human's word for such a source. They stand in working notes only, as facts cited; nothing of it is in the trial or in a file of the app, and none is planned without that word.
+- Wilson and others, 2001, copyright of The Physiological Society, free to read: sixteen angles in the notes and, as numbers, in the trial script, with the paper named; six of each column are the builder's subtraction; the table's resting planes, sixteen numbers, in the trial script to compare with. Condition of this project for such a text: cited for facts, no copy kept. No sentence, table or figure of it was copied; whether so many numbers of one table are "facts cited" is yours to say before they go into a file of the app.
+- Zhan and others, 2016, CC BY: six numbers in the notes, with the paper named. Nothing in a file of the app.
+- OpenStax: nothing entered. Three numbers of it left the notes; two guides no longer name it as a text to read.
+- The model: no file of it changed. From it, measured: the numbers of this evidence.
+- No download; no data set.
+
+### Checks
+
+- Check: `npm run check`. Basis: the trial's two script files lie under `docs` and must not break the project's checks. Scope: the working tree with the trial's two files, before this evidence was finished, this machine, 2026-12-15. Result: Passed, 314 tests. Limitations: slice 0 changes no code of the app, so this says nothing new about the app.
+- Check: the smoke check. Result: Skipped; no code and no page of the app changed.
+- Check: links of this evidence and the notes. Result: Passed, none broken.
