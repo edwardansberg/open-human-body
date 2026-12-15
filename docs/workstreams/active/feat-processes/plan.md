@@ -149,6 +149,19 @@ The word is in the [approval](/docs/workstreams/active/feat-processes/approval.m
 - That the model's ribs lie otherwise than the paper's people goes under "Not shown" when ribs first move, and into the debt register if it stays unexplained.
 - OpenStax is no source and is not read. Where "Sources" above names it, or names the paper of 2021 for the diaphragm's way, this section holds.
 
+## Changed after slice 2, on the owner session's word of 2026-12-15
+
+The word is in the [approval](/docs/workstreams/active/feat-processes/approval.md), last section. Where "Slices" below or a line above says otherwise, this section holds.
+
+- The slices, in their new order: 3, what the owner session's look at quiet breathing found, "Not shown", and the guide's first version for a process; 4, the heart's beat; 5, metabolism; 6, the deep breath, as a slice of its own; 7, the guide, the documents, the evidence at both sizes and the handover of the goal. The reason, in the owner session's words: the three processes the human named come first, and the allowance is short.
+- The deep breath: if the human has answered on the table of the paper of 2001 by then, by that answer. If not, on Gray alone: the dome 30 mm down, the top of the sternum 30 mm up and 14 mm forward, each rib's share set by the builder and marked so.
+- The ribs stand still in a quiet breath, and are decided again with the deep breath. The organs under the dome follow it point by point, and the app says by how much the liver is pressed together.
+- The first way to mark stays: only the diaphragm is marked. The intercostal muscles stay unmarked while the ribs stand still. The second look, `breathing-marked`, is taken out of the app.
+- The row of the belly's muscles stays in breathing out and carries the mark the app has for a joint's row where the textbook of 1918 and a text of today differ. For this the form gains one field, `today` on a row: what the text of today says, and where.
+- A row's note in the panel has three sentences at most; a rule of the form holds it. The weighing of the texts stands in the notes on the texts.
+- The legend in the view shows, while a process is chosen, only the marks that the process's file uses.
+- The great vessels at the heart: looked at in the heart's slice with the layer of vessels on; either their roots follow the heart, or "Not shown" says what gap opens.
+
 ## What reaches the released movements
 
 Their code is reached: the curve, the clock and the panel are changed so that both kinds of file pass through them, as "The code" above lists. What a user of walking or running is planned to see of it: the line "Processes" in the panel, and nothing else. Planned not to change: their files, their poses, their marks, their panel's words, their play, their speeds and their links. P9 measures all of these after every slice, and anything that does reach them is put to you under its own heading.
