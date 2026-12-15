@@ -226,10 +226,17 @@ export function processFaults(process: Process, parts: readonly { name: string; 
       if (!(change.direction in DIRECTIONS)) fault(`${where}: its direction is one of ${Object.keys(DIRECTIONS).join(', ')}`);
       if (!isNumber(change.millimetres) || change.millimetres <= 0 || change.millimetres > 300) fault(`${where}: goes more than 0 and at most 300 millimetres`);
       if (change.held) {
-        if (!isNumber(change.held.from) || !isNumber(change.held.to) || change.held.from < 0 || change.held.to <= change.held.from) fault(`${where}: is held from a distance of 0 or more up to a larger one`);
+        if (!isNumber(change.held.from) || !isNumber(change.held.to) || change.held.from < 0 || change.held.to <= change.held.from || change.held.to > 500) fault(`${where}: is held from a distance of 0 or more up to a larger one of at most 500 millimetres`);
         cited(change.held.source, `${where}, how it is held`);
       }
-    } else if (change.whole !== undefined && change.whole !== true) fault(`${where}: "whole" is left out or true`);
+    } else {
+      if (change.whole !== undefined && change.whole !== true) fault(`${where}: "whole" is left out or true`);
+      if (change.reach) {
+        if (change.whole) fault(`${where}: a piece that goes as a whole has no reach`);
+        if (!isNumber(change.reach.from) || !isNumber(change.reach.to) || change.reach.from < 0 || change.reach.to <= change.reach.from || change.reach.to > 500) fault(`${where}: reaches from a distance of 0 or more up to a larger one of at most 500 millimetres`);
+        cited(change.reach.source, `${where}, how far it reaches`);
+      }
+    }
     cited(change.source, where);
   });
   for (const id of curveIds) if (!used.has(id)) fault(`the curve "${id}" drives no change`);

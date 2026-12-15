@@ -7,6 +7,7 @@
 // same key of a link. Where a movement turns joints, a process moves named
 // parts by its `changes`.
 import type { AnimationPhase } from './animations';
+import breathing from './processes/breathing.json';
 
 /** A number that a source gives for a place in the round. */
 export interface ProcessKey {
@@ -93,6 +94,13 @@ export interface ProcessFollow {
   after: string[];
   /** Only `true`: the parts go as one stiff piece, by the largest way that any of their points would go alone. Left out, each point goes its own way and the parts change their shape. */
   whole?: true;
+  /**
+   * Not with `whole`: how far the following reaches into the parts. A point that lies within `from` millimetres of the
+   * leading parts goes their whole way, a point farther away than `to` millimetres stays where it is, and between
+   * the two the way falls off smoothly. The two numbers need their own origin. Left out, every point goes the whole
+   * way of the leading points nearest to it.
+   */
+  reach?: { from: number; to: number; source: string };
   /** One line for the panel, under "How it is drawn": what the drawing does here, in plain words, with every moved part named that does not stand under `takesPart`. */
   says: string;
   /** Following is this app's way to draw, so this is `builder: ` and why; or a text that says that the parts go together. */
@@ -137,4 +145,22 @@ export interface Process {
 }
 
 /** In the order of the panel. */
-export const PROCESSES: readonly Process[] = [];
+export const PROCESSES: readonly Process[] = [breathing as Process];
+
+/**
+ * Other looks of a process, for a look at them before one is chosen: opened by a link or by `chooseAnimation`, and
+ * not on the panel's list. Each is the process itself with something drawn otherwise. Taken out when the look is over.
+ */
+export const LOOKS: readonly Process[] = [
+  {
+    ...(breathing as Process),
+    id: 'breathing-marked',
+    name: 'Quiet breathing, the intercostal muscles marked',
+    // The row of the intercostal muscles marks its parts, where the process itself names them in words.
+    rows: (breathing as Process).rows.map((row) => {
+      if (row.name !== 'The intercostal muscles') return row;
+      const { marks: _marks, note: _note, ...marked } = row;
+      return marked;
+    }),
+  },
+];

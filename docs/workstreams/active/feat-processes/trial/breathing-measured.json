@@ -1,0 +1,183 @@
+{
+ "process": "breathing",
+ "revision": "77ae86f74999",
+ "places": 200,
+ "p4": {
+  "domeDeepestAt": 43,
+  "domeDownMm": 12.5,
+  "domeAtRestMm": 0
+ },
+ "p5": {
+  "litresAtRest": 3.131,
+  "litresMost": 3.342,
+  "litresMostAt": 42,
+  "gainLitres": 0.211,
+  "largestStepBackLitres": 0,
+  "wallMovedMostMm": 0,
+  "rim": {
+   "points": 1335,
+   "atRestMm": 2,
+   "mostMm": 2
+  },
+  "base": {
+   "points": 2597,
+   "shareAtRest": 1,
+   "shareLeast": 0.9892,
+   "worstMm": 7.49,
+   "worstAtRestMm": 4
+  },
+  "lobesInHard": {
+   "placesRead": 200,
+   "atRest": 0.0051,
+   "most": 0.0053
+  },
+  "domeInOrgans": {
+   "placesRead": 200,
+   "tested": 3392,
+   "atRest": 7,
+   "most": 8,
+   "mostAt": 34
+  }
+ },
+ "p3": {
+  "switchedBetweenSolidAndSeeThrough": 0,
+  "notAsTheFileSays": [],
+  "kinds": {
+   "{\"dim\":2777,\"dim hidden\":233,\"mark\":1,\"base\":5,\"undefined\":6}": 86,
+   "{\"dim\":2777,\"dim hidden\":233,\"base\":6,\"undefined\":6}": 114
+  }
+ },
+ "every20th": [
+  {
+   "at": 0,
+   "depth": 0,
+   "domeDownMm": 0,
+   "litres": 3.131,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 1,
+   "baseWorstMm": 4,
+   "lobesInHard": 0.0051,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 10,
+   "depth": 0.1371,
+   "domeDownMm": 1.71,
+   "litres": 3.16,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 1,
+   "baseWorstMm": 4.48,
+   "lobesInHard": 0.0051,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 20,
+   "depth": 0.4478,
+   "domeDownMm": 5.6,
+   "litres": 3.226,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 0.9992,
+   "baseWorstMm": 5.3,
+   "lobesInHard": 0.0051,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 30,
+   "depth": 0.7811,
+   "domeDownMm": 9.76,
+   "litres": 3.296,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 0.9958,
+   "baseWorstMm": 6.21,
+   "lobesInHard": 0.0053,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 40,
+   "depth": 0.9861,
+   "domeDownMm": 12.33,
+   "litres": 3.339,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 0.99,
+   "baseWorstMm": 7.44,
+   "lobesInHard": 0.0053,
+   "domeInOrgans": 8,
+   "domeTested": 3392
+  },
+  {
+   "at": 50,
+   "depth": 0.9585,
+   "domeDownMm": 11.98,
+   "litres": 3.333,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 0.9904,
+   "baseWorstMm": 7.29,
+   "lobesInHard": 0.0053,
+   "domeInOrgans": 8,
+   "domeTested": 3392
+  },
+  {
+   "at": 60,
+   "depth": 0.7862,
+   "domeDownMm": 9.83,
+   "litres": 3.297,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 0.9958,
+   "baseWorstMm": 6.24,
+   "lobesInHard": 0.0053,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 70,
+   "depth": 0.5394,
+   "domeDownMm": 6.74,
+   "litres": 3.245,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 0.9992,
+   "baseWorstMm": 5.45,
+   "lobesInHard": 0.0053,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 80,
+   "depth": 0.2829,
+   "domeDownMm": 3.54,
+   "litres": 3.191,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 1,
+   "baseWorstMm": 4.71,
+   "lobesInHard": 0.0051,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  },
+  {
+   "at": 90,
+   "depth": 0.0815,
+   "domeDownMm": 1.02,
+   "litres": 3.148,
+   "wallMovedMm": 0,
+   "rimMostMm": 2,
+   "baseShare": 1,
+   "baseWorstMm": 4.33,
+   "lobesInHard": 0.0051,
+   "domeInOrgans": 7,
+   "domeTested": 3392
+  }
+ ],
+ "waiting": []
+}

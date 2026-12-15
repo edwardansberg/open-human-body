@@ -58,6 +58,8 @@ export interface PoseBuffers {
   /** The drawn points; write the bent ones here. */
   positions: Float32Array;
   normals: Float32Array | null;
+  /** The corners of the part's triangles, three numbers of points each; null for a part that is drawn without them. For a change that needs the part's surface. */
+  triangles?: ArrayLike<number> | null;
   /** Call after writing. */
   changed(): void;
 }
@@ -386,6 +388,7 @@ export class BodyModel {
       restNormals,
       positions: positions.array as Float32Array,
       normals: normals ? (normals.array as Float32Array) : null,
+      triangles: old.index ? old.index.array : null,
       changed: () => {
         positions.needsUpdate = true;
         if (normals) normals.needsUpdate = true;

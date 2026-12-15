@@ -4,9 +4,10 @@
 import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
-import { PROCESSES, type Process } from './content/processes';
+import { LOOKS, PROCESSES, type Process } from './content/processes';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
+import { PreparedChanges } from './model/changes';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import { curveValues, roundPhaseAt, rowsAt, takingPart } from './model/process';
 import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, legendShare, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
@@ -14,7 +15,7 @@ import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
-import { BodyModel } from './viewer/body-model';
+import { BodyModel, type PoseBuffers } from './viewer/body-model';
 import { Mover } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
@@ -74,6 +75,13 @@ interface PlayedProcess extends Played {
   animation?: undefined;
   /** The parts that are drawn solid through the whole round: those under `takesPart` that are not said to be see-through. */
   solid: Set<number>;
+  /** The file's changes made ready for the parts that are loaded, and for which loaded layers: made anew when a layer arrives. Null before the first pose, and for a process that moves nothing. */
+  changes: PreparedChanges | null;
+  changesFor: string;
+  /** The points of the parts that the changes move. */
+  moved: PoseBuffers[];
+  /** How long making the changes ready took the last time, in milliseconds. */
+  preparedMs: number;
 }
 
 export class App {
@@ -766,7 +774,7 @@ export class App {
       return;
     }
     const animation = ANIMATIONS.find((a) => a.id === id);
-    const process = animation ? undefined : PROCESSES.find((p) => p.id === id);
+    const process = animation ? undefined : [...PROCESSES, ...LOOKS].find((p) => p.id === id);
     if (!animation && !process) throw new Error(`There is no movement "${id}". Known: ${[...ANIMATIONS, ...PROCESSES].map((a) => a.id).join(', ')}.`);
     if (!this.moveOn || !this.mover) await this.setMoveMode(true);
     const mover = this.mover;
@@ -825,6 +833,10 @@ export class App {
       seconds: process.round.seconds,
       process,
       solid: new Set(this.partsNamed(takingPart(process, 'solid'))),
+      changes: null,
+      changesFor: '',
+      moved: [],
+      preparedMs: 0,
       at: Number.isFinite(at) ? Math.min(100, Math.max(0, at)) : 0,
       playing: false,
       speed: 1,
@@ -867,8 +879,39 @@ export class App {
       for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, 'works');
       this.model.setMarks(marks, stride.solid);
     }
+    if (stride.process.changes.length > 0) {
+      // The changes are made ready once for the parts that are there, and anew when a layer has arrived: finding
+      // each point's neighbours is the long part of a process's first pose.
+      const loaded = this.loadedLayers();
+      if (!stride.changes || stride.changesFor !== loaded) {
+        stride.changes?.rest();
+        for (const buffers of stride.moved) buffers.changed();
+        const points = new Map<string, PoseBuffers>();
+        const began = performance.now();
+        stride.changes = new PreparedChanges(stride.process.changes, (name) => {
+          const [index] = this.partsNamed([name]);
+          const buffers = index === undefined ? null : this.model.poseBuffers(index);
+          if (buffers) points.set(name, buffers);
+          return buffers;
+        });
+        stride.changesFor = loaded;
+        stride.preparedMs = Math.round(performance.now() - began);
+        stride.moved = stride.changes.movedParts().map((name) => points.get(name)!);
+      }
+      stride.changes.pose(curveValues(stride.process, stride.at));
+      for (const buffers of stride.moved) buffers.changed();
+    }
     stride.poses++;
     this.viewer.invalidate();
+  }
+
+  /** The layers whose parts are loaded, as one word: a change of it says that parts have arrived. */
+  private loadedLayers(): string {
+    return this.model
+      .layerStatesList()
+      .filter((l) => l.status === 'ready')
+      .map((l) => l.id)
+      .join(' ');
   }
 
   /** Sets the place in the stride by hand, in per cent of the stride of the right leg, and stops the play. */
@@ -942,7 +985,16 @@ export class App {
     const process = this.stride?.process;
     if (!process) throw new Error('No process is chosen.');
     const box = this.catalog.boundsOf(this.partsNamed(process.frame.parts));
-    this.navigation.flyTo(this.navigation.viewOfBox(box.min, box.max, 0.8, [0, 0, 1]), 0.7);
+    const fill = 0.8;
+    // Where the legend lies across the foot of the view, the box is drawn out downwards by as much, as for a
+    // stride, so that the framed parts stand above it.
+    const canvas = document.getElementById('view') as HTMLElement;
+    const legend = document.getElementById('move-legend');
+    const lies = legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight } : null;
+    const covered = legendShare('front', lies, { width: canvas.clientWidth, height: canvas.clientHeight });
+    const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
+    const below = share > 0 ? ((box.max[1] - box.min[1]) * share) / (1 - share) : 0;
+    this.navigation.flyTo(this.navigation.viewOfBox([box.min[0], box.min[1] - below, box.min[2]], box.max, fill, [0, 0, 1]), 0.7);
   }
 
   /** One step of the play, at every frame: the stride goes on by the clock, not by the frames, so a slow machine shows fewer poses of the same stride. */
@@ -1118,7 +1170,10 @@ export class App {
         rows: rowsAt(process, stride.at).map((row) => ({ name: row.name, does: row.does, note: row.note, source: row.source, parts: this.partsNamed(row.parts), unmarked: row.marks === false || row.parts.length === 0 })),
       },
       takesPart: process.takesPart.map((entry) => ({ name: entry.name, parts: this.partsNamed(entry.parts), seeThrough: entry.seeThrough ?? null, source: entry.source })),
-      drawn: process.changes.map((change) => ({ says: change.says, source: change.kind === 'shift' && change.held ? `${change.source}. Where it is held: ${change.held.source}` : change.source })),
+      drawn: process.changes.map((change) => ({
+        says: change.says,
+        source: change.kind === 'shift' ? (change.held ? `${change.source}. Where it is held: ${change.held.source}` : change.source) : change.reach ? `${change.source}. How far it reaches: ${change.reach.source}` : change.source,
+      })),
       frame: process.frame.name,
       life: process.round.life ?? null,
       floats: false,
@@ -1137,6 +1192,11 @@ export class App {
   /** Puts every joint back to its rest position, and leaves a predefined movement. */
   restJoints(): void {
     if (this.stride) {
+      // A process puts the parts that it moved back where they lie at rest.
+      if (this.stride.process) {
+        this.stride.changes?.rest();
+        for (const buffers of this.stride.moved) buffers.changed();
+      }
       this.stride = null;
       this.viewer.setFloor(false);
       this.viewer.setBodyLift(0);
@@ -1354,6 +1414,12 @@ export class App {
       seeThrough: takingPart(process, 'see-through'),
       // Where each curve of the file stands at this place.
       curves: Object.fromEntries(Object.entries(curveValues(process, stride.at)).map(([id, value]) => [id, Math.round(value * 10000) / 10000])),
+      // How far the point of each moved part that has gone farthest lies from its place at rest, in millimetres, by the part's name.
+      moved: stride.changes?.farthest() ?? {},
+      // The parts of the file's changes that are not loaded and so are left out, by their names.
+      waiting: stride.changes?.missing ?? [],
+      // How long it took to make the changes ready for the loaded parts, before the first pose, in milliseconds.
+      preparedMs: stride.preparedMs,
       posesPerSecond: stride.rate,
     };
   }
@@ -1513,7 +1579,7 @@ export class App {
     requestAnimationFrame(() => {
       this.uiQueued = false;
       // A layer that has just loaded is still at rest: bend it like the others.
-      const ready = this.model.layerStatesList().filter((l) => l.status === 'ready').map((l) => l.id).join(' ');
+      const ready = this.loadedLayers();
       if (ready !== this.readyLayers) {
         this.readyLayers = ready;
         this.mover?.partsArrived();

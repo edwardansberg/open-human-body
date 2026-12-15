@@ -1,0 +1,304 @@
+import { describe, expect, it } from 'vitest';
+import type { ProcessChange } from '../src/content/processes';
+import { FOLLOWED, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, weldOf, type PartPoints } from '../src/model/changes';
+
+/** A part from a list of points in millimetres. */
+const part = (points: [number, number, number][]): PartPoints => {
+  const rest = Float32Array.from(points.flatMap((p) => p.map((v) => v / 1000)));
+  return { rest, positions: rest.slice() };
+};
+/** A flat sheet in the plane y = `y`: points every `step` millimetres over x from x0 to x1 and z from 0 to 20. */
+const sheet = (x0: number, x1: number, y: number, step = 2): PartPoints => {
+  const points: [number, number, number][] = [];
+  for (let x = x0; x <= x1; x += step) for (let z = 0; z <= 20; z += step) points.push([x, y, z]);
+  return part(points);
+};
+const xOf = (p: PartPoints, i: number) => Math.round(p.rest[i * 3]! * 1000);
+/** How far point i has gone, in millimetres, by axis. */
+const gone = (p: PartPoints, i: number): [number, number, number] => [0, 1, 2].map((a) => Math.round((p.positions[i * 3 + a]! - p.rest[i * 3 + a]!) * 1e6) / 1000) as [number, number, number];
+const builder = 'builder: a test of the changes';
+const prepare = (changes: ProcessChange[], parts: Record<string, PartPoints>) => new PreparedChanges(changes, (name) => parts[name] ?? null);
+
+describe('finding the points near a place', () => {
+  // Points scattered by a fixed rule, so that the test is the same at every run.
+  let seed = 7;
+  const random = () => {
+    seed = (seed * 16807) % 2147483647;
+    return seed / 2147483647;
+  };
+  const sets = [0, 1, 2].map(() => Float32Array.from({ length: 900 }, () => random() * 0.3 - 0.1));
+  const near = new NearPoints(sets);
+  const all: [number, number, number][] = [];
+  sets.forEach((points, set) => {
+    for (let o = 0; o < points.length; o += 3) all.push([set, o, 0]);
+  });
+  const byHand = (x: number, y: number, z: number, count: number, reach: number) =>
+    all
+      .map(([set, o]) => [set, o, Math.hypot(sets[set]![o]! - x, sets[set]![o + 1]! - y, sets[set]![o + 2]! - z)] as [number, number, number])
+      .filter((hit) => hit[2] <= reach)
+      .sort((a, b) => a[2] - b[2])
+      .slice(0, count);
+
+  it('gives the same points as a search through all of them, near and far', () => {
+    for (let n = 0; n < 60; n++) {
+      const [x, y, z] = [random() * 0.5 - 0.2, random() * 0.5 - 0.2, random() * 0.5 - 0.2];
+      for (const [count, reach] of [
+        [1, 0.01],
+        [1, 0.5],
+        [16, 0.03],
+        [16, 0.15],
+        [16, 0.5],
+      ] as [number, number][]) {
+        const found = near.nearest(x, y, z, count, reach);
+        const wanted = byHand(x, y, z, count, reach);
+        expect(found.length, `${count} within ${reach} of ${x}, ${y}, ${z}`).toBe(wanted.length * 3);
+        // The distances are the same; two points at one distance may change places.
+        wanted.forEach((hit, k) => expect(found[k * 3 + 2]).toBeCloseTo(hit[2], 9));
+      }
+    }
+  });
+
+  it('gives the same on a lattice, where many points share a number and many lie equally far', () => {
+    const lattice: number[] = [];
+    for (let x = 0; x < 9; x++) for (let y = 0; y < 9; y++) for (let z = 0; z < 9; z++) lattice.push(x * 0.01, y * 0.01, z * 0.01);
+    const one = Float32Array.from(lattice);
+    const tree = new NearPoints([one, one.slice(0, 300)]);
+    const hand = (x: number, y: number, z: number, count: number, reach: number) => {
+      const out: number[] = [];
+      for (const points of [one, one.slice(0, 300)]) for (let o = 0; o < points.length; o += 3) out.push(Math.hypot(points[o]! - x, points[o + 1]! - y, points[o + 2]! - z));
+      return out.filter((v) => v <= reach).sort((a, b) => a - b).slice(0, count);
+    };
+    for (const [x, y, z] of [
+      [0.04, 0.04, 0.04],
+      [0.045, 0.045, 0.045],
+      [-0.02, 0.03, 0.1],
+      [0, 0, 0],
+      [0.081, 0.002, 0.04],
+    ] as [number, number, number][]) {
+      for (const [count, reach] of [
+        [1, 0.5],
+        [16, 0.5],
+        [16, 0.012],
+        [40, 0.03],
+      ] as [number, number][]) {
+        const found = tree.nearest(x, y, z, count, reach);
+        const wanted = hand(x, y, z, count, reach);
+        expect(found.length).toBe(wanted.length * 3);
+        wanted.forEach((far, k) => expect(found[k * 3 + 2]).toBeCloseTo(far, 6));
+        // Each found point is where the list says it is.
+        for (let k = 0; k < found.length; k += 3) {
+          const points = found[k] === 0 ? one : one.slice(0, 300);
+          expect(Math.hypot(points[found[k + 1]!]! - x, points[found[k + 1]! + 1]! - y, points[found[k + 1]! + 2]! - z)).toBeCloseTo(found[k + 2]!, 9);
+        }
+      }
+    }
+  });
+
+  it('finds nothing where there is nothing', () => {
+    expect(new NearPoints([]).nearest(0, 0, 0, 3, 1)).toEqual([]);
+    expect(near.nearest(5, 5, 5, 3, 0.2)).toEqual([]);
+  });
+});
+
+describe('a part that goes along a line', () => {
+  it('goes as far as its curve says, in the direction of the file', () => {
+    const lump = sheet(0, 10, 0);
+    const changes = prepare([{ kind: 'shift', curve: 'depth', parts: ['lump'], direction: 'down', millimetres: 12.5, says: '', source: builder }], { lump });
+    changes.pose({ depth: 1 });
+    for (let i = 0; i < lump.rest.length / 3; i++) expect(gone(lump, i)).toEqual([0, -12.5, 0]);
+    changes.pose({ depth: 0.4 });
+    expect(gone(lump, 3)).toEqual([0, -5, 0]);
+    changes.pose({ depth: 0 });
+    expect(gone(lump, 3)).toEqual([0, 0, 0]);
+    expect(changes.farthest()).toEqual({ lump: 0 });
+  });
+
+  it('stays at its edge where it is held, goes all the way far from it, and more and more between', () => {
+    // A sheet from x = 0 to 60; a wall stands at x = -1.
+    const dome = sheet(0, 60, 0);
+    const wall = part([0, 4, 8, 12, 16, 20].map((z) => [-1, 0, z] as [number, number, number]));
+    const changes = prepare(
+      [{ kind: 'shift', curve: 'depth', parts: ['dome'], direction: 'down', millimetres: 10, held: { by: ['wall'], from: 4, to: 30, source: builder }, says: '', source: builder }],
+      { dome, wall },
+    );
+    changes.pose({ depth: 1 });
+    let before = 0;
+    for (let i = 0; i < dome.rest.length / 3; i++) {
+      const x = xOf(dome, i);
+      const down = Math.abs(gone(dome, i)[1]);
+      if (x <= 2) expect(down, `at ${x} mm`).toBe(0);
+      if (x >= 30) expect(down, `at ${x} mm`).toBe(10);
+      expect(down).toBeGreaterThanOrEqual(0);
+      expect(down).toBeLessThanOrEqual(10);
+      // The points come column by column, x rising: no column goes less far than the one before, but for its own spread over z.
+      if (x > 2 && x < 30) expect(down).toBeGreaterThan(before - 1.5);
+      if (x > 2) before = Math.max(before, down);
+    }
+    expect(changes.farthest().dome).toBe(10);
+    expect(changes.movedParts()).toEqual(['dome']);
+  });
+
+  it('is carried by what holds it, when that has been moved before', () => {
+    const dome = sheet(0, 60, 0);
+    const wall = part([0, 4, 8, 12, 16, 20].map((z) => [-1, 0, z] as [number, number, number]));
+    const changes = prepare(
+      [
+        { kind: 'shift', curve: 'lift', parts: ['wall'], direction: 'up', millimetres: 6, says: '', source: builder },
+        { kind: 'shift', curve: 'depth', parts: ['dome'], direction: 'down', millimetres: 10, held: { by: ['wall'], from: 4, to: 30, source: builder }, says: '', source: builder },
+      ],
+      { dome, wall },
+    );
+    changes.pose({ depth: 1, lift: 1 });
+    // At the wall the sheet goes up with it; far from it, down.
+    expect(gone(dome, 0)).toEqual([0, 6, 0]);
+    expect(gone(dome, dome.rest.length / 3 - 1)).toEqual([0, -10, 0]);
+  });
+});
+
+describe('a part that follows', () => {
+  const leader = () => sheet(0, 60, 0);
+  const sink = (held = true): ProcessChange => ({
+    kind: 'shift',
+    curve: 'depth',
+    parts: ['leader'],
+    direction: 'down',
+    millimetres: 10,
+    ...(held ? { held: { by: ['wall'], from: 4, to: 30, source: builder } } : {}),
+    says: '',
+    source: builder,
+  });
+  const wall = () => part([0, 4, 8, 12, 16, 20].map((z) => [-1, 0, z] as [number, number, number]));
+
+  it('goes point by point with what lies next to it', () => {
+    // A second sheet two millimetres above the first.
+    const above = sheet(0, 60, 2);
+    const parts = { leader: leader(), wall: wall(), above };
+    const changes = prepare([sink(), { kind: 'follow', parts: ['above'], after: ['leader'], says: '', source: builder }], parts);
+    changes.pose({ depth: 1 });
+    for (let i = 0; i < above.rest.length / 3; i++) {
+      const x = xOf(above, i);
+      const down = -gone(above, i)[1];
+      if (x <= 0) expect(down).toBeLessThan(0.5);
+      if (x >= 36) expect(down).toBeCloseTo(10, 1);
+    }
+    // In the band it goes as the sheet under it goes, within a millimetre.
+    const under = parts.leader;
+    for (let i = 0; i < above.rest.length / 3; i++) expect(Math.abs(gone(above, i)[1] - gone(under, i)[1])).toBeLessThan(1);
+  });
+
+  it('follows less and less the farther it lies, where the file gives it a reach', () => {
+    // A column of points that stands on the middle of the sheet and rises 200 millimetres.
+    const column = part(Array.from({ length: 41 }, (_, k) => [50, 2 + k * 5, 10] as [number, number, number]));
+    const changes = prepare(
+      [sink(false), { kind: 'follow', parts: ['column'], after: ['leader'], reach: { from: 10, to: 150, source: builder }, says: '', source: builder }],
+      { leader: leader(), column },
+    );
+    changes.pose({ depth: 1 });
+    let before = 10.001;
+    for (let k = 0; k < 41; k++) {
+      const height = 2 + k * 5;
+      const down = Math.abs(gone(column, k)[1]);
+      if (height <= 10) expect(down).toBeCloseTo(10, 3);
+      if (height >= 150) expect(down).toBe(0);
+      expect(down).toBeLessThanOrEqual(before);
+      before = down;
+    }
+    // Half way through the reach it goes half the way.
+    expect(-gone(column, 15)[1]).toBeCloseTo(10 * (1 - smooth((77 - 10) / 140)), 2);
+  });
+
+  it('stays where a still part lies nearer than a moved one', () => {
+    const lump = part([
+      [50, 3, 10],
+      [50, 40, 10],
+    ]);
+    const roof = sheet(0, 60, 42);
+    const changes = prepare([sink(false), { kind: 'follow', parts: ['lump'], after: ['leader', 'roof'], says: '', source: builder }], { leader: leader(), lump, roof });
+    changes.pose({ depth: 1 });
+    expect(-gone(lump, 0)[1]).toBeGreaterThan(9);
+    expect(-gone(lump, 1)[1]).toBeLessThan(1);
+  });
+
+  it('goes as one stiff piece by the largest way of what touches it', () => {
+    // A block that lies on the sheet from its held edge to its middle: its points would go different ways alone.
+    const block = part([
+      [2, 1, 10],
+      [20, 1, 10],
+      [40, 1, 10],
+      [40, 60, 10],
+    ]);
+    const changes = prepare([sink(), { kind: 'follow', parts: ['block'], after: ['leader'], whole: true, says: '', source: builder }], { leader: leader(), wall: wall(), block });
+    changes.pose({ depth: 1 });
+    for (let i = 0; i < 4; i++) expect(gone(block, i)).toEqual([0, -10, 0]);
+    changes.pose({ depth: 0.5 });
+    for (let i = 0; i < 4; i++) expect(gone(block, i)).toEqual([0, -5, 0]);
+    expect(TOUCHING).toBe(0.01);
+  });
+
+  it('goes with the nearest leading point when it touches none', () => {
+    const far = part([[30, 80, 10]]);
+    const changes = prepare([sink(false), { kind: 'follow', parts: ['far'], after: ['leader'], whole: true, says: '', source: builder }], { leader: leader(), far });
+    changes.pose({ depth: 1 });
+    expect(gone(far, 0)).toEqual([0, -10, 0]);
+  });
+
+  it('is put back to rest, and a part that is not there is named and left out', () => {
+    const above = sheet(0, 60, 2);
+    const changes = prepare(
+      [sink(false), { kind: 'follow', parts: ['above', 'missing'], after: ['leader', 'gone'], says: '', source: builder }],
+      { leader: leader(), above },
+    );
+    expect(changes.missing).toEqual(['missing', 'gone']);
+    changes.pose({ depth: 1 });
+    expect(changes.farthest().above).toBeGreaterThan(9);
+    changes.rest();
+    expect(changes.farthest()).toEqual({ leader: 0, above: 0 });
+    expect(FOLLOWED).toBe(16);
+  });
+});
+
+describe('the light on a part that changed its shape', () => {
+  it('falls on its new shape, and does not show a seam where the file holds a place twice', () => {
+    // Two triangles side by side in the plane y = 0; the corner they share is held twice, as at a seam.
+    const rest = Float32Array.from([0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1].map((v) => v / 100));
+    const triangles = [0, 1, 2, 3, 4, 5];
+    const weld = weldOf(rest);
+    expect([...weld]).toEqual([0, 1, 2, 2, 1, 5]);
+    const normals = new Float32Array(18);
+    normalsOf(rest, triangles, weld, normals);
+    for (let i = 0; i < 6; i++) expect([normals[i * 3], normals[i * 3 + 1], normals[i * 3 + 2]].map((v) => Math.round(v! * 1000) / 1000)).toEqual([0, 1, 0]);
+    // The far corner of the second triangle is lifted: the shared corners lean, both copies alike.
+    const lifted = rest.slice();
+    lifted[16] = 0.005;
+    normalsOf(lifted, triangles, weld, normals);
+    expect(normals[6]).toBe(normals[9]);
+    expect(normals[7]).toBe(normals[10]);
+    expect(normals[7]).toBeLessThan(1);
+    expect(Math.hypot(normals[6]!, normals[7]!, normals[8]!)).toBeCloseTo(1, 6);
+    expect([normals[0], normals[1], normals[2]].map((v) => Math.round(v! * 1000) / 1000)).toEqual([0, 1, 0]);
+  });
+
+  it('is worked out anew for a part that a change bends, and left as at rest for a part that goes as a whole', () => {
+    const flat = (): PartPoints => {
+      const rest = Float32Array.from([0, 0, 0, 0, 0, 20, 60, 0, 0, 60, 0, 20].map((v) => v / 1000));
+      const up = Float32Array.from([0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0]);
+      return { rest, positions: rest.slice(), triangles: [0, 1, 2, 2, 1, 3], restNormals: up, normals: up.slice() };
+    };
+    const bent = flat();
+    const stiff = flat();
+    const wall = part([[-1, 0, 10]]);
+    const changes = prepare(
+      [
+        { kind: 'shift', curve: 'depth', parts: ['bent'], direction: 'down', millimetres: 10, held: { by: ['wall'], from: 4, to: 30, source: builder }, says: '', source: builder },
+        { kind: 'shift', curve: 'depth', parts: ['stiff'], direction: 'down', millimetres: 10, says: '', source: builder },
+      ],
+      { bent, stiff, wall },
+    );
+    changes.pose({ depth: 1 });
+    expect(bent.normals![0]).not.toBe(0);
+    expect(Math.hypot(bent.normals![0]!, bent.normals![1]!, bent.normals![2]!)).toBeCloseTo(1, 6);
+    expect([...stiff.normals!]).toEqual([...stiff.restNormals!]);
+    changes.rest();
+    expect([...bent.normals!]).toEqual([...bent.restNormals!]);
+  });
+});

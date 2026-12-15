@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type AnimationKey } from '../src/content/animations';
-import { PROCESSES, type Process } from '../src/content/processes';
+import { LOOKS, PROCESSES, type Process } from '../src/content/processes';
 import { curveValue, curveValues, DIRECTIONS, ledBy, movedAlong, processFaults, roundPhaseAt, rowsAt, takingPart } from '../src/model/process';
 import { curveAt } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
@@ -168,11 +168,11 @@ describe('the rules of a process file', () => {
 
 describe('the files of the processes', () => {
   it('have ids of their own, also against the predefined movements: one key of a link opens either', () => {
-    const ids = [...ANIMATIONS, ...PROCESSES].map((file) => file.id);
+    const ids = [...ANIMATIONS, ...PROCESSES, ...LOOKS].map((file) => file.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  for (const process of PROCESSES) {
+  for (const process of [...PROCESSES, ...LOOKS]) {
     it(`${process.id} keeps every rule`, () => {
       expect(faults(process)).toEqual([]);
     });
@@ -181,5 +181,83 @@ describe('the files of the processes', () => {
   it('are opened by the link\'s key of the movements', () => {
     expect(encodeState({ stride: { id: 'made-up', at: 35 } })).toBe('stride=made-up:35');
     expect(decodeState('#stride=made-up:35').stride).toEqual({ id: 'made-up', at: 35 });
+  });
+});
+
+// Criterion P2 for quiet breathing: the parts that Gray's passages name, as the workspace's notes list them
+// (docs/workstreams/active/feat-processes/sources.md), written out here from the model's names and not from the file.
+describe('quiet breathing', () => {
+  const breathing = PROCESSES.find((p) => p.id === 'breathing')!;
+  const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+  const both = (f: (side: string) => string[]) => ['left', 'right'].flatMap(f);
+  const named = [
+    'diaphragm',
+    'pericardium',
+    'stomach',
+    ...['ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix'].map((n) => `hepatovenous segment ${n}`),
+    'caudate lobe of liver',
+    ...both((side) => ORD.map((o) => `${side} ${o} rib`)),
+    ...both((side) => ORD.slice(0, 7).map((o) => `${side} ${o} costal cartilage`)),
+    ...both((side) => ORD.slice(7, 10).map((o) => `${side} costal cartilage of ${o} rib`)),
+    'manubrium',
+    'body of sternum',
+    ...both((side) => [`${side} quadratus lumborum muscle`]),
+    'superior lobe of left lung',
+    'inferior lobe of left lung',
+    'superior lobe of right lung',
+    'middle lobe of right lung',
+    'inferior lobe of right lung',
+    'external intercostal muscle',
+    'internal intercostal muscle',
+    ...both((side) => [`${side} rectus abdominis muscle`, `${side} external oblique`, `${side} internal abdominal oblique muscle`, `${side} transversus abdominis muscle`]),
+  ];
+  const inModel = new Set(index.parts.map((part) => part.name));
+  const taking = new Set(takingPart(breathing));
+
+  it('names under "takes part" every part that the text names and the model has', () => {
+    for (const name of named) expect(inModel.has(name), `${name} is in the model`).toBe(true);
+    expect(named.filter((name) => !taking.has(name))).toEqual([]);
+    // Beyond the text's own list the file has the spleen and the heart's parts, and says so at their entries.
+    const beyond = [...taking].filter((name) => !named.includes(name));
+    expect(beyond.filter((name) => name !== 'spleen' && index.parts.find((part) => part.name === name)!.group !== 'heart')).toEqual([]);
+    expect(beyond).toContain('spleen');
+  });
+
+  it('moves and marks only parts that take part, and draws solid the diaphragm and the lungs alone', () => {
+    for (const change of breathing.changes) expect(change.parts.filter((name) => !taking.has(name))).toEqual([]);
+    for (const row of breathing.rows) expect(row.parts.filter((name) => !taking.has(name))).toEqual([]);
+    expect(takingPart(breathing, 'solid').sort()).toEqual(
+      ['diaphragm', 'inferior lobe of left lung', 'inferior lobe of right lung', 'middle lobe of right lung', 'superior lobe of left lung', 'superior lobe of right lung'].sort(),
+    );
+    // What a change moves: the diaphragm, the lobes, and what the dome carries.
+    expect(movedAlong(breathing)).toEqual([]);
+  });
+
+  it('is deepest where breathing in ends, by the file, and marks the diaphragm there and nothing else', () => {
+    const end = breathing.phases.find((phase) => phase.id === 'in')!.to;
+    expect(end).toBe(43);
+    let deepest = 0;
+    for (let at = 0; at <= 100; at += 0.5) if (curveValue(breathing.curves[0]!, at) > curveValue(breathing.curves[0]!, deepest)) deepest = at;
+    expect(deepest).toBe(end);
+    expect(curveValue(breathing.curves[0]!, end)).toBe(1);
+    expect(curveValue(breathing.curves[0]!, 0)).toBe(0);
+    // The curve rises all through breathing in and falls all through breathing out.
+    for (let at = 0.5; at <= 100; at += 0.5) {
+      const step = curveValue(breathing.curves[0]!, at) - curveValue(breathing.curves[0]!, at - 0.5);
+      if (at <= end) expect(step, `at ${at}`).toBeGreaterThan(0);
+      else expect(step, `at ${at}`).toBeLessThan(0);
+    }
+    const marked = (at: number) => rowsAt(breathing, at).filter((row) => row.marks !== false).flatMap((row) => row.parts);
+    expect(marked(20)).toEqual(['diaphragm']);
+    expect(marked(70)).toEqual([]);
+    const shift = breathing.changes[0]!;
+    expect(shift.kind === 'shift' && shift.millimetres).toBe(12.5);
+  });
+
+  it('has one other look by link, with the intercostal muscles marked', () => {
+    const look = LOOKS.find((p) => p.id === 'breathing-marked')!;
+    const marked = rowsAt(look, 20).filter((row) => row.marks !== false).flatMap((row) => row.parts);
+    expect(marked.sort()).toEqual(['diaphragm', 'external intercostal muscle', 'internal intercostal muscle']);
+    expect(look.changes).toBe(breathing.changes);
   });
 });
