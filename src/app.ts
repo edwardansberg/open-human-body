@@ -4,7 +4,7 @@
 import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
-import { PROCESSES, type Process } from './content/processes';
+import { LOOKS, PROCESSES, type Process } from './content/processes';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { PreparedChanges } from './model/changes';
@@ -775,7 +775,7 @@ export class App {
       return;
     }
     const animation = ANIMATIONS.find((a) => a.id === id);
-    const process = animation ? undefined : PROCESSES.find((p) => p.id === id);
+    const process = animation ? undefined : [...PROCESSES, ...LOOKS].find((p) => p.id === id);
     if (!animation && !process) throw new Error(`There is no movement "${id}". Known: ${[...ANIMATIONS, ...PROCESSES].map((a) => a.id).join(', ')}.`);
     if (!this.moveOn || !this.mover) await this.setMoveMode(true);
     const mover = this.mover;
@@ -1191,7 +1191,14 @@ export class App {
       takesPart: process.takesPart.map((entry) => ({ name: entry.name, parts: this.partsNamed(entry.parts), seeThrough: entry.seeThrough ?? null, source: entry.source })),
       drawn: process.changes.map((change) => ({
         says: change.says,
-        source: change.kind === 'shift' ? (change.held ? `${change.source}. Where it is held: ${change.held.source}` : change.source) : change.reach ? `${change.source}. How far it reaches: ${change.reach.source}` : change.source,
+        source:
+          change.kind === 'shift'
+            ? change.held
+              ? `${change.source}. Where it is held: ${change.held.source}`
+              : change.source
+            : change.kind === 'follow' && change.reach
+              ? `${change.source}. How far it reaches: ${change.reach.source}`
+              : change.source,
       })),
       frame: process.frame.name,
       life: process.round.life ?? null,

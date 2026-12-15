@@ -4,7 +4,7 @@ A process of the body in the Move mode, such as quiet breathing: something the b
 
 A process is one data file. You write the file, add one line to a list, run two commands, and look at the result. You do not change the code of the app.
 
-Read first what a process is and is not. It is a drawing from what a named text says, not a simulation. The app moves named parts along a straight line by a number that goes through the round, and lets other parts follow them. It knows nothing of pressure, flow or force. The parts that are marked are the ones a text names, not ones the app works out.
+Read first what a process is and is not. It is a drawing from what a named text says, not a simulation. The app moves named parts along a straight line, or shrinks them toward their own middle, by a number that goes through the round, and lets other parts follow them. It knows nothing of pressure, flow or force. The parts that are marked are the ones a text names, not ones the app works out.
 
 ## The pieces
 
@@ -147,6 +147,7 @@ What the drawing moves, in the order in which it is worked out. A change that fo
 
 - `shift`: the parts go along a straight line, `up`, `down`, `forward`, `backward`, `left` or `right` as the body stands, by `millimetres` where the curve stands at 1. With `held`, a part that is fastened at its edge keeps that edge: its points within `from` millimetres of the parts named under `by` stay with them, its points farther away than `to` go the whole way, and between the two the way grows smoothly.
 - `follow`: each point of the parts goes with the nearest points of the parts named under `after`. A leading part that no change moves holds its neighbours where they are: name the bones that a soft part lies at, and it stays at them. With `whole: true` the parts go as one stiff piece. With `reach`, the following fades with the distance from the leading parts.
+- `shrink`: each part grows smaller toward its own middle, the same in every direction, and larger again. The curve gives the share of its volume at rest that the part has given up: 0 is the model's own size, 0.64 leaves 36 per cent of the volume, and no key may reach 1. A file cannot make a part larger than the model has it. The heart's beat uses it for the blood in the four chambers, and its walls follow.
 
 Each change has `says`, one line for the panel under "How it is drawn", and its `source`. Say there what is drawn and not measured. A part that a change moves and that does not stand under `takesPart` is named in that line.
 
@@ -158,7 +159,7 @@ While a part that holds or leads a change is not loaded yet, the change waits an
 
 ## What a file cannot say
 
-- A part that turns or swells: a rib that rises about its joints, a chamber that shrinks. The two kinds of change move points along a line.
+- A part that turns, or that swells beyond its size in the model, or that changes its shape as it shrinks: a rib that rises about its joints, a ventricle that shortens from its base to its tip and twists.
 - Two processes at once.
 - A round that does not repeat, or whose parts change their order.
 - Anything that flows: air, blood, food.

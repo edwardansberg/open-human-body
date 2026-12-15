@@ -509,7 +509,7 @@
       "source": "gray: p. 407, the organs can go down because the wall of the belly is elastic, up to a limit"
     },
     {
-      "says": "The great vessels at the heart, the gullet and the pleura do not go with the parts that move; where they are switched on, they stand still.",
+      "says": "The gullet and the pleura do not go with the parts that move; where they are switched on, they stand still.",
       "source": "builder: from what this drawing leaves out"
     },
     {
@@ -523,6 +523,10 @@
     {
       "says": "The rhythm set by the brain, the pressure in the chest that draws the air in, and the breath of work or of sleep.",
       "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "Where the great vessels leave the heart. The heart sinks with the dome by up to 12.5 millimetres as one piece, and the aorta, the pulmonary artery and the veins stand still: with the layer of vessels switched on, a gap of up to 12 millimetres opens between the heart and their roots at the end of breathing in.",
+      "source": "builder: measured in this drawing at 43 per cent of the breath; the vessels take no part in this process"
     }
   ]
 }

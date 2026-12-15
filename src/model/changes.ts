@@ -1,11 +1,11 @@
 // The changes of a process, worked out on the points of the model's parts:
 // a part goes along a line, held at its edge or not; a part follows what lies
-// beside it. Pure reckoning over arrays of points; nothing here knows the 3D
+// beside it; a part shrinks toward its own middle. Pure reckoning over arrays of points; nothing here knows the 3D
 // view or the page. src/content/processes.ts describes a change.
 //
 // Lengths are metres, as in the model; a file gives millimetres.
 import type { ProcessChange } from '../content/processes';
-import { DIRECTIONS } from './process';
+import { DIRECTIONS, ledBy } from './process';
 
 /** A part's points: where they lie at rest and where they are drawn, x y z each. The drawn ones are written here. */
 export interface PartPoints {
@@ -195,6 +195,8 @@ interface Ready {
   width: number;
   /** For a part that follows as one piece: the leading points that touch it, as set and place. */
   touching: Int32Array | null;
+  /** For a part that shrinks: its middle at rest, x y z, one for each moved part. */
+  middles: Float64Array | null;
 }
 
 /** The changes of a process made ready for the parts that are there, to be posed at any place of the round. */
@@ -227,12 +229,18 @@ export class PreparedChanges {
     };
     for (const change of changes) {
       const there = change.parts.map(get).filter((part): part is PartPoints => part !== null);
-      const leading = change.kind === 'follow' ? change.after : (change.held?.by ?? []);
+      const leading = ledBy(change);
       const leaders = leading.map(get).filter((part): part is PartPoints => part !== null);
       const moved = leaders.length < leading.length ? [] : there;
-      const ready: Ready = { change, moved, leaders, share: [], from: [], weight: [], width: 0, touching: null };
+      const ready: Ready = { change, moved, leaders, share: [], from: [], weight: [], width: 0, touching: null, middles: null };
       const near = leaders.length > 0 ? new NearPoints(leaders.map((part) => part.rest)) : null;
-      if (change.kind === 'shift') {
+      if (change.kind === 'shrink') {
+        ready.middles = new Float64Array(moved.length * 3);
+        moved.forEach((part, n) => {
+          ready.middles!.set(middleOf(part.rest, part.triangles), n * 3);
+          this.shaped.add(part);
+        });
+      } else if (change.kind === 'shift') {
         const held = change.held;
         ready.width = 1;
         for (const part of moved) {
@@ -346,7 +354,25 @@ export class PreparedChanges {
     for (const ready of this.ready) for (const part of ready.moved) part.positions.set(part.rest);
     for (const ready of this.ready) {
       const { change, leaders } = ready;
-      if (change.kind === 'shift') {
+      if (change.kind === 'shrink') {
+        // The same in every direction: a part that keeps the share v of its volume keeps the cube root of v of every length.
+        const given = Math.min(Math.max(values[change.curve] ?? 0, 0), 0.999);
+        const less = Math.cbrt(1 - given) - 1;
+        if (less === 0) continue;
+        ready.moved.forEach((part, n) => {
+          const mx = ready.middles![n * 3]!;
+          const my = ready.middles![n * 3 + 1]!;
+          const mz = ready.middles![n * 3 + 2]!;
+          const p = part.positions;
+          const r = part.rest;
+          // From where the point lies at rest, so that a change before this one that moved the part is kept.
+          for (let o = 0; o < p.length; o += 3) {
+            p[o] = p[o]! + (r[o]! - mx) * less;
+            p[o + 1] = p[o + 1]! + (r[o + 1]! - my) * less;
+            p[o + 2] = p[o + 2]! + (r[o + 2]! - mz) * less;
+          }
+        });
+      } else if (change.kind === 'shift') {
         const [dx, dy, dz] = DIRECTIONS[change.direction];
         const way = (change.millimetres / 1000) * (values[change.curve] ?? 0);
         ready.moved.forEach((part, n) => {
@@ -459,6 +485,57 @@ export class PreparedChanges {
     this.far = out;
     return out;
   }
+}
+
+/**
+ * The middle of a part: of a surface with triangles, the middle of what it encloses, reckoned from its triangles
+ * as if it were closed; of points alone, or of a surface that encloses nothing, their mean.
+ */
+export function middleOf(points: Float32Array, triangles?: ArrayLike<number> | null): [number, number, number] {
+  const count = points.length / 3;
+  let mx = 0;
+  let my = 0;
+  let mz = 0;
+  for (let o = 0; o < points.length; o += 3) {
+    mx += points[o]!;
+    my += points[o + 1]!;
+    mz += points[o + 2]!;
+  }
+  if (count > 0) {
+    mx /= count;
+    my /= count;
+    mz /= count;
+  }
+  if (!triangles || triangles.length < 12) return [mx, my, mz];
+  // Each triangle with the mean of the points makes a small pyramid; the middle is the pyramids' middles, each by its volume.
+  let volume = 0;
+  let cx = 0;
+  let cy = 0;
+  let cz = 0;
+  let size = 0;
+  for (let t = 0; t + 2 < triangles.length; t += 3) {
+    const a = triangles[t]! * 3;
+    const b = triangles[t + 1]! * 3;
+    const c = triangles[t + 2]! * 3;
+    const ax = points[a]! - mx;
+    const ay = points[a + 1]! - my;
+    const az = points[a + 2]! - mz;
+    const bx = points[b]! - mx;
+    const by = points[b + 1]! - my;
+    const bz = points[b + 2]! - mz;
+    const cx2 = points[c]! - mx;
+    const cy2 = points[c + 1]! - my;
+    const cz2 = points[c + 2]! - mz;
+    const v = (ax * (by * cz2 - bz * cy2) + ay * (bz * cx2 - bx * cz2) + az * (bx * cy2 - by * cx2)) / 6;
+    volume += v;
+    size += Math.abs(v);
+    cx += (v * (ax + bx + cx2)) / 4;
+    cy += (v * (ay + by + cy2)) / 4;
+    cz += (v * (az + bz + cz2)) / 4;
+  }
+  // A sheet, or a surface with as much turned one way as the other, encloses nothing to speak of.
+  if (size === 0 || Math.abs(volume) < size * 0.5) return [mx, my, mz];
+  return [mx + cx / volume, my + cy / volume, mz + cz / volume];
 }
 
 /**

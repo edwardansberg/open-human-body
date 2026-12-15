@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type AnimationKey } from '../src/content/animations';
-import { PROCESSES, type Process } from '../src/content/processes';
+import { LOOKS, PROCESSES, type Process } from '../src/content/processes';
 import { curveValue, curveValues, DIRECTIONS, ledBy, marksOf, movedAlong, processFaults, roundPhaseAt, rowsAt, sentencesOf, takingPart } from '../src/model/process';
 import { curveAt } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
@@ -177,6 +177,19 @@ describe('the rules of a process file', () => {
     expect(row((r) => void (r.today = { says: 'The text of today says another thing of it.', source: 'builder: because it seems so to me' })).join('\n')).toMatch(/needs a text/);
   });
 
+  it('hold a part that shrinks to a curve that gives up less than the whole', () => {
+    const shrinking = (value: number, curve = 'depth') =>
+      faults(
+        changed((p) => {
+          p.curves[0]!.keys[1]!.value = value;
+          p.changes.push({ kind: 'shrink', curve, parts: ['spleen'], says: 'The spleen grows smaller about its middle and comes back; made up, and the spleen is named here.', source: 'builder: made up for the tests, as the rest of this file' });
+        }),
+      );
+    expect(shrinking(0.64)).toEqual([]);
+    expect(shrinking(1).join('\n')).toMatch(/lie from 0 up to but not 1/);
+    expect(shrinking(0.5, 'breadth').join('\n')).toMatch(/there is no curve "breadth"/);
+  });
+
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {
     expect(faults(changed((p) => void (p.round.life = 'In life this takes about four hours.')))).toEqual([]);
     expect(faults(changed((p) => void (p.round.life = 'Hours.'))).join('\n')).toMatch(/"life" says life's time/);
@@ -185,11 +198,11 @@ describe('the rules of a process file', () => {
 
 describe('the files of the processes', () => {
   it('have ids of their own, also against the predefined movements: one key of a link opens either', () => {
-    const ids = [...ANIMATIONS, ...PROCESSES].map((file) => file.id);
+    const ids = [...ANIMATIONS, ...PROCESSES, ...LOOKS].map((file) => file.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  for (const process of PROCESSES) {
+  for (const process of [...PROCESSES, ...LOOKS]) {
     it(`${process.id} keeps every rule`, () => {
       expect(faults(process)).toEqual([]);
     });
@@ -292,10 +305,122 @@ describe('quiet breathing', () => {
     expect(belly.marks).toBe(false);
     expect(marksOf(breathing)).toEqual(['works', 'differs']);
     // The second look of the handover, with the intercostal sheets marked, is not in the app.
-    expect(PROCESSES.map((p) => p.id)).toEqual(['breathing']);
+    expect(PROCESSES.map((p) => p.id)).not.toContain('breathing-marked');
   });
 
   it('keeps every note in the panel to three sentences', () => {
     for (const row of breathing.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
+  });
+});
+
+describe('the heart\'s beat', () => {
+  const heart = PROCESSES.find((process) => process.id === 'heartbeat')!;
+  // The parts that Gray's passage names and the model has, listed in the notes on the texts before the file's rows
+  // were written (sources.md, "The heart's beat"): P2.
+  const blood = ['left atrium', 'right atrium', 'left ventricle', 'right ventricle'].map((chamber) => `cavity of ${chamber}`);
+  const walls = ['wall of left atrium', 'wall of right atrium', 'wall of ventricle'];
+  const named = [
+    ...blood,
+    ...walls,
+    ...['anterior', 'posterior', 'septal'].map((leaflet) => `${leaflet} leaflet of tricuspid valve`),
+    ...['anterior', 'posterior'].map((leaflet) => `${leaflet} leaflet of mitral valve`),
+    ...['anterior', 'posterior', 'septal'].map((muscle) => `${muscle} papillary muscle of right ventricle`),
+    'anterolateral head of lateral papillary muscle of left ventricle',
+    'lateral papillary muscle of left ventricle',
+    'inferior papillary muscle of left ventricle',
+    ...['left anterior', 'right anterior', 'posterior'].map((cusp) => `${cusp} cusp of pulmonary valve`),
+    ...['anterior', 'left posterior', 'right posterior'].map((cusp) => `${cusp} cusp of aortic valve`),
+    'pulmonary trunk',
+    'ascending aorta',
+    'superior vena cava',
+    'inferior vena cava',
+    ...['left superior', 'left inferior', 'right superior', 'right inferior'].map((vein) => `${vein} pulmonary vein`),
+  ];
+  const inModel = new Map(index.parts.map((part) => [part.name, part]));
+  const curve = (id: string) => heart.curves.find((c) => c.id === id)!;
+
+  it('names under "takes part" the parts of the notes\' list, each found in the model, and no other', () => {
+    expect(named).toHaveLength(32);
+    for (const name of named) expect(inModel.has(name), `${name} is in the model`).toBe(true);
+    expect([...takingPart(heart)].sort()).toEqual([...named].sort());
+    // The heart's own parts lie in the layer of organs, the vessels in theirs: the file switches both on.
+    expect([...new Set(named.map((name) => inModel.get(name)!.layer))].sort()).toEqual([...heart.layers].sort());
+  });
+
+  it('draws solid the blood, the valves and the papillary muscles, and see-through the walls and the vessels', () => {
+    const solid = takingPart(heart, 'solid');
+    for (const name of blood) expect(solid).toContain(name);
+    for (const name of [...walls, 'ascending aorta', 'pulmonary trunk', 'superior vena cava']) expect(solid).not.toContain(name);
+    for (const change of heart.changes) expect(change.parts.filter((name) => !named.includes(name))).toEqual([]);
+    expect(movedAlong(heart)).toEqual([]);
+  });
+
+  it('has the atria at work first and the ventricles after, by Gray\'s tenths, and never both', () => {
+    expect(heart.round.seconds).toBe(0.8);
+    expect(heart.phases.map((phase) => [phase.from, phase.to])).toEqual([[0, 12.5], [12.5, 50], [50, 100]]);
+    for (let at = 0; at < 100; at += 0.5) {
+      const working = rowsAt(heart, at).map((row) => row.name);
+      const atria = working.includes('The walls of the two atria');
+      const ventricles = working.includes('The wall of the two ventricles');
+      expect(atria, `atria at ${at}`).toBe(at < 12.5);
+      expect(ventricles, `ventricles at ${at}`).toBe(at >= 12.5 && at < 50);
+      expect(atria && ventricles).toBe(false);
+      // The papillary muscles work with the ventricles and are named in words only.
+      expect(working.includes('The papillary muscles')).toBe(ventricles);
+    }
+    expect(heart.rows.find((row) => row.name === 'The papillary muscles')!.marks).toBe(false);
+    for (const row of heart.rows) expect(row.source).toMatch(/^gray: /);
+  });
+
+  it('empties each chamber by its text\'s share, and has each fullest and emptiest where the file\'s phases end', () => {
+    // Zhan 2016: the ventricles throw out 64 and 58 per cent. Maceira 2016: the atria give up 59 and 56 per cent in all.
+    const most = { leftventricle: 0.64, rightventricle: 0.58, leftatrium: 0.59, rightatrium: 0.56 } as const;
+    for (const [id, share] of Object.entries(most)) {
+      const ventricle = id.endsWith('ventricle');
+      let emptiest = 0;
+      let fullest = 0;
+      for (let at = 0; at < 100; at += 0.5) {
+        const value = curveValue(curve(id), at);
+        expect(value, `${id} at ${at}`).toBeGreaterThanOrEqual(0);
+        expect(value, `${id} at ${at}`).toBeLessThanOrEqual(share);
+        if (value > curveValue(curve(id), emptiest)) emptiest = at;
+        if (value < curveValue(curve(id), fullest)) fullest = at;
+      }
+      expect(curveValue(curve(id), emptiest)).toBe(share);
+      expect(emptiest, id).toBe(ventricle ? 50 : 12.5);
+      expect(fullest, id).toBe(ventricle ? 12.5 : 50);
+      expect(curve(id).keys.every((key) => key.source.startsWith(ventricle ? 'zhan: ' : 'maceira: '))).toBe(true);
+    }
+    // Before they contract the atria have given up 35 and 36 per cent already (Maceira, tables 1 and 6).
+    expect(curveValue(curve('leftatrium'), 0)).toBe(0.35);
+    expect(curveValue(curve('rightatrium'), 0)).toBe(0.36);
+    // Each blood space shrinks to its own curve, and nothing else shrinks.
+    const shrinks = heart.changes.filter((change) => change.kind === 'shrink');
+    expect(shrinks.map((change) => [change.curve, change.parts])).toEqual([
+      ['leftatrium', ['cavity of left atrium']],
+      ['rightatrium', ['cavity of right atrium']],
+      ['leftventricle', ['cavity of left ventricle']],
+      ['rightventricle', ['cavity of right ventricle']],
+    ]);
+  });
+
+  it('marks the walls while they work, and has a second look for the handover in which nothing is marked', () => {
+    const marked = (process: Process, at: number) => rowsAt(process, at).filter((row) => row.marks !== false).flatMap((row) => row.parts);
+    expect(marked(heart, 6)).toEqual(['wall of left atrium', 'wall of right atrium']);
+    expect(marked(heart, 30)).toEqual(['wall of ventricle']);
+    expect(marked(heart, 75)).toEqual([]);
+    expect(marksOf(heart)).toEqual(['works']);
+    const plain = LOOKS.find((look) => look.id === 'heartbeat-plain')!;
+    expect(faults(plain)).toEqual([]);
+    for (let at = 0; at < 100; at += 0.5) expect(marked(plain, at)).toEqual([]);
+    expect(marksOf(plain)).toEqual([]);
+    expect(plain.curves).toEqual(heart.curves);
+    expect(plain.changes).toEqual(heart.changes);
+    // A look is not on the panel's list.
+    expect(PROCESSES.map((process) => process.id)).toEqual(['breathing', 'heartbeat']);
+  });
+
+  it('keeps every note in the panel to three sentences', () => {
+    for (const process of [heart, ...LOOKS]) for (const row of process.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
   });
 });

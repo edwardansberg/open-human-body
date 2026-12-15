@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: build-8
+State revision: build-9
 Status: Implementing
 Current gate: the heart's beat, slice 4, handed over for the owner session's look
-Next action: Agent: the owner's repairs to quiet breathing, slice 3, then the heart: sources, file, two ways for the walls.
+Next action: Agent: the heart's file is built with both ways for the walls; its review, the evidence and the handover.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -18,7 +18,7 @@ Excluded: two processes at once; sound; the heart's electrical spread; a second 
 ## Decisions and authorization
 
 - The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) names this goal after running and makes the owner session's approval, acceptance and word to merge and release the human's, for every release before 1.0. A download beyond the named ones is the human's; none is asked. A refused step is stopped and its text goes to the owner session.
-- The owner session approved the plan at `0f3f708` on 2026-12-15 up to slice 0's result, and on that result at `77106d2` gave its word for slices 1 and 2: [approval](/docs/workstreams/active/feat-processes/approval.md). Its standing conditions: after every slice a list of what entered the repository from a text or a data set; its look at the heart in slice 4. Slice 2 accepted at `2470382` on 2026-12-15, P5's fifth mark a named exception. Its decisions: the ribs stand still and are decided again with the deep breath, which moves behind metabolism as a slice of its own, on Gray alone if the human has not answered on the 2001 table; the organs follow the dome point by point; the intercostals unmarked; the belly's row stays, marked "1918 and today differ"; only the diaphragm marked, `breathing-marked` out of the app. Four repairs: the liver's number, a row's note of three sentences at most, the legend in a process, the great vessels' roots (in the heart's slice). Standing: breathing out is not stated as fact; nothing of the 2001 table in a file of the app until the human answers; the [plan](/docs/workstreams/active/feat-processes/plan.md)'s P5 as worded anew; metabolism as "After a meal", fat in words only.
+- The owner session approved the plan at `0f3f708` on 2026-12-15 up to slice 0's result, and on that result at `77106d2` gave its word for slices 1 and 2: [approval](/docs/workstreams/active/feat-processes/approval.md). Its standing conditions: after every slice a list of what entered the repository from a text or a data set; its look at the heart in slice 4. Slice 2 accepted at `2470382` on 2026-12-15. Its decisions: the ribs stand still and are decided again with the deep breath, which moves behind metabolism as a slice of its own, on Gray alone if the human has not answered on the 2001 table; the organs follow the dome point by point; the intercostals unmarked; the belly's row stays, marked "1918 and today differ"; only the diaphragm marked, `breathing-marked` out of the app. Four repairs: the liver's number, a row's note of three sentences at most, the legend in a process, the great vessels' roots (in the heart's slice). Standing: breathing out is not stated as fact; nothing of the 2001 table in a file of the app until the human answers; the [plan](/docs/workstreams/active/feat-processes/plan.md)'s P5 as worded anew; metabolism as "After a meal", fat in words only.
 - Running, accepted at `13d81ad` with one point open for the human: its [archive](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md). The owner session, 2026-12-10, of running's pull request: "Do not merge it before my word." A change that the human's answer brings to running must be brought here too.
 - OpenStax, the owner session, 2026-12-15: "no source, and no further reading of it, to compare or otherwise, until the human says otherwise." A row needs a text; "set by the builder" is for keys, changes and times.
 
@@ -29,7 +29,7 @@ Criteria P1 to P13, each with its instrument, the sources and the slices: the [p
 - [x] Slice 0: OpenStax out of the guides; the sources read; a trial of the chest; no change of the app.
 - [x] Slice 1: the form and the player made general, nothing new to see; the released movements compared.
 - [x] Slice 2: quiet breathing shown; accepted.
-- [ ] Slice 3: the owner's repairs; "Not shown"; the guide's first version for a process.
+- [x] Slice 3: the owner's repairs; "Not shown"; the guide's first version for a process (`3770fe1`).
 - [ ] Slice 4: the heart's beat; then the owner session's look.
 - [ ] Slice 5: metabolism, beginning with its sources.
 - [ ] Slice 6: the deep breath.
@@ -41,13 +41,12 @@ Kept from goals 6 and 9: the view never moves by itself; evidence at both sizes;
 
 All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md); what was read, in the [notes](/docs/workstreams/active/feat-processes/sources.md).
 
-- Slice 0, 2026-12-15: OpenStax out of the two guides; Gray and four papers read; the trial of the chest. Found: the sinking dome runs into the liver; a rising chest needs collarbones and chest muscles to follow.
-- After the owner's word: OpenStax's quoted words out (`384b73d`); debt item TD-006 for the 24 rows that name it.
-- Slice 1, 2026-12-15: P9 Passed against the record made at `c4518f5` before a line changed. 52 tests of the rules; check and smoke Passed.
+- Slices 0 and 1, 2026-12-15: OpenStax out of the two guides and its quoted words (`384b73d`), debt item TD-006 for the 24 rows that name it; Gray and four papers read; the trial of the chest; P9 Passed against the record made at `c4518f5`.
 - Slice 2, 2026-12-15, handed over at `2470382`. P1, P2, P3, P8, P10, P11 Passed. P4 Passed: 12.5 mm at 43 per cent; the clock 4.2692 s a breath against 4.27, pane shown. P5: four marks Passed; the fifth Failed by one point of 3,392 and is the owner's named exception of 2026-12-15 (right half's back slope, 34 to 55 per cent). P9 Passed, clock within 0.2 per cent, but for the planned line "Processes".
-- Breathing out: Gray's sentence under his name and year beside StatPearls, read through Europe PMC, which calls it passive; nothing marked; no debt item.
-- Two readers, ten findings, each checked by the builder; repaired in `c101b09`, where check (394 tests) and smoke Passed. Left and named in the evidence: small folds in the light at the deepest place.
-- Not verified by the owner: Play, the clock, the poses a second (the builder read 16).
+- Two readers, ten findings, each checked by the builder; repaired in `c101b09`. Left and named in the evidence: small folds in the light at the deepest place.
+- Slice 3, 2026-12-15, `3770fe1`: the four repairs but the great vessels; the guide's first version, its example held by a test (P12). 396 tests Passed.
+- Slice 4, 2026-12-15, in work: the heart's texts read (`278e7aa`); a third kind of change, `shrink`; the file and a second look, `heartbeat-plain`; in the page P6's order, sizes (left ventricle 0.36) and nesting hold; check (408 tests) and smoke Passed. The played clock is Pending: the pane drew 2 to 4 pictures a second, walking too.
+- Not verified by the owner in slice 2: Play, the clock, the poses a second (the builder read 16).
 - Risk: the 2001 table's numbers, from a text without an open licence, stand in the trial's script and notes, in no file of the app.
 - Pull request 13, 2026-12-15 by `gh`: open draft, unmerged.
 

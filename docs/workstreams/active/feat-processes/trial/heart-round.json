@@ -1,0 +1,194 @@
+{
+ "id": "heartbeat",
+ "places": 200,
+ "heavyPlaces": 25,
+ "layers": [
+  "skeleton",
+  "muscles",
+  "vessels",
+  "organs"
+ ],
+ "order": {
+  "wrongPlaces": 0,
+  "bothAtWork": 0,
+  "atria": {
+   "from": 0,
+   "to": 12.5
+  },
+  "ventricles": {
+   "from": 12.5,
+   "to": 50
+  }
+ },
+ "smallest": [
+  {
+   "cavity": "cavity of left atrium",
+   "smallestShareOfLargest": 0.41,
+   "smallestAt": 12.5,
+   "largestAt": 50,
+   "largestShareOfRest": 1
+  },
+  {
+   "cavity": "cavity of right atrium",
+   "smallestShareOfLargest": 0.44,
+   "smallestAt": 12.5,
+   "largestAt": 50,
+   "largestShareOfRest": 1
+  },
+  {
+   "cavity": "cavity of left ventricle",
+   "smallestShareOfLargest": 0.36,
+   "smallestAt": 50,
+   "largestAt": 12.5,
+   "largestShareOfRest": 1
+  },
+  {
+   "cavity": "cavity of right ventricle",
+   "smallestShareOfLargest": 0.42,
+   "smallestAt": 50,
+   "largestAt": 12.5,
+   "largestShareOfRest": 1
+  }
+ ],
+ "nestingMost": [
+  {
+   "cavity": "cavity of left atrium",
+   "atRestMm": 14.28,
+   "atRestPoints": 95,
+   "mostMm": 14.28,
+   "at": 52,
+   "mostPoints": 96
+  },
+  {
+   "cavity": "cavity of right atrium",
+   "atRestMm": 16.53,
+   "atRestPoints": 106,
+   "mostMm": 16.39,
+   "at": 68,
+   "mostPoints": 101
+  },
+  {
+   "cavity": "cavity of left ventricle",
+   "atRestMm": 0,
+   "atRestPoints": 0,
+   "mostMm": 0,
+   "at": 0,
+   "mostPoints": 0
+  },
+  {
+   "cavity": "cavity of right ventricle",
+   "atRestMm": 0,
+   "atRestPoints": 0,
+   "mostMm": 0,
+   "at": 0,
+   "mostPoints": 0
+  }
+ ],
+ "rootsMostMm": {
+  "pulmonary trunk": {
+   "points": 118,
+   "mostMm": 3.7
+  },
+  "ascending aorta": {
+   "points": 54,
+   "mostMm": 2.8
+  },
+  "superior vena cava": {
+   "points": 101,
+   "mostMm": 2
+  },
+  "inferior vena cava": {
+   "points": 140,
+   "mostMm": 2.88
+  },
+  "left superior pulmonary vein": {
+   "points": 97,
+   "mostMm": 1.99
+  },
+  "left inferior pulmonary vein": {
+   "points": 104,
+   "mostMm": 2
+  },
+  "right superior pulmonary vein": {
+   "points": 65,
+   "mostMm": 2.19
+  },
+  "right inferior pulmonary vein": {
+   "points": 27,
+   "mostMm": 2.77
+  }
+ },
+ "junctionMostMm": [
+  {
+   "wall": "wall of left atrium",
+   "points": 140,
+   "mostMm": 1.81
+  },
+  {
+   "wall": "wall of right atrium",
+   "points": 200,
+   "mostMm": 4.88
+  }
+ ],
+ "looks": {
+  "switching": [
+   "wall of left atrium: mark / dim",
+   "wall of right atrium: mark / dim",
+   "wall of ventricle: dim / mark"
+  ],
+  "solidDrawnSeeThrough": [],
+  "othersDrawnSolid": 0,
+  "kinds": {
+   "dim": 2382,
+   "dim hidden": 231,
+   "not loaded": 385,
+   "base": 21,
+   "dim / mark": 3
+  }
+ },
+ "poseMs": {
+  "middle": 3,
+  "p95": 6.6,
+  "most": 9
+ },
+ "preparedMs": 61,
+ "moved": {
+  "cavity of left atrium": 7.14,
+  "cavity of right atrium": 6.78,
+  "cavity of left ventricle": 1.12,
+  "cavity of right ventricle": 1.12,
+  "wall of ventricle": 1.12,
+  "wall of left atrium": 7.08,
+  "wall of right atrium": 6.71,
+  "anterior leaflet of tricuspid valve": 0.82,
+  "posterior leaflet of tricuspid valve": 0.86,
+  "septal leaflet of tricuspid valve": 0.84,
+  "anterior leaflet of mitral valve": 0.88,
+  "posterior leaflet of mitral valve": 0.91,
+  "left anterior cusp of pulmonary valve": 1,
+  "right anterior cusp of pulmonary valve": 0.96,
+  "posterior cusp of pulmonary valve": 1,
+  "anterior cusp of aortic valve": 1.03,
+  "left posterior cusp of aortic valve": 1.02,
+  "right posterior cusp of aortic valve": 1.07,
+  "anterior papillary muscle of right ventricle": 0.97,
+  "posterior papillary muscle of right ventricle": 0.93,
+  "septal papillary muscle of right ventricle": 0.64,
+  "anterolateral head of lateral papillary muscle of left ventricle": 1.07,
+  "lateral papillary muscle of left ventricle": 1,
+  "inferior papillary muscle of left ventricle": 1.01,
+  "pulmonary trunk": 6.73,
+  "ascending aorta": 6.1,
+  "superior vena cava": 6.11,
+  "inferior vena cava": 6.65,
+  "left superior pulmonary vein": 4.21,
+  "left inferior pulmonary vein": 4.28,
+  "right superior pulmonary vein": 4.1,
+  "right inferior pulmonary vein": 4.92
+ },
+ "hidden": false,
+ "size": [
+  380,
+  719
+ ]
+}

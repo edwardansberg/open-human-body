@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProcessChange } from '../src/content/processes';
-import { FOLLOWED, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, turnedOf, weldOf, type PartPoints } from '../src/model/changes';
+import { FOLLOWED, middleOf, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, turnedOf, weldOf, type PartPoints } from '../src/model/changes';
 
 /** A part from a list of points in millimetres. */
 const part = (points: [number, number, number][]): PartPoints => {
@@ -271,6 +271,78 @@ describe('a part that follows', () => {
     const there = prepare([held, { kind: 'follow', parts: ['above'], after: ['leader'], says: '', source: builder }], { leader: leader(), above, wall });
     expect(there.missing).toEqual([]);
     expect(there.movedParts().sort()).toEqual(['above', 'leader']);
+  });
+});
+
+describe('a part that shrinks', () => {
+  // A closed box of 20 by 30 by 40 millimetres, one corner at 100, 0, 0: eight points, twelve triangles that look outward.
+  const box = (): PartPoints => {
+    const points: [number, number, number][] = [];
+    for (const x of [100, 120]) for (const y of [0, 30]) for (const z of [0, 40]) points.push([x, y, z]);
+    const made = part(points);
+    made.triangles = [0, 1, 3, 0, 3, 2, 4, 6, 7, 4, 7, 5, 0, 4, 5, 0, 5, 1, 2, 3, 7, 2, 7, 6, 0, 2, 6, 0, 6, 4, 1, 5, 7, 1, 7, 3];
+    return made;
+  };
+  /** What a closed surface encloses, in cubic millimetres. */
+  const volumeOf = (p: PartPoints): number => {
+    let sum = 0;
+    const q = p.positions;
+    const t = p.triangles!;
+    for (let k = 0; k < t.length; k += 3) {
+      const [a, b, c] = [t[k]! * 3, t[k + 1]! * 3, t[k + 2]! * 3];
+      sum += q[a]! * (q[b + 1]! * q[c + 2]! - q[b + 2]! * q[c + 1]!) + q[a + 1]! * (q[b + 2]! * q[c]! - q[b]! * q[c + 2]!) + q[a + 2]! * (q[b]! * q[c + 1]! - q[b + 1]! * q[c]!);
+    }
+    return Math.abs(sum / 6) * 1e9;
+  };
+  const shrink: ProcessChange = { kind: 'shrink', curve: 'given', parts: ['box'], says: 'The box grows smaller about its middle and comes back, as a test.', source: builder };
+
+  it('finds the middle of what a closed surface encloses, and the mean of points that enclose nothing', () => {
+    const made = box();
+    expect(middleOf(made.rest, made.triangles).map((v) => Math.round(v * 1e6) / 1000)).toEqual([110, 15, 20]);
+    // Points alone: their mean. Here they lie unevenly, so the mean is not the middle of their box.
+    const loose = part([[0, 0, 0], [10, 0, 0], [10, 0, 0], [10, 6, 0]]);
+    expect(middleOf(loose.rest).map((v) => Math.round(v * 1e6) / 1000)).toEqual([7.5, 1.5, 0]);
+    // A flat sheet with triangles encloses nothing: its points' mean.
+    const flat = part([[0, 0, 0], [10, 0, 0], [0, 10, 0], [10, 10, 0]]);
+    flat.triangles = [0, 1, 2, 1, 3, 2, 0, 2, 1, 1, 2, 3];
+    expect(middleOf(flat.rest, flat.triangles).map((v) => Math.round(v * 1e6) / 1000)).toEqual([5, 5, 0]);
+  });
+
+  it('keeps the share of its volume that the curve leaves it, about its own middle, and comes back', () => {
+    const made = box();
+    const ready = prepare([shrink], { box: made });
+    expect(Math.round(volumeOf(made))).toBe(24000);
+    for (const given of [0, 0.36, 0.64]) {
+      ready.pose({ given });
+      expect(volumeOf(made) / 24000).toBeCloseTo(1 - given, 4);
+      // The middle stays where it was.
+      expect(middleOf(made.positions, made.triangles).map((v) => Math.round(v * 1e6) / 1000)).toEqual([110, 15, 20]);
+    }
+    // The corner at 100, 0, 0 lies 10, 15 and 20 millimetres from the middle and comes nearer by the same share of each.
+    const less = 1 - Math.cbrt(0.36);
+    expect(gone(made, 0)).toEqual([10 * less, 15 * less, 20 * less].map((v) => Math.round(v * 1000) / 1000));
+    ready.rest();
+    expect(Array.from(made.positions)).toEqual(Array.from(made.rest));
+  });
+
+  it('is added to a change that moved the part before it, and leads a part that follows it', () => {
+    const made = box();
+    const skin = part([[100, 0, 0], [120, 30, 40], [300, 0, 0]]);
+    const changes: ProcessChange[] = [
+      { kind: 'shift', curve: 'depth', parts: ['box'], direction: 'down', millimetres: 5, says: 'The box goes down by 5 millimetres and comes back, as a test.', source: builder },
+      shrink,
+      { kind: 'follow', parts: ['skin'], after: ['box'], reach: { from: 0, to: 50, source: builder }, says: 'The skin follows the box where it lies at it, as a test of the changes.', source: builder },
+    ];
+    const ready = prepare(changes, { box: made, skin });
+    ready.pose({ depth: 1, given: 0.64 });
+    const less = 1 - Math.cbrt(0.36);
+    const r = (v: number) => Math.round(v * 1000) / 1000;
+    expect(gone(made, 0)).toEqual([r(10 * less), r(15 * less - 5), r(20 * less)]);
+    // A point of the skin that lies on a corner goes with the points around that corner; one far away stays.
+    expect(gone(skin, 0)[1]).toBeLessThan(0);
+    expect(gone(skin, 0)[0]).toBeGreaterThan(0);
+    expect(gone(skin, 2)).toEqual([0, 0, 0]);
+    expect(ready.farthest().box).toBeGreaterThan(0);
   });
 });
 

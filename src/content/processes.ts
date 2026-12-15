@@ -8,6 +8,7 @@
 // parts by its `changes`.
 import type { AnimationPhase } from './animations';
 import breathing from './processes/breathing.json';
+import heartbeat from './processes/heartbeat.json';
 
 /** A number that a source gives for a place in the round. */
 export interface ProcessKey {
@@ -113,7 +114,23 @@ export interface ProcessFollow {
   source: string;
 }
 
-export type ProcessChange = ProcessShift | ProcessFollow;
+/** Parts grow smaller toward their own middle and come back, as far as a curve says: a chamber that empties. */
+export interface ProcessShrink {
+  kind: 'shrink';
+  /**
+   * The `id` of the curve that drives it. The curve gives the share of its volume at rest that each part has given
+   * up: at 0 the part is as the model has it, at 0.64 it keeps 0.36 of its volume. Its keys lie from 0 up to but not 1.
+   */
+  curve: string;
+  /** Each shrinks about its own middle, the same way in every direction. */
+  parts: string[];
+  /** One line for the panel, under "How it is drawn". */
+  says: string;
+  /** Shrinking about the middle is this app's way to draw, so this is `builder: ` and why. The numbers are the curve's keys and have their own sources. */
+  source: string;
+}
+
+export type ProcessChange = ProcessShift | ProcessFollow | ProcessShrink;
 
 export interface Process {
   id: string;
@@ -151,5 +168,23 @@ export interface Process {
 }
 
 /** In the order of the panel. */
-export const PROCESSES: readonly Process[] = [breathing as Process];
+export const PROCESSES: readonly Process[] = [breathing as Process, heartbeat as Process];
 
+
+/**
+ * Other looks of a process, for a look at them before one is chosen: opened by a link or by `chooseAnimation`, and
+ * not on the panel's list. Each is the process itself with something drawn otherwise. Taken out when the look is
+ * over, so that none is released.
+ */
+export const LOOKS: readonly Process[] = [
+  {
+    ...(heartbeat as Process),
+    id: 'heartbeat-plain',
+    name: 'The heart\'s beat, the walls not marked',
+    // The walls stay see-through through the whole beat, and only the list names the wall at work.
+    rows: (heartbeat as Process).rows.map((row) =>
+      row.marks === false ? row : { ...row, marks: false as const, note: `Named in words and not marked, so that the blood inside is seen through the whole beat.${row.note ? ` ${row.note}` : ''}` },
+    ),
+    takesPart: (heartbeat as Process).takesPart.map((entry) => (entry.seeThrough ? { ...entry, seeThrough: entry.seeThrough.replace(/ While (they work they are|it works it is) drawn in the mark's colour\./, '') } : entry)),
+  },
+];

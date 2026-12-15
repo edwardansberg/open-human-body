@@ -252,7 +252,8 @@ export class MovePanel {
   render(view: MoveView): void {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
-    this.legend.hidden = !view.on;
+    // A process whose file marks nothing has no legend: an empty box would lie over the view.
+    this.legend.hidden = !view.on || (view.stride?.body !== undefined && view.stride.body !== null && view.stride.marks.length === 0);
     document.body.classList.toggle('working', view.working);
     // On a narrow window the chooser and the sliders stand under the view while the mode is on (styles.css).
     byId('app').classList.toggle('move-on', view.on);

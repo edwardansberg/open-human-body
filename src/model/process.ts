@@ -45,12 +45,13 @@ export function movedBy(change: ProcessChange): string[] {
 
 /** The parts that a change looks at and does not move: those it follows, those that hold it. */
 export function ledBy(change: ProcessChange): string[] {
-  return change.kind === 'follow' ? change.after : (change.held?.by ?? []);
+  return change.kind === 'follow' ? change.after : change.kind === 'shift' ? (change.held?.by ?? []) : [];
 }
 
 /** The marks that a process's file uses, for the legend: a part at work, and a row where the text of 1918 and the text of today differ. */
 export function marksOf(process: Process): ('works' | 'differs')[] {
-  return [...(process.rows.some((row) => !row.today) ? (['works'] as const) : []), ...(process.rows.some((row) => row.today) ? (['differs'] as const) : [])];
+  const marks = (row: ProcessRow) => row.marks !== false && row.parts.length > 0;
+  return [...(process.rows.some((row) => !row.today && marks(row)) ? (['works'] as const) : []), ...(process.rows.some((row) => row.today) ? (['differs'] as const) : [])];
 }
 
 /** The names of the parts under `takesPart`, all of them or only those drawn solid. */
@@ -223,7 +224,7 @@ export function processFaults(process: Process, parts: readonly { name: string; 
   const used = new Set<string>();
   process.changes.forEach((change, n) => {
     const where = `change ${n + 1}`;
-    if (change.kind !== 'shift' && change.kind !== 'follow') return fault(`${where}: its kind is "shift" or "follow"`);
+    if (change.kind !== 'shift' && change.kind !== 'follow' && change.kind !== 'shrink') return fault(`${where}: its kind is "shift", "follow" or "shrink"`);
     const moved = found(change.parts, where);
     if (!isText(change.says) || change.says.length <= 40) fault(`${where}: "says" tells the panel what the drawing does here, in more than 40 letters`);
     // A part that is moved without standing under "takesPart" is named nowhere else in the panel.
@@ -244,6 +245,12 @@ export function processFaults(process: Process, parts: readonly { name: string; 
         if (!isNumber(change.held.from) || !isNumber(change.held.to) || change.held.from < 0 || change.held.to <= change.held.from || change.held.to > 500) fault(`${where}: is held from a distance of 0 or more up to a larger one of at most 500 millimetres`);
         cited(change.held.source, `${where}, how it is held`);
       }
+    } else if (change.kind === 'shrink') {
+      const curve = process.curves.find((c) => c.id === change.curve);
+      if (!curve) fault(`${where}: there is no curve "${change.curve}"`);
+      // A part cannot give up its whole volume, and a part that grows beyond the model's is not a shrinking.
+      else if (isList(curve.keys) && curve.keys.some((key) => !isNumber(key.value) || key.value < 0 || key.value >= 1)) fault(`${where}: the keys of its curve "${change.curve}" lie from 0 up to but not 1: the share of its volume that a part has given up`);
+      used.add(change.curve);
     } else {
       if (change.whole !== undefined && change.whole !== true) fault(`${where}: "whole" is left out or true`);
       if (change.reach) {

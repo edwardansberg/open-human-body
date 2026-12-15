@@ -1,0 +1,117 @@
+{
+ "partsTouched": 32,
+ "farthestFromRestMm": 0,
+ "stateDiffers": [
+  {
+   "path": "state.layers",
+   "before": [
+    {
+     "id": "skeleton",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "muscles",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "nervous",
+     "status": "idle",
+     "visible": false,
+     "opacity": 1,
+     "progress": 0,
+     "error": null
+    },
+    {
+     "id": "vessels",
+     "status": "idle",
+     "visible": false,
+     "opacity": 1,
+     "progress": 0,
+     "error": null
+    },
+    {
+     "id": "organs",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "skin",
+     "status": "idle",
+     "visible": false,
+     "opacity": 1,
+     "progress": 0,
+     "error": null
+    }
+   ],
+   "after": [
+    {
+     "id": "skeleton",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "muscles",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "nervous",
+     "status": "idle",
+     "visible": false,
+     "opacity": 1,
+     "progress": 0,
+     "error": null
+    },
+    {
+     "id": "vessels",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "organs",
+     "status": "ready",
+     "visible": true,
+     "opacity": 1,
+     "progress": 1,
+     "error": null
+    },
+    {
+     "id": "skin",
+     "status": "idle",
+     "visible": false,
+     "opacity": 1,
+     "progress": 0,
+     "error": null
+    }
+   ]
+  },
+  {
+   "path": "state.visibleMeshes",
+   "before": 1399,
+   "after": 2406
+  }
+ ],
+ "viewSame": true,
+ "viewAfterChoiceSame": true,
+ "looksDiffer": 1007
+}
