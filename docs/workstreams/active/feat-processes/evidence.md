@@ -200,7 +200,7 @@ Gray's passages were read again at the source on 2026-12-15, and the parts they 
 - Gray names the quadratus lumborum as holding the last ribs in a quiet breath. It has a row, in words.
 - Gray says that breathing out is done by the walls' recoil and by the muscles of the belly. The plan had "in quiet breathing out, nothing: it is passive", from a text that is no source now. As first built, the file followed Gray. On the owner session's word of 2026-12-15 it no longer gives that as a fact: see "Breathing out, after the owner session's word" below.
 
-A text of today on the intercostal muscles was looked for once more and not found: one open review could be read and says nothing plain, two more could not be read because the interface answered with an error. The row says what Gray says and what the paper of 2001 found by its abstract, each named, and marks nothing.
+A text of today on the intercostal muscles was looked for once more among open reviews and not found there: one could be read and says nothing plain, two more could not be read because the interface answered with an error. As first built, the row said what Gray says and what the paper of 2001 found by its abstract, each named, and marked nothing. Later the same day StatPearls was read for breathing out, and it speaks of these muscles too: see "Breathing out, after the owner session's word".
 
 ### The criteria
 
@@ -210,7 +210,7 @@ P2, the parts that take part. Passed, by a test that writes the notes' list out 
 
 P3, the look does not switch. Passed. At each of 200 half per cents, the kind of material of all 3,022 parts: 0 parts changed between solid and see-through; 0 parts drawn otherwise than the file says. Counts: 2,777 see-through, 233 see-through and hidden with their group, 6 solid, 6 not loaded (the skin); at 86 places one of the 6, the diaphragm, carries the mark. The report beside it, what a click selects on the framed chest, the same at 0 and at 43 per cent: on the right lung `superior lobe of right lung`; on the left lung `superior lobe of left lung`; between the lungs `body of sternum`; on the dome right of the midline `diaphragm`; under the dome on the midline `linea alba`. A solid part is found first; where none lies under the click, the nearest see-through part.
 
-P4, the drawn numbers are the file's. The dome's point: Passed. It is lowest at 43 per cent and has sunk there by 12.5 mm, the file's number. The clock: Pending. With the pane hidden the page drew one frame a second, and the app counts at most half a second for a step; five breaths then took 8.585 seconds each, which is twice the file's 4.27 within 0.6 per cent and says only that the cap works. The clock's code is the one that walking and running pass through, measured in slice 1 within 2 per cent with the pane shown.
+P4, the drawn numbers are the file's. The dome's point: Passed. It is lowest at 43 per cent and has sunk there by 12.5 mm, the file's number. The clock: Pending when this was written, and Passed later the same day with the pane shown, see "After the two readers". With the pane hidden the page drew one frame a second, and the app counts at most half a second for a step; five breaths then took 8.585 seconds each, which is twice the file's 4.27 within 0.6 per cent and says only that the cap works. The clock's code is the one that walking and running pass through, measured in slice 1 within 2 per cent with the pane shown.
 
 P5, the chest stays whole. Four marks Passed, one Failed, each read at all 200 half per cents; the record is `trial/breathing-measured.json`, the instrument `trial/breathing-measures.js`.
 
@@ -238,7 +238,7 @@ P13. `npm run check`: Passed on the tree of `a9d4b6b`, 17 test files, 386 tests.
 Criterion P9, recorded as in slice 1 and compared with the record of before slice 1 (`trial/released-before.json`). The same at all 200 half per cents for both: the state, the look of every part, the place of every point; the panel's words at four places; the state at the three speeds; the state after "Leave"; the two links `stride=walking:35` and `stride=running:43`, reloaded, byte for byte. Two differences:
 
 - Planned: after "Leave" the chooser reads "Movements, Walking, Running" and now a second line, "Processes, Quiet breathing".
-- Not measured: the time of five strides. With the pane hidden a stride took 1.49 seconds (walking) and 1.02 (running) against 1.10 and 0.70 in the record. Pending until the pane is shown; the clock's code did not change in slice 2.
+- Not measured when this was written, and measured later the same day with the pane shown (see "After the two readers"): the time of five strides. With the pane hidden a stride took 1.49 seconds (walking) and 1.02 (running) against 1.10 and 0.70 in the record. Pending until the pane is shown; the clock's code did not change in slice 2.
 
 A first run differed also in the view's numbers after "Leave", by rounding: that page had been opened without the view in its address, the record's with it. From the record's own address the difference is gone.
 
@@ -271,18 +271,51 @@ Slice 2:
 - Gray, 1918. Conditions: public domain. Entered: 12.5 and 12 mm for the dome in quiet breathing (after Halls Dally, 1908); in the builder's own words, what the diaphragm, the ribs, the quadratus lumborum, the intercostal muscles, the belly's muscles, the lungs, the pericardium and the organs under the dome do in a quiet breath; page numbers. In the notes, a few short quotations with their pages. Kept.
 - Motamedi-Fakhr and others, 2017. Conditions: Creative Commons Attribution; the authors, the title, the journal and the licence are named. Entered, from its table 5: the breath's time with its least and most (4.27, 2.97, 6.01 s), the share of breathing in with its least and most (0.43, 0.34, 0.54), the time of breathing in (1.70 s), the count of 21 people and "between 10 and 20 times a minute". The paper is named in full in the file, which the panel shows. Kept.
 - Wilson and others, 2001. Conditions: no open licence; cited for facts, no copy kept; nothing of its table in a file of the app until the human answers. Entered: one finding of its abstract in the builder's own words, in a row's note, with the paper named. Looked for on 2026-12-15 in `src/` and `public/`: no number of its table. The table's numbers stand where they stood after slice 0, in the trial's script and notes. Kept.
-- StatPearls, two articles. Conditions: Creative Commons Attribution-NonCommercial-NoDerivatives; this repository's guide has it as a text to compare with and not as a row's source. Entered: in the builder's own words, that breathing out is in general passive and what the intercostal muscles do, in two rows' notes and in one source line, with the articles' titles, their headings and the dates of their last change; in the notes, three quoted words. No row has it as its source. Kept.
+- StatPearls, two articles. Conditions: Creative Commons Attribution-NonCommercial-NoDerivatives; this repository's guide has it as a text to compare with and never as the source of a row. Entered, all in the builder's own words, with the articles' titles, their headings and the dates of their last change: its name in the file's list of sources; in the source line of the phase "Breathing out", that it says the same of the lungs' springing back; in the entry of the belly's muscles under "Takes part", that the text of today calls breathing out passive; in the row of the belly's muscles, in its text and in its note, that breathing out is in general passive; in the note of the intercostal row, what it says of those muscles. In the notes, three quoted words. Every row's own source is Gray, by its key; StatPearls stands beside it as what today's text says, as in a joint's table. Kept, in that sense; whether a row's text may carry the text of today at all is the owner session's word, which asked for it here.
 - Hudson and others, 2025. Conditions: Creative Commons Attribution. Named in the notes as read; nothing taken.
 - The model's own names of parts, from this repository's data.
 - OpenStax: not read, not named, not quoted in anything of these two slices.
 
-### The review
+### The review, by two readers, and what the builder did with it
 
-Not done. A workflow of four readers and four sceptics over slices 1 and 2 was started on `a9d4b6b` and stopped by the builder when the session's usage limit was reached; none of its findings was read. No second reader has attacked slices 0, 1 or 2.
+On the owner session's word, two readers and no more, each a sub-agent that read only: one on the player's change of slices 1 and 2 against P9 and P10, one on quiet breathing's file and the writer of changes against the plan, the notes and the owner session's decisions. They read the tree of `a0fbdf6`; the second also saw `131edc1`. The builder checked each finding itself before it changed anything: a reader's report is not the builder's check.
+
+What the readers found sound, by their own reading: nothing in the two slices changes what walking and running show, path by path; "Leave" and every change of choice puts the moved parts back; a joint cannot be set while a process is chosen; the tree of nearest points is exact (447,360 cases against a plain search, the reader's count); every name in the file is in the model; every number of this section agrees with the record and the file; nothing of the paper of 2001's table and nothing of OpenStax is in the app's files.
+
+Ten findings. Each with the builder's own check and what was done:
+
+1. The scripting page said that a process draws solid "the parts that take part", and that a click selects a part that takes part or one behind it. Holds: 6 of 100 are solid, and a click with no solid part under it selects the nearest see-through part. Repaired in the page and in the player's comment.
+2. The form's rule that a moved part outside "Takes part" is named in its change's line was checked by nothing, and the rules for `whole` and `reach` had no test. Holds. A rule and five tests added; quiet breathing keeps the rule, since all its moved parts take part.
+3. A joint set while a process is chosen threw "The movement … sets the joints". Holds, read in the page. The words now name the process; a movement's words are as they were.
+4. A held shift whose holders are not there went the whole way as a block: while the skeleton was still loading, the diaphragm and every point of the lungs would drop 12.5 mm. Holds by the code; the reader showed it on the real meshes. Repaired: a change that misses a part that holds it or leads it waits whole and moves nothing. Tested, and read in the page from an address with skeleton and muscles only: after the choice the diaphragm alone is moved, held, and 41 parts wait; 0.4 seconds later the organs have arrived, 42 parts are moved and none waits.
+5. The intercostal row stands from 0 to 100 per cent with no text for that stretch, and the rewording of `a0fbdf6` had dropped the sentence that said so. Holds. The note says again that no text read gives the part of the breath, and that the whole breath is this app's; it also says that the paper of 2001's finding is a reckoning at full lungs.
+6. Four sentences cite a page of Gray for what the notes did not record. The builder read pp. 406 to 407 again at the source. Two are borne and were missing from the notes only (the lowest ribs and the crura; the belly's wall, which Gray calls elastic and not "front"). One was not borne: "against the diaphragm's pull" for the quadratus lumborum, taken out. One was short: Gray has the tendon drawn "downward and forward"; the file now says so, and "Not shown" says that the drawing goes straight down. Recorded in the [notes](sources.md#gray-read-again-after-the-two-readers-2026-12-15).
+7. The instrument of P5's first mark turned at the volume's own largest place and not where the file says breathing in ends, and compared rounded litres. Holds. Repaired, and the round measured again: see below.
+8. This section's list of what entered from StatPearls was short, and one sentence of "The texts" contradicted a later one. Holds. Both repaired above.
+9. "Between 10 and 20 times a minute" for a table that gives 10.02 to 20.27. Holds. The file gives the two numbers.
+10. The light on a part that changed its shape: points held twice at one place were given one direction whatever way their faces looked, and at 0 per cent some points were lit otherwise than the file has them. Holds: the builder counted 77 of 85,050 points more than 10 degrees off at 0 per cent, 26 of them turned to the other side. Two causes, both repaired: the two faces of a thin sheet were joined, and some faces stand in the file with their corners in the other order than their normals say. Counted again: at 0 per cent no point is turned to the other side and 68 are more than 10 degrees off, none of them on the six solid parts.
+
+Left as it is, each named:
+
+- At the deepest place the light of 44 of 85,050 points is turned by more than 90 degrees against rest: 16 on the right lung's middle lobe, 5 on its lower lobe, 4 on the left upper lobe, 1 on the diaphragm, 18 on four segments of the liver. These are small folds where a following part is pressed together. Not repaired: it is how "point by point" draws a pressed edge, and the owner session looks at it.
+- The liver is pressed more than "a little": at the deepest place its segments v, vi and vii have gone 2.7, 4.1 and 4.1 mm at their farthest point, the other six parts of it 12.5 mm; the spleen 9.4 mm; the stomach, the lobes, the pericardium and all 24 parts of the heart 12.5 mm. The reader named it; the numbers are the builder's, from the page.
+- A following point that lies exactly on a leading point goes only part of its way when its other neighbours stand still close by; the reader's note, not checked by the builder beyond the lobes' base mark, which holds.
+- Not held by a test: two changes on one part; a follow with no leader at all; faces of no size.
+- The rule for a row's stretch: nothing holds a stretch to a text. The intercostal row says so of itself.
+- Seen by a reader and older than these slices: a joint's first turn that waits behind the sign throws if a movement or a process is chosen in the same frame.
+
+### After the two readers: measured again on 2026-12-15, at `c101b09`
+
+- `npm run check`: Passed, 17 test files, 394 tests. `npm run smoke`: Passed.
+- The round of quiet breathing, at 380 by 719, record `trial/breathing-measured-after-review.json`: the dome 12.5 mm at 43 per cent; the lobes 3.131 to 3.342 litres, largest at 43 per cent, the largest step back 0 with the turn at the file's 43; the wall 0 mm, the rim 2.0 and 2.0 mm; the base 0.9892, worst point 7.49 mm; no part switched, none drawn otherwise than the file says. The two counts of points inside other parts were read at every fourth half per cent this time: lobes in bone 0.0051 and 0.0053; dome in the organs 7 and 8, first at 34. All as before the repairs.
+- The play's clock, with the pane shown (`document.hidden` false, and the app's own list of tabs says "displayed"): five breaths, 5.011 rounds, 4.2692 seconds a breath against the file's 4.27, which is 0.02 per cent off. P4's clock: Passed. The owner session measures it too.
+- Poses drawn a second while the breath plays, same window: 15.5 to 16.3; the other look 16.9; walking in the same window 11.0. These are the owner session's to measure; the builder's numbers stand beside.
+- P9 again, from the record's own address: the same at all 200 half per cents, in the panel, at the speeds, after "Leave" and by both links. The clock: walking 1.1008 seconds a stride against 1.0998, running 0.7022 against 0.7014, both within 0.2 per cent. P9: Passed, but for the planned line "Processes".
+- A layer that arrives: see finding 4. A layer switched off and on while the breath stands: the parts stay posed and go back at "Leave", 0 mm. A movement chosen while the breath stands, the other look after it, the breath again, then "Leave": each time the parts of the choice before are back at rest, 0 mm.
 
 ### Not verified
 
-- The play's clock and the poses drawn a second for quiet breathing, and the clock of walking and running after slice 2: the pane was hidden.
-- Real clicks at 1280 by 800; a picture at that size.
-- The tests after the last change to `src/app.ts`.
-- A layer that arrives or is switched off while the breath plays; a limb moved by its joint while a process is chosen.
+- Real clicks and a picture at 1280 by 800: the owner session's look covers them.
+- The owner session's own measure of the clock and of the poses a second.
+- Whether the lungs and the sinking heart run into each other: no criterion asks it.
+- The readers' counts that are named as theirs.
