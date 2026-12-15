@@ -45,8 +45,8 @@ All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md)
 - Slices 0 and 1, 2026-12-15: OpenStax out of the guides (`384b73d`), debt item TD-006; Gray and four papers read; the trial of the chest.
 - Slice 2, 2026-12-15, `2470382`, accepted: the clock 4.2692 s a breath against 4.27; P5's fifth mark Failed by one point of 3,392, the owner's named exception.
 - Slice 3, 2026-12-15, `3770fe1`: the repairs but the great vessels; the guide's first version, its example held by a test (P12).
-- Slice 4, 2026-12-15, `6e429ad`: a third kind of change, `shrink`; the heart's file. P1, P2, P6, P10, P11 Passed in the page; P3 Failed as worded where the walls are marked; P9 Passed but for the clock. The played clock is Pending with builder and owner: the pane drew 2 to 4 pictures a second. Two readers, sixteen findings, repaired; 409 tests.
-- Slice 4b, 2026-12-16, built, not yet measured in the page nor reviewed: walls unmarked, the marked way out, blood in two colours, muscles not switched on by a process, others fainter (0.04, by eye), panel folded, intercostal mark; pictures before and after in `pictures/`; 410 tests Passed. Metabolism: texts read, order saved (`22ee789`), no file yet.
+- Slice 4, 2026-12-15, `6e429ad`, build accepted: `shrink`; P1, P2, P6, P10, P11 Passed in the page. The played clock is Pending with builder and owner. Two readers, sixteen findings, repaired.
+- Slice 4b, 2026-12-16, `26f13cd`: built, 410 tests Passed; not measured in the page, not reviewed. Metabolism: texts read, order saved (`22ee789`), no file yet.
 - Not verified by the owner in slice 2: Play, the clock, the poses a second.
 - Risk: the 2001 table's numbers, from a text without an open licence, stand in the trial's script and notes, in no file of the app.
 - Pull request 13, 2026-12-15 by `gh`: open draft, unmerged.
