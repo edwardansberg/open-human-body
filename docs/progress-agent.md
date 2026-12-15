@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: the owner session's approval of the plan
-Next action: Owner session: approve the [plan](/docs/workstreams/active/feat-processes/plan.md) or change it, and answer its five questions. Agent, after approval: slice 0, the sources and the trial.
+State revision: build-1
+Status: Implementing
+Current gate: slice 0's result, for the owner session's word before slice 1
+Next action: Agent: slice 0 of the [plan](/docs/workstreams/active/feat-processes/plan.md), part by part, each saved; then its result to the owner session. Done so far: the approval recorded.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -18,10 +18,9 @@ Excluded: two processes at once; sound; the heart's electrical spread, for which
 ## Decisions and authorization
 
 - The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) names this goal after running and makes the owner session's approval, acceptance and word to merge and release the human's, for every release before 1.0. A download beyond the named ones is the human's; this plan asks for none. A refused step is stopped and its text goes to the owner session.
-- The owner session asked for this plan on 2026-12-10 and named what it must settle: [approval](/docs/workstreams/active/feat-processes/approval.md). No approval yet; nothing is built.
+- The owner session approved the plan at `0f3f708` on 2026-12-15, "up to the result of slice 0": [approval](/docs/workstreams/active/feat-processes/approval.md). Slice 1 waits for its word on that result. Its conditions: at the end of every slice a list of what entered the repository from a text or a data set, held against that source's recorded conditions; before slice 1 touches the player, where pull request 13 stands; the look at the heart in slice 4. Its answers: metabolism as "After a meal", fat in words only, the omentum no stand-in; the ribs' three ways in the plan's order, a number of the builder's never chosen to make P5 pass; a second line "Processes" in the Move mode's panel.
 - The last outcome, running, was accepted at `13d81ad` with one point left open that day for the human, on what the repository holds of the runners' data: its [archive](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md). The owner session, 2026-12-10, of running's pull request: "Do not merge it before my word." This branch starts from running's closeout, so a change that the human's answer brings to running must be brought here too.
-- Kept from the repository: OpenStax is no source of rows. Its pages forbid taking the book into language models without permission (read by the builder, 2026-12-15); the builder reads no more of it until the owner session says. A row needs a text, as a movement's row does; "set by the builder" is for keys, changes and times.
-- Proposals, not decisions: the order breathing, heart, metabolism; metabolism as fed and fasting opened by a meal's way; processes as a second line in the Move mode's panel; the form of a process file with `takesPart`, `curves` and `changes`.
+- OpenStax, the owner session, 2026-12-15: "no source, and no further reading of it, to compare or otherwise, until the human says otherwise." In slice 0: out of the guide and the context; a check that nothing of it stands in the repository; which released rows changed after a comparison with it. A row needs a text; "set by the builder" is for keys, changes and times.
 
 ## Acceptance criteria and plan
 
@@ -42,7 +41,6 @@ Conditions kept from goals 6 and 9: the view never moves by itself; every row it
 What was read for the plan: the [notes](/docs/workstreams/active/feat-processes/sources.md).
 
 - Reported by sub-agents, not the builder's check: three readers of the model, the code and the web and one fetching agent, 2026-12-10; two sceptics on the plan, 2026-12-15, 24 findings, six ranked serious, which the builder checked and wrote into the plan, and their measures on the model's files. The builder checked a handful of facts against the files and read one web page itself, OpenStax's notice.
-- Open decision: the five questions at the plan's end.
 - Risk: no text read gives how far a rib turns. The plan names three ways.
 - Risk: no text that may be a source has been read for the times of a heartbeat's parts or for metabolism.
 - Risk: the viewer cannot scale, shift or reshape a part today, and never draws a bone see-through. Whether the chest can be drawn whole and fast enough is slice 0's trial. By a sub-agent's reckoning, lobes that swell evenly by 0.3 litres put 0.04 of their points inside bone, against 0.007 at rest.
@@ -52,4 +50,4 @@ What was read for the plan: the [notes](/docs/workstreams/active/feat-processes/
 
 ## Human review and next gate
 
-The owner session approves the plan or changes it. Nothing is built before that. How a result is tried: the builder's preview and links, as for goals 6 and 9; the human looks at the app at 380 by 719.
+The owner session gives its word on slice 0's result before slice 1. Nothing is built into the app before that. How a result is tried: the builder's preview and links, as for goals 6 and 9; the human looks at the app at 380 by 719.
