@@ -5,7 +5,8 @@
   "sources": {
     "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray",
     "motamedi": "Motamedi-Fakhr, Iles, Barney, de Boer, Conlon, Khalid and Wilson, Evaluation of the agreement of tidal breathing parameters measured simultaneously using pneumotachography and structured light plethysmography, Physiological Reports 5(3):e13124, 2017, doi 10.14814/phy2.13124, Creative Commons Attribution licence",
-    "wilson": "Wilson, Legrand, Gevenois and De Troyer, Respiratory effects of the external and internal intercostal muscles in humans, The Journal of Physiology 530(2):319-330, 2001, doi 10.1111/j.1469-7793.2001.0319l.x; not under an open licence, named for what it found, in this app's own words"
+    "wilson": "Wilson, Legrand, Gevenois and De Troyer, Respiratory effects of the external and internal intercostal muscles in humans, The Journal of Physiology 530(2):319-330, 2001, doi 10.1111/j.1469-7793.2001.0319l.x; not under an open licence, named for what it found, in this app's own words",
+    "statpearls": "StatPearls, the articles \"Physiology, Tidal Volume\" (updated 1 May 2023) and \"Anatomy, Thorax, Muscles\" (updated 24 July 2023), StatPearls Publishing; read through Europe PMC on 2026-12-15; under a licence that allows no changed copy and no commercial use, so named as the text of today for what it says, in this app's own words"
   },
   "round": {
     "word": "breath",
@@ -25,7 +26,7 @@
       "name": "Breathing out: the walls and the lungs spring back",
       "from": 43,
       "to": 100,
-      "source": "motamedi: table 5, the rest of the breath; what happens is from Gray, p. 408, the elastic recoil of the walls"
+      "source": "motamedi: table 5, the rest of the breath; what happens is from Gray, p. 408, the elastic recoil of the walls, and StatPearls says the same of the lungs"
     }
   ],
   "takesPart": [
@@ -119,7 +120,7 @@
       "source": "gray: p. 407, it holds the last pair of ribs, and through it the eleventh"
     },
     {
-      "name": "The muscles of the belly's wall",
+      "name": "The muscles of the belly's wall, named by Gray in 1918",
       "parts": [
         "left rectus abdominis muscle",
         "left external oblique",
@@ -130,8 +131,8 @@
         "right internal abdominal oblique muscle",
         "right transversus abdominis muscle"
       ],
-      "seeThrough": "Drawn see-through: they lie in front of everything that moves here.",
-      "source": "gray: p. 408, breathing out is done by the recoil of the walls and by the muscles of the belly"
+      "seeThrough": "Drawn see-through: they lie in front of everything that moves here. Whether they work in a quiet breath is where Gray and the text of today differ: see their row.",
+      "source": "gray: p. 408, Gray has breathing out done by the recoil of the walls and by the muscles of the belly; the text of today calls it passive"
     },
     {
       "name": "What lies under the dome: the liver, the stomach and the spleen",
@@ -230,8 +231,8 @@
       ],
       "does": "tighten together and keep the spaces between the ribs from being drawn in or pushed out; Gray, in 1918, holds that they probably do not move the ribs",
       "marks": false,
-      "note": "Named in words and not marked. A paper of 2001 (Wilson and others, named below) reckoned from the ribs of five people that the outer muscle would help breathing in most at the back of the second space, and less and less downward and toward the front, where its effect turns toward breathing out. No text read for this app says when in a quiet breath these muscles work.",
-      "source": "gray: p. 407, the actions of the Intercostales; the paper of 2001 by its abstract"
+      "note": "Named in words and not marked. A paper of 2001 (Wilson and others, named below) reckoned from the ribs of five people that the outer muscle would help breathing in most at the back of the second space, and less and less downward and toward the front, where its effect turns toward breathing out. The text of today (StatPearls, \"Anatomy, Thorax, Muscles\", under \"Structure and Function\", named below) has the outer muscles tighten in breathing in and raise the ribs, and the inner ones lower the ribs in forced breathing out; it does not say whether that holds for a quiet breath. The ribs stand still in this drawing.",
+      "source": "gray: p. 407, the actions of the Intercostales; the paper of 2001 by its abstract; StatPearls for today"
     },
     {
       "name": "The muscles of the belly's wall",
@@ -251,9 +252,9 @@
           "to": 100
         }
       ],
-      "does": "push back the organs of the belly that the diaphragm had pushed down, beside the springing back of the chest's walls, as Gray has it in 1918",
+      "does": "by Gray, in 1918: push back the organs of the belly that the diaphragm had pushed down, beside the springing back of the chest's walls. The text of today does not say so: it calls breathing out at rest passive",
       "marks": false,
-      "note": "Named in words and not marked: Gray is the only text read for it, and nothing of the belly's wall moves in this drawing.",
+      "note": "Not marked, and not given as a fact. Gray, 1918, p. 408, has breathing out done by the elastic recoil of the walls and by the muscles of the belly. StatPearls (\"Physiology, Tidal Volume\", under \"Mechanism\", named below) says that breathing out is in general passive and comes from the springing back of the lungs once the diaphragm slackens; it names no muscle for it. Nothing of the belly's wall moves in this drawing.",
       "source": "gray: p. 408, Mechanism of Respiration, the quiet breath"
     }
   ],
