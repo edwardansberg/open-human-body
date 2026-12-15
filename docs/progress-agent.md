@@ -29,7 +29,7 @@ Criteria P1 to P13, each with its instrument, the sources and the slices: the [p
 - [x] Slice 0: OpenStax out of the guides; the sources read; a trial of the chest; no change of the app.
 - [x] Slice 1: the form and the player made general, nothing new to see; the released movements compared.
 - [x] Slice 2: quiet breathing shown; accepted.
-- [x] Slice 3: the owner's repairs; "Not shown"; the guide's first version for a process (`3770fe1`).
+- [x] Slice 3: the owner's repairs; "Not shown"; the guide's first version for a process.
 - [ ] Slice 4: the heart's beat; then the owner session's look.
 - [ ] Slice 5: metabolism, beginning with its sources.
 - [ ] Slice 6: the deep breath.
