@@ -213,7 +213,8 @@ export function at(m, place, heavy = true) {
   const d = m.diaphragm;
   const out = { at: place, depth: ohb.state().stride.curves.depth };
   out.domeDownMm = mm(d.rest[m.dome + 1] - d.now[m.dome + 1]);
-  out.litres = Math.round(m.lobes.reduce((sum, lobe, i) => sum + closedVolume(lobe.now, lobe.tris, m.loops[i]), 0) * 1e6) / 1000;
+  out.litresExact = m.lobes.reduce((sum, lobe, i) => sum + closedVolume(lobe.now, lobe.tris, m.loops[i]), 0) * 1000;
+  out.litres = Math.round(out.litresExact * 1000) / 1000;
   // The wall stands still: the farthest that any of its points lies from rest.
   let wallMoved = 0;
   for (const p of m.wall) for (let o = 0; o < p.rest.length; o += 3) wallMoved = Math.max(wallMoved, Math.abs(p.now[o] - p.rest[o]), Math.abs(p.now[o + 1] - p.rest[o + 1]), Math.abs(p.now[o + 2] - p.rest[o + 2]));
@@ -276,11 +277,19 @@ export async function round(m, { heavyEvery = 1 } = {}) {
   const deepest = steps.reduce((a, b) => (b.domeDownMm > a.domeDownMm ? b : a));
   const heavy = steps.filter((s) => s.lobesInHard !== undefined);
   let back = 0;
-  let turn = steps.reduce((a, b) => (b.litres > a.litres ? b : a)).at;
-  for (let k = 1; k < steps.length; k++) {
-    const stepBack = steps[k].at <= turn ? steps[k - 1].litres - steps[k].litres : steps[k].litres - steps[k - 1].litres;
+  // The plan's mark: the volume grows all through breathing in and falls all through breathing out. Where breathing
+  // in ends is the file's, the end of its first named part, and not where the volume happens to be largest; the
+  // steps are compared before they are rounded.
+  const file = await import('/src/content/processes.ts');
+  const turn = [...file.PROCESSES, ...file.LOOKS].find((p) => p.id === m.id).phases[0].to;
+  const largest = steps.reduce((a, b) => (b.litresExact > a.litresExact ? b : a)).at;
+  for (let k = 1; k <= steps.length; k++) {
+    // The last step is the one back to the start of the round.
+    const now = steps[k % steps.length], before = steps[k - 1];
+    const stepBack = before.at < turn ? before.litresExact - now.litresExact : now.litresExact - before.litresExact;
     if (stepBack > back) back = stepBack;
   }
+  for (const step of steps) delete step.litresExact;
   m.result = {
     process: m.id,
     revision: window.ohb.catalog.index.revision,
@@ -289,7 +298,8 @@ export async function round(m, { heavyEvery = 1 } = {}) {
     p5: {
       litresAtRest: rest.litres,
       litresMost: Math.max(...steps.map((s) => s.litres)),
-      litresMostAt: turn,
+      litresMostAt: largest,
+      breathingInEndsAt: turn,
       gainLitres: Math.round((Math.max(...steps.map((s) => s.litres)) - rest.litres) * 1000) / 1000,
       largestStepBackLitres: Math.round(back * 1e6) / 1e6,
       wallMovedMostMm: Math.max(...steps.map((s) => s.wallMovedMm)),

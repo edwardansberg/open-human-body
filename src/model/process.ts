@@ -213,6 +213,8 @@ export function processFaults(process: Process, parts: readonly { name: string; 
     if (change.kind !== 'shift' && change.kind !== 'follow') return fault(`${where}: its kind is "shift" or "follow"`);
     const moved = found(change.parts, where);
     if (!isText(change.says) || change.says.length <= 40) fault(`${where}: "says" tells the panel what the drawing does here, in more than 40 letters`);
+    // A part that is moved without standing under "takesPart" is named nowhere else in the panel.
+    else for (const name of moved) if (!taking.has(name) && !change.says.toLowerCase().includes(name.toLowerCase())) fault(`${where}: moves "${name}", which does not stand under "takesPart", and "says" does not name it`);
     const led = found(ledBy(change), `${where}, the parts it goes by`, change.kind === 'follow');
     for (const name of led) if (moved.includes(name)) fault(`${where}: "${name}" is moved by the change and leads it`);
     // What leads a change has to be moved before it.

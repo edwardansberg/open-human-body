@@ -24,6 +24,8 @@ export interface PartPoints {
 export const FOLLOWED = 16;
 /** A part that follows as one piece goes by the leading points that lie this near to it at rest, in metres. This app's number. */
 export const TOUCHING = 0.01;
+/** Two normals at one place look the same way when their product is above this: the cosine of 60 degrees. Set by the builder. */
+const SAME_WAY = 0.5;
 
 /** Rises smoothly from 0 to 1 while x goes from 0 to 1. */
 export function smooth(x: number): number {
@@ -201,9 +203,14 @@ export class PreparedChanges {
   private readonly all = new Map<string, PartPoints>();
   private readonly shaped = new Set<PartPoints>();
   private readonly welds = new Map<PartPoints, Int32Array>();
+  private readonly turned = new Map<PartPoints, Uint8Array | null>();
   /** What `farthest` gave for the pose that stands, until the next pose. */
   private far: Record<string, number> | null = null;
-  /** A part of a change was not there: its layer has not arrived. The change leaves it out until it is prepared again. */
+  /**
+   * A part of a change was not there: its layer has not arrived. A part to be moved is left out. A change that
+   * misses one of the parts that hold it or lead it waits whole, and moves nothing, until it is prepared again:
+   * held by nothing, a sheet would go its whole way as a block.
+   */
   readonly missing: string[] = [];
 
   /**
@@ -219,9 +226,10 @@ export class PreparedChanges {
       return part;
     };
     for (const change of changes) {
-      const moved = change.parts.map(get).filter((part): part is PartPoints => part !== null);
+      const there = change.parts.map(get).filter((part): part is PartPoints => part !== null);
       const leading = change.kind === 'follow' ? change.after : (change.held?.by ?? []);
       const leaders = leading.map(get).filter((part): part is PartPoints => part !== null);
+      const moved = leaders.length < leading.length ? [] : there;
       const ready: Ready = { change, moved, leaders, share: [], from: [], weight: [], width: 0, touching: null };
       const near = leaders.length > 0 ? new NearPoints(leaders.map((part) => part.rest)) : null;
       if (change.kind === 'shift') {
@@ -426,8 +434,11 @@ export class PreparedChanges {
     for (const part of this.shaped) {
       if (!part.normals || !part.triangles) continue;
       let weld = this.welds.get(part);
-      if (!weld) this.welds.set(part, (weld = weldOf(part.rest)));
-      normalsOf(part.positions, part.triangles, weld, part.normals);
+      if (!weld) this.welds.set(part, (weld = weldOf(part.rest, part.restNormals)));
+      let turned = this.turned.get(part);
+      if (turned === undefined) this.turned.set(part, (turned = turnedOf(part.rest, part.triangles, weld, part.restNormals)));
+      normalsOf(part.positions, part.triangles, weld, part.normals, part.restNormals);
+      if (turned) for (let i = 0; i < turned.length; i++) if (turned[i]) for (let k = 0; k < 3; k++) part.normals[i * 3 + k] = -part.normals[i * 3 + k]!;
     }
   }
 
@@ -451,23 +462,48 @@ export class PreparedChanges {
 }
 
 /**
- * For each point, the first point that lies at the same place: a file may hold one place several times, where a
- * surface has a seam, and the light must not show the seam after the surface has changed its shape.
+ * For each point, the first point that lies at the same place and looks the same way: a file may hold one place
+ * several times, where a surface has a seam, and the light must not show the seam after the surface has changed
+ * its shape. Points at one place whose normals at rest look more than 60 degrees apart are left apart:
+ * the two faces of a thin sheet lie back to back, and a sharp edge stays sharp.
  */
-export function weldOf(rest: Float32Array): Int32Array {
-  const first = new Map<string, number>();
+export function weldOf(rest: Float32Array, restNormals?: Float32Array | null): Int32Array {
+  const first = new Map<string, number[]>();
   const weld = new Int32Array(rest.length / 3);
   for (let i = 0; i < weld.length; i++) {
     const key = `${Math.round(rest[i * 3]! * 1e5)},${Math.round(rest[i * 3 + 1]! * 1e5)},${Math.round(rest[i * 3 + 2]! * 1e5)}`;
-    const known = first.get(key);
-    if (known === undefined) first.set(key, i);
-    weld[i] = known ?? i;
+    let known = first.get(key);
+    if (!known) first.set(key, (known = []));
+    const same = known.find((k) => !restNormals || restNormals[k * 3]! * restNormals[i * 3]! + restNormals[k * 3 + 1]! * restNormals[i * 3 + 1]! + restNormals[k * 3 + 2]! * restNormals[i * 3 + 2]! > SAME_WAY);
+    if (same === undefined) known.push(i);
+    weld[i] = same ?? i;
   }
   return weld;
 }
 
-/** The normals of a surface from its points and triangles, each point's the sum of its triangles' by their size; written into `out`. */
-export function normalsOf(positions: Float32Array, triangles: ArrayLike<number>, weld: Int32Array, out: Float32Array): void {
+/**
+ * The points whose normal in the file looks to the other side than their triangles do, by the order of the
+ * triangles' corners: a file may hold a face so. Their light keeps the side the file gave it. Null: none.
+ */
+export function turnedOf(rest: Float32Array, triangles: ArrayLike<number>, weld: Int32Array, restNormals?: Float32Array | null): Uint8Array | null {
+  if (!restNormals) return null;
+  const made = new Float32Array(rest.length);
+  normalsOf(rest, triangles, weld, made, restNormals);
+  const turned = new Uint8Array(rest.length / 3);
+  let any = false;
+  for (let i = 0; i < turned.length; i++) {
+    if (made[i * 3]! * restNormals[i * 3]! + made[i * 3 + 1]! * restNormals[i * 3 + 1]! + made[i * 3 + 2]! * restNormals[i * 3 + 2]! >= 0) continue;
+    turned[i] = 1;
+    any = true;
+  }
+  return any ? turned : null;
+}
+
+/**
+ * The normals of a surface from its points and triangles, each point's the sum of its triangles' by their size;
+ * written into `out`. A point whose triangles give no direction, or that stands in none, keeps `otherwise`'s.
+ */
+export function normalsOf(positions: Float32Array, triangles: ArrayLike<number>, weld: Int32Array, out: Float32Array, otherwise?: Float32Array | null): void {
   out.fill(0);
   for (let t = 0; t + 2 < triangles.length; t += 3) {
     const a = triangles[t]! * 3;
@@ -492,7 +528,11 @@ export function normalsOf(positions: Float32Array, triangles: ArrayLike<number>,
   for (let i = 0; i < weld.length; i++) {
     const o = weld[i]! * 3;
     if (weld[i] === i) {
-      const length = Math.hypot(out[o]!, out[o + 1]!, out[o + 2]!) || 1;
+      const length = Math.hypot(out[o]!, out[o + 1]!, out[o + 2]!);
+      if (length === 0) {
+        if (otherwise) for (let k = 0; k < 3; k++) out[o + k] = otherwise[o + k]!;
+        continue;
+      }
       out[o] = out[o]! / length;
       out[o + 1] = out[o + 1]! / length;
       out[o + 2] = out[o + 2]! / length;

@@ -115,3 +115,12 @@ The owner session, 2026-12-15: the file does not state as a fact that the belly'
 - "Anatomy, Thorax, Muscles" (NBK538321, updated 24 July 2023), under "Structure and Function": in breathing in the external intercostal muscles tighten and raise the ribs at the sides; the internal ones lower the ribs in forced breathing out, helped by the innermost ones; in breathing out the diaphragm slackens and rises. It does not say whether the intercostal muscles work in a quiet breath.
 - Its conditions: Creative Commons Attribution-NonCommercial-NoDerivatives 4.0. Nothing of it is copied but the three words quoted above; the file says in its own words what the articles say and names them.
 - What the file does with it: the row of the belly's muscles gives Gray's sentence under his name and year, then what StatPearls says, and marks nothing; the entry under "Takes part" says that the two differ. The intercostal row's note names what StatPearls says of them beside Gray and the paper of 2001. The row still marks nothing: the owner session agreed to that on the same day, before this text was read, and whether the outer muscles are now marked in breathing in is put to it.
+
+### Gray read again after the two readers, 2026-12-15
+
+A reader of the builder's found four sentences of the file that cite a page of Gray for what these notes did not record. The builder read pp. 406 to 407 again at the source and found:
+
+- p. 406: in breathing in "the lowest ribs are fixed", and from these and the crura the fibres tighten and draw the central tendon "downward and forward" with the pericardium attached to it. So the diaphragm's row may say that it tightens from the lowest ribs and from its two pillars at the spine. The file said "downward" only; it now says "downward and forward" in the row and in the heart's entry, and "Not shown" says that the drawing goes straight down.
+- p. 407: the organs' going down "is permitted by the elasticity of the abdominal wall", up to a limit that is soon reached. The file had "the front wall of the belly gives way", cited to pp. 407 to 408; Gray says the wall and not its front, on p. 407. Worded and cited anew.
+- p. 407, the quiet breath: the last pair of ribs is fixed, "and through it the eleventh, by the Quadratus lumborum". The file added "against the diaphragm's pull", which this page does not say. Taken out.
+- Table 5 of the paper of 2017 gives 10.02 to 20.27 breaths a minute; the file had rounded to "between 10 and 20". It now gives the two numbers.

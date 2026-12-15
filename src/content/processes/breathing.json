@@ -182,7 +182,7 @@
         "pericardium"
       ],
       "seeThrough": "Drawn see-through; the pericardium is a covering and is hidden until coverings are switched on.",
-      "source": "gray: p. 406, the diaphragm draws its central tendon downward with the pericardium that is attached to it; the heart lies in the pericardium"
+      "source": "gray: p. 406, the diaphragm draws its central tendon downward and forward with the pericardium that is attached to it; the heart lies in the pericardium"
     }
   ],
   "rows": [
@@ -197,7 +197,7 @@
           "to": 43
         }
       ],
-      "does": "tightens from the lowest ribs and from its two pillars at the spine and draws its middle downward; the dome goes down nearly as it stood, its curve hardly changed",
+      "does": "tightens from the lowest ribs, which are held, and from its two pillars at the spine, and draws its middle downward and forward; the dome goes down nearly as it stood, its curve hardly changed",
       "source": "gray: pp. 406 to 407, the diaphragm's actions"
     },
     {
@@ -212,7 +212,7 @@
           "to": 43
         }
       ],
-      "does": "holds the last pair of ribs still, and through it the eleventh, against the diaphragm's pull",
+      "does": "holds the last pair of ribs still, and through it the eleventh",
       "marks": false,
       "note": "Named in words and not marked: the ribs stand still in this drawing, and so nothing shows what the muscle does.",
       "source": "gray: p. 407, Mechanism of Respiration, the quiet breath"
@@ -231,8 +231,8 @@
       ],
       "does": "tighten together and keep the spaces between the ribs from being drawn in or pushed out; Gray, in 1918, holds that they probably do not move the ribs",
       "marks": false,
-      "note": "Named in words and not marked. A paper of 2001 (Wilson and others, named below) reckoned from the ribs of five people that the outer muscle would help breathing in most at the back of the second space, and less and less downward and toward the front, where its effect turns toward breathing out. The text of today (StatPearls, \"Anatomy, Thorax, Muscles\", under \"Structure and Function\", named below) has the outer muscles tighten in breathing in and raise the ribs, and the inner ones lower the ribs in forced breathing out; it does not say whether that holds for a quiet breath. The ribs stand still in this drawing.",
-      "source": "gray: p. 407, the actions of the Intercostales; the paper of 2001 by its abstract; StatPearls for today"
+      "note": "Named in words and not marked. A paper of 2001 (Wilson and others, named below) reckoned from the ribs of five people that the outer muscle would help breathing in most at the back of the second space, and less and less downward and toward the front, where its effect turns toward breathing out; that is a reckoning at full lungs and no measure of a quiet breath. The text of today (StatPearls, \"Anatomy, Thorax, Muscles\", under \"Structure and Function\", named below) has the outer muscles tighten in breathing in and raise the ribs, and the inner ones lower the ribs in forced breathing out; it does not say whether that holds for a quiet breath. No text read for this app says when in a quiet breath these muscles work: the row stands through the whole breath because Gray's sentence names no part of it, and that is this app's and no text's. The ribs stand still in this drawing.",
+      "source": "gray: p. 407, the actions of the Intercostales; the two other texts are named in the note, each for what it says"
     },
     {
       "name": "The muscles of the belly's wall, by Gray in 1918",
@@ -501,19 +501,19 @@
       "source": "builder: from what the model holds"
     },
     {
-      "says": "The belly's wall, which in life gives way to the front as the organs are pushed down, and the organs below the liver, the stomach and the spleen: kidneys, bowels, gallbladder and pancreas stand still.",
-      "source": "gray: pp. 407 to 408, the front wall of the belly gives way and makes room for the organs"
+      "says": "The belly's wall, which in life gives way as the organs are pushed down, and the organs below the liver, the stomach and the spleen: kidneys, bowels, gallbladder and pancreas stand still.",
+      "source": "gray: p. 407, the organs can go down because the wall of the belly is elastic, up to a limit"
     },
     {
       "says": "The great vessels at the heart, the gullet and the pleura do not go with the parts that move; where they are switched on, they stand still.",
       "source": "builder: from what this drawing leaves out"
     },
     {
-      "says": "The two halves of the dome go the same way here. By the X-ray measure that Gray gives, the left goes half a millimetre less; and the dome moves most when lying on the back and least when sitting.",
-      "source": "gray: p. 407, after Halls Dally, 1908"
+      "says": "The two halves of the dome go the same way here, and straight down. Gray has the middle of the diaphragm drawn downward and forward. By the X-ray measure that Gray gives, the left half goes half a millimetre less; and the dome moves most when lying on the back and least when sitting.",
+      "source": "gray: p. 406, downward and forward; p. 407, the measure after Halls Dally, 1908"
     },
     {
-      "says": "The time is one group's middle value: 21 adults sitting at rest breathed between 10 and 20 times a minute. Their middle time of breathing in, 1.70 seconds, is a little less than 0.43 of their middle breath of 4.27 seconds; the share is drawn.",
+      "says": "The time is one group's middle value: 21 adults sitting at rest breathed from 10.02 to 20.27 times a minute. Their middle time of breathing in, 1.70 seconds, is a little less than 0.43 of their middle breath of 4.27 seconds; the share is drawn.",
       "source": "motamedi: table 5, the breaths a minute, the two times and the share of breathing in"
     },
     {

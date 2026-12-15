@@ -401,6 +401,7 @@ export class App {
     const pair = movements?.pairs.find((p) => p.axis === axis);
     if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
     if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
+    if (this.stride?.process) throw new Error(`The process "${this.stride.id}" is chosen, and the joints stay at rest while it plays. Leave it first: chooseAnimation(null).`);
     if (this.stride) throw new Error(`The movement "${this.stride.id}" is chosen and sets the joints. Leave it first: chooseAnimation(null).`);
     const reach = this.reach(jointId, pair);
     const held = Math.min(reach.forth, Math.max(-reach.back, degrees));
@@ -821,8 +822,9 @@ export class App {
   }
 
   /**
-   * Chooses a process: switches on the layers that its file names, draws the parts that take part solid and every
-   * other part see-through, and sets the round to its start, or to the per cent given, paused. The view is not moved.
+   * Chooses a process: switches on the layers that its file names, draws solid the parts that take part and that
+   * the file does not call see-through, every other part see-through, and sets the round to its start, or to the
+   * per cent given, paused. The view is not moved.
    */
   private async startProcess(process: Process, at: number): Promise<void> {
     for (const layer of process.layers) {

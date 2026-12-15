@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProcessChange } from '../src/content/processes';
-import { FOLLOWED, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, weldOf, type PartPoints } from '../src/model/changes';
+import { FOLLOWED, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, turnedOf, weldOf, type PartPoints } from '../src/model/changes';
 
 /** A part from a list of points in millimetres. */
 const part = (points: [number, number, number][]): PartPoints => {
@@ -245,19 +245,72 @@ describe('a part that follows', () => {
   it('is put back to rest, and a part that is not there is named and left out', () => {
     const above = sheet(0, 60, 2);
     const changes = prepare(
-      [sink(false), { kind: 'follow', parts: ['above', 'missing'], after: ['leader', 'gone'], says: '', source: builder }],
+      [sink(false), { kind: 'follow', parts: ['above', 'missing'], after: ['leader'], says: '', source: builder }],
       { leader: leader(), above },
     );
-    expect(changes.missing).toEqual(['missing', 'gone']);
+    expect(changes.missing).toEqual(['missing']);
     changes.pose({ depth: 1 });
     expect(changes.farthest().above).toBeGreaterThan(9);
     changes.rest();
     expect(changes.farthest()).toEqual({ leader: 0, above: 0 });
     expect(FOLLOWED).toBe(16);
   });
+
+  it('waits whole while a part that holds it or leads it is not there', () => {
+    // Held by nothing, the sheet would go its whole way as a block; with one leader gone, a follower would go by the wrong neighbours.
+    const above = sheet(0, 60, 2);
+    const held: ProcessChange = { ...sink(false), held: { by: ['wall'], from: 4, to: 30, source: builder } } as ProcessChange;
+    const waiting = prepare([held, { kind: 'follow', parts: ['above'], after: ['leader', 'gone'], says: '', source: builder }], { leader: leader(), above });
+    expect(waiting.missing).toEqual(['wall', 'gone']);
+    expect(waiting.movedParts()).toEqual([]);
+    waiting.pose({ depth: 1 });
+    expect(waiting.farthest()).toEqual({});
+    expect(Math.max(...Array.from(above.positions, (v, i) => Math.abs(v - above.rest[i]!)))).toBe(0);
+    // With the holder there the same change is held, and the follower goes.
+    const wall = sheet(-60, 0, 2);
+    const there = prepare([held, { kind: 'follow', parts: ['above'], after: ['leader'], says: '', source: builder }], { leader: leader(), above, wall });
+    expect(there.missing).toEqual([]);
+    expect(there.movedParts().sort()).toEqual(['above', 'leader']);
+  });
 });
 
 describe('the light on a part that changed its shape', () => {
+  it('keeps the side that the file gave a face, where the file holds the face turned over', () => {
+    // One triangle whose corners run so that it looks up, and whose normals in the file look down.
+    const rest = Float32Array.from([0, 0, 0, 0, 0, 1, 1, 0, 0].map((v) => v / 100));
+    const down = Float32Array.from([0, -1, 0, 0, -1, 0, 0, -1, 0]);
+    const weld = weldOf(rest, down);
+    expect(turnedOf(rest, [0, 1, 2], weld, down)).toEqual(Uint8Array.from([1, 1, 1]));
+    expect(turnedOf(rest, [0, 2, 1], weld, down)).toBeNull();
+    expect(turnedOf(rest, [0, 1, 2], weld, null)).toBeNull();
+    // Posed without any way gone, the part keeps the file's light.
+    const part: PartPoints = { rest, positions: rest.slice(), triangles: [0, 1, 2], restNormals: down, normals: down.slice() };
+    const changes = new PreparedChanges(
+      [{ kind: 'shift', curve: 'depth', parts: ['face'], direction: 'down', millimetres: 10, held: { by: ['wall'], from: 4, to: 30, source: 'builder: set for the test' }, says: '', source: 'builder: set for the test' }],
+      (name) => (name === 'face' ? part : name === 'wall' ? { rest: Float32Array.from([5, 5, 5]), positions: Float32Array.from([5, 5, 5]) } : null),
+    );
+    changes.pose({ depth: 0 });
+    expect([...part.normals!].map((v) => Math.round(v) + 0)).toEqual([...down]);
+  });
+  it('keeps the two faces of a thin sheet apart, and leaves a point without a direction as it was', () => {
+    // One triangle and its copy turned over at the same three places, and a seventh point in no triangle.
+    const rest = Float32Array.from([0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 5, 5, 5].map((v) => v / 100));
+    const triangles = [0, 1, 2, 3, 4, 5];
+    const up = [0, 1, 0];
+    const down = [0, -1, 0];
+    const restNormals = Float32Array.from([...up, ...up, ...up, ...down, ...down, ...down, 1, 0, 0]);
+    // By the places alone the two faces are joined: both get one direction, so one of them is lit from behind.
+    const joined = new Float32Array(21);
+    normalsOf(rest, triangles, weldOf(rest), joined);
+    expect([...joined.slice(9, 12)]).toEqual([...joined.slice(0, 3)]);
+    // With the normals at rest they stay apart, each face keeps its side, and the lone point keeps its own.
+    const weld = weldOf(rest, restNormals);
+    expect([...weld]).toEqual([0, 1, 2, 3, 4, 5, 6]);
+    const apart = new Float32Array(21);
+    normalsOf(rest, triangles, weld, apart, restNormals);
+    expect([...apart].map((v) => Math.round(v) + 0)).toEqual([...up, ...up, ...up, ...down, ...down, ...down, 1, 0, 0]);
+  });
+
   it('falls on its new shape, and does not show a seam where the file holds a place twice', () => {
     // Two triangles side by side in the plane y = 0; the corner they share is held twice, as at a seam.
     const rest = Float32Array.from([0, 0, 0, 0, 0, 1, 1, 0, 0, 1, 0, 0, 0, 0, 1, 1, 0, 1].map((v) => v / 100));
