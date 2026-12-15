@@ -319,3 +319,45 @@ Left as it is, each named:
 - The owner session's own measure of the clock and of the poses a second.
 - Whether the lungs and the sinking heart run into each other: no criterion asks it.
 - The readers' counts that are named as theirs.
+
+## Slice 3: what the owner session's look at quiet breathing found, and the guide's first version
+
+Date: 2026-12-15. The owner session accepted slice 2 at `2470382` with six decisions and four repairs; its words are in the [approval](approval.md), last section. Three of the repairs are here; the fourth, the great vessels at the heart, is in the heart's slice.
+
+### How StatPearls was read
+
+The bookshelf's check against automated reading was not passed: the reading of its pages stopped at that check. StatPearls was read at another public address, Europe PMC's interface for the same articles. The text stands under the Creative Commons licence Attribution-NonCommercial-NoDerivatives 4.0. Only facts are cited from it, in this app's own words; no sentence, table or figure of it is in the repository.
+
+### What was changed
+
+- The second look, `breathing-marked`, is out of the app: the list of looks is gone from `src/content/processes.ts`, the player knows the processes of the panel alone, and a test holds that quiet breathing is the one process. Only the diaphragm is marked.
+- The row of the belly's muscles carries the mark "1918 and today differ". For this the form has one new field on a row, `today`: what the text of today says, and where; it needs a text. The row keeps `marks: false`, so nothing of the belly's wall is drawn in a mark's colour: the owner session's word of 22:25, "marks nothing", stands. In the list the row has the sign of that mark and the words "1918 and today differ; not marked", Gray's sentence, then StatPearls' with its article and heading.
+- The liver's line under "How it is drawn" says the numbers: under the dome 12.5 mm, three lower right segments no more than 2.7 to 4.1, and so pressed together by about 10 mm.
+- A row's note has three sentences at most, and a rule of the form holds every file to it. The notes of quiet breathing now have 1, 3 and 2 sentences; the note of the intercostal row had 882 characters and has 390. The weighing of Gray, the paper of 2001 and StatPearls stands in the [notes](sources.md).
+- The legend in the view, while a process is chosen, has the heading "In one breath" and the two marks that the file uses: "Works in this part of the breath" and "1918 and today differ". For a joint, for walking and for running it is as it was.
+- A source's key is shown in the panel as the source writes its name: "StatPearls", not "Statpearls".
+
+### Read in the page at 380 by 719, with the pane shown
+
+- At 60 per cent: the legend reads "works" and "1918 and today differ" and nothing else, in one strip of 368 by 24 pixels; `state().stride.differs` names the belly's row, `marked` is empty; nothing runs over the side.
+- At 20 per cent: `marked` is the diaphragm alone.
+- Walking chosen after it, then "Leave": the legend has its six marks again, both times.
+- The panel for one quiet breath: 9,497 characters at 60 per cent and 9,437 at 20, against more than 10,000 before. Of the 9,497: the rows at work 1,370, "Takes part" 1,900, "How it is drawn" 2,423, "Not shown" with the closing lines and the sources 3,590. The three-sentence rule shortened what the owner session named; the rest of the length is the three lists below the rows. Put to the owner session: whether those lists stand folded until a reader opens them.
+
+### "Not shown", read again after the decisions
+
+The eight lines of quiet breathing stand as they were handed over. Each was held against the six decisions: the ribs stand still and the line says so with Gray's page; the lungs grow downward only; the belly's wall and the lower organs stand still; the great vessels stand still, which the heart's slice looks at again; the two halves and "downward and forward"; the time as one group's middle value; the rhythm and the breath of work, under which the deep breath falls until it is built.
+
+### The guide's first version for a process
+
+`docs/dev/add-a-process.md`: what a process is, the pieces, the rule of the sources, one whole made-up file with every field explained, what a file cannot say, how to prove it by link, by script and by `state().stride`, and what a handover says. Criterion P12: a test reads the one example from the page and holds it to every rule of the form; it also holds that the example shows a group drawn see-through, a row that marks nothing with a text of today, a held shift and a follow. Passed. That an agent with nothing else adds a process from it is goal 8's trial and is not tried here.
+
+### What entered the repository in slice 3 from a text or a data set
+
+Nothing new. The sentence of StatPearls on breathing out moved inside quiet breathing's file from the row's text and note into the row's field `today`, in the same words of this app's. So StatPearls is now the cited source of one field of one row, beside Gray as the row's own source; the entry in the list of slices 1 and 2 above said "every row's own source is Gray", which still holds for the row's `source`.
+
+### Checks
+
+`npm run check`: Passed, 17 test files, 395 tests, before the guide's test was added; with it the tests of the form alone were run, 65 Passed, and the typecheck Passed. `npm run smoke`: Passed.
+
+Not verified: the legend and the panel at 1280 by 800; real clicks on the changed panel.

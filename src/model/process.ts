@@ -48,6 +48,11 @@ export function ledBy(change: ProcessChange): string[] {
   return change.kind === 'follow' ? change.after : (change.held?.by ?? []);
 }
 
+/** The marks that a process's file uses, for the legend: a part at work, and a row where the text of 1918 and the text of today differ. */
+export function marksOf(process: Process): ('works' | 'differs')[] {
+  return [...(process.rows.some((row) => !row.today) ? (['works'] as const) : []), ...(process.rows.some((row) => row.today) ? (['differs'] as const) : [])];
+}
+
 /** The names of the parts under `takesPart`, all of them or only those drawn solid. */
 export function takingPart(process: Process, only?: 'solid' | 'see-through'): string[] {
   return process.takesPart.flatMap((entry) => (only === undefined || (only === 'solid') === (entry.seeThrough === undefined) ? entry.parts : []));
@@ -60,6 +65,8 @@ export function movedAlong(process: Process): string[] {
 }
 
 const isText = (value: unknown): value is string => typeof value === 'string';
+/** How many sentences a text has: its ends are a full stop, a question mark or an exclamation mark before a space or the text's end. */
+export const sentencesOf = (text: string): number => text.split(/[.!?]+["”)]?(?:\s+|$)/).filter((part) => part.trim().length > 0).length;
 const isNumber = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value);
 const isList = (value: unknown): value is unknown[] => Array.isArray(value);
 
@@ -182,6 +189,12 @@ export function processFaults(process: Process, parts: readonly { name: string; 
     if (!isText(row.does) || row.does.length <= 20) fault(`${where}: "does" says what the part does there, in more than 20 letters`);
     if (row.marks !== undefined && row.marks !== false) fault(`${where}: "marks" is left out or false`);
     if (row.note !== undefined && (!isText(row.note) || row.note.length <= 10)) fault(`${where}: its note is too short`);
+    // A learner reads the note in the panel: the weighing of the texts stands in the notes on the texts.
+    else if (row.note !== undefined && sentencesOf(row.note) > 3) fault(`${where}: its note has more than three sentences`);
+    if (row.today !== undefined) {
+      if (!isText(row.today.says) || row.today.says.length <= 20) fault(`${where}: "today" says what the text of today says, in more than 20 letters`);
+      cited(row.today.source, `${where}, the text of today`, true);
+    }
     if ((row.marks === false || (isList(row.parts) && row.parts.length === 0)) && row.note === undefined) fault(`${where}: marks nothing, and its note has to say why`);
     cited(row.source, where, true);
   }

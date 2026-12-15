@@ -2,8 +2,8 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type AnimationKey } from '../src/content/animations';
-import { LOOKS, PROCESSES, type Process } from '../src/content/processes';
-import { curveValue, curveValues, DIRECTIONS, ledBy, movedAlong, processFaults, roundPhaseAt, rowsAt, takingPart } from '../src/model/process';
+import { PROCESSES, type Process } from '../src/content/processes';
+import { curveValue, curveValues, DIRECTIONS, ledBy, marksOf, movedAlong, processFaults, roundPhaseAt, rowsAt, sentencesOf, takingPart } from '../src/model/process';
 import { curveAt } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
@@ -165,6 +165,18 @@ describe('the rules of a process file', () => {
     ).toEqual([]);
   });
 
+  it('hold a row\'s note to three sentences, and the text of today on a row to a text', () => {
+    expect(sentencesOf('One. Two, and more; three? Four!')).toBe(3);
+    expect(sentencesOf('Named in words (and not marked). The ribs stand still.')).toBe(2);
+    const row = (change: (row: Process['rows'][number]) => void) => faults(changed((p) => void change(p.rows[0]!)));
+    expect(row((r) => void (r.note = 'One sentence here. A second one. And a third.'))).toEqual([]);
+    expect(row((r) => void (r.note = 'One sentence here. A second one. And a third. A fourth is too many.')).join('\n')).toMatch(/more than three sentences/);
+    const key = Object.keys(madeUp.sources)[0]!;
+    expect(row((r) => void (r.today = { says: 'The text of today says another thing of it.', source: `${key}: the chapter on the part` }))).toEqual([]);
+    expect(row((r) => void (r.today = { says: 'Short.', source: `${key}: the chapter on the part` })).join('\n')).toMatch(/"today" says/);
+    expect(row((r) => void (r.today = { says: 'The text of today says another thing of it.', source: 'builder: because it seems so to me' })).join('\n')).toMatch(/needs a text/);
+  });
+
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {
     expect(faults(changed((p) => void (p.round.life = 'In life this takes about four hours.')))).toEqual([]);
     expect(faults(changed((p) => void (p.round.life = 'Hours.'))).join('\n')).toMatch(/"life" says life's time/);
@@ -173,15 +185,30 @@ describe('the rules of a process file', () => {
 
 describe('the files of the processes', () => {
   it('have ids of their own, also against the predefined movements: one key of a link opens either', () => {
-    const ids = [...ANIMATIONS, ...PROCESSES, ...LOOKS].map((file) => file.id);
+    const ids = [...ANIMATIONS, ...PROCESSES].map((file) => file.id);
     expect(new Set(ids).size).toBe(ids.length);
   });
 
-  for (const process of [...PROCESSES, ...LOOKS]) {
+  for (const process of PROCESSES) {
     it(`${process.id} keeps every rule`, () => {
       expect(faults(process)).toEqual([]);
     });
   }
+
+  // Criterion P12: the example of the guide is a file that keeps every rule.
+  it('are what the guide\'s example is: read from the page, it keeps every rule', () => {
+    const guide = readFileSync(join(__dirname, '..', 'docs', 'dev', 'add-a-process.md'), 'utf8');
+    const blocks = [...guide.matchAll(/```json\r?\n([\s\S]*?)```/g)].map((match) => match[1]!);
+    expect(blocks.length).toBe(1);
+    const example = JSON.parse(blocks[0]!) as Process;
+    expect(faults(example)).toEqual([]);
+    expect([...ANIMATIONS, ...PROCESSES].map((file) => file.id)).not.toContain(example.id);
+    // It shows each thing the page explains: a group drawn see-through, a row that marks nothing, a text of today, a held shift, a follow.
+    expect(example.takesPart.some((entry) => entry.seeThrough)).toBe(true);
+    expect(example.rows.some((row) => row.marks === false && row.today)).toBe(true);
+    expect(example.changes.map((change) => change.kind)).toEqual(['shift', 'follow']);
+    expect(example.changes[0]!.kind === 'shift' && example.changes[0]!.held).toBeTruthy();
+  });
 
   it('are opened by the link\'s key of the movements', () => {
     expect(encodeState({ stride: { id: 'made-up', at: 35 } })).toBe('stride=made-up:35');
@@ -259,10 +286,16 @@ describe('quiet breathing', () => {
     expect(shift.kind === 'shift' && shift.millimetres).toBe(12.5);
   });
 
-  it('has one other look by link, with the intercostal muscles marked', () => {
-    const look = LOOKS.find((p) => p.id === 'breathing-marked')!;
-    const marked = rowsAt(look, 20).filter((row) => row.marks !== false).flatMap((row) => row.parts);
-    expect(marked.sort()).toEqual(['diaphragm', 'external intercostal muscle', 'internal intercostal muscle']);
-    expect(look.changes).toBe(breathing.changes);
+  it('gives breathing out by the belly\'s muscles as where 1918 and today differ, and marks none of their parts', () => {
+    const belly = breathing.rows.find((row) => row.name.includes('belly'))!;
+    expect(belly.today?.source).toMatch(/^statpearls: /);
+    expect(belly.marks).toBe(false);
+    expect(marksOf(breathing)).toEqual(['works', 'differs']);
+    // The second look of the handover, with the intercostal sheets marked, is not in the app.
+    expect(PROCESSES.map((p) => p.id)).toEqual(['breathing']);
+  });
+
+  it('keeps every note in the panel to three sentences', () => {
+    for (const row of breathing.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
   });
 });

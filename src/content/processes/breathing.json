@@ -231,8 +231,8 @@
       ],
       "does": "tighten together and keep the spaces between the ribs from being drawn in or pushed out; Gray, in 1918, holds that they probably do not move the ribs",
       "marks": false,
-      "note": "Named in words and not marked. A paper of 2001 (Wilson and others, named below) reckoned from the ribs of five people that the outer muscle would help breathing in most at the back of the second space, and less and less downward and toward the front, where its effect turns toward breathing out; that is a reckoning at full lungs and no measure of a quiet breath. The text of today (StatPearls, \"Anatomy, Thorax, Muscles\", under \"Structure and Function\", named below) has the outer muscles tighten in breathing in and raise the ribs, and the inner ones lower the ribs in forced breathing out; it does not say whether that holds for a quiet breath. No text read for this app says when in a quiet breath these muscles work: the row stands through the whole breath because Gray's sentence names no part of it, and that is this app's and no text's. The ribs stand still in this drawing.",
-      "source": "gray: p. 407, the actions of the Intercostales; the two other texts are named in the note, each for what it says"
+      "note": "Named in words and not marked: the ribs stand still in this drawing. The text of today has the outer muscles raise the ribs in breathing in and the inner ones lower them in forced breathing out, and does not say whether that holds for a quiet breath. No text read for this app says when in a quiet breath these muscles work: that the row stands through the whole breath is this app's choice.",
+      "source": "gray: p. 407, the actions of the Intercostales; the text of today is StatPearls, \"Anatomy, Thorax, Muscles\", under \"Structure and Function\""
     },
     {
       "name": "The muscles of the belly's wall, by Gray in 1918",
@@ -252,9 +252,13 @@
           "to": 100
         }
       ],
-      "does": "by Gray, in 1918: push back the organs of the belly that the diaphragm had pushed down, beside the springing back of the chest's walls. The text of today does not say so: it calls breathing out at rest passive",
+      "does": "by Gray, in 1918: push back the organs of the belly that the diaphragm had pushed down, beside the springing back of the chest's walls",
       "marks": false,
-      "note": "Not marked, and not given as a fact. Gray, 1918, p. 408, has breathing out done by the elastic recoil of the walls and by the muscles of the belly. StatPearls (\"Physiology, Tidal Volume\", under \"Mechanism\", named below) says that breathing out is in general passive and comes from the springing back of the lungs once the diaphragm slackens; it names no muscle for it. Nothing of the belly's wall moves in this drawing.",
+      "today": {
+        "says": "The text of today calls breathing out at rest passive: it comes from the springing back of the lungs once the diaphragm slackens, and the text names no muscle for it",
+        "source": "statpearls: \"Physiology, Tidal Volume\", under \"Mechanism\""
+      },
+      "note": "Not marked, and not given as a fact. Nothing of the belly's wall moves in this drawing.",
       "source": "gray: p. 408, Mechanism of Respiration, the quiet breath"
     }
   ],
@@ -409,7 +413,7 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The liver follows the diaphragm that lies on it, point by point: under the dome it goes down with it, at the sheet's held edge it stays, and so it is drawn a little flatter. This is drawn, not measured: no text read says how far the liver goes in a quiet breath.",
+      "says": "The liver follows the diaphragm that lies on it, point by point: under the dome it goes down the whole 12.5 millimetres, and near the sheet's held edge three of its lower right segments go down by no more than 2.7 to 4.1. So the liver is drawn pressed together by about 10 millimetres. This is drawn, not measured: no text read says how far the liver goes in a quiet breath.",
       "source": "builder: drawn and not measured; that the dome pushes the liver before it is Gray, p. 407"
     },
     {

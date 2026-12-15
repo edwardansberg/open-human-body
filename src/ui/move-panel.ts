@@ -75,6 +75,8 @@ export interface StrideRow {
   parts: number[];
   /** A process's row that the file names in words alone: its parts are not marked in the view. */
   unmarked?: boolean;
+  /** A process's row where the text of today does not say what the row's text says: what it says, and where. */
+  today?: { says: string; source: string };
 }
 
 /** The predefined movement or the process that is chosen, as the panel draws it. */
@@ -95,6 +97,8 @@ export interface StrideView {
   word: string;
   /** A process: the named part of the round that the body is in, and the rows that hold there. Null for a movement, which has `legs`. */
   body: { phase: string; rows: StrideRow[] } | null;
+  /** A process: the marks that its file uses, for the legend. Empty for a movement. */
+  marks: ('works' | 'differs')[];
   /** A process: the parts that its text names, by the names of its file; and why some of them are drawn see-through. Empty for a movement. */
   takesPart: { name: string; parts: number[]; seeThrough: string | null; source: string }[];
   /** A process: one line for each change of its file, what the drawing does, with its origin. Empty for a movement. */
@@ -193,7 +197,7 @@ export class MovePanel {
 
   constructor(
     private readonly actions: MoveActions,
-    colors: Record<Mark, { color: string }>,
+    private readonly colors: Record<Mark, { color: string }>,
   ) {
     this.button.addEventListener('click', () => actions.setMoveMode(this.button.getAttribute('aria-pressed') !== 'true'));
     this.restButton.addEventListener('click', () => actions.restJoints());
@@ -202,32 +206,46 @@ export class MovePanel {
       this.slidersKey = '';
       this.renderSliders(this.lastSliders);
     });
+    this.renderLegend(null);
+  }
+
+  private legendKey = 'not drawn yet';
+
+  /**
+   * The legend in the view: the marks of a moved joint, or, while a process is chosen, only the marks that its file
+   * uses. A process has no helpers, no ligaments and nothing that gives way.
+   */
+  private renderLegend(process: { word: string; marks: ('works' | 'differs')[] } | null): void {
+    const key = process ? `${process.word}|${process.marks.join(',')}` : '';
+    if (key === this.legendKey) return;
+    this.legendKey = key;
+    const entries: [Mark, string, string][] = process
+      ? process.marks.map((mark) => (mark === 'works' ? ['works', `Works in this part of the ${process.word}`, 'works'] : ['differs', '1918 and today differ', '1918 and today differ']))
+      : [
+          ['works', 'Works: makes the movement', 'works'],
+          ['helps', 'Helps: named as a helper', 'helps'],
+          ['gives way', 'Gives way: is lengthened', 'gives way'],
+          ['tight', 'Ligament tightens; tight at the end', 'ligament tight'],
+          ['slack', 'Ligament slackens; slack at the end', 'ligament slack'],
+          ['differs', '1918 and today differ', '1918 and today differ'],
+        ];
     this.legend.replaceChildren(
-      h('strong', {}, 'While you move a joint'),
+      h('strong', {}, process ? `In one ${process.word}` : 'While you move a joint'),
       h(
         'ul',
         {},
-        ...(
-          [
-            ['works', 'Works: makes the movement', 'works'],
-            ['helps', 'Helps: named as a helper', 'helps'],
-            ['gives way', 'Gives way: is lengthened', 'gives way'],
-            ['tight', 'Ligament tightens; tight at the end', 'ligament tight'],
-            ['slack', 'Ligament slackens; slack at the end', 'ligament slack'],
-            ['differs', '1918 and today differ', '1918 and today differ'],
-          ] as [Mark, string, string][]
-        ).map(([mark, text, short]) =>
+        ...entries.map(([mark, text, short]) =>
           // The short words are for a narrow window, where the legend is one strip.
           h(
             'li',
-            { title: MARK_LABELS[mark].meaning },
-            h('span', { class: 'mark-sign', style: `color:${colors[mark].color}` }, MARK_LABELS[mark].sign),
+            { title: mark === 'works' && process ? 'the text names this part as at work here' : MARK_LABELS[mark].meaning },
+            h('span', { class: 'mark-sign', style: `color:${this.colors[mark].color}` }, MARK_LABELS[mark].sign),
             h('span', { class: 'legend-long' }, ` ${text}`),
             h('span', { class: 'legend-short' }, ` ${short}`),
           ),
         ),
       ),
-      h('small', {}, 'Roles: from a textbook. The bending is a drawing, not a simulation.'),
+      h('small', {}, process ? 'Which part works when: from a text. How the parts move is a drawing, not a simulation.' : 'Roles: from a textbook. The bending is a drawing, not a simulation.'),
     );
   }
 
@@ -259,6 +277,7 @@ export class MovePanel {
         this.slidersKey = '';
       }
     }
+    this.renderLegend(view.stride?.body ? { word: view.stride.word, marks: view.stride.marks } : null);
     this.renderStride(view);
     // While a predefined movement is chosen its stride sets the joints: their chooser and sliders give way to it.
     const chosen = view.stride !== null;
@@ -448,9 +467,15 @@ export class MovePanel {
     this.strideRowsKey = key;
     this.activeKey = 'a stride is drawn';
     if (this.announce.textContent !== stride.name) this.announce.textContent = stride.name;
-    const keys = new Set(stride.sources.map((text) => text.split(': ')[0]!));
-    const cite = (source: string) =>
-      source.replace(/\b([a-z]+): /g, (whole, name: string) => (name === 'builder' ? 'Set by the builder: ' : keys.has(name) ? `${name.charAt(0).toUpperCase()}${name.slice(1)}: ` : whole));
+    // A key is shown as its source writes the name, where the two are one word: "statpearls" reads "StatPearls".
+    const keys = new Map(
+      stride.sources.map((text) => {
+        const [key, ...rest] = text.split(': ');
+        const first = rest.join(': ').split(/[\s,]/)[0] ?? '';
+        return [key!, first.toLowerCase() === key ? first : `${key!.charAt(0).toUpperCase()}${key!.slice(1)}`];
+      }),
+    );
+    const cite = (source: string) => source.replace(/\b([a-z]+): /g, (whole, name: string) => (name === 'builder' ? 'Set by the builder: ' : keys.has(name) ? `${keys.get(name)}: ` : whole));
     const sentence = (text: string) => `${text.charAt(0).toUpperCase()}${text.slice(1)}${/[.!?]$/.test(text) ? '' : '.'}`;
     const select = (parts: number[]) => () => {
       if (parts.length > 0) this.actions.select({ type: 'part', index: parts[0]! }, false);
@@ -468,10 +493,16 @@ export class MovePanel {
             ...body.rows.map((row) =>
               h(
                 'li',
-                { class: row.unmarked ? '' : 'mark-works' },
-                h('button', { type: 'button', title: 'Select this part', onclick: select(row.parts) }, ...(row.unmarked ? [] : [h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign), ' ']), displayName(row.name)),
-                h('span', { class: 'move-kind' }, row.unmarked ? 'Named, not marked' : 'Works'),
+                { class: row.today ? 'mark-differs' : row.unmarked ? '' : 'mark-works' },
+                h(
+                  'button',
+                  { type: 'button', title: 'Select this part', onclick: select(row.parts) },
+                  ...(row.today ? [h('span', { class: 'mark-sign' }, MARK_LABELS.differs.sign), ' '] : row.unmarked ? [] : [h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign), ' ']),
+                  displayName(row.name),
+                ),
+                h('span', { class: 'move-kind' }, row.today ? `${MARK_LABELS.differs.label}${row.unmarked ? '; not marked' : ''}` : row.unmarked ? 'Named, not marked' : 'Works'),
                 h('p', {}, sentence(row.does)),
+                row.today ? h('p', { class: 'move-today' }, `${sentence(row.today.says)} (${cite(row.today.source)})`) : '',
                 row.note ? h('p', { class: 'move-note' }, row.note) : '',
                 h('small', {}, cite(row.source)),
               ),

@@ -4,12 +4,12 @@
 import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
-import { LOOKS, PROCESSES, type Process } from './content/processes';
+import { PROCESSES, type Process } from './content/processes';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { PreparedChanges } from './model/changes';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
-import { curveValues, roundPhaseAt, rowsAt, takingPart } from './model/process';
+import { curveValues, marksOf, roundPhaseAt, rowsAt, takingPart } from './model/process';
 import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, legendShare, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
@@ -775,7 +775,7 @@ export class App {
       return;
     }
     const animation = ANIMATIONS.find((a) => a.id === id);
-    const process = animation ? undefined : [...PROCESSES, ...LOOKS].find((p) => p.id === id);
+    const process = animation ? undefined : PROCESSES.find((p) => p.id === id);
     if (!animation && !process) throw new Error(`There is no movement "${id}". Known: ${[...ANIMATIONS, ...PROCESSES].map((a) => a.id).join(', ')}.`);
     if (!this.moveOn || !this.mover) await this.setMoveMode(true);
     const mover = this.mover;
@@ -878,7 +878,7 @@ export class App {
     if (key !== stride.marked) {
       stride.marked = key;
       const marks = new Map<number, Mark>();
-      for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, 'works');
+      for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, row.today ? 'differs' : 'works');
       this.model.setMarks(marks, stride.solid);
     }
     if (stride.process.changes.length > 0) {
@@ -1134,6 +1134,7 @@ export class App {
       rate: stride.playing && stride.rate !== null ? Math.round(stride.rate) : null,
       word: 'stride',
       body: null,
+      marks: [],
       takesPart: [],
       drawn: [],
       frame: null,
@@ -1176,8 +1177,17 @@ export class App {
       word: process.round.word,
       body: {
         phase: roundPhaseAt(process, stride.at)?.name ?? '',
-        rows: rowsAt(process, stride.at).map((row) => ({ name: row.name, does: row.does, note: row.note, source: row.source, parts: this.partsNamed(row.parts), unmarked: row.marks === false || row.parts.length === 0 })),
+        rows: rowsAt(process, stride.at).map((row) => ({
+          name: row.name,
+          does: row.does,
+          note: row.note,
+          source: row.source,
+          parts: this.partsNamed(row.parts),
+          unmarked: row.marks === false || row.parts.length === 0,
+          today: row.today ? { says: row.today.says, source: row.today.source } : undefined,
+        })),
       },
+      marks: marksOf(process),
       takesPart: process.takesPart.map((entry) => ({ name: entry.name, parts: this.partsNamed(entry.parts), seeThrough: entry.seeThrough ?? null, source: entry.source })),
       drawn: process.changes.map((change) => ({
         says: change.says,
@@ -1417,6 +1427,8 @@ export class App {
       phase: roundPhaseAt(process, stride.at)?.id ?? null,
       // The rows that hold, by their names; and the names of the parts that are marked for them.
       working: rows.map((row) => row.name),
+      // Those of them where the text of 1918 and the text of today differ.
+      differs: rows.filter((row) => row.today).map((row) => row.name),
       marked: rows.filter((row) => row.marks !== false).flatMap((row) => this.partsNamed(row.parts).map((index) => this.catalog.parts[index]!.name)),
       // The parts that the file names as taking part, and those of them that are drawn see-through.
       takesPart: takingPart(process),

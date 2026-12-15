@@ -56,7 +56,13 @@ export interface ProcessRow {
   does: string;
   /** Only `false`: the row's parts are not marked while it holds, and only the list names them. The `note` says why. */
   marks?: false;
-  /** Where the sources disagree, or what the drawing leaves out of the row: said under it. */
+  /**
+   * Where a text of today does not say what the row's text says: what it says, in plain words, and where. The row
+   * then carries the mark "1918 and today differ" in the list and never the mark of a part at work; its parts, if
+   * the row marks them, are drawn in that mark's colour.
+   */
+  today?: { says: string; source: string };
+  /** What the drawing leaves out of the row, or why it marks nothing: said under it, in three sentences at most. The weighing of the texts belongs in the notes on the texts. */
   note?: string;
   /** A key of `sources`, a colon, and the place in the text. Never `builder`: a row needs a text. */
   source: string;
@@ -147,20 +153,3 @@ export interface Process {
 /** In the order of the panel. */
 export const PROCESSES: readonly Process[] = [breathing as Process];
 
-/**
- * Other looks of a process, for a look at them before one is chosen: opened by a link or by `chooseAnimation`, and
- * not on the panel's list. Each is the process itself with something drawn otherwise. Taken out when the look is over.
- */
-export const LOOKS: readonly Process[] = [
-  {
-    ...(breathing as Process),
-    id: 'breathing-marked',
-    name: 'Quiet breathing, the intercostal muscles marked',
-    // The row of the intercostal muscles marks its parts, where the process itself names them in words.
-    rows: (breathing as Process).rows.map((row) => {
-      if (row.name !== 'The intercostal muscles') return row;
-      const { marks: _marks, note: _note, ...marked } = row;
-      return marked;
-    }),
-  },
-];

@@ -281,7 +281,7 @@ export async function round(m, { heavyEvery = 1 } = {}) {
   // in ends is the file's, the end of its first named part, and not where the volume happens to be largest; the
   // steps are compared before they are rounded.
   const file = await import('/src/content/processes.ts');
-  const turn = [...file.PROCESSES, ...file.LOOKS].find((p) => p.id === m.id).phases[0].to;
+  const turn = file.PROCESSES.find((p) => p.id === m.id).phases[0].to;
   const largest = steps.reduce((a, b) => (b.litresExact > a.litresExact ? b : a)).at;
   for (let k = 1; k <= steps.length; k++) {
     // The last step is the one back to the start of the round.

@@ -1,0 +1,216 @@
+# Add a Process
+
+A process of the body in the Move mode, such as quiet breathing: something the body does in a round that repeats. A person chooses it under "Processes", plays it, stops it and steps through it with a slider; the parts that the text names stand out, and the parts at work in each part of the round are marked. This page says how to add one. It is a first version: it covers what quiet breathing needed, and it grows with each process that is built.
+
+A process is one data file. You write the file, add one line to a list, run two commands, and look at the result. You do not change the code of the app.
+
+Read first what a process is and is not. It is a drawing from what a named text says, not a simulation. The app moves named parts along a straight line by a number that goes through the round, and lets other parts follow them. It knows nothing of pressure, flow or force. The parts that are marked are the ones a text names, not ones the app works out.
+
+## The pieces
+
+- `src/content/processes/<id>.json`: your file. One file per process. `breathing.json` is the example of a real one.
+- `src/content/processes.ts`: the list `PROCESSES` and the meaning of every field. Add your file there: one `import` line and its name in the list. The order of the list is the order of the buttons.
+- `tests/process.test.ts`: holds every file of the list to the rules below. You change it only to add what is yours alone: the list of the parts that your text names (below, "Before you write").
+- Read, not changed: `src/model/process.ts`, the rules and their words; `public/data/index.json`, the model's parts with their names and layers.
+
+## Before you write
+
+Every row and every number needs a text that says it, and you must have read that text yourself, in this session. Do not write from memory, however sure you are.
+
+- A new text is a new source, and a new source needs the owner's word before you use it. Ask, and name: author, title, year, where it can be read, and what its licence allows.
+- Take facts only, in your own words. Copy none of the text's sentences, tables or figures into the repository, unless its licence allows it and the owner has said yes.
+- If a site answers an automated reader with a refusal or a check for robots, leave it alone and say so. Do not go around it.
+- The textbook of this app is Gray, "Anatomy of the Human Body", 1918. A text of today may stand beside it for what it says: StatPearls. Do not read OpenStax "Anatomy and Physiology" at all.
+- Before you write a row, list the parts that your text names, with the places in the text, and save the list in your notes. Then write that list into a test from the model's names, as `tests/process.test.ts` does for quiet breathing: every part that the text names and the model has stands under `takesPart`. Written first, the list cannot be fitted to the file afterwards.
+- Find the model's names in `public/data/index.json`. A name is written as the model has it, with the side: `inferior lobe of left lung`.
+
+## The file
+
+A whole file that keeps every rule. Its texts and numbers are made up; a test reads it from this page.
+
+```json
+{
+  "id": "made-up-breath",
+  "name": "A made-up breath",
+  "about": "A small process that no body has, written for this page alone: its texts and its numbers are made up.",
+  "sources": {
+    "nobody": "Nobody, A Book That Does Not Exist, 1900, a made-up source for this page of the repository and for nothing else",
+    "someone": "Someone, A Text of Today That Does Not Exist, 2020, a made-up source for this page of the repository and for nothing else"
+  },
+  "round": { "word": "breath", "seconds": 4, "source": "nobody: the first chapter, where the time stands" },
+  "phases": [
+    { "id": "down", "name": "Going down: the sheet sinks", "from": 0, "to": 40, "source": "nobody: the first chapter, second paragraph" },
+    { "id": "back", "name": "Coming back: nothing works", "from": 40, "to": 100, "source": "nobody: the first chapter, third paragraph" }
+  ],
+  "takesPart": [
+    { "name": "The sheet", "parts": ["diaphragm"], "source": "nobody: the second chapter, where the sheet is named" },
+    { "name": "The lower lobes", "parts": ["inferior lobe of left lung", "inferior lobe of right lung"], "source": "nobody: the second chapter, where the lobes are named" },
+    {
+      "name": "The lowest ribs",
+      "parts": ["left twelfth rib", "right twelfth rib"],
+      "seeThrough": "Drawn see-through, so that the sheet behind them is seen.",
+      "source": "nobody: the second chapter, where the ribs are named"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The sheet",
+      "parts": ["diaphragm"],
+      "active": [{ "from": 0, "to": 40 }],
+      "does": "pulls itself flat and goes down, as the made-up book says",
+      "source": "nobody: the third chapter, on the sheet"
+    },
+    {
+      "name": "The lowest ribs",
+      "parts": ["left twelfth rib", "right twelfth rib"],
+      "active": [{ "from": 40, "to": 100 }],
+      "does": "by the made-up book of 1900: push the sheet back up",
+      "marks": false,
+      "today": { "says": "The made-up text of today says that the sheet comes back by itself and names no part for it", "source": "someone: the chapter on coming back" },
+      "note": "Not marked, and not given as a fact.",
+      "source": "nobody: the third chapter, on the ribs"
+    }
+  ],
+  "curves": [
+    {
+      "id": "depth",
+      "says": "How far the breath has gone: 0 at its start, 1 at its deepest.",
+      "keys": [
+        { "at": 0, "value": 0, "source": "nobody: the fourth chapter, the start" },
+        { "at": 40, "value": 1, "source": "nobody: the fourth chapter, the deepest place" }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "depth",
+      "parts": ["diaphragm"],
+      "direction": "down",
+      "millimetres": 10,
+      "held": { "by": ["left twelfth rib", "right twelfth rib"], "from": 4, "to": 30, "source": "builder: made up for this page, as the rest of the file" },
+      "says": "The sheet goes down by 10 millimetres; where it lies at the lowest ribs it stays with them.",
+      "source": "nobody: the fourth chapter, how far the sheet goes"
+    },
+    {
+      "kind": "follow",
+      "parts": ["inferior lobe of left lung", "inferior lobe of right lung"],
+      "after": ["diaphragm", "left twelfth rib", "right twelfth rib"],
+      "says": "The lower lobes follow the sheet under them, point by point. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; made up for this page"
+    }
+  ],
+  "layers": ["skeleton", "muscles", "organs"],
+  "frame": { "name": "the chest", "parts": ["diaphragm", "inferior lobe of left lung", "inferior lobe of right lung"] },
+  "notShown": [{ "says": "Everything: this breath is made up, and no body does it.", "source": "builder: made up for this page, as the rest of the file" }]
+}
+```
+
+### `id`, `name`, `about`
+
+The id is small letters, with hyphens between words, and no movement or process has it yet: it is the key of the link. The name is what the button shows. `about` says in one or two sentences what is played and from what.
+
+### `sources`, and how a line names one
+
+Each text once, under a short key of small letters, named in full: author, title, year, where it is read, its licence. Every line that needs an origin then begins with a key, a colon and the place in the text: `gray: p. 407, the quiet breath`. The key `builder` is not listed. It means "set by the builder", and after it you say why: `builder: drawn and not measured`.
+
+What needs a text and can never be the builder's: every entry of `takesPart`, every row, and a row's `today`. What may be the builder's, said plainly: a key of a curve, a change, the two distances of `held` and `reach`, a line under `notShown`.
+
+### `round`
+
+`word` is what one round is called, in small letters: "breath", "beat". `seconds` is how long the round is played at the first speed, with its source. If life's time is another, as for something that takes hours, add `life`: life's time in words. The first speed is then not called "As in life".
+
+### `phases`
+
+The named parts of the round, each from a per cent to a per cent, with its source. Every place of the round lies in exactly one. A name reads "Breathing in: the diaphragm draws the lungs down": a term, a colon, plain words. A part that ends at 43 does not hold at 43: the next one begins there.
+
+### `takesPart`
+
+The parts that your text names, in groups with a name for the panel. They are drawn solid in their own colour through the whole round, and everything else is drawn see-through, the bones too. A group with `seeThrough` is drawn see-through like the rest, and the panel shows the line with its name: say why. Use it for what would hide the parts that matter: a sheet of muscle around the whole chest, the ribs in front of the lungs.
+
+### `rows`
+
+A part that works in a stretch of the round: its name for the list, the model's parts, the stretches in per cent, what the text says it does, and the place in the text. Its parts are marked while it holds. Every part of a row stands under `takesPart`.
+
+- `marks: false`: the row is named in the list and its parts are not marked. The `note` says why.
+- `today`: a text of today does not say what the row's text says. Give what it says, in your words, and where. The row then carries the mark "1918 and today differ" and is not shown as a part at work. Do not settle such a difference yourself, and do not leave it out.
+- `note`: what the drawing leaves out of the row, or why it marks nothing. Three sentences at most: a learner reads it in the panel. The weighing of the texts belongs in your notes, not here.
+- A stretch needs the text too. If your text does not say when in the round a part works, say so in the note.
+
+### `curves`
+
+A number that goes through the round, for the changes to follow: "how far the breath has gone in". It has an id of small letters, a line that says what the number is, and at least two keys in rising order: a per cent, a value, a source. Between the keys the app draws a smooth curve, closed over the end of the round, that never goes beyond two neighbouring keys. The numbers at the keys are the text's; the curve between them is the app's, and the panel says so.
+
+### `changes`
+
+What the drawing moves, in the order in which it is worked out. A change that follows a part, or is held by one, comes after every change that moves that part.
+
+- `shift`: the parts go along a straight line, `up`, `down`, `forward`, `backward`, `left` or `right` as the body stands, by `millimetres` where the curve stands at 1. With `held`, a part that is fastened at its edge keeps that edge: its points within `from` millimetres of the parts named under `by` stay with them, its points farther away than `to` go the whole way, and between the two the way grows smoothly.
+- `follow`: each point of the parts goes with the nearest points of the parts named under `after`. A leading part that no change moves holds its neighbours where they are: name the bones that a soft part lies at, and it stays at them. With `whole: true` the parts go as one stiff piece. With `reach`, the following fades with the distance from the leading parts.
+
+Each change has `says`, one line for the panel under "How it is drawn", and its `source`. Say there what is drawn and not measured. A part that a change moves and that does not stand under `takesPart` is named in that line.
+
+While a part that holds or leads a change is not loaded yet, the change waits and moves nothing.
+
+### `layers`, `frame`, `notShown`
+
+`layers` are switched on when the process is chosen, if they are off; every part that the file names lies in one of them. `frame` is what the button "Go to …" shows: a name, and the parts whose box is framed. The view moves on that click alone. `notShown` says, in words for the user, what the process needs and the drawing leaves out. Write it last and write it honestly: what stands still that moves in life, what the model does not have, which number is one group's or one side's.
+
+## What a file cannot say
+
+- A part that turns or swells: a rib that rises about its joints, a chamber that shrinks. The two kinds of change move points along a line.
+- Two processes at once.
+- A round that does not repeat, or whose parts change their order.
+- Anything that flows: air, blood, food.
+
+If your process needs one of these, say so and ask before you build it.
+
+## Prove it
+
+```
+npm run check     # types, all tests, the build
+npm run smoke     # the built site answers
+npm run dev       # then open http://localhost:5173
+```
+
+Then look at it. In the page: "Move", then the button with your process's name under "Processes", then "Go to …". Or open it at a place of the round with a link:
+
+```text
+http://localhost:5173/#layers=skeleton,muscles,organs&move=rest&stride=breathing:43
+```
+
+A link is read when the page loads. Pasted into a tab that already shows the app, it changes nothing until you reload.
+
+From a script (the app is `window.ohb`):
+
+```js
+const app = await window.ohbReady;
+await app.chooseAnimation('breathing'); // switches the Move mode and the file's layers on, sets the body to the start of the round
+app.showFrame();                        // the only thing that moves the view
+app.setStride(43);                      // per cent of the round; stops the play
+app.playStride(true);                   // and false to pause
+app.state().stride;                     // see below
+await app.chooseAnimation(null);        // leave it: every moved part goes back to rest
+```
+
+`state().stride` holds what an eye cannot judge:
+
+- `phase`, the id of the named part of the round; `working`, the rows that hold; `differs`, those of them with a text of today; `marked`, the names of the parts that are marked.
+- `curves`: where each curve stands, by its id.
+- `moved`: by a part's name, how far its farthest point lies from its place at rest, in millimetres. Step through the round and hold the largest value to your file's number. After `chooseAnimation(null)` choose the process again at 0: every value is 0.
+- `waiting`: the parts of your changes that are not loaded. It should be empty once the layers are there.
+- `takesPart`, `seeThrough`, `preparedMs`, `at`, `playing`, `speed`, `posesPerSecond`.
+
+Then step through the whole round with the slider and look for what numbers do not show: a part that passes through another, a part that tears from what it lies at, a mark on the wrong part. Following is a drawing: where a soft part lies between something that moves and something that stays, it is pressed together, and you say under `says` by how much. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "Go to …" no part of the frame lies under the legend.
+
+## Your handover
+
+Say in it:
+
+- the texts, and that you read each passage yourself in this session; which passages you could not read;
+- how many rows, keys and changes rest on a text and how many are set by the builder, and each of the latter by name;
+- where the texts disagree, and that the file gives both;
+- what you looked at in the app, at which window sizes, and what you did not try;
+- what the drawing does not show.
+
+Nobody trained in anatomy checks these files before a user sees them. What you write is what the user reads.
