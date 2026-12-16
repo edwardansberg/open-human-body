@@ -1,6 +1,6 @@
 # Scripting API
 
-The running app publishes itself as `window.ohb`. Everything the interface can do, a script can do: in the browser console, in a browser test, or from an AI agent that drives a browser. The object is the `App` instance from `src/app.ts`; this page lists the methods that are meant to be stable.
+The running app publishes itself as `window.ohb`. Everything the interface can do, a script can do: in the browser console, in a browser test, or from an AI agent that drives a browser. The object is the `App` instance from `src/app.ts`; this page lists the methods that are meant to be stable. How an agent gets a browser on the app, sets the window's size and takes a picture, and what it can learn without a browser, is in the [handbook](handbook.md).
 
 ## Start
 

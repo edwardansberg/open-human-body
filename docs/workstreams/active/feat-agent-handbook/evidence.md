@@ -88,3 +88,77 @@ Answered in the plan:
 - Smaller: H1 depends on decision 4; the help dialog is in H5's list; decisions 5 and 6 got another way and its consequence; the kinds and "nobody answers" are the builder's choices, stated; the swallow's turn about a moving hinge is a trap, written knowingly; the texts use a textbook's terms; what the trial does not show is listed in full; dates and two counts corrected; the record was "Awaiting plan approval" before its briefing was sent, and is set so only in the commit that sends it.
 
 Not held: one reader took the 6,000-byte limit for `docs/context.md`; `docs/framework/documents.md` sets it for the work record only.
+
+## Slices 1 and 2: the docs test, the guides made true, the handbook
+
+Date: 2026-12-16, on `feaece1` with the slices' changes. The builder's choice: slices 1 and 2 built as one stretch, because the guides that slice 1 mends link the handbook of slice 2, and a commit between them would have held links that lead nowhere. Reviewed together.
+
+TD-008 is in the [debt register](/docs/techdebt.md) on the owner session's word of 2026-12-16, with the text proposed at goal 7's close; `proposed-debt.md` in goal 7's archive now says where it went.
+
+`tests/docs.test.ts`, written before any document was mended. On its first run it failed where the documents were wrong: the help dialog named no process. (Its README check failed once on a fault of the test itself, which was mended.) It holds:
+
+- the section "Project instructions" of `AGENTS.md` exists and links the handbook;
+- links: every Markdown link in the README, `docs/context.md`, `docs/dev/*.md` and the "Project instructions" section of `AGENTS.md` leads to a file, and a link to a heading of a Markdown file to a heading that it has, fenced blocks left out; the framework's text above that section is not this project's to mend;
+- paths: every path in backticks in those documents that begins with a folder of this repository, or names a root file, exists; placeholders such as `<id>` and globs fail the pattern and are left out;
+- joints: the animation guide's list equals every joint with a table and its axes as `joints.json` has them; the scripting page's sentence "Joints are …" names every joint with a table;
+- ids: every `chooseAnimation('…')` and `stride=…:` in the documents names a file of the lists or a guide's own example; the scripting page names every id of the lists in a line that chooses it and in its line of `stride`;
+- names: the README's headings between "Moving the body" and "Processes of the body" are the movements' names in the list's order; its first sentence of the processes names the processes in order and no other; the help dialog has a `<dt>` for each;
+- the README's count of rows where 1918 and today differ equals the tables' count, thirty-six.
+
+The animation guide's example is now a whole made-up file, `made-up-step`, which `tests/stride.test.ts` reads from the page and holds to every rule of the files of the list (seven tests), and to an id that no file has. The process guide's example was so held already.
+
+Each check made to fail once, on purpose, then the file put back (the builder's script, 2026-12-16; each result is the test that failed):
+
+- a broken link in the handbook: "link only to files that exist";
+- `src/content/place.ts` in the place guide: "name in backticks only paths that exist";
+- the sole left out of the animation guide's list, and the hip's third axis left out: "are, in the animation guide, every joint with a table and its axes";
+- the jaw left out of the scripting page: "are, in the scripting page, every joint with a table";
+- `chooseAnimation('walkin')`, and `stride=breath:43`: "are, where a document chooses or links …";
+- `'heartbeat'` left out of the scripting page: "are all named on the scripting page …";
+- "## Runs" for "## Running", and "A deep breath" left out of the README: "are, in the README, the headings … and the names of the processes";
+- "After the meal" in the help dialog: "are, in the help dialog, an entry for each movement and each process";
+- "thirty-five" in the README: "give as many rows where 1918 and today differ as the tables have";
+- a broken link in `AGENTS.md`'s project section: "link only to files that exist";
+- the example's second phase from 60: "cuts the whole stride into named parts" (`tests/stride.test.ts`); the example's id `walking`: "are not the guide's example";
+- added after the review below: a link to `#standing-agreement`: "link only to files and headings that exist"; "## Local instructions" for "## Project instructions": "have in AGENTS.md the section of this project"; "A sneeze" added to the README's processes: "… and no other"; `stride=x:30` for the heart's beat on the scripting page: the two checks of ids.
+
+Nineteen mutations, each failed on the test named, run again together after the review; every file put back.
+
+The documents' reading, each finding against what was done:
+
+- The way in: the handbook, linked first from the README's "For developers and AI agents", from `AGENTS.md`'s new "Project instructions" and from `docs/context.md`, whose "Map and rules" line it replaces; the README now links `docs/context.md`. Who the owner is: the handbook quotes the roles and links the agreement. `gray-passages.md`: linked from the handbook. `docs/security/` in `AGENTS.md`: left, the framework's text.
+- The movement guide: "set by reckoning" gone; the five forms that the test accepts written out, and an agent that could not look stops at its figure. The first path now says that it only adds rows, and that every new movement is the second. The third test for a new joint (the list of kinds) named. The two other lists of joints named, and now held by the docs test. The 38 CFR form given. The README's count is now held by the docs test. `npm run check` and `npm run smoke` at both paths; the handover in the handbook.
+- The animation guide: the handbook named first for what lies outside the file; the README, the help dialog and the scripting page named. `ground` 0 to 36. The credit test named, `tests/data.test.ts`. The bounds written where the fields are: the stride's seconds, the key and its ten letters, the citation's 60; an id that differs from every process's.
+- The process guide: the bounds written out (the round, a shift, a hinge, a hold or reach). The sources rule: StatPearls needs no asking; any other text, the meal's review among them, the owner's word. The README, the help dialog and the scripting page named; the help dialog names the four processes. Where notes go: the handbook.
+- A place: `npm run check` and `npm run smoke`; 380 by 719 and a wide window; the handbook for looking and the handover.
+- The architecture: the map names the files that the guides send an agent to (the Move mode's tables, geometry, look, mover and panel; the joints' build; the smoke check; the handbook); ten colours of marks, the eight of a movement and a process's two.
+- The scripting page: the handbook for getting a browser, a window's size and a picture.
+- `docs/context.md`: the model is built from BodyParts3D, Z-Anatomy and parts drawn by hand.
+- Rules in more than one way: whose word each step needs, the texts, fetching and downloads, the checks, the window's sizes and the handover each have one home, the handbook; the guides link it and keep what is theirs alone (which text a field may cite, the credit's four places). `docs/dev/data-pipeline.md` now says that a download is the human's, asked through the owner. A new movement or process is a new outcome and needs the owner's word, or a task that names it. An agent that nobody answers leaves the step out and says so.
+- Installing and looking: `npm ci` and `npm install`, `node --version`, a port that is taken and how to ask for one, how to stop the server, `.claude/launch.json`; looking with a browser (two sizes, a picture, the state after a frame) and without one (the model's code in Node, a test file of one's own, and what only the browser gives).
+- Left, with the reason: the README still says that the rows were compared with OpenStax, and `gray-passages.md` names it: both are records of what was done before the rule of 2026-12-15, and TD-006 holds them until the owner decides. That fetching a text to read it is or is not a download: not drawn, on the owner session's word; the handbook says "ask before you fetch anything".
+
+## The three cheap tests before round 1
+
+Date: 2026-12-16, by the builder.
+
+- A copy made as the plan says, from `feaece1` (`.claude/worktrees/trial-check`, made by the builder's script: `git archive`, this goal's workspace taken out, a closed record and briefing, one first commit by `git init`, `node_modules` linked as a junction to the main checkout's): one branch, `master`, one commit, no remote, a clean tree. In it, `npm run check`: Passed, 436 tests, the build; `npm run smoke`: Passed.
+- A dev server started in that copy on port 5181 with `--strictPort`, its page title changed in the copy alone to "Open Human Body (trial copy)": the browser pane showed that title. A sub-agent started by the builder loaded the pane's tools, listed the tab at `http://localhost:5181` and read the same title. Passed. The server was stopped by the builder.
+- A sub-agent's transcript, which the tool keeps (one of this goal's readers): every `Read` with its path, every `Grep` with its path and pattern, every shell command in full. Passed.
+
+## Slices 1 and 2: the review, by two readers
+
+Date: 2026-12-16, on the slices' uncommitted changes. Two read-only sub-agents: one checked every sentence against the code; one read as a newcomer told to add a movement and a process. 30 findings, several made by both; each checked by the builder against the file it names before it was answered. All held but where said.
+
+Mended:
+
+- The credit's test is `tests/running-measures.test.ts` ("have their credit where …"), not `tests/data.test.ts`: the builder's own fault, made in this slice. The About dialog is no longer called the one place an animation touches; its sentences that name the movements are named.
+- The handbook overclaimed what the docs test holds: it now names what the test holds and says that no test holds the rest. The scripting page's `stride` line and the README's opening and status sentences added to what to bring up to date, with the order of the README's sections and the help dialog's entries.
+- The test's holes, each closed with its mutation above: the `AGENTS.md` section could vanish unseen; anchors were not checked; `made-up`, the id of a test's fixture, was accepted in documents; an extra process in the README passed; an id quoted anywhere on the scripting page passed.
+- The movement guide claimed that the test refuses a figure of one's own: the test looks for its words anywhere in a source. The guide now gives the five forms and says that their truth is the agent's.
+- Whose word: `AGENTS.md` says only the human grants permission; the handbook now says how the human's message makes the owner's word theirs here. For an agent that another person brings, every "ask" goes to that person; its pull request is decided by the owner, as every pull request here is. A new movement or process: whether it runs as a workstream is the task's to say; if it says nothing, one new file with its line, test and documents is `AGENTS.md`'s small change, and a new joint or axis never is. This last is the builder's reading of `AGENTS.md`, named to the owner session at the handover.
+- Gray's book needs no asking as a source, for every kind of change; fetching it still needs asking. StatPearls in a predefined movement: to compare only. The builder's installing of packages is the one exception to "ask before you fetch", by the agreement.
+- Without a browser: how to get the angles (`sortTracks` and `has` before `poseAt`), and that the tests load the meshes in Node; only the picture needs the browser. A stride's time set without a look says so.
+- Smaller: which commands the host runs; `--strictPort` in `.claude/launch.json`; the hidden window; characters, not letters; a reach's `to` and source; "the example file" named; the window's sizes in numbers in both guides; "one data file and one line" now names the documents too.
+
+Left, with the reason: the scripting page's sentence on joints is held as a set of names, not by which have a side (a mistake there shows in the first call that uses it); bare file names and paths outside the repository's folders in backticks are not checked (placeholders and names in prose would fail falsely).

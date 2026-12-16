@@ -2,7 +2,7 @@
 
 How `public/data/` is made: from BodyParts3D, from Z-Anatomy for what BodyParts3D lacks and, where no open data exists, from shapes drawn by hand. You need this only to change the model: other colours or layers, another level of detail, or a new release of the source. Running the app does not need it.
 
-Source, licence and exact files: [data sources](../data-sources.md). Another source of data is a new download and needs the owner's word first ([context](../context.md#standing-working-agreement)).
+Source, licence and exact files: [data sources](../data-sources.md). Another source of data is a new download. A download beyond the named ones is the human's decision: ask the owner first, and the owner asks the human ([context](../context.md#standing-working-agreement); the [handbook](handbook.md) has the one list of whose word each step needs).
 
 ## Commands
 

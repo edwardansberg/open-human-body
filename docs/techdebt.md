@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Seven items, 2026-12-16
+Status: Eight items, 2026-12-16
 
-Last substantive update: 2026-12-16, at the close of goal 7: the links of TD-006 and TD-007 lead into the archive
+Last substantive update: 2026-12-16, TD-008 added on the owner session's word: the diaphragm drawn through the liver's surface, and the organs under it out of shape in the deep breath
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -93,6 +93,18 @@ Reason for postponement: the owner session, 2026-12-16: "Way B is not built in t
 Revisit trigger: a way to move the muscles within the plan's time for a pose; a part of a layer that can be shown without the rest of its layer, so that the faint muscles are not needed; a user or the owner finds the still muscles misleading.
 Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers" and "Slice 6, the deep breath built as way A"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-trial.json`.
 Dependencies and cautions: the skin, the thin sheets between the ribs, their nerves and vessels and the pleura stand still as well. The same file fails the plan's fifth mark of criterion P5: at the deepest place 36 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest, and the liver, the stomach, the spleen and the heart are drawn out of shape where the sheet's edge rises with the ribs; the app says both under "How it is drawn".
+
+### TD-008: In both breaths the diaphragm is drawn through the liver's surface, and in the deep breath the organs under it are out of shape
+
+State: Deferred
+Area: processes of the body, "Quiet breathing" and "A deep breath"
+Date: 2026-12-16
+Problem and impact: the fifth mark of the plan's criterion P5 asks that no more points of the diaphragm lie inside the liver, the stomach or the spleen than at rest, where 7 of 3,392 tested points do. In `src/content/processes/breathing.json` it is 8 from 34 to about 55 per cent of the breath. In `src/content/processes/deep-breath.json` it is 36 at the deepest place, all in the liver, 27 of them in its segment viii at the right front. In the deep breath the liver, the stomach, the spleen and the heart follow the diaphragm point by point while its edge rises with the ribs and its dome sinks: about half of the liver's points and 6 of 100 of the heart's rise where no text read says that they do, and the organs are drawn pulled out of their shape. The organs are drawn see-through, and the owner session, looking at the worst place on 2026-12-16, saw no organ come through the sheet there. The deep breath's panel says both under "How it is drawn"; the quiet breath's point stands in the evidence, as the owner session asked on 2026-12-15.
+Accepted remedy: none now. Measured and not built, in the page's memory on 2026-12-16, model `77ae86f74999`: a wider band in which the sheet goes part of the way gives 13 points at 80 mm and 8 at 96, with the dome then sinking 29.7 and 26.0 mm against Gray's 30; the liver, the stomach and the spleen carried down as stiff pieces give 91 points; the heart as one stiff piece gives 151 points of the sheet inside the pericardium against 85 as drawn and 88 at rest.
+Reason for postponement: the owner session, 2026-12-15, of the quiet breath's one point: the mark stays as worded and stays Failed, accepted as a named exception. The owner session, 2026-12-16, of the deep breath: "a named exception of the goal, as for the quiet breath. It stays Failed in the evidence with its number and stays said in the app"; and of the organs: "as built, with each organ's line." Put into the register on the owner session's word of 2026-12-16, at goal 8's approval: "An exception I accepted is a known problem postponed, and the register is where the next agent looks for it."
+Revisit trigger: a way for a part to keep its shape while it follows a sheet that bends; a text that gives how far the liver or the heart goes in a deep breath; a user or the owner finds the organs' shape misleading.
+Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "The fifth mark of P5: a wider band, tried as the owner asked", "What the organs under the dome do, found while measuring" and "The heart in the deep breath, found by a reader"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-bands.json` and `deep-organs.json`.
+Dependencies and cautions: the 75 mm of the band in the deep breath's file are the widest that leave the dome's 30 mm whole; a number that moves a part is not chosen to make the mark pass. TD-007 is the same file's other open point.
 
 ## Resolved or Closed Debt
 
