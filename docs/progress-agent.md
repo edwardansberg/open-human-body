@@ -39,9 +39,8 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 
 - Check: the trials of round 3 in their copies, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Result: Passed, 461 and 460 tests.
 - Check: the mends, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `a6f4cf4`. Result: Passed, 18 files, 454 tests.
-- Risk: a trial agent cannot read a real text without the network and the owner's word; texts written for the trial leave reading a real text untried.
 - Risk: the agent tool gives every sub-agent `AGENTS.md`, the memory index and the scratch path.
-- Risk: one agent per task is no sample.
+- Risk: one agent per task is no sample; no trial read a real text.
 
 ## Human review and next gate
 
