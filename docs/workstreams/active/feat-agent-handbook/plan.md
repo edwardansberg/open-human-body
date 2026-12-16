@@ -149,3 +149,15 @@ Mine, decided from what the readers found, and yours to change: two kinds in eac
 - The memory index tells the agent the human's window, 380 by 719; a trial that looks at that size has had one size given.
 - The texts are mine, and so are the documents; the traps may be easier than a real text's. Walking's hip is the example of a real text read wrongly. The classing of stumbles is given to a reader who is not me for this reason.
 - If a dev server cannot be started in the copy, the trial looks without a browser, and the evidence of the look is the agent's numbers and mine.
+
+## Changed on the owner session's word of 2026-12-16
+
+The word is in the [approval](approval.md), "The approval of the plan". Where a line above says otherwise, this section holds.
+
+- All seven decisions as recommended, but decision 3: it is not put to the human now. The handbook says "ask before you fetch anything"; the proposal of decision 3 above stays a proposal and is written nowhere as a rule.
+- Decision 6 with a limit: an agent that another person brings asks that person about its own work, and nothing of it enters this repository except by a pull request that this project decides as `docs/context.md` says.
+- The owner session's word for the trial's texts, for this goal's trials only, given on 2026-12-16; the task says so with that date.
+- TD-008 goes into the debt register on this branch in slice 1, as proposed at goal 7's close.
+- Each trial agent's transcript is read for any use of the network and any path outside its copy; the evidence says what was found, or that nothing was.
+- The goal's version at its close is 0.9.0. Version 1.0 is the human's word; nothing in this goal proposes it.
+- If round 2 cannot succeed, the builder stops earlier and hands over with the numbers.
