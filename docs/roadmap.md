@@ -9,7 +9,7 @@ Authority: Direction, not implementation or release authorization. The human des
 
 ## Next
 
-Nothing confirmed beyond goal 8.
+10. The arms, the core and the back, in running and in walking: the arms' swing and the trunk's turn and lean, and the muscles of the arms, the shoulders, the belly and the back marked at work. The human's, 2026-12-16, in the owner session: "also, i noticed that running only shows how leg muscles work. but in real life it is hands, core and back muscles are activated as well. i consider it as a gap in our current implementation that has to be filled." And, asked about walking: "Yes, walking too". The owner session put it after goal 8; it begins with a plan for the owner session's approval.
 
 ## Later
 
