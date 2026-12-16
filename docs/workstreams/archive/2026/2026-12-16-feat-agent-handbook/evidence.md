@@ -1,6 +1,6 @@
 # The agent handbook: evidence
 
-What was read, done and measured, slice by slice. The [work record](/docs/progress-agent.md) carries the summary; the [plan](plan.md) the criteria.
+What was read, done and measured, slice by slice. The [work record](workstream.md) carries the summary; the [plan](plan.md) the criteria.
 
 ## What the documents were found to be
 

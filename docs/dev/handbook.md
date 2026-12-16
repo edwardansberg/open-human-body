@@ -88,7 +88,7 @@ A new movement, process or joint is named in more places than its own file. `tes
 
 The field notes that `docs/context.md` asks for are the builder's, for its test of the framework; another agent writes what it would note into its handover.
 
-Keep your notes, such as the list of parts that a text names, in a file of your own: in a workstream, in its folder under `docs/workstreams/active/`; otherwise where the person who gave you the task says, and outside `src/` and `public/`.
+Keep your notes, such as the list of parts that a text names, in a file of your own: in a workstream, in its workspace, the folder that the [plan playbook](../framework/plan.md) names; otherwise where the person who gave you the task says, and outside `src/` and `public/`.
 
 The handover is what you tell the owner, or the person who gave you the task, when you are done or have to stop. Each guide says what its kind of change adds. Every handover holds:
 
