@@ -75,6 +75,10 @@ By [ribs-2001.js](trial/ribs-2001.js), with the app's own hinge and sense of tur
 
 Plan-1 sends a miss over 10 mm to the owner before the handover. Every front end of ribs one to seven misses by more than 10 mm as built.
 
+The builder's yardstick of 10 mm, which the owner session approved: Failed, 10.2 to 12.9 mm. The owner session, 2026-12-16, at `b99280e`: a named exception, as the 4.3 mm of goal 7 was; the angles stay the paper's and are not fitted to the model ([approval](approval.md)). The panel says the miss with its numbers under "How it is drawn", in the line of the second turn of the ribs; read in the page at 1280 by 800 on 2026-12-16.
+
+Measured again at 1280 by 800, 2026-12-16, the dev server, the page shown, the code at `b99280e`, by [ribs-2001.js](trial/ribs-2001.js): the same misses to the hundredth, 10.18 to 12.86 mm for the way built, the fifth ribs the farthest; the front ends 7.2 to 11.2 mm outward; the two first ribs at 50 moved 28.30 and 28.36 mm in `state().stride.moved`. The misses are of the model's points and do not depend on the window.
+
 ### Goal 7's measures, taken again
 
 The same instrument as goal 7, every half per cent of the breath. Before, the numbers of goal 7's evidence; now:
@@ -111,7 +115,7 @@ Date: 2026-12-16. Model `77ae86f74999`. The dev server, the page shown and in fr
 ### Same positions, same picture, same clicks
 
 - Positions: the points of every loaded part, summed at 12 places of each of the 6 cases, before and after steps 1 and 2: 72 of 72 sums equal to the last bit. Step 3 moves no point.
-- The picture, step 4, read back from the canvas at 760 by 506 pixels with the step undone in the page's memory: walking at 30, 272 pixels differ, by at most 8 of 255 levels; the deep breath at 50, 657 pixels, at most 2; the heart's beat at 30, 599 pixels, at most 3. That is under 0.2 per cent of the pixels. Not explained.
+- The picture, step 4, read back from the canvas at 760 by 506 pixels with the step undone in the page's memory: walking at 30, 272 pixels differ, by at most 8 of 255 levels; the deep breath at 50, 657 pixels, at most 2; the heart's beat at 30, 599 pixels, at most 3. That is under 0.2 per cent of the pixels. Not explained. Open: the owner session, 2026-12-16, asks for its cause before the goal's handover, or for it to be named there as unexplained with what was tried.
 - Clicks, step 4: 60 rays through the walking body hit the same 496 points of the same parts with the two materials as with the one.
 - Tests: `tests/movement.test.ts` (the turn by its cosine and sine is exact), `tests/mover.test.ts` (a pose of arm, leg and trunk bends the skin once, where one joint at a time puts it), `tests/drawing.test.ts` (the sphere holds every point; the two materials, the groups, a ray).
 
@@ -133,7 +137,7 @@ After step 3: 21.8, 23.6, 29.5, 67.6, 20.6, 37.9. The plan's mark, 70 ms with le
 - Drawn after step 4: walking 26.0 poses a second, with arms 17.6, with arms and a held lean 16.6, with arms and the trunk and the neck turning 10.0, running 22.8, running with a held lean and arms 16.2. The frame in the middle is 56 ms with arms and a lean, the longest 88. The aim of 12: Passed with legs, arms and a held lean; the turning trunk is under it.
 - Not measured: at 1280 by 800; the times from choosing a movement to its first pose; the owner's own measure.
 - At 1280 by 800, the same build, drawn: walking 25.1, with arms and a held lean 16.5, running with a held lean and arms 15.8.
-- From choosing a movement to its first pose, `await chooseAnimation(id, 35)` on a page just loaded: walking 849 ms at 380 by 719 and 841 at 1280 by 800; running after it 184 and 206. From the page's start with a link `#layers=skeleton,muscles&stride=walking:35` to that pose in the state: 1,004 ms at 380 by 719 and 1,018 at 1280 by 800, the layers in the browser's cache. Before the speed work: not measured; the build before it was not run beside this one.
+- From choosing a movement to its first pose, `await chooseAnimation(id, 35)` on a page just loaded: walking 849 ms at 380 by 719 and 841 at 1280 by 800; running after it 184 and 206. From the page's start with a link `#layers=skeleton,muscles&stride=walking:35` to that pose in the state: 1,004 ms at 380 by 719 and 1,018 at 1280 by 800, the layers in the browser's cache. Before the speed work: not measured, and it cannot be measured again now, as the owner session said on 2026-12-16; the build before it was not run beside this one.
 
 ## Slice 2: the rows of the arms and the trunk
 

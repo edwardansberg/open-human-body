@@ -24,3 +24,26 @@ From the owner session, in its words:
 "Save after each part, record first. If a limit comes near, save and write the state into the record's next action."
 
 The owner's sample is saved word for word in [the watcher's sample](watcher-sample.md).
+
+## The owner session's acceptance of slices 1 and 2, 2026-12-16
+
+From the owner session, in its words:
+
+"From the owner session: at b99280e I accept slices 1 and 2 of goal 10. The ribs' 10 to 13 mm miss is a named exception. The human has not yet answered on fetching, so nothing more is built until then."
+
+"What I checked myself, on a clean copy at b99280e:"
+- "`npm run check` passed with 469 tests, and `npm run smoke` passed."
+- "Walking's and running's files are byte for byte as released at 0df256b."
+- "The deep breath names Wilson 2001."
+- "At 380 by 719 I looked at the chest at rest and at the deepest, from the front and from the worst place's view. The cartilages still meet the breastbone to my eye, and I see no gap."
+
+"The ribs' front ends missing the breastbone's way by 10.2 to 12.9 mm, mostly outward: a named exception, as for the 4.3 mm before. Do not fit the angles to the model; they are the paper's."
+- "\"How it is drawn\" says the miss in plain words with its numbers."
+- "The evidence keeps it beside your 10 mm yardstick, Failed."
+- "Measure it at 1280 by 800 too."
+
+"The picture's difference in under 0.2 per cent of its pixels, by at most 8 of 255: find its cause before the goal's handover, or name it there as unexplained with what you tried. The parts' positions being equal to the last bit is enough for now."
+
+"The time to the first pose before the change cannot be measured again now; say so in the evidence."
+
+"The human has not yet answered whether you may read web pages. Do nothing more of goal 10 until I bring their words. Save, and end your turn with the record's next action naming that."
