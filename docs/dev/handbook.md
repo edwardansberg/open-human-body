@@ -76,11 +76,11 @@ Without a browser:
 
 ## What to bring up to date
 
-A new movement, process or joint is named in more places than its own file. `tests/docs.test.ts` holds some of them to the app's lists: the README's headings of the movements and its names of the processes, the help dialog's entries, the scripting page's ids, the guides' lists of joints, and the README's count of rows where the textbooks differ. The others no test holds: read them.
+A new movement, process or joint is named in more places than its own file. `tests/docs.test.ts` holds some of them to the app's lists: the README's opening, which names every movement and every process in the order of the lists, the README's headings of the movements and its names of the processes, the help dialog's entries, the scripting page's ids, the guides' lists of joints, and the README's count of rows where the textbooks differ. The others no test holds: read them.
 
 - A predefined movement: its line in `src/content/animations.ts`, whose order is the order of the buttons; a section of its own in the README, named as the file's `name`, in the same order among the movements' sections, before "Processes of the body"; an entry `<dt>` with its name in the help dialog of `index.html`, in the same order; its id in the `chooseAnimation` line of [scripting-api.md](scripting-api.md), and a link to it in that page's `stride` line. A data set whose licence asks for credit: also `DATA-LICENSE.md`, [data sources](../data-sources.md) and the About dialog, as [add-an-animation.md](add-an-animation.md) says.
 - A process: its line in `src/content/processes.ts`, whose order is the order of the buttons under "Processes"; its name in the README's first sentence of "Processes of the body", in the order of the list, and a line of what it is and is not; an entry `<dt>` in the help dialog, in the same order; its id in the `chooseAnimation` line of the scripting page, and a link to it in that page's `stride` line.
-- For either: the sentences that list what the body does, in the README's opening and in its "Status" line, and, where its texts are named there, the About dialog of `index.html`. No test holds these: read them.
+- For either: its name, in quotation marks, in the README's opening, in the order of the lists, movements first; and the sentences that list what the body does, in the README's "Status" line and, where its texts are named there, the About dialog of `index.html`. No test holds these last two: read them.
 - A joint or an axis: the lists that [add-a-movement.md](add-a-movement.md), step 7, names.
 - A count that changes, such as the rows where the textbooks differ: where the guide says.
 

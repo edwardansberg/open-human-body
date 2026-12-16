@@ -360,3 +360,11 @@ Date: 2026-12-16, at the commit that carries this section. Round 3 failed on two
 - H7, the trials stay out: Passed. No file of a trial is in the branch but under this workspace.
 - Network and outside paths, round 3: none, but the tool's own saved output.
 - Rounds compared: round 2, 26 stumbles, 2 false or silent, 4 reads outside the list; round 3, 20 stumbles, 2 false or silent on one matter, no read outside the list.
+
+## Way 1: the README's opening mended, and held by the docs test
+
+Date: 2026-12-16, on the owner session's word of that day, after round 3. The one matter of round 3 that was classed false or silent is mended by making the README true, not the rule shorter: the README's opening now names the four processes after walking and running, in the order of the lists. The handbook says the docs test holds the opening, and that a new movement or process is named there in quotation marks, in the lists' order, movements first.
+
+The new check in `tests/docs.test.ts` takes the README's opening line, every name in quotation marks but "Move", and asks that they equal the movements' names and then the processes' names, in order. It failed three times on purpose, the README restored after each: a process left out; a name that no list holds ("Chewing") added; walking and running swapped. Each time only the new check failed. Restored: the docs test Passed, 11 tests; `npm run check` Passed, 455 tests in 18 files; `npm run smoke` Passed.
+
+Round 3 stands Failed for chewing in this evidence, with this mend named. Walking backwards, a new movement, passed round 3 with no stumble against the documents: that is the roadmap's exit evidence for goal 8.

@@ -1,6 +1,6 @@
 # Open Human Body
 
-An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it.
+An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it. "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal" there play a process of the body in a round that repeats and mark the parts that take part in it.
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 

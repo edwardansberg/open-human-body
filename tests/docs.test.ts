@@ -170,6 +170,13 @@ describe('the names that a user reads', () => {
     expect(named).toEqual(PROCESSES.map((p) => p.name));
   });
 
+  it('are, in the README\'s opening, every movement and every process in the order of the lists, and no other', () => {
+    const readme = read('README.md');
+    const opening = readme.split('\n').find((line) => line.startsWith('An open-source'))!;
+    const named = [...opening.matchAll(/"([^"]+)"/g)].map((m) => m[1]!).filter((n) => n !== 'Move');
+    expect(named).toEqual([...ANIMATIONS.map((a) => a.name), ...PROCESSES.map((p) => p.name)]);
+  });
+
   it('are, in the help dialog, an entry for each movement and each process', () => {
     const html = read('index.html');
     const help = html.slice(html.indexOf('id="help-dialog"'), html.indexOf('</dialog>', html.indexOf('id="help-dialog"')));
