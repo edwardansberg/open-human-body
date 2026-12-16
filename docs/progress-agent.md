@@ -1,13 +1,13 @@
 # Active workstream: feat-agent-handbook
 
-State revision: stop-2
+State revision: build-6
 Status: Implementing
-Current gate: The owner's decision after round 3 failed
-Next action: Owner: decide what follows round 3's failure (chewing: 2 of 13 stumbles, one matter, false or silent). Agent: stopped; no H4 read, slice 5 or goal 10 plan until then. 0.7.0 and 0.8.0 released 2026-12-16.
+Current gate: Way 1: the README's mend, H4, slice 5; then goal 10's plan
+Next action: Agent: merge pull request 17; mend the README's opening with its docs check; H4 read again; slice 5 at 0.9.0 to the owner; then goal 10's plan.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
-Snapshot observation: 2026-12-16, agent, local checkout at `a6f4cf4`, clean.
+Snapshot observation: 2026-12-16, agent, checkout at `7ef80b5`, clean.
 
 ## Goal and scope
 
@@ -21,7 +21,8 @@ Included, as proposed: a handbook page that an agent finds from `AGENTS.md` and 
 - The owner session, 2026-12-16, in its acceptance of goal 7: plan goal 8 on a branch that stands on goal 7's; a sub-agent given only the repository can stand for the agent with no other context; say what it is given and what not; what it adds is a trial and does not enter the app unless the owner session says so. Its words: goal 7's [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "The owner session's acceptance of the goal".
 - Still in force: OpenStax is no source and is not read, by the builder or a sub-agent, until the human says otherwise; a text not under an open licence is cited for facts, no copy kept; two readers at most for a review.
 - The human, 2026-12-16, in the owner session, as the owner session quotes it. At 20:30, on the running data's other numbers in the repository and on the sixteen rib angles of Wilson, Legrand, Gevenois and De Troyer (J Physiol 530(2), 2001) in the app as facts with the paper named, no copy kept: "yes, on both." At 20:30: "also, i noticed that running only shows how leg muscles work. but in real life it is hands, core and back muscles are activated as well. i consider it as a gap in our current implementation that has to be filled." At 20:40, on walking: "Yes, walking too".
-- The owner session, 2026-12-16: merge pull request 13 (running, `5a98c2f`) and release 0.7.0, then pull request 15 and release 0.8.0, by the release playbook, then main into this branch; goal 8 by way 1, a third round, no fourth without its word; then plan the arms, core and back goal.
+- The owner session, 2026-12-16: release 0.7.0 and 0.8.0 (done that day); goal 8 by way 1, a third round, no fourth without its word.
+- The owner session, 2026-12-16 after 21:40, having checked both releases on the public site: goal 8 at `7ef80b5` by way 1; merge pull request 17 with a merge commit, no release; the README's opening names the four processes, and a docs check holds it to the lists both ways, failed once on purpose; H4 read again; round 3 stands Failed for chewing with its mend named, walking backwards the exit evidence; slice 5 at 0.9.0 handed over before the close; on acceptance close, merge and release 0.9.0, never 1.0; then goal 10's plan for approval.
 - The owner session approved the plan at `4eb3625` on 2026-12-16, through all its slices, with all seven decisions as recommended but decision 3, which is not put to the human: the handbook says "ask before you fetch anything". TD-008 into the register; transcripts read for network and outside paths; version 0.9.0 at the close; stop with numbers if round 2 cannot succeed. Its words: [approval](/docs/workstreams/active/feat-agent-handbook/approval.md).
 
 ## Acceptance criteria and plan
@@ -39,7 +40,7 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 - Check: the trials of round 3 in their copies, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Result: Passed, 461 and 460 tests.
 - Check: the mends, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `a6f4cf4`. Result: Passed, 18 files, 454 tests.
 - Risk: a trial agent cannot read a real text without the network and the owner's word; texts written for the trial leave reading a real text untried.
-- Risk: the agent tool gives every sub-agent `AGENTS.md`, the user's memory index, the checkout's Git state and the scratch path; the reports name them.
+- Risk: the agent tool gives every sub-agent `AGENTS.md`, the memory index and the scratch path.
 - Risk: one agent per task is no sample.
 
 ## Human review and next gate
