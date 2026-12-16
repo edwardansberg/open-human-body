@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANIMATIONS, type Animation, type AnimationKey, type AnimationTrack } from '../src/content/animations';
+import { ANIMATIONS, type Animation, type AnimationKey, type AnimationMuscle, type AnimationTrack } from '../src/content/animations';
 import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
 import type { JointsFile } from '../src/model/movement';
-import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, legendShare, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, headingsOf, inStretch, legendShare, listedAt, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
 
@@ -416,6 +416,9 @@ describe('the files of the predefined movements', () => {
           }
           expect(row.does.length, row.name).toBeGreaterThan(20);
           if (row.how) expect(['lengthening', 'shortening', 'holding'], row.name).toContain(row.how);
+          if (row.of !== undefined) expect(['leg', 'arm', 'trunk'], row.name).toContain(row.of);
+          // Both sides at once is said of the trunk only: a leg or an arm has a stride of its own on each side.
+          if (row.bothSides !== undefined) expect([row.bothSides, row.of], row.name).toEqual([true, 'trunk']);
           cited(row.source, row.name);
           // A row that no listed text carries would be the builder's invention.
           expect(row.source.startsWith('builder: '), `${row.name}: a row of muscles needs a text; "builder" cannot carry one, so leave the row out`).toBe(false);
@@ -702,5 +705,46 @@ describe('a paused stride in a link', () => {
     expect(decodeState('#stride=<x>:3').stride).toBeUndefined();
     expect(decodeState('#stride=walking:101').stride).toBeUndefined();
     expect(decodeState('#stride=walking:-3').stride).toBeUndefined();
+  });
+});
+
+describe('the rows of the arms and of the trunk', () => {
+  const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
+  const row = (name: string, from: number, to: number, more: Partial<AnimationMuscle> = {}): AnimationMuscle => ({ name, parts: ['deltoid'], active: [{ from, to }], does: 'a row of a trial, for this test', source: 'nobody: a trial', ...more });
+  const trial: Animation = {
+    ...walking,
+    muscles: [
+      row('calf', 10, 40),
+      row('deltoid, forward', 10, 40, { of: 'arm' }),
+      row('erector spinae', 0, 20, { of: 'trunk', bothSides: true }),
+      row('external oblique', 10, 40, { of: 'trunk' }),
+    ],
+  };
+
+  it('are headed by the legs, the arms, the trunk on both sides and the trunk by side, in that order', () => {
+    expect(headingsOf(trial)).toEqual(['Right leg', 'Left leg', 'Right arm', 'Left arm', 'Trunk', 'Trunk, right side', 'Trunk, left side']);
+    // A file without them has the legs alone, as before.
+    for (const animation of ANIMATIONS) if (animation.muscles.every((r) => !r.of)) expect(headingsOf(animation)).toEqual(['Right leg', 'Left leg']);
+  });
+
+  it('hold on each side in that side\'s stride, except a row of the trunk on both sides, which holds once in the right leg\'s', () => {
+    expect(listedAt(trial, 15).map((r) => [r.heading, r.label, r.sides])).toEqual([
+      ['Right leg', 'right calf', ['right']],
+      ['Right arm', 'Right arm: deltoid, forward', ['right']],
+      ['Trunk', 'Trunk: erector spinae', ['right', 'left']],
+      ['Trunk, right side', 'Trunk, right side: external oblique', ['right']],
+    ]);
+    expect(listedAt(trial, 65).map((r) => r.label)).toEqual(['left calf', 'Left arm: deltoid, forward', 'Trunk, left side: external oblique']);
+    expect(listedAt(trial, 50)).toEqual([]);
+  });
+
+  it('leave the rows of a leg named as they were, at every place of every movement', () => {
+    for (const animation of ANIMATIONS) {
+      if (animation.muscles.some((r) => r.of && r.of !== 'leg')) continue;
+      for (let at = 0; at < 100; at += 0.5) {
+        const before = ['right', 'left'].flatMap((side) => workingAt(animation, at, side).map((r) => `${side} ${r.name}`));
+        expect(listedAt(animation, at).map((r) => r.label), `${animation.id} at ${at}`).toEqual(before);
+      }
+    }
   });
 });

@@ -64,7 +64,18 @@ export interface AnimationMuscle {
   name: string;
   /** Names of the model's parts without their side, as in the joints' tables: "rectus femoris". */
   parts: string[];
-  /** The stretches of the stride in which the row holds, in per cent, for the leg whose stride it is. */
+  /**
+   * What the row is of: a leg, as a row without this field; an arm; or the trunk. A row of a leg or of an arm holds
+   * on each side, each in that side's stride: the right arm's in the right leg's. The panel heads it "Right arm".
+   */
+  of?: 'leg' | 'arm' | 'trunk';
+  /**
+   * Only for a row of the trunk: it works on both sides at once, in the right leg's stride, and the panel lists it
+   * once, under "Trunk". Without it a row of the trunk holds on each side in that side's stride, under "Trunk, right
+   * side" and "Trunk, left side".
+   */
+  bothSides?: true;
+  /** The stretches of the stride in which the row holds, in per cent, for the side whose stride it is. */
   active: { from: number; to: number }[];
   /** What the source says the muscle does there, in plain words. */
   does: string;

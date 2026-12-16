@@ -132,3 +132,22 @@ After step 3: 21.8, 23.6, 29.5, 67.6, 20.6, 37.9. The plan's mark, 70 ms with le
 - Drawing a picture after step 4: walking 24.3 ms against 55.6, the deep breath 23.2 against 59.7, the heart's beat 24.5 against 57.7, with the same draw calls.
 - Drawn after step 4: walking 26.0 poses a second, with arms 17.6, with arms and a held lean 16.6, with arms and the trunk and the neck turning 10.0, running 22.8, running with a held lean and arms 16.2. The frame in the middle is 56 ms with arms and a lean, the longest 88. The aim of 12: Passed with legs, arms and a held lean; the turning trunk is under it.
 - Not measured: at 1280 by 800; the times from choosing a movement to its first pose; the owner's own measure.
+- At 1280 by 800, the same build, drawn: walking 25.1, with arms and a held lean 16.5, running with a held lean and arms 15.8.
+- From choosing a movement to its first pose, `await chooseAnimation(id, 35)` on a page just loaded: walking 849 ms at 380 by 719 and 841 at 1280 by 800; running after it 184 and 206. From the page's start with a link `#layers=skeleton,muscles&stride=walking:35` to that pose in the state: 1,004 ms at 380 by 719 and 1,018 at 1280 by 800, the layers in the browser's cache. Before the speed work: not measured; the build before it was not run beside this one.
+
+## Slice 2: the rows of the arms and the trunk
+
+Date: 2026-12-16. As plan-1 asks and the owner session approved.
+
+- The form: a row may say `"of": "arm"` or `"of": "trunk"`, a row of the trunk `"bothSides": true` (`src/content/animations.ts`). `listedAt` and `headingsOf` in `src/model/stride.ts` list the rows under "Right leg", "Left leg", "Right arm", "Left arm", "Trunk", "Trunk, right side", "Trunk, left side". A row of an arm counts in the stride of the leg on its own side, which is the builder's; a row of the trunk on both sides in the right leg's.
+- `state().stride.working`: a leg's row as before, `"right soleus and gastrocnemius"`; any other by its heading, `"Right arm: …"`, `"Trunk: …"`. `marked` gives both sides' parts for a row on both sides.
+- The panel shows the arms' and the trunk's headings only for a file that has such rows, each with "No muscle … is named for this part of the stride." when none works there. Walking and running have none, so their panel is as it was.
+- Nothing that walking and running show moved: `tests/stride.test.ts` holds that at every half per cent of every movement without such rows the labels are the old ones; the points of every part, as in the speed work, equal to the last bit.
+- Tried in the page at 380 by 719 with three rows of a trial added in the page's memory (an arm, the trunk on both sides, the trunk by side), walking at 15: the state listed the three by heading, the deltoid's right part, both sides' iliocostalis lumborum and the right external oblique were marked, and the panel showed the seven headings in their order. Looked at by the builder only.
+- The guide, the scripting page and the architecture page say the form.
+
+## Slice 2: running's tool, W3 to W5, W2
+
+- Running's tool keeps the file's tracks that it does not write (`mergedTracks`). Tried on 2026-12-16: a shoulder track of a trial put into `running.json`, `--write` kept it unchanged and wrote the five tracks as before, `--check` passed; the file was then put back to its committed bytes. `tests/running-keys.test.ts` holds it.
+- W3 to W5: `tests/watcher.test.ts`, with the real meshes and the real mover at every per cent of every movement. W3: arm bones and arm muscles inside the trunk's and the legs' against rest; W4: no point of a hand past the middle line; W5: the head's turn, bend and tilt against rest within 2 degrees. Passed for walking and running as released. The shoulder girdle counts with the arm, not with the trunk, and the head's bend is counted from rest, since the line between the skull's bones rises by the skull's shape.
+- W2: [watch.js](trial/watch.js) reads the hand's travel from the mover's box of each hand's 27 bones and turns it into pixels in the side view at the window's size. At 380 by 719, where the view is 380 by 253: walking and running as released, 0 mm, as the arms stand still. With the speed trial's swing in the page's memory: 386.4 mm and 40.9 pixels for the right hand, 384.6 mm and 34.5 pixels for the far, left hand. The instrument is ready for slices 3 and 4.
