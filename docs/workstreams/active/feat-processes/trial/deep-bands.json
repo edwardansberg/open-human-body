@@ -1,0 +1,100 @@
+{
+ "note": "The deep breath with other bands in which the sheet goes part of the way, in the page memory alone; the file has 4 to 75",
+ "revision": "77ae86f74999",
+ "size": [
+  1280,
+  800
+ ],
+ "bands": [
+  {
+   "band": "4 to 40",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 185,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 1.036,
+   "baseShareLeast": 0.9519
+  },
+  {
+   "band": "4 to 50",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 155,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.944,
+   "baseShareLeast": 0.955
+  },
+  {
+   "band": "4 to 60",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 110,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.852,
+   "baseShareLeast": 0.9557
+  },
+  {
+   "band": "4 to 70",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 53,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.766,
+   "baseShareLeast": 0.9573
+  },
+  {
+   "band": "4 to 75",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 36,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.726,
+   "baseShareLeast": 0.958
+  },
+  {
+   "band": "4 to 80",
+   "domeDownMm": 29.73,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 13,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.689,
+   "baseShareLeast": 0.9615
+  },
+  {
+   "band": "4 to 96",
+   "domeDownMm": 26.03,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 8,
+   "mostAtDepth": 0.3,
+   "tested": 3392,
+   "gainLitres": 0.587,
+   "baseShareLeast": 0.9711
+  },
+  {
+   "band": "10 to 75",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 40,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.674,
+   "baseShareLeast": 0.9684
+  },
+  {
+   "band": "20 to 75",
+   "domeDownMm": 30,
+   "sheetInOrgansAtRest": 7,
+   "sheetInOrgansMost": 38,
+   "mostAtDepth": 1,
+   "tested": 3392,
+   "gainLitres": 0.586,
+   "baseShareLeast": 0.9915
+  }
+ ]
+}

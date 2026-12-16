@@ -8,6 +8,7 @@
 // parts by its `changes`.
 import type { AnimationPhase } from './animations';
 import breathing from './processes/breathing.json';
+import deepBreath from './processes/deep-breath.json';
 import afterAMeal from './processes/after-a-meal.json';
 import heartbeat from './processes/heartbeat.json';
 
@@ -140,7 +141,32 @@ export interface ProcessShrink {
   source: string;
 }
 
-export type ProcessChange = ProcessShift | ProcessFollow | ProcessShrink;
+/** Parts turn, each as one stiff piece about a line through its own hinge, as far as a curve says: a rib at the spine. */
+export interface ProcessTurn {
+  kind: 'turn';
+  /** The `id` of the curve that drives it. */
+  curve: string;
+  /** Every part that turns; each stands once under `each`. */
+  parts: string[];
+  /**
+   * Where each part is hinged: at the middle of its own points that lie, at rest, within `within` millimetres of the
+   * parts named under `by`. A part that has no point so near is hinged at its point nearest to them. The parts under
+   * `by` are not moved by this change; the number needs its own origin.
+   */
+  hinge: { by: string[]; within: number; source: string };
+  /** The line through the hinge about which the part turns runs in this direction of the body: "left" and "right" name the same line. */
+  about: ProcessDirection;
+  /** Which way the turn goes: the way in which the part's point farthest from its hinge sets out toward this direction. Not along the line. */
+  far: ProcessDirection;
+  /** How far the parts turn where the curve stands at 1, in degrees: each part once, parts of one angle together. */
+  each: { parts: string[]; degrees: number }[];
+  /** One line for the panel, under "How it is drawn", with the angles in words. */
+  says: string;
+  /** Where the degrees stand in a text; or `builder: ` and why. */
+  source: string;
+}
+
+export type ProcessChange = ProcessShift | ProcessFollow | ProcessShrink | ProcessTurn;
 
 /** Parts that are drawn in a colour of the process's own for as long as it is chosen: the legend names it. */
 export interface ProcessColour {
@@ -201,4 +227,4 @@ export interface Process {
 }
 
 /** In the order of the panel. */
-export const PROCESSES: readonly Process[] = [breathing as Process, heartbeat as Process, afterAMeal as Process];
+export const PROCESSES: readonly Process[] = [breathing as Process, deepBreath as Process, heartbeat as Process, afterAMeal as Process];

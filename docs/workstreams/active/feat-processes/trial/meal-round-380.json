@@ -23,12 +23,12 @@
  "wrongWordsInState": 0,
  "marksAt": {
   "18": {
-   "takes up": 93,
-   "works": 8
+   "takes up": 92,
+   "works": 9
   },
   "40": {
-   "takes up": 282,
-   "works": 8,
+   "takes up": 281,
+   "works": 9,
    "gives out": 1
   },
   "80": {
@@ -58,7 +58,7 @@
  },
  "poseMs": {
   "middle": 0,
-  "p95": 0.1,
+  "p95": 0.2,
   "most": 0.4
  },
  "preparedMs": 0,

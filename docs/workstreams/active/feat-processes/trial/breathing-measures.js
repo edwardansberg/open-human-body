@@ -146,14 +146,17 @@ function isInside(x, y, z, solid) {
   return crossings % 2 === 1;
 }
 
-/** How many of every fourth point of the parts lie inside one of the solids, as they are drawn now. */
-export function insideCount(parts, solids) {
-  const boxed = solids.map((p) => ({ points: p.now, tris: p.tris, ...boxOf(p.now) }));
+/** How many of every fourth point of the parts lie inside one of the solids, as they are drawn now. With `found`, a list: each such point is added to it, as the solid's name and the place. */
+export function insideCount(parts, solids, found) {
+  const boxed = solids.map((p) => ({ name: p.name, points: p.now, tris: p.tris, ...boxOf(p.now) }));
   let inside = 0, tested = 0;
   for (const part of parts) {
     for (let o = 0; o < part.now.length; o += 12) {
       tested++;
-      if (boxed.some((s) => isInside(part.now[o], part.now[o + 1], part.now[o + 2], s))) inside++;
+      const solid = boxed.find((s) => isInside(part.now[o], part.now[o + 1], part.now[o + 2], s));
+      if (!solid) continue;
+      inside++;
+      if (found) found.push([solid.name, part.now[o], part.now[o + 1], part.now[o + 2]]);
     }
   }
   return { inside, tested };

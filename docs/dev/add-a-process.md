@@ -1,14 +1,14 @@
 # Add a Process
 
-A process of the body in the Move mode, such as quiet breathing: something the body does in a round that repeats. A person chooses it under "Processes", plays it, stops it and steps through it with a slider; the parts that the text names stand out, and the parts at work in each part of the round are marked. This page says how to add one. It is a first version: it covers what quiet breathing needed, and it grows with each process that is built.
+A process of the body in the Move mode, such as quiet breathing: something the body does in a round that repeats. A person chooses it under "Processes", plays it, stops it and steps through it with a slider; the parts that the text names stand out, and the parts at work in each part of the round are marked. This page says how to add one. It covers what the four processes of the app needed: quiet breathing, a deep breath, the heart's beat and "After a meal".
 
 A process is one data file. You write the file, add one line to a list, run two commands, and look at the result. You do not change the code of the app.
 
-Read first what a process is and is not. It is a drawing from what a named text says, not a simulation. The app moves named parts along a straight line, or shrinks them toward their own middle, by a number that goes through the round, and lets other parts follow them. It knows nothing of pressure, flow or force. The parts that are marked are the ones a text names, not ones the app works out.
+Read first what a process is and is not. It is a drawing from what a named text says, not a simulation. The app moves named parts along a straight line, turns them as stiff pieces about a hinge, or shrinks them toward their own middle, by a number that goes through the round, and lets other parts follow them. It knows nothing of pressure, flow or force. The parts that are marked are the ones a text names, not ones the app works out.
 
 ## The pieces
 
-- `src/content/processes/<id>.json`: your file. One file per process. `breathing.json` is the example of a real one.
+- `src/content/processes/<id>.json`: your file. One file per process. `breathing.json` is the example of a real one; `deep-breath.json` is the one with parts that turn.
 - `src/content/processes.ts`: the list `PROCESSES` and the meaning of every field. Add your file there: one `import` line and its name in the list. The order of the list is the order of the buttons.
 - `tests/process.test.ts`: holds every file of the list to the rules below. You change it only to add what is yours alone: the list of the parts that your text names (below, "Before you write").
 - Read, not changed: `src/model/process.ts`, the rules and their words; `public/data/index.json`, the model's parts with their names and layers.
@@ -150,6 +150,7 @@ What the drawing moves, in the order in which it is worked out. A change that fo
 
 - `shift`: the parts go along a straight line, `up`, `down`, `forward`, `backward`, `left` or `right` as the body stands, by `millimetres` where the curve stands at 1. With `held`, a part that is fastened at its edge keeps that edge: its points within `from` millimetres of the parts named under `by` stay with them, its points farther away than `to` go the whole way, and between the two the way grows smoothly.
 - `follow`: each point of the parts goes with the nearest points of the parts named under `after`. A leading part that no change moves holds its neighbours where they are: name the bones that a soft part lies at, and it stays at them. With `whole: true` the parts go as one stiff piece. With `reach`, the following fades with the distance from the leading parts.
+- `turn`: each part turns as one stiff piece about a line through its own hinge, by its angle where the curve stands at 1. `hinge` says where the part is hinged: the middle of its own points that lie within `within` millimetres of the parts named under `by`, at rest; a part with no point so near is hinged at its nearest point. Name there what the part is joined to and what stands still or is moved before: a rib's hinge is at the vertebrae. `about` is the way in which the line runs, as the body stands, and `far` is the way in which the part's point farthest from its hinge sets out: with these two the file never has to say which way round a left and a right part turn. `far` cannot run along the line. `each` gives the angles in degrees, above 0 and at most 90: every part of the change stands there once, and left and right of a pair may share an entry. The hinge has a source of its own, and so has the change; an angle that no text gives is yours and says so. A second turn of the same parts about another line comes as a second change, as the collarbones of the deep breath have it. The file knows no turn about a slanted line and none that bends the part.
 - `shrink`: each part grows smaller toward its own middle, the same in every direction, and larger again. The curve gives the share of its volume at rest that the part has given up: 0 is the model's own size, 0.64 leaves 36 per cent of the volume, and no key may reach 1. A file cannot make a part larger than the model has it, and one part is shrunk by one change alone. The heart's beat uses it for the blood in the four chambers, and its walls follow.
 
 Each change has `says`, one line for the panel under "How it is drawn", and its `source`. Say there what is drawn and not measured. A part that a change moves and that does not stand under `takesPart` is named in that line.
@@ -172,7 +173,9 @@ All three may be left out.
 
 ## What a file cannot say
 
-- A part that turns, or that swells beyond its size in the model, or that changes its shape as it shrinks: a rib that rises about its joints, a ventricle that shortens from its base to its tip and twists.
+- A part that swells beyond its size in the model, or that changes its shape as it shrinks or turns: a ventricle that shortens from its base to its tip and twists, a cartilage that is bent by its rib.
+- A turn about a line that slants, or about two joints at once: a rib turns here about one line through its end at the spine, and how far its front end then lies from where the text puts it is for you to measure and to say.
+- A layer of which only some parts are shown. A part that the file names lies in a layer that the file switches on, and that layer is then there whole: the deep breath needs the diaphragm, which the model keeps among the muscles, and so draws every other muscle faint.
 - Two processes at once.
 - A round that does not repeat, or whose parts change their order.
 - Anything that flows: air, blood, food.

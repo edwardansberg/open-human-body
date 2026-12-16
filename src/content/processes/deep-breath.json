@@ -1,0 +1,847 @@
+{
+  "id": "deep-breath",
+  "name": "A deep breath",
+  "about": "The deepest breath in and out, by the measures that Gray gives: the ribs and the breastbone rise, the dome of the diaphragm goes down, and the lungs follow both. The chest's muscles are named in words and not drawn at work: see \"Not shown\".",
+  "sources": {
+    "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray"
+  },
+  "round": {
+    "word": "breath",
+    "seconds": 8,
+    "source": "builder: no text read gives the time of a deepest breath; 8 seconds are set, so that the rise of the ribs can be followed",
+    "life": "no text read for this app says how long a deepest breath takes."
+  },
+  "phases": [
+    {
+      "id": "in",
+      "name": "Breathing in deeply: the ribs and the breastbone rise, the dome goes down",
+      "from": 0,
+      "to": 50,
+      "source": "builder: no text read gives the share of breathing in for a deepest breath, so the breath is halved; what happens is from Gray, p. 408"
+    },
+    {
+      "id": "out",
+      "name": "Breathing out deeply: the walls spring back, and muscles help",
+      "from": 50,
+      "to": 100,
+      "source": "builder: the other half of the breath; what happens is from Gray, p. 408, the recoil of the walls and the muscles named there"
+    }
+  ],
+  "takesPart": [
+    {
+      "name": "The diaphragm",
+      "parts": [
+        "diaphragm"
+      ],
+      "source": "gray: p. 408, in a deep breath the diaphragm goes down farther; p. 406, the principal muscle of breathing in"
+    },
+    {
+      "name": "The lungs, as their five lobes",
+      "parts": [
+        "superior lobe of left lung",
+        "inferior lobe of left lung",
+        "superior lobe of right lung",
+        "middle lobe of right lung",
+        "inferior lobe of right lung"
+      ],
+      "source": "gray: p. 407, the lungs are widened in every direction but backward and upward; p. 408, all the movements of a quiet breath, to a greater extent"
+    },
+    {
+      "name": "The ribs, their cartilages and the breastbone",
+      "parts": [
+        "left first rib",
+        "left second rib",
+        "left third rib",
+        "left fourth rib",
+        "left fifth rib",
+        "left sixth rib",
+        "left seventh rib",
+        "left eighth rib",
+        "left ninth rib",
+        "left tenth rib",
+        "left eleventh rib",
+        "left twelfth rib",
+        "right first rib",
+        "right second rib",
+        "right third rib",
+        "right fourth rib",
+        "right fifth rib",
+        "right sixth rib",
+        "right seventh rib",
+        "right eighth rib",
+        "right ninth rib",
+        "right tenth rib",
+        "right eleventh rib",
+        "right twelfth rib",
+        "left first costal cartilage",
+        "left second costal cartilage",
+        "left third costal cartilage",
+        "left fourth costal cartilage",
+        "left fifth costal cartilage",
+        "left sixth costal cartilage",
+        "left seventh costal cartilage",
+        "left costal cartilage of eighth rib",
+        "left costal cartilage of ninth rib",
+        "left costal cartilage of tenth rib",
+        "right first costal cartilage",
+        "right second costal cartilage",
+        "right third costal cartilage",
+        "right fourth costal cartilage",
+        "right fifth costal cartilage",
+        "right sixth costal cartilage",
+        "right seventh costal cartilage",
+        "right costal cartilage of eighth rib",
+        "right costal cartilage of ninth rib",
+        "right costal cartilage of tenth rib",
+        "manubrium",
+        "body of sternum",
+        "xiphoid process"
+      ],
+      "source": "gray: p. 408, the first rib is raised with the sternum, and with it all the other ribs except the last"
+    },
+    {
+      "name": "The collarbones",
+      "parts": [
+        "left clavicle",
+        "right clavicle"
+      ],
+      "source": "gray: p. 408, the sternocleidomastoids help by drawing up the sternum and by fixing the clavicles"
+    },
+    {
+      "name": "What lies under the dome: the liver, the stomach and the spleen",
+      "parts": [
+        "hepatovenous segment ii",
+        "hepatovenous segment iii",
+        "hepatovenous segment iv",
+        "hepatovenous segment v",
+        "hepatovenous segment vi",
+        "hepatovenous segment vii",
+        "hepatovenous segment viii",
+        "hepatovenous segment ix",
+        "caudate lobe of liver",
+        "stomach",
+        "spleen"
+      ],
+      "seeThrough": "Drawn see-through, so that the diaphragm above them is seen.",
+      "source": "gray: p. 407, the dome pushes the organs of the belly before it; the passage names the liver under its right half and the stomach under its left, and the spleen is counted among them by this app"
+    },
+    {
+      "name": "The heart in its pericardium",
+      "parts": [
+        "anterior cusp of aortic valve",
+        "anterior leaflet of mitral valve",
+        "anterior leaflet of tricuspid valve",
+        "anterior papillary muscle of right ventricle",
+        "anterolateral head of lateral papillary muscle of left ventricle",
+        "cavity of left atrium",
+        "cavity of left ventricle",
+        "cavity of right atrium",
+        "cavity of right ventricle",
+        "inferior papillary muscle of left ventricle",
+        "lateral papillary muscle of left ventricle",
+        "left anterior cusp of pulmonary valve",
+        "left posterior cusp of aortic valve",
+        "posterior cusp of pulmonary valve",
+        "posterior leaflet of mitral valve",
+        "posterior leaflet of tricuspid valve",
+        "posterior papillary muscle of right ventricle",
+        "right anterior cusp of pulmonary valve",
+        "right posterior cusp of aortic valve",
+        "septal leaflet of tricuspid valve",
+        "septal papillary muscle of right ventricle",
+        "wall of left atrium",
+        "wall of right atrium",
+        "wall of ventricle",
+        "pericardium"
+      ],
+      "seeThrough": "Drawn see-through; the pericardium is a covering and is hidden until coverings are switched on.",
+      "source": "gray: p. 406, the diaphragm draws its central tendon downward and forward with the pericardium that is attached to it; the heart lies in the pericardium"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The diaphragm",
+      "parts": [
+        "diaphragm"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 50
+        }
+      ],
+      "does": "goes down farther than in a quiet breath: by X-ray its dome moves 30 millimetres on the right side between the deepest breath out and the deepest breath in",
+      "source": "gray: p. 408, the diaphragm in a deep breath; p. 407, the measure after Halls Dally, 1908"
+    },
+    {
+      "name": "Trapezius, serratus anterior, the pectoral muscles and latissimus dorsi",
+      "parts": [],
+      "active": [
+        {
+          "from": 0,
+          "to": 50
+        }
+      ],
+      "does": "are called into play, with the shoulders and the inner borders of the shoulder blades held fast",
+      "note": "Named in words and not marked: the muscles of the chest's wall do not follow the ribs in this drawing.",
+      "source": "gray: p. 408, Deep Respiration"
+    },
+    {
+      "name": "The scalene muscles",
+      "parts": [],
+      "active": [
+        {
+          "from": 0,
+          "to": 50
+        }
+      ],
+      "does": "are in strong action; the first rib, which stands still in a quiet breath, is therefore raised with the breastbone",
+      "note": "Named in words and not marked: the muscles of the chest's wall do not follow the ribs in this drawing.",
+      "source": "gray: p. 408, Deep Respiration"
+    },
+    {
+      "name": "The sternocleidomastoid muscles",
+      "parts": [],
+      "active": [
+        {
+          "from": 0,
+          "to": 50
+        }
+      ],
+      "does": "help, when the head is held fast, by drawing up the breastbone and by holding the collarbones",
+      "note": "Named in words and not marked. The collarbones are drawn turning with the breastbone, which is this drawing's way to keep them at it: see \"How it is drawn\".",
+      "source": "gray: p. 408, Deep Respiration"
+    },
+    {
+      "name": "The front muscles of the belly, in breathing in",
+      "parts": [],
+      "active": [
+        {
+          "from": 0,
+          "to": 50
+        }
+      ],
+      "does": "come into action: the navel is drawn up and back, the upper belly grows much wider and the angle under the ribs opens",
+      "note": "Named in words and not marked. Nothing of the belly's wall moves in this drawing.",
+      "source": "gray: p. 408, Deep Respiration"
+    },
+    {
+      "name": "The deeper muscles of the back",
+      "parts": [],
+      "active": [
+        {
+          "from": 0,
+          "to": 50
+        }
+      ],
+      "does": "work too, among them the serrati posteriores superiores and the sacrospinales, and the curve of the chest's spine is partly straightened",
+      "note": "Named in words and not marked. The spine stands still in this drawing.",
+      "source": "gray: p. 408, Deep Respiration"
+    },
+    {
+      "name": "The muscles of the front and the side of the belly's wall, in breathing out",
+      "parts": [],
+      "active": [
+        {
+          "from": 50,
+          "to": 100
+        }
+      ],
+      "does": "work in breathing out deeply, beside the springing back of the walls",
+      "note": "Named in words and not marked. Nothing of the belly's wall moves in this drawing.",
+      "source": "gray: p. 408, Deep Respiration, breathing out"
+    },
+    {
+      "name": "The serrati posteriores inferiores and the transversus thoracis",
+      "parts": [],
+      "active": [
+        {
+          "from": 50,
+          "to": 100
+        }
+      ],
+      "does": "work too in breathing out deeply",
+      "note": "Named in words and not marked: the muscles of the chest's wall do not follow the ribs in this drawing.",
+      "source": "gray: p. 408, Deep Respiration, breathing out"
+    }
+  ],
+  "curves": [
+    {
+      "id": "depth",
+      "says": "How far the breath has gone in: 0 at the start of the breath, where the body stands as the model has it, 1 at the deepest. The even rise and fall between the two is this app's; no text read gives the way against time.",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0,
+          "source": "builder: the breath is counted from the body as the model has it"
+        },
+        {
+          "at": 50,
+          "value": 1,
+          "source": "builder: the deepest place is set at the middle of the breath; no text read gives it"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "depth",
+      "parts": [
+        "manubrium",
+        "body of sternum",
+        "xiphoid process"
+      ],
+      "direction": "up",
+      "millimetres": 30,
+      "says": "The breastbone, in its three pieces, goes up by 30 millimetres and comes back.",
+      "source": "gray: p. 408, after Halls Dally: in the deepest breath the top of the sternum moves 30 millimetres upward"
+    },
+    {
+      "kind": "shift",
+      "curve": "depth",
+      "parts": [
+        "manubrium",
+        "body of sternum",
+        "xiphoid process"
+      ],
+      "direction": "forward",
+      "millimetres": 14,
+      "says": "At the same time the breastbone goes forward by 14 millimetres.",
+      "source": "gray: p. 408, after Halls Dally: and 14 millimetres forward"
+    },
+    {
+      "kind": "turn",
+      "curve": "depth",
+      "parts": [
+        "left first rib",
+        "right first rib",
+        "left second rib",
+        "right second rib",
+        "left third rib",
+        "right third rib",
+        "left fourth rib",
+        "right fourth rib",
+        "left fifth rib",
+        "right fifth rib",
+        "left sixth rib",
+        "right sixth rib",
+        "left seventh rib",
+        "right seventh rib",
+        "left eighth rib",
+        "right eighth rib",
+        "left ninth rib",
+        "right ninth rib",
+        "left tenth rib",
+        "right tenth rib",
+        "left eleventh rib",
+        "right eleventh rib"
+      ],
+      "hinge": {
+        "by": [
+          "first thoracic vertebra",
+          "second thoracic vertebra",
+          "third thoracic vertebra",
+          "fourth thoracic vertebra",
+          "fifth thoracic vertebra",
+          "sixth thoracic vertebra",
+          "seventh thoracic vertebra",
+          "eighth thoracic vertebra",
+          "ninth thoracic vertebra",
+          "tenth thoracic vertebra",
+          "eleventh thoracic vertebra",
+          "twelfth thoracic vertebra"
+        ],
+        "within": 3,
+        "source": "builder: a rib is hinged where it lies at the spine: at the middle of its points within 3 millimetres of the twelve vertebrae of the chest. The 3 millimetres are not from a text"
+      },
+      "about": "left",
+      "far": "up",
+      "each": [
+        {
+          "parts": [
+            "left first rib",
+            "right first rib"
+          ],
+          "degrees": 26.4
+        },
+        {
+          "parts": [
+            "left second rib",
+            "right second rib"
+          ],
+          "degrees": 15.6
+        },
+        {
+          "parts": [
+            "left third rib",
+            "right third rib"
+          ],
+          "degrees": 12.8
+        },
+        {
+          "parts": [
+            "left fourth rib",
+            "right fourth rib"
+          ],
+          "degrees": 11
+        },
+        {
+          "parts": [
+            "left fifth rib",
+            "right fifth rib"
+          ],
+          "degrees": 10
+        },
+        {
+          "parts": [
+            "left sixth rib",
+            "right sixth rib"
+          ],
+          "degrees": 9.8
+        },
+        {
+          "parts": [
+            "left seventh rib",
+            "right seventh rib"
+          ],
+          "degrees": 10.2
+        },
+        {
+          "parts": [
+            "left eighth rib",
+            "right eighth rib"
+          ],
+          "degrees": 10.2
+        },
+        {
+          "parts": [
+            "left ninth rib",
+            "right ninth rib"
+          ],
+          "degrees": 10.2
+        },
+        {
+          "parts": [
+            "left tenth rib",
+            "right tenth rib"
+          ],
+          "degrees": 10.2
+        },
+        {
+          "parts": [
+            "left eleventh rib",
+            "right eleventh rib"
+          ],
+          "degrees": 5.1
+        }
+      ],
+      "says": "Each rib turns as one stiff piece about the line that runs from left to right through its end at the spine, and its front end rises: the first rib by 26.4 degrees, the second by 15.6, the third by 12.8, the fourth by 11, the fifth by 10, the sixth by 9.8, the seventh to the tenth by 10.2 and the eleventh by 5.1; the twelfth stands still. The angles are this app's: see \"Not shown\".",
+      "source": "builder: no text read gives a rib's angle. Each of the first seven is the angle that carries the rib's front end nearest to where Gray puts the sternum, 30 millimetres up and 14 forward; the eighth to the tenth are set as the seventh and the eleventh as half of it. That all ribs are raised but the last is Gray, p. 408"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left first costal cartilage",
+        "right first costal cartilage",
+        "left second costal cartilage",
+        "right second costal cartilage",
+        "left third costal cartilage",
+        "right third costal cartilage",
+        "left fourth costal cartilage",
+        "right fourth costal cartilage",
+        "left fifth costal cartilage",
+        "right fifth costal cartilage",
+        "left sixth costal cartilage",
+        "right sixth costal cartilage",
+        "left seventh costal cartilage",
+        "right seventh costal cartilage"
+      ],
+      "after": [
+        "left first rib",
+        "right first rib",
+        "left second rib",
+        "right second rib",
+        "left third rib",
+        "right third rib",
+        "left fourth rib",
+        "right fourth rib",
+        "left fifth rib",
+        "right fifth rib",
+        "left sixth rib",
+        "right sixth rib",
+        "left seventh rib",
+        "right seventh rib",
+        "manubrium",
+        "body of sternum",
+        "xiphoid process"
+      ],
+      "says": "The cartilages of the first seven ribs follow their ribs and the breastbone, point by point, and so bend a little between the two.",
+      "source": "builder: drawn and not measured; a cartilage joins its rib to the sternum"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left costal cartilage of eighth rib",
+        "right costal cartilage of eighth rib"
+      ],
+      "after": [
+        "left eighth rib",
+        "right eighth rib",
+        "left seventh costal cartilage",
+        "right seventh costal cartilage"
+      ],
+      "says": "The cartilages of the eighth ribs follow their ribs and the seventh cartilages, on which they sit.",
+      "source": "builder: drawn and not measured; each of these cartilages joins the one above it"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left costal cartilage of ninth rib",
+        "right costal cartilage of ninth rib"
+      ],
+      "after": [
+        "left ninth rib",
+        "right ninth rib",
+        "left costal cartilage of eighth rib",
+        "right costal cartilage of eighth rib"
+      ],
+      "says": "The cartilages of the ninth ribs follow their ribs and the eighth cartilages in the same way.",
+      "source": "builder: drawn and not measured; each of these cartilages joins the one above it"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left costal cartilage of tenth rib",
+        "right costal cartilage of tenth rib"
+      ],
+      "after": [
+        "left tenth rib",
+        "right tenth rib",
+        "left costal cartilage of ninth rib",
+        "right costal cartilage of ninth rib"
+      ],
+      "says": "The cartilages of the tenth ribs follow their ribs and the ninth cartilages in the same way.",
+      "source": "builder: drawn and not measured; each of these cartilages joins the one above it"
+    },
+    {
+      "kind": "turn",
+      "curve": "depth",
+      "parts": [
+        "left clavicle",
+        "right clavicle"
+      ],
+      "hinge": {
+        "by": [
+          "left scapula",
+          "right scapula"
+        ],
+        "within": 3,
+        "source": "builder: a collarbone is hinged where it lies at its shoulder blade: at the middle of its points within 3 millimetres of it. The 3 millimetres are not from a text; that the shoulders are held fast is Gray, p. 408"
+      },
+      "about": "forward",
+      "far": "up",
+      "each": [
+        {
+          "parts": [
+            "left clavicle",
+            "right clavicle"
+          ],
+          "degrees": 13.4
+        }
+      ],
+      "says": "Each collarbone turns as one stiff piece about its end at the shoulder blade, which stands still, so that its other end stays at the rising breastbone: by 13.4 degrees upward. This is the drawing's way and not a text's: Gray has the sternocleidomastoids hold the collarbones.",
+      "source": "builder: no text read gives the collarbone's angle; it is the angle that carries its end nearest to where the top of the breastbone goes"
+    },
+    {
+      "kind": "turn",
+      "curve": "depth",
+      "parts": [
+        "left clavicle",
+        "right clavicle"
+      ],
+      "hinge": {
+        "by": [
+          "left scapula",
+          "right scapula"
+        ],
+        "within": 3,
+        "source": "builder: the same hinge as for the turn upward, at the shoulder blade"
+      },
+      "about": "up",
+      "far": "forward",
+      "each": [
+        {
+          "parts": [
+            "left clavicle",
+            "right clavicle"
+          ],
+          "degrees": 5.3
+        }
+      ],
+      "says": "And each collarbone turns by 5.3 degrees forward about the same end, with the breastbone.",
+      "source": "builder: set with the angle upward, in the same way"
+    },
+    {
+      "kind": "shift",
+      "curve": "depth",
+      "parts": [
+        "diaphragm"
+      ],
+      "direction": "down",
+      "millimetres": 30,
+      "held": {
+        "by": [
+          "left seventh rib",
+          "left eighth rib",
+          "left ninth rib",
+          "left tenth rib",
+          "left eleventh rib",
+          "left twelfth rib",
+          "right seventh rib",
+          "right eighth rib",
+          "right ninth rib",
+          "right tenth rib",
+          "right eleventh rib",
+          "right twelfth rib",
+          "left seventh costal cartilage",
+          "left costal cartilage of eighth rib",
+          "left costal cartilage of ninth rib",
+          "left costal cartilage of tenth rib",
+          "right seventh costal cartilage",
+          "right costal cartilage of eighth rib",
+          "right costal cartilage of ninth rib",
+          "right costal cartilage of tenth rib",
+          "xiphoid process",
+          "first lumbar vertebra",
+          "second lumbar vertebra",
+          "third lumbar vertebra",
+          "twelfth thoracic vertebra"
+        ],
+        "from": 4,
+        "to": 75,
+        "source": "builder: where the diaphragm is held is from Gray, pp. 404 to 405, as in the quiet breath. The 4 and 75 millimetres are not from a text: within 4 the sheet stays at the bone; 75 is the widest band in which the top of the dome, which lies 76 millimetres from the nearest bone, still goes the whole way"
+      },
+      "says": "The diaphragm's dome goes down by 30 millimetres and comes back. Where the sheet lies at the lower ribs, their cartilages and the spine it stays with them, and so its edge rises with the ribs; between that edge and the top of the dome it goes part of the way.",
+      "source": "gray: p. 407, after Halls Dally, 1908, by X-ray: between the deepest breath out and the deepest breath in 30 millimetres on the right side and 28 on the left; the larger is drawn for both halves"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "superior lobe of left lung",
+        "inferior lobe of left lung",
+        "superior lobe of right lung",
+        "middle lobe of right lung",
+        "inferior lobe of right lung"
+      ],
+      "after": [
+        "diaphragm",
+        "left first rib",
+        "left second rib",
+        "left third rib",
+        "left fourth rib",
+        "left fifth rib",
+        "left sixth rib",
+        "left seventh rib",
+        "left eighth rib",
+        "left ninth rib",
+        "left tenth rib",
+        "left eleventh rib",
+        "left twelfth rib",
+        "right first rib",
+        "right second rib",
+        "right third rib",
+        "right fourth rib",
+        "right fifth rib",
+        "right sixth rib",
+        "right seventh rib",
+        "right eighth rib",
+        "right ninth rib",
+        "right tenth rib",
+        "right eleventh rib",
+        "right twelfth rib",
+        "left first costal cartilage",
+        "left second costal cartilage",
+        "left third costal cartilage",
+        "left fourth costal cartilage",
+        "left fifth costal cartilage",
+        "left sixth costal cartilage",
+        "left seventh costal cartilage",
+        "left costal cartilage of eighth rib",
+        "left costal cartilage of ninth rib",
+        "left costal cartilage of tenth rib",
+        "right first costal cartilage",
+        "right second costal cartilage",
+        "right third costal cartilage",
+        "right fourth costal cartilage",
+        "right fifth costal cartilage",
+        "right sixth costal cartilage",
+        "right seventh costal cartilage",
+        "right costal cartilage of eighth rib",
+        "right costal cartilage of ninth rib",
+        "right costal cartilage of tenth rib",
+        "manubrium",
+        "body of sternum",
+        "first thoracic vertebra",
+        "second thoracic vertebra",
+        "third thoracic vertebra",
+        "fourth thoracic vertebra",
+        "fifth thoracic vertebra",
+        "sixth thoracic vertebra",
+        "seventh thoracic vertebra",
+        "eighth thoracic vertebra",
+        "ninth thoracic vertebra",
+        "tenth thoracic vertebra",
+        "eleventh thoracic vertebra",
+        "twelfth thoracic vertebra"
+      ],
+      "says": "The lobes of the lungs follow what lies next to them, point by point: their base goes down with the diaphragm, their front and sides go with the ribs and the breastbone, and where they lie at the spine they stay. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; that the lungs are widened in every direction but backward and upward is Gray, p. 407"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "hepatovenous segment ii",
+        "hepatovenous segment iii",
+        "hepatovenous segment iv",
+        "hepatovenous segment v",
+        "hepatovenous segment vi",
+        "hepatovenous segment vii",
+        "hepatovenous segment viii",
+        "hepatovenous segment ix",
+        "caudate lobe of liver"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The liver follows the diaphragm that lies on it, point by point. Under the dome it goes down by up to 30 millimetres; near the sheet's edge, which rises with the ribs, about half of its points rise instead, by up to 30. So the liver is drawn pulled out of its shape, with nine tenths of its volume at rest. This is the drawing's doing and not measured: no text read says how far the liver goes in a deep breath.",
+      "source": "builder: drawn and not measured; that the dome pushes the liver before it is Gray, p. 407"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "stomach"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The stomach follows the diaphragm above it in the same way: its top goes down by up to 30 millimetres, and nearly half of its points rise with the sheet's edge. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; that the left half of the dome lies over the stomach and pushes the organs before it is Gray, p. 407"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "spleen"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The spleen follows the part of the diaphragm that it lies at, point by point. That part lies at the ribs and rises with them, so three quarters of the spleen's points rise, by up to 21 millimetres. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; Gray, p. 407, names the organs of the belly together and not the spleen"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "anterior cusp of aortic valve",
+        "anterior leaflet of mitral valve",
+        "anterior leaflet of tricuspid valve",
+        "anterior papillary muscle of right ventricle",
+        "anterolateral head of lateral papillary muscle of left ventricle",
+        "cavity of left atrium",
+        "cavity of left ventricle",
+        "cavity of right atrium",
+        "cavity of right ventricle",
+        "inferior papillary muscle of left ventricle",
+        "lateral papillary muscle of left ventricle",
+        "left anterior cusp of pulmonary valve",
+        "left posterior cusp of aortic valve",
+        "posterior cusp of pulmonary valve",
+        "posterior leaflet of mitral valve",
+        "posterior leaflet of tricuspid valve",
+        "posterior papillary muscle of right ventricle",
+        "right anterior cusp of pulmonary valve",
+        "right posterior cusp of aortic valve",
+        "septal leaflet of tricuspid valve",
+        "septal papillary muscle of right ventricle",
+        "wall of left atrium",
+        "wall of right atrium",
+        "wall of ventricle",
+        "pericardium"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The heart and its pericardium follow the middle of the diaphragm on which they rest, point by point, and so go down nearly as one piece. This is drawn, not measured; the heart does not beat here.",
+      "source": "builder: drawn and not measured; that the central tendon goes down with the pericardium attached to it is Gray, p. 406"
+    }
+  ],
+  "drawing": [
+    {
+      "says": "Near its edge the diaphragm is drawn through the surface of the liver. Between the edge, which rises with the ribs, and the top of the dome, which goes down, the sheet is drawn out steeply, and the liver, which follows it more smoothly, does not keep out of its way. Measured at the deepest place: 36 of 3,392 tested points of the sheet lie inside the liver, where 7 lie inside the liver, the stomach or the spleen at rest.",
+      "source": "builder: measured on the drawn points on 2026-12-16, every fourth point of the sheet; the breadth of the stretch in which the sheet goes part of the way is this app's, and a narrower one gave more such points"
+    }
+  ],
+  "faint": {
+    "says": "Everything that takes no part in the breath is drawn fainter than see-through. The muscles that lie over the chest are among it: they do not follow the ribs here, and drawn plainly they would hide the ribs and be passed through by them.",
+    "source": "builder: by eye, as for the heart's beat; the diaphragm belongs to the layer of the muscles, so that layer is switched on"
+  },
+  "layers": [
+    "skeleton",
+    "muscles",
+    "organs"
+  ],
+  "frame": {
+    "name": "the chest",
+    "parts": [
+      "diaphragm",
+      "superior lobe of left lung",
+      "inferior lobe of left lung",
+      "superior lobe of right lung",
+      "middle lobe of right lung",
+      "inferior lobe of right lung",
+      "manubrium"
+    ]
+  },
+  "notShown": [
+    {
+      "says": "The chest grows wider as well as deeper: Gray has the middle of each rib carried outward and the lower ribs moved outward and back, and gives 26 millimetres by which the angle under the ribs opens in the deepest breath. Here each rib only lifts its front end, and the model cannot show that widening: where Gray measures it, the model has the seventh cartilages close to the breastbone.",
+      "source": "gray: pp. 304 to 306, how a rib moves; p. 408, the angle under the ribs, after Halls Dally"
+    },
+    {
+      "says": "How far each rib turns is this app's, set so that the breastbone goes where Gray puts it. No text read gives an angle or a length for a rib.",
+      "source": "builder: see \"How it is drawn\", the ribs"
+    },
+    {
+      "says": "The muscles of the chest's wall and the skin, which in life rise with the ribs: they stand still here, drawn faint, and the ribs pass through them. So do the thin sheets, the nerves and the vessels between the ribs, and the pleura, where they are switched on.",
+      "source": "builder: from what this drawing leaves out: these parts do not follow the ribs"
+    },
+    {
+      "says": "Gray's measures are taken between the deepest breath out and the deepest breath in. Here they are drawn from the body as the model has it to the deepest breath in, and back.",
+      "source": "gray: p. 407 and p. 408, the measures after Halls Dally"
+    },
+    {
+      "says": "The spine, whose curve in the chest is partly straightened in a deep breath, and the shoulders: both stand still here.",
+      "source": "gray: p. 408, the thoracic curve is partly straightened; the shoulders are fixed"
+    },
+    {
+      "says": "The belly's wall and the navel, which Gray has drawn back and up by 13 millimetres, and the organs below the liver, the stomach and the spleen: all stand still.",
+      "source": "gray: p. 408, after Halls Dally, the umbilicus in the deepest breath"
+    },
+    {
+      "says": "The two halves of the dome go the same way here, and straight down. Gray has the middle of the diaphragm drawn downward and forward, and gives 28 millimetres for the left half.",
+      "source": "gray: p. 406, downward and forward; p. 407, the measure after Halls Dally, 1908"
+    },
+    {
+      "says": "The air itself, the windpipe and its branches, and the small air sacs: the windpipe and the branches stand still, and the model has no air sacs. How much air comes in is not held to any number here.",
+      "source": "builder: from what the model holds and what this drawing leaves out"
+    },
+    {
+      "says": "The time of the breath and the share of breathing in are this app's: no text read gives them for a deepest breath.",
+      "source": "builder: see the sources of the round's time and of its two parts"
+    },
+    {
+      "says": "Where the great vessels leave the heart. The heart sinks with the dome, and the aorta, the pulmonary artery and the veins stand still: with the layer of vessels switched on, their roots come away from the heart at the deepest place.",
+      "source": "builder: from what this drawing leaves out; the vessels take no part in this process"
+    }
+  ]
+}

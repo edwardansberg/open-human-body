@@ -43,9 +43,9 @@ export function movedBy(change: ProcessChange): string[] {
   return change.parts;
 }
 
-/** The parts that a change looks at and does not move: those it follows, those that hold it. */
+/** The parts that a change looks at and does not move: those it follows, those that hold it, those at which it is hinged. */
 export function ledBy(change: ProcessChange): string[] {
-  return change.kind === 'follow' ? change.after : change.kind === 'shift' ? (change.held?.by ?? []) : [];
+  return change.kind === 'follow' ? change.after : change.kind === 'shift' ? (change.held?.by ?? []) : change.kind === 'turn' ? change.hinge.by : [];
 }
 
 /** The mark that a row carries: "1918 and today differ" before one of the process's own two, and a part at work where the row names neither. */
@@ -237,12 +237,13 @@ export function processFaults(process: Process, parts: readonly { name: string; 
   const shrunk = new Set<string>();
   process.changes.forEach((change, n) => {
     const where = `change ${n + 1}`;
-    if (change.kind !== 'shift' && change.kind !== 'follow' && change.kind !== 'shrink') return fault(`${where}: its kind is "shift", "follow" or "shrink"`);
+    if (change.kind !== 'shift' && change.kind !== 'follow' && change.kind !== 'shrink' && change.kind !== 'turn') return fault(`${where}: its kind is "shift", "follow", "shrink" or "turn"`);
+    if (change.kind === 'turn' && (typeof change.hinge !== 'object' || change.hinge === null)) return fault(`${where}: a turn needs its hinge`);
     const moved = found(change.parts, where);
     if (!isText(change.says) || change.says.length <= 40) fault(`${where}: "says" tells the panel what the drawing does here, in more than 40 letters`);
     // A part that is moved without standing under "takesPart" is named nowhere else in the panel.
     else for (const name of moved) if (!taking.has(name) && !change.says.toLowerCase().includes(name.toLowerCase())) fault(`${where}: moves "${name}", which does not stand under "takesPart", and "says" does not name it`);
-    const led = found(ledBy(change), `${where}, the parts it goes by`, change.kind === 'follow');
+    const led = found(ledBy(change), `${where}, the parts it goes by`, change.kind === 'follow' || change.kind === 'turn');
     for (const name of led) if (moved.includes(name)) fault(`${where}: "${name}" is moved by the change and leads it`);
     // What leads a change has to be moved before it.
     process.changes.slice(n + 1).forEach((later, m) => {
@@ -257,6 +258,28 @@ export function processFaults(process: Process, parts: readonly { name: string; 
       if (change.held) {
         if (!isNumber(change.held.from) || !isNumber(change.held.to) || change.held.from < 0 || change.held.to <= change.held.from || change.held.to > 500) fault(`${where}: is held from a distance of 0 or more up to a larger one of at most 500 millimetres`);
         cited(change.held.source, `${where}, how it is held`);
+      }
+    } else if (change.kind === 'turn') {
+      if (!curveIds.has(change.curve)) fault(`${where}: there is no curve "${change.curve}"`);
+      used.add(change.curve);
+      if (!(change.about in DIRECTIONS)) fault(`${where}: the line it turns about runs in one of ${Object.keys(DIRECTIONS).join(', ')}`);
+      if (!(change.far in DIRECTIONS)) fault(`${where}: its far end sets out toward one of ${Object.keys(DIRECTIONS).join(', ')}`);
+      // A point cannot set out along the line that it turns about.
+      else if (change.about in DIRECTIONS && DIRECTIONS[change.about].every((v, k) => Math.abs(v) === Math.abs(DIRECTIONS[change.far][k]!))) fault(`${where}: its far end cannot set out along the line that it turns about`);
+      if (!isNumber(change.hinge.within) || change.hinge.within <= 0 || change.hinge.within > 50) fault(`${where}: is hinged where it lies within more than 0 and at most 50 millimetres of the parts named`);
+      cited(change.hinge.source, `${where}, where it is hinged`);
+      const turned = new Set<string>();
+      if (!isList(change.each) || change.each.length === 0) fault(`${where}: "each" gives no angle`);
+      else {
+        for (const group of change.each) {
+          if (!isNumber(group.degrees) || group.degrees <= 0 || group.degrees > 90) fault(`${where}: turns by more than 0 and at most 90 degrees`);
+          for (const name of isList(group.parts) ? group.parts : []) {
+            if (turned.has(name)) fault(`${where}: "${name}" has two angles: one part, one angle`);
+            turned.add(name);
+            if (!moved.includes(name)) fault(`${where}: "${name}" has an angle and does not stand under the change's parts`);
+          }
+        }
+        for (const name of moved) if (!turned.has(name)) fault(`${where}: "${name}" has no angle under "each"`);
       }
     } else if (change.kind === 'shrink') {
       const curve = process.curves.find((c) => c.id === change.curve);

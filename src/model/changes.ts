@@ -1,6 +1,7 @@
 // The changes of a process, worked out on the points of the model's parts:
 // a part goes along a line, held at its edge or not; a part follows what lies
-// beside it; a part shrinks toward its own middle. Pure reckoning over arrays of points; nothing here knows the 3D
+// beside it; a part shrinks toward its own middle; a part turns as one stiff
+// piece about a line through its own hinge. Pure reckoning over arrays of points; nothing here knows the 3D
 // view or the page. src/content/processes.ts describes a change.
 //
 // Lengths are metres, as in the model; a file gives millimetres.
@@ -197,6 +198,9 @@ interface Ready {
   touching: Int32Array | null;
   /** For a part that shrinks: its middle at rest, x y z, one for each moved part. */
   middles: Float64Array | null;
+  /** For a part that turns: its own points at which it is hinged, as places in the part; and its angle in radians where the curve stands at 1, with its sense. */
+  hinges: Int32Array[] | null;
+  angles: Float64Array | null;
 }
 
 /** The changes of a process made ready for the parts that are there, to be posed at any place of the round. */
@@ -204,6 +208,8 @@ export class PreparedChanges {
   private readonly ready: Ready[] = [];
   private readonly all = new Map<string, PartPoints>();
   private readonly shaped = new Set<PartPoints>();
+  /** The parts that a change turns as stiff pieces: their normals turn with them. */
+  private readonly spun = new Set<PartPoints>();
   private readonly welds = new Map<PartPoints, Int32Array>();
   private readonly turned = new Map<PartPoints, Uint8Array | null>();
   /** What `farthest` gave for the pose that stands, until the next pose. */
@@ -232,13 +238,55 @@ export class PreparedChanges {
       const leading = ledBy(change);
       const leaders = leading.map(get).filter((part): part is PartPoints => part !== null);
       const moved = leaders.length < leading.length ? [] : there;
-      const ready: Ready = { change, moved, leaders, share: [], from: [], weight: [], width: 0, touching: null, middles: null };
+      const ready: Ready = { change, moved, leaders, share: [], from: [], weight: [], width: 0, touching: null, middles: null, hinges: null, angles: null };
       const near = leaders.length > 0 ? new NearPoints(leaders.map((part) => part.rest)) : null;
       if (change.kind === 'shrink') {
         ready.middles = new Float64Array(moved.length * 3);
         moved.forEach((part, n) => {
           ready.middles!.set(middleOf(part.rest, part.triangles), n * 3);
           this.shaped.add(part);
+        });
+      } else if (change.kind === 'turn') {
+        ready.hinges = [];
+        ready.angles = new Float64Array(moved.length);
+        const [ax, ay, az] = DIRECTIONS[change.about];
+        const [fx, fy, fz] = DIRECTIONS[change.far];
+        const within = change.hinge.within / 1000;
+        const out: [number, number, number] = [0, 0, 0];
+        moved.forEach((part, n) => {
+          // The hinge: the part's own points that lie near what it is hinged at; none so near, its nearest point.
+          const list: number[] = [];
+          let nearest = -1;
+          let least = Infinity;
+          for (let o = 0; o < part.rest.length; o += 3) {
+            const hit = near?.nearest(part.rest[o]!, part.rest[o + 1]!, part.rest[o + 2]!, 1, Math.max(within, least === Infinity ? 0.5 : least)) ?? [];
+            if (hit.length === 0) continue;
+            if (hit[2]! <= within) list.push(o);
+            if (hit[2]! < least) {
+              least = hit[2]!;
+              nearest = o;
+            }
+          }
+          const hinge = Int32Array.from(list.length > 0 ? list : nearest >= 0 ? [nearest] : []);
+          ready.hinges!.push(hinge);
+          if (hinge.length === 0) return;
+          // The sense: the one in which the part's point farthest from the hinge sets out toward the direction named.
+          const h = meanOf(part.rest, hinge);
+          let far = 0;
+          let most = -1;
+          for (let o = 0; o < part.rest.length; o += 3) {
+            const d = (part.rest[o]! - h[0]) ** 2 + (part.rest[o + 1]! - h[1]) ** 2 + (part.rest[o + 2]! - h[2]) ** 2;
+            if (d > most) {
+              most = d;
+              far = o;
+            }
+          }
+          turnAbout(h, ax, ay, az, 0.01, part.rest[far]!, part.rest[far + 1]!, part.rest[far + 2]!, out);
+          const gained = (out[0] - part.rest[far]!) * fx + (out[1] - part.rest[far + 1]!) * fy + (out[2] - part.rest[far + 2]!) * fz;
+          const name = change.parts[change.parts.findIndex((candidate) => this.all.get(candidate) === part)];
+          const degrees = change.each.find((group) => group.parts.includes(name ?? ''))?.degrees ?? 0;
+          ready.angles![n] = ((gained >= 0 ? 1 : -1) * degrees * Math.PI) / 180;
+          this.spun.add(part);
         });
       } else if (change.kind === 'shift') {
         const held = change.held;
@@ -352,9 +400,38 @@ export class PreparedChanges {
   pose(values: Record<string, number>): void {
     this.far = null;
     for (const ready of this.ready) for (const part of ready.moved) part.positions.set(part.rest);
+    for (const part of this.spun) if (part.normals && part.restNormals && !this.shaped.has(part)) part.normals.set(part.restNormals);
     for (const ready of this.ready) {
       const { change, leaders } = ready;
-      if (change.kind === 'shrink') {
+      if (change.kind === 'turn') {
+        const [ax, ay, az] = DIRECTIONS[change.about];
+        const value = values[change.curve] ?? 0;
+        const out: [number, number, number] = [0, 0, 0];
+        ready.moved.forEach((part, n) => {
+          const angle = ready.angles![n]! * value;
+          const hinge = ready.hinges![n]!;
+          if (angle === 0 || hinge.length === 0) return;
+          // About the hinge where it lies now: a change before this one may have carried the part along.
+          const h = meanOf(part.positions, hinge);
+          const p = part.positions;
+          for (let o = 0; o < p.length; o += 3) {
+            turnAbout(h, ax, ay, az, angle, p[o]!, p[o + 1]!, p[o + 2]!, out);
+            p[o] = out[0];
+            p[o + 1] = out[1];
+            p[o + 2] = out[2];
+          }
+          // A stiff piece keeps its shape: its normals turn with it and need no reckoning from its triangles.
+          const normals = part.normals;
+          if (normals && !this.shaped.has(part)) {
+            for (let o = 0; o < normals.length; o += 3) {
+              turnAbout(ORIGIN, ax, ay, az, angle, normals[o]!, normals[o + 1]!, normals[o + 2]!, out);
+              normals[o] = out[0];
+              normals[o + 1] = out[1];
+              normals[o + 2] = out[2];
+            }
+          }
+        });
+      } else if (change.kind === 'shrink') {
         // The same in every direction: a part that keeps the share v of its volume keeps the cube root of v of every length.
         const given = Math.min(Math.max(values[change.curve] ?? 0, 0), 0.999);
         const less = Math.cbrt(1 - given) - 1;
@@ -485,6 +562,39 @@ export class PreparedChanges {
     this.far = out;
     return out;
   }
+}
+
+const ORIGIN: readonly [number, number, number] = [0, 0, 0];
+
+/** The mean of some of a part's points: `places` are where their first numbers stand. */
+function meanOf(points: Float32Array, places: Int32Array): [number, number, number] {
+  let x = 0;
+  let y = 0;
+  let z = 0;
+  for (let k = 0; k < places.length; k++) {
+    const o = places[k]!;
+    x += points[o]!;
+    y += points[o + 1]!;
+    z += points[o + 2]!;
+  }
+  const count = places.length || 1;
+  return [x / count, y / count, z / count];
+}
+
+/**
+ * Turns a point about the line through `pivot` that runs along the direction (ax, ay, az) of length one, by `angle`
+ * in radians: with the thumb of the right hand along the direction, the fingers show the turn. Written into `out`.
+ */
+export function turnAbout(pivot: readonly [number, number, number], ax: number, ay: number, az: number, angle: number, x: number, y: number, z: number, out: [number, number, number]): void {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const t = 1 - c;
+  const dx = x - pivot[0];
+  const dy = y - pivot[1];
+  const dz = z - pivot[2];
+  out[0] = pivot[0] + (t * ax * ax + c) * dx + (t * ax * ay - s * az) * dy + (t * ax * az + s * ay) * dz;
+  out[1] = pivot[1] + (t * ax * ay + s * az) * dx + (t * ay * ay + c) * dy + (t * ay * az - s * ax) * dz;
+  out[2] = pivot[2] + (t * ax * az - s * ay) * dx + (t * ay * az + s * ax) * dy + (t * az * az + c) * dz;
 }
 
 /**

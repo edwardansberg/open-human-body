@@ -1219,7 +1219,9 @@ export class App {
               : change.source
             : change.kind === 'follow' && change.reach
               ? `${change.source}. How far it reaches: ${change.reach.source}`
-              : change.source,
+              : change.kind === 'turn'
+                ? `${change.source}. Where it is hinged: ${change.hinge.source}`
+                : change.source,
       })).concat(process.drawing ?? [], (process.colours ?? []).map((entry) => ({ says: entry.says, source: entry.source })), process.faint ? [process.faint] : []),
       frame: process.frame.name,
       life: process.round.life ?? null,

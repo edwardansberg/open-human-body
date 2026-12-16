@@ -126,6 +126,30 @@ A reader of the builder's found four sentences of the file that cite a page of G
 - p. 407, the quiet breath: the last pair of ribs is fixed, "and through it the eleventh, by the Quadratus lumborum". The file added "against the diaphragm's pull", which this page does not say. Taken out.
 - Table 5 of the paper of 2017 gives 10.02 to 20.27 breaths a minute; the file had rounded to "between 10 and 20". It now gives the two numbers.
 
+## The deep breath: what the text names, listed on 2026-12-16 before the file's rows were written
+
+Criterion P2 asks for this list. The text is Gray, 1918, "Deep Respiration" (p. 408), with the measures after Halls Dally on pp. 407 and 408; what was read stands above under "The texts". The table of the paper of 2001 is no source, and no text of today was read for the deep breath. What the passage names as doing something, or as having something done to it, in the order of the passage, and what the model has of it:
+
+Breathing in:
+
+1. The limb muscles, with the shoulders and the inner borders of the shoulder blades held fast: "Trapezius, Serratus anterior, Pectorales, and Latissimus dorsi, are called into play". Model: the trapezius in three parts on each side, `left serratus anterior`, the pectoralis major in three parts and `left pectoralis minor`, `left latissimus dorsi muscle`, and the same on the right. A row in words.
+2. The scalenes, "in strong action". Model: scalenus anterior, medius and posterior on each side. A row in words.
+3. The sternocleidomastoids, which help, when the head is fixed, "by drawing up the sternum and by fixing the clavicles". Model: `left sternocleidomastoid`, `right sternocleidomastoid`. A row in words.
+4. The first rib, "no longer stationary, but, with the sternum, is raised", and with it all the other ribs except the last. Model: 24 ribs, 20 costal cartilages, `manubrium`, `body of sternum`, `xiphoid process`. Moved; no row, since a rib does no work.
+5. The collarbones, named as held by the sternocleidomastoids. Model: `left clavicle`, `right clavicle`. Moved in the drawing, which Gray does not say: the file says so.
+6. The diaphragm, which goes down farther. Model: `diaphragm`. A row, marked.
+7. The front muscles of the belly, which come into action: the navel drawn up and back, the upper belly much wider, the angle under the ribs opened. Model: the four muscles of the wall on each side, as in the quiet breath. A row in words.
+8. The deeper muscles of the back, "e. g., the Serrati posteriores superiores and the Sacrospinales", and the curve of the chest's spine partly straightened. Model: `left serratus posterior superior` and the right one; the sacrospinalis stands in the model as iliocostalis, longissimus and spinalis, which is the builder's reading of the name and is not written into the file. A row in words.
+
+Breathing out deeply:
+
+9. The recoil of the walls, and the muscles of the front and the side of the belly's wall. A row in words.
+10. The serrati posteriores inferiores and the transversus thoracis. Model: both, on each side. A row in words.
+
+What moves with these in the drawing and is not named by the passage: the lobes of the lungs (p. 407, and "all the movements of quiet respiration are here carried out, but to a greater extent"), and the liver, the stomach, the spleen and the heart in its pericardium under the dome, as in the quiet breath.
+
+The muscles are rows in words on the owner session's word of 2026-12-16: the chest's muscles do not follow the ribs in the drawing. The file puts the diaphragm first, as the one part that is marked, and the others in the passage's order; a test holds the rows to that.
+
 ## The heart's beat: what was read on 2026-12-15 for slice 4, and the parts the text names, listed before the file's rows were written
 
 ### Gray, read again

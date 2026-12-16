@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { ProcessChange } from '../src/content/processes';
-import { FOLLOWED, middleOf, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, turnedOf, weldOf, type PartPoints } from '../src/model/changes';
+import { FOLLOWED, middleOf, NearPoints, normalsOf, PreparedChanges, smooth, TOUCHING, turnAbout, turnedOf, weldOf, type PartPoints } from '../src/model/changes';
 
 /** A part from a list of points in millimetres. */
 const part = (points: [number, number, number][]): PartPoints => {
@@ -375,6 +375,119 @@ describe('a part that shrinks', () => {
     expect(gone(skin, 0)[0]).toBeGreaterThan(0);
     expect(gone(skin, 2)).toEqual([0, 0, 0]);
     expect(ready.farthest().box).toBeGreaterThan(0);
+  });
+});
+
+describe('a part that turns about its own hinge', () => {
+  // A rod along z, from the spine at z = 0 to its front end at z = 100, at the height y = 50; a second one on the other side.
+  const rod = (x: number): PartPoints => part(Array.from({ length: 11 }, (_, k) => [x, 50, k * 10] as [number, number, number]));
+  const spine = part([[40, 50, -1], [-40, 50, -1]]);
+  const turn = (extra: Partial<Extract<ProcessChange, { kind: 'turn' }>> = {}): ProcessChange => ({
+    kind: 'turn',
+    curve: 'depth',
+    parts: ['rod', 'other'],
+    hinge: { by: ['spine'], within: 3, source: builder },
+    about: 'left',
+    far: 'up',
+    each: [{ parts: ['rod', 'other'], degrees: 30 }],
+    says: 'a test',
+    source: builder,
+    ...extra,
+  });
+  /** Where point i stands, in millimetres. */
+  const at = (p: PartPoints, i: number) => [0, 1, 2].map((a) => Math.round(p.positions[i * 3 + a]! * 1e5) / 100);
+
+  it('turns as one stiff piece about the line through its hinge, the far end setting out the way the file names', () => {
+    const parts = { rod: rod(40), other: rod(-40), spine };
+    const ready = prepare([turn()], parts);
+    ready.pose({ depth: 1 });
+    // The hinge is the one point within 3 mm of the spine, and it stays; the front end rises by 100 times the sine of 30 degrees.
+    expect(at(parts.rod, 0)).toEqual([40, 50, 0]);
+    expect(at(parts.rod, 10)).toEqual([40, 100, 86.6]);
+    expect(at(parts.other, 10)).toEqual([-40, 100, 86.6]);
+    // Stiff: every distance within the piece is kept.
+    expect(Math.hypot(...at(parts.rod, 10).map((v, k) => v - at(parts.rod, 3)[k]!))).toBeCloseTo(70, 1);
+    // Half the curve, half the angle; and back to rest.
+    ready.pose({ depth: 0.5 });
+    expect(at(parts.rod, 10)[1]).toBeCloseTo(50 + 100 * Math.sin(Math.PI / 12), 1);
+    ready.pose({ depth: 0 });
+    expect(at(parts.rod, 10)).toEqual([40, 50, 100]);
+    expect(ready.movedParts()).toEqual(['rod', 'other']);
+  });
+
+  it('takes its sense from where the far end is to go, whichever way the line is named, and each part its own angle', () => {
+    for (const about of ['left', 'right'] as const) {
+      const parts = { rod: rod(40), other: rod(-40), spine };
+      const ready = prepare([turn({ about, far: 'down', each: [{ parts: ['rod'], degrees: 30 }, { parts: ['other'], degrees: 90 }] })], parts);
+      ready.pose({ depth: 1 });
+      expect(at(parts.rod, 10)).toEqual([40, 0, 86.6]);
+      expect(at(parts.other, 10)).toEqual([-40, -50, 0]);
+    }
+    // Two pieces that mirror each other turn against each other about the line that runs forward: both ends go up.
+    const arm = (side: number): PartPoints => part(Array.from({ length: 11 }, (_, k) => [side * (100 - k * 10), 50, 0] as [number, number, number]));
+    const parts = { rod: arm(1), other: arm(-1), spine: part([[100, 50, -1], [-100, 50, -1]]) };
+    const ready = prepare([turn({ about: 'forward' })], parts);
+    ready.pose({ depth: 1 });
+    expect(at(parts.rod, 10)).toEqual([13.4, 100, 0]);
+    expect(at(parts.other, 10)).toEqual([-13.4, 100, 0]);
+  });
+
+  it('is hinged at its nearest point where none lies within the file\'s reach, and a second turn goes about the same hinge', () => {
+    const parts = { rod: rod(40), other: rod(-40), spine: part([[40, 50, -20], [-40, 50, -20]]) };
+    const ready = prepare([turn(), turn({ about: 'up', far: 'left', each: [{ parts: ['rod', 'other'], degrees: 90 }] })], parts);
+    ready.pose({ depth: 1 });
+    expect(at(parts.rod, 0)).toEqual([40, 50, 0]);
+    // Up by 30 degrees, then about the upright line by a quarter turn: what lay 86.6 forward lies 86.6 to the left.
+    expect(at(parts.rod, 10)).toEqual([126.6, 100, 0]);
+    expect(at(parts.other, 10)).toEqual([46.6, 100, 0]);
+  });
+
+  it('turns about its hinge where a change before it has carried the part, and leads a part that follows it', () => {
+    const skin = part([[40, 50, 102]]);
+    const parts = { rod: rod(40), other: rod(-40), spine, skin };
+    const ready = prepare(
+      [
+        { kind: 'shift', curve: 'depth', parts: ['rod'], direction: 'left', millimetres: 5, says: 'a test', source: builder },
+        turn(),
+        { kind: 'follow', parts: ['skin'], after: ['rod'], says: 'a test', source: builder },
+      ],
+      parts,
+    );
+    ready.pose({ depth: 1 });
+    expect(at(parts.rod, 0)).toEqual([45, 50, 0]);
+    expect(at(parts.rod, 10)).toEqual([45, 100, 86.6]);
+    expect(gone(skin, 0)[1]).toBeGreaterThan(40);
+    expect(ready.farthest().rod).toBeGreaterThan(50);
+  });
+
+  it('turns the light with the piece, and waits whole while what it is hinged at is not there', () => {
+    const lit = rod(40);
+    lit.restNormals = Float32Array.from({ length: 33 }, (_, k) => (k % 3 === 2 ? 1 : 0));
+    lit.normals = lit.restNormals.slice();
+    const ready = prepare([turn({ parts: ['rod'], each: [{ parts: ['rod'], degrees: 30 }] })], { rod: lit, spine });
+    ready.pose({ depth: 1 });
+    // A normal that looked forward now looks forward and up, by the same 30 degrees.
+    expect(lit.normals[1]).toBeCloseTo(0.5, 5);
+    expect(lit.normals[2]).toBeCloseTo(Math.sqrt(3) / 2, 5);
+    ready.pose({ depth: 0 });
+    expect(Array.from(lit.normals.slice(0, 3))).toEqual([0, 0, 1]);
+    ready.pose({ depth: 1 });
+    ready.rest();
+    expect(Array.from(lit.normals.slice(0, 3))).toEqual([0, 0, 1]);
+    const alone = { rod: rod(40) };
+    const waiting = prepare([turn({ parts: ['rod'], each: [{ parts: ['rod'], degrees: 30 }] })], alone);
+    waiting.pose({ depth: 1 });
+    expect(waiting.missing).toEqual(['spine']);
+    expect(at(alone.rod, 10)).toEqual([40, 50, 100]);
+    expect(waiting.movedParts()).toEqual([]);
+  });
+
+  it('turns a point by the rule of the right hand', () => {
+    const out: [number, number, number] = [0, 0, 0];
+    turnAbout([0, 0, 0], 0, 0, 1, Math.PI / 2, 1, 0, 0, out);
+    expect(out.map((v) => Math.round(v * 1e6) / 1e6)).toEqual([0, 1, 0]);
+    turnAbout([1, 1, 1], 1, 0, 0, Math.PI, 1, 2, 1, out);
+    expect(out.map((v) => Math.round(v * 1e6) / 1e6)).toEqual([1, 0, 1]);
   });
 });
 

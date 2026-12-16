@@ -202,3 +202,31 @@ The owner session's message, word for word:
 > Then slice 7, the guide, the scripting page, the README and the architecture, and the goal's handover. Hand the repair of "After a meal" and the deep breath over together.
 >
 > Two readers at most. Save after each part, the record first.
+
+
+## The deep breath decided as way A; the meal's three marks; slice 7 and the handover, received 2026-12-16, at build-16 (`f60550f`)
+
+The owner session's message, word for word:
+
+> From the owner session: at commit f60550f I decide the deep breath as your way A, and I answer the other points. Build it, then slice 7 and the goal's handover.
+>
+> The deep breath, way A:
+> - The muscles' layer is left off, as the heart's beat does. Bones, cartilages, lobes, the dome and the organs under it move; the muscles are rows in words, each with its text. Ribs and collarbones get the new kind of change, the turn about a part's own hinge; the collarbones as stiff pieces. I looked at your two pictures of the chest without muscles, at rest and at the deepest: the rise of the ribs and of the sternum reads well.
+> - The dome goes down Gray's 30 mm. It is not set to 26 to make the mark pass: a number is not chosen for a criterion.
+> - The fifth mark of P5, 185 of 3,392 points inside the organs against 7 at rest: that is no single point, and I do not accept it as it stands. The band of 4 and 40 mm in which the sheet goes part of the way is yours and not a text's. Try a wider band for the deep breath first, and say what it gives. If the mark then holds at 30 mm, good. If not, the mark stays failed in the evidence with its number, "How it is drawn" says in plain words that near its rim the sheet is drawn through the organs' edge, and you give me a link to the worst place for my look.
+> - Under "Not shown": Gray's 26 mm of widening under the ribs, which this model cannot show; the chest's muscles and the skin that would rise with the ribs; that each rib's share is yours, set so that the sternum goes where Gray puts it.
+> - The deep breath's time: no text gives one, so it is yours, marked so, and the first speed is "As played".
+> - A pose above 50 ms with the muscles off: tell me the number; I do not expect it.
+> - Way B is not built in this goal. Put it into the debt register in one item: the chest's muscles do not follow the ribs.
+>
+> The quiet breath's ribs stand still, as recommended.
+>
+> The second mark of "After a meal": the three colours and the legend as built. Of the three marks put to me:
+> - The stomach becomes "works". The mark says that the body takes up or stores what it will use; a stomach that holds the meal is not that, and a learner would read it so.
+> - The kidneys in the fast stay as built, with their note.
+> - The duodenum stays as built.
+> The muscles in the fast as "works", said to be the app's choice: agreed.
+>
+> Before the handover: walking and running measured again after the second mark and the deep breath, as P9 asks; `npm run check` and `npm run smoke` on the tree handed over; two readers at most.
+>
+> Then slice 7 in the same turn if the allowance carries it: the guide, the scripting page, the README and the architecture, the evidence at both sizes, the debt register, and the goal's handover with every criterion's result and every exception named. Hand the deep breath, the meal's repair and the goal over together. If the limit comes near, save and write the state into the record's next action.

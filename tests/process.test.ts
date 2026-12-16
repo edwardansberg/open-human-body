@@ -199,6 +199,50 @@ describe('the rules of a process file', () => {
     expect(twice.join('\n')).toMatch(/"spleen" is shrunk by a change before this one already/);
   });
 
+  it('hold a part that turns to a hinge, a line, a far end and one angle for each part', () => {
+    type Turn = Extract<Process['changes'][number], { kind: 'turn' }>;
+    const turning = (change: (turn: Turn) => void, before = false) =>
+      faults(
+        changed((p) => {
+          const turn: Turn = {
+            kind: 'turn',
+            curve: 'depth',
+            parts: ['left eleventh rib', 'right eleventh rib'],
+            hinge: { by: ['twelfth thoracic vertebra'], within: 3, source: 'builder: made up for the tests, as the rest of this file' },
+            about: 'left',
+            far: 'up',
+            each: [{ parts: ['left eleventh rib', 'right eleventh rib'], degrees: 10 }],
+            says: 'The left eleventh rib and the right eleventh rib turn about their ends at the spine; made up for the tests.',
+            source: 'builder: made up for the tests, as the rest of this file',
+          };
+          change(turn);
+          if (before) p.changes.unshift(turn);
+          else p.changes.push(turn);
+        }),
+      );
+    expect(turning(() => undefined)).toEqual([]);
+    expect(turning((turn) => void (turn.curve = 'breadth')).join('\n')).toMatch(/there is no curve "breadth"/);
+    expect(turning((turn) => void ((turn.about as string) = 'sideways')).join('\n')).toMatch(/the line it turns about runs in one of/);
+    expect(turning((turn) => void ((turn.far as string) = 'outward')).join('\n')).toMatch(/its far end sets out toward one of/);
+    // "left" and "right" name the same line: a point cannot set out along it.
+    expect(turning((turn) => void (turn.far = 'right')).join('\n')).toMatch(/cannot set out along the line/);
+    expect(turning((turn) => void (turn.hinge.within = 0)).join('\n')).toMatch(/is hinged where it lies within/);
+    expect(turning((turn) => void (turn.hinge.source = 'nowhere')).join('\n')).toMatch(/where it is hinged/);
+    expect(turning((turn) => void (turn.hinge.by = [])).join('\n')).toMatch(/names no part/);
+    expect(turning((turn) => void (turn.hinge.by = ['left eleventh rib'])).join('\n')).toMatch(/is moved by the change and leads it/);
+    expect(turning((turn) => void ((turn as unknown as { hinge?: unknown }).hinge = undefined)).join('\n')).toMatch(/a turn needs its hinge/);
+    expect(turning((turn) => void (turn.each = [])).join('\n')).toMatch(/"each" gives no angle/);
+    expect(turning((turn) => void (turn.each[0]!.degrees = 0)).join('\n')).toMatch(/turns by more than 0 and at most 90 degrees/);
+    expect(turning((turn) => void (turn.each[0]!.degrees = 120)).join('\n')).toMatch(/turns by more than 0 and at most 90 degrees/);
+    expect(turning((turn) => void (turn.each = [{ parts: ['left eleventh rib'], degrees: 10 }])).join('\n')).toMatch(/"right eleventh rib" has no angle under "each"/);
+    expect(turning((turn) => void turn.each.push({ parts: ['left eleventh rib'], degrees: 5 })).join('\n')).toMatch(/has two angles: one part, one angle/);
+    expect(turning((turn) => void turn.each.push({ parts: ['spleen'], degrees: 5 })).join('\n')).toMatch(/"spleen" has an angle and does not stand under the change's parts/);
+    expect(turning((turn) => void (turn.says = 'The ribs turn about their ends at the spine, and no part is named here.')).join('\n')).toMatch(/"says" does not name it/);
+    // What a turn is hinged at has to be moved before it: here the sheet's holders, the twelfth ribs, are turned too late.
+    expect(turning((turn) => void ((turn.parts = ['left twelfth rib']), (turn.each = [{ parts: ['left twelfth rib'], degrees: 10 }]))).join('\n')).toMatch(/which change 4 moves only afterwards/);
+    expect(turning((turn) => void ((turn.parts = ['left twelfth rib']), (turn.each = [{ parts: ['left twelfth rib'], degrees: 10 }])), true)).toEqual([]);
+  });
+
   it('hold a colour of the process\'s own to parts that take part, one colour to a part, and the fainter look to a reason', () => {
     const coloured = (change: (entry: NonNullable<Process['colours']>[number]) => void, twice = false) =>
       faults(
@@ -386,6 +430,125 @@ describe('quiet breathing', () => {
 
   it('keeps every note in the panel to three sentences', () => {
     for (const row of breathing.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
+  });
+});
+
+// Criterion P2 for the deep breath: what Gray's passage names, in the order of the workspace's notes
+// (docs/workstreams/active/feat-processes/sources.md), written out here and not taken from the file.
+describe('a deep breath', () => {
+  const deep = PROCESSES.find((p) => p.id === 'deep-breath')!;
+  const quiet = PROCESSES.find((p) => p.id === 'breathing')!;
+  const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
+  const both = (f: (side: string) => string[]) => ['left', 'right'].flatMap(f);
+  const ribs = both((side) => ORD.map((o) => `${side} ${o} rib`));
+  const cartilages = [...both((side) => ORD.slice(0, 7).map((o) => `${side} ${o} costal cartilage`)), ...both((side) => ORD.slice(7, 10).map((o) => `${side} costal cartilage of ${o} rib`))];
+  const sternum = ['manubrium', 'body of sternum', 'xiphoid process'];
+  const taking = new Set(takingPart(deep));
+  type Turn = Extract<Process['changes'][number], { kind: 'turn' }>;
+  const turns = deep.changes.filter((change): change is Turn => change.kind === 'turn');
+
+  it('is written from Gray alone: no other source, and nothing of the table of 2001', () => {
+    expect(Object.keys(deep.sources)).toEqual(['gray']);
+    expect(JSON.stringify(deep)).not.toMatch(/wilson|2001|De Troyer/i);
+    for (const row of deep.rows) expect(row.source, row.name).toMatch(/^gray: p\. 40[78]/);
+    for (const entry of deep.takesPart) expect(entry.source, entry.name).toMatch(/^gray: /);
+  });
+
+  it('has the rows of the notes\' list in its order, the diaphragm first, and every muscle of the chest\'s wall in words', () => {
+    expect(deep.rows.map((row) => row.name)).toEqual([
+      'The diaphragm',
+      'Trapezius, serratus anterior, the pectoral muscles and latissimus dorsi',
+      'The scalene muscles',
+      'The sternocleidomastoid muscles',
+      'The front muscles of the belly, in breathing in',
+      'The deeper muscles of the back',
+      "The muscles of the front and the side of the belly's wall, in breathing out",
+      'The serrati posteriores inferiores and the transversus thoracis',
+    ]);
+    // The diaphragm alone is marked; every other row names no part, and its note says that it stands in words.
+    expect(deep.rows.filter((row) => row.parts.length > 0).map((row) => row.name)).toEqual(['The diaphragm']);
+    for (const row of deep.rows.slice(1)) {
+      expect(row.note, row.name).toMatch(/^Named in words and not marked/);
+      expect(sentencesOf(row.note!), row.name).toBeLessThanOrEqual(3);
+    }
+    const inPhase = (id: string) => deep.rows.filter((row) => row.active.every((stretch) => stretch.from === deep.phases.find((phase) => phase.id === id)!.from && stretch.to === deep.phases.find((phase) => phase.id === id)!.to));
+    expect(inPhase('in').length).toBe(6);
+    expect(inPhase('out').length).toBe(2);
+  });
+
+  it('names under "takes part" the ribs, their cartilages, the breastbone and the collarbones, drawn solid, and no muscle but the diaphragm', () => {
+    for (const name of [...ribs, ...cartilages, ...sternum, 'left clavicle', 'right clavicle', 'diaphragm']) expect(taking.has(name), name).toBe(true);
+    const solid = new Set(takingPart(deep, 'solid'));
+    for (const name of [...ribs, ...cartilages, ...sternum, 'left clavicle', 'right clavicle', 'diaphragm']) expect(solid.has(name), name).toBe(true);
+    const muscles = [...taking].filter((name) => index.parts.find((part) => part.name === name)!.layer === 'muscles');
+    expect(muscles).toEqual(['diaphragm']);
+    expect(movedAlong(deep)).toEqual([]);
+    // What lies under the dome and the heart are the quiet breath's own lists.
+    const entry = (process: Process, start: string) => process.takesPart.find((e) => e.name.startsWith(start))!.parts;
+    expect(entry(deep, 'What lies under the dome')).toEqual(entry(quiet, 'What lies under the dome'));
+    expect(entry(deep, 'The heart')).toEqual(entry(quiet, 'The heart'));
+  });
+
+  it('moves the breastbone and the dome by Gray\'s numbers, each cited to its page', () => {
+    const shifts = deep.changes.filter((change) => change.kind === 'shift');
+    expect(shifts.map((change) => [change.parts.join(), change.direction, change.millimetres, change.source.slice(0, 12)])).toEqual([
+      [sternum.join(), 'up', 30, 'gray: p. 408'],
+      [sternum.join(), 'forward', 14, 'gray: p. 408'],
+      ['diaphragm', 'down', 30, 'gray: p. 407'],
+    ]);
+    // The sheet is held by what holds it in the quiet breath; the band is the builder's and says so.
+    const held = shifts[2]!.held!;
+    expect(held.by).toEqual(quiet.changes.find((change) => change.kind === 'shift')!.held!.by);
+    expect(held.source).toMatch(/^builder: /);
+    expect(held.to).toBeGreaterThan(40);
+  });
+
+  it('turns every rib but the last about its end at the spine, by an angle that is the builder\'s and marked so', () => {
+    const [ribTurn, ...collar] = turns;
+    expect(ribTurn!.parts).toEqual(both(() => []).concat(ORD.slice(0, 11).flatMap((o) => [`left ${o} rib`, `right ${o} rib`])));
+    expect(ribTurn!.hinge.by).toEqual(ORD.map((o) => `${o} thoracic vertebra`));
+    expect([ribTurn!.about, ribTurn!.far]).toEqual(['left', 'up']);
+    expect(ribTurn!.source).toMatch(/^builder: no text read gives a rib's angle/);
+    // Left and right of a pair by one angle; the angles fall from the first rib to the sixth, and the last that turns goes least.
+    const degrees = ribTurn!.each.map((group) => group.degrees);
+    for (const [n, group] of ribTurn!.each.entries()) expect(group.parts).toEqual([`left ${ORD[n]} rib`, `right ${ORD[n]} rib`]);
+    expect(degrees.slice(0, 6)).toEqual([...degrees.slice(0, 6)].sort((a, b) => b - a));
+    expect(Math.min(...degrees)).toBe(degrees[10]);
+    // Every angle stands in the panel's line, as a learner reads it.
+    for (const value of new Set(degrees)) expect(ribTurn!.says).toContain(String(value));
+    expect(ribTurn!.says).toMatch(/the twelfth stands still/);
+    // The collarbones: two turns about the end at the shoulder blade, and the line says that this is the drawing's way.
+    expect(collar.map((turn) => [turn.parts.join(), turn.hinge.by.join(), turn.about, turn.far])).toEqual([
+      ['left clavicle,right clavicle', 'left scapula,right scapula', 'forward', 'up'],
+      ['left clavicle,right clavicle', 'left scapula,right scapula', 'up', 'forward'],
+    ]);
+    expect(collar[0]!.says).toMatch(/drawing's way and not a text's/);
+    for (const turn of collar) expect(turn.source).toMatch(/^builder: /);
+  });
+
+  it('is deepest at the middle of the breath, marks the diaphragm in breathing in alone, and is not played in life\'s time', () => {
+    expect(curveValues(deep, 0).depth).toBe(0);
+    expect(curveValues(deep, 50).depth).toBe(1);
+    for (let at = 0; at < 100; at += 0.5) {
+      const depth = curveValues(deep, at).depth!;
+      expect(depth).toBeGreaterThanOrEqual(0);
+      expect(depth).toBeLessThanOrEqual(1);
+      expect(rowsAt(deep, at).flatMap((row) => row.parts)).toEqual(at < 50 ? ['diaphragm'] : []);
+    }
+    expect(deep.round.source).toMatch(/^builder: no text read gives the time/);
+    expect(deep.round.life).toBeDefined();
+    for (const phase of deep.phases) expect(phase.source).toMatch(/^builder: /);
+    expect(marksOf(deep)).toEqual(['works']);
+  });
+
+  it('says what it leaves out: the widening, whose the angles are, and the muscles and the skin over the ribs', () => {
+    const notShown = deep.notShown.map((entry) => entry.says).join('\n');
+    expect(notShown).toMatch(/26 millimetres/);
+    expect(notShown).toMatch(/How far each rib turns is this app's/);
+    expect(notShown).toMatch(/muscles of the chest's wall and the skin/);
+    // The diaphragm lies in the layer of the muscles, so the file switches it on and draws faint what takes no part.
+    expect(deep.layers).toEqual(['skeleton', 'muscles', 'organs']);
+    expect(deep.faint?.says).toMatch(/muscles that lie over the chest/);
   });
 });
 
@@ -610,7 +773,8 @@ describe('after a meal', () => {
   it('marks what takes up or stores in one colour and what gives out in another, each row by its text', () => {
     const byName = Object.fromEntries(meal.rows.map((row) => [row.name, markOf(row)]));
     expect(byName).toEqual({
-      'The stomach': 'takes up',
+      // The owner session, 2026-12-16: a stomach that holds the meal does not store what the body will use.
+      'The stomach': 'works',
       "The duodenum, with the bile and the pancreas's juice": 'works',
       'The jejunum and the ileum': 'takes up',
       'The portal vein': 'works',
