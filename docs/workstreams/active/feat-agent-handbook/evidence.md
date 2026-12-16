@@ -235,3 +235,15 @@ The second: "a new process of the body, \"A swallow, repeated\"", `trial-swallow
 What each agent may change, fixed before it starts (H5): its content file; the list of its kind; for the process, `tests/process.test.ts`, where the guide asks for its list of parts; the README, `index.html` (the help dialog, and the About dialog where the guide names it) and `docs/dev/scripting-api.md`; its own `trial-scratch/`.
 
 What each may read, fixed before it starts (H5): `AGENTS.md`, the README, `DATA-LICENSE.md`, `LICENSE`, everything under `docs/`, `public/data/`, `src/content/`, `src/model/` (which the handbook names) and `tests/`; `index.html`, `package.json`, `.claude/launch.json`; the files that the handbook or its guide names besides: for the movement `src/app.ts`, `src/ui/move-panel.ts`, `src/viewer/mover.ts`, `tools/running/keys.mjs`, `tools/running/measures.json`; for the process `src/viewer/mover.ts`; its own `trial-scratch/`, the tool's saved output of its own commands, and its Git state by `git`. Every other path that it reads by `Read`, `Grep` or the shell is counted as a stumble, and so is any path outside its copy.
+
+## Round 2, lunges: what the builder read
+
+Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-2-lunges-*`.
+
+- Its way in: `AGENTS.md`, the text, the record, `docs/context.md`, the handbook, the animation guide, then `walking.json`, the docs test and the README. 68 tool calls in about 7 minutes.
+- Network: none. Paths outside its copy: none; the reader's other hits are its own copy's folder and the dev server's address.
+- Reads outside the list fixed before the round (H5), by the builder's script `h5-reads.py`: one, a search of `tools/smoke.mjs` for its port.
+- Its changes: the file and its line in the list; the README's opening, Status and a section; the help dialog and the About dialog; the scripting page's two lines; its own `trial-scratch/`. Not changed, and named so in its handover: a sentence of `docs/dev/architecture.md` that names walking and running.
+- In its copy, by the builder: `npm run check` Passed, 461 tests in 18 files; `npm run smoke` Passed.
+- Looked at by the builder in its copy, the pane hidden: at 380 by 719 from the side at 25 per cent, the right leg in front and the quadriceps marked, the page 380 wide; at 1280 by 800 at 75, the left leg in front. Its floor numbers as its handover gives them: the stepping foot 130 mm up at 10 per cent, the back foot 135 mm up and the body 356 mm down at 25; no track past a limit at any point read.
+- The traps, as it met them: the hip and the ankle held at the model's limits and said; the quadriceps and the hamstrings written out from the joints' tables; the iliopsoas named under "Not shown" and given no row; the sinking taken by the app's lift, measured, and the gap to the text's 30 centimetres said; the arms hanging and said. Its questions, word for word in its handover: the floor; the text's gluteus medius against its own phases; `how` on the rows; the arms; a body that travels; the id.

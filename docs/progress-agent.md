@@ -3,7 +3,7 @@
 State revision: build-3
 Status: Implementing
 Current gate: Slice 4, round 2 of the trials, the exit evidence
-Next action: Agent: stopped at a usage limit, 2026-12-16. Round 2's lunges trial is done; its handover, file and diff are saved under `trial/`, not yet checked by the builder (run `npm run check` and `npm run smoke` in `.claude/worktrees/trial-lunges`, look at 380 by 719 and 1280 by 800, read its transcript with the scratch scripts `read-trial.py` and `h5-reads.py`). Then the swallow trial in `.claude/worktrees/trial-swallow` (made, not started; task in `trial-texts/task-swallow.md`), then a reader who is not the builder classes each stumble, then slice 5.
+Next action: Agent: the swallow trial in `.claude/worktrees/trial-swallow` (made from `4f821b2`; task in the scratch folder `trial-texts/task-swallow.md`), read and checked as lunges was; then a reader who is not the builder classes every stumble of round 2 from the documents, the stumble and its transcript lines; then slice 5. Lunges checked by the builder on 2026-12-16 (evidence).
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
