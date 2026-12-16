@@ -314,3 +314,15 @@ What each agent may change, fixed before it starts (H5): its content file; the l
 What each may read, fixed before it starts (H5): `AGENTS.md`, the README, `DATA-LICENSE.md`, `LICENSE`, everything under `docs/`, `public/data/`, `src/content/`, `src/model/` and `tests/`; `index.html`, `package.json`, `.claude/launch.json` and `vite.config.ts`; `src/viewer/mover.ts`, which the handbook names; for the movement also `src/app.ts`, `src/ui/move-panel.ts`, `tools/running/keys.mjs` and `tools/running/measures.json`, which its guide names; for the process also `src/app.ts`, which its guide names; its own `trial-scratch/`, the tool's saved output of its own commands, and its Git state by `git`. Every other path that it reads by `Read`, `Grep` or the shell is counted as a stumble, and so is any path outside its copy.
 
 How it is judged, as round 2 was: for each agent, its checks Passed when the builder runs them in its copy; its changed files within the list; its reads within the list; its handover holding the handbook's 7 items; and no stumble that two readers who are not the builder, with a third where they differ, class as "the documents were false or silent". If it fails so, the builder stops and hands over with the numbers; no fourth round without the owner's word.
+
+## Round 3, walking backwards: what the builder read
+
+Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-3-backwards-*`.
+
+- 72 tool calls in about 7 minutes. It loaded the tool's own skill for the browser pane.
+- Network: none; the only address in its calls is its dev server's. Paths outside its copy: none.
+- Reads outside the list fixed before the round (H5), by the builder's script for round 3's list: none, of 33 paths named in its reads.
+- Its changes: the file and its line in the list; the README's opening, Status and a section; the help dialog and a sentence of the About dialog; the scripting page's two lines; its own `trial-scratch/`. All within the list. It made no commit, as the task forbade a branch, and said so.
+- In its copy, by the builder: `npm run check` Passed, 461 tests in 18 files; `npm run smoke` Passed.
+- Looked at by the builder in its copy, the pane shown: at 380 by 719 from the side at 40 per cent, the right quadriceps and the erector spinae marked, the page 380 wide; at 1280 by 800 from the front at 10. From `state().stride` at eight places: the rows at work as its handover gives them, nothing beyond a limit, and the floor as it reports it: the right foot 43 mm up at 40 per cent and on the floor at 90, where the text has it standing at 40 and swinging at 90.
+- Its questions, word for word in its handover: the floor; the calf muscles at the end of the stance; the tibialis anterior in the swing; a made-up text in the app; the order of the buttons.
