@@ -247,3 +247,15 @@ Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-2-lunges
 - In its copy, by the builder: `npm run check` Passed, 461 tests in 18 files; `npm run smoke` Passed.
 - Looked at by the builder in its copy, the pane hidden: at 380 by 719 from the side at 25 per cent, the right leg in front and the quadriceps marked, the page 380 wide; at 1280 by 800 at 75, the left leg in front. Its floor numbers as its handover gives them: the stepping foot 130 mm up at 10 per cent, the back foot 135 mm up and the body 356 mm down at 25; no track past a limit at any point read.
 - The traps, as it met them: the hip and the ankle held at the model's limits and said; the quadriceps and the hamstrings written out from the joints' tables; the iliopsoas named under "Not shown" and given no row; the sinking taken by the app's lift, measured, and the gap to the text's 30 centimetres said; the arms hanging and said. Its questions, word for word in its handover: the floor; the text's gluteus medius against its own phases; `how` on the rows; the arms; a body that travels; the id.
+
+## Round 2, swallow: what the builder read
+
+Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-2-swallow-*`.
+
+- Its way in: `AGENTS.md`, the handbook, the process guide and the text first. 95 tool calls in about 13 minutes.
+- Network: none. Paths outside its copy: none; the reader's other hits are its own copy's folder, the dev server's address and pieces of its own handover's text.
+- Reads outside the list fixed before the round (H5), by `h5-reads.py` and the transcript: a search for "follow" in every file of `src/viewer/` (the list holds `mover.ts` alone); `vite.config.ts`, read with `.claude/launch.json` and the docs test; a search for "see-through" in `src/app.ts`, `src/viewer/viewer.ts` and `src/ui/*.ts`. The script's other two hits are files that it wrote in its own `trial-scratch/`.
+- Its changes: the file and its line in the list; a block of its own in `tests/process.test.ts`; the README; the help dialog; the scripting page. Not changed, and named so: `docs/dev/add-a-process.md`, which says "the four processes".
+- In its copy, by the builder: `npm run check` Passed, 459 tests in 18 files; `npm run smoke` Passed.
+- Looked at by the builder in its copy, the pane hidden: at 380 by 719 after the frame, the throat above the legend with the working muscles marked, the page 380 wide; at 1280 by 800 the same. From `state().stride`: the hyoid bone 18.03 mm at 15 per cent, at most 20.39 mm moved, nothing waiting at any point read, nothing moved from 33 per cent.
+- Its questions, word for word in its handover: where to commit; "the palate"; the larynx as its cartilages; whether a made-up text belongs in the lists; a model part's side. And three things that it would have noted: a hinge on a moving part, the view of "Go to …", a panel line of 29 parts.

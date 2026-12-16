@@ -3,7 +3,7 @@
 State revision: build-3
 Status: Implementing
 Current gate: Slice 4, round 2 of the trials, the exit evidence
-Next action: Agent: the swallow trial in `.claude/worktrees/trial-swallow` (made from `4f821b2`; task in the scratch folder `trial-texts/task-swallow.md`), read and checked as lunges was; then a reader who is not the builder classes every stumble of round 2 from the documents, the stumble and its transcript lines; then slice 5. Lunges checked by the builder on 2026-12-16 (evidence).
+Next action: Agent: both trials of round 2 done and checked by the builder (evidence). Next, a reader who is not the builder classes every stumble of round 2 from the documents, the stumble and its transcript lines (renderings and handovers in the builder's scratch folder); then slice 5, or a stop with the numbers if a stumble is classed "the documents were false or silent".
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
