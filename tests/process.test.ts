@@ -218,6 +218,12 @@ describe('the rules of a process file', () => {
     expect(faint('Everything that takes no part is drawn fainter, as a test.', 'builder: made up for the tests')).toEqual([]);
     expect(faint('Fainter.', 'builder: made up for the tests').join('\n')).toMatch(/"faint" says why/);
     expect(faint('Everything that takes no part is drawn fainter, as a test.', 'nobody: nowhere').length).toBeGreaterThan(0);
+    // Further lines for "How it is drawn": each with its words and its origin. And "about" in two sentences at most.
+    const drawing = (says: string, source: string) => faults(changed((p) => void (p.drawing = [{ says, source }])));
+    expect(drawing('Only the muscles of the arms and the legs are marked, as a test.', 'builder: made up for the tests')).toEqual([]);
+    expect(drawing('Too short.', 'builder: made up for the tests').join('\n')).toMatch(/a line under "drawing" is too short/);
+    expect(drawing('Only the muscles of the arms and the legs are marked, as a test.', 'nobody: nowhere').length).toBeGreaterThan(0);
+    expect(faults(changed((p) => void (p.about = 'One sentence that says what is played and from what text. A second one. A third is one too many.'))).join('\n')).toMatch(/"about" has more than two sentences/);
   });
 
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {
@@ -547,8 +553,9 @@ describe('after a meal', () => {
       const middle = [(part.min[0]! + part.max[0]!) / 2, (part.min[1]! + part.max[1]!) / 2];
       expect(middle[1]! < 0.83 || Math.abs(middle[0]!) > 0.17, name).toBe(true);
     }
-    for (const trunk of ['diaphragm', 'left rectus abdominis muscle', 'left pectoralis major', 'right gluteus maximus']) {
-      if (inModel.has(trunk)) expect(muscles).not.toContain(trunk);
+    for (const trunk of ['diaphragm', 'left rectus abdominis muscle', 'sternocostal part of left pectoralis major', 'right gluteus maximus', 'left latissimus dorsi muscle']) {
+      expect(inModel.has(trunk), trunk).toBe(true);
+      expect(muscles).not.toContain(trunk);
     }
     expect(meal.drawing!.some((line) => /arms and the legs only/.test(line.says) && line.source.startsWith('builder: '))).toBe(true);
     const brain = meal.takesPart.find((entry) => entry.name === 'The brain')!.parts;

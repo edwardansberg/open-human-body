@@ -216,13 +216,17 @@ export class MovePanel {
   private legendKey = 'not drawn yet';
   /** The folded sections of a process that have been opened: the process's id and the section's title. */
   private readonly unfolded = new Set<string>();
+  /** A process's rows, drawn anew when a row begins or ends, and its folds, built once for the process: a fold that is clicked or holds the focus is not replaced while the round plays. */
+  private roundRows: HTMLElement | null = null;
+  private roundFolds: HTMLElement | null = null;
+  private roundFoldsFor = '';
 
   /**
    * The legend in the view: the marks of a moved joint, or, while a process is chosen, only the marks that its file
    * uses. A process has no helpers, no ligaments and nothing that gives way.
    */
-  private renderLegend(process: { word: string; marks: ('works' | 'differs')[]; colours: { name: string; colour: string }[] } | null): void {
-    const key = process ? `${process.word}|${process.marks.join(',')}|${process.colours.map((c) => `${c.name}=${c.colour}`).join(',')}` : '';
+  private renderLegend(process: { word: string; marks: ('works' | 'differs')[]; colours: { name: string; colour: string }[]; moves: boolean } | null): void {
+    const key = process ? `${process.word}|${process.marks.join(',')}|${process.colours.map((c) => `${c.name}=${c.colour}`).join(',')}|${process.moves}` : '';
     if (key === this.legendKey) return;
     this.legendKey = key;
     const entries: [Mark, string, string][] = process
@@ -255,7 +259,15 @@ export class MovePanel {
           ),
         ),
       ),
-      h('small', {}, process ? 'Which part works when: from a text. How the parts move is a drawing, not a simulation.' : 'Roles: from a textbook. The bending is a drawing, not a simulation.'),
+      h(
+        'small',
+        {},
+        !process
+          ? 'Roles: from a textbook. The bending is a drawing, not a simulation.'
+          : process.moves
+            ? 'Which part works when: from a text. How the parts move is a drawing, not a simulation.'
+            : 'Which part works, and in which order: from a text. Nothing moves; where a row begins and ends is said with its source.',
+      ),
     );
   }
 
@@ -288,7 +300,7 @@ export class MovePanel {
         this.slidersKey = '';
       }
     }
-    this.renderLegend(view.stride?.body ? { word: view.stride.word, marks: view.stride.marks, colours: view.stride.colours } : null);
+    this.renderLegend(view.stride?.body ? { word: view.stride.word, marks: view.stride.marks, colours: view.stride.colours, moves: view.stride.moves } : null);
     this.renderStride(view);
     // While a predefined movement is chosen its stride sets the joints: their chooser and sliders give way to it.
     const chosen = view.stride !== null;
@@ -499,7 +511,13 @@ export class MovePanel {
       return details;
     };
     const [term, ...plain] = body.phase.split(': ');
-    this.activeBox.replaceChildren(
+    if (this.roundFoldsFor !== stride.id || !this.roundRows?.isConnected || !this.roundFolds?.isConnected) {
+      this.roundRows = h('div', { class: 'move-round' });
+      this.roundFolds = h('div', { class: 'move-round' }, ...this.roundFoldsOf(stride, fold, cite, sentence, select));
+      this.roundFoldsFor = stride.id;
+      this.activeBox.replaceChildren(this.roundRows, this.roundFolds);
+    }
+    this.roundRows.replaceChildren(
       h('p', { class: 'move-note' }, stride.about),
       h('h3', {}, term ?? ''),
       h('p', { class: 'move-term' }, plain.join(': ')),
@@ -526,6 +544,18 @@ export class MovePanel {
               ),
             ),
           ),
+    );
+  }
+
+  /** The folded sections of a process's panel: the parts that take part, how it is drawn, what is not shown, the sources. They are the same at every place of the round. */
+  private roundFoldsOf(
+    stride: StrideView,
+    fold: (title: string, ...content: (Node | string)[]) => HTMLElement,
+    cite: (source: string) => string,
+    sentence: (text: string) => string,
+    select: (parts: number[]) => () => void,
+  ): HTMLElement[] {
+    return [
       fold(
         'Takes part',
         h(
@@ -552,13 +582,17 @@ export class MovePanel {
         h(
         'p',
         { class: 'move-note' },
-        `Which part works when, and the numbers at the moments of the ${stride.word} that the file names: from the sources below, each by the place that it names there. The curve between those moments, the way the parts are moved to follow it, and everything marked "set by the builder" are this app's. ${
+        `${
+          stride.moves
+            ? `Which part works when, and the numbers at the moments of the ${stride.word} that the file names: from the sources below, each by the place that it names there. The curve between those moments, the way the parts are moved to follow it, and everything marked "set by the builder" are this app's.`
+            : `Which part works, in which order, and the numbers in the rows' words: from the sources below, each by the place that it names there. Where a row begins and ends in the ${stride.word}, and everything marked "set by the builder", are this app's.`
+        } ${
           stride.life === null ? `One ${stride.word} takes ${stride.seconds} seconds at the speed of life.` : `One ${stride.word} is played in ${stride.seconds} seconds. In life: ${stride.life}`
         } ${stride.moves ? 'The movement is a drawing, not a simulation.' : 'Nothing moves: the parts are marked in their turn.'}`,
         ),
         ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
       ),
-    );
+    ];
   }
 
   /** One joint at a time: the chooser lists them all, the sliders are those of the chosen one. */

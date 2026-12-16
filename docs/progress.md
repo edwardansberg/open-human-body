@@ -1,63 +1,74 @@
-# Briefing: the heart's beat is ready for your look
+# Briefing: the heart's repair and "After a meal" are ready for your one look
 
-Date: 2026-12-16. Status: Implementing; slice 4 of the goal "the body's processes" is handed over for the owner session's look.
+Date: 2026-12-16. Status: Implementing; slices 4b and 5 of the goal "the body's processes" are handed over together for the owner session's look.
 
-The heart's beat plays in the app from one file, with both ways to show the walls. Your four repairs to quiet breathing are done and the guide has its first version for a process. One thing I could not measure: the played clock, because the pane drew its pictures unevenly while I worked.
+The heart's beat is now readable: the blood blue and red inside see-through walls, the surroundings fainter, the muscles' layer left off, the panel folded. Metabolism plays as "After a meal", from one file written from Gray and one open review of 2021. The beat's clock, which I could not measure last time, is measured: 0.799 seconds a beat against 0.8.
 
 ## How to look
 
-Start the app from the branch `dev/feat-processes` and put one of these after the address. In the Move panel the line "Processes" now holds "The heart's beat"; "Go to the heart" frames it.
+Start the app from the branch `dev/feat-processes` and put one of these after the address.
 
-- The first way, the walls marked while they work. The atria at work: `#layers=skeleton,muscles,organs&move=rest&stride=heartbeat:6`. The ventricles at work: the same with `heartbeat:30`. The ventricles emptiest: `heartbeat:50`.
-- The second way, the walls see-through through the whole beat: the same three with `heartbeat-plain` in place of `heartbeat`. It is opened by link only and is not on the panel's list.
+- The heart, the ventricles emptiest: `#layers=skeleton,organs&move=rest&stride=heartbeat:50`, then "Go to the heart". The atria at work: `heartbeat:6`. At rest and full: `heartbeat:0`.
+- After a meal, the meal's way: `#layers=skeleton,organs&move=rest&stride=after-a-meal:18`, then "Go to the belly's organs". The fed state: `after-a-meal:40`. The fasting state: `after-a-meal:80`.
+- Quiet breathing with the new mark on the intercostal row: `#layers=skeleton,muscles,organs&move=rest&stride=breathing:20`.
 
-## What is drawn
+The pictures I took are in the evidence: the heart before and after at 0 and 50 per cent, one far view, and "After a meal" at 18, 40 and 80 per cent.
 
-A beat of 0.8 seconds: the atria contract for the first tenth of a second, the ventricles for the next three, then the whole heart rests (Gray). The blood of each chamber is a part of the model, drawn solid; it grows smaller and larger again, and the walls, the valves' leaflets and the papillary muscles follow it. The left ventricle gives up 64 per cent of its blood and the right 58 (one open paper); the atria 59 and 56 per cent in all, of which 35 and 36 before they contract (a second open paper). The aorta, the pulmonary artery and the six veins follow the wall at their roots, so that no gap opens.
+## The heart's repair
 
-For this the form has a third kind of change: a part shrinks toward its own middle by a share of its volume.
+- The walls are see-through and unmarked through the whole beat. The marked way is out of the app.
+- Blue is the blood from the body, red the blood from the lungs. The legend names the two, and "How it is drawn" says that the blue is a convention and that in life this blood is dark red.
+- The heart's beat no longer switches the muscles' layer on. From your link with skeleton and organs alone, the layers afterwards are skeleton, vessels and organs. The papillary muscles needed nothing: the model holds them with the organs.
+- What takes no part is drawn fainter than see-through: one value, 0.04 against 0.1, by my eye, the same at every distance. In the far view the skeleton is still seen; the picture is in the evidence.
+- The panel of a process is folded: "Takes part", "How it is drawn", "Not shown" and "Sources" stand closed until opened and stay as the learner left them. Walking's and running's panels are untouched.
+- The intercostal row carries "1918 and today differ". The gap at the great vessels stays under "Not shown".
 
-## The two ways to show the walls
+Measured again after the repair, every number of the beat is what it was in the build you accepted: the order, the left ventricle's 0.36, the nesting, the roots. No part changes its look within the beat, which is the plan's mark that failed on the marked way.
 
-- Marked: you see at once which wall works, but the wall is then solid in the mark's colour and hides the blood inside it just while that blood is pressed out. The emptying is seen only as the whole heart growing smaller.
-- Not marked: the blood is seen shrinking inside the see-through walls through the whole beat; which wall works is said only in the panel's list and in the line under the slider.
+## "After a meal"
 
-Recommended: the second way, since the process is about the blood being pressed out. A third way is possible and not built: the working wall tinted in the mark's colour and still see-through. That needs a new way to draw a mark.
+A round of three parts, played in 24 seconds; life's time, about twelve hours, is said in words, and the first speed is called "As played".
+
+- The meal's way: the stomach, the duodenum with the bile's and the pancreas's ducts, the jejunum and the ileum, the portal vein to the liver (Gray).
+- The fed state, the first hours: the pancreas gives out insulin, the liver stores about half of the meal's glucose as glycogen, the skeletal muscles take glucose up (the review of 2021).
+- The fasting state, 6 to 12 hours after the meal: the liver gives out about 80 per cent of the glucose that enters the blood and the kidneys about 20; the muscles burn fatty acids.
+- The brain is marked through the whole round.
+
+Nothing moves: the organs are marked in their turn, and the panel says so. Body fat is in words only, in two rows without a part, and "Not shown" says first that the model has no body fat as a part. The skeletal muscles are marked on arms and legs only, 180 parts, with the reason under "How it is drawn".
+
+The order of the organs was listed from the two texts, with each place, before a row was written; a test holds the file to that list.
+
+My own choices, each marked as mine in the panel: the 24 seconds; where the three parts begin and end; how long the stomach, the intestine and the portal vein are marked, since no text read gives the meal's stay; which parts of the model stand for the liver, the bile's way, the brain and the muscles.
 
 ## What the measures say
 
-- Passed: the atria's walls are at work only from 0 to 12.5 per cent, the ventricles' wall only from 12.5 to 50, never both, at all 200 places.
-- Passed: the left ventricle's blood at its smallest has 0.36 of its largest volume, as the file gives it.
-- Passed: no point of either ventricle's blood stands beyond the wall; the atria's stand no farther beyond than at rest (14.3 and 16.4 mm against 14.3 and 16.5).
-- Passed: the 32 parts the text names take part and no other moves; the controls by real clicks at 380 by 719; nothing is left behind after "Leave" and the view never moves by itself; a pose takes 3 thousandths of a second.
-- The look of a part, as the plan words it: Failed for the first way on the three walls, which change between see-through and the mark's colour; Passed for the second way. This is the choice you kept open.
-- Walking and running show what they showed before at all 200 places; the one difference is the line "Processes".
-- The project's check passed with 409 tests, and the smoke check passed, on the tree that is handed over.
+- Passed, the heart: the controls by real clicks; the look of every part at all 200 places; nothing left behind after "Leave" but the vessels' layer that the process switched on; the view never moves by itself; the clock.
+- Passed, "After a meal", at 380 by 719 and at 1280 by 800: at all 200 places the rows at work and the mark of every part are the file's; no part switches between solid and see-through; the controls by real clicks; a round played in 23.996 seconds against 24; the speeds read "As played", "Half speed", "A quarter"; after "Leave" only the two layers that the process switched on stay on.
+- Walking and running show what they showed before at all 200 places; the one difference is the line "Processes", which now names three.
+- The project's check passed with 417 tests, and the smoke check passed, on the tree that is handed over. The host's check that failed on macOS for the last push had found no runner and ran no test; run once more on your word, it passed.
 
 ## What the two readers found
 
-Sixteen findings; I checked each one myself and repaired all. The ones that matter for your look: three sentences on the living heart, that it shortens from base to tip, twists and thickens, were written from memory with no text in the notes, and are out; the wall between the two ventricles is drawn 2 to 8 mm thicker as they empty, because each side follows its own ventricle, and the panel now says so; when an atrium is largest stood under the wrong paper's name; the line under the slider now gives Gray's whole sentence on the rest. Two shrinkings of one part are now refused by a rule. The repairs changed words, one rule and tests, and no number that moves a part.
+Eighteen findings; I checked each one myself, each was true, and all are repaired. The ones that matter for your look:
 
-## Your four repairs to quiet breathing
+- Four sentences of "After a meal" were mine and not in the notes, against your word not to write from memory: a "basal rate" of insulin, muscle giving up protein in a long fast, the heart and the skin among the tissues that take glucose, and who was studied. They are out or replaced by what the notes hold.
+- A blood space in blue or red stayed solid under "See through" and lost its colour under the pointer. Both repaired and tried in the page.
+- The folds were built anew three times in a beat, so a click could miss while the heart played. They are now built once; I opened one by a click during play.
+- After a link to a process without bones and muscles, "Leave" and then "Walking" played on an empty view. Walking now switches its two layers on.
+- The legend said of "After a meal" that which part works when is from a text. It now says that the order is from the texts and where a row begins and ends is with its source.
 
-The liver's number is said; a row's note has three sentences at most, by a rule; the legend in a process shows only the marks that the process uses. The fourth: with the layer of vessels on, at the end of breathing in the heart lies 12.5 mm lower and the vessels stand still, so their roots come away from it by up to 12 mm. Breathing does not switch the vessels on. This is now said under "Not shown" with its number.
+The repairs changed words, one rule, the panel and the model's materials; no row's stretch and no number. Both rounds and walking and running were measured again afterwards, with the same results.
 
 ## For your decision
 
-These are separate decisions.
-
-1. Which way to show the walls stays: marked, not marked, or the third way built first.
-2. The gap at the great vessels in quiet breathing: said under "Not shown", as now, or the roots follow, which switches the layer of vessels on in a process you accepted.
-3. The panel for one beat holds about 11,600 characters, the one for a breath 9,500. Recommended: "Takes part", "How it is drawn", "Not shown" and the sources stand folded until a learner opens them. I have not built this.
-4. The row of the intercostal muscles has the same kind of difference as the belly's row: Gray has them probably not move the ribs, the text of today has the outer ones raise them. It carries no mark "1918 and today differ", because you named the belly's row alone.
-5. My own choices in the heart's file, each marked as mine: the model's chambers are taken as fullest; each blood space shrinks toward its own middle, the same in every direction, and no text read gives how the living wall moves; the vessels stand still 30 mm from the wall; "the veins" of Gray's passage are counted as the two venae cavae and the four pulmonary veins.
+One point. On the meal's way the ducts of the liver and the pancreas are marked from 6 per cent, with the duodenum, while the two glands themselves are marked only from 24 and 27 per cent, where the review says what they do with the meal's glucose. A reader found that misleading. The other way: mark the liver and the pancreas with the duodenum's row too, since they make the bile and the juice; then the liver is marked from 6 per cent to the round's end, and its coming to work in the fed state is no longer seen. Recommended: as built, with the note that the row now carries.
 
 ## Not verified
 
-The played clock of the beat and the pictures drawn a second: while I worked the pane drew about two pictures a second in bursts, walking too, so every clock ran slow by the same share. The beat's time comes from the file by the code that gave quiet breathing 4.2692 seconds against 4.27. Pictures at 1280 by 800 beyond one, and real clicks there. The host's check on macOS did not run for the last two pushes: the host found no runner and cancelled it; Ubuntu and Windows passed.
+The round of the heart was measured at 380 by 719 only; at 1280 by 800 I read the link, the layers, the legend and the folds. Pictures drawn a second were not measured. Your own look in the page is still to come.
 
 ## Your next step
 
-Look at the heart's beat in both ways at 380 by 719 and at 1280 by 800, and give your word on the five points. Then I go on to metabolism, beginning with its sources. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md).
+Look at the heart's beat and at "After a meal" in the page, at 380 by 719 and at 1280 by 800, and give your word on both and on the one point above. Then I go on to the deep breath, slice 6. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md).
 
-Source: [the work record](progress-agent.md), build-10.
+Source: [the work record](progress-agent.md), build-13.

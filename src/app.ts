@@ -336,6 +336,7 @@ export class App {
    */
   async setMoveMode(on: boolean, layers = true): Promise<void> {
     this.moveOn = on;
+    this.moveLayersOwed = on && !layers;
     if (!on) {
       this.restJoints();
       this.moveStatus = 'off';
@@ -385,6 +386,8 @@ export class App {
   }
   private readonly fittedMovements = new Map<string, JointMovements>();
   private moverLoading: Promise<Mover> | null = null;
+  /** The Move mode was switched on by a process, without the bones and the muscles: the next movement switches them on. */
+  private moveLayersOwed = false;
 
   /** How far a pair of a joint goes as the joint stands: the turn of the knee goes only as far as the knee is bent. */
   private reach(jointId: string, pair: MovementPair): { forth: number; back: number } {
@@ -780,7 +783,12 @@ export class App {
     const process = animation ? undefined : PROCESSES.find((p) => p.id === id);
     if (!animation && !process) throw new Error(`There is no movement "${id}". Known: ${[...ANIMATIONS, ...PROCESSES].map((a) => a.id).join(', ')}.`);
     // A process switches on the layers of its own file, and not the bones and muscles that a moved joint needs.
+    // A movement chosen after it switches those two on, once, as the Move mode's own switch would have.
     if (!this.moveOn || !this.mover) await this.setMoveMode(true, !process);
+    else if (animation && this.moveLayersOwed) {
+      this.moveLayersOwed = false;
+      for (const layer of ['skeleton', 'muscles']) if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
+    }
     const mover = this.mover;
     if (!mover) throw new Error(`The joints could not be loaded. ${this.moveError}`);
     this.restJoints();

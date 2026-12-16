@@ -459,3 +459,154 @@ At `58e72e3`: `npm run check` Passed, 17 test files, 408 tests; `npm run smoke` 
 
 The host's checks of the pull request, read on 2026-12-15 for `3770fe1`: Ubuntu and Windows Passed; the macOS job was cancelled by the host, which found no runner for it ("The job was not acquired by Runner of type hosted even after multiple attempts"), so that result is Skipped, and the run as a whole shows as failed. The same happened for `2470382`.
 
+## Slice 4b: the heart made readable, on the owner session's word of 2026-12-16
+
+The owner session accepted the heart's build at `6e429ad` and asked for one repair slice before metabolism; its words are in the [approval](approval.md). Built at `26f13cd`, measured at `2f9af3d` on 2026-12-16 and again after the review's repairs, which are under slice 5.
+
+### What was built
+
+- The walls stay see-through and unmarked through the whole beat; that way is the file `heartbeat`, and the marked way is out of the app, with the form's second list of looks.
+- The blood in two colours, a new field `colours` of the form: blue for the blood from the body (the right atrium's and the right ventricle's spaces, the two venae cavae, the pulmonary trunk), red for the blood from the lungs (the left atrium's and the left ventricle's spaces, the four pulmonary veins, the ascending aorta). The legend names the two; "How it is drawn" says that the blue is a convention of drawing and that in life this blood is dark red. Which blood is in which part is Gray's, pp. 497 and 502; that it is drawn blue is this app's.
+- The muscles' layer is not switched on by the heart's beat, and no process switches on a layer that its file does not name. The papillary muscles needed nothing: the model holds them in the organs' layer.
+- What takes no part is drawn fainter than see-through, a new field `faint`: an opacity of 0.04 against the 0.1 of see-through, set by the builder's eye. 0.025 was tried first; 0.04 is the value at which the builder still sees the skeleton with the whole body in view.
+- The panel of a process is folded: "Takes part", "How it is drawn", "Not shown" and "Sources" stand closed until opened, and what was opened stays open while the round plays. The rows of the part of the round that plays stay open. Walking's and running's panels are as they were.
+- The row of the intercostal muscles carries the mark "1918 and today differ", with the text of today from StatPearls in this app's words.
+- The gap at the great vessels stays under "Not shown".
+
+### The pictures
+
+All at 380 by 719, the canvas 760 by 506, from the link `#layers=skeleton,organs&move=rest&stride=heartbeat:<place>` and then "Go to the heart".
+
+- Before, at `6e429ad`: [at 0 per cent](pictures/heart-before-0.png), [at 50 per cent](pictures/heart-before-50.png).
+- After: [at 0 per cent](pictures/heart-after-0.png), [at 50 per cent](pictures/heart-after-50.png). With the muscles' layer switched on by hand: [at 50 per cent](pictures/heart-after-50-with-muscles.png).
+- The far view, the whole body in view, at 50 per cent: [the picture](pictures/heart-after-50-far.png). The skeleton is still seen. The value is one, 0.04, at every distance, and it holds for a process whose file has `faint`: the heart's beat and "After a meal". Quiet breathing has none and is drawn as before.
+
+### Measured in the page
+
+Instrument: `trial/heart-measures.js`, taught the two new kinds of look. First run: at 380 by 719, begun from `#layers=skeleton,organs` with nothing chosen; 200 places, the nesting by rays at 25 of them; the pane was hidden, so the clock was not read then. Its numbers:
+
+- P6, the order: Passed. The atria's walls and the ventricles' wall are at work only inside the file's stretches, at 0 wrong places of 200, and never both.
+- P6, the size: the left ventricle's blood space at its smallest has 0.36 of its largest, at 50 per cent, against the file's 0.36; the right ventricle 0.42, the left atrium 0.41, the right atrium 0.44. As at `6e429ad`.
+- P6, the nesting: no point of the two ventricles' blood beyond the walls; the left atrium 14.28 mm, which is the model at rest; the right atrium 16.39 mm against 16.53 at rest. The vessels' roots stay within 3.7 mm of the walls; the atria's walls within 1.81 and 4.88 mm of the ventricles' wall. As at `6e429ad`.
+- P3: Passed. No part changes its kind within the round; no part that takes part solid is drawn see-through; no other part is drawn solid. Faint 1,881 parts and 37 hidden ones; see-through 11, which are the three walls and the eight great vessels in their colour; solid in their own colour 17; solid in a colour of the process 4, the four blood spaces; not loaded 1,072.
+- P11: a pose in 3.3 ms in the middle, 6.7 at the 95th of 100, 7.9 at most; made ready in 84 ms. At `6e429ad`: 3, 6.6, 9 and 61.
+- P10: Passed. After "Leave" the view is the same as before the choice and as after it; no touched part lies away from rest (0 mm, 32 parts); the state differs in the layers, where the vessels' layer that the process switched on stays on, and in what follows from that, the count of shown parts; the 1,007 parts whose look differs are that layer's. This run began outside the Move mode, so the state also shows the Move mode on afterwards, as after walking.
+- The layers after the choice from skeleton and organs alone: skeleton, vessels, organs. The muscles' layer stays off.
+
+Second run, after the review's repairs, pane shown, begun from `#layers=skeleton,organs&move=rest`, where the Move mode's own switch had the muscles on before the choice; its record is `trial/heart-round-4b.json`, which replaced the first run's. The order, the four shares, the nesting, the roots and the junction are the same to the last digit. P3 Passed: faint 2,374 and 231 hidden, see-through 11, solid 17 and 4, not loaded 385. A pose in 3 ms in the middle, 4.5 at the 95th, 7.6 at most; made ready in 65 ms. P10 Passed: after "Leave" the vessels' layer alone stays on, no part away from rest, the view the same.
+
+By real clicks at 380 by 719, pane shown, on 2026-12-16:
+
+- P1: Passed. "Play" set `playing` and the place moved on; "Pause" cleared it and the place stood for 1.2 seconds (84.15 and 84.15); the slider put to 37.5 gave 37.5, in the ventricles' contraction, with the wall of the ventricles and the papillary muscles at work; the speeds gave 1, 0.5 and 0.25; the link with `stride=heartbeat:0`, reloaded in an earlier run at this size, gave that process at 0.
+- The played clock, which was Pending since slice 4: 10.03 beats in 8.014 seconds, 0.799 seconds a beat against the file's 0.8. Passed.
+- The legend: "Blood from the body", "Blood from the lungs". The four folds closed at the start; in an earlier run a click opened "Not shown" and it stayed open when the rows were drawn anew.
+- "Leave" by click: no process chosen, the view as before.
+- Quiet breathing, chosen by click: the legend shows "1918 and today differ"; the state names the intercostal muscles under it.
+- No sideways overflow at either size.
+
+At 1280 by 800, pane shown: the link `#layers=skeleton,organs&move=rest&stride=heartbeat:50`, reloaded, gave the heart at 50 with the layers skeleton, vessels and organs, the legend of the two bloods and the four folds closed. The round's measures were not repeated at this size: they do not depend on it.
+
+### The host's check that failed on macOS
+
+For `3c3bc9e`, run 49661786388, read by `gh` on 2026-12-16: Ubuntu and Windows Passed. The macOS job was cancelled by the host after 15 minutes; the log's words: "The job was not acquired by Runner of type hosted even after multiple attempts", with the notice "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times." No test ran and none failed. On the owner session's word the job was run once more: Passed, in 82 seconds (08:11:42 to 08:13:04 UTC on 2026-12-16).
+
+### What entered the repository in slice 4b from a text or a data set
+
+- Gray 1918. Conditions: public domain. Entered: which blood each side of the heart and each great vessel carries, pp. 497 and 502, in this app's words; no sentence of his.
+- StatPearls, "Anatomy, Thorax, Muscles". Conditions: Attribution-NonCommercial-NoDerivatives 4.0; a text to compare with, never the source of a row; only facts cited. Entered: one fact in this app's words, as the text of today in the intercostal row. The row's own source is Gray, p. 407. Kept.
+- No file was downloaded. OpenStax was not read. Nothing of the table of 2001 is in a file of the app.
+
+## Slice 5: metabolism, "After a meal"
+
+Built and measured at `2f9af3d` on 2026-12-16, on the plan and on the owner session's words of 2026-12-16.
+
+### The texts, read before a row was written
+
+Read by the builder in the pane on 2026-12-16 and saved in the [notes](sources.md) at `22ee789`, before the file existed: Gray 1918 in the Internet Archive's text, pp. 497 to 498, 1100, 1188, 1198 to 1199, 1202 and 1204; and Dimitriadis and others, a review of 2021 in Nutrients under the Creative Commons Attribution 4.0 licence, read through Europe PMC, its sections 1, 3 and 4. The search found both within the slice, so "A meal's way" alone was not needed. OpenStax was not read.
+
+The order in which the organs come to work was listed there from the two texts, in eleven lines with each line's place, before the rows were written (criterion P7). Two things in those notes were corrected before the file was written and are said in the notes: a sentence that Gray wrote before insulin was found, which no text read says; and two shares, 26 and 23 per cent, which the review's sentence does not tie to the whole meal, so the file gives neither.
+
+### What was built
+
+- The file `src/content/processes/after-a-meal.json`: a round of three parts. The meal's way: the stomach, the duodenum with the bile's and the pancreas's ducts, the jejunum and the ileum, the portal vein. The fed state: the pancreas, the liver and the skeletal muscles take up and store. The fasting state, 6 to 12 hours after the meal: the pancreas, the liver, the kidneys and the skeletal muscles give back. The brain is marked through the whole round. Nothing moves: the organs are marked in their turn, and the panel says so.
+- Body fat is in words only: two rows without a part, one in the fed state and one in the fast, and the first line under "Not shown" says that the model has no body fat as a part. The greater omentum is not used.
+- The skeletal muscles are marked on the arms and the legs only, 180 parts chosen by a rule from the model's list; the reason stands under "How it is drawn", as the builder's choice agreed by the owner session.
+- The form has one new field, `drawing`: lines for "How it is drawn" that belong to no change. The guide names it.
+- The round is played in 24 seconds and its first speed is called "As played"; life's time, about twelve hours, is said in words.
+
+### The builder's own choices in the file, each marked so in the panel
+
+- The round's 24 seconds, and where its three parts begin and end: at 24 and at 60 per cent.
+- Where the rows of the meal's way begin and end: the stomach 0 to 44, the duodenum 6 to 48, the jejunum and the ileum 10 to 52, the portal vein 14 to 56. No text read says how long the meal stays in the stomach or in the intestine.
+- Inside the fed state: the pancreas from 24, the liver, the muscles and the fat from 27. The order is the text's; the places are the builder's.
+- Which parts stand for an organ: the liver's nine parts; for the bile's way the gallbladder, the cystic duct, the common hepatic duct and the two hepatic ducts, since the model has no common bile duct; of the brain 86 of the model's 95 parts, without the spaces and what lines them; the muscles' rule.
+- The fainter look, as for the heart.
+
+### The criteria
+
+Instrument: `trial/meal-measures.js`; the records are `trial/meal-round-380.json` and `trial/meal-round-1280.json`. Pane shown, begun from `#layers=skeleton,organs&move=rest`.
+
+- P1, by real clicks at 380 by 719: Passed. "Play" set `playing` and the place moved from 6.77 to 31.89 in 6.03 seconds, 23.996 seconds a round against the file's 24; "Pause" cleared it and the place stood (76.81 and 76.81 over 1.2 seconds); the slider put to 72.5 gave 72.5, in the fasting state, with its six rows; the speeds gave 0.5, 0.25 and 1; the link with `stride=after-a-meal:40`, reloaded, gave that process at 40; "Leave" gave no process and the same view.
+- P2: Passed. A test holds that every part of the rows is in the model and under "Takes part", and that "Takes part" names no part that no row marks; in the page the panel's list has the file's 293 parts.
+- P3, at both sizes: Passed. At all 200 places the rows at work, the part of the round and the mark of every part are the file's: 0 wrong rows, 0 wrong parts of the round, 0 wrong marks. No part switches between solid and see-through; no part that takes part is see-through; no other part is solid; every part that takes part is marked somewhere in the round. 207 parts solid or marked in turn, 86 marked throughout (the brain), 2,490 faint and 233 hidden.
+- P7: Passed. The order was saved before the rows; the test "has the organs come to work in the order of the notes' list" holds the file's twelve marking rows to the eleven lines, the second line being two rows; every part is found; the page's speeds read "As played", "Half speed", "A quarter".
+- P8: Passed by the file's rules and tests. Counted: 14 rows, 4 from Gray and 10 from Dimitriadis, none the builder's; 9 entries of "Takes part", 4 and 5; the three parts of the round, 2 placed by the builder and 1 from Dimitriadis; the round's time the builder's; 2 lines of drawing and the faint look the builder's; of 7 lines under "Not shown", 3 from Dimitriadis, 1 from Gray and 3 the builder's.
+- P10, at both sizes: Passed. After "Leave" the view is the same as before the choice and as after it; nothing was moved; the state differs in the layers, where the nervous and the vessels' layer that the process switched on stay on, and in the count of shown parts that follows; no part that was shown before is drawn otherwise.
+- P11: a pose takes 0.4 ms at most; nothing is made ready.
+- P9, the released movements, recorded again at 380 by 719 with the pane shown and compared with `trial/released-before.json`: the same at all 200 places of walking and of running, in the state, in how every part is drawn, in where every point lies, in the panel's words, the speeds and the state after "Leave". Two differences, both the planned line "Processes", which now names three. A stride of walking took 1.1008 seconds against 1.0998 before, of running 0.7003 against 0.7014.
+- No sideways overflow at either size. The fold "How it is drawn", opened by a click, stayed open when the place changed.
+
+The pictures, at 380 by 719, after "Go to the belly's organs": [the meal's way, at 18 per cent](pictures/meal-18-the-way.png), [the fed state, at 40](pictures/meal-40-fed.png), [the fasting state, at 80](pictures/meal-80-fasting.png).
+
+One thing seen while measuring, which is no fault of this slice: when a process switches on a layer that is not yet there, the state runs ahead of the drawing until the layer has arrived, and the body is then posed anew. The instrument's first run read too early and counted marks as wrong; it now waits for the layers.
+
+### What entered the repository in slice 5 from a text or a data set
+
+- Gray 1918. Conditions: public domain. Entered: what the stomach, the small intestine, the bile, the pancreas's juice and the portal vein do, and that the liver stores glycogen and gives it out as sugar, in this app's words, with his pages; four words of his quoted in one note, "concerned with sugar metabolism".
+- Dimitriadis and others 2021. Conditions: Creative Commons Attribution 4.0; the authors, the title, the journal, the year, the identifier and the licence are named in the file, which the panel shows under "Sources". Entered: facts and numbers in this app's words, each with its section: the times after a meal, the liver's half of the meal's glucose with its span, the 80 per cent of liver, muscle and brain together, the brain's 45 to 60 per cent, the liver's 80 and the kidneys' 20 per cent in the fast, what muscle and fat do in both states. No sentence, no figure and no table of it. Kept.
+- No file was downloaded. OpenStax was not read. Nothing of the table of 2001 is in a file of the app.
+
+### The review, by two readers, and what the builder did with it
+
+Two readers on the changes from `6e429ad` to `2f9af3d`, one on the code, one on the content against the saved notes; neither opened the app or a web page. Eighteen findings. The builder checked each against the notes or the code, found each one true, and repaired all. No row's stretch and no number of the file was changed.
+
+The content, twelve:
+
+1. The fasting pancreas "keeps insulin at its basal rate": not in the notes, written from memory. Now the notes' sentence: there is less insulin to glucagon, which starts the breaking down of the liver's glycogen.
+2. "Not shown", a longer fast: that muscle gives up protein was not in the notes. Now what the notes hold: the liver's glycogen almost used up within about 24 hours, and ketone bodies for the brain.
+3. "Not shown", the other tissues: the heart and the skin were not in the notes. Now the notes' list: the red blood cells, the organs of the belly, and the kidneys' own taking up.
+4. "Not shown", how long each stretch lasts: "healthy adults after a glucose drink" was not in the notes, and the sections named were wrong for two rows. Out; the line now points to each row's own source.
+5. The legend and the paragraph under "Sources" said of every process that which part works when is from a text, and spoke of curves and moved parts. A process that moves nothing now has its own words: which part works and in which order is from the texts, where a row begins and ends is this app's.
+6. The 80 per cent of liver, muscle and brain stood under section 4.3; it is from 4.2, and the review says "account for" it. Corrected.
+7. The three hepatic ducts stood under Gray's pages as if he named them there. The entry's source now says that they stand for the bile's way by this app's choice.
+8. From 6 per cent the ducts of the liver and the pancreas are marked while the two glands are not, and the liver is unmarked until 27 per cent although it still gives out glucose at the meal's beginning. Not changed in the drawing; said in the duodenum's note as this app's choice, and put to the owner session.
+9. "How it is drawn" had the muscles "already store" where their own row has them burn first. Reworded.
+10. Language: the muscles' three substances go "back to the liver", not "to the blood, from which"; glycogen and insulin are now said by what the notes hold of them; "lacteal vessels" is out. What glucagon does is not in the notes and is not said.
+11. The guide said that a link's process switches on its own layers "and no other", which a link without layers does not keep; and "Both" for three fields. Corrected.
+12. "About" had three sentences against the form's two. Now two, and a rule holds every file to it.
+
+The code, six:
+
+1. A blood space in a colour of the process stayed solid under "See through" and under its layer's slider. It now follows both as the part's own colour does. Tried in the page: 0.1 with "See through" on, 1 with it off, 0.3 with the organs' slider at 30 per cent.
+2. After a process opened by a link without bones and muscles, "Leave" and then "Walking" played on an empty view. A movement chosen after such a process now switches the two layers on, once. Tried by clicks from `#layers=organs,vessels&move=rest&stride=heartbeat:50`: after "Leave" the layers are vessels and organs, after "Walking" skeleton and muscles are on as well.
+3. The folds were built anew whenever a row began or ended, three times in a beat, so a click could miss and the keyboard's focus was lost. They are now built once for a process. Tried: "Takes part" opened by a click while the beat played; after 15 redraws of the rows it was the same element and open.
+4. A part in a colour of the process lost that colour under the pointer. It keeps it now, as a marked part keeps its mark. Tried through the model: the blood space and the vena cava keep their colour, a valve still lights up.
+5. The legend's last line, as the fifth of the content.
+6. A test's check on the trunk's muscles was skipped for a name that the model does not have. It now names five parts of the model and requires each to exist.
+
+Measured again after the repairs: the heart's round as above; "After a meal" at both sizes, the same numbers as before; walking and running against their record, the same but the planned line, a stride of walking 1.0997 seconds against 1.0998 and of running 0.7000 against 0.7014. The numbers under "The criteria" are the same in both runs; the pictures are from before the repairs, which changed no drawing in them.
+
+### Checks
+
+On the tree that is handed over, but for the lines of the documents that report it: `npm run check` Passed, 17 test files, 417 tests; `npm run smoke` Passed. The build warns that the script is larger than the 900 kB that the project set as its mark at the start (1,048 kB); it is a warning and fails nothing, the meal's file adds about 36 kB to it, and when the mark was first passed was not looked up.
+
+The page's console showed no error after the last measures.
+
+### Not verified
+
+- The heart's round was measured at 380 by 719 only; at 1280 by 800 the link, the layers, the legend and the folds were read, and "After a meal" was measured whole.
+- Pictures drawn a second were not measured for either process.
+- The second and the fourth repair of the code were tried through the app's own calls and by clicks, not by a pointer resting on the heart; no test of the model's materials was added.
+- What a learner makes of the unexplained names lactate, alanine, glutamine and ketone bodies.
+- The owner session's own look in the page.
+

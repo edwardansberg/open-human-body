@@ -88,6 +88,7 @@ export function processFaults(process: Process, parts: readonly { name: string; 
   if (!/^[a-z]+(-[a-z]+)*$/.test(process.id)) fault(`the id "${process.id}" is not small letters, with hyphens between words`);
   if (process.name.length <= 3) fault('the name is too short');
   if (process.about.length <= 40) fault('"about" says what is played and from what, in more than 40 letters');
+  else if (sentencesOf(process.about) > 2) fault('"about" has more than two sentences');
 
   // The sources, and how a number or a row names one of them.
   const known = new Set(['builder']);

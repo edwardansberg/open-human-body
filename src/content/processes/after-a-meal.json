@@ -1,7 +1,7 @@
 {
   "id": "after-a-meal",
   "name": "After a meal",
-  "about": "What the body's organs do with a meal, from the stomach to the end of the fast that follows: the meal passes, the body stores, the body gives back. Nothing moves here: the organs are marked in their turn. The order is from Gray and from a review of 2021.",
+  "about": "What the body's organs do with a meal, from the stomach to the end of the fast that follows: the meal passes, the body stores, the body gives back. Nothing moves here: the organs are marked in their turn, in the order that Gray and a review of 2021 give.",
   "sources": {
     "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray",
     "dimitriadis": "Dimitriadis, Maratou, Kountouri, Board and Lambadiari, Regulation of Postabsorptive and Postprandial Glucose Metabolism by Insulin-Dependent and Insulin-Independent Mechanisms: An Integrative Approach, Nutrients 13(1):159, 2021, doi 10.3390/nu13010159, Creative Commons Attribution 4.0 licence; a review, read through Europe PMC on 2026-12-16"
@@ -54,7 +54,7 @@
         "right hepatic duct",
         "pancreatic duct"
       ],
-      "source": "gray: pp. 1100, 1188 and 1198 to 1199, the duodenum; the bile ducts, the cystic duct and the gall-bladder; the pancreatic duct, which opens into the duodenum with the bile duct"
+      "source": "gray: pp. 1100, 1188 and 1198 to 1199, the duodenum; the gall-bladder with the cystic duct; the common bile duct, which opens into the duodenum by one opening with the pancreatic duct. The model has no common bile duct: that the hepatic ducts stand for the bile's way is this app's choice"
     },
     {
       "name": "The jejunum and the ileum",
@@ -418,7 +418,7 @@
         }
       ],
       "does": "is the first part of the small intestine: the bile, which comes from the liver straight or by way of the gall-bladder, and the pancreas's juice are poured into it by one opening and aid in digestion",
-      "note": "The model has no common bile duct: the ducts above it are marked.",
+      "note": "The model has no common bile duct: the ducts above it are marked. The liver and the pancreas, which make the bile and the juice, are marked only later, where the texts say what they do with the meal's glucose: that is this app's choice.",
       "source": "gray: pp. 1188 and 1198 to 1199, the bile and the common opening of the two ducts; p. 1199, the pancreatic juice"
     },
     {
@@ -437,7 +437,7 @@
           "to": 52
         }
       ],
-      "does": "are, with the duodenum, the small intestine, in which digestion is completed and its products are absorbed into the blood and the lacteal vessels",
+      "does": "are, with the duodenum, the small intestine, in which digestion is completed and its products are absorbed",
       "source": "gray: p. 1100, The Digestive Apparatus; Dimitriadis, section 4.6.1, has the carbohydrates absorbed in the first part of the small intestine"
     },
     {
@@ -465,8 +465,8 @@
           "to": 60
         }
       ],
-      "does": "gives out insulin and, within 30 minutes of the meal's beginning, stops giving out glucagon",
-      "note": "Gray, in 1918, has an inner secretion of the pancreas \"concerned with sugar metabolism\" and names no hormone.",
+      "does": "gives out insulin from one kind of its cells and, within 30 minutes of the meal's beginning, stops giving out glucagon from another",
+      "note": "The early rise of insulin stops the liver's giving out of glucose and the breaking down of fat, and starts the muscles' taking up of glucose. Gray, in 1918, has an inner secretion of the pancreas \"concerned with sugar metabolism\" and names no hormone.",
       "source": "dimitriadis: sections 4.3 and 4.7 and figure 4"
     },
     {
@@ -488,7 +488,7 @@
           "to": 60
         }
       ],
-      "does": "stops giving out glucose within 30 to 60 minutes and stores on average half of the meal's glucose as glycogen",
+      "does": "stops giving out glucose within 30 to 60 minutes and stores on average half of the meal's glucose as glycogen, the form in which its cells keep carbohydrates",
       "source": "dimitriadis: section 4.2, on average 50 per cent, 40 to 70 between the studies; Gray, pp. 498 and 1188, has the carbohydrates stored in the liver's cells as glycogen"
     },
     {
@@ -682,8 +682,8 @@
         }
       ],
       "does": "take up glucose from 15 to 30 minutes after the meal's beginning, most at 60 to 90 minutes; they burn it first and lay down glycogen later",
-      "note": "Liver, muscle and brain together take about 80 per cent of the meal's glucose.",
-      "source": "dimitriadis: section 4.3; in one study of the calf's muscle glycogen was laid down from 90 minutes on"
+      "note": "Liver, muscle and brain together account for about 80 per cent of the meal's load of glucose.",
+      "source": "dimitriadis: section 4.3; in one study of the calf's muscle glycogen was laid down from 90 minutes on and not significantly before 3 hours. The note's 80 per cent: section 4.2"
     },
     {
       "name": "The body's fat, after the meal",
@@ -810,8 +810,8 @@
           "to": 100
         }
       ],
-      "does": "keeps insulin at its basal rate: the ratio of insulin to glucagon falls",
-      "source": "dimitriadis: section 3, The Postabsorptive (Fasting) State"
+      "does": "gives out insulin and glucagon in another proportion: there is now less insulin to glucagon, which starts the breaking down of the liver's glycogen",
+      "source": "dimitriadis: section 3, the ratio of insulin to glucagon falls; that both come from the pancreas: section 4.7 and figure 4"
     },
     {
       "name": "The liver, in the fasting state",
@@ -1041,7 +1041,7 @@
           "to": 100
         }
       ],
-      "does": "take their fuel from fatty acids and give lactate, alanine and glutamine to the blood, from which the liver makes glucose",
+      "does": "take their fuel from fatty acids and give three substances, lactate, alanine and glutamine, back to the liver, which makes glucose from them",
       "source": "dimitriadis: section 3, The Postabsorptive (Fasting) State"
     },
     {
@@ -1067,7 +1067,7 @@
       "source": "builder: the text names skeletal muscle as one tissue; which of the model's muscles stand for it is this app's choice, agreed by the owner"
     },
     {
-      "says": "A row may reach beyond its part of the round: the stomach and the intestine are still marked while the liver and the muscles already store. Where each of these rows begins and ends is this app's choice.",
+      "says": "A row may reach beyond its part of the round: the stomach and the intestine are still marked while the liver already stores and the muscles already take glucose up. Where each of these rows begins and ends is this app's choice.",
       "source": "builder: no text read gives how long the meal stays in the stomach or the intestine; the times in the rows' words are the text's"
     }
   ],
@@ -1116,11 +1116,11 @@
       "source": "gray: p. 1100, The Digestive Apparatus"
     },
     {
-      "says": "How long each stretch lasts. No text read says how long the meal stays in the stomach or in the small intestine, so those stretches are this app's; the times in the rows are from studies of healthy adults after a glucose drink or a mixed meal.",
-      "source": "builder: from what the texts give; the studies are named in Dimitriadis, sections 4.1 to 4.3"
+      "says": "How long each stretch lasts. No text read says how long the meal stays in the stomach or in the small intestine, so where those rows begin and end is this app's choice. The times in the rows' words are the review's, each under its row's own source.",
+      "source": "builder: from what the texts give and what they do not give"
     },
     {
-      "says": "Nothing flows: the glucose, the insulin and the glucagon in the blood are not drawn, nor the lacteal vessels, nor the way of the fats and the proteins.",
+      "says": "Nothing flows: the glucose, the insulin and the glucagon in the blood are not drawn, nor the way of the fats and the proteins.",
       "source": "builder: from what this drawing leaves out"
     },
     {
@@ -1128,12 +1128,12 @@
       "source": "builder: from what the model holds"
     },
     {
-      "says": "The other tissues that take glucose: the red blood cells, the heart, the skin, and the muscles of the trunk.",
-      "source": "dimitriadis: sections 3 and 4.2, the red blood cells and the other tissues"
+      "says": "The other tissues that take glucose up in the fasting state: the red blood cells and the organs of the belly, and the kidneys, which take some up as well as giving it out. The muscles of the trunk are skeletal muscle too and are left unmarked by this app's choice.",
+      "source": "dimitriadis: section 3, what each tissue takes up in the fasting state; that the trunk's muscles are unmarked is this app's choice"
     },
     {
-      "says": "A longer fast. If the fast goes on, the making of new glucose becomes the only way to keep the blood's glucose up, and muscle gives up protein for it.",
-      "source": "dimitriadis: section 3, prolonged fasting"
+      "says": "A longer fast than the round's twelve hours. Within about 24 hours the fasting liver has almost used up its glycogen, and when glucose is short for long the brain can also use ketone bodies.",
+      "source": "dimitriadis: section 3, the fasting state"
     }
   ]
 }

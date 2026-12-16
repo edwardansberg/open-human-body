@@ -157,7 +157,7 @@ While a part that holds or leads a change is not loaded yet, the change waits an
 
 ### `colours`, `faint` and `drawing`
 
-Both may be left out.
+All three may be left out.
 
 `colours` gives parts a colour of the process's own for as long as it is chosen: a name for the legend, `blue` or `red`, the parts, a line for the panel under "How it is drawn", and its source. Each part stands under `takesPart` and has one colour only; a part that is drawn see-through stays see-through, in the colour. If the colour is a convention of drawing and not what the part looks like, the line says so: the heart's beat draws the blood that comes from the body blue and says that in life it is dark red.
 
@@ -167,7 +167,7 @@ Both may be left out.
 
 ### `layers`, `frame`, `notShown`
 
-`layers` are switched on when the process is chosen, if they are off; every part that the file names lies in one of them. A process opened by a link switches on these layers and no other: the bones and the muscles come on only with the Move mode's own switch. `frame` is what the button "Go to …" shows: a name, and the parts whose box is framed. The view moves on that click alone. `notShown` says, in words for the user, what the process needs and the drawing leaves out. Write it last and write it honestly: what stands still that moves in life, what the model does not have, which number is one group's or one side's.
+`layers` are switched on when the process is chosen, if they are off; every part that the file names lies in one of them. A process opened by a link switches on these layers beside the ones that the link names, and does not switch on the bones and the muscles as the Move mode's own switch does. A movement chosen afterwards switches those two on for itself. `frame` is what the button "Go to …" shows: a name, and the parts whose box is framed. The view moves on that click alone. `notShown` says, in words for the user, what the process needs and the drawing leaves out. Write it last and write it honestly: what stands still that moves in life, what the model does not have, which number is one group's or one side's.
 
 ## What a file cannot say
 

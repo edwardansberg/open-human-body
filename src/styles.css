@@ -740,6 +740,11 @@ body.working * {
 }
 
 /* A process's long sections: folded until opened. The heading is the handle. */
+/* A process's rows and its folds stand in two boxes that take no room of their own. */
+.move-round {
+  display: contents;
+}
+
 .move-fold {
   margin: 0;
 }

@@ -1,10 +1,19 @@
 {
+ "startedFrom": {
+  "hash": "#layers=skeleton,muscles,organs&view=-0.0005,0.9123,2.7141,-0.0005,0.86,0.101&move=rest",
+  "layers": [
+   "skeleton",
+   "muscles",
+   "organs"
+  ]
+ },
  "result": {
   "id": "heartbeat",
   "places": 200,
   "heavyPlaces": 25,
   "layers": [
    "skeleton",
+   "muscles",
    "vessels",
    "organs"
   ],
@@ -135,20 +144,20 @@
    "solidDrawnSeeThrough": [],
    "othersDrawnSolid": 0,
    "kinds": {
-    "faint": 1881,
-    "faint hidden": 37,
-    "not loaded": 1072,
+    "faint": 2374,
+    "faint hidden": 231,
+    "not loaded": 385,
     "dim": 11,
     "base": 17,
     "solid": 4
    }
   },
   "poseMs": {
-   "middle": 3.3,
-   "p95": 6.7,
-   "most": 7.9
+   "middle": 3,
+   "p95": 4.5,
+   "most": 7.6
   },
-  "preparedMs": 84,
+  "preparedMs": 65,
   "moved": {
    "cavity of left atrium": 7.14,
    "cavity of right atrium": 6.78,
@@ -195,121 +204,14 @@
   "stateDiffers": [
    {
     "path": "state.layers",
-    "before": [
-     {
-      "id": "skeleton",
-      "status": "ready",
-      "visible": true,
-      "opacity": 1,
-      "progress": 1,
-      "error": null
-     },
-     {
-      "id": "muscles",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     },
-     {
-      "id": "nervous",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     },
-     {
-      "id": "vessels",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     },
-     {
-      "id": "organs",
-      "status": "ready",
-      "visible": true,
-      "opacity": 1,
-      "progress": 1,
-      "error": null
-     },
-     {
-      "id": "skin",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     }
-    ],
-    "after": [
-     {
-      "id": "skeleton",
-      "status": "ready",
-      "visible": true,
-      "opacity": 1,
-      "progress": 1,
-      "error": null
-     },
-     {
-      "id": "muscles",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     },
-     {
-      "id": "nervous",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     },
-     {
-      "id": "vessels",
-      "status": "ready",
-      "visible": true,
-      "opacity": 1,
-      "progress": 1,
-      "error": null
-     },
-     {
-      "id": "organs",
-      "status": "ready",
-      "visible": true,
-      "opacity": 1,
-      "progress": 1,
-      "error": null
-     },
-     {
-      "id": "skin",
-      "status": "idle",
-      "visible": false,
-      "opacity": 1,
-      "progress": 0,
-      "error": null
-     }
+    "switchedOn": [
+     "vessels"
     ]
    },
    {
     "path": "state.visibleMeshes",
-    "before": 906,
-    "after": 1913
-   },
-   {
-    "path": "state.move.on",
-    "before": false,
-    "after": true
-   },
-   {
-    "path": "state.move.status",
-    "before": "off",
-    "after": "ready"
+    "before": 1399,
+    "after": 2406
    }
   ],
   "viewSame": true,
@@ -318,6 +220,7 @@
  },
  "layersSwitchedOn": [
   "skeleton",
+  "muscles",
   "vessels",
   "organs"
  ]

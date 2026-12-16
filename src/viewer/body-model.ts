@@ -489,9 +489,11 @@ export class BodyModel {
   }
 
   private applyMaterials(): void {
-    for (const { layer, base, hovered } of this.materials.values()) {
+    for (const [group, { layer, base, hovered }] of this.materials) {
       const opacity = this.ghost ? GHOST_OPACITY : this.layerState(layer).opacity;
-      for (const material of [base, hovered]) {
+      // A solid colour of a process is see-through with its layer and with the "See through" button, as the part's own colour is.
+      const coloured = (Object.keys(PROCESS_COLOURS) as ProcessColourName[]).flatMap((name) => this.colourMaterials.get(`${group}:${name}:solid`) ?? []);
+      for (const material of [base, hovered, ...coloured]) {
         const transparent = opacity < 1;
         if (material.transparent !== transparent) material.needsUpdate = true;
         material.transparent = transparent;
@@ -502,17 +504,19 @@ export class BodyModel {
     this.applyPartMaterials();
   }
 
-  /** The material of a process's own colour: solid, or see-through as the dimmed parts are. Made once for each. */
-  private colourMaterial(name: ProcessColourName, solid: boolean): THREE.MeshStandardMaterial {
-    const key = `${name}:${solid ? 'solid' : 'dim'}`;
+  /**
+   * The material of a process's own colour for the parts of one group: solid, or see-through as the dimmed parts are.
+   * Made once for each. The solid one is as see-through as the group's own colour is at that moment (applyMaterials).
+   */
+  private colourMaterial(group: string, name: ProcessColourName, solid: boolean): THREE.MeshStandardMaterial {
+    const key = `${group}:${name}:${solid ? 'solid' : 'dim'}`;
     let material = this.colourMaterials.get(key);
     if (!material) {
       material = new THREE.MeshStandardMaterial({ name: `colour:${solid ? 'solid' : 'dim'}:${name}`, color: new THREE.Color(PROCESS_COLOURS[name]), roughness: 0.62, metalness: 0, side: THREE.DoubleSide });
-      if (!solid) {
-        material.transparent = true;
-        material.opacity = DIM_OPACITY;
-        material.depthWrite = false;
-      }
+      const like = solid ? this.materials.get(group)!.base : null;
+      material.transparent = like ? like.transparent : true;
+      material.opacity = like ? like.opacity : DIM_OPACITY;
+      material.depthWrite = like ? like.depthWrite : false;
       this.colourMaterials.set(key, material);
     }
     return material;
@@ -528,7 +532,7 @@ export class BodyModel {
       const colour = this.look?.colours.get(i);
       const unmarked = this.solid
         ? colour
-          ? this.colourMaterial(colour, this.solid.has(i))
+          ? this.colourMaterial(this.catalog.parts[i]!.group, colour, this.solid.has(i))
           : this.solid.has(i)
             ? set.base
             : this.look?.faint && !this.look.seeThrough.has(i)
@@ -537,7 +541,8 @@ export class BodyModel {
         : this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group)
           ? set.dim
           : set.base;
-      mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered ? set.hovered : unmarked;
+      // A mark and a colour of the process are kept under the pointer: the legend names them.
+      mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered && !(this.solid && colour) ? set.hovered : unmarked;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;
     }
