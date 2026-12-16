@@ -1,0 +1,120 @@
+{
+ "note": "The organs under the dome and the heart at the deepest place of the deep breath, as the file has it and in two ways that are not built; in the page's memory",
+ "revision": "77ae86f74999",
+ "size": [
+  1280,
+  800
+ ],
+ "at rest": {
+  "sheetInOrgans": "7 of 3392",
+  "sheetInPericardium": "88 of 3392"
+ },
+ "as the file has it: each organ follows the sheet, point by point": {
+  "sheetInOrgans": "36 of 3392",
+  "sheetInPericardium": "85 of 3392",
+  "organs": {
+   "liver": {
+    "mostUpMm": 30,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0.517,
+    "volumeAgainstRest": 0.904
+   },
+   "stomach": {
+    "mostUpMm": 29.84,
+    "mostDownMm": 29.67,
+    "shareOfPointsThatRise": 0.471,
+    "volumeAgainstRest": 0.979
+   },
+   "spleen": {
+    "mostUpMm": 20.58,
+    "mostDownMm": 8.29,
+    "shareOfPointsThatRise": 0.774,
+    "volumeAgainstRest": 1.068
+   },
+   "wall of the ventricles": {
+    "mostUpMm": 11.4,
+    "mostDownMm": 29.96,
+    "shareOfPointsThatRise": 0.052,
+    "volumeAgainstRest": 1.085
+   },
+   "pericardium": {
+    "mostUpMm": 16.63,
+    "mostDownMm": 29.94,
+    "shareOfPointsThatRise": 0.056,
+    "volumeAgainstRest": 1.046
+   }
+  }
+ },
+ "not built: the liver, the stomach and the spleen go down as stiff pieces by 30 millimetres": {
+  "sheetInOrgans": "91 of 3392",
+  "sheetInPericardium": "85 of 3392",
+  "organs": {
+   "liver": {
+    "mostUpMm": 0,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0,
+    "volumeAgainstRest": 1
+   },
+   "stomach": {
+    "mostUpMm": 0,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0,
+    "volumeAgainstRest": 1
+   },
+   "spleen": {
+    "mostUpMm": 0,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0,
+    "volumeAgainstRest": 1
+   },
+   "wall of the ventricles": {
+    "mostUpMm": 11.4,
+    "mostDownMm": 29.96,
+    "shareOfPointsThatRise": 0.052,
+    "volumeAgainstRest": 1.085
+   },
+   "pericardium": {
+    "mostUpMm": 16.63,
+    "mostDownMm": 29.94,
+    "shareOfPointsThatRise": 0.056,
+    "volumeAgainstRest": 1.046
+   }
+  }
+ },
+ "not built: the heart and its pericardium follow the sheet as one stiff piece": {
+  "sheetInOrgans": "36 of 3392",
+  "sheetInPericardium": "151 of 3392",
+  "organs": {
+   "liver": {
+    "mostUpMm": 30,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0.517,
+    "volumeAgainstRest": 0.904
+   },
+   "stomach": {
+    "mostUpMm": 29.84,
+    "mostDownMm": 29.67,
+    "shareOfPointsThatRise": 0.471,
+    "volumeAgainstRest": 0.979
+   },
+   "spleen": {
+    "mostUpMm": 20.58,
+    "mostDownMm": 8.29,
+    "shareOfPointsThatRise": 0.774,
+    "volumeAgainstRest": 1.068
+   },
+   "wall of the ventricles": {
+    "mostUpMm": 0,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0,
+    "volumeAgainstRest": 1
+   },
+   "pericardium": {
+    "mostUpMm": 0,
+    "mostDownMm": 30,
+    "shareOfPointsThatRise": 0,
+    "volumeAgainstRest": 1
+   }
+  }
+ }
+}

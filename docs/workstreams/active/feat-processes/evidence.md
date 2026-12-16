@@ -746,3 +746,169 @@ With it, the owner's question to me: should the quiet breath's ribs rise by a sh
 - A deep breath's time: no text read gives one.
 - The pose time in the hidden pane, which P11 names; the numbers above are with the pane shown.
 - Whether option A's picture of the chest satisfies a learner without the muscles: the owner's look.
+
+## Slice 6, the deep breath built as way A; the stomach's mark; on the owner session's word of 2026-12-16
+
+Date: 2026-12-16. The owner session's word, received at `f60550f`, stands word for word at the end of the [approval](approval.md). Model `77ae86f74999`. Records: [deep-measures-380.json](trial/deep-measures-380.json), [deep-measures-1280.json](trial/deep-measures-1280.json), both taken again after the review's repairs, [deep-bands.json](trial/deep-bands.json), [deep-organs.json](trial/deep-organs.json); instruments: [deep-measures.js](trial/deep-measures.js), [deep-fit.js](trial/deep-fit.js). The preview's pane was shown in every run.
+
+### What was built
+
+- A new kind of change, `turn`: a part turns as one stiff piece about a line through its own hinge. The form in `src/content/processes.ts`, the rules in `src/model/process.ts`, the geometry in `src/model/changes.ts`. The hinge is the middle of the part's own points near what it is hinged at, taken where those points lie after the changes before; the file names the way of the line and the way in which the far end sets out, never a sense of turning, so that a left and a right part need no two entries. A turned part's light is turned with it.
+- The file `src/content/processes/deep-breath.json`, "A deep breath", second under "Processes". Its only source is Gray 1918. Drawn by Gray's numbers: the breastbone 30 mm up and 14 mm forward, the dome 30 mm down. Drawn by the builder's numbers, each marked so in the panel: the ribs' angles, the collarbones' two angles, the 8 seconds, the halves of the breath, the band of the sheet.
+- The rows: the diaphragm, marked while breathing in; seven rows in words for the muscles that Gray names, each with its page and a note that it is not marked. The list of what the passage names was saved in the [notes](sources.md) before the rows, and a test holds the rows to it (P2).
+- The stomach of "After a meal" bears no mark of its own and is so drawn as at work; its note says why.
+- The quiet breath's ribs stand still, as decided; its file is unchanged.
+
+### One departure from the owner's word, for the owner's look
+
+The word says: "The muscles' layer is left off, as the heart's beat does." The model keeps the diaphragm in the layer of the muscles, and a part that a file moves or marks must lie in a layer that the file switches on. So the file switches the muscles on and draws everything that takes no part faint, at 0.04 of full strength, as the heart's beat draws the ribs: the muscles are there as a haze, not as a layer left off. The panel says so under "How it is drawn". Pictures at 380 by 719: [at rest](pictures/deep-rest-380.png), [at the deepest](pictures/deep-deepest-380.png); at 1280 by 800: [at rest](pictures/deep-rest-1280.png), [at the deepest](pictures/deep-deepest-1280.png). The other way, not built: a way to show single parts of a layer without the layer, which is a change of the viewer.
+
+### The builder's numbers, and how each was set
+
+By [deep-fit.js](trial/deep-fit.js) in the page, with the app's own definition of the hinge:
+
+- Each of the ribs 1 to 7 turns by the angle that carries its front end nearest to where Gray puts the breastbone. Left and right agree within 0.12 degrees; the file has one angle for a pair: 26.4, 15.6, 12.8, 11, 10, 9.8 and 10.2 degrees. As drawn, the front ends miss the breastbone's way by 1.9, 1.5, 0.1 to 0.2, 0.4, 1.1 to 1.2, 1.6 to 2.2 and 4.2 to 4.3 mm.
+- Ribs 8 to 10 turn as the seventh, by 10.2 degrees; the eleventh by half of that, 5.1; the twelfth stands still. No text gives these: Gray says only that all ribs are raised but the last.
+- Each collarbone turns about its end at the shoulder blade by 13.4 degrees upward and 5.3 forward; its other end then misses the manubrium by 4.0 mm, 3.3 of them sideways. Gray has the sternocleidomastoids hold the collarbones; the drawing turns them so that they stay at the rising breastbone, and the panel says that this is the drawing's way.
+- The band of the sheet, 4 to 75 mm: below.
+- 8 seconds a breath, half of it breathing in: no text read gives either. The first speed therefore reads "As played".
+
+### The fifth mark of P5: a wider band, tried as the owner asked
+
+The band in which the sheet goes part of the way, with everything else as in the file, at ten places from rest to the deepest; points of the sheet inside the liver, the stomach or the spleen, of 3,392 tested, 7 at rest:
+
+- 4 to 40 mm, the quiet breath's band: 185. The dome 30 mm, the lungs' gain 1.036 litres.
+- 4 to 50: 155; 0.944 litres. 4 to 60: 110; 0.852. 4 to 70: 53; 0.766.
+- 4 to 75: 36; the dome 30 mm; 0.726 litres. This is the file's band.
+- 4 to 80: 13; the dome 29.73 mm; 0.689 litres. 4 to 96: 8; the dome 26.03 mm; 0.587 litres.
+- 10 to 75: 40. 20 to 75: 38.
+
+The mark does not hold at Gray's 30 mm with any band. The top of the dome lies 75.9 mm from the nearest part that holds the sheet, so a band wider than that takes from the dome's 30 mm. The file's 75 is the widest band in which the top still goes the whole way: set by that reason and not by the mark, which fails with it. As the owner said for this case: the mark stays Failed, with 36 of 3,392 against 7; "How it is drawn" says in plain words that near its edge the sheet is drawn through the surface of the liver, with the number; and the worst place is 27 of the 36 points, in the liver's segment viii at the right front, the others in its segments ii and v.
+
+The link to the worst place, at the deepest, for the owner's look (the builder's preview, or the site after a release): `#layers=skeleton,muscles,organs&view=-0.3,1.15,0.6,-0.0874,1.2389,0.1664&move=rest&stride=deep-breath:50`. The picture from there: [the right front of the chest at the deepest](pictures/deep-worst-place-1280.png).
+
+### What the organs under the dome do, found while measuring
+
+Record: [deep-organs.json](trial/deep-organs.json).
+
+The liver, the stomach and the spleen follow the sheet point by point, as in the quiet breath. In the deep breath the sheet's edge rises with the ribs while its dome goes down. So, at the deepest: of the liver's points 52 of 100 rise, by up to 30 mm, while its top goes down by 30, and its volume is 0.904 of rest; of the stomach's 47 of 100 rise, by up to 29.8 mm, volume 0.979; of the spleen's 77 of 100 rise, by up to 20.6 mm, volume 1.068. No text read says that any of them rises. The panel's lines for the three say what is drawn. One other way was tried in the page's memory and is not built: the three carried down as stiff pieces by the dome's 30 mm. It gives 91 of 3,392 points of the sheet inside them, worse than the 36.
+
+### Measured in the page, at every half per cent of the breath
+
+The same at 380 by 719 and at 1280 by 800, but for the times.
+
+- P1, the state against the file at 200 places: 0 wrong rows, 0 wrong parts of the breath, 0 wrong marks. The legend: one line, "Works in this part of the breath". The speeds: "As played", "Half speed", "A quarter". By real clicks at 380 by 719: the button "A deep breath" chooses it at 0 and leaves the view; "Play" plays, and the place moves on from 24.7 to 38.4 at 12.5 per cent a second, which is the file's 8 seconds a breath; "Pause" stops it and the place stands for a second; the slider set to 37 gives 37, breathing in, six rows at work, the diaphragm marked; the speeds give 0.5, 0.25 and 1; "Go to the chest" moves the view; the link `stride=deep-breath:37`, reloaded, gives the process at 37 with the file's three layers; "Leave" ends it. At 1280 by 800 by clicks: the choice, "Play" and "Pause". Passed.
+- P2: the test "a deep breath" holds the rows to the notes' list, 0 moved parts outside "Takes part". Passed.
+- P3: no part changes between solid and see-through; 55 parts solid at every place, the 54 bones, cartilages and lobes and the diaphragm; 36 see-through; every other part faint. Passed.
+- The file's numbers as drawn (P4's measure, on this file): the dome deepest at 50 per cent, 30.00 mm down; the manubrium 30.00 mm up and 14.00 forward. Three breaths by the page's clock: 8.0016 seconds a breath at 380 by 719, 7.9998 at 1280 by 800, against 8. Passed.
+- P5, first mark: the lobes hold 3.131 litres at rest and 3.857 at 50 per cent, a gain of 0.726; no step back. Passed.
+- P5, second mark: lobes' points inside bone or cartilage 0.0051 at rest and at most, against 0.02. Passed.
+- P5, third mark: a rib and its cartilage at most 0.09 mm farther apart than at rest; a cartilage and what it sits on 0.02; the diaphragm's rim 2.0 mm from the wall as at rest. Beside the plan's three: a rib and the spine 0.37 mm, a collarbone and the breastbone 0.3, a collarbone and its shoulder blade 0.01. Passed.
+- P5, fourth mark: the lobes' base within 5 mm of the diaphragm on 0.958 of its points at the least, against 0.95; the worst points 50 mm or more away, where the front wall rises and the dome sinks. Passed.
+- P5, fifth mark: 36 of 3,392 points of the sheet inside the liver at the deepest, against 7 at rest. Failed; said in the app, as above.
+- The stiff pieces: no rib, collarbone or piece of the breastbone changes a distance between its own points, to a hundredth of a millimetre.
+- P10: after "Leave" the state and the view are as before the choice, the 89 touched parts lie 0 mm from rest, no shown part is drawn otherwise. The view is the same after the choice and after three breaths of play. Passed.
+- P11: one pose takes 12.0 ms in the middle, 16.9 at the 95th of 100 and 18.3 at most at 380 by 719, and 12.1, 17.0 and 20.5 at 1280 by 800, in the runs after the review's repairs; the runs before them gave 21.3 and 20.3 at most. Preparing takes 0.6 seconds once. Under the 50 ms; the owner asked for the number: 21.3 ms is the most seen. Poses drawn a second while playing, read once each: 17.7 at 380 by 719, 28.7 at 1280 by 800.
+- The chooser at 380 by 719: the six names stand in three rows, none cut.
+
+### The meal after the stomach's change, and P9
+
+- "After a meal" at 200 places, at both sizes ([380](trial/meal-round-380.json), [1280](trial/meal-round-1280.json)): 0 wrong rows, parts of the round, marks, marks of a row and words. Marked at 18 per cent: 92 parts take up, 9 work; at 40: 281, 9 and 1 gives out; at 80: 180 work, 86 take up, 12 give out. Leave clean. Pictures at 380 by 719: [18 per cent](pictures/meal-18-the-way-stomach-works.png), [40 per cent](pictures/meal-40-fed-stomach-works.png).
+- P9: walking's and running's files are unchanged against the base of this workstream, against `13d81ad` and against the last release receipt. Recorded at 380 by 719 from the first record's own address after the deep breath was built, and once more after the review's repairs, and compared with `trial/released-before.json`: the same at all 200 places of both, in the state, in how every part is drawn, in where every point lies, in the panel's words, the speeds and the state after "Leave". Two differences, both the planned line "Processes", which now names four. A stride of walking 1.1003 seconds against 1.0998, of running 0.7003 against 0.7014, in the last run. The two links, reloaded from their records' own address: byte for byte as before. Passed, but for the planned line.
+
+### The heart in the deep breath, found by a reader
+
+The file said of the heart what the quiet breath's file says, that it goes down nearly as one piece. In the deep breath that is not so. Measured in the page at the deepest place: of the points of the ventricles' wall 6 of 100 rise, by up to 11.4 mm, while most go down by up to 30, and its own points come up to 35 mm nearer to or farther from each other; the pericardium's points go from 16.6 mm up to 29.9 down. The cause is the liver's: the heart follows the whole sheet, and the sheet's front edge rises with the breastbone. The file's line now says what is drawn. One other way was tried in the page's memory and is not built: the heart and its pericardium following as one stiff piece, which carries them down by 30 mm. Points of the sheet inside the pericardium, of 3,392: 88 at rest, 85 as the file has it, 151 as a stiff piece. The record of both ways not built is [deep-organs.json](trial/deep-organs.json), from `organs()` of the instrument.
+
+### The review by two readers, on 2026-12-16 at `0e6b63b`
+
+One reader had the code of the new change, one the file and the documents against the notes; neither wrote into the repository. 23 findings. Each was checked by the builder against the code, the files or the page, and each is true.
+
+The code, 8:
+
+- Wrong: a part that was turned and then shrunk was pulled aslant, and the rules let such a file through. No file of the app does this. Repaired by a rule: a turned part is not shrunk.
+- Wrong: the test of a hinge carried by a change before the turn could not fail, because its shift ran along the turn's own line. Repaired: the shift goes across the line. Checked by breaking the engine in that place: the test now fails.
+- Small: no test had more than one point in a hinge, and none a turned part that is also shaped. Two tests added; both fail when the engine is broken there.
+- Small: the sense of a turn was found by a trial turn and fell to one side where the far end cannot set out the way named. Repaired: the sense is reckoned outright, and a part whose far end lies on the line, or straight toward the way named, stands still and is named under `waiting`. The sense is judged on the part at rest; the guide says so. For the deep breath's ribs and collarbones the sense was never in doubt, the reader found, and the measures below are the same as before.
+- Small: the rule on a hinge's parts asked for an order that the engine does not use, since a hinge is found at rest. Repaired: a turn hinged at a part that any change moves is refused; a test's comment that named the wrong rule is corrected.
+- Small: a turned part with normals and no normals at rest gathered a further turn with every pose. The app never gives such a part. Repaired and tested.
+- Small: a part with no point within half a metre of its hinge's parts stood still unnamed. Now named under `waiting`.
+- Small, not repaired: a hinge is the plain middle of the mesh's points near the spine, so left and right of a pair differ a little, at the sixth ribs by 2.1 mm in height and 4.6 mm front to back, and the left collarbone hangs on three points that lie 2.8 mm from its shoulder blade, just inside the file's 3 mm. This is how the model's meshes are; the angles were fitted on these hinges, and a changed model needs a new fit in any case.
+
+The file and the documents, 15:
+
+- Wrong: the heart's line, above. Repaired, and the heart added to the instrument.
+- Wrong: the README said that the heart's valves do not move; their leaflets go with the blood, and what the file says is that they do not open or shut. Repaired.
+- Wrong: the guide's rule for the second mark had no word for the stomach, which stores the meal by Gray's word and is marked as at work on the owner's word. Repaired in the guide and in the meal's line under "How it is drawn".
+- Wrong: the guide named "a cartilage that is bent by its rib" as something a file cannot say; the deep breath says exactly that, by following. Repaired.
+- Wrong: the guide did not describe a row in words, which seven rows of the deep breath and two of the meal are, and its rule that every named part stands under "Takes part" had no word for the chest's muscles. Repaired.
+- Doubtful: "Gray's measures are taken between the deepest breath out and the deepest breath in" stood for all of them, and the notes hold it for the dome alone. Repaired by saying it of the dome and saying that the notes do not give it for the breastbone. Gray's page was not read again for this.
+- Small, repaired: that the whole breastbone goes by the manubrium's measure, and what the model has where Gray measures the widening, are the app's and now say so; the ribs' line now gives by how much the front ends miss, 0.1 to 4.3 mm; the reason why the muscles' layer is on now stands in the panel's own line and not only in its source; two notes called limb and neck muscles "muscles of the chest's wall"; the skin was said to be drawn faint, and it is drawn only where its layer is switched on; the shoulders stood under "Not shown" as if they moved in life, while Gray has them held fast; the liver's "nine tenths of its volume at rest" could be read as nine tenths standing still; the scalenes' row had the first rib raised "therefore" by them alone, where Gray's sentence follows the sternocleidomastoids too; the README said that a row says where 1918 and today differ, which for the heart the list "Not shown" does; the README and the scripting page said that everything else is see-through, where three of the four files draw it fainter; the debt item named a section of this evidence that was not yet written.
+
+What the readers checked themselves and found to hold: all 135 part names of the file are in the model; the file's angles come out of the fit again (26.385, 15.625, 12.805, 10.955, 10.04, 9.75 and 10.165 degrees before rounding); 36 of 3,392, all in the liver; the shares of the liver, the stomach and the spleen; turned ribs and collarbones stay stiff to 0.0001 mm; 20,000 poses and then the same pose give the same numbers to the last bit, and `rest()` puts everything back; quiet breathing and the heart's beat are worked out bit for bit as at `f60550f`. The trial's section above gives 10.1 degrees for the fifth rib; the file has the fit's 10.04 as 10.
+
+Not covered by either reader: the running app, the pictures, Gray's own page.
+
+### Slice 7: the documents and the debt register
+
+- The guide, `docs/dev/add-a-process.md`: the new change `turn` with its hinge, its line, its far end and its angles, and what the app does with a part that it cannot turn; a row in words; the second mark and the stomach; what a file cannot say, now with the layer of which only some parts are shown; the four processes named, the deep breath as the example of a turn. The guide's own example file is still read by a test and held to every rule (P12).
+- The scripting page: the four ids and their links, and the fainter look.
+- The README: a section "Processes of the body" with what each of the four is and is not, and the status line.
+- The architecture: where a process's form, rules and geometry live, how a process is played, and where to change what.
+- The debt register: TD-007, "The chest's muscles do not follow the ribs", with way B as measured and not built.
+- Links of the changed documents checked by script: none broken. No table in any of them.
+
+## The goal's handover: every criterion, and every exception
+
+On 2026-12-16, for "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal". Each result stands with its measure in the section of its slice above; here they stand together.
+
+- P1, the controls: Passed for all four, by real clicks at 380 by 719.
+- P2, the parts that take part: Passed for quiet breathing, the heart's beat and "After a meal". For the deep breath Passed as the test holds it and Failed as the criterion is worded: the muscles other than the diaphragm that Gray names and the model has stand in rows in words and not under "Takes part", on the owner's word for way A.
+- P3, the look does not switch: Passed for all four. The heart's first look failed it on three walls and was replaced in slice 4b. In both breaths the liver, the stomach, the spleen and the heart take part and are drawn see-through because their entries say so, as accepted with quiet breathing.
+- P4, breathing's drawn numbers are the file's: Passed for quiet breathing, and by the same measure for the deep breath.
+- P5, the chest stays whole: four marks Passed for both breaths. The fifth mark Failed for both: in the quiet breath by one point, 8 against 7, accepted by the owner on 2026-12-15 as a named exception; in the deep breath by 36 of 3,392 against 7, which stays Failed, is said in the app, and waits for the owner's look at the worst place.
+- P6, the beat's order and size: Passed.
+- P7, metabolism can be followed: Passed.
+- P8, every number has its origin: Passed for all four by the rules and tests. Counted for the deep breath: 8 rows, all Gray's; 6 entries of "Takes part", all Gray's; the breath's time, its two halves and the curve's two keys the builder's; of 15 changes 3 Gray's, the breastbone's two ways and the dome's, and 12 the builder's, the three turns and the nine followings; the three hinges and the sheet's band the builder's; 1 line of drawing and the faint look the builder's; of 10 lines under "Not shown" 5 Gray's and 5 the builder's.
+- P9, the released movements are as released: Passed, but for the planned line "Processes" in the chooser, which now names four.
+- P10, a process leaves nothing behind and never moves the view: Passed for all four; the layers that a process switched on stay on, as planned.
+- P11, a pose is fast enough: quiet breathing 13.2 ms in the middle with the pane hidden; the heart 3.3; the meal 0.4; the deep breath 12 in the middle and 21.3 at the most of three runs, pane shown. None above 50.
+- P12, the guide carries a process: Passed.
+- P13: `npm run check` Passed with 17 test files and 436 tests, and `npm run smoke` Passed, both on the tree handed over.
+
+Every exception, named:
+
+- The fifth mark of P5 in the quiet breath: Failed by one point; the owner's accepted exception.
+- The fifth mark of P5 in the deep breath: Failed, 36 of 3,392 against 7, with a band chosen by a reason and not by the mark. No band tried holds it at Gray's 30 mm.
+- The muscles' layer in the deep breath is switched on and drawn faint, not left off as the owner's word says, because the model keeps the diaphragm in it.
+- The deep breath's muscles other than the diaphragm are rows in words; way B is TD-007.
+- The liver, the stomach, the spleen and the heart are drawn out of their shape in the deep breath, where the sheet's edge rises; the stiff ways were measured and are worse.
+- The collarbones turn, where Gray has them held; their ends miss the manubrium by 4.0 mm.
+- Gray's 26 mm of widening under the ribs is not shown, and each rib's angle is the builder's; the front ends miss the breastbone's way by up to 4.3 mm.
+- The deep breath's 8 seconds and "After a meal"'s 24 are the builder's; both read "As played".
+- The quiet breath's ribs stand still.
+- The heart: the gap at the great vessels, and the blood's two colours as a convention; both said in the app.
+- Of a hinge: left and right of a pair differ by up to a few millimetres, as the model's meshes do.
+- The host's check on macOS was cancelled by the host for two earlier commits, for want of a runner; no test failed there.
+- Nobody with anatomical or medical training has checked any of the four files.
+
+### What entered the repository in slices 6 and 7 from a text or a data set
+
+- Gray 1918, pp. 304 to 306 and 406 to 408. Conditions: public domain. Entered: in the deep breath's file what the passage says of each named part, in this app's words with a few of his; his 30, 30 and 14 mm as drawn numbers; his 26, 13 and 28 mm in words under "Not shown" and in a row. In the notes: the list of what the passage names.
+- Nothing else. No file was downloaded. OpenStax was not read. Nothing of the table of 2001 is in a file of the app or in an instrument.
+
+### Checks on the tree handed over
+
+- `npm run check`: Passed, 17 test files, 436 tests, the build.
+- `npm run smoke`: Passed.
+- The deep breath's round at both sizes, the organs' record, walking and running against the record from before the goal and their two links: all taken after the review's repairs.
+- Taken before the review's repairs and not again: the real clicks, the played clock, the pictures, and the bands. The repairs changed the cases in which a turn stands still, the rules, the tests and words; the round measured after them gives the same numbers to the last digit.
+
+### Not verified
+
+- The pose time of the deep breath with the pane hidden, which P11 names.
+- At 1280 by 800 by real clicks: the slider, the speeds and the link of the deep breath.
+- Poses drawn a second beyond the two single readings.
+- Gray's page 408 was not read again for the reader's doubt on from where the breastbone's measures are counted; the file now says what the notes hold.
+- The host's checks for this commit: read once after the push, see the briefing.
+- The owner's own look at the deep breath, at the worst place, and at the stomach's mark.

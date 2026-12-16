@@ -1,57 +1,55 @@
-# Briefing: the deep breath's trial stopped; the second mark is built
+# Briefing: goal 7 is handed over: the deep breath, the meal's repair and the documents
 
-Date: 2026-12-16. Status: Implementing; stopped at the deep breath for the owner session's decision, as its word asked.
+Date: 2026-12-16. Status: Ready for user validation.
 
-You told me to try the deep breath in the page's memory first and to stop with the numbers if the chest cannot stay whole within the plan's marks or needs more than one slice. The trial shows both, so nothing of the deep breath is built. The second mark for "After a meal" is built, reviewed by two readers and measured.
+"A deep breath" is built as your way A and plays beside quiet breathing, the heart's beat and "After a meal"; the stomach is now marked as at work; the guide, the scripting page, the README, the architecture and the debt register are written. The project's check and the smoke check pass, two readers reviewed the work, and the measures hold at 380 by 719 and at 1280 by 800, with one exception: the fifth mark of the chest fails in the deep breath, at Gray's 30 mm and with every band tried, and the app says so. Your next step is your look, at the four points below, and then your acceptance or your repairs.
 
-## The deep breath: what the trial found
+## How to look
 
-On Gray alone: the dome 30 mm down, the top of the sternum 30 mm up and 14 mm forward, each rib's turn mine. Nothing of the table of 2001.
+Start the app from the branch `dev/feat-processes` (`npm run dev`) and add to its address:
 
-- The bones read well. Ribs 1 to 7 turn by 26, 16, 13, 11, 10, 10 and 10 degrees to carry their front ends to where Gray puts the sternum; the cartilages follow. The lobes grow from 3.13 to 4.17 litres with no step back. Four of the plan's five marks for the chest pass.
-- The fifth mark fails: at the deepest, 185 of 3,392 points of the diaphragm stand inside the liver, the stomach or the spleen, against 7 at rest. The ribs are not the cause; the sheet folds steeply between its held rim and the dome. A setting that passes the mark sinks the dome 26 mm, not Gray's 30, and gains 0.59 litres.
-- The collarbones bend if they follow point by point: their own lengths change by up to 27.5 mm. They and the ribs need a new kind of change, a turn about a part's own hinge. As stiff pieces the collarbones fit to within 4 mm.
-- The chest's muscles are the hard part. 90 muscle parts lie on the moving wall. Following the bones point by point, the surface tears: ribs and cartilages come through the pectorals and the belly's wall. A pose then takes 77 ms, against the 50 above which the plan has me ask you.
-- Gray's 26 mm of widening under the ribs cannot be shown by this model: the place he names is the seventh cartilages close to the sternum.
+- The deep breath at its deepest: `#layers=skeleton,muscles,organs&move=rest&stride=deep-breath:50`, then "Go to the chest", then "Play".
+- The worst place of the fifth mark, the right front of the chest: `#layers=skeleton,muscles,organs&view=-0.3,1.15,0.6,-0.0874,1.2389,0.1664&move=rest&stride=deep-breath:50`. The picture from there: [the worst place](workstreams/active/feat-processes/pictures/deep-worst-place-1280.png).
+- The stomach at work: `#layers=skeleton,organs&move=rest&stride=after-a-meal:18`, then "Go to the belly's organs".
 
-Pictures, in the evidence's folder: the chest without muscles [at rest](workstreams/active/feat-processes/pictures/deep-trial-rest.png) and [at the deepest](workstreams/active/feat-processes/pictures/deep-trial-deepest.png); with muscles [at rest](workstreams/active/feat-processes/pictures/deep-trial-rest-muscles.png) and [at the deepest](workstreams/active/feat-processes/pictures/deep-trial-deepest-muscles.png).
+Pictures of the chest [at rest](workstreams/active/feat-processes/pictures/deep-rest-380.png) and [at the deepest](workstreams/active/feat-processes/pictures/deep-deepest-380.png), at 380 by 719.
 
-## For your decision, the deep breath
+## Four points for your word
 
-- A. The deep breath with the muscles' layer left off, as the heart's beat does. Bones, cartilages, lobes, dome and the organs under it move; the muscles are named in the rows, in words. The new kind of change for ribs and collarbones. Gray's 26 mm and the soft parts that stay behind go under "Not shown". One slice. Within A, the fifth mark: Gray's 30 mm with a named exception, as the quiet breath's one point was, or the dome at 26 mm with the mark passed.
-- B. The deep breath with the muscles. It needs a way to move 90 muscle parts that keeps their surface whole and a pose under 50 ms. That is more than one slice, and I cannot say today that it succeeds.
-- C. No deep breath in this goal. The findings go under "Not shown" of quiet breathing and into the debt list; the goal closes with slice 7.
+These are separate; each needs its own answer.
 
-Recommended: A, with Gray's 30 mm and the exception named in the panel. It shows what Gray describes, costs one slice, and says plainly what it leaves out.
+1. The fifth mark fails in the deep breath. At the deepest, 36 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest. I tried a wider band, as you asked: 185 points at 4 to 40 mm, 110 at 60, 36 at 75, 13 at 80, 8 at 96. From 76 mm on the band takes from the dome's way: at 80 the dome sinks 29.7 mm, at 96 only 26. So I set 75, the widest band that leaves Gray's 30 mm whole; that is a reason and not the mark, which fails with it. "How it is drawn" says in plain words that near its edge the sheet is drawn through the liver's surface, with the number. Recommended: your look at the worst place, and then a named exception, as for the quiet breath's one point.
+2. The muscles' layer is switched on and drawn faint. Your word was "left off, as the heart's beat does". The model keeps the diaphragm among the muscles, and a file can only switch a whole layer on. So every muscle but the diaphragm is drawn faint, as the heart's beat draws the ribs, and the panel says why. The other way is a change of the viewer, to show single parts of a layer; it stands as a trigger in the new debt item. Recommended: as built.
+3. The liver, the stomach, the spleen and the heart are drawn out of their shape. They follow the diaphragm point by point, and its edge rises with the ribs while its dome sinks: half of the liver's points rise, and 6 of 100 of the heart's. No text says that they rise. I measured the other way, each as one stiff piece carried down: 91 points of the sheet inside the organs against 36, and 151 inside the pericardium against 85. Each organ's line in the panel says what is drawn. Recommended: as built.
+4. Criterion P2 as worded fails for the deep breath: the muscles that Gray names and the model has, other than the diaphragm, stand in rows in words and not under "Takes part". That is your way A; a test holds exactly this. Recommended: named as an exception of the goal.
 
-The quiet breath's ribs: Gray gives no measure of them. A share of the deep breath's turn would be my number on my angles, and quiet breathing shows the muscles, which would tear in small. Recommended: they stay still, as you accepted, with the sentence under "Not shown".
+## What was asked, and the answer
 
-## The second mark of "After a meal"
+- A pose above 50 ms: none. A pose of the deep breath takes 12 ms in the middle and 21.3 at the most, with the pane shown.
+- The deep breath's time: 8 seconds, mine and marked so; the first speed reads "As played".
+- The dome goes down Gray's 30 mm; the breastbone 30 up and 14 forward. Each rib's angle is mine, set so that its front end goes where Gray puts the breastbone; the ends miss it by up to 4.3 mm. The collarbones turn to stay at the breastbone, where Gray has them held; they miss it by 4.0 mm.
+- Under "Not shown": Gray's 26 mm of widening, the chest's muscles and the skin, whose the angles are, and seven more lines.
+- Way B is in the debt register as TD-007. The quiet breath's ribs stand still.
+- Walking and running, measured again after the deep breath and after the review: the same as before the goal at all 200 places, but for the planned line "Processes"; both links byte for byte.
 
-A part that takes up or stores is blue, a part that gives out is red-orange, a part that works is yellow; the legend names all three, each with a sign. At 40 per cent the liver and the limbs' muscles are blue; at 80 per cent the liver, the pancreas and the kidneys are red-orange and the muscles yellow.
+## What the checks and the readers say
 
-How to look: start the app from the branch `dev/feat-processes` with `#layers=skeleton,organs&move=rest&stride=after-a-meal:40`, then "Go to the belly's organs"; then `after-a-meal:80`. Pictures before and after at 40 and 80 per cent are in the [evidence](workstreams/active/feat-processes/evidence.md).
-
-Your question, the muscles in the fast: the review's words bear both marks. They take their fuel from fatty acids and give three substances back to the liver. So they are marked as at work, and the panel says that this is the app's choice.
-
-Three marks follow the letter of your rule, and a reader found each open to another reading. Each now carries a note. Recommended: as built.
-
-- The stomach is blue on Gray's word "stored", though it takes nothing of the meal up. Other way: "works".
-- The kidneys in the fast are red-orange for the glucose they give out, though the review also has them take some up. Other way: "works".
-- The duodenum is yellow while the rest of the small intestine is blue. Other way: say the absorbing in its words and mark it blue.
-
-## What the measures and the readers say
-
-- Passed at 380 by 719 and at 1280 by 800: at all 200 places every row, every mark and every part's colour is the file's.
-- The project's check passed with 418 tests, and the smoke check passed.
-- Two readers, eighteen findings, each checked by me and true, all repaired. The two that matter: the new colours lie close to the heart's blue and red, so a file may now have marks or colours, not both; and the rule "one part, one mark" could miss a clash between two half per cents, and no longer can.
+- `npm run check`: Passed, 436 tests. `npm run smoke`: Passed. Both on the tree handed over.
+- The deep breath at every half per cent, at both sizes: 0 wrong rows and marks; the lungs grow from 3.13 to 3.86 litres with no step back; the joints hold within 0.4 mm; no part switches its look; after "Leave" nothing is left behind. The controls by real clicks at 380 by 719: Passed.
+- "After a meal" with the stomach at work: 0 wrong at both sizes.
+- Two readers, 23 findings, each checked by me and true. 22 are repaired. The ones that matter: the heart's line said that the heart goes down nearly as one piece, which is not so in a deep breath; a turned part that is then shrunk was drawn aslant, and is now refused by a rule; one test could not fail and now does when the code is broken; the README said that the heart's valves do not move. One finding is named and not repaired: a rib's hinge is the middle of the model's points near the spine, so left and right differ by a few millimetres.
+- Every criterion with its result, and every exception: the last sections of the [evidence](workstreams/active/feat-processes/evidence.md).
 
 ## Not verified
 
-Walking and running were not measured again after the second mark. The trial's pose times are with the pane shown. No text gives a deep breath's time. Your own look at the second mark is still to come.
+- The deep breath's pose time with the pane hidden.
+- At 1280 by 800 by real clicks: the deep breath's slider, speeds and link. The choice, "Play" and "Pause" were clicked there.
+- The clicks, the played clock and the pictures were taken before the review's repairs. The round measured after them gives the same numbers to the last digit.
+- Gray's page was not read again for one reader's doubt; the file now says only what the notes hold.
+- Nobody with anatomical or medical training has checked the files.
 
 ## Your next step
 
-Decide the deep breath: A, B or C; within A, Gray's 30 mm with a named exception or 26 mm. Say whether the three marks and the quiet ribs stand as recommended. On your word I build; the repair of "After a meal" is then handed over with it, as you asked. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md).
+Look at the deep breath, at the worst place and at the stomach, and give your word on the four points. Then accept the goal or name repairs. Merging and the release wait for your word, as before. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md), [debt register](techdebt.md).
 
-Source: [the work record](progress-agent.md), build-16.
+Source: [the work record](progress-agent.md), build-18.

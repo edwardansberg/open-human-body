@@ -183,7 +183,7 @@
         }
       ],
       "does": "are called into play, with the shoulders and the inner borders of the shoulder blades held fast",
-      "note": "Named in words and not marked: the muscles of the chest's wall do not follow the ribs in this drawing.",
+      "note": "Named in words and not marked: these muscles do not follow the ribs in this drawing.",
       "source": "gray: p. 408, Deep Respiration"
     },
     {
@@ -195,8 +195,8 @@
           "to": 50
         }
       ],
-      "does": "are in strong action; the first rib, which stands still in a quiet breath, is therefore raised with the breastbone",
-      "note": "Named in words and not marked: the muscles of the chest's wall do not follow the ribs in this drawing.",
+      "does": "are in strong action; with the help of the sternocleidomastoid muscles the first rib, which stands still in a quiet breath, is raised with the breastbone",
+      "note": "Named in words and not marked: these muscles do not follow the ribs in this drawing.",
       "source": "gray: p. 408, Deep Respiration"
     },
     {
@@ -261,7 +261,7 @@
         }
       ],
       "does": "work too in breathing out deeply",
-      "note": "Named in words and not marked: the muscles of the chest's wall do not follow the ribs in this drawing.",
+      "note": "Named in words and not marked: these muscles do not follow the ribs in this drawing.",
       "source": "gray: p. 408, Deep Respiration, breathing out"
     }
   ],
@@ -295,7 +295,7 @@
       "direction": "up",
       "millimetres": 30,
       "says": "The breastbone, in its three pieces, goes up by 30 millimetres and comes back.",
-      "source": "gray: p. 408, after Halls Dally: in the deepest breath the top of the sternum moves 30 millimetres upward"
+      "source": "gray: p. 408, after Halls Dally: in the deepest breath the manubrium, the top piece of the breastbone, moves 30 millimetres upward. That the two pieces below it go the same way is this app's"
     },
     {
       "kind": "shift",
@@ -308,7 +308,7 @@
       "direction": "forward",
       "millimetres": 14,
       "says": "At the same time the breastbone goes forward by 14 millimetres.",
-      "source": "gray: p. 408, after Halls Dally: and 14 millimetres forward"
+      "source": "gray: p. 408, after Halls Dally: and 14 millimetres forward; again the manubrium's measure, drawn for the whole breastbone"
     },
     {
       "kind": "turn",
@@ -437,7 +437,7 @@
         }
       ],
       "says": "Each rib turns as one stiff piece about the line that runs from left to right through its end at the spine, and its front end rises: the first rib by 26.4 degrees, the second by 15.6, the third by 12.8, the fourth by 11, the fifth by 10, the sixth by 9.8, the seventh to the tenth by 10.2 and the eleventh by 5.1; the twelfth stands still. The angles are this app's: see \"Not shown\".",
-      "source": "builder: no text read gives a rib's angle. Each of the first seven is the angle that carries the rib's front end nearest to where Gray puts the sternum, 30 millimetres up and 14 forward; the eighth to the tenth are set as the seventh and the eleventh as half of it. That all ribs are raised but the last is Gray, p. 408"
+      "source": "builder: no text read gives a rib's angle. Each of the first seven is the angle that carries the rib's front end nearest to where Gray puts the sternum, 30 millimetres up and 14 forward; the eighth to the tenth are set as the seventh and the eleventh as half of it. As drawn, the front ends of the first seven ribs miss the breastbone's way by 0.1 to 4.3 millimetres, most at the seventh. That all ribs are raised but the last is Gray, p. 408"
     },
     {
       "kind": "follow",
@@ -714,7 +714,7 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The liver follows the diaphragm that lies on it, point by point. Under the dome it goes down by up to 30 millimetres; near the sheet's edge, which rises with the ribs, about half of its points rise instead, by up to 30. So the liver is drawn pulled out of its shape, with nine tenths of its volume at rest. This is the drawing's doing and not measured: no text read says how far the liver goes in a deep breath.",
+      "says": "The liver follows the diaphragm that lies on it, point by point. Under the dome it goes down by up to 30 millimetres; near the sheet's edge, which rises with the ribs, about half of its points rise instead, by up to 30. So the liver is drawn pulled out of its shape, and it has nine tenths of the volume that it has at rest. This is the drawing's doing and not measured: no text read says how far the liver goes in a deep breath.",
       "source": "builder: drawn and not measured; that the dome pushes the liver before it is Gray, p. 407"
     },
     {
@@ -771,7 +771,7 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The heart and its pericardium follow the middle of the diaphragm on which they rest, point by point, and so go down nearly as one piece. This is drawn, not measured; the heart does not beat here.",
+      "says": "The heart and its pericardium follow the diaphragm on which they rest, point by point. Most of the heart goes down, by up to 30 millimetres. Its front lies near the sheet's edge, which rises with the breastbone, and there about 6 of 100 of its points rise instead, by up to 11 millimetres in the wall of the ventricles and 17 in the pericardium. So the heart is drawn pulled out of its shape. This is the drawing's doing and not measured; the heart does not beat here.",
       "source": "builder: drawn and not measured; that the central tendon goes down with the pericardium attached to it is Gray, p. 406"
     }
   ],
@@ -782,8 +782,8 @@
     }
   ],
   "faint": {
-    "says": "Everything that takes no part in the breath is drawn fainter than see-through. The muscles that lie over the chest are among it: they do not follow the ribs here, and drawn plainly they would hide the ribs and be passed through by them.",
-    "source": "builder: by eye, as for the heart's beat; the diaphragm belongs to the layer of the muscles, so that layer is switched on"
+    "says": "Everything that takes no part in the breath is drawn fainter than see-through. The muscles that lie over the chest are among it: they do not follow the ribs here, and drawn plainly they would hide the ribs and be passed through by them. Their layer is switched on all the same, because the model keeps the diaphragm in it.",
+    "source": "builder: by eye, as for the heart's beat; that the diaphragm lies in the layer of the muscles is the model's"
   },
   "layers": [
     "skeleton",
@@ -805,22 +805,22 @@
   "notShown": [
     {
       "says": "The chest grows wider as well as deeper: Gray has the middle of each rib carried outward and the lower ribs moved outward and back, and gives 26 millimetres by which the angle under the ribs opens in the deepest breath. Here each rib only lifts its front end, and the model cannot show that widening: where Gray measures it, the model has the seventh cartilages close to the breastbone.",
-      "source": "gray: pp. 304 to 306, how a rib moves; p. 408, the angle under the ribs, after Halls Dally"
+      "source": "gray: pp. 304 to 306, how a rib moves; p. 408, the angle under the ribs, after Halls Dally. What the model has at that place was looked up in the model for this app and is not Gray's"
     },
     {
       "says": "How far each rib turns is this app's, set so that the breastbone goes where Gray puts it. No text read gives an angle or a length for a rib.",
       "source": "builder: see \"How it is drawn\", the ribs"
     },
     {
-      "says": "The muscles of the chest's wall and the skin, which in life rise with the ribs: they stand still here, drawn faint, and the ribs pass through them. So do the thin sheets, the nerves and the vessels between the ribs, and the pleura, where they are switched on.",
+      "says": "The muscles of the chest's wall, which in life rise with the ribs: they stand still here, drawn faint, and the ribs pass through them. The thin sheets between the ribs and the pleura stand still as well, and so do the skin and the nerves and vessels between the ribs where their layers are switched on.",
       "source": "builder: from what this drawing leaves out: these parts do not follow the ribs"
     },
     {
-      "says": "Gray's measures are taken between the deepest breath out and the deepest breath in. Here they are drawn from the body as the model has it to the deepest breath in, and back.",
+      "says": "Gray's measure of the dome is taken between the deepest breath out and the deepest breath in; his measures of the breastbone are given for the deepest breath, and this app's notes on his page do not say from where they are counted. Here all of them are drawn from the body as the model has it to the deepest breath in, and back.",
       "source": "gray: p. 407 and p. 408, the measures after Halls Dally"
     },
     {
-      "says": "The spine, whose curve in the chest is partly straightened in a deep breath, and the shoulders: both stand still here.",
+      "says": "The spine, whose curve in the chest is partly straightened in a deep breath: it stands still here. The shoulders stand still too, as Gray has them held fast.",
       "source": "gray: p. 408, the thoracic curve is partly straightened; the shoulders are fixed"
     },
     {

@@ -238,9 +238,32 @@ describe('the rules of a process file', () => {
     expect(turning((turn) => void turn.each.push({ parts: ['left eleventh rib'], degrees: 5 })).join('\n')).toMatch(/has two angles: one part, one angle/);
     expect(turning((turn) => void turn.each.push({ parts: ['spleen'], degrees: 5 })).join('\n')).toMatch(/"spleen" has an angle and does not stand under the change's parts/);
     expect(turning((turn) => void (turn.says = 'The ribs turn about their ends at the spine, and no part is named here.')).join('\n')).toMatch(/"says" does not name it/);
-    // What a turn is hinged at has to be moved before it: here the sheet's holders, the twelfth ribs, are turned too late.
+    // A part that holds an earlier change cannot be turned after it: here the sheet's holders, the twelfth ribs, are turned too late.
     expect(turning((turn) => void ((turn.parts = ['left twelfth rib']), (turn.each = [{ parts: ['left twelfth rib'], degrees: 10 }]))).join('\n')).toMatch(/which change 4 moves only afterwards/);
     expect(turning((turn) => void ((turn.parts = ['left twelfth rib']), (turn.each = [{ parts: ['left twelfth rib'], degrees: 10 }])), true)).toEqual([]);
+    // What a turn is hinged at stands still: the hinge is found at rest, and the part would not go with it. The fixture moves the diaphragm.
+    for (const before of [false, true]) {
+      expect(turning((turn) => void (turn.hinge.by = ['diaphragm']), before).join('\n')).toMatch(/is hinged at "diaphragm", which change \d moves: a part is hinged at parts that stand still/);
+    }
+    // A turned part is not shrunk afterwards: the shrinking draws each point along its way at rest.
+    const says = 'The left eleventh rib is shrunk after its turn; made up for the tests.';
+    const shrunkAfter = faults(
+      changed((p) => {
+        p.changes.push({
+          kind: 'turn',
+          curve: 'depth',
+          parts: ['left eleventh rib'],
+          hinge: { by: ['twelfth thoracic vertebra'], within: 3, source: 'builder: made up for the tests, as the rest of this file' },
+          about: 'left',
+          far: 'up',
+          each: [{ parts: ['left eleventh rib'], degrees: 10 }],
+          says,
+          source: 'builder: made up for the tests, as the rest of this file',
+        });
+        p.changes.push({ kind: 'shrink', curve: 'depth', parts: ['left eleventh rib'], says, source: 'builder: made up for the tests, as the rest of this file' });
+      }),
+    );
+    expect(shrunkAfter.join('\n')).toMatch(/"left eleventh rib" is turned by a change before this one: a turned part is not shrunk/);
   });
 
   it('hold a colour of the process\'s own to parts that take part, one colour to a part, and the fainter look to a reason', () => {
@@ -545,10 +568,16 @@ describe('a deep breath', () => {
     const notShown = deep.notShown.map((entry) => entry.says).join('\n');
     expect(notShown).toMatch(/26 millimetres/);
     expect(notShown).toMatch(/How far each rib turns is this app's/);
-    expect(notShown).toMatch(/muscles of the chest's wall and the skin/);
-    // The diaphragm lies in the layer of the muscles, so the file switches it on and draws faint what takes no part.
+    expect(notShown).toMatch(/muscles of the chest's wall, which in life rise with the ribs/);
+    expect(notShown).toMatch(/so do the skin and the nerves and vessels between the ribs where their layers are switched on/);
+    // The diaphragm lies in the layer of the muscles, so the file switches it on, draws faint what takes no part, and says why.
     expect(deep.layers).toEqual(['skeleton', 'muscles', 'organs']);
     expect(deep.faint?.says).toMatch(/muscles that lie over the chest/);
+    expect(deep.faint?.says).toMatch(/because the model keeps the diaphragm in it/);
+    // The organs under the dome and the heart are drawn out of shape, and each one's line says so.
+    const follows = deep.changes.filter((change) => change.kind === 'follow');
+    expect(follows.find((change) => change.parts.includes('pericardium'))?.says).toMatch(/drawn pulled out of its shape/);
+    expect(follows.find((change) => change.parts.includes('caudate lobe of liver'))?.says).toMatch(/drawn pulled out of its shape/);
   });
 });
 

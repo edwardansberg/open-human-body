@@ -151,12 +151,16 @@ export interface ProcessTurn {
   /**
    * Where each part is hinged: at the middle of its own points that lie, at rest, within `within` millimetres of the
    * parts named under `by`. A part that has no point so near is hinged at its point nearest to them. The parts under
-   * `by` are not moved by this change; the number needs its own origin.
+   * `by` are moved by no change of the file: the hinge is found at rest. The number needs its own origin.
    */
   hinge: { by: string[]; within: number; source: string };
   /** The line through the hinge about which the part turns runs in this direction of the body: "left" and "right" name the same line. */
   about: ProcessDirection;
-  /** Which way the turn goes: the way in which the part's point farthest from its hinge sets out toward this direction. Not along the line. */
+  /**
+   * Which way the turn goes: the way in which the part's point farthest from its hinge sets out toward this direction,
+   * judged on the part at rest. Not along the line. A part whose far end cannot set out that way stands still and is
+   * named as waiting.
+   */
   far: ProcessDirection;
   /** How far the parts turn where the curve stands at 1, in degrees: each part once, parts of one angle together. */
   each: { parts: string[]; degrees: number }[];

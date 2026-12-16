@@ -447,17 +447,68 @@ describe('a part that turns about its own hinge', () => {
     const parts = { rod: rod(40), other: rod(-40), spine, skin };
     const ready = prepare(
       [
-        { kind: 'shift', curve: 'depth', parts: ['rod'], direction: 'left', millimetres: 5, says: 'a test', source: builder },
+        // Carried across the line that it then turns about: a turn about the hinge's place at rest would end elsewhere.
+        { kind: 'shift', curve: 'depth', parts: ['rod'], direction: 'up', millimetres: 5, says: 'a test', source: builder },
         turn(),
         { kind: 'follow', parts: ['skin'], after: ['rod'], says: 'a test', source: builder },
       ],
       parts,
     );
     ready.pose({ depth: 1 });
-    expect(at(parts.rod, 0)).toEqual([45, 50, 0]);
-    expect(at(parts.rod, 10)).toEqual([45, 100, 86.6]);
+    expect(at(parts.rod, 0)).toEqual([40, 55, 0]);
+    expect(at(parts.rod, 10)).toEqual([40, 105, 86.6]);
     expect(gone(skin, 0)[1]).toBeGreaterThan(40);
     expect(ready.farthest().rod).toBeGreaterThan(50);
+  });
+
+  it('is hinged at the middle of all its points within the file\'s reach', () => {
+    const parts = { rod: rod(40), spine };
+    // Within 12 mm of the spine lie the points at 0 and at 10 mm: the hinge is their middle, 5 mm along the rod.
+    const ready = prepare([turn({ parts: ['rod'], hinge: { by: ['spine'], within: 12, source: builder }, each: [{ parts: ['rod'], degrees: 30 }] })], parts);
+    ready.pose({ depth: 1 });
+    expect(at(parts.rod, 0)).toEqual([40, 47.5, 0.67]);
+    expect(at(parts.rod, 10)).toEqual([40, 97.5, 87.27]);
+  });
+
+  it('leaves a part still and names it where it has no hinge, or where its far end cannot set out the way named', () => {
+    // The rod runs forward from its hinge: about the line from side to side its end sets out up or down, never forward.
+    const parts = { rod: rod(40), spine };
+    const stuck = prepare([turn({ parts: ['rod'], far: 'forward', each: [{ parts: ['rod'], degrees: 30 }] })], parts);
+    stuck.pose({ depth: 1 });
+    expect(at(parts.rod, 10)).toEqual([40, 50, 100]);
+    expect(stuck.missing).toEqual(['rod']);
+    // And about the line that runs forward its end lies on the line itself.
+    const onTheLine = prepare([turn({ parts: ['rod'], about: 'forward', far: 'left', each: [{ parts: ['rod'], degrees: 30 }] })], parts);
+    onTheLine.pose({ depth: 1 });
+    expect(at(parts.rod, 10)).toEqual([40, 50, 100]);
+    expect(onTheLine.missing).toEqual(['rod']);
+    // Farther than half a metre from what it is to be hinged at: no hinge.
+    const far = { rod: rod(40), spine: part([[40, 50, -600]]) };
+    const unhinged = prepare([turn({ parts: ['rod'], each: [{ parts: ['rod'], degrees: 30 }] })], far);
+    unhinged.pose({ depth: 1 });
+    expect(at(far.rod, 10)).toEqual([40, 50, 100]);
+    expect(unhinged.missing).toEqual(['rod']);
+  });
+
+  it('leaves the light of a turned part alone where it cannot be put back or is reckoned otherwise', () => {
+    const forward = () => Float32Array.from({ length: 33 }, (_, k) => (k % 3 === 2 ? 1 : 0));
+    // Normals and no normals at rest: nothing could put them back, so they are not turned.
+    const bare = rod(40);
+    bare.normals = forward();
+    const one = prepare([turn({ parts: ['rod'], each: [{ parts: ['rod'], degrees: 30 }] })], { rod: bare, spine });
+    one.pose({ depth: 1 });
+    one.pose({ depth: 1 });
+    expect(Array.from(bare.normals.slice(0, 3))).toEqual([0, 0, 1]);
+    // A turned part that a change also shapes: its light is the shaping's to reckon; turned here, it would turn on with every pose.
+    const shapedToo = rod(40);
+    shapedToo.restNormals = forward();
+    shapedToo.normals = forward();
+    const held: ProcessChange = { kind: 'shift', curve: 'depth', parts: ['rod'], direction: 'up', millimetres: 5, held: { by: ['spine'], from: 2, to: 40, source: builder }, says: 'a test', source: builder };
+    const two = prepare([turn({ parts: ['rod'], each: [{ parts: ['rod'], degrees: 30 }] }), held], { rod: shapedToo, spine });
+    two.pose({ depth: 1 });
+    const once = Array.from(shapedToo.normals);
+    two.pose({ depth: 1 });
+    expect(Array.from(shapedToo.normals)).toEqual(once);
   });
 
   it('turns the light with the piece, and waits whole while what it is hinged at is not there', () => {

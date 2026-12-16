@@ -235,6 +235,8 @@ export function processFaults(process: Process, parts: readonly { name: string; 
   const used = new Set<string>();
   /** The parts that a change before has shrunk: two shrinkings of one part would add their ways, not their shares. */
   const shrunk = new Set<string>();
+  /** The parts that a change before has turned: a shrinking draws each point along its way at rest, and would pull a turned part aslant. */
+  const turnedBefore = new Set<string>();
   process.changes.forEach((change, n) => {
     const where = `change ${n + 1}`;
     if (change.kind !== 'shift' && change.kind !== 'follow' && change.kind !== 'shrink' && change.kind !== 'turn') return fault(`${where}: its kind is "shift", "follow", "shrink" or "turn"`);
@@ -281,6 +283,12 @@ export function processFaults(process: Process, parts: readonly { name: string; 
         }
         for (const name of moved) if (!turned.has(name)) fault(`${where}: "${name}" has no angle under "each"`);
       }
+      // A hinge is found where its parts lie at rest, and the turned part does not go with them: so they stand still.
+      for (const name of led) {
+        const mover = process.changes.findIndex((other) => isList(other.parts) && other.parts.includes(name));
+        if (mover >= 0) fault(`${where}: is hinged at "${name}", which change ${mover + 1} moves: a part is hinged at parts that stand still`);
+      }
+      for (const name of moved) turnedBefore.add(name);
     } else if (change.kind === 'shrink') {
       const curve = process.curves.find((c) => c.id === change.curve);
       if (!curve) fault(`${where}: there is no curve "${change.curve}"`);
@@ -289,6 +297,7 @@ export function processFaults(process: Process, parts: readonly { name: string; 
       used.add(change.curve);
       for (const name of isList(change.parts) ? change.parts : []) {
         if (shrunk.has(name)) fault(`${where}: "${name}" is shrunk by a change before this one already: one part, one shrinking`);
+        if (turnedBefore.has(name)) fault(`${where}: "${name}" is turned by a change before this one: a turned part is not shrunk`);
         shrunk.add(name);
       }
     } else {

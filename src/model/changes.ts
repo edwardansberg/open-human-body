@@ -217,7 +217,8 @@ export class PreparedChanges {
   /**
    * A part of a change was not there: its layer has not arrived. A part to be moved is left out. A change that
    * misses one of the parts that hold it or lead it waits whole, and moves nothing, until it is prepared again:
-   * held by nothing, a sheet would go its whole way as a block.
+   * held by nothing, a sheet would go its whole way as a block. Named here too, and standing still: a part that a
+   * change is to turn and that has no hinge, or whose far end cannot set out the way the file names.
    */
   readonly missing: string[] = [];
 
@@ -252,7 +253,6 @@ export class PreparedChanges {
         const [ax, ay, az] = DIRECTIONS[change.about];
         const [fx, fy, fz] = DIRECTIONS[change.far];
         const within = change.hinge.within / 1000;
-        const out: [number, number, number] = [0, 0, 0];
         moved.forEach((part, n) => {
           // The hinge: the part's own points that lie near what it is hinged at; none so near, its nearest point.
           const list: number[] = [];
@@ -267,9 +267,14 @@ export class PreparedChanges {
               nearest = o;
             }
           }
+          const name = change.parts[change.parts.findIndex((candidate) => this.all.get(candidate) === part)] ?? '';
           const hinge = Int32Array.from(list.length > 0 ? list : nearest >= 0 ? [nearest] : []);
           ready.hinges!.push(hinge);
-          if (hinge.length === 0) return;
+          // No point within half a metre of what it is hinged at: the part has no hinge, stands still and is named.
+          if (hinge.length === 0) {
+            if (!this.missing.includes(name)) this.missing.push(name);
+            return;
+          }
           // The sense: the one in which the part's point farthest from the hinge sets out toward the direction named.
           const h = meanOf(part.rest, hinge);
           let far = 0;
@@ -281,11 +286,20 @@ export class PreparedChanges {
               far = o;
             }
           }
-          turnAbout(h, ax, ay, az, 0.01, part.rest[far]!, part.rest[far + 1]!, part.rest[far + 2]!, out);
-          const gained = (out[0] - part.rest[far]!) * fx + (out[1] - part.rest[far + 1]!) * fy + (out[2] - part.rest[far + 2]!) * fz;
-          const name = change.parts[change.parts.findIndex((candidate) => this.all.get(candidate) === part)];
-          const degrees = change.each.find((group) => group.parts.includes(name ?? ''))?.degrees ?? 0;
-          ready.angles![n] = ((gained >= 0 ? 1 : -1) * degrees * Math.PI) / 180;
+          // How a turn by the right hand sets that point out: the line's way crossed with the way from the hinge to the point.
+          const ox = part.rest[far]! - h[0];
+          const oy = part.rest[far + 1]! - h[1];
+          const oz = part.rest[far + 2]! - h[2];
+          const gained = (ay * oz - az * oy) * fx + (az * ox - ax * oz) * fy + (ax * oy - ay * ox) * fz;
+          // A far end that lies on the line, or straight toward or against the way named, sets out neither way: the
+          // file's words fit no sense of turning, so the part stands still and is named, and is not turned by a guess.
+          if (Math.abs(gained) <= 1e-6 * Math.sqrt(most)) {
+            ready.hinges![n] = new Int32Array(0);
+            if (!this.missing.includes(name)) this.missing.push(name);
+            return;
+          }
+          const degrees = change.each.find((group) => group.parts.includes(name))?.degrees ?? 0;
+          ready.angles![n] = ((gained > 0 ? 1 : -1) * degrees * Math.PI) / 180;
           this.spun.add(part);
         });
       } else if (change.kind === 'shift') {
@@ -422,7 +436,7 @@ export class PreparedChanges {
           }
           // A stiff piece keeps its shape: its normals turn with it and need no reckoning from its triangles.
           const normals = part.normals;
-          if (normals && !this.shaped.has(part)) {
+          if (normals && part.restNormals && !this.shaped.has(part)) {
             for (let o = 0; o < normals.length; o += 3) {
               turnAbout(ORIGIN, ax, ay, az, angle, normals[o]!, normals[o + 1]!, normals[o + 2]!, out);
               normals[o] = out[0];

@@ -345,8 +345,9 @@ export async function bands(list = [[4, 40], [4, 50], [4, 60], [4, 70], [4, 75],
 }
 
 /**
- * The organs under the dome at the deepest place: how many of their points rise, and how far. And, in the page's memory
- * alone, another way that is not built: the same organs carried down as stiff pieces by the dome's own 30 millimetres.
+ * The organs under the dome and the heart at the deepest place: how many of their points rise, and how far. And, in the
+ * page's memory alone, two other ways that are not built: the organs under the dome carried down as stiff pieces by the
+ * dome's own 30 millimetres, and the heart following the sheet as one stiff piece.
  */
 export async function organs() {
   const ohb = window.ohb;
@@ -363,7 +364,9 @@ export async function organs() {
   const liver = [...['ii', 'iii', 'iv', 'v', 'vi', 'vii', 'viii', 'ix'].map((n) => `hepatovenous segment ${n}`), 'caudate lobe of liver'];
   const groups = { liver: liver.map(load), stomach: [load('stomach')], spleen: [load('spleen')] };
   const under = Object.values(groups).flat();
-  const travel = () => Object.fromEntries(Object.entries(groups).map(([name, list]) => {
+  const pericardium = load('pericardium');
+  const heart = { 'wall of the ventricles': [load('wall of ventricle')], pericardium: [pericardium] };
+  const travel = () => Object.fromEntries(Object.entries({ ...groups, ...heart }).map(([name, list]) => {
     let up = 0, down = 0, rising = 0, count = 0, volume = 0, before = 0;
     for (const part of list) {
       for (let o = 0; o < part.rest.length; o += 3) {
@@ -383,12 +386,15 @@ export async function organs() {
     'as the file has it: each organ follows the sheet, point by point': process.changes,
     'not built: the liver, the stomach and the spleen go down as stiff pieces by 30 millimetres': process.changes.map((c) => (c.kind === 'follow' && c.parts.some((name) => under.some((part) => part.name === name))
       ? { kind: 'shift', curve: 'depth', parts: c.parts, direction: 'down', millimetres: 30, says: c.says, source: c.source } : c)),
+    'not built: the heart and its pericardium follow the sheet as one stiff piece': process.changes.map((c) => (c.kind === 'follow' && c.parts.includes('pericardium') ? { ...c, whole: true } : c)),
   };
+  out['at rest'] = { sheetInOrgans: (({ inside, tested }) => `${inside} of ${tested}`)(insideCount([diaphragm], under)), sheetInPericardium: (({ inside, tested }) => `${inside} of ${tested}`)(insideCount([diaphragm], [pericardium])) };
   for (const [name, changes] of Object.entries(ways)) {
     const engine = new PreparedChanges(changes, points);
     engine.pose({ depth: 1 });
     const inside = insideCount([diaphragm], under);
-    out[name] = { sheetInOrgans: `${inside.inside} of ${inside.tested}`, organs: travel() };
+    const inHeart = insideCount([diaphragm], [pericardium]);
+    out[name] = { sheetInOrgans: `${inside.inside} of ${inside.tested}`, sheetInPericardium: `${inHeart.inside} of ${inHeart.tested}`, organs: travel() };
     engine.rest();
     await new Promise((r) => setTimeout(r, 0));
   }
