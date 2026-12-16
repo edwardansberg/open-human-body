@@ -47,3 +47,52 @@ The first set's tab, by `app.mover.boundsNow` over the right capitate and the th
 ## The plan read by two readers
 
 Date: 2026-12-16, the draft before plan-1. Two sub-agents, each alone, read the draft with no network and nothing written: one against the code and data, one against the authority, scope and framework. 38 findings. Each is answered in [review](review.md), and the plan was changed with them.
+
+## Slice 1: the deep breath by the paper of 2001
+
+Date: 2026-12-16. On the owner session's approval of plan-1 at `8833179` ([approval](approval.md)). Model `77ae86f74999`. The dev server, the page shown, 380 by 719. Records: [deep-measures-380.json](trial/deep-measures-380.json); instrument of this slice: [ribs-2001.js](trial/ribs-2001.js); instrument of goal 7, run again unchanged: [deep-measures.js](/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-measures.js).
+
+### What was built
+
+- `src/content/processes/deep-breath.json`:
+  - a second source, the paper, with its conditions;
+  - the ribs' first turn, about the line from left to right, now by the paper's forward change;
+  - a new second turn, about the line forward through the same hinge, by the paper's sideways change, right after the first and before the cartilages follow;
+  - ribs two to nine by goal 7's notes of the paper's Table 1; the first as the second, the tenth as the ninth, and the eleventh by half of the tenth in both turns, the builder's; the twelfth still;
+  - "Not shown" says what the paper measured, that the model's ribs rest at other slopes, and which of the turns are the app's;
+  - the lines of the organs and of the drawing say the new numbers.
+- Tests: `tests/process.test.ts` holds the sixteen angles, written out from goal 7's notes and not from the file, the order of the two turns, and that only the ribs' turns and one line of "Not shown" cite the paper.
+- Documents: the README's line, the help dialog's entry, the guide's rule of a second turn, TD-007 and TD-008, and the runbook's line of the deep breath. The About dialog names no text of the processes, so nothing of it changed.
+
+### The two ways of the second turn, and a third
+
+By [ribs-2001.js](trial/ribs-2001.js), with the app's own hinge and sense of turning. The miss is the distance, in all three directions, from where a front end of ribs one to seven goes to where the breastbone goes by Gray, 30 mm up and 14 forward:
+
+- About the line forward through the hinge, as the file can say it and as built: 10.2 to 12.9 mm, most at the fifth rib. Each front end goes 7.2 to 11.2 mm outward; up and forward alone it misses by 1.5 to 8.8 mm.
+- About the forward line of the rib's own plane, as goal 7's trial turned it: 2.5 to 7.3 mm for ribs two to seven, 9.4 for the first. The file cannot say this line.
+- About the line from the hinge to the rib's front end: 0.8 to 8.5 mm for ribs two to seven, 15.4 for the first. The file cannot say this line either.
+- With the first rib as the second, its front end rises 22 mm where the breastbone rises 30: the first rib misses most in every way.
+
+Plan-1 sends a miss over 10 mm to the owner before the handover. Every front end of ribs one to seven misses by more than 10 mm as built.
+
+### Goal 7's measures, taken again
+
+The same instrument as goal 7, every half per cent of the breath. Before, the numbers of goal 7's evidence; now:
+
+- Gray's numbers as drawn: the dome 30.00 mm down, the manubrium 30.00 up and 14.00 forward, deepest at 50. Unchanged.
+- The lungs: 3.131 litres at rest, 4.226 at the deepest, a gain of 1.095; before 0.726. No step back.
+- The lobes' points inside bone or cartilage: 0.0053 at most, 0.0051 at rest; the mark is 0.02. Passed.
+- Gaps against rest: a rib and its cartilage 0.09 mm, a cartilage and what it sits on 0, a rib and the spine 0.33, a collarbone and the breastbone 0.3, a collarbone and its shoulder blade 0.01. Passed.
+- The diaphragm's rim: 2.0 mm from the wall, as at rest. Passed.
+- The lobes' base within 5 mm of the diaphragm: 0.9507 of its points at the least, against 0.95; before 0.958. Passed, by a hair.
+- The fifth mark: 39 of 3,392 points of the sheet inside the liver at the deepest, 28 in its segment viii; before 36; 7 at rest. Failed, as before; TD-008.
+- The organs at the deepest: of the liver's points 56 of 100 rise, by up to 36.8 mm, volume 0.964 of rest (before about half, up to 30, 0.904); the stomach 49 of 100, up to 36.8 mm, volume 1.100; the spleen 90 of 100, up to 25.1 mm (before 77, up to 20.6); the ventricles' wall 5 of 100, up to 11.4 mm, and the pericardium 6 of 100, up to 16.6, as before.
+- The state against the file at 200 places: 0 wrong rows, parts of the breath or marks. No part switches between solid and see-through.
+- Stiff pieces: no rib, collarbone or piece of the breastbone bends, to a hundredth of a millimetre.
+- A pose: 16.3 ms in the middle, 27.0 at the 95th of 100, 38.7 at most, under goal 7's 50.
+- "Leave": 89 parts back at rest, 0 mm; the view the same.
+- The two first ribs at 50: 28.30 and 28.36 mm from rest in `state().stride.moved`; before about 36. The runbook says so.
+- The rest slopes of the model's ribs two to nine: forward 34.2 to 19.9 degrees, as goal 7 found; the paper's 40 to 51.
+- The picture at the deepest place, at 380 by 719, after "Go to the chest": the chest whole, ribs, cartilages and breastbone joined, the ribs raised and spread. Looked at by the builder only.
+
+Not taken: the run at 1280 by 800. The measures are of the model's points and do not depend on the window; the times of a pose were taken at 380 by 719 only.
