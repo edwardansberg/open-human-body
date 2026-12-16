@@ -229,7 +229,7 @@ describe('the rules of a process file', () => {
     expect(marked((p) => void (p.rows[0]!.mark = 'takes up'))).toEqual([]);
     expect(marksOf(changed((p) => void (p.rows[0]!.mark = 'gives out')))).toContain('gives out');
     expect(marked((p) => void ((p.rows[0]!.mark as string) = 'burns')).join('\n')).toMatch(/"mark" is left out, "takes up" or "gives out"/);
-    expect(marked((p) => void ((p.rows[0]!.mark = 'takes up'), (p.rows[0]!.today = { says: 'A text of today, made up, says another thing of the sheet.', source: 'someone: the chapter on the sheet' }))).join('\n')).toMatch(/one row, one mark/);
+    expect(marked((p) => void ((p.rows[0]!.mark = 'takes up'), (p.rows[0]!.today = { says: 'A text of today, made up, says another thing of the sheet.', source: 'nobody: the chapter on the sheet' }))).join('\n')).toMatch(/one row, one mark/);
     const twoRows = (second: 'takes up' | 'gives out' | undefined, from: number) =>
       marked((p) => {
         p.rows[0]!.mark = 'takes up';
@@ -240,6 +240,24 @@ describe('the rules of a process file', () => {
     expect(twoRows('gives out', 60)).toEqual([]);
     expect(twoRows('gives out', 20).join('\n')).toMatch(/the part "diaphragm" is marked "takes up" and "gives out" at one place of the round: one part, one mark/);
     expect(twoRows(undefined, 20).join('\n')).toMatch(/one part, one mark/);
+    // A row that marks nothing clashes with none; a row with a text of today clashes with a row at work; a stretch over the round's end is seen; and so is one that begins off the half per cents.
+    const beside = (change: (row: Process['rows'][number]) => void) =>
+      marked((p) => {
+        const row = { ...p.rows[0]!, name: 'The sheet, again', active: [{ from: 20, to: 40 }] };
+        change(row);
+        p.rows.push(row);
+      });
+    expect(beside((row) => void ((row.mark = 'gives out'), (row.marks = false), (row.note = 'Named in words only, as a test of the rule.')))).toEqual([]);
+    expect(beside((row) => void (row.today = { says: 'A text of today, made up, says another thing of the sheet.', source: 'nobody: the chapter on the sheet' })).join('\n')).toMatch(/is marked "works" and "differs"|is marked "differs" and "works"/);
+    expect(beside((row) => void ((row.mark = 'gives out'), (row.active = [{ from: 90, to: 10 }]))).join('\n')).toMatch(/one part, one mark/);
+    expect(beside((row) => void ((row.mark = 'gives out'), (row.active = [{ from: 39.7, to: 39.9 }]))).join('\n')).toMatch(/one part, one mark/);
+    // Marks of its own or colours of its own, not both.
+    expect(
+      marked((p) => {
+        p.rows[0]!.mark = 'takes up';
+        p.colours = [{ name: 'Made up', colour: 'blue', parts: [p.takesPart[0]!.parts[0]!], says: 'A colour made up for the tests, and it stands for nothing.', source: 'builder: made up for the tests' }];
+      }).join('\n'),
+    ).toMatch(/a process has the one or the other/);
   });
 
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {

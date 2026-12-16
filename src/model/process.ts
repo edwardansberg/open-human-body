@@ -315,12 +315,13 @@ export function processFaults(process: Process, parts: readonly { name: string; 
     if (!isText(entry.says) || entry.says.length <= 20) fault('a line under "notShown" is too short');
     cited(entry.source, `not shown, "${isText(entry.says) ? entry.says.slice(0, 30) : ''}"`);
   }
-  // One part, one mark at a time: two rows that mark the same part at the same place carry the same mark.
+  // One part, one mark at a time: two rows that mark the same part at the same place carry the same mark. Looked for
+  // where a row begins: two stretches that share a place share the beginning of one of them.
   if (faults.length === 0) {
     const clashes = new Set<string>();
-    for (let step = 0; step < 200; step++) {
+    for (const place of new Set(process.rows.flatMap((row) => row.active.map((stretch) => stretch.from)))) {
       const seen = new Map<string, string>();
-      for (const row of rowsAt(process, step / 2)) {
+      for (const row of rowsAt(process, place)) {
         if (row.marks === false) continue;
         for (const name of row.parts) {
           const other = seen.get(name);
@@ -330,6 +331,8 @@ export function processFaults(process: Process, parts: readonly { name: string; 
       }
     }
     for (const clash of clashes) fault(clash);
+    // A colour of the process and a mark of the process are too near each other to be told apart in one view.
+    if ((process.colours?.length ?? 0) > 0 && process.rows.some((row) => row.mark !== undefined)) fault('has colours of its own and a row with a mark of its own: a process has the one or the other');
   }
   return faults;
 }

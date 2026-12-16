@@ -33,7 +33,7 @@ function load(name) {
 }
 
 /** Points sorted into cells; `nearest` gives the distance from a place to the nearest of them, or `reach` if none is that near. */
-function gridOf(sets, cell = 0.005) {
+export function gridOf(sets, cell = 0.005) {
   const map = new Map();
   const key = (x, y, z) => (x + 512) * 1048576 + (y + 512) * 1024 + (z + 512);
   for (const points of sets) {
@@ -78,7 +78,7 @@ function signedVolume(points, tris) {
 }
 
 /** The loops of edges that belong to one triangle only, after points at one place are taken as one. As the trial of slice 0 had it. */
-function openLoops(rest, tris) {
+export function openLoops(rest, tris) {
   const same = new Map(), id = new Int32Array(rest.length / 3);
   for (let i = 0; i < id.length; i++) {
     const k = `${Math.round(rest[i * 3] * 1e6)},${Math.round(rest[i * 3 + 1] * 1e6)},${Math.round(rest[i * 3 + 2] * 1e6)}`;
@@ -109,7 +109,7 @@ function openLoops(rest, tris) {
 }
 
 /** The volume with every loop of open edges closed by a fan to its middle. */
-function closedVolume(points, tris, loops) {
+export function closedVolume(points, tris, loops) {
   let v = signedVolume(points, tris);
   for (const loop of loops) {
     let cx = 0, cy = 0, cz = 0;
@@ -147,7 +147,7 @@ function isInside(x, y, z, solid) {
 }
 
 /** How many of every fourth point of the parts lie inside one of the solids, as they are drawn now. */
-function insideCount(parts, solids) {
+export function insideCount(parts, solids) {
   const boxed = solids.map((p) => ({ points: p.now, tris: p.tris, ...boxOf(p.now) }));
   let inside = 0, tested = 0;
   for (const part of parts) {

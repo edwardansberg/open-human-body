@@ -46,10 +46,10 @@ export interface ProcessTakesPart {
   source: string;
 }
 
-/** A part that works in a stretch of the round. */
-/** A process's two marks of its own, beside the mark of a part at work. */
+/** A process's two marks of its own, beside the mark of a part at work. A process that has colours of its own uses neither. */
 export type ProcessMark = 'takes up' | 'gives out';
 
+/** A part that works in a stretch of the round. */
 export interface ProcessRow {
   /** The name as the list shows it. */
   name: string;

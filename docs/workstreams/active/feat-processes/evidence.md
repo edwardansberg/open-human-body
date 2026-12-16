@@ -610,3 +610,139 @@ The page's console showed no error after the last measures.
 - What a learner makes of the unexplained names lactate, alanine, glutamine and ketone bodies.
 - The owner session's own look in the page.
 
+## The second mark of "After a meal", on the owner session's word of 2026-12-16
+
+Date: 2026-12-16. Built at `ad001ee`, reviewed and repaired in the commit that brings this section. The owner session's words are in the [approval](approval.md), last section.
+
+### What was built
+
+- A row of a process file may carry `mark`: `"takes up"` or `"gives out"`. The part is drawn in that mark's colour: a blue for a part that takes up or stores (`#1f9ad6`), a red-orange for a part that gives out (`#cf4c0b`). A row without it is a part at work, in yellow as before. The four marks that a process can show, works, differs, takes up and gives out, stand ten steps of brightness apart (CIE L* 80, 70, 60, 50), so none is told from another by its hue alone; a test holds that.
+- The legend in the view names each mark that the file uses, with a sign of its own: "▲ Works in this part of the round", "◄ Takes up or stores", "► Gives out". The list of rows shows each row's sign and the same words.
+- `state().stride` names the rows at work that take up and those that give out, as `takesUp` and `givesOut`.
+- Three rules of the form, each with a test: the mark is one of the two words; a row with a text of today has no mark; two rows that mark the same part at the same place carry the same mark. After the review a fourth: a file with colours of its own has no mark.
+
+### Which row bears which mark, each from its own words
+
+- The stomach: takes up. Its words: "stores the meal for a time" (Gray p. 1100). The mark's own words are "takes up or stores"; the row's note now says that its colour stands for storing and that the taking up is the small intestine's.
+- The duodenum, with the bile and the pancreas's juice: works. Its words have the bile and the juice poured into it; the note now says that it takes up too, as a part of the small intestine.
+- The jejunum and the ileum: takes up. "its products are absorbed" (Gray p. 1100).
+- The portal vein: works. It carries.
+- The pancreas, after the meal, and in the fasting state: gives out. "gives out insulin".
+- The liver, after the meal: takes up. "stores on average half of the meal's glucose as glycogen".
+- The skeletal muscles, after the meal: takes up. "take up glucose".
+- The body's fat, after the meal: takes up, in words only. "the meal's fats are stored in it".
+- The brain: takes up, through the whole round. "it takes 45 to 60 per cent of the glucose that the tissues take up".
+- The liver, in the fasting state: gives out. "gives out about 80 per cent of the glucose that enters the blood".
+- The kidneys, in the fasting state: gives out. "give out about 20 per cent"; the note now says that they also take up 10 to 15 per cent of what the tissues take, and are marked for what the row says.
+- The body's fat, in the fasting state: gives out, in words only. "gives out fatty acids".
+- The skeletal muscles, in the fasting state: works. The owner session asked which mark the review's words bear. They bear both: by section 3 of the review, as the notes hold it, the muscles take their fuel from fatty acids and give lactate, alanine and glutamine back to the liver. A part that the text has take and give is marked as at work; the row's note and "How it is drawn" say so, and say that it is this app's choice.
+
+So at 40 per cent the liver and the limbs' muscles are blue and the pancreas red-orange; at 80 per cent the liver, the pancreas and the kidneys are red-orange, the limbs' muscles yellow, the brain blue.
+
+### The pictures
+
+Before, at `7cac735`: [40 per cent](pictures/meal-40-fed.png), [80 per cent](pictures/meal-80-fasting.png). After: [18 per cent](pictures/meal-18-the-way-two-marks.png), [40 per cent](pictures/meal-40-fed-two-marks.png), [80 per cent](pictures/meal-80-fasting-two-marks.png). The pictures after were taken at `ad001ee`; the review's repairs changed notes and rules and no mark.
+
+### Measured in the page, after the review's repairs
+
+Pane shown, 2026-12-16, at 380 by 719 and at 1280 by 800, by [the instrument](trial/meal-measures.js); records [380](trial/meal-round-380.json), [1280](trial/meal-round-1280.json).
+
+- At all 200 places: 0 wrong rows, 0 wrong parts of the round, 0 parts marked or unmarked against the file, 0 parts drawn in another mark than their row's, 0 places where `takesUp` or `givesOut` differ from the file. Passed at both sizes.
+- Parts in each mark: at 18 per cent 93 take up and 8 work; at 40 per cent 282 take up, 8 work, 1 gives out; at 80 per cent 180 work, 86 take up, 12 give out.
+- No part switches between solid and see-through; the kinds of look are those of slice 5. A pose takes 0.4 ms at most. After "Leave" the state, the view and every part's look are as before the choice, the run begun with all five layers on.
+- The legend reads the three lines above; no overflow at 380 by 719. The heart's, breathing's and walking's legends were read at `ad001ee` and are unchanged.
+
+### The review, by two readers, and what the builder did with it
+
+Two readers, one on the code and one on the content against the notes, at `ad001ee`; eighteen findings. I checked each in the files myself; all were true. Repaired:
+
+- The two new colours lie near a process's own blue and red (brightness 50.05 against 49.53, and 60.12 against 52.51). No file has both today. Now a rule: a file with colours has no mark; a test; a sentence in the guide.
+- The rule "one part, one mark" looked at the 200 half per cents only, and a stretch may begin anywhere. It now looks where each row begins, which finds every shared place. Tests added for a row that marks nothing, a row with a text of today, a stretch over the round's end and a stretch off the half per cents.
+- The kidneys, the stomach and the duodenum: each marked for one thing while the texts have it do another too. Each row's note now says so, in words that the notes carry (sources.md, the lines on Gray p. 1100 and on the review's sections 3 and 4.6.1). The marks themselves stand; they are put to the owner session below.
+- The fasting muscles' note and the line under "How it is drawn" now say that "both, so at work" is this app's choice.
+- The panel now takes a row's mark from its text of today first, as the model does. The scripting page names `takesUp` and `givesOut`. The guide's paragraph on `mark` says what the code does. A comment had slipped off its type; the brightness comment and the test's title now say "among those shown together".
+
+Not changed: the legend names a mark that only a row in words carries; in this file both marks are also drawn. The guide says it.
+
+### For the owner session's decision
+
+Three marks follow the letter of the owner's rule and a reader found each open to another reading. Each now carries a note. Recommended: as built.
+
+- The stomach, "takes up" on Gray's word "stored". The other way: "works", since it takes nothing of the meal up.
+- The kidneys in the fasting state, "gives out". The other way: "works" by the both-rule, since the notes also have them take glucose up.
+- The duodenum, "works", while the rest of the small intestine "takes up". The other way: say the absorbing in its words too and mark it "takes up".
+
+### What entered the repository with the second mark from a text or a data set
+
+- No new text was read, and nothing was downloaded. The three new notes restate what the notes of slice 5 already hold from Gray (public domain) and from the review of 2021 (CC BY 4.0, cited for facts, no copy kept).
+
+### Checks
+
+On the tree of the commit that brings this section, but for the lines of the documents: `npm run check` Passed, 17 test files, 418 tests; `npm run smoke` Passed. The build's warning about the script's size stands (1,051 kB against the project's mark of 900 kB); it fails nothing.
+
+### Not verified
+
+- Walking and running were not measured again against their record after the second mark; the change touches their legend's code only by a type, and their tests pass.
+- Whether the two colours read apart for a person who sees colours otherwise: held by brightness and by the signs, not tried with a person.
+- The owner session's own look.
+
+## Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers
+
+Date: 2026-12-16. Nothing of slice 6 is built in the app. The trial is [a script](trial/deep-trial.js) that the page of the builder's preview reads; its record is [deep-trial.json](trial/deep-trial.json), taken at 1280 by 800 with the pane shown, on the model as on the branch. It holds nothing of the table of 2001 and does not load the script that does.
+
+The owner session's word: "If the trial shows that the chest cannot stay whole within the plan's marks, or that it needs more than this one slice, stop and tell me with its numbers." The trial shows both. I stopped.
+
+### What Gray gives, and what the trial set
+
+Gray, "Deep Respiration", p. 408, read again by myself and saved in the [notes](sources.md): the dome 30 mm down; the manubrium 30 mm up and 14 mm forward; the angle under the ribs 26 mm wider at 30 mm below the joint of the sternum's body and the xiphoid process; all ribs raised but the last. No angle for a rib.
+
+The trial's own choices, each the builder's: each of the ribs 1 to 7 turns about the left-right line through its head, by the angle that carries its front end nearest to Gray's 30 up and 14 forward: 26.4, 15.6, 12.8, 11.0, 10.1, 9.8 and 10.2 degrees, and the ends miss the sternum's place by 0.2 to 4.3 mm; ribs 8 to 10 as the seventh; the eleventh half of it; the twelfth still. The sternum goes by Gray's numbers, the cartilages follow ribs and sternum, the diaphragm sinks by breathing's own change with 30 mm, the lobes and the organs under the dome follow as in the quiet breath.
+
+### The plan's five marks, at 21 places from rest to the deepest
+
+- The lobes' volume: 3.131 litres at rest, 4.167 at the deepest, a gain of 1.036, no step back. Passed.
+- Lobes' points inside bone or cartilage: 0.0051 at rest, 0.0053 at most, against 0.02. Passed.
+- Hard joints: rib and cartilage at most 0.09 mm farther than at rest, cartilage and what it sits on 0.02 mm, the diaphragm's rim 2.0 mm as at rest. Passed.
+- The lobes' base within 5 mm of the diaphragm: 0.9523 of the points at the least, against 0.95. Passed, narrowly; the worst points lie 50 mm or more away, at the right front, where the front wall rises and the dome sinks.
+- The diaphragm's points inside the liver, the stomach or the spleen: 185 of 3,392 at the deepest against 7 at rest. Failed.
+
+What was tried for the fifth mark, without choosing a number to pass it: the ribs are not the cause (with the lower ribs still, 185 again). The cause is the steep fold of the sheet between its held rim and the dome 30 mm lower. Holding a wider band of the sheet to the wall: with 4 to 80 mm in place of 4 to 40, 13 of 3,392 and a gain of 0.689 litres; with 4 to 96 mm, 8 of 3,392, a gain of 0.588 litres, and the dome then sinks 26.0 mm, not Gray's 30. No setting tried gives both Gray's 30 mm and the mark.
+
+### What must follow the ribs
+
+- The collarbones. By the engine's "follow" after the manubrium and the shoulder blades the joints hold, but the bone bends: distances between its own points change by up to 27.5 mm. As a stiff piece turned about its end at the shoulder blade, 13.4 degrees up and 5.3 forward, its other end misses the manubrium by 4.0 mm. So the collarbones need what the ribs need: a new kind of change, a turn of a part about a line through its own hinge. The engine has none.
+- The chest's muscles. 90 parts of the muscles' layer lie within 3 mm of the moving wall, 259,009 points: the three sheets of intercostals, the pectorals, the serrati, the abdominal muscles, the scalenes, the latissimus, the trapezius, the back's muscles and their fasciae. Following the bones within 20 mm point by point, the muscles go no deeper into bone than at rest (7,963 of 64,782 tested points against 8,152), and of the 38,849 points that touch bone at rest the middle one ends 1.3 mm from it, the 95th of 100 at 2.3 mm, the worst 21.8 mm. But the surface does not stay whole: a point farther than 20 mm from a bone stays where it was, and the ribs and cartilages come through the pectorals and the belly's wall. The pictures show it: [at rest](pictures/deep-trial-rest-muscles.png), [the deepest breath](pictures/deep-trial-deepest-muscles.png). Without the muscles the chest reads well: [at rest](pictures/deep-trial-rest.png), [the deepest](pictures/deep-trial-deepest.png).
+- What the trial did not move and what lies at the moved wall: 47 parts of the skeleton's layer (the intercostal membranes, the ligaments of the ribs' heads, the capsules), 33 of the nerves' (the intercostal nerves), 57 of the vessels' (the intercostal arteries and veins), 13 of the organs' (the pleura with 9,238 points). Each would stay behind a moved wall, as the muscles would, unless it follows too.
+
+### The time of a pose
+
+P11 asks me to come to the owner above 50 ms. The chest alone, with new normals: 21.6 ms in the middle, 24.6 at most. With the 90 muscle parts following: 76.8 ms in the middle, 82.7 at most, pane shown. Preparing takes about 2 seconds once.
+
+### Gray's 26 mm
+
+Not reachable in this model by any turn of the ribs: at 30 mm below the joint the model's rim is the seventh cartilages close to the sternum, 40.3 mm apart, and they go with the sternum; the width there changed by 0 mm. It would be said under "Not shown".
+
+### What the trial says, in short
+
+- The bones, the cartilages, the lobes and the dome can show Gray's deepest breath, with a new kind of change for ribs and collarbones.
+- The fifth mark of P5 fails at Gray's 30 mm, by 185 points against 7. It passes only with a dome that sinks less than Gray says, or as a named exception, as the quiet breath's one point was.
+- With the muscles' layer on, the chest does not stay whole unless the muscles are moved by something better than following, and a pose then costs more than P11's 50 ms. That is more than this one slice.
+
+### For the owner session's decision
+
+- A. The deep breath with the muscles' layer left off, as the heart's beat does: bones, cartilages, lobes, dome and the organs under it; the muscles named in the rows and in words, not marked in the view; the new kind "turn" for ribs and collarbones; Gray's 26 mm and the unmoved soft parts under "Not shown". The fifth mark is then the owner's to decide: Gray's 30 mm with a named exception (185 points of 3,392 inside the organs under the dome, seen from below only), or the wider band that passes it and sinks the dome 26 mm with 0.59 litres gained. One slice. Recommended, with Gray's 30 mm and the exception named in the panel.
+- B. The deep breath with the muscles: a way to move 90 muscle parts with the wall that keeps the surface whole and a pose under 50 ms. Not one slice; I would plan it as a goal's part of its own and cannot say today that it succeeds.
+- C. No deep breath in this goal: the trial's findings go into "Not shown" of quiet breathing and into the debt list, and the goal closes with slice 7.
+
+With it, the owner's question to me: should the quiet breath's ribs rise by a share of the deep breath? Gray gives 12.5 mm of the dome in a quiet breath against 30 mm in the deepest, a share of 0.42, and no measure of the ribs in a quiet breath. A share of the ribs' turn would be the builder's number on the builder's angles. With the muscles' layer on, which quiet breathing shows, even a small turn meets the same question of the muscles as above. Recommended: the quiet breath's ribs stay still, as accepted, with the sentence under "Not shown"; decide again only if B is ever built.
+
+### What entered the repository in the trial from a text or a data set
+
+- Gray 1918, p. 408 (public domain): the passage on deep respiration, in words and three short quotations, in the notes; its three numbers in the trial's script.
+- Nothing downloaded. Nothing of the table of 2001. No file of the app changed for slice 6.
+
+### Not verified
+
+- A deep breath's time: no text read gives one.
+- The pose time in the hidden pane, which P11 names; the numbers above are with the pane shown.
+- Whether option A's picture of the chest satisfies a learner without the muscles: the owner's look.

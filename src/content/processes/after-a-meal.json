@@ -398,7 +398,7 @@
       ],
       "does": "stores the meal for a time, and the first stages of digestion take place in it",
       "mark": "takes up",
-      "note": "No text read says how long the meal stays: how long the stomach is marked is this app's choice.",
+      "note": "No text read says how long the meal stays: how long the stomach is marked is this app's choice. Its colour stands for storing the meal, Gray's word; the taking up is the small intestine's.",
       "source": "gray: p. 1100, The Digestive Apparatus"
     },
     {
@@ -419,7 +419,7 @@
         }
       ],
       "does": "is the first part of the small intestine: the bile, which comes from the liver straight or by way of the gall-bladder, and the pancreas's juice are poured into it by one opening and aid in digestion",
-      "note": "The model has no common bile duct: the ducts above it are marked. The liver and the pancreas, which make the bile and the juice, are marked only later, where the texts say what they do with the meal's glucose: that is this app's choice.",
+      "note": "The model has no common bile duct: the ducts above it are marked. The liver and the pancreas, which make the bile and the juice, are marked only later, where the texts say what they do with the meal's glucose: that is this app's choice. The duodenum takes up too, as a part of the small intestine; it is marked here, with the ducts, as at work.",
       "source": "gray: pp. 1188 and 1198 to 1199, the bile and the common opening of the two ducts; p. 1199, the pancreatic juice"
     },
     {
@@ -859,6 +859,7 @@
       ],
       "does": "make new glucose and give out about 20 per cent of the glucose that enters the blood",
       "mark": "gives out",
+      "note": "They also take up 10 to 15 per cent of the glucose that the tissues take; they are marked for what this row says of them, the giving out.",
       "source": "dimitriadis: section 3, The Postabsorptive (Fasting) State"
     },
     {
@@ -1052,7 +1053,7 @@
         }
       ],
       "does": "take their fuel from fatty acids and give three substances, lactate, alanine and glutamine, back to the liver, which makes glucose from them",
-      "note": "The text has them take and give here, so they are marked as at work and in neither of the two other colours.",
+      "note": "The review has them take their fuel and give three substances: a part that the text has take and give is marked as at work, by this app's choice.",
       "source": "dimitriadis: section 3, The Postabsorptive (Fasting) State"
     },
     {
@@ -1083,7 +1084,7 @@
       "source": "builder: no text read gives how long the meal stays in the stomach or the intestine; the times in the rows' words are the text's"
     },
     {
-      "says": "A part is drawn in one of three marks, by what its row's text says of it: it takes something up or stores it, it gives something out, or it works. Where the text has a part do both, as the skeletal muscles in the fasting state, it is marked as at work.",
+      "says": "A marked part has one of three colours, by what its row's words say of it: it takes something up or stores it, it gives something out, or it works. Where a row's words have a part do both, as the skeletal muscles in the fasting state, it is marked as at work: this app's choice.",
       "source": "builder: the two marks are the owner's word; which row bears which is read from the row's own text"
     }
   ],

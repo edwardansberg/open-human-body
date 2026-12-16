@@ -25,6 +25,9 @@ export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: s
   'gives out': { sign: '►', label: 'Gives out', meaning: 'the text has this part give something out here' },
 };
 
+/** The mark of a process's row in the list: a text of today that differs comes before a mark of the process's own. */
+const markOfRow = (row: { today?: unknown; mark?: ProcessMarkName }): ProcessMarkName => (row.today ? 'differs' : (row.mark ?? 'works'));
+
 const SHOW_TITLE = 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.';
 
 export interface MoveSlider {
@@ -538,14 +541,14 @@ export class MovePanel {
             ...body.rows.map((row) =>
               h(
                 'li',
-                { class: (row.mark ?? 'works') !== 'works' ? `mark-${(row.mark ?? 'works').replace(' ', '-')}` : row.unmarked ? '' : 'mark-works' },
+                { class: markOfRow(row) !== 'works' ? `mark-${markOfRow(row).replace(' ', '-')}` : row.unmarked ? '' : 'mark-works' },
                 h(
                   'button',
                   { type: 'button', title: 'Select this part', onclick: select(row.parts) },
-                  ...((row.mark ?? 'works') !== 'works' || !row.unmarked ? [h('span', { class: 'mark-sign' }, MARK_LABELS[row.mark ?? 'works'].sign), ' '] : []),
+                  ...(markOfRow(row) !== 'works' || !row.unmarked ? [h('span', { class: 'mark-sign' }, MARK_LABELS[markOfRow(row)].sign), ' '] : []),
                   displayName(row.name),
                 ),
-                h('span', { class: 'move-kind' }, (row.mark ?? 'works') !== 'works' ? `${MARK_LABELS[row.mark ?? 'works'].label}${row.unmarked ? '; not marked' : ''}` : row.unmarked ? 'Named, not marked' : 'Works'),
+                h('span', { class: 'move-kind' }, markOfRow(row) !== 'works' ? `${MARK_LABELS[markOfRow(row)].label}${row.unmarked ? '; not marked' : ''}` : row.unmarked ? 'Named, not marked' : 'Works'),
                 h('p', {}, sentence(row.does)),
                 row.today ? h('p', { class: 'move-today' }, `${sentence(row.today.says)} (${cite(row.today.source)})`) : '',
                 row.note ? h('p', { class: 'move-note' }, row.note) : '',

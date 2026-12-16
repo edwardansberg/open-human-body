@@ -1,0 +1,580 @@
+{
+ "revision": "77ae86f74999",
+ "size": [
+  1280,
+  800
+ ],
+ "hidden": false,
+ "ribs": [
+  {
+   "rib": 1,
+   "frontUpDegrees": 26.42,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 1.87
+  },
+  {
+   "rib": 2,
+   "frontUpDegrees": 15.6,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 1.46
+  },
+  {
+   "rib": 3,
+   "frontUpDegrees": 12.81,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 0.24
+  },
+  {
+   "rib": 4,
+   "frontUpDegrees": 10.98,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 0.41
+  },
+  {
+   "rib": 5,
+   "frontUpDegrees": 10.05,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 1.18
+  },
+  {
+   "rib": 6,
+   "frontUpDegrees": 9.82,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 2.24
+  },
+  {
+   "rib": 7,
+   "frontUpDegrees": 10.16,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": 4.26
+  },
+  {
+   "rib": 8,
+   "frontUpDegrees": 10.16,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": null
+  },
+  {
+   "rib": 9,
+   "frontUpDegrees": 10.16,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": null
+  },
+  {
+   "rib": 10,
+   "frontUpDegrees": 10.16,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": null
+  },
+  {
+   "rib": 11,
+   "frontUpDegrees": 5.08,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": null
+  },
+  {
+   "rib": 12,
+   "frontUpDegrees": 0,
+   "frontOutwardDegrees": 0,
+   "sideUpDegrees": 0,
+   "frontEndMissesTheSternumByMm": null
+  }
+ ],
+ "gray": {
+  "manubrium": {
+   "upMm": 30,
+   "forwardMm": 14
+  },
+  "widerUnderTheRibsMm": 0,
+  "domeDownMm": 30
+ },
+ "widthUnderTheRibsAtRestMm": 40.27,
+ "asDrawn": {
+  "litres": {
+   "atRest": 3.131,
+   "deepest": 4.167,
+   "gain": 1.036,
+   "largestStepBack": 0
+  },
+  "lobesInHard": {
+   "atRest": 0.0051,
+   "most": 0.0053
+  },
+  "domeInOrgans": {
+   "atRest": "7 of 3392",
+   "deepest": "185 of 3392"
+  },
+  "base": {
+   "shareAtRest": 0.9996,
+   "shareLeast": 0.9523,
+   "worstMm": 50
+  },
+  "rimToWallMm": {
+   "atRest": 2,
+   "most": 2
+  },
+  "domeDownMm": 30,
+  "joints": {
+   "rib and its cartilage": {
+    "fartherMm": 0.09,
+    "atRestMm": 0.06,
+    "pair": "right first costal cartilage",
+    "at": 0.95
+   },
+   "cartilage and what it sits on": {
+    "fartherMm": 0.02,
+    "atRestMm": 0.22,
+    "pair": "left costal cartilage of ninth rib",
+    "at": 0.9
+   },
+   "collarbone and manubrium": {
+    "fartherMm": 14.91,
+    "atRestMm": 0.43,
+    "pair": "left clavicle",
+    "at": 0
+   },
+   "collarbone and shoulder blade": {
+    "fartherMm": 0,
+    "atRestMm": 2.8,
+    "pair": "left clavicle",
+    "at": 0
+   }
+  }
+ },
+ "timeChestAlone": {
+  "middleMs": 21.6,
+  "mostMs": 24.6,
+  "hidden": false
+ },
+ "band4to80": {
+  "litres": {
+   "atRest": 3.131,
+   "deepest": 3.82,
+   "gain": 0.689,
+   "largestStepBack": 0
+  },
+  "lobesInHard": {
+   "atRest": 0.0051,
+   "most": 0.0051
+  },
+  "domeInOrgans": {
+   "atRest": "7 of 3392",
+   "deepest": "13 of 3392"
+  },
+  "base": {
+   "shareAtRest": 0.9996,
+   "shareLeast": 0.9627,
+   "worstMm": 50
+  },
+  "rimToWallMm": {
+   "atRest": 2,
+   "most": 2
+  },
+  "domeDownMm": 29.73,
+  "joints": {
+   "rib and its cartilage": {
+    "fartherMm": 0.09,
+    "atRestMm": 0.06,
+    "pair": "right first costal cartilage",
+    "at": 0.95
+   },
+   "cartilage and what it sits on": {
+    "fartherMm": 0.02,
+    "atRestMm": 0.22,
+    "pair": "left costal cartilage of ninth rib",
+    "at": 0.9
+   },
+   "collarbone and manubrium": {
+    "fartherMm": 14.91,
+    "atRestMm": 0.43,
+    "pair": "left clavicle",
+    "at": 0
+   },
+   "collarbone and shoulder blade": {
+    "fartherMm": 0,
+    "atRestMm": 2.8,
+    "pair": "left clavicle",
+    "at": 0
+   }
+  }
+ },
+ "band4to96": {
+  "litres": {
+   "atRest": 3.131,
+   "deepest": 3.719,
+   "gain": 0.588,
+   "largestStepBack": 0
+  },
+  "lobesInHard": {
+   "atRest": 0.0051,
+   "most": 0.0051
+  },
+  "domeInOrgans": {
+   "atRest": "7 of 3392",
+   "deepest": "8 of 3392"
+  },
+  "base": {
+   "shareAtRest": 0.9996,
+   "shareLeast": 0.9715,
+   "worstMm": 50
+  },
+  "rimToWallMm": {
+   "atRest": 2,
+   "most": 2
+  },
+  "domeDownMm": 26.03,
+  "joints": {
+   "rib and its cartilage": {
+    "fartherMm": 0.09,
+    "atRestMm": 0.06,
+    "pair": "right first costal cartilage",
+    "at": 0.95
+   },
+   "cartilage and what it sits on": {
+    "fartherMm": 0.02,
+    "atRestMm": 0.22,
+    "pair": "left costal cartilage of ninth rib",
+    "at": 0.9
+   },
+   "collarbone and manubrium": {
+    "fartherMm": 14.91,
+    "atRestMm": 0.43,
+    "pair": "left clavicle",
+    "at": 0
+   },
+   "collarbone and shoulder blade": {
+    "fartherMm": 0,
+    "atRestMm": 2.8,
+    "pair": "left clavicle",
+    "at": 0
+   }
+  }
+ },
+ "lowerRibsStill": {
+  "litres": {
+   "atRest": 3.131,
+   "deepest": 4.229,
+   "gain": 1.098,
+   "largestStepBack": 0
+  },
+  "lobesInHard": {
+   "atRest": 0.0051,
+   "most": 0.0053
+  },
+  "domeInOrgans": {
+   "atRest": "7 of 3392",
+   "deepest": "185 of 3392"
+  },
+  "base": {
+   "shareAtRest": 0.9996,
+   "shareLeast": 0.9484,
+   "worstMm": 50
+  },
+  "rimToWallMm": {
+   "atRest": 2,
+   "most": 2
+  },
+  "domeDownMm": 30,
+  "joints": {
+   "rib and its cartilage": {
+    "fartherMm": 0.09,
+    "atRestMm": 0.06,
+    "pair": "right first costal cartilage",
+    "at": 0.95
+   },
+   "cartilage and what it sits on": {
+    "fartherMm": 0.02,
+    "atRestMm": 0.22,
+    "pair": "left costal cartilage of ninth rib",
+    "at": 0.9
+   },
+   "collarbone and manubrium": {
+    "fartherMm": 14.91,
+    "atRestMm": 0.43,
+    "pair": "left clavicle",
+    "at": 0
+   },
+   "collarbone and shoulder blade": {
+    "fartherMm": 0,
+    "atRestMm": 2.8,
+    "pair": "left clavicle",
+    "at": 0
+   }
+  }
+ },
+ "collarbonesAsStiffPieces": [
+  {
+   "name": "left clavicle",
+   "lengthMm": 148.47,
+   "endUpDegrees": 13.44,
+   "endForwardDegrees": 5.3,
+   "endMissesTheManubriumByMm": 4.03,
+   "endGoesSidewaysMm": 3.29
+  },
+  {
+   "name": "right clavicle",
+   "lengthMm": 147.96,
+   "endUpDegrees": 13.44,
+   "endForwardDegrees": 5.35,
+   "endMissesTheManubriumByMm": 3.92,
+   "endGoesSidewaysMm": -3.2
+  }
+ ],
+ "muscles": {
+  "muscles": 90,
+  "points": 259009,
+  "pointsInsideBone": {
+   "atRest": "8152 of 64782",
+   "now": "7963 of 64782"
+  },
+  "touchingPoints": 38849,
+  "farFromBoneMm": {
+   "middle": 1.32,
+   "p95": 2.34,
+   "most": 21.75
+  },
+  "worstMuscles": [
+   [
+    "right sternothyroid",
+    21.75,
+    20
+   ],
+   [
+    "left sternothyroid",
+    21.5,
+    26
+   ],
+   [
+    "internal intercostal muscle",
+    17.85,
+    6967
+   ],
+   [
+    "right sternohyoid",
+    17.78,
+    23
+   ],
+   [
+    "sternocostal part of left pectoralis major",
+    17.6,
+    403
+   ],
+   [
+    "innermost intercostal muscle",
+    15.25,
+    5242
+   ],
+   [
+    "left sternohyoid",
+    13.72,
+    20
+   ],
+   [
+    "left transversus thoracis",
+    13.63,
+    230
+   ]
+  ],
+  "collarbones": [
+   {
+    "name": "left clavicle",
+    "movedMostMm": 33.11,
+    "lengthsChangedByAtMostMm": 27.54
+   },
+   {
+    "name": "right clavicle",
+    "movedMostMm": 33.11,
+    "lengthsChangedByAtMostMm": 26.94
+   }
+  ]
+ },
+ "musclesList": [
+  "abdominal part of left pectoralis major (112 of 774)",
+  "abdominal part of right pectoralis major (106 of 774)",
+  "clavicular part of left deltoid (342 of 872)",
+  "clavicular part of left pectoralis major (133 of 878)",
+  "clavicular part of right deltoid (349 of 872)",
+  "clavicular part of right pectoralis major (137 of 878)",
+  "descending part of left trapezius (48 of 1701)",
+  "descending part of right trapezius (55 of 1703)",
+  "diaphragmatic fascia (1 of 2428)",
+  "external intercostal muscle (11580 of 18565)",
+  "innermost intercostal muscle (8400 of 15288)",
+  "internal intercostal muscle (8999 of 14250)",
+  "left cervical rotator (2 of 413)",
+  "left clavipectoral fascia (130 of 677)",
+  "left deltoid fascia (22 of 1848)",
+  "left external oblique (821 of 9503)",
+  "left iliocostalis cervicis (60 of 352)",
+  "left iliocostalis lumborum (126 of 1756)",
+  "left iliocostalis thoracis (380 of 911)",
+  "left internal abdominal oblique muscle (898 of 13292)",
+  "left investing abdominal fascia (61 of 5747)",
+  "left latissimus dorsi muscle (192 of 10363)",
+  "left longissimus capitis (3 of 302)",
+  "left longissimus cervicis (44 of 326)",
+  "left longissimus thoracis (332 of 2546)",
+  "left pectoral fascia (84 of 1424)",
+  "left pectoralis minor (206 of 806)",
+  "left platysma (185 of 1955)",
+  "left rectus abdominis muscle (1785 of 9287)",
+  "left rhomboid major (1 of 803)",
+  "left scalenus anterior (16 of 302)",
+  "left scalenus medius (34 of 302)",
+  "left scalenus posterior (40 of 302)",
+  "left semispinalis thoracis (58 of 787)",
+  "left serratus anterior (505 of 4036)",
+  "left serratus posterior inferior (136 of 1540)",
+  "left serratus posterior superior (143 of 963)",
+  "left sternocleidomastoid (76 of 924)",
+  "left sternohyoid (30 of 302)",
+  "left sternothyroid (43 of 302)",
+  "left subclavius (134 of 302)",
+  "left subcutaneous acromial bursa (36 of 302)",
+  "left subscapularis (214 of 990)",
+  "left superficial investing cervical fascia (55 of 1770)",
+  "left supraspinatus (2 of 445)",
+  "left transversus abdominis muscle (1884 of 15952)",
+  "left transversus thoracis (396 of 658)",
+  "linea alba (113 of 997)",
+  "right clavipectoral fascia (122 of 677)",
+  "right deltoid fascia (28 of 1848)",
+  "right external oblique (723 of 9504)",
+  "right iliocostalis cervicis (69 of 353)",
+  "right iliocostalis lumborum (129 of 1756)",
+  "right iliocostalis thoracis (396 of 903)",
+  "right internal abdominal oblique muscle (920 of 13319)",
+  "right investing abdominal fascia (78 of 5747)",
+  "right latissimus dorsi muscle (206 of 10352)",
+  "right longissimus capitis (2 of 302)",
+  "right longissimus cervicis (34 of 327)",
+  "right longissimus thoracis (317 of 2544)",
+  "right pectoral fascia (76 of 1424)",
+  "right pectoralis minor (225 of 792)",
+  "right platysma (193 of 1979)",
+  "right rectus abdominis muscle (1613 of 9303)",
+  "right rhomboid major (1 of 803)",
+  "right scalenus anterior (14 of 302)",
+  "right scalenus medius (36 of 302)",
+  "right scalenus posterior (43 of 302)",
+  "right semispinalis thoracis (40 of 786)",
+  "right serratus anterior (787 of 4035)",
+  "right serratus posterior inferior (141 of 1558)",
+  "right serratus posterior superior (158 of 963)",
+  "right sternocleidomastoid (84 of 926)",
+  "right sternohyoid (37 of 302)",
+  "right sternothyroid (44 of 302)",
+  "right subclavius (141 of 302)",
+  "right subcutaneous acromial bursa (36 of 302)",
+  "right subscapularis (218 of 990)",
+  "right superficial investing cervical fascia (49 of 1770)",
+  "right transversus abdominis muscle (1816 of 15956)",
+  "right transversus thoracis (407 of 659)",
+  "set of left levatores costarum breves (256 of 550)",
+  "set of left levatores costarum longi (405 of 1036)",
+  "set of right levatores costarum breves (243 of 554)",
+  "set of right levatores costarum longi (396 of 1036)",
+  "sternocostal part of left pectoralis major (694 of 3562)",
+  "sternocostal part of right pectoralis major (701 of 3560)",
+  "thoracic rotator (31 of 2346)",
+  "transverse part of left trapezius (6 of 1103)",
+  "transverse part of right trapezius (10 of 1102)"
+ ],
+ "timeWithMuscles": {
+  "middleMs": 76.8,
+  "mostMs": 82.7,
+  "hidden": false
+ },
+ "atTheWallAndNotMoved": {
+  "skeleton": {
+   "parts": 47,
+   "points": 12193,
+   "names": [
+    "right external intercostal membrane (2277)",
+    "left external intercostal membrane (2188)",
+    "left internal intercostal membrane (1351)",
+    "right internal intercostal membrane (1342)",
+    "right radiate ligament of head of rib (503)",
+    "left radiate ligament of head of rib (502)",
+    "seventh thoracic vertebra (266)",
+    "third thoracic vertebra (214)",
+    "left articular capsule of sternoclavicular joint (175)",
+    "eighth thoracic vertebra (173)",
+    "intervertebral disk of sixth thoracic vertebra (172)",
+    "second thoracic vertebra (162)",
+    "right articular capsule of sternoclavicular joint (160)",
+    "sixth thoracic vertebra (159)"
+   ]
+  },
+  "nervous": {
+   "parts": 33,
+   "points": 8565,
+   "names": [
+    "left intercostal nerves (3294)",
+    "right intercostal nerves (3274)",
+    "left sympathetic trunk (156)",
+    "left subclavian nerve (148)",
+    "right sympathetic trunk (146)",
+    "right subclavian nerve (129)",
+    "left sympathetic nerves (127)",
+    "left medial pectoral nerve (117)",
+    "right sympathetic nerves (117)",
+    "right medial pectoral nerve (111)",
+    "right inferior subscapular nerve (105)",
+    "left inferior subscapular nerve (93)",
+    "right roots of brachial plexus (85)",
+    "left roots of brachial plexus (83)"
+   ]
+  },
+  "vessels": {
+   "parts": 57,
+   "points": 8766,
+   "names": [
+    "set of anterior intercostal veins (2810)",
+    "posterior intercostal arteries (2230)",
+    "left parasternal nodes (547)",
+    "right parasternal nodes (534)",
+    "left first posterior intercostal artery (229)",
+    "right first posterior intercostal artery (210)",
+    "right musculophrenic vein (184)",
+    "left superior intercostal vein (174)",
+    "left musculophrenic vein (170)",
+    "left second posterior intercostal artery (142)",
+    "right superior intercostal vein (131)",
+    "right musculophrenic artery (124)",
+    "right second posterior intercostal artery (114)",
+    "left musculophrenic artery (96)"
+   ]
+  },
+  "organs": {
+   "parts": 13,
+   "points": 9436,
+   "names": [
+    "pleura (9238)",
+    "right lobe of thymus (52)",
+    "right posterior segmental bronchial tree (30)",
+    "left lobe of thymus (23)",
+    "left apical segmental bronchial tree (19)",
+    "left lateral basal segmental bronchial tree (19)",
+    "inferior lingular bronchial tree (10)",
+    "right apical segmental bronchial tree (10)",
+    "ascending colon (8)",
+    "left posterior segmental bronchial tree (8)",
+    "descending colon (7)",
+    "right superior segmental bronchial tree (7)",
+    "left anterior segmental bronchial tree (5)"
+   ]
+  }
+ }
+}

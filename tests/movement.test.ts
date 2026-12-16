@@ -730,7 +730,7 @@ describe('the table of movements', () => {
 });
 
 describe('the colours of the marks', () => {
-  it('differ in brightness, so that none is told from another by its hue alone', async () => {
+  it('differ in brightness among those that are shown together, so that none is told from another by its hue alone', async () => {
     const { MARK_COLORS } = await import('../src/viewer/body-model');
     const linear = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
     const lightness = (hex: string) => {

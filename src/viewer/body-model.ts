@@ -30,7 +30,8 @@ export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'carti
 /**
  * How the Move mode shows the role of a part. None is told from another
  * by red against green: light yellow, dark blue, white, dark grey, light
- * purple. No two have the same brightness: the eight colours stand ten
+ * purple. No two that are shown together have the same brightness: a
+ * movement's eight colours stand ten
  * steps of lightness apart (CIE L* 100, 90, 80, 70, 60, 50, 40, 30 in the
  * order tight, tightens, works, differs, helps, slackens, gives way, slack),
  * so each is told from the others without its hue. The light in the view
@@ -49,6 +50,7 @@ export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
   differs: { color: '#c39aea', glow: 0.15 },
   // A process's two marks of its own, a blue and a red-orange. A process shows them with "works" and "differs" and
   // never with a movement's other marks: among those four each step of brightness is kept, 80, 70, 60 and 50.
+  // They lie near a process's own colours below, so a rule of the form lets a file have marks or colours, not both.
   'takes up': { color: '#1f9ad6', glow: 0.3 },
   'gives out': { color: '#cf4c0b', glow: 0.35 },
 };
