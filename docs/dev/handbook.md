@@ -17,6 +17,8 @@ npm run dev       # the app at http://localhost:5173 until you stop it
 
 - `npm ci` and `npm install` download the project's packages from the npm registry. If your packages are already there (`node_modules/`), you need neither.
 - `npm run check` and `npm run smoke` are the required checks: a change is not done while one fails.
+- `npm run check` prints one warning from the build that you did not cause: "Some chunks are larger than 900 kB after minification". The app's one bundle is about 1.1 MB, over the limit that `vite.config.ts` sets, before any change of yours. It is not a failure; a warning of any other kind is yours to read.
+- `npm run smoke` starts a server of its own for the built site at `http://127.0.0.1:4173`, or at the next free port if that one is taken, and stops it when it is done. It needs no port of yours and leaves no server running.
 - `npm run dev` prints the address it serves. If port 5173 is taken it takes the next one and prints that; `npm run dev -- --port 5180 --strictPort` asks for a port and stops if it is taken. The server runs until you stop it: Ctrl+C in its terminal, or stop the process you started.
 - One test file alone: `npx vitest run tests/stride.test.ts`.
 - `.claude/launch.json` names the dev server for a tool that starts it by name (`open-human-body`, port 5173 with `--strictPort`: it stops if the port is taken).
@@ -62,8 +64,8 @@ With a browser:
 
 - Start `npm run dev` and open the address it prints. A tool that drives a browser for you can start the server by the name in `.claude/launch.json`.
 - Two window sizes: 380 by 719 pixels, the window that the owner looks in, and a wide one, such as 1280 by 800. Your tool's command for the window's size sets them; in a browser of your own, its developer tools do.
-- A picture: your tool's screenshot. A browser draws little or nothing in a window that is hidden or minimised (a hidden pane of a tool may draw about one frame a second): show the window before you take a picture, read the state after a frame has been drawn (`await new Promise(requestAnimationFrame)`), and take no times from a hidden window.
-- The state: in the page, `const app = await window.ohbReady`, then `app.state()`. The guides say what each field holds: `state().stride` for a movement or a process, `state().move` for the Move mode. [scripting-api.md](scripting-api.md) lists every call.
+- The state: in the page, `const app = await window.ohbReady`, then `app.state()`. The guides say what each field holds: `state().stride` for a movement or a process, `state().move` for the Move mode. [scripting-api.md](scripting-api.md) lists every call. A call that waits, such as `await app.chooseAnimation(…)`, resolves when its work is done; after it, and after a call that does not wait, such as `app.setStride(35)`, the numbers of `app.state()` are already true: read them at once.
+- A picture, and the page's own text: these follow only once a frame has been drawn. Take the picture with your tool's screenshot, and read the panel's or the legend's words after a frame (`await new Promise(requestAnimationFrame)`). A browser draws little or nothing in a window that is hidden or minimised (a hidden pane of a tool may draw about one frame a second, and a call that waits may then wait long): show the window before you take a picture, and take no times from a hidden window.
 - A link holds what is shown, such as `http://localhost:5173/#layers=skeleton,muscles&move=rest&stride=walking:35`. It is read when the page loads.
 
 Without a browser:

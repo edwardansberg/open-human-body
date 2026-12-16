@@ -130,7 +130,7 @@ The parts that your text names, in groups with a name for the panel. They are dr
 
 ### `rows`
 
-A part that works in a stretch of the round: its name for the list, the model's parts, the stretches in per cent, what the text says it does, and the place in the text. Its parts are marked while it holds. Every part of a row stands under `takesPart`.
+A part that works in a stretch of the round: its name for the list, the model's parts, the stretches in per cent, what the text says it does, and the place in the text. Its parts are marked while it holds: drawn solid in the colour of the mark, whatever else the file says of them, a group with `seeThrough` and a part with a colour of `colours` included. When the row stops holding, they are drawn again as the file says. Every part of a row stands under `takesPart`.
 
 - `marks: false`: the row is named in the list and its parts are not marked. The `note` says why.
 - An empty `parts` list: a row in words. The list shows it as "Named, not marked", nothing is drawn for it, and it needs a `note` that says why. Seven rows of the deep breath are such rows, and the two rows of the body's fat in "After a meal".
@@ -145,7 +145,7 @@ A number that goes through the round, for the changes to follow: "how far the br
 
 ### `changes`
 
-What the drawing moves, in the order in which it is worked out. A change that follows a part, or is held by one, comes after every change that moves that part.
+What the drawing moves, in the order in which it is worked out. A change that follows a part, or is held by one, comes after every change that moves that part. The geometry of every change is `src/model/changes.ts`, and `tests/changes.test.ts` runs each on plain arrays of points; `src/app.ts` works them out with it, and the viewer only draws the points it is given.
 
 - `shift`: the parts go along a straight line, `up`, `down`, `forward`, `backward`, `left` or `right` as the body stands, by `millimetres` where the curve stands at 1, more than 0 and at most 300. With `held`, a part that is fastened at its edge keeps that edge: its points within `from` millimetres of the parts named under `by` stay with them, its points farther away than `to` go the whole way, and between the two the way grows smoothly; `from` is 0 or more, and `to` larger than `from` and at most 500.
 - `follow`: each point of the parts goes with the nearest points of the parts named under `after`. A leading part that no change moves holds its neighbours where they are: name the bones that a soft part lies at, and it stays at them. With `whole: true` the parts go as one stiff piece. With `reach`, the following fades with the distance from the leading parts, from `from` to `to` millimetres, `from` 0 or more and `to` larger and at most 500, with a `source` of its own; a part that goes whole has no `reach`.
