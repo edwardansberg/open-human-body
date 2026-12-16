@@ -3,7 +3,7 @@
 State revision: closed-1
 Status: Completed
 Current gate: Closed: accepted by the owner session at `879037a`
-Next action: None in this workstream. Goal 10 is planned on `dev/feat-arms-core-back`.
+Next action: None in this workstream. Goal 10's plan is to be written on `dev/feat-arms-core-back`.
 Workspace: /docs/workstreams/archive/2026/2026-12-16-feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
@@ -41,14 +41,15 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 - Check: the trials of round 3 in their copies, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Result: Passed, 461 and 460 tests.
 - Check: the mends, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `a6f4cf4`. Result: Passed, 18 files, 454 tests.
 - Check: the handover, `npm run check` and `npm run smoke`. Basis: the agent, and the owner session on a clean copy, 2026-12-16. Scope: `879037a`. Result: Passed, 455 tests.
-- Check: the host's jobs on `879037a`, read 2026-12-16 at the close. Result: Ubuntu and Windows Passed; macOS Pending, queued for a runner.
+- Check: the host's jobs on `879037a`, read 2026-12-16 at the close. Result: Ubuntu and Windows Passed; macOS Skipped: the host cancelled it after 15 minutes queued for want of a runner, and no step ran. The owner session accepted on its own clean copy and these two.
+- Check: the host's jobs on the close commit `bff4546`, 2026-12-16. Result: Ubuntu and Windows Failed: the docs test found the handbook naming `docs/workstreams/active/`, a folder that holds no file once the workspace is archived, so a fresh checkout lacks it while the builder's had it empty. Mended in the next commit: the handbook names the plan playbook instead. With the folder taken away, the old line failed the docs test and the new one passed.
 - Risk: the agent tool gives every sub-agent `AGENTS.md`, the memory index and the scratch path.
 - Risk: one agent per task is no sample; no trial read a real text.
 
 ## Human review and next gate
 
-Accepted by the owner session at `879037a`, 2026-12-16. Its follow-ups: goal 10, the arms, the core and the back, planned on `dev/feat-arms-core-back`.
+Accepted by the owner session at `879037a`, 2026-12-16. Its follow-ups: goal 10, the arms, the core and the back, to be planned on `dev/feat-arms-core-back`, with main brought into that branch after the release.
 
-Development outcome: a handbook for agents, `docs/dev/handbook.md`, that an agent finds from `AGENTS.md` and the README; the guides made true to the code and linked to the handbook instead of restating its rules; `tests/docs.test.ts`, which holds the documents to the code and the README's opening to the lists; the help dialog naming the four processes beside walking and running. An agent given only the repository added a new movement, walking backwards, with no stumble against the documents. Result `879037a`, accepted by the owner session, 2026-12-16, with the exceptions that the evidence names.
-Release plan: the public site on GitHub Pages, version 0.9.0. The agent releases on the owner session's word, with the [release runbook](/docs/ops/release.md) and its checks, the check for 0.9.0 among them. The released app changes only in the help dialog. The receipt names what is known to be poor or unproven: H4's 8 mends read by no reader; H5 failed as worded for rounds 2 and 3; one agent per trial, no sample, and no trial read a real text.
+Development outcome: a handbook for agents, `docs/dev/handbook.md`, that an agent finds from `AGENTS.md` and the README; the guides made true to the code and linked to the handbook instead of restating its rules; `tests/docs.test.ts`, which holds the documents to the code and the README's opening to the lists; the help dialog naming the four processes beside walking and running. A sub-agent given the repository and no other context of its task added a new movement, walking backwards, with no stumble against the documents; its tool also gave it the builder's memory index and a scratch path. Result `879037a`, accepted by the owner session, 2026-12-16, with the exceptions that the evidence names.
+Release plan: the public site on GitHub Pages, version 0.9.0. The agent releases on the owner session's word of 2026-12-16, given with the acceptance, with the [release runbook](/docs/ops/release.md) and its checks, the check for 0.9.0 among them. The released app changes only in the help dialog. The receipt names what is known to be poor or unproven: H4's 8 mends read by no reader; H5 failed as worded for rounds 2 and 3; one agent per trial, no sample, and no trial read a real text. After the receipt the owner session checks the public site itself.
 Release receipts: annotated `live-*` tags.

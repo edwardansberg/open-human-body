@@ -165,7 +165,7 @@ Left, with the reason: the scripting page's sentence on joints is held as a set 
 
 ## Round 1: the copies, the tasks and the texts
 
-Date: 2026-12-16. Both copies made by the builder's script from `66b82b0`, the commit of slices 1 and 2, as the cheap test's copy was: `.claude/worktrees/trial-heel-flicks` and `.claude/worktrees/trial-blinking`. Taken out: `docs/workstreams/archive/2026/2026-12-16-feat-agent-handbook/`. Replaced: `docs/progress-agent.md` by a record that says that no workstream is active and names goal 7 as the last closed; `docs/progress.md` by a briefing that says that no work is in progress. Put in: the trial's text as `docs/trial/<name>-text.md`. `node_modules` linked. One first commit each, no remote. The texts are in the copies only, as the owner session said; what they hold is described here.
+Date: 2026-12-16. Both copies made by the builder's script from `66b82b0`, the commit of slices 1 and 2, as the cheap test's copy was: `.claude/worktrees/trial-heel-flicks` and `.claude/worktrees/trial-blinking`. Taken out: `docs/workstreams/active/feat-agent-handbook/`. Replaced: `docs/progress-agent.md` by a record that says that no workstream is active and names goal 7 as the last closed; `docs/progress.md` by a briefing that says that no work is in progress. Put in: the trial's text as `docs/trial/<name>-text.md`. `node_modules` linked. One first commit each, no remote. The texts are in the copies only, as the owner session said; what they hold is described here.
 
 The task of the first agent, word for word (the second's differs only in "a new process of the body, \"Blinking\"", the name `blinking` and port 5183):
 

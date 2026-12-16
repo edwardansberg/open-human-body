@@ -4,13 +4,13 @@ State revision: closed-1
 Status: Completed
 Next action: Agent: goal 10, the arms, the core and the back, planned on `dev/feat-arms-core-back`; stop at "Awaiting plan approval". Owner session: the human's answer on fetching, then approve the plan or change it.
 
-Last outcome: the agent handbook. A handbook for agents, `docs/dev/handbook.md`, that an agent finds from `AGENTS.md` and the README; the guides made true to the code and linked to the handbook instead of restating its rules; `tests/docs.test.ts`, which holds the documents to the code and the README's opening to the lists; the help dialog naming the four processes beside walking and running. An agent given only the repository added a new movement, walking backwards, with no stumble against the documents. Accepted result: `879037a`, by the owner session on 2026-12-16, with the exceptions that the evidence names. [Archive](/docs/workstreams/archive/2026/2026-12-16-feat-agent-handbook/workstream.md).
+Last outcome: the agent handbook. A handbook for agents, `docs/dev/handbook.md`, that an agent finds from `AGENTS.md` and the README; the guides made true to the code and linked to the handbook instead of restating its rules; `tests/docs.test.ts`, which holds the documents to the code and the README's opening to the lists; the help dialog naming the four processes beside walking and running. A sub-agent given the repository and no other context of its task added a new movement, walking backwards, with no stumble against the documents; its tool also gave it the builder's memory index and a scratch path. Accepted result: `879037a`, by the owner session on 2026-12-16, with the exceptions that the evidence names. [Archive](/docs/workstreams/archive/2026/2026-12-16-feat-agent-handbook/workstream.md).
 
 The exceptions that the owner session accepted: H4 failed as read, by 8 small findings, all mended and read by no reader; H5 failed as worded for whole rounds 2 and 3, and walking backwards' clean pass is the exit evidence.
 
-Host's checks for `879037a`, read 2026-12-16 at the close: Ubuntu and Windows Passed; macOS Pending, queued for a runner.
+Host's checks for `879037a`, read 2026-12-16 at the close: Ubuntu and Windows Passed; macOS Skipped, cancelled by the host for want of a runner. The close's own first commit failed on Ubuntu and Windows on a path named in the handbook; mended at the close: [archive](/docs/workstreams/archive/2026/2026-12-16-feat-agent-handbook/workstream.md), "Evidence and unresolved risks".
 
-Release plan of that outcome: the public site, version 0.9.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
+Release plan of that outcome: the public site, version 0.9.0, by the [release runbook](/docs/ops/release.md), on the owner session's word of 2026-12-16, given with the acceptance; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
 
 ## For a person at a screen
 

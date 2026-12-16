@@ -2,6 +2,8 @@
 
 Date: 2026-12-16. Written by the builder's script from the readers' returns, word for word; the readers' words, not the builder's. One reader per trial listed the stumbles from the handover and the rendered transcript; two readers, A and B, each classed every stumble alone, given the documents as the trial was given them, the stumble and the transcript, and not the builder's view; a third reader decided where A and B differed. Workflow run `wf_43f74abf-b1c`.
 
+At the close, 2026-12-16, relative links inside quoted lines were made root-relative so that they resolve from the archive; no word changed.
+
 ## Lunges
 
 Stumbles: 11. Classes: documents answered it 5; the task 1; the text 5.

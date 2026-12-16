@@ -2,6 +2,8 @@
 
 Date: 2026-12-16, at `99d0cd1`. Written by the builder's script from the readers' returns, word for word; the readers' words, not the builder's. One reader listed every rule of the handbook and searched every guide for each by its matter; a second reader, alone, tested each finding against the files and searched again for each rule that the first called one home. Workflow run `wf_821717e0-446`.
 
+At the close, 2026-12-16, relative links inside quoted lines were made root-relative so that they resolve from the archive; no word changed.
+
 Rules: 47. Findings of the first reader: 11; upheld by the second: 6. Found by the second and missed by the first: 2.
 
 ## The rules
