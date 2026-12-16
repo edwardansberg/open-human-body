@@ -1,13 +1,13 @@
 # Active workstream: feat-agent-handbook
 
-State revision: build-2
+State revision: build-3
 Status: Implementing
-Current gate: Slice 3, round 1 of the trials
-Next action: Agent: round 1 by the [plan](/docs/workstreams/active/feat-agent-handbook/plan.md): two copies made from the slices' commit, heel flicks then blinking, one agent at a time, texts and tasks in the builder's scratch folder (`trial-texts/`); then read each trial and mend the documents.
+Current gate: Slice 4, round 2 of the trials, the exit evidence
+Next action: Agent: round 2 by the [plan](/docs/workstreams/active/feat-agent-handbook/plan.md): copies from round 1's commit, lunges then the swallow, one agent at a time, texts in the builder's scratch folder (`trial-texts/`); then each read, checked, looked at, and its stumbles classed by a reader who is not the builder.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
-Snapshot observation: 2026-12-16, agent, local checkout with slices 1 and 2 uncommitted on `feaece1`.
+Snapshot observation: 2026-12-16, agent, local checkout with round 1 uncommitted on `66b82b0`.
 
 ## Goal and scope
 
@@ -29,7 +29,7 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 
 - [x] Plan approved at `4eb3625`. Plan written; the documents read by two sub-agents and checked in part by the builder; the plan attacked by two readers, 22 of 23 findings held and answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 - [x] Slices 1 and 2, built together: TD-008 in the register; `tests/docs.test.ts`, failing first, nineteen mutations each failing; the guides made true; the handbook; the way in; the help dialog seen at 380 by 719 and 1280 by 800; two readers, 30 findings answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
-- [ ] Slice 3: round 1 of the trials; the documents mended.
+- [x] Slice 3: round 1, heel flicks and blinking, from `66b82b0`: both files pass `npm run check` and `npm run smoke` in their copies, run by the builder; no network, no path outside the copies but the tool's own saved output; three silences of the handbook mended.
 - [ ] Slice 4: round 2, the exit evidence.
 - [ ] Slice 5: the handover.
 

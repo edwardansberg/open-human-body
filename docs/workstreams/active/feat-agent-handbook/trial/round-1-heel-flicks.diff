@@ -1,0 +1,113 @@
+diff --git a/README.md b/README.md
+index 5be053c..e800b24 100644
+--- a/README.md
++++ b/README.md
+@@ -1,10 +1,10 @@
+ # Open Human Body
+ 
+-An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it.
++An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it; "Heel flicks on the spot" plays an exercise from a made-up text, written for a trial.
+ 
+ **Try it:** https://edwardansberg.github.io/open-human-body/
+ 
+-**Status: early.** The body can be explored, moved at its joints, set walking and running on the spot and shown breathing, with its heart beating and after a meal, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
++**Status: early.** The body can be explored, moved at its joints, set walking, running and flicking its heels on the spot and shown breathing, with its heart beating and after a meal, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
+ 
+ ## Run it
+ 
+@@ -95,6 +95,18 @@ What this is and is not:
+ - The toes are bent by the app so that they lie on the floor; the data set has no angle for them. The pelvis stands still, the trunk is not leaned, the arms hang and the body does not travel. The app lists these under "Not shown".
+ - Nobody with anatomical training has checked the file.
+ 
++## Heel flicks on the spot
++
++In the Move mode, "Heel flicks on the spot" under "Movements" plays one cycle of heel flicks, with the same controls as walking: each heel in turn is flicked up behind towards the buttock while the other foot stands. One cycle runs from the moment the right foot leaves the floor to its next leaving.
++
++What this is and is not:
++
++- Its one text is made up. It was written for a trial of this repository's documents on 2026-12-16; its author and its title are invented, and it describes no measured body: Ada Nobody, "A Small Primer of Exercises on the Spot", chapter 4, "Heel flicks", in `docs/trial/heel-flicks-text.md`. Do not learn from it as from a text about the human body.
++- The angles of hip, knee and ankle at three moments of the flicking leg, the trunk's lean of 5 degrees, and which muscle works when are from that text, row by row. Between the moments the curve is the app's, and so is the time of a cycle (0.7 seconds): the text says only that the pace is brisk. The app marks it as "set by the builder".
++- The text says "the hamstrings" and "the quadriceps" and names no heads; the parts that are marked are those of walking's rows. It says of the gluteus maximus and medius that they hold the standing hip and the pelvis level, and not whether they change their length, so the list gives no word for how they work. The plantaris, which the text says only some hold to help, is not marked.
++- The arms do not swing: the text has them swing loosely and gives no angles for them. The app lists this and the plantaris under "Not shown". The body stays on the spot, as the text has it, and the app lifts or lowers it so that the lower foot stands on the floor, as in walking. Drawn with the text's angles, the toes of the flicking foot stay on the floor until about 7 per cent of the cycle and touch it again from about 33, where the text has the foot leave at 0 and land at 40, and meanwhile the standing foot is lifted by up to 2 centimetres; the app says so under "Not shown".
++- Nobody with anatomical training has checked the file.
++
+ ## Processes of the body
+ 
+ In the Move mode, under "Processes": "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal". Each is something the body does in a round that repeats. "Play" and "Pause", a slider over the round, three speeds, "Go to …" for the view, and a link that holds the process and the place in its round. The parts that the text names stand out, solid or, where the panel says so, see-through; everything else is see-through or fainter still; the parts at work in each part of the round are marked, and a list names each with what it does and the passage it follows. Under "How it is drawn" the panel says of every moved part what moves it and where the number is from, and under "Not shown" what the drawing leaves out.
+diff --git a/docs/dev/scripting-api.md b/docs/dev/scripting-api.md
+index d9efbf3..da8c9ec 100644
+--- a/docs/dev/scripting-api.md
++++ b/docs/dev/scripting-api.md
+@@ -24,7 +24,7 @@ The page keeps its shareable state in the hash and reads it on load:
+ - `mode`: `fly`, or absent for orbit.
+ - `ghost`: `1` when see-through mode is on.
+ - `move`: the Move mode is on; `rest`, or the joints that are away from rest, as `left-elbow.flexion:90`.
+-- `stride`: a predefined movement and the place in its stride in per cent, paused: `stride=walking:35`, `stride=running:43`. A process of the body is opened by the same key, with the place in its round: `stride=breathing:43`, `stride=deep-breath:50`, `stride=heartbeat:30`, `stride=after-a-meal:40`.
++- `stride`: a predefined movement and the place in its stride in per cent, paused: `stride=walking:35`, `stride=running:43`, `stride=heel-flicks:20`. A process of the body is opened by the same key, with the place in its round: `stride=breathing:43`, `stride=deep-breath:50`, `stride=heartbeat:30`, `stride=after-a-meal:40`.
+ 
+ Changing only the hash does not reload the page. Call `location.reload()` afterwards, or use the methods below.
+ 
+@@ -42,7 +42,7 @@ Changing only the hash does not reload the page. Call `location.reload()` afterw
+ - `app.getView()`, `app.setView({ position: [x, y, z], target: [x, y, z] })`.
+ - `app.goToPlace(id)`: a place from `src/content/places.ts`. `app.resetView()`.
+ - `await app.setMoveMode(true | false)`: the Move mode; on, it loads the joints and shows bones and muscles. `app.setJointAngle('left-elbow', 'flexion', 90)`: degrees from the rest position, held within the typical range; a negative number is the opposite movement. `app.restJoints()`. `app.showMovement('left-clavicle', 'protraction')` flies the view to where that movement is seen, from the front or from the joint's side; setting an angle never moves the view, from a script or by a slider. `app.showHelps('left-clavicle', 'protraction')` says whether a movement of that pair could not be seen as the view stands and would be seen there; the panel makes the "Show" button stand out by it. `app.state().move` shows the mode, the degrees of each moved joint (`joints`), the movement that is being made (`movement`) and every joint that is away from rest with the movement it is marked for (`marked`, the one being made first). Joints are `left-` or `right-` with `clavicle`, `scapula`, `shoulder`, `elbow`, `forearm`, `wrist`, `fingers`, `thumb`, `hip`, `knee`, `ankle`, `sole`, `toes` and `big-toe`, and `trunk`, `neck` and `jaw` without a side; their axes are in `public/data/joints.json`, and a joint has a slider for each axis that its table in `src/content/movements/` has. The knee's `medial rotation` goes only as far as the knee is bent: set `flexion` first. More in [add-a-movement.md](add-a-movement.md).
+-- `await app.chooseAnimation('walking')`, or `'running'`: a predefined movement from `src/content/animations.ts`; it switches the Move mode on, puts every joint to rest and sets the body to the start of the stride, paused, or to a per cent given as the second argument; it resolves when the body stands in that pose. `await app.chooseAnimation(null)` leaves it. While one is chosen, `setJointAngle` throws. `app.state().stride` then holds, beside `id`, `at`, `playing`, `speed`, `phases` and `posesPerSecond`: `pose`, the angle of every joint the file moves, in degrees from the standing body; `working`, the rows that hold, and `marked`, the names of the marked parts; `clearance`, how high each foot's lowest point is above the floor, in metres by side; `lift`, by how much the app lifted the whole body to set the lower foot on the floor, or along the arc of a free fall while no foot is on the ground; `onGround`, the sides whose foot is on the ground as the file says it in its field `ground` (from which per cent of the stride to which the right foot is on the ground; the left follows half a stride later), none in a float, and both for a file without that field; `beyond`, the tracks that go further than the model's joint does, as the file says it (`"hip flexion back 3.5"`), empty for a movement that stays within the limits. `app.setStride(35)`: the place in the stride in per cent, for the right leg; it stops the play. `app.playStride(true | false)`. `app.setStrideSpeed(0.5)`: 1 is the speed of life. `app.showStride('side' | 'front')`: turns the view to the whole body; on a narrow window, and on a wide one where the feet would come under the legend's box, the feet and the floor are put above the legend, as far as four tenths of the view's height allow; nothing else of these moves the view. `app.state().stride` is null while no movement is chosen. Of its fields, `phases` is the named part of the stride for `right` and `left`, and `posesPerSecond` is counted over the last two seconds of the play and null before. See [add-an-animation.md](add-an-animation.md).
++- `await app.chooseAnimation('walking')`, or `'running'`, `'heel-flicks'`: a predefined movement from `src/content/animations.ts`; it switches the Move mode on, puts every joint to rest and sets the body to the start of the stride, paused, or to a per cent given as the second argument; it resolves when the body stands in that pose. `await app.chooseAnimation(null)` leaves it. While one is chosen, `setJointAngle` throws. `app.state().stride` then holds, beside `id`, `at`, `playing`, `speed`, `phases` and `posesPerSecond`: `pose`, the angle of every joint the file moves, in degrees from the standing body; `working`, the rows that hold, and `marked`, the names of the marked parts; `clearance`, how high each foot's lowest point is above the floor, in metres by side; `lift`, by how much the app lifted the whole body to set the lower foot on the floor, or along the arc of a free fall while no foot is on the ground; `onGround`, the sides whose foot is on the ground as the file says it in its field `ground` (from which per cent of the stride to which the right foot is on the ground; the left follows half a stride later), none in a float, and both for a file without that field; `beyond`, the tracks that go further than the model's joint does, as the file says it (`"hip flexion back 3.5"`), empty for a movement that stays within the limits. `app.setStride(35)`: the place in the stride in per cent, for the right leg; it stops the play. `app.playStride(true | false)`. `app.setStrideSpeed(0.5)`: 1 is the speed of life. `app.showStride('side' | 'front')`: turns the view to the whole body; on a narrow window, and on a wide one where the feet would come under the legend's box, the feet and the floor are put above the legend, as far as four tenths of the view's height allow; nothing else of these moves the view. `app.state().stride` is null while no movement is chosen. Of its fields, `phases` is the named part of the stride for `right` and `left`, and `posesPerSecond` is counted over the last two seconds of the play and null before. See [add-an-animation.md](add-an-animation.md).
+ - `await app.chooseAnimation('breathing')`, or `'deep-breath'`, `'heartbeat'`, `'after-a-meal'`: a process of the body from `src/content/processes.ts`, chosen, stepped, played and left by the same calls as a movement: `setStride`, `playStride`, `setStrideSpeed`, `chooseAnimation(null)`. It switches on the layers the process names and draws solid those parts that take part whose entry in the file does not say that they are drawn see-through (for quiet breathing the diaphragm and the five lobes of the lungs); every other part is see-through, the bones too, or fainter still where the file has `faint`, as the deep breath, the heart's beat and "After a meal" have. It moves no joint, and `setJointAngle` throws while a process is chosen; the view stays where it is. `app.showFrame()` turns the view to the process's own frame, for breathing the chest from the front, and puts it above the legend on a narrow window; it throws while no process is chosen, as `showStride` is for a movement. `app.state().stride` of a process holds `id`, `at`, `playing`, `speed` and `posesPerSecond` as for a movement, and beside them: `round`, the word for one round of it (`"breath"`), by which a process is told from a movement; `phase`, the id of the named part of the round; `working`, the names of the rows at work, `differs`, those of them where the text of 1918 and the text of today differ, `takesUp` and `givesOut`, those of them that carry one of a process's two marks of its own, and `marked`, the parts they mark; `takesPart`, every part the process names, and `seeThrough`, those of them that are drawn see-through; `curves`, where each of the file's curves stands, by its id (`depth` from 0 to 1 for breathing); `moved`, by a part's name how far its farthest point lies from its place at rest, in millimetres; `waiting`, the parts of the file's changes that are not loaded: such a part stands still, and a change that misses one of the parts that hold it or lead it moves nothing until they have arrived; `preparedMs`, how long the app took to sort each moved point to its neighbours before the first pose. A click selects a solid or a marked part first, through the see-through parts in front of it, as under "See through"; where no solid part lies under the click, it selects the nearest see-through part, whether that takes part or not.
+ - `app.boundsOf(id)`: `{ min, max }` in metres for a part or a set, or null.
+ - `app.partAt(clientX, clientY)`: the part a click at that screen position would select, or null.
+diff --git a/index.html b/index.html
+index a6c239e..ae5b585 100644
+--- a/index.html
++++ b/index.html
+@@ -157,6 +157,13 @@
+           ankle go further than their sliders do: the list "Further than the sliders go" says by how much, and why where a reason is known.
+           The pelvis, the trunk and the arms stand still.
+         </dd>
++        <dt>Heel flicks on the spot</dt>
++        <dd>
++          In the Move mode, "Heel flicks on the spot" flicks each heel in turn up behind towards the buttock, with the
++          same controls as walking. Its one text is made up: it was written for a trial of this app and describes no
++          measured body. The time of a cycle and the curve between the text's moments are this app's. The arms stand
++          still, and the list "Not shown" says so.
++        </dd>
+         <dt>Quiet breathing</dt>
+         <dd>
+           In the Move mode, under "Processes", each process plays a round that repeats, with the controls of walking
+@@ -220,7 +227,8 @@
+       </ul>
+       <p>
+         Which muscle works when in "Walking" and "Running" is from texts that are not under an open licence. They are
+-        cited for facts only; each movement names them under its list in the Move mode.
++        cited for facts only; each movement names them under its list in the Move mode. "Heel flicks on the spot"
++        rests on a made-up text, written for a trial of this app; it describes no measured body.
+       </p>
+       <p>
+         This is an educational model of one adult male body. It is not a medical device and is no basis for diagnosis
+diff --git a/src/content/animations.ts b/src/content/animations.ts
+index 13cb0f7..dd62366 100644
+--- a/src/content/animations.ts
++++ b/src/content/animations.ts
+@@ -1,4 +1,4 @@
+-// The predefined movements of the Move mode: walking and running. An
++// The predefined movements of the Move mode: walking, running and heel flicks. An
+ // animation is one JSON file in ./animations, written from named sources:
+ // the angles of the joints through one stride, the named parts of the
+ // stride, and which muscles work in which part. Walking's is written by
+@@ -6,6 +6,7 @@
+ // curves, the rest of its file by hand. The app plays it, lets a
+ // person step through it, and marks the muscles. docs/dev/add-an-animation.md
+ // says how to add one.
++import heelFlicks from './animations/heel-flicks.json';
+ import running from './animations/running.json';
+ import walking from './animations/walking.json';
+ 
+@@ -99,7 +100,7 @@ export interface Animation {
+ }
+ 
+ /** In the order of the panel. */
+-export const ANIMATIONS: readonly Animation[] = [walking as Animation, running as Animation];
++export const ANIMATIONS: readonly Animation[] = [walking as Animation, running as Animation, heelFlicks as Animation];
+ 
+ /** How a row's `how` reads in the list. */
+ export const HOW_WORDS: Record<NonNullable<AnimationMuscle['how']>, string> = {

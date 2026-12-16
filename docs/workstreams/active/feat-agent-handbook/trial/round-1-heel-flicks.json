@@ -1,0 +1,135 @@
+{
+  "id": "heel-flicks",
+  "name": "Heel flicks on the spot",
+  "about": "One cycle of heel flicks on the spot, from the moment the right foot leaves the floor to its next leaving: each heel in turn is flicked up behind towards the buttock. Its one text was written for a trial of this app and is made up: its angles and its muscles describe no measured body.",
+  "sources": {
+    "nobody": "Ada Nobody, \"A Small Primer of Exercises on the Spot\", chapter 4, \"Heel flicks\", 2026: a made-up text, written for a trial of this repository's documents on 2026-12-16; its author and its title are invented, it names no publisher, and it describes no measured body. Read in the repository's file docs/trial/heel-flicks-text.md. Written for that trial; its words may be cited and quoted in the trial's files"
+  },
+  "strideSeconds": {
+    "value": 0.7,
+    "source": "builder: the text gives no time of a cycle, only that the pace is brisk (nobody: 4.1 The cycle); 0.7 seconds is set by the builder for a brisk pace, without a look at the play at the speed of life"
+  },
+  "phases": [
+    {
+      "id": "flick",
+      "name": "Flick: the foot leaves the floor and the knee bends quickly until the heel nearly touches the buttock",
+      "from": 0,
+      "to": 20,
+      "source": "nobody: 4.2 The flicking leg, from 0 to 20 per cent; the word \"flick\" for this part is the builder's"
+    },
+    {
+      "id": "return",
+      "name": "Return: the leg comes down again and the foot lands",
+      "from": 20,
+      "to": 40,
+      "source": "nobody: 4.2 The flicking leg, from 20 to 40 per cent; the word \"return\" for this part is the builder's"
+    },
+    {
+      "id": "both-feet",
+      "name": "Both feet down: this foot has landed and the other is about to leave the floor",
+      "from": 40,
+      "to": 50,
+      "source": "nobody: 4.2 The flicking leg, from 40 to 50 per cent both feet on the floor; the words for this part are the builder's"
+    },
+    {
+      "id": "standing",
+      "name": "Standing: this foot stands while the other heel is flicked",
+      "from": 50,
+      "to": 100,
+      "source": "nobody: 4.2 The flicking leg, from 50 to 100 per cent; the word \"standing\" for this part is the builder's"
+    }
+  ],
+  "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 4.2 The flicking leg, at 0 per cent the hip is straight (0 degrees)" },
+        { "at": 20, "degrees": 10, "source": "nobody: 4.2 The flicking leg, from 0 to 20 per cent the hip bends forward by about 10 degrees; the key is placed at 20, where the heel is highest" },
+        { "at": 40, "degrees": 0, "source": "nobody: 4.2 The flicking leg, at 40 per cent the hip stands as at 0, and stays so from 50 to 100 per cent" }
+      ]
+    },
+    {
+      "joint": "knee",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 5, "source": "nobody: 4.2 The flicking leg, at 0 per cent the knee is bent by about 5 degrees" },
+        { "at": 20, "degrees": 135, "source": "nobody: 4.2 The flicking leg, at 20 per cent the knee is bent by about 135 degrees, the heel almost at the buttock" },
+        { "at": 40, "degrees": 5, "source": "nobody: 4.2 The flicking leg, at 40 per cent the knee stands as at 0, and stays so from 50 to 100 per cent" }
+      ]
+    },
+    {
+      "joint": "ankle",
+      "axis": "dorsiflexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 4.2 The flicking leg, at 0 per cent the ankle stands at 0 degrees" },
+        { "at": 20, "degrees": -20, "source": "nobody: 4.2 The flicking leg, from 0 to 20 per cent the foot points down, about 20 degrees of plantar flexion; the key is placed at 20, where the heel is highest" },
+        { "at": 40, "degrees": 0, "source": "nobody: 4.2 The flicking leg, at 40 per cent the ankle stands as at 0, and stays so from 50 to 100 per cent" }
+      ]
+    },
+    {
+      "joint": "trunk",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 5, "source": "nobody: 4.4 What the trunk and the arms do, the trunk leans forward by about 5 degrees through the whole cycle; the two places only carry a flat line" },
+        { "at": 50, "degrees": 5, "source": "nobody: 4.4 What the trunk and the arms do, the trunk leans forward by about 5 degrees through the whole cycle; the two places only carry a flat line" }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "name": "hamstrings, flicking the heel up",
+      "parts": ["semimembranosus", "semitendinosus", "long head of biceps femoris"],
+      "active": [{ "from": 0, "to": 20 }],
+      "does": "at the back of the thigh, they bend the knee quickly and draw the heel up towards the buttock",
+      "note": "The text says \"the hamstrings\" and names none of them; the three parts are those that this app marks as the hamstrings in walking. The text does not say whether they shorten.",
+      "source": "nobody: 4.3 The muscles, the hamstrings from 0 to 20 per cent"
+    },
+    {
+      "name": "gastrocnemius, helping to bend the knee",
+      "parts": ["medial head of gastrocnemius", "lateral head of gastrocnemius"],
+      "active": [{ "from": 0, "to": 20 }],
+      "does": "the calf muscle starts above the knee, and so it helps the hamstrings to bend it",
+      "note": "The text names the gastrocnemius; its two heads are those of this app's table of the knee.",
+      "source": "nobody: 4.3 The muscles, the gastrocnemius helps the hamstrings from 0 to 20 per cent"
+    },
+    {
+      "name": "quadriceps, catching the lower leg",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 20, "to": 40 }],
+      "does": "at the front of the thigh, they catch the lower leg as it comes down and straighten the knee: the four heads work while they are drawn out, so they brake the fall of the leg",
+      "how": "lengthening",
+      "note": "The text says \"the quadriceps\"; the four heads are those that this app marks as the quadriceps in walking.",
+      "source": "nobody: 4.3 The muscles, the quadriceps from 20 to 40 per cent, working while it lengthens"
+    },
+    {
+      "name": "tibialis anterior, before the landing",
+      "parts": ["tibialis anterior"],
+      "active": [{ "from": 35, "to": 40 }],
+      "does": "in front of the shin, it lifts the foot just before it lands",
+      "source": "nobody: 4.3 The muscles, the tibialis anterior from 35 to 40 per cent"
+    },
+    {
+      "name": "gluteus maximus and gluteus medius of the standing leg",
+      "parts": ["gluteus maximus", "gluteus medius"],
+      "active": [{ "from": 50, "to": 100 }],
+      "does": "while the other heel is flicked, they hold the hip of the standing leg and keep the pelvis level",
+      "note": "The text says they hold the hip and the pelvis level; it does not say whether they change their length, so the list gives no word for how they work.",
+      "source": "nobody: 4.3 The muscles, the gluteus maximus and medius of the standing leg, for the right leg from 50 to 100 per cent"
+    }
+  ],
+  "notShown": [
+    {
+      "says": "The arms do not swing. In heel flicks they swing loosely with the legs, as in easy running, the left arm forwards as the right heel rises; the text gives no angles for them.",
+      "source": "nobody: 4.1 The cycle (the arms swing loosely) and 4.4 What the trunk and the arms do (no angles for the arms)"
+    },
+    {
+      "says": "The plantaris, a small muscle at the back of the knee, is not marked. The text says only that some hold it to help bend the knee, and that its share is not known.",
+      "source": "nobody: 4.3 The muscles, the plantaris"
+    },
+    {
+      "says": "The foot does not leave the floor and land where the text has it. Drawn with the text's angles, the toes of the flicking foot stay on the floor until about 7 per cent of the cycle, where the text has the foot leave at 0, and touch it again from about 33 per cent, where the text has it land at 40; meanwhile the standing foot is lifted off the floor by up to 2 centimetres. The text does not say how the body stays clear of the floor while the knee begins to bend under an upright thigh.",
+      "source": "builder: measured in the app, the lowest point of each foot at every per cent from 0 to 9 and from 30 to 40 of the cycle"
+    }
+  ]
+}

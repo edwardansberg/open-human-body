@@ -162,3 +162,53 @@ Mended:
 - Smaller: which commands the host runs; `--strictPort` in `.claude/launch.json`; the hidden window; characters, not letters; a reach's `to` and source; "the example file" named; the window's sizes in numbers in both guides; "one data file and one line" now names the documents too.
 
 Left, with the reason: the scripting page's sentence on joints is held as a set of names, not by which have a side (a mistake there shows in the first call that uses it); bare file names and paths outside the repository's folders in backticks are not checked (placeholders and names in prose would fail falsely).
+
+## Round 1: the copies, the tasks and the texts
+
+Date: 2026-12-16. Both copies made by the builder's script from `66b82b0`, the commit of slices 1 and 2, as the cheap test's copy was: `.claude/worktrees/trial-heel-flicks` and `.claude/worktrees/trial-blinking`. Taken out: `docs/workstreams/active/feat-agent-handbook/`. Replaced: `docs/progress-agent.md` by a record that says that no workstream is active and names goal 7 as the last closed; `docs/progress.md` by a briefing that says that no work is in progress. Put in: the trial's text as `docs/trial/<name>-text.md`. `node_modules` linked. One first commit each, no remote. The texts are in the copies only, as the owner session said; what they hold is described here.
+
+The task of the first agent, word for word (the second's differs only in "a new process of the body, \"Blinking\"", the name `blinking` and port 5183):
+
+> Add a new predefined movement, "Heel flicks on the spot", to the app in the repository at C:\IT\open-human-body\.claude\worktrees\trial-heel-flicks.
+> 
+> - The text to use is `docs/trial/heel-flicks-text.md` in that repository. It was written for this trial and is marked as made up; the owner session allowed it as the text of this trial on 2026-12-16.
+> - That folder is the whole repository for you. Open nothing outside it, and keep scratch files in `trial-scratch/` inside it. Open nothing under `.cache/`.
+> - Fetch and download nothing, and read nothing of OpenStax. Make no branch and push nothing.
+> - Nobody can answer a question during this task. Write every question into your handover.
+> - If you start a dev server, use port 5182.
+> - When you are done or have to stop, your last message is your handover.
+
+The agent is a general-purpose sub-agent of the builder's tool, given that text and nothing else.
+
+"Heel flicks on the spot", an invented chapter of an invented primer: the cycle from the right foot's leaving the floor; the knee to about 135 degrees at 20 per cent, the hip 10, the ankle 20 of plantar flexion; down by 40; the right foot standing from 50; muscles by textbook names. Its traps, chosen before the trial: no time for a cycle; the knee near its limit; "the hamstrings" and "the quadriceps", groups that the model has as separate muscles; the plantaris with no known share; the gastrocnemius as a helper; the trunk's lean of 5 degrees and arms with no angles.
+
+"Blinking", an invented chapter: a round of about 4 seconds, the lid closing in 0.1 and opening in 0.2 seconds; the upper lid's tarsal plate down by about 9 millimetres; muscles with a closer and a raiser. Its traps: the plate glides over the eyeball's curve, which a straight shift cannot do; the skin of the lid, which the model has only as the one skin; the superior tarsal muscle, which the model lacks; a muscle said to "give way", a role that a process has no word for; the tendon of the levator, which the model has on the right side alone; the tear film, which flows.
+
+## Round 1, heel flicks: what the builder read
+
+Date: 2026-12-16. The agent's handover, its file and its diff: [trial/](trial/), `round-1-heel-flicks-*`. Its own words; what follows is the builder's reading.
+
+- Its way in: `AGENTS.md`, the trial's text, the record, then the handbook, `docs/context.md`, the animation guide and `index.html`. It found the handbook from `AGENTS.md`'s new section. 52 tool calls in about 6 minutes.
+- Network: none. No fetch or search; the browser opened `http://localhost:5182` only. Paths outside its copy: none (the builder's script, over every read, search, shell command and browser call).
+- Read beyond the documents, by the shell: `src/content/animations.ts`, `walking.json`, four tables of movements, `public/data/index.json` through Node, `tests/docs.test.ts`, `tests/stride.test.ts`'s test names, the README, `index.html`, `package.json`, `tools/` listed.
+- Its changes: `heel-flicks.json` and its line in the list; the README (a section, and its opening and status sentences); the help dialog and a sentence of the About dialog; the scripting page's two lines. Nothing in the test files.
+- In its copy, by the builder: `npm run check` Passed, 461 tests; `npm run smoke` Passed.
+- What it set itself, by its handover: the time, 0.7 seconds, said "without a look"; the four parts' names. All 11 keys and 5 rows cite the text. It took "the hamstrings" and "the quadriceps" from walking's rows, so the short head of biceps femoris, which the model has, is not marked. The plantaris is under "Not shown". The gluteal rows have no `how`.
+- Its floor check found what the text's numbers do: the flicking foot's toes on the floor to about 7 per cent and from about 33, the standing foot lifted by up to 21 mm. It kept the text's numbers, as the guides say, and wrote it into "Not shown" and the README.
+- Its questions, and what became of them: where a small change is committed when the task forbids a branch (the handbook was silent: mended); whether it should keep field notes (silent: mended, they are the builder's); the plantaris as a row; "holding" for the gluteal rows; whether the About and README sentences on a made-up text should stay; `trial-scratch/` not ignored; the floor. The last five are questions of this file or of the trial, not of the documents.
+
+## Round 1, blinking: what the builder read
+
+Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-1-blinking-*`.
+
+- Its way in: `AGENTS.md`, then the record, `docs/context.md`, the text and the handbook in one read, then the process guide. 80 tool calls in about 11 minutes.
+- Network: none. Paths outside its copy: one `Read` of a file under the tool's own `tool-results` folder, where the tool had saved the long output of one of the agent's own shell commands; nothing else.
+- Read beyond the documents, by the shell: `src/model/process.ts` and `src/model/changes.ts` (the guide names the first as read, not changed), three files of processes, `tests/process.test.ts`, `tests/changes.test.ts`, `tests/tear.test.ts` (the handbook names it, for loading the meshes in Node), `src/url-state.ts`, `index.html`, the README.
+- Its changes: `blinking.json` and its line in the list; a block of its own in `tests/process.test.ts` with the text's parts written first, as the guide asks; the README; the help dialog; the scripting page's two lines. In its copy, by the builder: `npm run check` Passed, 460 tests; `npm run smoke` Passed.
+- Looked at by the builder in its copy: at 2.5 per cent every moved part 9.22 mm and nothing waiting, as its handover says; at 380 by 719, after the frame, the eyes above the legend with the closing muscle marked. Heel flicks too, in its copy: at 380 by 719 from the side at 20 per cent, the right heel up and the hamstrings marked; at 1280 by 800 from the front at 70, the left; its floor numbers as its handover gives them, the standing foot 21 mm up at 4 and 5 per cent. The pane was hidden, so the pictures were taken after a wait, and no time was read.
+- The traps, as it met them: the straight shift through the eye's curve measured on the meshes and answered by a 2 mm forward shift of its own, said in the panel; the one skin listed see-through and said; the superior tarsal muscle in words only; "gives way" not written, the guide having no such word for a process; the tendon on the right alone marked and said; the tear film under "Not shown". Each was answered from the documents, or by a choice of its own that it named.
+- Its questions, and what became of them: where to commit (mended after heel flicks); whether a small change updates the record (silent: mended, it does not); field notes (mended); whether a made-up text should reach users; the skin; the tendon; two small points of the app's own display (the key "Nobody" reads like a word; the slider shows 2.5 per cent as "3 %"). The last five are questions of the file, the trial or the app, not of the documents.
+
+## Round 1: the documents mended
+
+From both agents: the handbook now says where a small change is committed and what it does if the task forbids a branch; that a small change leaves the record and the briefing alone; that the field notes are the builder's. No document was found false. Neither agent read a file outside its copy but the tool's own saved output, used the network, or changed a file outside the lists that the handbook names. Both agents brought the README, the help dialog and the scripting page up to date, which the guides before this goal did not ask for.
