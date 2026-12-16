@@ -70,7 +70,7 @@ The workflow releases only the main version. To go back, revert the faulty chang
 
 If the workflow fails before the deploy job, nothing changed on the site.
 
-Last verified: 2026-12-08, six times in all, with every step as written.
+Last verified: 2026-12-16, eight times in all, with every step as written.
 
 - Release of `1b93d13026b82b46d787bab38159cdbf8c93c091`, version 0.1.0, receipt `live-2026-12-01`.
 - Release of `57fd4defb8ede7934db187acd8b0f084beed47c3`, version 0.2.0, receipt `live-2026-12-01.2`, rollback target `live-2026-12-01`.
@@ -78,6 +78,8 @@ Last verified: 2026-12-08, six times in all, with every step as written.
 - Release of `b918e6d0769b7ff0cfd822856fc4fb4755c22da6`, version 0.4.0, on 2026-12-03, receipt `live-2026-12-03`, rollback target `live-2026-12-02`.
 - Release of `8484eaa1aee8f4689916b1c7c6524d1764fd81c4`, version 0.5.0, on 2026-12-04, receipt `live-2026-12-04`, rollback target `live-2026-12-03`.
 - Release of `f4e129d766a247e9a5594a0a5fa8d5bec6c89f9b`, version 0.6.0, on 2026-12-08, receipt `live-2026-12-08`, rollback target `live-2026-12-04`.
+- Release of `6535eea`, version 0.7.0, on 2026-12-16, receipt `live-2026-12-16`, rollback target `live-2026-12-08`.
+- Release of `17d6cb9`, version 0.8.0, on 2026-12-16, receipt `live-2026-12-16.2`, rollback target `live-2026-12-16`.
 
 Observed on 2026-12-01 and 2026-12-02: GitHub cancelled the macOS job of the Checks workflow five times while it waited in the queue, with no fault of the code. A cancelled run is not a passed one: run it again with `gh run rerun <id> --failed` and release only when all three jobs have passed. Since version 0.3.0 the checks after a release also search for "caecum" (a structure drawn inside another part) and open the place "Face".
 
@@ -88,3 +90,5 @@ Observed on 2026-12-02: during an outage of GitHub Actions the host started no r
 Observed on 2026-12-04, with version 0.5.0: the goal lay on two branches, one on top of the other, each with its pull request. The closeout was written on the upper branch; the upper pull request was merged into the lower branch, then the lower one into the main version. The Checks workflow ran by itself on each of the three commits: the closeout, the lower branch after the first merge, the main version after the second. Each merge waited for the three jobs on what it merged. The macOS job of the run on the main version was cancelled in the host's queue after about a quarter of an hour, with no fault of the code; `gh run rerun <id> --failed` started it again, and it passed within some minutes. A draft pull request has to be marked ready before it can be merged: `gh pr ready <number>`. Since version 0.5.0 the checks after a release also bend the fingers and, in a window 380 pixels wide, drag a slider and click "Show".
 
 Observed on 2026-12-08, with version 0.6.0: the agent's own tool refused the merge on 2026-12-04, when the word to merge reached it through the owner session, and took the same command four days later on the human's own message in the agent's session. A refused step is stopped and not tried another way; the refusal's text goes to the owner session, and the human lifts it or does the step themselves ([context](../context.md#standing-working-agreement), the message of 2026-12-08). The macOS job of the run on the main version was cancelled twice in the host's queue, after about a quarter of an hour each time, and passed on the third start; the release waited for it. Since version 0.6.0 the checks after a release also choose walking at 25 per cent and, in a window 380 pixels wide, click "Walking", "Play", "Pause" and "Leave". In the agent's browser pane a script that waits for the app (`await`) can hang while the pane is not on a screen: start the wait without waiting for it, take a picture, then read the result.
+
+Observed on 2026-12-16, with versions 0.7.0 and 0.8.0: two goals lay on two branches, one on top of the other; the lower pull request was merged into the main version and released, then the upper one was pointed at the main version (`gh pr edit <number> --base main`; the host had not done it), merged and released. The three jobs had passed on each pull request's head before; the Checks workflow ran again on each merge, and each release waited for it. The agent's browser pane showed the page of the release before after the second release, with the old version in the About dialog, until the page was opened with a query (`?v=…`) and reloaded; the bundle that the site served already held the new version. In a pane that is not on a screen a script that waits for the app went on only while pictures were being taken: each picture draws a frame.
