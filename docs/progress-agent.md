@@ -3,7 +3,7 @@
 State revision: build-4
 Status: Implementing
 Current gate: Releases 0.7.0 and 0.8.0 on the owner's word, then goal 8's mends and round 3
-Next action: Agent: 0.7.0 (`6535eea`, `live-2026-12-16`) and 0.8.0 (`17d6cb9`, `live-2026-12-16.2`) released and verified on 2026-12-16. Next main into this branch and its pull request onto main; the runbook's note on its own branch; then the mends, round 3, H4, slice 5 at 0.9.0; then plan the new goal.
+Next action: Agent: 0.7.0 and 0.8.0 released and verified on 2026-12-16 (`live-2026-12-16`, `.2`); main merged in; the runbook's note in draft pull request 17. Mends at `a6f4cf4`. Next round 3 as the evidence fixes it, one agent at a time; then H4 read again, slice 5 at 0.9.0; then plan the new goal.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
