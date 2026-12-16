@@ -805,3 +805,80 @@ Kind: Worked.
 The guide for a new animation was given to a sub-agent with an invented text and nothing else. It was meant as a test of the guide. Its most useful finding was a fault of the app: the second movement ever written stood on one straight leg, which walking never does, and the floor's reckoning drew the body 35 cm too low. Every look of the builder and of the owner had been at walking, so no look could have found it. A second piece of content was the first real test of code that had one. The playbook asks for checks of the criteria; that a mechanism built for one piece of content has been tried with one only is not a thing it names.
 
 The same handover carried a change of scope that the owner had announced one message earlier with the words "so that you can prepare it and object if something speaks against it", and "change the documents with that handover, not before". The builder could draft the roadmap and the README while slice 4 ran and keep them out of the commits until the handover. The plan's text was not rewritten: it got a note at its head that says which of its parts belong to the new goal now. `plan.md` speaks of re-planning and of a material change that needs new approval; it has no word for a goal made smaller by its owner after most of it is built. The note at the head seemed the least that keeps an approved text true.
+
+### 93. A word to merge that the builder's tool did not take
+
+File: `authority.md`; `close.md`; `collaboration.md`.
+Kind: Gap.
+
+The owner session accepted the result and gave the words to merge and to release, as the standing agreement lets it. The closeout was written, the host's three jobs passed, and the builder's own tool refused the merge command: to the tool the word had come from another session, not from the person at the keyboard. The same tool had let the builder merge and release five times before under the same agreement. The builder stopped, tried no other way, and did not ask the owner session to merge in its place, since a refusal in one session is not lifted by another. The owner session did not merge either and put it to the human.
+
+The framework says "Host and tool controls always apply", and that was enough to know what to do. What it has no word for is the state that followed: accepted, closed out on its branch, the record already reset to "No active workstream", and not merged for a reason that is nobody's decision yet. `close.md` asks that the closeout stay true after the merge and the release, and it did; but the next goal's plan then had to begin on a branch stacked on an unmerged closeout, which the owner session decided in one message. A copy of the plan's draft for the owner session in the shared notes folder was refused by the tool as well, so for one turn the draft lay only in a temporary folder.
+
+### 94. An allowance given in one session and refused in another, a second time
+
+File: `authority.md`; `collaboration.md`; `build.md`.
+Kind: Gap.
+
+The human allowed the download of one data set in the owner session. The owner session approved the plan, named the files, and added a sentence for the case that the builder's own permission check would refuse them: stop, say so, and it is the human's to lift there. The check did refuse. The sentence saved a turn: the builder did not have to ask what a refusal means for a thing the human had already allowed. It is the second time in one day that a word reached the builder through the owner session and the builder's tool did not take it; the first was the merge, note 93.
+
+What the builder could do alone: the plan had four slices, and one of them, the float, needed nothing of the data. It was built, measured on a made-up file and pushed while the download waits. `plan.md` asks for slices that can be checked one by one; that a plan with a step outside the builder's reach should name which slices do not hang on it is not a thing it says. Here it was luck of the order.
+
+### 95. A passed-on word, tried once, refused again
+
+File: `authority.md`; `collaboration.md`; `close.md`; `release.md`.
+Kind: Gap.
+
+The human answered the owner session: "please tell the builder yourself, i want to stay away from interacting with it as much as possible". The owner session passed the word on with the question it had answered, said plainly that it was passed on, and set a rule for the try: once, in the ordinary way, and on a refusal stop and report the text. The builder's tool refused the merge and the download again. To the tool a word that comes through another session is not the person's, however exactly it is quoted.
+
+Two things of the framework meet here. It lets a human appoint an agent session as owner, and this human wrote that agreement in the builder's own session. And it says that host and tool controls always apply. Both held, and together they leave a state no page names: every decision is made, by the people entitled to make it, and the step can still be done only by a human hand, on the host or at the builder's keyboard. `close.md` and `release.md` each have a variation, "the human merges themselves" and "the human releases themselves". Those were the pages that told the builder what to prepare: the exact commit, the checks, the list of files. A human who wants few messages and an owner that is an agent need that variation named as the ordinary way out of a refusal, not as an exception.
+
+### 96. The human's own message, once, and four days
+
+File: `authority.md`; `release.md`.
+Kind: Worked, with a gap.
+
+On 2026-12-08 the human typed one message in the builder's own session. The owner session had drafted it; the human sent it as their word. The merge and the download, refused twice on 2026-12-04, then ran at the first try, and the same message gave the owner session's word the human's weight for every release before version 1.0. So the state of note 95 has a way out that costs the human one message: the owner drafts, the human sends it where the tool can see who speaks. The framework could name that as the ordinary step.
+
+What it cost: four days between an accepted result and its release, and a release whose host job was cancelled twice in the host's queue. The framework's `release.md` says nothing of checks on the main version before a release, nor of a cancelled job. The project's own runbook has had both since 2026-12-02, and the builder followed it: it started the job again and released after the third start passed.
+
+### 97. A criterion whose measure shut out little, and a report that sceptics turned twice
+
+File: `plan.md`; `collaboration.md`.
+Kind: Gap, and Worked.
+
+The plan's fifth criterion read: the hip's count is found by the floor, and if no single number fits within 2 centimetres the owner session is asked before anything else is built. The builder wrote it and the owner session approved it. The builder had itself written into the same plan that the app lifts the body until its lower foot stands on the floor, and had not seen what that does to the criterion. On 2026-12-09 it measured: the criterion's measure is met with 0 mm at every count from 6 to 18 and within its 2 centimetres from 5 to 20. What picks a number is another reading, the float against the force. The flat sole says 6 to 7, and the body's height fits at no count.
+
+What `plan.md` could ask of a criterion with a number: say how it would look if it failed. Asked at planning, that question would have shown how little this one shuts out.
+
+The builder's first report said that no single number fits, and put three decisions to the owner session. Before it was sent, three sceptic sub-agents attacked it, each through one lens: the numbers, the reasoning, the documents' rules. They showed that the stop was the builder's own judgement and not the plan's rule; that every figure above count 10 had been measured with the hip held to a limit that the report did not name; that a sentence on the cause had nothing measured behind it; and that the builder's own rows pointed to one number once the hip was not held. Two more rounds of runs followed, and a second report: the count is 14, two questions. Two sceptics attacked that one. They showed that 14 holds only under the answers that the builder hoped for, that under the rules as approved the same reading gives 18 or nothing, and that the report had dropped what spoke against its number. Three more rounds of runs confirmed it. The third form gives the number with its conditions and asks three questions; it was not attacked again.
+
+So the first form claimed too little and the second too much, and both times the builder's own rows already held the correction. `collaboration.md` has sub-agents review "a candidate", which reads as code. Here the review paid most on a report, twice, at the moment before a decision was asked of the owner. The five sceptics used about 900,000 tokens.
+
+Two other sub-agents had estimated the number earlier, without seeing the builder's measure, one from the repository and one from published studies. Their ranges were 7 to 19 and 13 to 21; 14 and 18 lie in both. `AGENTS.md` and `collaboration.md` ask that another agent's report is not taken for one's own check. It was useful here for the opposite reason, as a second opinion that the builder could not have biased.
+
+### 98. A tool that wrote more than its part, a fault that only a link showed, and sceptics on a finished slice
+
+2026-12-09, goal 9, slice 2. Three things, each small, each found late.
+
+The tool that writes running's keys replaces one list in a JSON file. Its first pattern for that list ran on to the end of the next list, and the write took the row of muscles with it. The result was valid JSON, the tool reported success, and the builder's message at the checkpoint said that the file had its row. The type check found it at the next step. The tool now parses the file before and after and writes nothing if more than its own list would change. A tool that edits a part of a hand-written file should prove that it left the rest alone; "it parsed" proves nothing of the kind.
+
+The float of slice 1 was measured, tested and looked at, always by choosing the movement after the page had loaded. The first link of a paused stride, made for the handover, opened the movement before the model's parts had arrived, and the body stood 24 mm too high. No test covers the order of arrival, and the builder's own way of trying never produced it. The handover's links were the first use that a person would make.
+
+Before the handover four sceptic sub-agents attacked the finished slice, one part each, and four more checked their findings: 41 findings, 37 held, about 1.2 million tokens. None was a fault of the drawing. The two that mattered were sentences: a line in the app that said of "a runner" what holds of a mean, and a sentence in the guide that turned the owner's yes to two joints into leave for a third. The builder had written both hours after quoting the owner's words into the record. `checkpoint.md` asks that the strength of a permission is kept exact in a briefing; the same slip happened one step earlier, in a guide written for the next agent, where no playbook asks for that check.
+
+### 99. A part of a criterion that nobody had checked, a repair that went past the owner's yes, and sceptics cut off
+
+2026-12-10, goal 9, slice 3 and the goal's handover. `build.md`, `checkpoint.md`. Kind: Slowed, Unsure.
+
+R4 names four checks in one sentence: the paper's table, Novacheck's knee, his toe-off, the body's rise. Three were made in slices 0 and 2 and written down. The knee against Novacheck's words was never made, and no record said so: the work record listed R4 as one check with one result. The builder found the gap only when it wrote the criteria out one by one for the handover, and made the check then from rows that were already kept. A criterion with several parts wants one line of evidence for each part; a single "R4: Failed, and said" hid the one that was missing.
+
+The owner had said yes to a new framing for "From the side" in a wide window. A sceptic then showed that "From the front" hides a leg under the legend in another width, in the release too. The same few lines of code repair both, and the builder repaired both, which changes what walking's button shows in a band of windows that the owner never spoke of. The builder judged it in scope as a defect of the piece it was changing and put it to the owner in the briefing under its own heading, with the way back. `build.md` lets the agent fix in-scope defects; whether a defect that the release already has, next to the lines under repair, is in scope, the builder was not sure of.
+
+The sceptics' run was cut by a usage limit after six of its eight agents. The builder went on with its own check of every finding and ran the two missing checkers again when the limit had passed. They confirmed what was already repaired and added three points. Nothing was lost, but for some hours the record could have said "four checkers" of a run that had two.
+
+### 100. A close with a human's answer still to come, and pointers that went stale by an added section
+
+2026-12-10, the close of goal 9. The owner accepted the result with one point left open for the human, and said: close now, do not merge yet. `close.md` asks that the reset record's next action be the next goal and that the closeout stay true after merge and release. The builder's first reset record gave the owner's coming word as the next action and the open point as a present state. Two sub-agents read the closeout before the commit and found both. The repair: the next action is the next goal's plan; the open point is written as what was left open on a date, with where to ask for the answer; that nothing is merged goes into the unsaved status line. The playbook has no word for an acceptance with a point left open, and the builder had to work out by itself where such a point may stand in a record that must stay true.
+
+The close added the acceptance to the approval file as its last section. Two sentences in the evidence pointed to that file's "last section", meaning earlier ones; one of them had been wrong since the slice before. The link check passed, since the link itself resolves. A pointer by place goes stale when the file grows; a pointer by heading does not. And three links in the bundle called the active record "the work record" of the goal: they resolve after the reset too, and lead to a file that no longer holds what the sentence promises. "Check every link in the bundle from its new location" was read as "does it resolve"; it also means "does it still lead to what it names".

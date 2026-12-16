@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANIMATIONS, type Animation, type AnimationKey } from '../src/content/animations';
+import { ANIMATIONS, type Animation, type AnimationKey, type AnimationTrack } from '../src/content/animations';
 import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
 import type { JointsFile } from '../src/model/movement';
-import { atOfSide, curveAt, fromRest, inStretch, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, legendShare, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
 
@@ -13,6 +13,96 @@ const index = JSON.parse(readFileSync(join(dataDir, 'index.json'), 'utf8')) as M
 const joints = JSON.parse(readFileSync(join(dataDir, 'joints.json'), 'utf8')) as JointsFile;
 const has = (jointId: string, axis: string) => joints.joints.find((j) => j.id === jointId)?.axes[axis] !== undefined;
 const key = (at: number, degrees: number): AnimationKey => ({ at, degrees, source: 'builder: a test' });
+
+/**
+ * What is wrong with a track against the limits of the model's joint; nothing for a track that stays within them, or
+ * that passes one of them and says so truly. `limits` are those of the axis as the Move mode counts them.
+ */
+function limitFaults(track: AnimationTrack, limits: { forth: number; back: number }, bentAtRest?: Record<string, number>): string[] {
+  const faults: string[] = [];
+  const beyond = track.beyond;
+  // A file is cast to its type and not checked by the compiler: a number in quotes would compare as a word and hold nothing.
+  if (beyond && !(typeof beyond.degrees === 'number' && Number.isFinite(beyond.degrees) && typeof beyond.says === 'string' && typeof beyond.source === 'string')) {
+    return ['has a pass whose degrees are no number, or whose line or source is no text'];
+  }
+  const turned = (degrees: number) => fromRest(degrees, bentAtRest, track.axis);
+  // The curve never goes beyond the two keys it runs between, so the keys and every whole per cent are all of it.
+  const values = [...track.keys.map((k) => turned(k.degrees)), ...Array.from({ length: 100 }, (_, at) => turned(curveAt(track.keys, at)))];
+  const over = { forth: Math.max(...values) - limits.forth, back: -limits.back - Math.min(...values) };
+  for (const direction of ['forth', 'back'] as const) {
+    const by = over[direction];
+    if (beyond?.direction !== direction) {
+      if (by > 1e-6) faults.push(`goes ${by.toFixed(1)} degrees beyond the joint's limit ${direction} and does not say so`);
+    } else if (by <= 1e-6) faults.push(`says that it passes the joint's limit ${direction} and does not`);
+    else if (by > beyond.degrees + 1e-6) faults.push(`passes the joint's limit ${direction} by ${by.toFixed(1)} degrees and says ${beyond.degrees}`);
+    else if (by < beyond.degrees - 0.05 - 1e-6) faults.push(`says that it passes the joint's limit ${direction} by ${beyond.degrees} degrees and passes it by ${by.toFixed(1)}`);
+  }
+  if (!beyond) return faults;
+  if (!(beyond.degrees > 0)) faults.push('says that it passes a limit by nothing');
+  // The user's line: more than a few words, and the number of the pass in it as the field has it. Whether it gives
+  // the reason truly no test can tell: that is read by a person.
+  if (beyond.says.length <= 80) faults.push('says too little for the user: the joint, how far, and why');
+  else if (!beyond.says.includes(String(beyond.degrees))) faults.push(`does not name its ${beyond.degrees} degrees in the line for the user`);
+  // "Set by the builder alone" is read from the first word of a source: a source that names a text or a data set and
+  // then a number of the builder's, as running's hip does, is let through here and judged by the owner.
+  if (beyond.source.startsWith('builder: ')) faults.push('rests its pass on the builder alone');
+  for (const k of track.keys) {
+    const v = turned(k.degrees);
+    const out = beyond.direction === 'forth' ? v > limits.forth + 1e-6 : v < -limits.back - 1e-6;
+    if (out && k.source.startsWith('builder: ')) faults.push(`has a key at ${k.at} beyond the limit that is set by the builder alone`);
+  }
+  return faults;
+}
+
+describe('a track against the limits of the joint', () => {
+  const limits = { forth: 13, back: 55 };
+  const measured = (at: number, degrees: number): AnimationKey => ({ at, degrees, source: 'study: a made-up table of measures' });
+  const pass = { direction: 'forth' as const, degrees: 10.5, says: 'Ankle: the runners draw it up by 23.5 degrees, measured, 10.5 more than the slider of this model goes; why is not known.', source: 'study: a made-up table of measures' };
+  const track = (keys: AnimationKey[], beyond?: AnimationTrack['beyond']): AnimationTrack => ({ joint: 'ankle', axis: 'dorsiflexion', keys, ...(beyond ? { beyond } : {}) });
+
+  it('has no fault within the limits, and none where it passes one and says so truly', () => {
+    expect(limitFaults(track([key(0, 13), key(50, -55)]), limits)).toEqual([]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5), measured(40, -20)], pass), limits)).toEqual([]);
+    // The number is the furthest pass of the keys, to a tenth of a degree.
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.46), measured(40, -20)], pass), limits)).toEqual([]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.1), measured(40, -20)], pass), limits)).toEqual(["says that it passes the joint's limit forth by 10.5 degrees and passes it by 10.1"]);
+  });
+
+  it('fails a key beyond a limit in a track that does not say so', () => {
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)]), limits)).toEqual(["goes 10.5 degrees beyond the joint's limit forth and does not say so"]);
+    expect(limitFaults(track([key(0, 0), key(50, -56)]), limits)).toEqual(["goes 1.0 degrees beyond the joint's limit back and does not say so"]);
+    // A pass that is said for one direction does not cover the other.
+    expect(limitFaults(track([measured(0, -60), measured(21, 23.5)], pass), limits)).toEqual(["goes 5.0 degrees beyond the joint's limit back and does not say so"]);
+  });
+
+  it('holds a track that says so to the limit plus its number, and the number to what the keys do', () => {
+    expect(limitFaults(track([measured(0, 4), measured(21, 24)], pass), limits)).toEqual(["passes the joint's limit forth by 11.0 degrees and says 10.5"]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 20)], pass), limits)).toEqual(["says that it passes the joint's limit forth by 10.5 degrees and passes it by 7.0"]);
+    expect(limitFaults(track([measured(0, 4), measured(21, 13)], pass), limits)).toEqual(["says that it passes the joint's limit forth and does not"]);
+  });
+
+  it('never lets a key that is set by the builder alone pass a limit', () => {
+    expect(limitFaults(track([measured(0, 4), key(21, 23.5)], pass), limits)).toEqual(['has a key at 21 beyond the limit that is set by the builder alone']);
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, source: 'builder: it looks better so' }), limits)).toEqual(['rests its pass on the builder alone']);
+    // A key of the builder inside the limits is no fault of the pass.
+    expect(limitFaults(track([key(0, 4), measured(21, 23.5)], pass), limits)).toEqual([]);
+  });
+
+  it('asks the pass for a number and for words that a user can read', () => {
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, says: 'It goes further.' }), limits)).toEqual(['says too little for the user: the joint, how far, and why']);
+    // The line names the number of the field, not another.
+    expect(limitFaults(track([measured(0, 4), measured(21, 23.5)], { ...pass, says: pass.says.replace('10.5', '2') }), limits)).toEqual(['does not name its 10.5 degrees in the line for the user']);
+    // A pass by nothing, and a number in quotes, which a file can hold though the type forbids it.
+    expect(limitFaults(track([measured(0, 4), measured(21, 13)], { ...pass, degrees: 0, says: pass.says.replace('10.5', '0') }), limits)).toEqual(["says that it passes the joint's limit forth and does not", 'says that it passes a limit by nothing']);
+    expect(limitFaults(track([measured(0, 4), measured(21, 43)], { ...pass, degrees: '10.5' as unknown as number }), limits)).toEqual(['has a pass whose degrees are no number, or whose line or source is no text']);
+  });
+
+  it('counts a joint that stands bent at rest as the Move mode does', () => {
+    // Bent by 14 at rest: the file's 150 is a turn of 136 from rest.
+    expect(limitFaults({ joint: 'elbow', axis: 'flexion', keys: [key(0, 150), key(50, 20)] }, { forth: 136, back: 14 }, { flexion: 14.4 })).toEqual([]);
+    expect(limitFaults({ joint: 'elbow', axis: 'flexion', keys: [key(0, 151), key(50, 20)] }, { forth: 136, back: 14 }, { flexion: 14.4 })).toEqual(["goes 1.0 degrees beyond the joint's limit forth and does not say so"]);
+  });
+});
 
 describe('the curve through the keys of a track', () => {
   const keys = [key(0, 30), key(12, 30), key(50, -10), key(62, 0), key(75, 20), key(87, 30)];
@@ -79,6 +169,79 @@ describe('places and stretches of a stride', () => {
   });
 });
 
+describe('a stride that leaves the ground', () => {
+  // A made-up movement: the leading foot is on the ground for the first 30 per cent of the stride.
+  const hop = { ground: { from: 0, to: 30, source: 'builder: a test' } } as unknown as Animation;
+  const stroll = { ground: { from: 0, to: 62, source: 'builder: a test' } } as unknown as Animation;
+  const silent = {} as unknown as Animation;
+
+  it('has a foot on the ground where the file says so, the other foot half a stride later', () => {
+    expect(onGround(hop, 0)).toEqual(['right']);
+    expect(onGround(hop, 29.9)).toEqual(['right']);
+    expect(onGround(hop, 30)).toEqual([]);
+    expect(onGround(hop, 49.9)).toEqual([]);
+    expect(onGround(hop, 50)).toEqual(['left']);
+    expect(onGround(hop, 79.9)).toEqual(['left']);
+    expect(onGround(hop, 80)).toEqual([]);
+    expect(onGround(hop, 100)).toEqual(['right']);
+    // In walking both feet are on the ground for a while.
+    expect(onGround(stroll, 5)).toEqual(['right', 'left']);
+    expect(onGround(stroll, 55)).toEqual(['right', 'left']);
+    // A file that says nothing: a foot carries the body at every place.
+    expect(onGround(silent, 37)).toEqual(['right', 'left']);
+  });
+
+  it('has two floats when a foot is on the ground for less than half of the stride, else none', () => {
+    expect(floatsOf(hop)).toEqual([
+      { from: 30, to: 50, length: 20 },
+      { from: 80, to: 0, length: 20 },
+    ]);
+    expect(floatsOf(stroll)).toEqual([]);
+    expect(floatsOf(silent)).toEqual([]);
+    expect(floatsOf({ ground: { from: 0, to: 50, source: 'builder: a test' } } as unknown as Animation)).toEqual([]);
+    // A stance that runs over the end of the stride.
+    expect(floatsOf({ ground: { from: 90, to: 20, source: 'builder: a test' } } as unknown as Animation)).toEqual([
+      { from: 20, to: 40, length: 20 },
+      { from: 70, to: 90, length: 20 },
+    ]);
+  });
+
+  it('knows the float a place lies in and how far through it', () => {
+    expect(floatAt(hop, 29)).toBeNull();
+    expect(floatAt(hop, 30)).toEqual({ float: { from: 30, to: 50, length: 20 }, share: 0 });
+    expect(floatAt(hop, 40)!.share).toBeCloseTo(0.5, 9);
+    expect(floatAt(hop, 50)).toBeNull();
+    expect(floatAt(hop, 95)!.share).toBeCloseTo(0.75, 9);
+    expect(floatAt(hop, 100)).toBeNull();
+    expect(floatAt(silent, 40)).toBeNull();
+  });
+
+  it('carries the body along the arc of a free fall: it begins and ends where the feet leave and land', () => {
+    expect(arcLift(0.02, 0.05, 0, 0.1)).toBeCloseTo(0.02, 12);
+    expect(arcLift(0.02, 0.05, 1, 0.1)).toBeCloseTo(0.05, 12);
+    // Between equal heights the top is in the middle, a height of g t squared over 8 above them.
+    expect(arcLift(0, 0, 0.5, 0.2)).toBeCloseTo((GRAVITY * 0.2 * 0.2) / 8, 12);
+    expect(arcLift(0, 0, 0.25, 0.2)).toBeCloseTo(arcLift(0, 0, 0.75, 0.2), 12);
+    // The fall is the fall of a stone: over each small step the upward speed drops by g times the step.
+    const seconds = 0.14;
+    const height = (share: number) => arcLift(0.01, 0.03, share, seconds);
+    const step = 0.001;
+    for (const share of [0.1, 0.5, 0.9]) {
+      const bend = (height(share + step) - 2 * height(share) + height(share - step)) / (step * seconds) ** 2;
+      expect(bend).toBeCloseTo(-GRAVITY, 4);
+    }
+    // No time in the air, no arc.
+    expect(arcLift(0.02, 0.02, 0.5, 0)).toBeCloseTo(0.02, 12);
+  });
+
+  it('says in words which foot is on the ground', () => {
+    expect(groundWords(onGround(hop, 10))).toBe('Right foot on the ground');
+    expect(groundWords(onGround(hop, 60))).toBe('Left foot on the ground');
+    expect(groundWords(onGround(hop, 40))).toBe('No foot on the ground');
+    expect(groundWords(onGround(stroll, 5))).toBe('Both feet on the ground');
+  });
+});
+
 describe('a joint that stands bent at rest', () => {
   it('is turned from where it stands, by the rule of the sliders: under three degrees the rest position counts as straight', () => {
     expect(fromRest(60, { flexion: 1.7 }, 'flexion')).toBe(60);
@@ -118,6 +281,7 @@ describe('the files of the predefined movements', () => {
     const ids = ANIMATIONS.map((a) => a.id);
     expect(new Set(ids).size).toBe(ids.length);
     expect(ids).toContain('walking');
+    expect(ids).toContain('running');
     for (const id of ids) expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/);
   });
 
@@ -145,6 +309,19 @@ describe('the files of the predefined movements', () => {
         cited(animation.strideSeconds.source, 'strideSeconds');
       });
 
+      it('says, if the body leaves the ground, when the leading foot is on it, with its source', () => {
+        const ground = animation.ground;
+        if (!ground) return;
+        expect(ground.from, 'ground.from').toBeGreaterThanOrEqual(0);
+        expect(ground.from, 'ground.from').toBeLessThan(100);
+        expect(ground.to, 'ground.to').toBeGreaterThanOrEqual(0);
+        expect(ground.to, 'ground.to').toBeLessThan(100);
+        expect(ground.to, 'ground: a foot that is never on the ground, or always').not.toBe(ground.from);
+        cited(ground.source, 'ground');
+        // A file that names the ground and has no float does not need the field: leave it out.
+        expect(floatsOf(animation).length, 'ground: the foot is on the ground for half the stride or more, so nothing floats; leave "ground" out').toBe(2);
+      });
+
       it('cuts the whole stride into named parts, each with its source', () => {
         const ids = animation.phases.map((p) => p.id);
         expect(new Set(ids).size).toBe(ids.length);
@@ -158,7 +335,7 @@ describe('the files of the predefined movements', () => {
         for (let at = 0; at < 100; at += 0.5) expect(animation.phases.filter((p) => inStretch(at, p.from, p.to)).length, `at ${at}`).toBe(1);
       });
 
-      it('has tracks with keys in rising order, each with its source, and within the limits of the model\'s joints', () => {
+      it('has tracks with keys in rising order, each with its source, and within the limits of the model\'s joints, or beyond one only where the track says so', () => {
         expect(animation.tracks.length).toBeGreaterThan(0);
         const tracks = sortTracks(animation, has);
         for (const track of animation.tracks) {
@@ -171,10 +348,18 @@ describe('the files of the predefined movements', () => {
             expect(Number.isFinite(k.degrees), where).toBe(true);
             cited(k.source, `${where} at ${k.at}`);
           });
+          if (track.beyond) {
+            expect(['forth', 'back'], where).toContain(track.beyond.direction);
+            cited(track.beyond.source, `${where}, beyond`);
+          }
         }
-        // A track of a joint that the model lacks must say what the app shows instead.
-        for (const { track } of tracks.notShown) expect(track.says, `${track.joint} ${track.axis}: the model cannot move it, so the track needs "says"`).toBeTruthy();
+        // A track of a joint that the model lacks must say what the app shows instead; it is not drawn, so it passes no limit.
+        for (const { track } of tracks.notShown) {
+          expect(track.says, `${track.joint} ${track.axis}: the model cannot move it, so the track needs "says"`).toBeTruthy();
+          expect(track.beyond, `${track.joint} ${track.axis}: the model does not move it, so it passes no limit of the model`).toBeUndefined();
+        }
         // The others stay within the joint's range, as the Move mode counts it: from the model's rest position.
+        // A track may pass one limit only if it says so: by how much, in words for the user, and on what measure.
         for (const track of [...tracks.whole, ...tracks.sided]) {
           for (const side of tracks.sided.includes(track) ? ['right-', 'left-'] : ['']) {
             const joint = joints.joints.find((j) => j.id === `${side}${track.joint}`)!;
@@ -182,12 +367,20 @@ describe('the files of the predefined movements', () => {
             expect(table, `${track.joint}: no table of movements`).toBeDefined();
             const pair = fitted(table!, joint.bentAtRest).pairs.find((p) => p.axis === track.axis);
             expect(pair, `${track.joint} ${track.axis}: no pair of movements`).toBeDefined();
-            for (let at = 0; at < 100; at += 1) {
-              const turned = fromRest(curveAt(track.keys, at), joint.bentAtRest, track.axis);
-              expect(turned, `${joint.id} ${track.axis} at ${at}`).toBeLessThanOrEqual(pair!.forth.limit + 1e-6);
-              expect(turned, `${joint.id} ${track.axis} at ${at}`).toBeGreaterThanOrEqual(-pair!.back.limit - 1e-6);
-            }
+            expect(limitFaults(track, { forth: pair!.forth.limit, back: pair!.back.limit }, joint.bentAtRest), `${joint.id} ${track.axis}`).toEqual([]);
           }
+        }
+      });
+
+      it('marks a muscle at every step of the slider, so that the look of the body does not switch while it plays', () => {
+        // Where nothing is marked the model draws the whole body solid, and see-through where something is
+        // (BodyModel.setMarks). A place without a row on either leg would switch the look within the stride.
+        // The play stands at any place, not only on the slider's steps: so also at, just before and just after every
+        // place where a row begins or ends, on either leg.
+        const ends = animation.muscles.flatMap((row) => row.active.flatMap((a) => [a.from, a.to, a.from + 50, a.to + 50]));
+        const places = [...Array.from({ length: 200 }, (_, i) => i / 2), ...ends.flatMap((end) => [end - 0.001, end, end + 0.001])].map((at) => ((at % 100) + 100) % 100);
+        for (const at of places) {
+          expect(workingAt(animation, at, 'right').length + workingAt(animation, at, 'left').length, `at ${at}`).toBeGreaterThan(0);
         }
       });
 
@@ -280,6 +473,211 @@ describe('walking, as the file has it', () => {
   it('says where a muscle works while it is drawn out', () => {
     const braking = walking.muscles.filter((row) => row.how === 'lengthening').map((row) => row.name);
     expect(braking).toEqual(expect.arrayContaining(['muscles in front of the shin, as the foot comes down', 'quadriceps, as the weight comes on', 'soleus and gastrocnemius', 'hamstrings, before the landing']));
+  });
+});
+
+describe('running, as the file has it', () => {
+  const running = ANIMATIONS.find((a) => a.id === 'running')!;
+  const tracks = sortTracks(running, has);
+  const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
+  const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
+
+  it('moves hip, knee, ankle and toes of both legs and nothing that the model lacks', () => {
+    expect(tracks.notShown).toEqual([]);
+    expect(tracks.whole).toEqual([]);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion']);
+  });
+
+  it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {
+    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(24, 6);
+    expect(turn(0, 'right-knee', 'flexion')).toBeCloseTo(11.2, 6);
+    expect(turn(0, 'right-ankle', 'dorsiflexion')).toBeCloseTo(4, 6);
+    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(24, 6);
+    expect(turn(68, 'right-knee', 'flexion')).toBeCloseTo(106.5, 6);
+    expect(turn(18, 'left-knee', 'flexion')).toBeCloseTo(106.5, 6);
+  });
+
+  it('leaves the ground twice in a stride: a foot is on it for 36 per cent, and a stride takes 0.7 seconds', () => {
+    expect(running.strideSeconds.value).toBe(0.7);
+    expect(onGround(running, 10)).toEqual(['right']);
+    expect(onGround(running, 36)).toEqual([]);
+    expect(onGround(running, 49.5)).toEqual([]);
+    expect(onGround(running, 60)).toEqual(['left']);
+    expect(onGround(running, 90)).toEqual([]);
+    expect(floatsOf(running).map((f) => f.length)).toEqual([14, 14]);
+  });
+
+  it('takes the hip 3.5 degrees past the model\'s limit and the ankle 10.5, and says both; no other track passes a limit', () => {
+    expect(Math.min(...track('hip').keys.map((k) => k.degrees))).toBe(-20.5);
+    expect(track('hip').beyond).toMatchObject({ direction: 'back', degrees: 3.5 });
+    expect(Math.max(...track('ankle').keys.map((k) => k.degrees))).toBe(23.5);
+    expect(track('ankle').beyond).toMatchObject({ direction: 'forth', degrees: 10.5 });
+    expect(running.tracks.filter((t) => t.beyond).map((t) => t.joint)).toEqual(['hip', 'ankle']);
+    const lines = beyondWords(tracks, running);
+    expect(lines.length).toBe(2);
+    expect(lines[0]).toMatch(/^Hip: .*20\.5 degrees behind the upright body, 3\.5 more than .*\(17\), from 33\.5 to 47\.5 per cent.*in the mean of the 39 runners.*set by the builder and not measured.*pelvis leans forward/);
+    expect(lines[1]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\), from 12 to 27\.5 per cent.*uncertain by 3 to 5 degrees.*not established/);
+    // The stretches that the lines name are all of it, at every step of the stride's slider.
+    for (let at = 0; at < 100; at += 0.5) {
+      expect(curveAt(track('hip').keys, at) < -17, `hip at ${at}`).toBe(at >= 33.5 && at <= 47.5);
+      expect(curveAt(track('ankle').keys, at) > 13, `ankle at ${at}`).toBe(at >= 12 && at <= 27.5);
+    }
+    // Walking passes no limit and says nothing of the kind.
+    const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
+    expect(walking.tracks.some((t) => t.beyond)).toBe(false);
+    expect(beyondWords(sortTracks(walking, has), walking)).toEqual([]);
+  });
+
+  it('cites the data set for every key of hip, knee and ankle, the hip\'s with the count taken off; the toes are the builder\'s and stay within their limit', () => {
+    for (const joint of ['hip', 'knee', 'ankle']) for (const k of track(joint).keys) expect(k.source, `${joint} at ${k.at}`).toMatch(/^fukuchi: the mean of 39 runners at 3\.5 m\/s/);
+    for (const k of track('hip').keys) expect(k.source, `hip at ${k.at}`).toContain('less the count of 14 degrees that is set by the builder');
+    for (const joint of ['toes', 'big-toe']) {
+      for (const k of track(joint).keys) {
+        expect(k.source, `${joint} at ${k.at}`).toMatch(/^builder: the data set has no angle of the toes/);
+        expect(k.degrees, `${joint} at ${k.at}`).toBeGreaterThanOrEqual(-50);
+        expect(k.degrees, `${joint} at ${k.at}`).toBeLessThanOrEqual(0);
+      }
+    }
+    // The toes lie straight while the foot swings.
+    expect(turn(60, 'right-toes', 'flexion')).toBeCloseTo(0, 6);
+    expect(turn(36, 'right-toes', 'flexion')).toBeLessThan(-45);
+  });
+
+  it('has each leg in its own half of stance or of swing', () => {
+    expect(phaseAt(running, 10, 'right')?.id).toBe('stance-first-half');
+    expect(phaseAt(running, 10, 'left')?.id).toBe('swing-first-half');
+    expect(phaseAt(running, 30, 'right')?.id).toBe('stance-second-half');
+    expect(phaseAt(running, 30, 'left')?.id).toBe('swing-second-half');
+  });
+
+  it('marks the quadriceps from before the landing to the middle of stance, on each leg by its own place', () => {
+    const names = (at: number, side: string) => workingAt(running, at, side).map((row) => row.name);
+    const row = 'quadriceps, from before the landing to the middle of stance';
+    expect(names(95, 'right')).toContain(row);
+    expect(names(5, 'right')).toContain(row);
+    expect(names(25, 'right')).not.toContain(row);
+    expect(names(55, 'left')).toContain(row);
+    expect(names(5, 'left')).not.toContain(row);
+  });
+
+  it('marks nine rows from the paper, each at its own time; the rows of the calf and of the quadriceps end in the middle of stance', () => {
+    const names = (at: number, side: string) => workingAt(running, at, side).map((row) => row.name).sort();
+    expect(running.muscles.map((row) => row.name)).toEqual([
+      'quadriceps, from before the landing to the middle of stance',
+      'rectus femoris alone, in the middle of the swing',
+      'hamstrings, from the second half of swing to the middle of stance',
+      'gluteus maximus, with the hamstrings',
+      'gastrocnemius and soleus, around the landing',
+      'tibialis anterior, in the swing',
+      'tibialis anterior, as the forefoot comes down',
+      'psoas major and iliacus, from the push into the swing',
+      'gluteus medius, while the foot is on the ground',
+    ]);
+    // Just after the landing: everything that takes the weight, and the shin's muscle that lowers the forefoot.
+    expect(names(3, 'right')).toEqual([
+      'gastrocnemius and soleus, around the landing',
+      'gluteus maximus, with the hamstrings',
+      'gluteus medius, while the foot is on the ground',
+      'hamstrings, from the second half of swing to the middle of stance',
+      'quadriceps, from before the landing to the middle of stance',
+      'tibialis anterior, as the forefoot comes down',
+    ]);
+    // The push: the measured activity of calf and quadriceps has ended, and "Not shown" says that this is no rest.
+    expect(names(25, 'right')).toEqual(['gluteus medius, while the foot is on the ground', 'psoas major and iliacus, from the push into the swing']);
+    expect(running.notShown.some((n) => /quadriceps and the calf are not marked in the second half/.test(n.says) && n.source.startsWith('novacheck: section 3 '))).toBe(true);
+    // Early swing, the middle of the swing, late swing.
+    expect(names(45, 'right')).toEqual(['psoas major and iliacus, from the push into the swing', 'tibialis anterior, in the swing']);
+    expect(names(60, 'right')).toEqual(['psoas major and iliacus, from the push into the swing', 'rectus femoris alone, in the middle of the swing', 'tibialis anterior, in the swing']);
+    expect(names(90, 'right')).toContain('hamstrings, from the second half of swing to the middle of stance');
+    expect(names(90, 'right')).toContain('gastrocnemius and soleus, around the landing');
+    expect(names(90, 'right')).not.toContain('rectus femoris alone, in the middle of the swing');
+    // The left leg half a stride later.
+    expect(names(75, 'left')).toEqual(names(25, 'right'));
+    // The two rows that are reckoned from moments say so; no part stands in two rows that hold at one place.
+    for (const name of ['psoas major and iliacus, from the push into the swing', 'gluteus medius, while the foot is on the ground']) {
+      expect(running.muscles.find((row) => row.name === name)!.note).toMatch(/joints' moments, not from measured activity/);
+    }
+    for (let at = 0; at < 100; at += 0.5) {
+      const parts = workingAt(running, at, 'right').flatMap((row) => row.parts);
+      expect(new Set(parts).size, `at ${at}`).toBe(parts.length);
+    }
+  });
+
+  it('has a row at work on each leg at every step of the slider', () => {
+    for (let at = 0; at < 100; at += 0.5) {
+      for (const side of ['right', 'left']) expect(workingAt(running, at, side).length, `${side} at ${at}`).toBeGreaterThan(0);
+    }
+  });
+
+  it('holds every row to its stretch, to its word for how the muscle works, to a section of the paper and to a note', () => {
+    // 87 is the paper's one per cent for the measured activity. 0, 18, 36 and 68 are the landing, the leaving and the
+    // halves of this file's time on and off the ground; 57, 79 and 6 are places that the builder chose.
+    expect(running.muscles.map((row) => [row.name.split(',')[0], row.active.map((a) => `${a.from} to ${a.to}`).join('; '), row.how ?? 'not said'])).toEqual([
+      ['quadriceps', '87 to 18', 'not said'],
+      ['rectus femoris alone', '57 to 79', 'not said'],
+      ['hamstrings', '68 to 18', 'not said'],
+      ['gluteus maximus', '68 to 18', 'not said'],
+      ['gastrocnemius and soleus', '87 to 18', 'not said'],
+      ['tibialis anterior', '36 to 100', 'not said'],
+      ['tibialis anterior', '0 to 6', 'lengthening'],
+      ['psoas major and iliacus', '18 to 68', 'not said'],
+      ['gluteus medius', '0 to 36', 'not said'],
+    ]);
+    for (const row of running.muscles) {
+      expect(row.source, row.name).toMatch(/^novacheck: section \d/);
+      expect((row.note ?? '').length, row.name).toBeGreaterThan(60);
+    }
+    // Only the two rows from the moments say that they are not from measured activity.
+    expect(running.muscles.filter((row) => /not from measured activity/.test(row.note ?? '')).map((row) => row.name.split(',')[0])).toEqual(['psoas major and iliacus', 'gluteus medius']);
+  });
+});
+
+describe('the legend at the foot of the view, for "From the side" and "From the front"', () => {
+  it('takes what it took on a narrow window, where it is a strip, from either side', () => {
+    // A window 380 by 719, as measured on 2026-12-10: a view 380 by 253 and a strip 368 by 39.
+    expect(legendShare('side', { width: 368, height: 39 }, { width: 380, height: 253 })).toBeCloseTo(55 / 253, 10);
+    expect(legendShare('front', { width: 368, height: 39 }, { width: 380, height: 253 })).toBeCloseTo(55 / 253, 10);
+  });
+
+  it('counts, where nobody says how far the feet come, as hiding a foot from the side and none from the front', () => {
+    // A window 1280 by 800, as measured on 2026-12-10: a view 720 by 725 and a box 250 by 175.
+    expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 725 })).toBeCloseTo(199 / 725, 10);
+    expect(legendShare('front', { width: 250, height: 175 }, { width: 720, height: 725 })).toBe(0);
+  });
+
+  it('is taken off from the front too where the view is so narrow that a foot would stand under the box', () => {
+    const box = { width: 250, height: 175, right: 260 };
+    // 1024 by 768, as measured on 2026-12-10: a view 464 by 693, where the right foot comes to 168 pixels from the left.
+    expect(legendShare('front', box, { width: 464, height: 693 }, 168)).toBeCloseTo(199 / 693, 10);
+    // 1280 by 800: a view 720 by 725, where it comes to 293 pixels, clear of the box.
+    expect(legendShare('front', box, { width: 720, height: 725 }, 293)).toBe(0);
+  });
+
+  it('is not taken off on a wide window where the feet do not come as far to the left as the box', () => {
+    // A window 820 by 760, as measured on 2026-12-10: a view 820 by 351, the box 250 by 175 ending 260 pixels from the
+    // left, and the feet coming to 299 pixels from the left at the most, the swing's reach and 5 cm more counted in.
+    const box = { width: 250, height: 175, right: 260 };
+    expect(legendShare('side', box, { width: 820, height: 351 }, 299)).toBe(0);
+    expect(legendShare('side', box, { width: 820, height: 351 }, 268)).toBe(0);
+    expect(legendShare('side', box, { width: 820, height: 351 }, 267)).toBe(0.4);
+    // 1280 by 800: a view 720 by 725, where the feet come to 130 pixels, under the box.
+    expect(legendShare('side', box, { width: 720, height: 725 }, 130)).toBeCloseTo(199 / 725, 10);
+    // The strip of a narrow window lies under the feet wherever they are.
+    expect(legendShare('side', { width: 368, height: 39, right: 374 }, { width: 380, height: 253 }, 500)).toBeCloseTo(55 / 253, 10);
+  });
+
+  it('is nothing without a legend, and never more than four tenths of the view', () => {
+    expect(legendShare('side', null, { width: 720, height: 725 })).toBe(0);
+    expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 300 })).toBe(0.4);
+    expect(legendShare('side', { width: 250, height: 175 }, { width: 720, height: 0 })).toBe(0.4);
+    // A strip too: 39 pixels and 16 more are over four tenths of a view 120 pixels high.
+    expect(legendShare('front', { width: 368, height: 39 }, { width: 380, height: 120 })).toBe(0.4);
+  });
+
+  it('takes a legend for a strip where it is wider than six tenths of the view, and for a box where it is not', () => {
+    // 250 pixels are more than six tenths of 416 and less than six tenths of 417.
+    expect(legendShare('front', { width: 250, height: 175 }, { width: 416, height: 725 })).toBeCloseTo(191 / 725, 10);
+    expect(legendShare('front', { width: 250, height: 175 }, { width: 417, height: 725 })).toBe(0);
   });
 });
 

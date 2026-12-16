@@ -1,22 +1,35 @@
-Walking is closed: you accepted `e46ef4d` on 2026-12-04, and the record of the goal is archived. The release plan is version 0.6.0 on the public site, on your word of the same day, merged when the host's three jobs have passed on what is merged. Nobody has tried a phone or a weak machine, and nobody trained in anatomy has read the rows. The next goal is running, goal 9, which begins with its plan.
+Running is closed: you accepted `13d81ad` on 2026-12-10, and the record of the goal is archived with your acceptance in your words. The release plan is version 0.7.0 on the public site, on your word, which you give after the human's answer on the one open point. The checks pass on the closeout; nothing under `src`, `tests`, `tools` or `public` was changed, and the version stands in `package.json` and `package-lock.json`.
 
-What the closeout wrote down:
+## What the closeout wrote down
 
-- The record and its workspace are archived, with your acceptance in your words, your checks and the follow-ups.
-- The roadmap has goal 6 as completed and goal 9, running, as the current goal, with your reading of its sources and the human's allowance for the one data set.
-- The README says that running is the next goal and that the download is allowed and not yet made.
-- The version is 0.6.0.
-- The release runbook has a step for this version: walking chosen at a place in the stride, and at 380 pixels "Play", "Pause" and "Leave" with the view that stays.
+- The record and its workspace are archived: your acceptance and your four answers in your words, your checks, the open point and the follow-ups.
+- The roadmap has goal 9 as completed and goal 7, the body's processes, as the current goal, by the order in the human's message of 2026-12-08. Its line on the download now says what the human allowed: on 2026-12-04 "Allow the download", put to them as "only angles worked out from it go into the repository, with the credit"; on 2026-12-08 the 40 named files and nothing else of the data set. It also says what the repository holds beside the angles, and that you put this to the human on 2026-12-10.
+- The release runbook has a step for this version: running chosen at 43 per cent, where no foot is on the ground; at 380 pixels "From the side", "Play" and "Leave" with the view that stays; the data set's credit with its two links in the About dialog.
+- The version is 0.7.0.
+- The debt register has two new items on your word. TD-004: the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push. It names the three ends where your sample differs. TD-005: walking's landing foot stands 28 mm above the floor at the landing, with the numbers of the hip not held. TD-003 now points into the archive.
 
-What this version is known to show poorly or without proof, as the receipt will name it:
+## What the receipt will name
 
-- Not shown, and the app says so: the pelvis stands still; the body walks on the spot; the feet meet the floor only nearly, the landing foot about 3 centimetres above it at the landing, and the foot leaves at about 57 per cent of the stride where the texts have 62; the arms do not swing; the trunk and the head do not move; the leg moves forwards and back only.
-- The hip is counted 10 degrees less than the chapter, and nothing is under that but the floor.
-- Set by me: 10 of the 29 angles, the per cent of 4 more, 3 of the 7 parts of the stride, the time of a stride.
-- The mended guide was not tried again. No drawn rate was measured at the released commit. Nobody trained in anatomy has read the rows.
+The three things that reach walking:
 
-Not removed: the sub-agents' three working folders under `.claude/worktrees`. Removing them is the human's.
+- The fixed sentence under "Not shown" is reworded for every movement.
+- "From the side" and "From the front" draw the body smaller, with the feet and the floor above the legend, in a wide window where the feet would otherwise come under the legend's box; elsewhere they are as released.
+- A movement opened by a link is posed again when its layers arrive.
 
-Next from me: the plan of goal 9, up to "Awaiting plan approval". No download before you approve it.
+What this version is known to show poorly or without proof:
 
-Source: [work record](/docs/progress-agent.md), closed-6; [archive](/docs/workstreams/archive/2026/2026-12-04-feat-walking-running/workstream.md).
+- Not shown, and the app says so: the pelvis stands still, the trunk is not leaned, the arms hang, the body does not travel; the quadriceps and the calf are not marked in the push.
+- The thigh is drawn 14 degrees further back than measured, a number set by me. With it the body's height does not fit the runners' force.
+- Hip and ankle pass their sliders' limits, and the app says by how much.
+- The muscles' times are as coarse as one paper's words.
+- No drawn rate was measured at the released commit. Nobody trained in anatomy has read the rows.
+
+## What a no on the open point would touch
+
+Then some worked-out numbers leave the repository, and that is more than a change of documents. The force, the rise, the spreads and the leaving's least and greatest are in `tools/running/measures.json`, and two test files read that file. The leaving with its least and greatest, a few counts and sentences built on the force are in `running.json`, where the list "Not shown" uses them. `DATA-LICENSE.md`, `README.md` and `docs/data-sources.md` name the force and the spread, and the archive's notes of the sources hold the same numbers. Say what goes out, and I make it as a change of its own with its checks, for you to look at.
+
+## Next
+
+Yours: your word, after the human's answer. From me after it: what your word asks, then the plan of goal 7, up to "Awaiting plan approval".
+
+Source: [work record](/docs/progress-agent.md), closed-9; [archive](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md).

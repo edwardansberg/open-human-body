@@ -373,11 +373,13 @@ input[type='checkbox'] {
   color: var(--text);
 }
 
-#about-data {
+#about-data,
+#about-movements {
   padding-left: 18px;
 }
 
-#about-data li + li {
+#about-data li + li,
+#about-movements li + li {
   margin-top: 6px;
 }
 

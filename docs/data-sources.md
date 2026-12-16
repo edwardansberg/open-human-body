@@ -1,6 +1,6 @@
 # Data Sources and Tools
 
-Everything this project downloaded or installed, with its source, size and licence. The owner's agreement asks for this list ([context](context.md#standing-working-agreement)). Add a line when something new comes in; another data download needs the owner's word first.
+Everything this project downloaded or installed, with its source, size and licence. The owner's agreement asks for this list ([context](context.md#standing-working-agreement)). Add a line when something new comes in; another data download needs the human's word first, which may reach the builder through the owner session with the human's words quoted.
 
 ## Body data
 
@@ -53,6 +53,24 @@ Also downloaded on 2026-12-01 from the same commit: `TA2.csv`, 1,510,396 bytes, 
 
 Also allowed by the human on 2026-12-01, as a second source of share-alike data. Not needed so far: Z-Anatomy had every structure that was wanted.
 
+## Movement data
+
+### The running data set of Fukuchi, Fukuchi and Duarte
+
+Publisher: Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte; described in "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics", PeerJ 5:e3298, 2017. The paper describes 28 runners; version 5 of the data has 39.
+Source: Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5
+Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/: credit only, no share-alike. The download of these 40 files, and of nothing else of the data set, is the human's own word of 2026-12-08 ([context](context.md#standing-working-agreement)).
+Required credit: the authors, the title, the source, the licence with its address and what was changed. It stands in `src/content/animations/running.json`, in [DATA-LICENSE.md](../DATA-LICENSE.md), in this section and in the app's About dialog, and a test reads these four; `tools/running/measures.json` and the README carry it too.
+Downloaded: 2026-12-08, 40 of the 428 files that the data set's page lists, 4,550,973 bytes: the 39 files `RBDSnnnprocessed.txt` and `RBDSinfo.txt`. Names, sizes, checksums and addresses: [`tools/running/files.txt`](../tools/running/files.txt). The page gives the whole data set as 770.58 MB; the rest was not fetched.
+
+Where it lives: the download stays in `.cache/rbds/`, which Git ignores. The repository holds none of its files, only what was worked out from them: the mean curves of 39 runners at 3.5 m/s, their spread, the mean upward force and the leaving of the foot in `tools/running/measures.json`, written by `tools/running/measures.mjs`; a few counts read by hand from `RBDSinfo.txt`; and the keys of hip, knee and ankle in `src/content/animations/running.json`, written by `tools/running/keys.mjs`.
+
+What the tools change: the mean over the runners and both legs is taken and rounded; the file keeps it at 23 or 24 places of the stride, and the app draws its own curve between them; 14 degrees are taken off the hip's angle, a number set by the builder ([debt register](techdebt.md), TD-003).
+
+Not downloaded: the marker files at 3.5 m/s and the standing trials, 164 MB. TD-003 names them as the way to replace that number by a measure; their download is the human's to allow.
+
+Texts that were read and not kept have no entry here; each movement's file names its texts under `sources`. One of them came as a file: Novacheck's paper on running was fetched to be read on 2026-12-04 and again on 2026-12-10, from a copy that is not the publisher's; its text was extracted with `pdftotext` outside the repository, and the file and the extracts were removed after each reading.
+
 ## Software
 
 Installed with `npm install` from the npm registry, https://registry.npmjs.org; `node_modules/` is about 140 MB and is not committed. Exact versions: `package-lock.json`.
@@ -66,6 +84,6 @@ Installed with `npm install` from the npm registry, https://registry.npmjs.org; 
 - `meshoptimizer`: MIT. Mesh simplification and compression in the data build; its decoder ships inside `three`.
 - `fflate`: MIT. Reading the source archive in the data build.
 
-Already on the development machine, not installed by the project: Node.js 24, Git, GitHub CLI, Python 3 (used only for one-off inspection of the downloads, not by the project).
+Already on the development machine, not installed by the project: Node.js 24, Git, GitHub CLI, Python 3 (used only for one-off inspection of the downloads, not by the project), `pdftotext` (used only to read the one paper named above).
 
 Blender 4.5.17 LTS: downloaded on 2026-12-01 from https://download.blender.org/release/Blender4.5/, `blender-4.5.17-windows-x64.zip`, 398,351,060 bytes, 893 MB unpacked; licence GPL-3.0-or-later. Its SHA-256 equals the one blender.org publishes beside it. It is unpacked in `.cache/blender/`, not installed into the system and not part of the app or the repository; it only reads the Z-Anatomy file during `npm run data:export`.

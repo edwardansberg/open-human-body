@@ -1,0 +1,292 @@
+{
+  "id": "running",
+  "name": "Running",
+  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.",
+  "sources": {
+    "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
+    "novacheck": "Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section"
+  },
+  "strideSeconds": {
+    "value": 0.7,
+    "source": "fukuchi: the paper's Table 4 has 85.68 strides a minute at 3.5 m/s, of 28 runners, which is 0.70 seconds a stride; the files hold no time"
+  },
+  "ground": {
+    "from": 0,
+    "to": 36,
+    "source": "fukuchi: the upward force on the ground, which the files give while it is above 20 newtons; in the mean of 39 runners the first per cent of the stride without a force is 36.5, between runners from 30.5 to 41.5, and the file takes 36"
+  },
+  "phases": [
+    {
+      "id": "stance-first-half",
+      "name": "Stance, first half: the foot has landed and the leg gives way under the body's weight",
+      "from": 0,
+      "to": 18,
+      "source": "builder: the foot is on the ground from 0 to 36 per cent of the stride, by the data set's force; the halves are plain arithmetic, because the text on the muscles speaks by halves of stance and of swing. That the knee bends as the weight is taken is the data set's curve"
+    },
+    {
+      "id": "stance-second-half",
+      "name": "Stance, second half: the leg stretches and the foot leaves the ground",
+      "from": 18,
+      "to": 36,
+      "source": "builder: the second half of the time on the ground, by plain arithmetic; that hip and knee stretch there is the data set's curve"
+    },
+    {
+      "id": "swing-first-half",
+      "name": "Swing, first half: the foot is off the ground, the knee bends and the thigh comes forward",
+      "from": 36,
+      "to": 68,
+      "source": "builder: the first half of the time off the ground, by plain arithmetic; the knee is bent most at 68 per cent in the data set's curve"
+    },
+    {
+      "id": "swing-second-half",
+      "name": "Swing, second half: the knee straightens, and from 83 per cent the thigh comes back for the landing",
+      "from": 68,
+      "to": 100,
+      "source": "builder: the second half of the time off the ground, by plain arithmetic; the knee's straightening and the hip's way back from its greatest bend at 83 per cent are the data set's curves; the foot lands in front of the hip"
+    }
+  ],
+  "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "beyond": {"direction":"back","degrees":3.5,"says":"Hip: the thigh goes up to 20.5 degrees behind the upright body, 3.5 more than this model's hip goes by its slider (17), from 33.5 to 47.5 per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the 39 runners the hip is stretched by 6.5 degrees at most, counted against the runner's own pelvis. This app draws the thigh 14 degrees further back than that measure, a number that is set by the builder and not measured, because a runner's pelvis leans forward and this model's stands upright. So most of what shows here as a stretch of the hip stands for the pelvis's lean.","source":"fukuchi: the mean of 39 runners at 3.5 m/s; the hip's least is -6.53 degrees against the pelvis at 39 per cent, and the keys are that measure less the count of 14 degrees, which is set by the builder and not measured; novacheck has, in words and without degrees, that the thigh against the pelvis and the thigh against the vertical differ by the pelvis (the captions of its Figures 5 and 6c) and that the pelvis leans further forward with speed; the pass is allowed on the owner session's word of 2026-12-09"},
+      "keys": [
+        { "at": 0, "degrees": 24, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 0 per cent of the stride: 38.04 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 5, "degrees": 21.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 5 per cent of the stride: 35.89 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 6, "degrees": 21.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 6 per cent of the stride: 35.81 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 9, "degrees": 22, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 9 per cent of the stride: 36.03 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 10, "degrees": 22, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 10 per cent of the stride: 36.01 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 15, "degrees": 18.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 15 per cent of the stride: 32.36 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 20, "degrees": 9.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 20 per cent of the stride: 23.68 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 25, "degrees": -1.3, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 25 per cent of the stride: 12.69 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 30, "degrees": -12.1, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 30 per cent of the stride: 1.94 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 35, "degrees": -18.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 35 per cent of the stride: -4.93 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 39, "degrees": -20.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 39 per cent of the stride: -6.53 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 40, "degrees": -20.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 40 per cent of the stride: -6.51 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 45, "degrees": -18.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 45 per cent of the stride: -4.73 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 50, "degrees": -15.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 50 per cent of the stride: -1.46 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 55, "degrees": -10.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 55 per cent of the stride: 3.08 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 60, "degrees": -2.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 60 per cent of the stride: 11.62 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 65, "degrees": 10.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 65 per cent of the stride: 24.73 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 70, "degrees": 24, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 70 per cent of the stride: 38.00 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 75, "degrees": 33.3, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 75 per cent of the stride: 47.31 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 80, "degrees": 37.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 80 per cent of the stride: 51.82 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 83, "degrees": 38.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 83 per cent of the stride: 52.48 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 85, "degrees": 38.1, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 85 per cent of the stride: 52.11 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 90, "degrees": 34.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 90 per cent of the stride: 48.36 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" },
+        { "at": 95, "degrees": 28.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the hip at 95 per cent of the stride: 42.61 degrees against the pelvis, less the count of 14 degrees that is set by the builder for the pelvis's lean" }
+      ]
+    },
+    {
+      "joint": "knee",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 11.2, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 0 per cent of the stride: 11.20 degrees, as the data set counts it" },
+        { "at": 5, "degrees": 21.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 5 per cent of the stride: 21.60 degrees, as the data set counts it" },
+        { "at": 10, "degrees": 37.3, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 10 per cent of the stride: 37.27 degrees, as the data set counts it" },
+        { "at": 15, "degrees": 43.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 15 per cent of the stride: 43.84 degrees, as the data set counts it" },
+        { "at": 20, "degrees": 40.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 20 per cent of the stride: 40.79 degrees, as the data set counts it" },
+        { "at": 25, "degrees": 32.1, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 25 per cent of the stride: 32.06 degrees, as the data set counts it" },
+        { "at": 30, "degrees": 21, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 30 per cent of the stride: 21.04 degrees, as the data set counts it" },
+        { "at": 35, "degrees": 13.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 35 per cent of the stride: 13.88 degrees, as the data set counts it" },
+        { "at": 36, "degrees": 13.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 36 per cent of the stride: 13.64 degrees, as the data set counts it" },
+        { "at": 40, "degrees": 17.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 40 per cent of the stride: 17.77 degrees, as the data set counts it" },
+        { "at": 45, "degrees": 32.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 45 per cent of the stride: 32.59 degrees, as the data set counts it" },
+        { "at": 50, "degrees": 52.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 50 per cent of the stride: 52.68 degrees, as the data set counts it" },
+        { "at": 55, "degrees": 73.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 55 per cent of the stride: 73.43 degrees, as the data set counts it" },
+        { "at": 60, "degrees": 91.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 60 per cent of the stride: 91.93 degrees, as the data set counts it" },
+        { "at": 65, "degrees": 104, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 65 per cent of the stride: 104.03 degrees, as the data set counts it" },
+        { "at": 68, "degrees": 106.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 68 per cent of the stride: 106.54 degrees, as the data set counts it" },
+        { "at": 70, "degrees": 105.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 70 per cent of the stride: 105.94 degrees, as the data set counts it" },
+        { "at": 75, "degrees": 97.1, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 75 per cent of the stride: 97.11 degrees, as the data set counts it" },
+        { "at": 80, "degrees": 80.3, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 80 per cent of the stride: 80.27 degrees, as the data set counts it" },
+        { "at": 85, "degrees": 57.9, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 85 per cent of the stride: 57.88 degrees, as the data set counts it" },
+        { "at": 90, "degrees": 33.3, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 90 per cent of the stride: 33.30 degrees, as the data set counts it" },
+        { "at": 95, "degrees": 14.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 95 per cent of the stride: 14.66 degrees, as the data set counts it" },
+        { "at": 97, "degrees": 11.3, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 97 per cent of the stride: 11.29 degrees, as the data set counts it" },
+        { "at": 99, "degrees": 10.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the knee at 99 per cent of the stride: 10.61 degrees, as the data set counts it" }
+      ]
+    },
+    {
+      "joint": "ankle",
+      "axis": "dorsiflexion",
+      "beyond": {"direction":"forth","degrees":10.5,"says":"Ankle: while the weight is on the foot the ankle is drawn up by up to 23.5 degrees, 10.5 more than this model's ankle goes by its slider (13), from 12 to 27.5 per cent of each leg's stride. The 23.5 are the mean of 39 measured runners; the slider's 13 are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.","source":"fukuchi: the mean of 39 runners at 3.5 m/s; the ankle's most is 23.45 degrees at 21 per cent, as the data set counts it; its zero is unsure by 3 to 5 degrees, by the builder's comparison of the paper's table with the files; the pass is allowed on the owner session's word of 2026-12-09"},
+      "keys": [
+        { "at": 0, "degrees": 4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 0 per cent of the stride: 3.95 degrees, as the data set counts it" },
+        { "at": 4, "degrees": 1.2, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 4 per cent of the stride: 1.22 degrees, as the data set counts it" },
+        { "at": 5, "degrees": 1.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 5 per cent of the stride: 1.36 degrees, as the data set counts it" },
+        { "at": 10, "degrees": 9.2, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 10 per cent of the stride: 9.21 degrees, as the data set counts it" },
+        { "at": 15, "degrees": 18.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 15 per cent of the stride: 18.71 degrees, as the data set counts it" },
+        { "at": 20, "degrees": 23.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 20 per cent of the stride: 23.42 degrees, as the data set counts it" },
+        { "at": 21, "degrees": 23.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 21 per cent of the stride: 23.45 degrees, as the data set counts it" },
+        { "at": 25, "degrees": 19.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 25 per cent of the stride: 19.35 degrees, as the data set counts it" },
+        { "at": 30, "degrees": 4.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 30 per cent of the stride: 4.79 degrees, as the data set counts it" },
+        { "at": 35, "degrees": -13, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 35 per cent of the stride: -13.00 degrees, as the data set counts it" },
+        { "at": 40, "degrees": -21.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 40 per cent of the stride: -21.41 degrees, as the data set counts it" },
+        { "at": 41, "degrees": -21.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 41 per cent of the stride: -21.64 degrees, as the data set counts it" },
+        { "at": 45, "degrees": -20.2, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 45 per cent of the stride: -20.20 degrees, as the data set counts it" },
+        { "at": 50, "degrees": -18.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 50 per cent of the stride: -18.62 degrees, as the data set counts it" },
+        { "at": 55, "degrees": -17.4, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 55 per cent of the stride: -17.36 degrees, as the data set counts it" },
+        { "at": 60, "degrees": -13.1, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 60 per cent of the stride: -13.11 degrees, as the data set counts it" },
+        { "at": 65, "degrees": -7.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 65 per cent of the stride: -7.73 degrees, as the data set counts it" },
+        { "at": 70, "degrees": -3.6, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 70 per cent of the stride: -3.56 degrees, as the data set counts it" },
+        { "at": 75, "degrees": -0.8, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 75 per cent of the stride: -0.79 degrees, as the data set counts it" },
+        { "at": 80, "degrees": 0.7, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 80 per cent of the stride: 0.73 degrees, as the data set counts it" },
+        { "at": 85, "degrees": 2.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 85 per cent of the stride: 2.48 degrees, as the data set counts it" },
+        { "at": 90, "degrees": 4.5, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 90 per cent of the stride: 4.51 degrees, as the data set counts it" },
+        { "at": 95, "degrees": 5.1, "source": "fukuchi: the mean of 39 runners at 3.5 m/s, the ankle at 95 per cent of the stride: 5.07 degrees, as the data set counts it" }
+      ]
+    },
+    {
+      "joint": "toes",
+      "axis": "flexion",
+      "says": "The toes bend up at the ball of the foot while the heel is off the ground and the foot still on it.",
+      "keys": [
+        { "at": 5, "degrees": 0, "source": "builder: the data set has no angle of the toes; straight until the heel rises, which the drawn foot does after 5 per cent of the stride" },
+        { "at": 7, "degrees": -2.7, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 7 per cent of the stride, 2.7 degrees, so that they lie on the floor" },
+        { "at": 10, "degrees": -6.1, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 10 per cent of the stride, 6.1 degrees, so that they lie on the floor" },
+        { "at": 19, "degrees": -7, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 19 per cent of the stride, 7.0 degrees, so that they lie on the floor" },
+        { "at": 26, "degrees": -16.1, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 26 per cent of the stride, 16.1 degrees, so that they lie on the floor" },
+        { "at": 28, "degrees": -21.8, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 28 per cent of the stride, 21.8 degrees, so that they lie on the floor" },
+        { "at": 32, "degrees": -35.5, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 32 per cent of the stride, 35.5 degrees, so that they lie on the floor" },
+        { "at": 35, "degrees": -45.8, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 35 per cent of the stride, 45.8 degrees, so that they lie on the floor" },
+        { "at": 36, "degrees": -48.4, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 36 per cent of the stride, 48.4 degrees, so that they lie on the floor" },
+        { "at": 46, "degrees": 0, "source": "builder: the data set has no angle of the toes; straight again 10 per cent of the stride after the foot has left, a time that is set by the builder" }
+      ]
+    },
+    {
+      "joint": "big-toe",
+      "axis": "flexion",
+      "says": "The big toe bends up at the ball of the foot while the heel is off the ground and the foot still on it.",
+      "keys": [
+        { "at": 5, "degrees": 0, "source": "builder: the data set has no angle of the toes; straight until the heel rises, which the drawn foot does after 5 per cent of the stride" },
+        { "at": 7, "degrees": -2.7, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 7 per cent of the stride, 2.7 degrees, so that they lie on the floor" },
+        { "at": 10, "degrees": -6.1, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 10 per cent of the stride, 6.1 degrees, so that they lie on the floor" },
+        { "at": 19, "degrees": -7, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 19 per cent of the stride, 7.0 degrees, so that they lie on the floor" },
+        { "at": 26, "degrees": -16.1, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 26 per cent of the stride, 16.1 degrees, so that they lie on the floor" },
+        { "at": 28, "degrees": -21.8, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 28 per cent of the stride, 21.8 degrees, so that they lie on the floor" },
+        { "at": 32, "degrees": -35.5, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 32 per cent of the stride, 35.5 degrees, so that they lie on the floor" },
+        { "at": 35, "degrees": -45.8, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 35 per cent of the stride, 45.8 degrees, so that they lie on the floor" },
+        { "at": 36, "degrees": -48.4, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 36 per cent of the stride, 48.4 degrees, so that they lie on the floor" },
+        { "at": 46, "degrees": 0, "source": "builder: the data set has no angle of the toes; straight again 10 per cent of the stride after the foot has left, a time that is set by the builder" }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "name": "quadriceps, from before the landing to the middle of stance",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 87, "to": 18 }],
+      "does": "the four heads at the front of the thigh make the leg ready for the landing and take up its shock: after the landing the knee bends and they lengthen",
+      "note": "The paper has them begin at 87 per cent of the stride, which is taken as it stands; \"to midstance\" is put at the middle of this file's time on the ground by the builder. The four parts are from this app's table of the knee, \"Straighten the knee\".",
+      "source": "novacheck: section 3.1 (from late swing to midstance, beginning at 87 per cent); section 5.3 (they lengthen as the knee bends after the landing)"
+    },
+    {
+      "name": "rectus femoris alone, in the middle of the swing",
+      "parts": ["rectus femoris"],
+      "active": [{ "from": 57, "to": 79 }],
+      "does": "of the four heads only this one works in the middle of the swing: it holds back the shank's swing to the rear as the knee bends",
+      "note": "The paper says \"midswing\" and gives no per cent: the middle third of the time off the ground is the builder's. Its sentence that only rectus femoris is active then stands in its section on the quadriceps: that it speaks of the four heads, and not of every muscle, is the builder's reading. In this file's curve the knee bends until 68 per cent and straightens after it.",
+      "source": "novacheck: section 3.1 (in midswing rectus femoris alone is active)"
+    },
+    {
+      "name": "hamstrings, from the second half of swing to the middle of stance",
+      "parts": ["long head of biceps femoris", "semitendinosus", "semimembranosus"],
+      "active": [{ "from": 68, "to": 18 }],
+      "does": "the muscles at the back of the thigh stretch the hip, and just before the landing they brake the shank as the knee straightens",
+      "note": "The paper calls the measured times of the hamstrings, the hip's extensors and the calf \"similar\" to those of the quadriceps, and it says that the hamstrings and the hip's extensors stretch the hip in the second half of swing and the first half of stance. The row takes these two halves, which is the builder's choice between the two; the paper gives no per cent. In this file's curve the thigh still comes forward until 83 per cent; the paper has the hip's extensors shorten after the hip's greatest bend. The three parts are from this app's table of the hip, \"Move the thigh back\"; the short head of biceps femoris, which crosses the knee alone, is not marked.",
+      "source": "novacheck: section 3.2 (times similar to those of the quadriceps; they stretch the hip in the second half of swing and the first half of stance, and brake the shank before the landing); section 5.3 (the extensors shorten after the hip's greatest bend)"
+    },
+    {
+      "name": "gluteus maximus, with the hamstrings",
+      "parts": ["gluteus maximus"],
+      "active": [{ "from": 68, "to": 18 }],
+      "does": "the great muscle of the buttock stretches the hip; the paper thinks it likely that the hip's extensors work only while they shorten",
+      "note": "Where the paper speaks of the measured activity it says \"the hip extensors\"; it names gluteus maximus, beside the hamstrings, only where it concludes from the joints' moments. The row's times are taken as the hamstrings' are, and their note says how. In this app's table of the hip, \"Move the thigh back\", it is the main muscle; the hamstrings have their own row, and the table's other helper, adductor magnus, is not marked, because the paper does not name it.",
+      "source": "novacheck: section 3.2 (the hip's extensors in the second half of swing and the first half of stance); section 5.5 (the hamstrings and gluteus maximus named for the hip's stretching)"
+    },
+    {
+      "name": "gastrocnemius and soleus, around the landing",
+      "parts": ["soleus", "medial head of gastrocnemius", "lateral head of gastrocnemius"],
+      "active": [{ "from": 87, "to": 18 }],
+      "does": "the calf works from before the landing to the middle of the time on the ground; the paper says that it works both while it lengthens and while it shortens",
+      "note": "The paper gives the calf no time of its own: its times are \"similar\" to those of the quadriceps, and its measured activity ends in midstance. So the row takes the quadriceps' beginning, 87 per cent, and their end at the middle of this file's time on the ground; both are the builder's reading. Marked are the soleus and the two heads of the gastrocnemius, from this app's table of the ankle, \"Point the foot down\"; the plantaris and the table's other muscles are not marked, because the paper names gastrocnemius and soleus alone.",
+      "source": "novacheck: section 3 (the calf's measured activity ends in midstance); section 3.2 (times similar to those of the quadriceps; lengthening and shortening)"
+    },
+    {
+      "name": "tibialis anterior, in the swing",
+      "parts": ["tibialis anterior"],
+      "active": [{ "from": 36, "to": 100 }],
+      "does": "the muscle at the front of the shin draws the foot up, so that it clears the ground and the heel can land first",
+      "note": "The paper says \"in swing\" and gives no per cent: the row holds for the whole time off the ground. In this file's curve the foot still points further down until 41 per cent, after the leaving, and is drawn up from there. The other muscles that this app's table of the ankle, \"Lift the foot\", names are not marked, because the paper's section on the measured activity names tibialis anterior alone.",
+      "source": "novacheck: section 3.3 (it draws the foot up in swing, so that it clears the ground, and lets the heel land first)"
+    },
+    {
+      "name": "tibialis anterior, as the forefoot comes down",
+      "parts": ["tibialis anterior"],
+      "active": [{ "from": 0, "to": 6 }],
+      "how": "lengthening",
+      "does": "it controls how the forefoot is lowered to the ground after the heel has landed, and it is drawn longer while it works",
+      "note": "The paper says \"the first part of stance\" and gives no per cent: the row ends at 6 per cent, set by the builder; in this file's drawing the forefoot reaches the floor at 5.5. The paper's reckoned moment at the ankle turns to the calf's side at 5 to 10 per cent. Where it reckons the moments it speaks of the muscles at the front of the shin, more than one, and names none: marked is the one that its section on the measured activity names.",
+      "source": "novacheck: section 3.3 (it controls the lowering of the forefoot in the first part of stance, lengthening); section 5.3 (the muscles at the front of the shin lengthen as the forefoot is lowered; the ankle's moment)"
+    },
+    {
+      "name": "psoas major and iliacus, from the push into the swing",
+      "parts": ["psoas major", "iliacus"],
+      "active": [{ "from": 18, "to": 68 }],
+      "does": "the hip's flexors first brake the thigh as it swings back, which stretches the tendon of the psoas; as the foot leaves the tendon gives that back, and the psoas pulls the thigh forward into the swing",
+      "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. The paper says \"the hip flexors\" and names the psoas alone: marked is the row of this app's table of the hip, \"Lift the thigh forwards\", that holds it, and so the iliacus with it, on the table's word and not on the paper's. The table's other flexors, tensor fasciae latae among them, are not marked as flexors, because the paper names none of them so; one of them, rectus femoris, has its own two rows from the measured activity, and the second of those overlaps this row from 57 to 68 per cent.",
+      "source": "novacheck: section 5.3 (the hip's flexors lead from the second half of stance through the first half of swing; the tendon of the psoas); section 5.5 (the psoas pulls the thigh forward)"
+    },
+    {
+      "name": "gluteus medius, while the foot is on the ground",
+      "parts": ["gluteus medius"],
+      "active": [{ "from": 0, "to": 36 }],
+      "does": "it holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens",
+      "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. The paper says the hip's abductors, chiefly gluteus medius. Gluteus minimus, which this app's table of the hip, \"Move the leg out sideways\", names beside it, and that table's helpers are not marked: gluteus medius is the only one that the paper names.",
+      "source": "novacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)"
+    }
+  ],
+  "notShown": [
+    {
+      "says": "The thigh is drawn 14 degrees further back than the hip was measured: one number for the whole stride, set by the builder for the pelvis's lean, which these means do not give. It is the number at which the drawn body lands about as much lower than it left as the runners' force on the ground says: 16 millimetres drawn, 14 by the force, with the toes bent as this app bends them. The body's height does not fit otherwise. Through stance it differs from the height that the force gives by up to 35 millimetres, with the two curves laid over each other at their means; in a stride the drawn body rises and falls 30 millimetres where the force says 80; and in the middle of stance the heel is drawn 17 to 18 millimetres off the floor, where the measured angles keep the foot at one tilt against the pelvis, as a foot that stands flat would be. Possible reasons, none of them established: this model wears no shoe; its pelvis neither leans more at the landing nor drops to the side; where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees; and the force gives the height of the body's centre, not of the pelvis.",
+      "source": "builder: measured in the app at every per cent of the stride, against the rise of the body that the data set's force gives"
+    },
+    {
+      "says": "Twice in a stride no foot is on the ground, each time for 14 per cent of the stride, a tenth of a second. For the first 5 of those 14 per cent the foot that has just left stays 1 to 3 millimetres above the floor, which looks like standing. The line under the slider says \"No foot on the ground\" from the per cent at which the data set's force ends. In the air the body follows the arc of a free fall, which is this app's reckoning and not a measure.",
+      "source": "builder: measured in the app, the lowest point of each foot at every per cent of the stride"
+    },
+    {
+      "says": "The pelvis stands still: it does not lean, drop to the side or turn. So the hip's sideways and turning angles, which the data set has, are not drawn: they are counted against the pelvis. The leg moves forwards and back only.",
+      "source": "builder: this model has no joint for the pelvis; the data set gives the hip in three planes"
+    },
+    {
+      "says": "The toes are bent by this app and not by a measure: the data set has no angle for them. They are bent up by as much as the foot is tilted on its ball while it is on the ground, so that they lie on the floor, up to 48 degrees as the foot leaves. How the foot lands, on the heel or further forward, is not shown truly: of the 39 runners 21 land on both heels, and the drawn foot is their mean with the others.",
+      "source": "builder: the toes' bend is set so that they lie on the floor; how the runners land is in the data set's table of the runners"
+    },
+    {
+      "says": "The arms hang still. No text that was read gives their angles with their moments in the stride.",
+      "source": "builder: the data set has no marker above the pelvis, and novacheck, the paper on the muscles, gives the arms' role in words only"
+    },
+    {
+      "says": "The trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.",
+      "source": "novacheck: section 4.1 (with speed the pelvis and the trunk tilt further forward; no degrees)"
+    },
+    {
+      "says": "The body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.",
+      "source": "builder: the view is never moved by the app, so the body stays where it is"
+    },
+    {
+      "says": "One speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.",
+      "source": "fukuchi: the page of the data set and its table of the runners"
+    },
+    {
+      "says": "The quadriceps and the calf are not marked in the second half of the time on the ground, where their measured activity has ended. That is no rest: Novacheck's paper says that a muscle's force is still there after its measured activity ends, and it reckons from the joints' moments that these two push the body forward in that half.",
+      "source": "novacheck: section 3 (the force is still present after the measured activity of the calf and the quadriceps ends in midstance); section 5.5 (in the second half of stance the quadriceps and the calf push)"
+    },
+    {
+      "says": "The muscles' times are coarse. Novacheck's paper gives them in words, by halves of the time on and off the ground, with one per cent for the measured activity, the quadriceps' beginning; its bars for each muscle are in a figure that was not read. Its stride is not this file's: the figure's stride takes 0.6 seconds, and the paper's own runners, at 3.2 metres a second, leave the ground at 39 per cent, where this file has 0.7 seconds, 3.5 metres a second and 36 per cent. Two rows, the hip's flexors and gluteus medius, are from its reckoning of the joints' moments and not from measured activity.",
+      "source": "novacheck: sections 3 to 3.3 (the measured activity, with its figure adapted from an older study), the speed and the toe-off of its own runners as read on 2026-12-04, the place in the paper not noted; 5.3 and 5.4 (the moments)"
+    }
+  ]
+}

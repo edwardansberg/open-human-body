@@ -1,6 +1,6 @@
 # Licences of the Body Model Data
 
-The files in `public/data/` are not all under the MIT licence of the code. Each source of data has a directory of its own and keeps its own licence. `public/data/index.json` lists the sources and names the source of every part; the app shows both.
+The files in `public/data/` are not all under the MIT licence of the code. Each source of data has a directory of its own and keeps its own licence. `public/data/index.json` lists the sources and names the source of every part; the app shows both. Two files outside `public/data/` hold numbers worked out from a data set of measured runners, which keeps its own licence; the last section names them, and where else such numbers stand.
 
 ## `public/data/bodyparts3d/`
 
@@ -36,3 +36,18 @@ Parts drawn by hand for this project, because no open data that may be used has 
 This one file describes the parts of every source: names, ids, boxes and groupings. Each part names its source, and its entry is under that source's licence: BodyParts3D entries come from its tables, which use names and ids of the Foundational Model of Anatomy; Z-Anatomy entries come from its object and collection names and are share-alike. A set can hold parts of several sources: the sets "left lung" and "right lung" of BodyParts3D now also hold the lobes from Z-Anatomy. The index says this itself, in its field `licenceNote`, and `public/data/LICENSE.md` repeats it on the site. Each source's directory holds a `LICENSE.md` with its licence and credit.
 
 The steps of the build are in [`tools/data/build.mjs`](tools/data/build.mjs) and described in [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md); every download is listed in [docs/data-sources.md](docs/data-sources.md).
+
+## `src/content/animations/running.json` and `tools/running/measures.json`
+
+> Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, "A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics", PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5, licensed under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+
+These two files are not part of the body model. They are named here because numbers in them are worked out from a data set that keeps its own licence: the angles of hip, knee and ankle through one stride of running and their spread between the runners, the ground's upward force and the body's rise and fall reckoned from it, and the per cent of the stride at which the foot leaves the ground. `running.json` also gives a few counts read from the data set's list of its runners. The stride's time in both files, 0.7 seconds, is from a table of the data set's paper.
+
+- Source: Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5
+- Licence: Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+
+Changes made by this project: the mean over 39 runners and both legs at 3.5 metres a second was taken and rounded; that is `tools/running/measures.json`. For `running.json`, the mean is kept at 23 or 24 places of the stride and rounded to a tenth of a degree, the app draws its own curve between them, and 14 degrees were taken off the hip's angle, a number that this project set and did not measure. None of the data set's own files is in this repository: they were read from `.cache/rbds/`, which Git ignores, and `tools/running/files.txt` names them.
+
+If you redistribute these two files or anything made from them, keep the credit line above and say that you changed the data, if you did. What else is in them, the toes' bend, the parts of the stride, the rows of muscles and the words, is this project's and carries the [MIT licence](LICENSE) of the code. Some of the same numbers stand again in this project's notes and trial rows under `docs/workstreams/`, in the example of `docs/dev/add-an-animation.md` and in the tests; the credit above holds for them too.
+
+Which muscle works when in running is from Tom F. Novacheck, "The biomechanics of running", Gait and Posture 7 (1998) 77-95, Elsevier; walking's angles and muscles are from the two texts that `src/content/animations/walking.json` names. None of these texts is under an open licence. They are cited for facts only, in this project's own words: no passage and no figure of them is in this repository, only single quoted words, and the repository holds no copy of them.

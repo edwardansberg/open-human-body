@@ -1,9 +1,12 @@
-// The predefined movements of the Move mode: walking, and later others. An
-// animation is one JSON file in ./animations, written by hand from named
-// sources: the angles of the joints through one stride, the named parts of
-// the stride, and which muscles work in which part. The app plays it, lets a
+// The predefined movements of the Move mode: walking and running. An
+// animation is one JSON file in ./animations, written from named sources:
+// the angles of the joints through one stride, the named parts of the
+// stride, and which muscles work in which part. Walking's is written by
+// hand; running's tracks are written by tools/running/keys.mjs from measured
+// curves, the rest of its file by hand. The app plays it, lets a
 // person step through it, and marks the muscles. docs/dev/add-an-animation.md
 // says how to add one.
+import running from './animations/running.json';
 import walking from './animations/walking.json';
 
 /** An angle that a source gives for a place in the stride. */
@@ -16,6 +19,18 @@ export interface AnimationKey {
   source: string;
 }
 
+/** What a track says when it passes a limit of the model's joint. */
+export interface AnimationBeyond {
+  /** Which limit: `forth` is the direction the axis is named after (the positive numbers), `back` the other. */
+  direction: 'forth' | 'back';
+  /** By how many degrees the track passes that limit at most. The test holds the track to the limit plus this number, and the number to what the keys do. */
+  degrees: number;
+  /** One line for the user, in plain words: the joint, how far it goes and how far the model's joint goes, and why, as far as the source bears a reason. The panel shows it under "Further than the sliders go". */
+  says: string;
+  /** On what the pass rests: a key of `sources`, a colon, and where the measure stands. Never `builder`. */
+  source: string;
+}
+
 export interface AnimationTrack {
   /** A joint of the model without its side ("hip": both legs, the left half a stride later), or one that has no side ("trunk"). */
   joint: string;
@@ -23,6 +38,13 @@ export interface AnimationTrack {
   axis: string;
   /** For a joint or an axis that the model may lack: what the app says under "Not shown" instead of moving it. */
   says?: string;
+  /**
+   * Only for a track whose keys go further than the model's joint does, and only where those keys rest on a measure:
+   * the pass is written here and not silent. A key beyond a limit in a track without this field fails the test, and
+   * so does a key beyond a limit that is "set by the builder" alone. docs/dev/add-an-animation.md, "A track that goes
+   * further than the joint".
+   */
+  beyond?: AnimationBeyond;
   /** At least two, in rising order of `at`. */
   keys: AnimationKey[];
 }
@@ -63,6 +85,12 @@ export interface Animation {
   sources: Record<string, string>;
   /** How long one stride takes at the speed of life. */
   strideSeconds: { value: number; source: string };
+  /**
+   * Only for a movement in which the body leaves the ground: the stretch of the stride, in per cent, in which the
+   * leading foot is on the ground. The other foot follows half a stride later. Where neither is, the body follows
+   * the arc of a free fall. Without it a foot carries the body at every place of the stride, as in walking.
+   */
+  ground?: { from: number; to: number; source: string };
   phases: AnimationPhase[];
   tracks: AnimationTrack[];
   muscles: AnimationMuscle[];
@@ -71,7 +99,7 @@ export interface Animation {
 }
 
 /** In the order of the panel. */
-export const ANIMATIONS: readonly Animation[] = [walking as Animation];
+export const ANIMATIONS: readonly Animation[] = [walking as Animation, running as Animation];
 
 /** How a row's `how` reads in the list. */
 export const HOW_WORDS: Record<NonNullable<AnimationMuscle['how']>, string> = {

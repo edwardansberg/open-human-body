@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Two items, 2026-12-01
+Status: Five items, 2026-12-10
 
-Last substantive update: 2026-12-04, the longus colli taken out of TD-002: the model has its right side from Z-Anatomy
+Last substantive update: 2026-12-10, TD-004 and TD-005 added on the owner session's word: the times of running's muscles, and walking's landing foot
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -33,6 +33,42 @@ Reason for postponement: none changes what a user sees much, and movement comes 
 Revisit trigger: the next change to `tools/audit/` or `tools/data/` after 2026-12-04. That moment came once, on 2026-12-04, when the right longus colli was taken from Z-Anatomy; the owner session's word of that day: the other doubts stay as they are, they are no part of walking and running.
 Evidence: the owner session's message of 2026-12-01, quoted in the [archive](workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md); `tools/audit/same-as.json`; `docs/audit/same-place.md`.
 Dependencies and cautions: nobody with anatomical training has read the pairs.
+
+### TD-003: Running's hip is counted by one number that is not measured
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-09
+Problem and impact: the data set counts the hip as the thigh against the pelvis, a runner's pelvis leans forward, and the model's stands upright. `src/content/animations/running.json` takes 14 degrees off the hip's whole curve, a number set by the builder (`tools/running/keys.mjs`, `COUNT`). With it the drawn body's height differs from the height that the runners' force gives by up to 35 mm through stance, the body rises and falls 30 mm in a stride where the force says 80, and the heel is drawn 17 to 18 mm off the floor in the middle of stance. The thigh goes 3.5 degrees past the model's hip limit, which the file says. A user sees a runner whose body hardly rises and whose heel hangs; the app says so under "Not shown".
+Accepted remedy: none now. The way to replace the number by a measure: the marker files of the same data set at 3.5 m/s and its standing trials, 164 MB, same licence, and a tool that works the pelvis's lean at every per cent out of the markers, proved by finding the processed files' angles again. Then the count is a curve of these runners and not a number. The download is the human's to allow.
+Reason for postponement: the owner session, 2026-12-09: "One number now, not the marker files", with "the marker files into the debt register as the way to replace the number by a measure. No new download is asked of the human." What the marker files would gain is not measured. Two sub-agents reckoned a pelvis whose lean changes, in stiff-links models of their own and with the hip held: their variants gave 19.6 to 68 mm for the height's largest difference, and the one whose swing of the lean lies inside the study that was read gave 24.1 mm. That reckoning is not comparable with the 35 mm measured in the app.
+Revisit trigger: the pelvis becomes a joint of the model; a user or the owner finds the running body's height misleading; before version 1.0.
+Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Slice 2, the hip's count"; `docs/workstreams/archive/2026/2026-12-10-feat-running/trial/running-file-rows.txt`.
+Dependencies and cautions: why the height does not fit is not established: no shoe, a pelvis that neither leans more at the landing nor drops to the side, the body's centre against the pelvis, and the ankle's zero were not told apart. A measured lean may leave most of the misfit.
+
+### TD-004: The times of running's muscles rest on one paper's words
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-10
+Problem and impact: the nine rows of muscles in `src/content/animations/running.json` are from one text, Novacheck's review of 1998, read as text; its figures were not read. It gives one per cent for the measured activity, the quadriceps' beginning at 87. Every other end of a row is a half of the time on or off the ground that the builder reckoned, or a place that the builder chose; the note of a row with a chosen place names it, and the two rows from the joints' moments, the hip's flexors and gluteus medius, give their halves in `source` alone. The quadriceps and the calf are not marked in the push, because the paper's measured activity has ended there, though it says that their force is still there. A reader of other books will miss the calf in the push; the app says so under "Not shown".
+Accepted remedy: none now. A measured source of the muscles' activity in running, with times by per cent of the stride at a named speed, would sharpen the rows; first the calf in the push.
+Reason for postponement: the owner session, 2026-12-10, at the acceptance of goal 9: "the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push, where a reader of other books will miss it." The owner session gave no further reason. What the record bears: no measured source under an open licence has been read; each row has its section of the paper, and the owner session wrote of the three ends that differ from its sample: "my sample does not overrule a source".
+Revisit trigger: an open source with measured times of the muscles in running; a user or the owner finds a row misleading; before version 1.0.
+Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Slice 3"; [the builder's notes of the paper](workstreams/archive/2026/2026-12-10-feat-running/sources.md), last section.
+Dependencies and cautions: against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
+
+### TD-005: Walking's landing foot stands 28 mm above the floor at the landing
+
+State: Deferred
+Area: predefined movements, walking
+Date: 2026-12-10
+Problem and impact: in `src/content/animations/walking.json` the hip's key at 50 per cent is held at the model's limit of 17 degrees behind, where the file's own source gives 20. Measured on 2026-12-10 in the preview on the tree of `1821e2d`, with walking's file as released in version 0.6.0: the landing foot is 28.4 mm above the floor at the landing (the left foot at 50 per cent: 28.9) and reaches the floor at 6.5 per cent; the rear foot, which the texts keep down until 12 per cent, leaves at 6.5. Reckoned, not measured: after "From the side" at 380 by 719 a pixel is about 10 mm, so the gap is about three pixels, and the way below would gain about one. The app says under "Not shown" that the feet meet the floor only nearly.
+Accepted remedy: none now. One way was measured, with the hip let go to 20 degrees behind at 50 per cent: the landing foot 15.7 mm above the floor at the landing, on the floor at 5.5 per cent; the standing foot in single support up to 10.3 mm (right) and 12.6 (left) off the floor, where the file as released gives 7.6 and 10.1; the body's rise and fall 39.6 mm, where it gives 35.8; no foot under the floor.
+Reason for postponement: the owner session, 2026-12-10: "alternative 1, walking stays as released. One pixel at the landing does not pay for a third joint past its limit and a standing foot that gets worse."
+Revisit trigger: the pelvis becomes a joint of the model; a text that says from where the hip is counted in walking; a user or the owner finds the landing misleading.
+Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Walking with its hip not held"; `docs/workstreams/archive/2026/2026-12-10-feat-running/trial/walking-hip-not-held.txt`, all 200 rows of both runs.
+Dependencies and cautions: the measure was made in the page's memory alone; walking's file was not changed. The app's own entry under "Not shown" says that the landing foot stands from 8 per cent on, because it was measured at every second per cent; this measure, at every half per cent, has 6.5. A hip at 20 degrees would pass the model's limit, and walking's hip keys are set by the builder: a further pass of a limit needs the owner's yes before it is built (the owner session, 2026-12-10).
 
 ## Resolved or Closed Debt
 
