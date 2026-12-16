@@ -141,7 +141,7 @@ export class Mover {
     const joint = this.joint(jointId);
     if (!joint || !joint.axes[axis]) throw new Error(`No joint "${jointId}" with the axis "${axis}".`);
     (this.pose[jointId] ??= {})[axis] = angle;
-    this.apply(joint.chain);
+    this.apply([joint.chain]);
     this.sorted.add(jointId);
   }
 
@@ -161,7 +161,7 @@ export class Mover {
       chains.add(joint.chain);
       this.sorted.add(jointId);
     }
-    for (const chain of chains) this.apply(chain);
+    this.apply(chains);
   }
 
   /**
@@ -607,7 +607,7 @@ export class Mover {
         chains.add(joint.chain);
       }
     }
-    for (const chain of chains) this.apply(chain);
+    this.apply(chains);
   }
 
   atRest(): boolean {
@@ -616,9 +616,7 @@ export class Mover {
 
   /** Bends again what is bent: after a layer has loaded, its parts are still at rest. */
   refresh(): void {
-    for (const chain of this.chainParts.keys()) {
-      if (this.bent.has(chain) || this.turnsOf(chain).length > 0) this.apply(chain);
-    }
+    this.apply(this.chainParts.keys());
   }
 
   /**
@@ -712,51 +710,67 @@ export class Mover {
     return inOrder(turns);
   }
 
-  private apply(chain: string): void {
-    const turnedHere = this.turnsOf(chain);
-    if (turnedHere.length === 0 && !this.bent.has(chain)) return;
+  /**
+   * Bends the parts of limbs whose joints have changed, each part once
+   * however many of those limbs it lies in: the skin lies in all of them.
+   */
+  private apply(changed: Iterable<string>): void {
+    const turnedIn = new Map<string, { joint: Joint; axis: string; angle: number }[]>();
+    const turnsIn = (chain: string) => {
+      let turns = turnedIn.get(chain);
+      if (!turns) turnedIn.set(chain, (turns = this.turnsOf(chain)));
+      return turns;
+    };
+    const chains = [...new Set(changed)].filter((chain) => turnsIn(chain).length > 0 || this.bent.has(chain));
+    if (chains.length === 0) return;
     // The spine carries every limb: it is bent anew from its joints, and made after all the limbs' own turns.
     const column = (this.columnStep = this.columnNow());
     // When the spine alone has changed, what lies under its lowest turned pin, now and before, is as it was: the trunk and the arms when the neck moves.
     // "Before" is what was last drawn, not what was last worked out: when everything is put to rest, a limb's turn
     // works the column out at rest before the spine's own parts are drawn.
-    const untouched = chain === 'spine' ? Math.min(this.drawnFrom, this.columnFrom) : 0;
-    if (chain === 'spine') this.drawnFrom = this.columnFrom;
-    const turnedIn = new Map<string, { joint: Joint; axis: string; angle: number }[]>([[chain, turnedHere], ['spine', []]]);
-    for (const index of this.chainParts.get(chain) ?? []) {
-      const buffers = this.model.poseBuffers(index);
-      if (!buffers) continue;
-      const part = this.catalog.parts[index]!;
-      if (untouched > 0 && this.topLevel(index, buffers.rest) <= untouched) continue;
-      // A part is bent from rest each time, so it needs the turns of every limb it lies in: the skin's arm stays bent when a leg moves.
-      const turned = (this.partChains.get(index) ?? [chain]).flatMap((other) => {
-        let turns = turnedIn.get(other);
-        if (!turns) turnedIn.set(other, (turns = this.turnsOf(other)));
-        return turns;
-      });
-      const turns: Turn[] = turned.map(({ joint, axis, angle }) => {
-        const shares = this.sharesFor(index, joint, buffers.rest, part.group, part.id);
-        const turn: Turn = { joint, axis: joint.axes[axis]!, angle, shares, span: this.spans.get(`${index} ${joint.id}`) ?? undefined };
-        if (shares !== 0 && joint.slides?.axes.includes(axis)) {
-          const carried = this.carriedBy(index, joint, buffers.rest, part.group);
-          if (carried !== 0) turn.carried = { end: joint.slides.end, shares: carried };
+    const spine = chains.includes('spine');
+    const untouched = spine ? Math.min(this.drawnFrom, this.columnFrom) : 0;
+    if (spine) this.drawnFrom = this.columnFrom;
+    // The spine's own joints turn the column, not a part: as a limb's turns they are none.
+    const limbTurns = (chain: string) => (chain === 'spine' ? [] : turnsIn(chain));
+    const done = new Set<number>();
+    for (const chain of chains) {
+      for (const index of this.chainParts.get(chain) ?? []) {
+        if (done.has(index)) continue;
+        const buffers = this.model.poseBuffers(index);
+        if (!buffers) continue;
+        const part = this.catalog.parts[index]!;
+        // A part that only the spine moves and that lies under its lowest turned pin is skipped here; if a changed limb has it too, it is bent there.
+        if (chain === 'spine' && untouched > 0 && this.topLevel(index, buffers.rest) <= untouched) continue;
+        done.add(index);
+        // A part is bent from rest each time, so it needs the turns of every limb it lies in: the skin's arm stays bent when a leg moves.
+        const turned = (this.partChains.get(index) ?? [chain]).flatMap(limbTurns);
+        const turns: Turn[] = turned.map(({ joint, axis, angle }) => {
+          const shares = this.sharesFor(index, joint, buffers.rest, part.group, part.id);
+          const turn: Turn = { joint, axis: joint.axes[axis]!, angle, shares, span: this.spans.get(`${index} ${joint.id}`) ?? undefined };
+          if (shares !== 0 && joint.slides?.axes.includes(axis)) {
+            const carried = this.carriedBy(index, joint, buffers.rest, part.group);
+            if (carried !== 0) turn.carried = { end: joint.slides.end, shares: carried };
+          }
+          return turn;
+        });
+        // A turn moves the far ends of the part's bands at the joints nearer the trunk, which are made after it.
+        const bands = new Map<Joint, Span>();
+        for (const turn of turns) if (turn.span) bands.set(turn.joint, turn.span);
+        if (bands.size > 0) {
+          for (const turn of turns) {
+            const ends = [...bands].filter(([joint]) => joint.chain === turn.joint.chain && joint.order < turn.joint.order);
+            if (ends.length > 0) turn.carriesEnds = ends.map(([, span]) => ({ span, share: typeof turn.shares === 'number' ? turn.shares : turn.shares[span.far]! }));
+          }
         }
-        return turn;
-      });
-      // A turn moves the far ends of the part's bands at the joints nearer the trunk, which are made after it.
-      const bands = new Map<Joint, Span>();
-      for (const turn of turns) if (turn.span) bands.set(turn.joint, turn.span);
-      if (bands.size > 0) {
-        for (const turn of turns) {
-          const ends = [...bands].filter(([joint]) => joint.chain === turn.joint.chain && joint.order < turn.joint.order);
-          if (ends.length > 0) turn.carriesEnds = ends.map(([, span]) => ({ span, share: typeof turn.shares === 'number' ? turn.shares : turn.shares[span.far]! }));
-        }
+        const carried = column && (this.partChains.get(index) ?? []).includes('spine');
+        bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined, carried ? column : undefined, carried ? this.levelsFor(index, buffers.rest) : 0);
+        buffers.changed();
       }
-      const carried = column && (this.partChains.get(index) ?? []).includes('spine');
-      bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined, carried ? column : undefined, carried ? this.levelsFor(index, buffers.rest) : 0);
-      buffers.changed();
     }
-    if (turnedHere.length > 0) this.bent.add(chain);
-    else this.bent.delete(chain);
+    for (const chain of chains) {
+      if (turnsIn(chain).length > 0) this.bent.add(chain);
+      else this.bent.delete(chain);
+    }
   }
 }

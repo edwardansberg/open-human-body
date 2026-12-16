@@ -2,8 +2,12 @@
 // tools/running/measures.json: the keys of hip, knee and ankle, and the toes' bend.
 //
 //   node tools/running/keys.mjs            prints the keys' places and how well the curve through them fits
-//   node tools/running/keys.mjs --write    also writes the tracks into running.json; the rest of that file is by hand
+//   node tools/running/keys.mjs --write    also writes its tracks into running.json; the rest of that file is by hand
 //   node tools/running/keys.mjs --check    fails if the tracks in running.json are not what this tool gives
+//
+// The tool writes the tracks of the joints and axes it measures, first in the list, and keeps every other track of
+// the file where it stands after them: a track of an arm or of the trunk, written by hand from a text, is the file's.
+// The whole list is written out in the tool's own layout, so a track by hand is laid out as the tool lays out its own.
 //
 // What is a measure and what is not:
 // - Knee and ankle: the data set's mean at the key's per cent, as the data set counts it, rounded to a tenth.
@@ -229,6 +233,16 @@ function textOf(tracks) {
   return `  "tracks": [\n${lines.join(',\n')}\n  ],`;
 }
 
+/** Whether the tool writes this track: a joint and axis that its own tracks have. */
+export function isOwn(track, own) {
+  return own.some((mine) => mine.joint === track.joint && mine.axis === track.axis);
+}
+
+/** The file's list of tracks with the tool's own in front, in its order, and every other track of the file after them, as it stands. */
+export function mergedTracks(own, there) {
+  return [...own, ...there.filter((track) => !isOwn(track, own))];
+}
+
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const measures = JSON.parse(readFileSync(MEASURES, 'utf8'));
@@ -240,10 +254,14 @@ if (isMain) {
     console.log(`${track.joint}: ${track.keys.length} keys at ${track.keys.map((k) => k.at).join(' ')}${fit ? `; the curve lies within ${fit.most.toFixed(2)} degrees of the mean, worst at ${fit.where} per cent` : `; from ${Math.min(...track.keys.map((k) => k.degrees))} to ${Math.max(...track.keys.map((k) => k.degrees))} degrees`}`);
     if (track.beyond) console.log(`  beyond its limit, ${track.beyond.direction}, by ${track.beyond.degrees} degrees`);
   }
-  const text = textOf(tracks);
   const marks = /  "tracks": \[\n(?:[\s\S]*?\n)?  \],/;
+  const file = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
+  const merged = mergedTracks(tracks, JSON.parse(file).tracks);
+  const kept = merged.length - tracks.length;
+  if (kept > 0) console.log(`kept ${kept} track${kept === 1 ? '' : 's'} of the file that this tool does not write`);
+  const text = textOf(merged);
   if (process.argv.includes('--write')) {
-    const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
+    const there = file;
     if (!marks.test(there)) throw new Error(`${FILE} has no list "tracks" to write into`);
     const next = there.replace(marks, () => text);
     // Nothing but the tracks may change: the first form of this tool once took the list of muscles with them.
@@ -251,13 +269,13 @@ if (isMain) {
     const after = JSON.parse(next);
     const rest = (file) => JSON.stringify({ ...file, tracks: null });
     if (rest(before) !== rest(after)) throw new Error(`the write would change more of ${FILE} than its tracks; nothing was written`);
-    if (JSON.stringify(after.tracks) !== JSON.stringify(tracks)) throw new Error(`the write would not leave this tool's tracks in ${FILE}; nothing was written`);
+    if (JSON.stringify(after.tracks) !== JSON.stringify(merged)) throw new Error(`the write would not leave this tool's tracks, and the file's others, in ${FILE}; nothing was written`);
     writeFileSync(FILE, next);
     console.log(`wrote the tracks into ${FILE}`);
   }
   if (process.argv.includes('--check')) {
-    const there = readFileSync(FILE, 'utf8').replace(/\r\n/g, '\n');
-    if (marks.exec(there)?.[0] !== text || JSON.stringify(JSON.parse(there).tracks) !== JSON.stringify(tracks)) { console.error(`the tracks in ${FILE} are not what this tool gives; run with --write and look at the difference`); process.exit(1); }
+    const there = file;
+    if (marks.exec(there)?.[0] !== text || JSON.stringify(JSON.parse(there).tracks) !== JSON.stringify(merged)) { console.error(`the tracks in ${FILE} are not what this tool gives; run with --write and look at the difference`); process.exit(1); }
     console.log('the tracks in running.json are what this tool gives');
   }
 }

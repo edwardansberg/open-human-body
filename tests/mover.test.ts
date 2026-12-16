@@ -23,12 +23,14 @@ const joint = (id: string) => joints.joints.find((j) => j.id === id)!;
 const below = (j: Joint, metres: number): [number, number, number] => [j.point[0] + j.along[0] * metres, j.point[1] + j.along[1] * metres, j.point[2] + j.along[2] * metres];
 
 /** A mover over parts that are given as points. */
-function moverWith(points: Record<string, number[][]>): { mover: Mover; now: (name: string) => number[][]; posedOnly: (name: string) => void } {
+function moverWith(points: Record<string, number[][]>): { mover: Mover; now: (name: string) => number[][]; posedOnly: (name: string) => void; bends: (name: string) => number } {
   const buffers = new Map<number, PoseBuffers>();
   const hidden = new Set<number>();
+  const bent = new Map<number, number>();
   for (const [name, list] of Object.entries(points)) {
     const rest = new Float32Array(list.flat());
-    buffers.set(partIndex(name), { rest, restNormals: null, positions: rest.slice(), normals: null, changed: () => {} } as unknown as PoseBuffers);
+    const index = partIndex(name);
+    buffers.set(index, { rest, restNormals: null, positions: rest.slice(), normals: null, changed: () => bent.set(index, (bent.get(index) ?? 0) + 1) } as unknown as PoseBuffers);
   }
   const model = {
     poseBuffers: (i: number) => buffers.get(i) ?? null,
@@ -38,7 +40,7 @@ function moverWith(points: Record<string, number[][]>): { mover: Mover; now: (na
     const p = buffers.get(partIndex(name))!.positions;
     return Array.from({ length: p.length / 3 }, (_, k) => [p[k * 3]!, p[k * 3 + 1]!, p[k * 3 + 2]!]);
   };
-  return { mover: new Mover(catalog, model, joints), now, posedOnly: (name) => hidden.add(partIndex(name)) };
+  return { mover: new Mover(catalog, model, joints), now, posedOnly: (name) => hidden.add(partIndex(name)), bends: (name) => bent.get(partIndex(name)) ?? 0 };
 }
 const far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
 const radians = (degrees: number) => (degrees * Math.PI) / 180;
@@ -64,6 +66,22 @@ describe('a part that lies in several limbs', () => {
     mover.rest();
     expect(far(now('skin')[0]!, forearm)).toBeLessThan(1e-6);
     expect(mover.atRest()).toBe(true);
+  });
+
+  it('is bent once in a pose of many limbs and the spine, and lands where turning one joint at a time puts it', () => {
+    const pose = [
+      { jointId: 'left-elbow', axis: 'flexion', angle: radians(70) },
+      { jointId: 'left-shoulder', axis: 'flexion', angle: radians(20) },
+      { jointId: 'right-knee', axis: 'flexion', angle: radians(40) },
+      { jointId: 'trunk', axis: 'flexion', angle: radians(8) },
+    ];
+    const together = moverWith({ skin: [forearm, shin, chest] });
+    together.mover.setAngles(pose);
+    expect(together.bends('skin')).toBe(1);
+    const apart = moverWith({ skin: [forearm, shin, chest] });
+    for (const { jointId, axis, angle } of pose) apart.mover.setAngle(jointId, axis, angle);
+    expect(together.now('skin')).toEqual(apart.now('skin'));
+    for (const k of [0, 1, 2]) expect(far(together.now('skin')[k]!, [forearm, shin, chest][k]!)).toBeGreaterThan(0.005);
   });
 
   it('bends again what was bent, in every limb, when a layer arrives', () => {

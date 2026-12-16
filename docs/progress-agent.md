@@ -1,9 +1,9 @@
 # Active workstream: feat-arms-core-back
 
-State revision: build-2
+State revision: build-3
 Status: Implementing
 Current gate: Slices 1 and 2, approved; slice 0 waits for the human's answer on fetching; slices 3 to 5 for plan-2
-Next action: Agent: slice 2. Owner session: the ribs' miss at the breastbone, 10.2 to 12.9 mm, over plan-1's 10 (keep, or a new way of turn in the file); the human's answer on fetching, quoted, when it comes.
+Next action: Agent: slice 2, the rows' form, then the watcher's test and the guides. Owner session: the ribs' miss at the breastbone, 10.2 to 12.9 mm, over plan-1's 10 (keep, or a new way of turn in the file); the human's answer on fetching, quoted, when it comes.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
@@ -48,13 +48,15 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
 - [x] Slice 1, the deep breath by the paper of 2001: built and measured, [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 1". The front ends of ribs one to seven miss the breastbone's way by 10.2 to 12.9 mm: to the owner, as plan-1 says.
 - [ ] Slice 2, the groundwork.
+  - [x] The speed work: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2: the speed work". With legs, arms and a held lean a pose takes 30 to 38 ms to work out, and 16 to 17 are drawn a second; with the trunk and the neck turning, 68 ms and 10.
+  - [ ] The rows of the arms and the trunk; the watcher's test; the guides.
 - [ ] Slices 3 to 5: wait for plan-2.
 
 ## Evidence and unresolved risks
 
 - Observation, 2026-12-16, at the code of `879037a`: a pose of walking took 58.3 ms to work out, 79.0 ms with swinging arms, and 164.6 ms with a trunk that turns. A held lean cost nothing measurable.
 - Risk: no text read so far gives the arms' angles by per cent of the stride, or the times of the arm, belly and back muscles.
-- Risk: the arms alone bring the play near or below 12 poses a second.
+- Check, 2026-12-16, the speed work before its commit, this machine: `npm run check` Passed, 466 tests.
 - Check, 2026-12-16, slice 1 before its commit, this machine: `npm run check` Passed, 459 tests; `npm run smoke` Passed; goal 7's deep breath measures at 380 by 719 in the dev server: as in the evidence, the fifth mark Failed as before (39 of 3,392). Not run at 1280 by 800.
 
 ## Human review and next gate

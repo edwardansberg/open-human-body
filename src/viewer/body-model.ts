@@ -123,6 +123,13 @@ export class BodyModel {
   private look: ProcessLook | null = null;
   private readonly colourMaterials = new Map<string, THREE.MeshStandardMaterial>();
   private readonly markMaterials = new Map<Mark, THREE.MeshStandardMaterial>();
+  /**
+   * The see-through materials that never change, the dimmed and the faint ones, each as two: its back faces and its
+   * front faces. A part drawn with them is drawn as three.js draws a see-through part that shows both faces, first
+   * the back and then the front, but three.js then rebuilds the one material twice for each part in every picture;
+   * with 2,500 dimmed parts that took 40 ms of each picture.
+   */
+  private readonly twoSided = new Map<THREE.Material, THREE.Material[]>();
   private readonly poses = new Map<number, PoseBuffers>();
   private readonly loader: GLTFLoader;
 
@@ -163,6 +170,7 @@ export class BodyModel {
       const faint = dim.clone();
       faint.name = `${id}:faint`;
       faint.opacity = FAINT_OPACITY;
+      for (const material of [dim, faint]) this.twoSided.set(material, backAndFront(material));
       this.materials.set(id, { layer: group.layer, dim, faint, base, selected, hovered });
     }
     for (const [mark, look] of Object.entries(MARK_COLORS) as [Mark, { color: string; glow: number }][]) {
@@ -402,6 +410,7 @@ export class BodyModel {
     }
     const geometry = new THREE.BufferGeometry();
     geometry.setIndex(old.index);
+    for (const group of old.groups) geometry.addGroup(group.start, group.count, group.materialIndex);
     const positions = new THREE.BufferAttribute(rest.slice(), 3);
     positions.setUsage(THREE.DynamicDrawUsage);
     geometry.setAttribute('position', positions);
@@ -425,7 +434,7 @@ export class BodyModel {
       changed: () => {
         positions.needsUpdate = true;
         if (normals) normals.needsUpdate = true;
-        geometry.computeBoundingSphere();
+        boxSphere(positions.array as Float32Array, geometry.boundingSphere!);
         this.onChange();
       },
     };
@@ -524,6 +533,7 @@ export class BodyModel {
       material.opacity = like ? like.opacity : DIM_OPACITY;
       material.depthWrite = like ? like.depthWrite : false;
       this.colourMaterials.set(key, material);
+      if (!solid) this.twoSided.set(material, backAndFront(material));
     }
     return material;
   }
@@ -548,9 +558,65 @@ export class BodyModel {
           ? set.dim
           : set.base;
       // A mark and a colour of the process are kept under the pointer: the legend names them.
-      mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered && !(this.solid && colour) ? set.hovered : unmarked;
+      const material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered && !(this.solid && colour) ? set.hovered : unmarked;
+      const pair = this.twoSided.get(material);
+      if (pair) bothFaces(mesh.geometry);
+      mesh.material = pair ?? material;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;
     }
   }
+}
+
+/**
+ * The sphere round the box of a bent part's points, in one pass over them. The view uses it to leave out a part that
+ * lies outside the picture, and a click to pass a part it cannot hit. It holds every point, and its radius is at
+ * most 1.74 times the smallest that does; three.js's own sphere is tighter and takes a second pass over the points.
+ */
+export function boxSphere(points: Float32Array, sphere: THREE.Sphere): void {
+  let x0 = Infinity;
+  let y0 = Infinity;
+  let z0 = Infinity;
+  let x1 = -Infinity;
+  let y1 = -Infinity;
+  let z1 = -Infinity;
+  for (let i = 0; i < points.length; i += 3) {
+    const x = points[i]!;
+    const y = points[i + 1]!;
+    const z = points[i + 2]!;
+    if (x < x0) x0 = x;
+    if (x > x1) x1 = x;
+    if (y < y0) y0 = y;
+    if (y > y1) y1 = y;
+    if (z < z0) z0 = z;
+    if (z > z1) z1 = z;
+  }
+  if (x0 > x1) {
+    sphere.makeEmpty();
+    return;
+  }
+  sphere.center.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+  sphere.radius = Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2;
+}
+
+/** A see-through material that shows both faces, as two: one for the back faces, one for the front. */
+export function backAndFront(material: THREE.Material): THREE.Material[] {
+  return ([THREE.BackSide, THREE.FrontSide] as const).map((side) => {
+    const one = material.clone();
+    one.name = `${material.name}:${side === THREE.BackSide ? 'back' : 'front'}`;
+    one.side = side;
+    return one;
+  });
+}
+
+/**
+ * Two groups over the whole of a part, the first for the back faces' material and the second for the front's. A part
+ * drawn with one material ignores them. three.js sorts the two by the part's distance and then keeps them in this
+ * order, the back first, as in its own two passes.
+ */
+export function bothFaces(geometry: THREE.BufferGeometry): void {
+  if (geometry.groups.length > 0) return;
+  const count = geometry.index ? geometry.index.count : geometry.getAttribute('position').count;
+  geometry.addGroup(0, count, 0);
+  geometry.addGroup(0, count, 1);
 }

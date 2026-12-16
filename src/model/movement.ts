@@ -222,11 +222,14 @@ export function tied(points: Float32Array, turns: readonly Vec3[], stays: readon
  * `angle`, in place. With `direction` true the origin is left out: for normals.
  */
 export function turnInPlace(out: Float32Array, offset: number, origin: Vec3, axis: Vec3, angle: number, direction = false): void {
+  turnByCosSin(out, offset, origin, axis, Math.cos(angle), Math.sin(angle), direction);
+}
+
+/** The same turn, with the cosine and the sine of its angle given: a part whose points turn by the same angle works them out once. */
+export function turnByCosSin(out: Float32Array, offset: number, origin: Vec3, axis: Vec3, cos: number, sin: number, direction = false): void {
   const vx = out[offset]! - (direction ? 0 : origin[0]);
   const vy = out[offset + 1]! - (direction ? 0 : origin[1]);
   const vz = out[offset + 2]! - (direction ? 0 : origin[2]);
-  const cos = Math.cos(angle);
-  const sin = Math.sin(angle);
   const along = (axis[0] * vx + axis[1] * vy + axis[2] * vz) * (1 - cos);
   const kx = axis[1] * vz - axis[2] * vy;
   const ky = axis[2] * vx - axis[0] * vz;
@@ -683,11 +686,20 @@ function bendLimbs(rest: Float32Array, out: Float32Array, turns: readonly Turn[]
       }
       continue;
     }
+    // Neighbouring points mostly share their share, a bone all of them: the cosine and the sine are worked out again only when it changes.
+    let held = NaN;
+    let cos = 1;
+    let sin = 0;
     for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
       const share = typeof shares === 'number' ? shares : shares[k]!;
       if (share === 0) continue;
-      turnInPlace(out, i, joint.pivot ?? joint.point, axis, angle * share);
-      if (restNormals && outNormals) turnInPlace(outNormals, i, joint.pivot ?? joint.point, axis, angle * share, true);
+      if (share !== held) {
+        held = share;
+        cos = Math.cos(angle * share);
+        sin = Math.sin(angle * share);
+      }
+      turnByCosSin(out, i, origin, axis, cos, sin);
+      if (restNormals && outNormals) turnByCosSin(outNormals, i, origin, axis, cos, sin, true);
     }
   }
 }

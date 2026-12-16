@@ -96,3 +96,39 @@ The same instrument as goal 7, every half per cent of the breath. Before, the nu
 - The picture at the deepest place, at 380 by 719, after "Go to the chest": the chest whole, ribs, cartilages and breastbone joined, the ribs raised and spread. Looked at by the builder only.
 
 Not taken: the run at 1280 by 800. The measures are of the model's points and do not depend on the window; the times of a pose were taken at 380 by 719 only.
+
+## Slice 2: the speed work
+
+Date: 2026-12-16. Model `77ae86f74999`. The dev server, the page shown and in front, 380 by 719, pixel ratio 2. Instrument: [speed.js](trial/speed.js). It adds the trial's tracks in the page's memory, as the second set of this file did; nothing of them is in a file. Times are medians of 30 poses; "drawn" counts the poses a second that reach the screen over 6 seconds of play.
+
+### What was changed, in the order it was tried
+
+1. A turn's cosine and sine are worked out once for each share, not once for each point (`src/model/movement.ts`, `turnByCosSin`). A bone has one share, and the points of a soft part mostly share theirs with their neighbours.
+2. Each part is bent once in a pose, however many changed chains have it (`src/viewer/mover.ts`, `apply`). Before, a part in two changed chains was bent twice; in a pose with swinging arms 19 parts, and with the trunk and the neck turning 724.
+3. A bent part's sphere is the sphere round its box, found in one pass (`src/viewer/body-model.ts`, `boxSphere`); three.js's own takes two. The view and a click use it only to pass parts that lie outside it.
+4. The dimmed and the faint materials are drawn as two materials, the back faces and then the front, over two groups of the part (`backAndFront`, `bothFaces`). three.js draws a see-through part that shows both faces in the same order, but it marks the material as changed twice for each part in every picture. In a movement about 2,500 parts are dimmed.
+
+### Same positions, same picture, same clicks
+
+- Positions: the points of every loaded part, summed at 12 places of each of the 6 cases, before and after steps 1 and 2: 72 of 72 sums equal to the last bit. Step 3 moves no point.
+- The picture, step 4, read back from the canvas at 760 by 506 pixels with the step undone in the page's memory: walking at 30, 272 pixels differ, by at most 8 of 255 levels; the deep breath at 50, 657 pixels, at most 2; the heart's beat at 30, 599 pixels, at most 3. That is under 0.2 per cent of the pixels. Not explained.
+- Clicks, step 4: 60 rays through the walking body hit the same 496 points of the same parts with the two materials as with the one.
+- Tests: `tests/movement.test.ts` (the turn by its cosine and sine is exact), `tests/mover.test.ts` (a pose of arm, leg and trunk bends the skin once, where one joint at a time puts it), `tests/drawing.test.ts` (the sphere holds every point; the two materials, the groups, a ray).
+
+### The time to work out a pose, ms, before, then after step 1, then after step 2
+
+- walking as released: 51.8, 22.9, 23.4;
+- with swinging arms: 78.1, 27.3, 30.2;
+- with swinging arms and a held lean: 81.5, 34.8, 35.6;
+- with arms, the trunk turning and the neck turned back: 152.5, 88.3, 83.8;
+- running as released: 48.1, 17.5, 23.5;
+- running with a held lean and swinging arms: 89.1, 34.1, 42.8.
+
+After step 3: 21.8, 23.6, 29.5, 67.6, 20.6, 37.9. The plan's mark, 70 ms with legs, arms and a held lean: Passed, at 29.5 walking and 37.9 running. The times move by several ms from one run to the next.
+
+### Drawn, W8, at 380 by 719
+
+- Before step 4, after steps 1 to 3: walking 12.4 poses a second, walking with arms and a held lean 10.0, running 12.4, running with a held lean and arms 10.1. A picture took 52 to 56 ms to draw, against 9 ms with no movement chosen: a movement dims the parts that do not take part, and the draw calls go from 2,783 to 5,249.
+- Drawing a picture after step 4: walking 24.3 ms against 55.6, the deep breath 23.2 against 59.7, the heart's beat 24.5 against 57.7, with the same draw calls.
+- Drawn after step 4: walking 26.0 poses a second, with arms 17.6, with arms and a held lean 16.6, with arms and the trunk and the neck turning 10.0, running 22.8, running with a held lean and arms 16.2. The frame in the middle is 56 ms with arms and a lean, the longest 88. The aim of 12: Passed with legs, arms and a held lean; the turning trunk is under it.
+- Not measured: at 1280 by 800; the times from choosing a movement to its first pose; the owner's own measure.

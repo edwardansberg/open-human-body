@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { MOVEMENTS, fitted, marksFor, marksOfAll, nearEndOf, plainName, reachOf } from '../src/content/movements';
-import { bend, hasHandle, inOrder, membership, pathLength, shareAt, sharesOf, timesShares, turnInPlace, turnRank, type Joint, type JointsFile } from '../src/model/movement';
+import { bend, hasHandle, inOrder, membership, pathLength, shareAt, sharesOf, timesShares, turnByCosSin, turnInPlace, turnRank, type Joint, type JointsFile } from '../src/model/movement';
 import type { ModelIndex } from '../src/model/types';
 
 const dataDir = join(__dirname, '..', 'public', 'data');
@@ -746,5 +746,21 @@ describe('the colours of the marks', () => {
     const shown = all.filter((step) => ['works', 'differs', ...ofAProcess].includes(step.mark));
     expect(shown.length).toBe(4);
     for (const a of shown) for (const b of shown) if (a.mark < b.mark) expect(Math.abs(a.at - b.at), `${a.mark} and ${b.mark}`).toBeGreaterThan(8);
+  });
+});
+
+describe('a turn with its cosine and sine given', () => {
+  it('puts a point and a direction exactly where the turn by its angle puts them', () => {
+    const origin: [number, number, number] = [0.1, 1.2, -0.05];
+    const axis: [number, number, number] = [0.6, 0, 0.8];
+    for (const angle of [0.3, -1.1, 2.9]) {
+      for (const direction of [false, true]) {
+        const a = new Float32Array([0.31, -0.2, 0.77, 0.05, 1.4, 0.2]);
+        const b = a.slice();
+        turnInPlace(a, 3, origin, axis, angle, direction);
+        turnByCosSin(b, 3, origin, axis, Math.cos(angle), Math.sin(angle), direction);
+        expect(Array.from(b)).toEqual(Array.from(a));
+      }
+    }
   });
 });
