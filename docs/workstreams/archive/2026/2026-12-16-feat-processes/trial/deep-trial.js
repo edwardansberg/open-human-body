@@ -2,7 +2,7 @@
 // it asks the running app for the points of the parts, moves them, measures, and a reload of the page undoes it.
 //
 // Run in the app's page (the dev server), with nothing chosen:
-//   const t = await import('/docs/workstreams/active/feat-processes/trial/deep-trial.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-trial.js');
 //   const d = await t.prepare();             // once: reads the parts, sets each rib's turn
 //   t.pose(d, 1); t.draw(d);                 // the deepest breath in
 //   t.measure(d, 1)                          // the plan's marks at one place

@@ -1,6 +1,6 @@
 # The body's processes: the plan
 
-The detailed plan for the goal `feat-processes`, goal 7 of the [roadmap](/docs/roadmap.md). The [work record](/docs/progress-agent.md) carries the summary and the state. Written on 2026-12-10, attacked by two sub-agents and rewritten on 2026-12-15, and proposed to the owner session that day; nothing of it is built. The owner session's request is in [approval](/docs/workstreams/active/feat-processes/approval.md); what was read and measured for the plan, and by whom, is in the [notes](/docs/workstreams/active/feat-processes/sources.md).
+The detailed plan for the goal `feat-processes`, goal 7 of the [roadmap](/docs/roadmap.md). The [record](/docs/workstreams/archive/2026/2026-12-16-feat-processes/workstream.md) carries the summary and the state. Written on 2026-12-10, attacked by two sub-agents and rewritten on 2026-12-15, and proposed to the owner session that day; nothing of it is built. The owner session's request is in [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md); what was read and measured for the plan, and by whom, is in the [notes](/docs/workstreams/archive/2026/2026-12-16-feat-processes/sources.md).
 
 ## What the user gets
 
@@ -137,7 +137,7 @@ Each names its instrument. Where it can fail, it says how; where it only reports
 
 ## Changed after slice 0, on the owner session's word of 2026-12-15
 
-The word is in the [approval](/docs/workstreams/active/feat-processes/approval.md), last section; the trial in the [evidence](/docs/workstreams/active/feat-processes/evidence.md).
+The word is in the [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "The word on slice 0's result"; the trial in the [evidence](/docs/workstreams/archive/2026/2026-12-16-feat-processes/evidence.md).
 
 - P5 is worded anew, above. P4 names the dome's own point; P6 carries its rest values. The last two are the builder's corrections of an instrument and weaken nothing.
 - The ribs in the quiet breath: the third way for slice 2, the ribs stand still. "Not shown" says that in life the ribs rise a little in a quiet breath, that Gray says so, and that no measure of it was found. The owner session decides the ribs again after its look at slice 2, together with the deep breath.
@@ -151,7 +151,7 @@ The word is in the [approval](/docs/workstreams/active/feat-processes/approval.m
 
 ## Changed after slice 2, on the owner session's word of 2026-12-15
 
-The word is in the [approval](/docs/workstreams/active/feat-processes/approval.md), last section. Where "Slices" below or a line above says otherwise, this section holds.
+The word is in the [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "Slice 2 accepted, with six decisions and four repairs". Where "Slices" below or a line above says otherwise, this section holds.
 
 - The slices, in their new order: 3, what the owner session's look at quiet breathing found, "Not shown", and the guide's first version for a process; 4, the heart's beat; 5, metabolism; 6, the deep breath, as a slice of its own; 7, the guide, the documents, the evidence at both sizes and the handover of the goal. The reason, in the owner session's words: the three processes the human named come first, and the allowance is short.
 - The deep breath: if the human has answered on the table of the paper of 2001 by then, by that answer. If not, on Gray alone: the dome 30 mm down, the top of the sternum 30 mm up and 14 mm forward, each rib's share set by the builder and marked so.

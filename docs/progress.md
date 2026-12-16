@@ -1,55 +1,47 @@
-# Briefing: goal 7 is handed over: the deep breath, the meal's repair and the documents
+# Briefing: goal 7, the body's processes, is closed
 
-Date: 2026-12-16. Status: Ready for user validation.
+Date: 2026-12-16. Status: Completed.
 
-"A deep breath" is built as your way A and plays beside quiet breathing, the heart's beat and "After a meal"; the stomach is now marked as at work; the guide, the scripting page, the README, the architecture and the debt register are written. The project's check and the smoke check pass, two readers reviewed the work, and the measures hold at 380 by 719 and at 1280 by 800, with one exception: the fifth mark of the chest fails in the deep breath, at Gray's 30 mm and with every band tried, and the app says so. Your next step is your look, at the four points below, and then your acceptance or your repairs.
+The body's processes are closed: you accepted `1a9caca` on 2026-12-16 with the exceptions that the evidence names, and the record of the goal is archived with your acceptance in your words. The release plan is version 0.8.0 on the public site, on your word, which follows the human's answer on running's open point, since this goal's branch stands on running's. `npm run check` and `npm run smoke` pass on the closeout. The host's check on macOS for `1a9caca` is shown as failed, but it never ran: the host cancelled it after 15 minutes because no macOS machine took the job ("The job was not acquired by Runner of type hosted even after multiple attempts"); no step ran. Ubuntu and Windows passed. So macOS is not verified for `1a9caca`. The closeout's commit has the same code and starts the three jobs again; I read them once after the upload.
 
-## How to look
+## What the closeout wrote down
 
-Start the app from the branch `dev/feat-processes` (`npm run dev`) and add to its address:
+- The record and its workspace are archived: your acceptance and your four answers in your words, your checks, the exceptions and the follow-ups. Every pointer into the workspace now leads into the archive, and the pointers "last section" name their section.
+- The roadmap has goal 7 as completed and goal 8, the agent handbook, as the current goal.
+- The version is 0.8.0, in `package.json` and `package-lock.json`.
+- The release runbook has a step for this version: the deep breath chosen at 50 per cent, with nothing waiting and the first ribs about 36 mm from rest, and at 25 per cent with the diaphragm marked; at 380 pixels four names under "Processes", "Play", "Go to the chest" and "Leave"; the heart's two colours and the meal's three marks in the legend.
+- The debt register: TD-006 and TD-007 now point into the archive. One item I propose and have not put in, because the close puts only accepted postponements there and you accepted these two points as exceptions, not as debt: in both breaths the diaphragm is drawn through the liver's surface, and in the deep breath the organs under it are out of shape, with the numbers and the ways measured and not built. It waits in the archive, `proposed-debt.md`. Say yes and it goes into the register as TD-008.
+- Under `src`, `tests`, `tools` and `public` nothing changed but two comments in a test file that name where the notes now lie.
 
-- The deep breath at its deepest: `#layers=skeleton,muscles,organs&move=rest&stride=deep-breath:50`, then "Go to the chest", then "Play".
-- The worst place of the fifth mark, the right front of the chest: `#layers=skeleton,muscles,organs&view=-0.3,1.15,0.6,-0.0874,1.2389,0.1664&move=rest&stride=deep-breath:50`. The picture from there: [the worst place](workstreams/active/feat-processes/pictures/deep-worst-place-1280.png).
-- The stomach at work: `#layers=skeleton,organs&move=rest&stride=after-a-meal:18`, then "Go to the belly's organs".
+## For a person at a screen
 
-Pictures of the chest [at rest](workstreams/active/feat-processes/pictures/deep-rest-380.png) and [at the deepest](workstreams/active/feat-processes/pictures/deep-deepest-380.png), at 380 by 719.
+As you asked, one list in the record of what only a person at a screen can close:
 
-## Four points for your word
+- The play of the four processes, seen by nobody's eye: "Play" and "Pause" as a person sees them, whether the motion reads, how many pictures a second are drawn.
+- A phone: touch, a small screen held upright, its browser.
+- A reader trained in anatomy or medicine: the four files, row by row, against the texts; and whether the deep breath without its muscles, with organs out of shape near the ribs, teaches or misleads.
+- The keyboard alone, and another browser.
 
-These are separate; each needs its own answer.
+## What the release plan names for the receipt
 
-1. The fifth mark fails in the deep breath. At the deepest, 36 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest. I tried a wider band, as you asked: 185 points at 4 to 40 mm, 110 at 60, 36 at 75, 13 at 80, 8 at 96. From 76 mm on the band takes from the dome's way: at 80 the dome sinks 29.7 mm, at 96 only 26. So I set 75, the widest band that leaves Gray's 30 mm whole; that is a reason and not the mark, which fails with it. "How it is drawn" says in plain words that near its edge the sheet is drawn through the liver's surface, with the number. Recommended: your look at the worst place, and then a named exception, as for the quiet breath's one point.
-2. The muscles' layer is switched on and drawn faint. Your word was "left off, as the heart's beat does". The model keeps the diaphragm among the muscles, and a file can only switch a whole layer on. So every muscle but the diaphragm is drawn faint, as the heart's beat draws the ribs, and the panel says why. The other way is a change of the viewer, to show single parts of a layer; it stands as a trigger in the new debt item. Recommended: as built.
-3. The liver, the stomach, the spleen and the heart are drawn out of their shape. They follow the diaphragm point by point, and its edge rises with the ribs while its dome sinks: half of the liver's points rise, and 6 of 100 of the heart's. No text says that they rise. I measured the other way, each as one stiff piece carried down: 91 points of the sheet inside the organs against 36, and 151 inside the pericardium against 85. Each organ's line in the panel says what is drawn. Recommended: as built.
-4. Criterion P2 as worded fails for the deep breath: the muscles that Gray names and the model has, other than the diaphragm, stand in rows in words and not under "Takes part". That is your way A; a test holds exactly this. Recommended: named as an exception of the goal.
+What reaches the released movements: after "Leave" the chooser shows a second line, "Processes", with four names. Walking's and running's files, poses, panels, speeds and links are as released.
 
-## What was asked, and the answer
+What this version is known to show poorly or without proof:
 
-- A pose above 50 ms: none. A pose of the deep breath takes 12 ms in the middle and 21.3 at the most, with the pane shown.
-- The deep breath's time: 8 seconds, mine and marked so; the first speed reads "As played".
-- The dome goes down Gray's 30 mm; the breastbone 30 up and 14 forward. Each rib's angle is mine, set so that its front end goes where Gray puts the breastbone; the ends miss it by up to 4.3 mm. The collarbones turn to stay at the breastbone, where Gray has them held; they miss it by 4.0 mm.
-- Under "Not shown": Gray's 26 mm of widening, the chest's muscles and the skin, whose the angles are, and seven more lines.
-- Way B is in the debt register as TD-007. The quiet breath's ribs stand still.
-- Walking and running, measured again after the deep breath and after the review: the same as before the goal at all 200 places, but for the planned line "Processes"; both links byte for byte.
-
-## What the checks and the readers say
-
-- `npm run check`: Passed, 436 tests. `npm run smoke`: Passed. Both on the tree handed over.
-- The deep breath at every half per cent, at both sizes: 0 wrong rows and marks; the lungs grow from 3.13 to 3.86 litres with no step back; the joints hold within 0.4 mm; no part switches its look; after "Leave" nothing is left behind. The controls by real clicks at 380 by 719: Passed.
-- "After a meal" with the stomach at work: 0 wrong at both sizes.
-- Two readers, 23 findings, each checked by me and true. 22 are repaired. The ones that matter: the heart's line said that the heart goes down nearly as one piece, which is not so in a deep breath; a turned part that is then shrunk was drawn aslant, and is now refused by a rule; one test could not fail and now does when the code is broken; the README said that the heart's valves do not move. One finding is named and not repaired: a rib's hinge is the middle of the model's points near the spine, so left and right differ by a few millimetres.
-- Every criterion with its result, and every exception: the last sections of the [evidence](workstreams/active/feat-processes/evidence.md).
+- Each process's list "Not shown": the quiet breath's ribs stand still; Gray's 26 mm of widening is not drawn; the heart's valves do not open or shut; nothing flows; the body's fat is in words.
+- The fifth mark of the chest fails in both breaths; the deep breath's panel says so, and the quiet breath's point stands in the evidence, as you asked on 2026-12-15.
+- In the deep breath the muscles other than the diaphragm are named in words and drawn faint, and the liver, the stomach, the spleen and the heart are out of shape where the diaphragm's edge rises.
+- Each rib's angle, the collarbones' angles, the band of the diaphragm, the deep breath's 8 seconds and the meal's 24 are mine and marked so.
+- 24 rows of the joints' tables name OpenStax as today's text, TD-006.
+- The list for a person at a screen, above.
 
 ## Not verified
 
-- The deep breath's pose time with the pane hidden.
-- At 1280 by 800 by real clicks: the deep breath's slider, speeds and link. The choice, "Play" and "Pause" were clicked there.
-- The clicks, the played clock and the pictures were taken before the review's repairs. The round measured after them gives the same numbers to the last digit.
-- Gray's page was not read again for one reader's doubt; the file now says only what the notes hold.
-- Nobody with anatomical or medical training has checked the files.
+- macOS for `1a9caca`: Skipped, the host never ran the job. The host's checks for the closeout's own commit: Pending when this was saved; I read them once after the upload and give the result in my report to you.
+- What the list for a person at a screen names.
 
-## Your next step
+## Next
 
-Look at the deep breath, at the worst place and at the stomach, and give your word on the four points. Then accept the goal or name repairs. Merging and the release wait for your word, as before. Details: [evidence](workstreams/active/feat-processes/evidence.md), [notes on the texts](workstreams/active/feat-processes/sources.md), [debt register](techdebt.md).
+From me, now: the plan of goal 8, the agent handbook, on a branch that stands on this one, up to "Awaiting plan approval". Yours then: approve the plan or change it. Your word to merge and to release goals 9 and 7 follows the human's answer, as before.
 
-Source: [the work record](progress-agent.md), build-18.
+Source: [work record](progress-agent.md), closed-18; [archive](workstreams/archive/2026/2026-12-16-feat-processes/workstream.md).

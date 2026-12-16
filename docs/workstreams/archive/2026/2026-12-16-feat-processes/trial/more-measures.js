@@ -1,8 +1,8 @@
 // Two more measures in the page's memory, beside chest-trial.js. They change
 // no file and no code of the app; a reload of the page undoes them.
 //
-//   const t = await import('/docs/workstreams/active/feat-processes/trial/chest-trial.js');
-//   const m = await import('/docs/workstreams/active/feat-processes/trial/more-measures.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/chest-trial.js');
+//   const m = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/more-measures.js');
 //   const chest = await t.prepare();
 //   m.heartAtRest(chest)
 //   m.domeInOrgans(t, chest, [{ ribs: 0, sink: 0 }, { ribs: 0, sink: 0.0125 }, { ribs: 1, sink: 0.03 }])

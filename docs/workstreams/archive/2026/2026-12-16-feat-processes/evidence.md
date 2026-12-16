@@ -1,6 +1,6 @@
 # The body's processes: evidence
 
-What was done and measured, slice by slice. The [work record](/docs/progress-agent.md) carries the summary; the [plan](/docs/workstreams/active/feat-processes/plan.md) the criteria.
+What was done and measured, slice by slice. The [record](/docs/workstreams/archive/2026/2026-12-16-feat-processes/workstream.md) carries the summary; the [plan](/docs/workstreams/archive/2026/2026-12-16-feat-processes/plan.md) the criteria.
 
 ## Slice 0
 
@@ -40,7 +40,7 @@ What this means, as far as I can say it: the released app cites OpenStax by name
 
 ### The texts, read by the builder itself
 
-Read on 2026-12-15 in the builder's own browser pane, with no sub-agent and no download; what each says is in the [notes](/docs/workstreams/active/feat-processes/sources.md), section "The texts".
+Read on 2026-12-15 in the builder's own browser pane, with no sub-agent and no download; what each says is in the [notes](/docs/workstreams/archive/2026/2026-12-16-feat-processes/sources.md), section "The texts".
 
 - Gray 1918, public domain: the mechanism of the thorax (pp. 304 to 306), the diaphragm and the muscles of breathing (pp. 406 to 408), the cardiac cycle (pp. 538 to 539).
 - Motamedi-Fakhr and others, 2017, CC BY: the times of a quiet breath, as the sub-agent reported them on 2026-12-10. Confirmed.
@@ -60,7 +60,7 @@ What the texts settle, and what they leave open:
 
 ### The trial of the chest
 
-Done on 2026-12-15 in the page's memory of the app as it runs from this branch, model revision `77ae86f74999`, with no change of the app's code: [chest-trial.js](/docs/workstreams/active/feat-processes/trial/chest-trial.js) and [more-measures.js](/docs/workstreams/active/feat-processes/trial/more-measures.js). The app hands out the points of a part through the door the Move mode uses; the script writes them anew, measures, and a reload undoes it. The numbers below were read twice, the second time on a freshly loaded page from the saved files.
+Done on 2026-12-15 in the page's memory of the app as it runs from this branch, model revision `77ae86f74999`, with no change of the app's code: [chest-trial.js](/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/chest-trial.js) and [more-measures.js](/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/more-measures.js). The app hands out the points of a part through the door the Move mode uses; the script writes them anew, measures, and a reload undoes it. The numbers below were read twice, the second time on a freshly loaded page from the saved files.
 
 What the trial does:
 
@@ -103,7 +103,7 @@ Not done: no pose between the four; no look at 380 by 719; no muscle moved; noth
 
 ### The heart at rest
 
-By rays, the same day and page, `heartAtRest` in [more-measures.js](/docs/workstreams/active/feat-processes/trial/more-measures.js): from the middle of each blood space a ray through each of its points, against the three wall parts.
+By rays, the same day and page, `heartAtRest` in [more-measures.js](/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/more-measures.js): from the middle of each blood space a ray through each of its points, against the three wall parts.
 
 - Left ventricle: 863 points. 833 have wall beyond them; 30 look out where no wall is on the ray, the openings of the valves; none stands beyond the wall.
 - Right ventricle: 961 points. 883 covered, 78 at openings, none beyond the wall.
@@ -131,7 +131,7 @@ So the ventricles' blood lies inside the wall at rest, and the atria's blood sta
 
 ## After the owner session's word on slice 0
 
-The word and its five answers, 2026-12-15: [approval](/docs/workstreams/active/feat-processes/approval.md), last section.
+The word and its five answers, 2026-12-15: [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "The word on slice 0's result".
 
 ### OpenStax's quoted words, taken out
 
@@ -322,7 +322,7 @@ Left as it is, each named:
 
 ## Slice 3: what the owner session's look at quiet breathing found, and the guide's first version
 
-Date: 2026-12-15. The owner session accepted slice 2 at `2470382` with six decisions and four repairs; its words are in the [approval](approval.md), last section. Three of the repairs are here; the fourth, the great vessels at the heart, is in the heart's slice.
+Date: 2026-12-15. The owner session accepted slice 2 at `2470382` with six decisions and four repairs; its words are in the [approval](approval.md), in the section "Slice 2 accepted, with six decisions and four repairs". Three of the repairs are here; the fourth, the great vessels at the heart, is in the heart's slice.
 
 ### How StatPearls was read
 
@@ -612,7 +612,7 @@ The page's console showed no error after the last measures.
 
 ## The second mark of "After a meal", on the owner session's word of 2026-12-16
 
-Date: 2026-12-16. Built at `ad001ee`, reviewed and repaired in the commit that brings this section. The owner session's words are in the [approval](approval.md), last section.
+Date: 2026-12-16. Built at `ad001ee`, reviewed and repaired in the commit that brings this section. The owner session's words are in the [approval](approval.md), in the section received on 2026-12-16 at build-13 (`7cac735`).
 
 ### What was built
 
@@ -749,7 +749,7 @@ With it, the owner's question to me: should the quiet breath's ribs rise by a sh
 
 ## Slice 6, the deep breath built as way A; the stomach's mark; on the owner session's word of 2026-12-16
 
-Date: 2026-12-16. The owner session's word, received at `f60550f`, stands word for word at the end of the [approval](approval.md). Model `77ae86f74999`. Records: [deep-measures-380.json](trial/deep-measures-380.json), [deep-measures-1280.json](trial/deep-measures-1280.json), both taken again after the review's repairs, [deep-bands.json](trial/deep-bands.json), [deep-organs.json](trial/deep-organs.json); instruments: [deep-measures.js](trial/deep-measures.js), [deep-fit.js](trial/deep-fit.js). The preview's pane was shown in every run.
+Date: 2026-12-16. The owner session's word, received at `f60550f`, stands word for word in the [approval](approval.md), "The deep breath decided as way A; the meal's three marks; slice 7 and the handover". Model `77ae86f74999`. Records: [deep-measures-380.json](trial/deep-measures-380.json), [deep-measures-1280.json](trial/deep-measures-1280.json), both taken again after the review's repairs, [deep-bands.json](trial/deep-bands.json), [deep-organs.json](trial/deep-organs.json); instruments: [deep-measures.js](trial/deep-measures.js), [deep-fit.js](trial/deep-fit.js). The preview's pane was shown in every run.
 
 ### What was built
 
@@ -910,5 +910,5 @@ Every exception, named:
 - At 1280 by 800 by real clicks: the slider, the speeds and the link of the deep breath.
 - Poses drawn a second beyond the two single readings.
 - Gray's page 408 was not read again for the reader's doubt on from where the breastbone's measures are counted; the file now says what the notes hold.
-- The host's checks for this commit: read once after the push, see the briefing.
+- The host's checks for this commit, `1a9caca`: the result stands in the [record](workstream.md), "Evidence and unresolved risks"; the job on macOS never ran.
 - The owner's own look at the deep breath, at the worst place, and at the stomach's mark.

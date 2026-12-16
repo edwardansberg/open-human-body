@@ -1,6 +1,6 @@
 // How the builder's numbers in src/content/processes/deep-breath.json were set. Read by the page of the builder's
 // preview, never by the app; it moves nothing:
-//   const t = await import('/docs/workstreams/active/feat-processes/trial/deep-fit.js'); await t.fit()
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-fit.js'); await t.fit()
 //
 // From a text, all of it Gray 1918 after Halls Dally (p. 408): the manubrium goes 30 mm up and 14 mm forward.
 // Each rib's angle is the builder's: the turn about the left-right line through the rib's hinge at the spine that

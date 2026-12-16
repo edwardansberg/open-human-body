@@ -3,7 +3,7 @@
 // them, measures, and a reload of the page undoes all of it.
 //
 // Run in the app's page (the dev server):
-//   const t = await import('/docs/workstreams/active/feat-processes/trial/chest-trial.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/chest-trial.js');
 //   const chest = await t.prepare();          // once
 //   t.measure(chest, { ribs: 1, sink: 0.030 }) // a pose and its measures
 //

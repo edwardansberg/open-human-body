@@ -1,6 +1,6 @@
 /**
  * The instrument for the deep breath as the app plays it. Read by the page of the builder's preview, never by the app:
- *   const t = await import('/docs/workstreams/active/feat-processes/trial/deep-measures.js');
+ *   const t = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-measures.js');
  *   const m = await t.prepare();          // chooses the process and reads the parts once
  *   await t.round(m);                     // every half per cent of the breath; the answer is m.result
  *   t.leave(m)                            // "Leave", and what is left behind

@@ -3,7 +3,7 @@
 // It changes no file: it chooses each movement, steps it and reads the app.
 //
 // Run in the app's page (the dev server), with the pane shown:
-//   const r = await import('/docs/workstreams/active/feat-processes/trial/released-movements.js');
+//   const r = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/released-movements.js');
 //   const record = await r.record();      // about a minute
 //   await r.save(record, 'released-before.json');  // to a receiver on this machine, see the evidence
 // Two records are compared with trial/compare-released.mjs.

@@ -904,3 +904,15 @@ The plan said that quiet breathing out is passive, from a text that had stopped 
 Two of the plan's instruments read the page's own clock. The builder's browser pane was hidden for most of the slice, because the session was open in no window, and a hidden pane draws one frame a second. The first clock read exactly twice the file's time and looked like a fault of the player for some minutes. The record now says Pending for both, and the owner measures them. An instrument that needs the builder's window open should say so in the plan.
 
 The review of this slice was started as eight agents and stopped unread at a usage limit; the owner then asked for two readers. The evidence said "Not done" in between, and nothing else.
+
+### 104. A word that a file could not keep, a close with marks that failed, and a line copied from the quiet breath
+
+2026-12-16, slices 6 and 7 and the close of goal 7. `build.md`, `close.md`. Kind: Unsure, Slowed.
+
+The owner decided the deep breath with the words "the muscles' layer is left off". The model keeps the diaphragm in that layer, and a process file can only switch a whole layer on. The builder built the nearest thing, the layer on and every other muscle faint, said so in the app, and named it at the handover as a departure from the owner's word, with the other way. The owner agreed. `AGENTS.md` says what to do when two instructions conflict; here an instruction met what a file can say. The builder went on and told, because the owner had asked for the whole goal in one handover; whether it should have stopped and asked, it was not sure of.
+
+`close.md` says that a Failed required check blocks a closeout and that Pending never counts as Passed. Two criteria of the plan failed as worded, and the owner accepted both as named exceptions; the host's job on macOS was Pending when first read, and at the close turned out never to have run: the host cancelled it for want of a runner and shows it as failed. The builder closed on the owner's word and wrote the results as Failed and Skipped, nowhere as Passed. The playbook has no word for a criterion that is accepted as failed.
+
+One reader found that the deep breath's file said of the heart what the quiet breath's file says, that it goes down nearly as one piece. The line had been carried over with the change it describes. In the quiet breath it is true; in the deep breath the heart is drawn out of shape by up to 35 mm. The builder's instrument measured the three organs that the plan's mark names, and not the fourth that follows the same sheet. A line that is copied with its change is a claim about a new drawing, and needs its measure again.
+
+The build was stopped once by a usage limit, in the middle of a slice. The record's next action then held the order of what was left, and the next session went on from it without a question.

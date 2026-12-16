@@ -1,6 +1,6 @@
 # The body's processes: the request, the approval and its conditions
 
-The owner session's words. The [work record](/docs/progress-agent.md) carries the summary.
+The owner session's words. The [record](/docs/workstreams/archive/2026/2026-12-16-feat-processes/workstream.md) carries the summary.
 
 ## The request for the plan, received 2026-12-10
 
@@ -230,3 +230,33 @@ The owner session's message, word for word:
 > Before the handover: walking and running measured again after the second mark and the deep breath, as P9 asks; `npm run check` and `npm run smoke` on the tree handed over; two readers at most.
 >
 > Then slice 7 in the same turn if the allowance carries it: the guide, the scripting page, the README and the architecture, the evidence at both sizes, the debt register, and the goal's handover with every criterion's result and every exception named. Hand the deep breath, the meal's repair and the goal over together. If the limit comes near, save and write the state into the record's next action.
+
+## The owner session's acceptance of the goal, received 2026-12-16, at build-18 (`1a9caca`)
+
+Its message, whole and in its words:
+
+> From the owner session: at commit 1a9caca I accept goal 7, the body's processes, with the exceptions your evidence names. Close it as you closed running, without merge or release, and then plan goal 8.
+>
+> What I checked myself, on a clean copy at 1a9caca:
+> - `npm run check` passed with 436 tests, `npm run smoke` passed. Walking's and running's files are byte for byte as released; by the hook walking gives 28.4 and 28.9 mm and hips of minus 17 and 20, running 0.9, 3.2, 2.6, 4.6 and 10.9 mm; quiet breathing gives 12.5 and 9.4 mm at 43 per cent; the heart's rows at 30 per cent are as before.
+> - The deep breath at 380 by 719, from skeleton and organs alone: the layers afterwards are skeleton, muscles and organs. "Go to the chest" by a real click, and the view moved only then. At rest and at the deepest the rise of the ribs and of the breastbone is plain to the eye, the lobes grow, the collarbones stay at the breastbone, the muscles are faint. The slider by a real drag to 25.5 per cent; "Leave" by a real click, after it no process and six names in the chooser, which fit. No overflow, no console error. At 1280 by 800 the chest is framed clear of the legend's box.
+> - The worst place by your link, at 49.5 and at 50 per cent: I see no organ come through the sheet there.
+> - "After a meal" in the far view at 18, 40 and 80 per cent: the fed state is blue on limbs and liver, the fasting state yellow on the limbs and red-orange on liver and kidneys; the legend names the three marks; the stomach is yellow. The two states are told apart at a glance.
+> - No name of the paper of 2001 and none of OpenStax in the deep breath's file.
+> - Not verified by me: Play, Pause, the clocks and the drawn poses of all four processes; my pane is hidden. Your clocks and pose times stand as your report. The host's check on macOS was pending when I read it; Ubuntu and Windows passed.
+>
+> Your four points:
+> 1. The fifth mark of P5 in the deep breath, 36 of 3,392 against 7 with the band at 75 mm: a named exception of the goal, as for the quiet breath. It stays Failed in the evidence with its number and stays said in the app. The band chosen by its reason and not by the mark: agreed.
+> 2. The muscles' layer switched on and drawn faint: as built. My word "left off" could not be kept by a file; you said so and said why, which is right.
+> 3. The liver, the stomach, the spleen and the heart follow the sheet point by point: as built, with each organ's line.
+> 4. P2 as worded fails for the deep breath: a named exception of the goal. The muscles stand in rows in words; TD-007 holds the other way.
+>
+> The close:
+> - Do the close playbook's steps but the merge and the release, as for running: the roadmap, the archive of the workstream, the debt register. Merge and release stay held; this branch stands on running's, and running waits for the human's answer on the data set's other numbers. Pull request 15 stays a draft.
+> - The version for this goal is 0.8.0; set it where the close has it set.
+> - Read the host's macOS check for 1a9caca once and say if it failed.
+> - Put the things only a person at a screen can close into one list in the record: the play of the four processes seen by nobody's eye, a phone, a reader trained in anatomy.
+>
+> Then goal 8, the agent handbook, on a branch that stands on this one: plan it by the plan playbook and hand the plan to me for approval. In the plan, say how the exit evidence is taken: an agent with no other context adds a movement or a process from the documents alone. A sub-agent that is given only the repository can stand for that agent; say what it is given and what it is not, and that what it adds is a trial and does not enter the app unless I say so.
+>
+> Save after each part, the record first. If the limit comes near, save and write the state into the record's next action.

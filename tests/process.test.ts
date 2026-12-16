@@ -367,7 +367,7 @@ describe('the files of the processes', () => {
 });
 
 // Criterion P2 for quiet breathing: the parts that Gray's passages name, as the workspace's notes list them
-// (docs/workstreams/active/feat-processes/sources.md), written out here from the model's names and not from the file.
+// (docs/workstreams/archive/2026/2026-12-16-feat-processes/sources.md), written out here from the model's names and not from the file.
 describe('quiet breathing', () => {
   const breathing = PROCESSES.find((p) => p.id === 'breathing')!;
   const ORD = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth', 'eleventh', 'twelfth'];
@@ -457,7 +457,7 @@ describe('quiet breathing', () => {
 });
 
 // Criterion P2 for the deep breath: what Gray's passage names, in the order of the workspace's notes
-// (docs/workstreams/active/feat-processes/sources.md), written out here and not taken from the file.
+// (docs/workstreams/archive/2026/2026-12-16-feat-processes/sources.md), written out here and not taken from the file.
 describe('a deep breath', () => {
   const deep = PROCESSES.find((p) => p.id === 'deep-breath')!;
   const quiet = PROCESSES.find((p) => p.id === 'breathing')!;

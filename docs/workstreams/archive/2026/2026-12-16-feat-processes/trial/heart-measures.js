@@ -4,7 +4,7 @@
 // points and for how each part is drawn.
 //
 // Run in the app's page (the dev server), with nothing chosen:
-//   const h = await import('/docs/workstreams/active/feat-processes/trial/heart-measures.js');
+//   const h = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/heart-measures.js');
 //   const m = await h.prepare('heartbeat');   // chooses the process and reads the parts once
 //   await h.round(m);                         // every half per cent; the answer is in m.result
 //   h.leave(m)                                // "Leave", and what is left behind

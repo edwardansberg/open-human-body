@@ -2,7 +2,7 @@
 
 Status: Seven items, 2026-12-16
 
-Last substantive update: 2026-12-16, TD-007 added on the owner session's word: the chest's muscles do not follow the ribs in a deep breath
+Last substantive update: 2026-12-16, at the close of goal 7: the links of TD-006 and TD-007 lead into the archive
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -79,8 +79,8 @@ Problem and impact: of the 36 rows in `src/content/movements/` that the app mark
 Accepted remedy: none now. Carrying the 24 rows to another text, row by row, is a goal of its own: where StatPearls or another text that may be read says the same, the row names that text; where none does, the row loses its mark or its place, and the count in the README and in the test changes with it.
 Reason for postponement: the owner session, 2026-12-15: "The 24 rows stay as released until the human has spoken"; "carrying them to another text is a goal of its own." OpenStax is not read, to compare or otherwise, until the human says otherwise.
 Revisit trigger: the human's word on OpenStax; a permission of its publisher; before version 1.0.
-Evidence: [evidence](workstreams/active/feat-processes/evidence.md), "OpenStax: out of the guides, and what of it stands in the repository"; the notes of what was compared, [gray-passages.md](dev/gray-passages.md).
-Dependencies and cautions: the README says that the rows were compared with OpenStax, and `tests/movement.test.ts` lets `today.source` begin with its name; both stand until the rows are carried over. On 2026-12-15 the nine words of its table that two rows of the neck carried in their source line were taken out, and the quoted words of its tables in the notes on Gray's passages were put in the builder's own words. The link to the evidence moves when goal 7 is archived.
+Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "OpenStax: out of the guides, and what of it stands in the repository"; the notes of what was compared, [gray-passages.md](dev/gray-passages.md).
+Dependencies and cautions: the README says that the rows were compared with OpenStax, and `tests/movement.test.ts` lets `today.source` begin with its name; both stand until the rows are carried over. On 2026-12-15 the nine words of its table that two rows of the neck carried in their source line were taken out, and the quoted words of its tables in the notes on Gray's passages were put in the builder's own words.
 
 ### TD-007: The chest's muscles do not follow the ribs
 
@@ -91,8 +91,8 @@ Problem and impact: in `src/content/processes/deep-breath.json` the ribs, their 
 Accepted remedy: none now. The way that was measured and not built: the 90 muscles that lie on the moved bones follow them, point by point, so that the named muscles can be marked. Measured in the page's memory on 2026-12-16 at 1280 by 800, model `77ae86f74999`: one pose then takes 76.8 ms in the middle and 82.7 at most, against 21.6 and 24.6 for the chest alone in that trial, and against the plan's 50; a collarbone that follows instead of turning bends by up to 27.5 mm.
 Reason for postponement: the owner session, 2026-12-16: "Way B is not built in this goal. Put it into the debt register in one item: the chest's muscles do not follow the ribs."
 Revisit trigger: a way to move the muscles within the plan's time for a pose; a part of a layer that can be shown without the rest of its layer, so that the faint muscles are not needed; a user or the owner finds the still muscles misleading.
-Evidence: [evidence](workstreams/active/feat-processes/evidence.md), "Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers" and "Slice 6, the deep breath built as way A"; `docs/workstreams/active/feat-processes/trial/deep-trial.json`.
-Dependencies and cautions: the skin, the thin sheets between the ribs, their nerves and vessels and the pleura stand still as well. The same file fails the plan's fifth mark of criterion P5: at the deepest place 36 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest, and the liver, the stomach, the spleen and the heart are drawn out of shape where the sheet's edge rises with the ribs; the app says both under "How it is drawn". The links to the evidence move when goal 7 is archived.
+Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers" and "Slice 6, the deep breath built as way A"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-trial.json`.
+Dependencies and cautions: the skin, the thin sheets between the ribs, their nerves and vessels and the pleura stand still as well. The same file fails the plan's fifth mark of criterion P5: at the deepest place 36 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest, and the liver, the stomach, the spleen and the heart are drawn out of shape where the sheet's edge rises with the ribs; the app says both under "How it is drawn".
 
 ## Resolved or Closed Debt
 

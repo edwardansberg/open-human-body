@@ -1,7 +1,7 @@
 /**
  * The instrument for a process that moves nothing and marks its parts in their turn: "After a meal".
  * Read by the page of the builder's preview, never by the app:
- *   const t = await import('/docs/workstreams/active/feat-processes/trial/meal-measures.js'); window.r = await t.measure();
+ *   const t = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/meal-measures.js'); window.r = await t.measure();
  * It reads the state and how every part is drawn at every half per cent of the round, and holds them to the file.
  */
 import { looks, state } from './heart-measures.js';

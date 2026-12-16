@@ -3,7 +3,7 @@
 // running app for the drawn points and for how each part is drawn.
 //
 // Run in the app's page (the dev server), with nothing chosen:
-//   const b = await import('/docs/workstreams/active/feat-processes/trial/breathing-measures.js');
+//   const b = await import('/docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/breathing-measures.js');
 //   const m = await b.prepare('breathing');   // chooses the process and reads the parts once
 //   await b.round(m);                         // every half per cent; the answer is in m.result
 //   b.leave(m)                                // "Leave", and what is left behind
