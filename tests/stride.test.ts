@@ -389,7 +389,8 @@ describe('the files of the predefined movements', () => {
         const ends = animation.muscles.flatMap((row) => row.active.flatMap((a) => [a.from, a.to, a.from + 50, a.to + 50]));
         const places = [...Array.from({ length: 200 }, (_, i) => i / 2), ...ends.flatMap((end) => [end - 0.001, end, end + 0.001])].map((at) => ((at % 100) + 100) % 100);
         for (const at of places) {
-          expect(workingAt(animation, at, 'right').length + workingAt(animation, at, 'left').length, `at ${at}`).toBeGreaterThan(0);
+          // What the app lists is what it marks: a row of the trunk on both sides holds once, in the right leg's stride.
+          expect(listedAt(animation, at).length, `at ${at}`).toBeGreaterThan(0);
         }
       });
 
@@ -736,6 +737,9 @@ describe('the rows of the arms and of the trunk', () => {
     ]);
     expect(listedAt(trial, 65).map((r) => r.label)).toEqual(['left calf', 'Left arm: deltoid, forward', 'Trunk, left side: external oblique']);
     expect(listedAt(trial, 50)).toEqual([]);
+    // Half a stride after its stretch, the left side's copy of a row on both sides is neither listed nor marked.
+    expect(workingAt(trial, 60, 'left').map((r) => r.name)).toContain('erector spinae');
+    expect(listedAt(trial, 60).map((r) => r.label)).toEqual(['left calf', 'Left arm: deltoid, forward', 'Trunk, left side: external oblique']);
   });
 
   it('leave the rows of a leg named as they were, at every place of every movement', () => {

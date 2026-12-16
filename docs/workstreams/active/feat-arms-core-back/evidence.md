@@ -145,6 +145,7 @@ Date: 2026-12-16. As plan-1 asks and the owner session approved.
 - Nothing that walking and running show moved: `tests/stride.test.ts` holds that at every half per cent of every movement without such rows the labels are the old ones; the points of every part, as in the speed work, equal to the last bit.
 - Tried in the page at 380 by 719 with three rows of a trial added in the page's memory (an arm, the trunk on both sides, the trunk by side), walking at 15: the state listed the three by heading, the deltoid's right part, both sides' iliocostalis lumborum and the right external oblique were marked, and the panel showed the seven headings in their order. Looked at by the builder only.
 - The guide, the scripting page and the architecture page say the form.
+- Read by two readers on 2026-12-16, one for the speed work and one for the rows, at `6f23479`. The speed work: no finding. The rows: the test that a row holds at every place of the stride counted each side's rows, which for a row of the trunk on both sides counts a copy half a stride later that the app neither lists nor marks. Checked by the builder and fixed: the test counts what `listedAt` lists, and a test of the trial pins the copy's absence.
 
 ## Slice 2: running's tool, W3 to W5, W2
 
