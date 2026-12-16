@@ -1,47 +1,46 @@
-# Briefing: goal 7, the body's processes, is closed
+# Briefing: goal 7 closed; the plan of goal 8, the agent handbook, for your approval
 
-Date: 2026-12-16. Status: Completed.
+Date: 2026-12-16. Status: Awaiting plan approval.
 
-The body's processes are closed: you accepted `1a9caca` on 2026-12-16 with the exceptions that the evidence names, and the record of the goal is archived with your acceptance in your words. The release plan is version 0.8.0 on the public site, on your word, which follows the human's answer on running's open point, since this goal's branch stands on running's. `npm run check` and `npm run smoke` pass on the closeout. The host's check on macOS for `1a9caca` is shown as failed, but it never ran: the host cancelled it after 15 minutes because no macOS machine took the job ("The job was not acquired by Runner of type hosted even after multiple attempts"); no step ran. Ubuntu and Windows passed. So macOS is not verified for `1a9caca`. The closeout's commit has the same code and starts the three jobs again; I read them once after the upload.
+Goal 7 is closed as you asked, without merge or release: the record archived with your acceptance in your words, the roadmap, the debt register, the release runbook's check for 0.8.0, version 0.8.0, and one list in the record of what only a person at a screen can close. The host's macOS job for `1a9caca` never ran: the host cancelled it after 15 minutes for want of a machine, and GitHub shows that as failed. The closeout commit `0792fab` has the same code, and its three jobs, macOS included, passed when I read them once after the upload.
 
-## What the closeout wrote down
+Goal 8 has a plan on its own branch, which stands on goal 7's. It was attacked by two readers before it came to you; 22 of their 23 findings held and are answered in it.
 
-- The record and its workspace are archived: your acceptance and your four answers in your words, your checks, the exceptions and the follow-ups. Every pointer into the workspace now leads into the archive, and the pointers "last section" name their section.
-- The roadmap has goal 7 as completed and goal 8, the agent handbook, as the current goal.
-- The version is 0.8.0, in `package.json` and `package-lock.json`.
-- The release runbook has a step for this version: the deep breath chosen at 50 per cent, with nothing waiting and the first ribs about 36 mm from rest, and at 25 per cent with the diaphragm marked; at 380 pixels four names under "Processes", "Play", "Go to the chest" and "Leave"; the heart's two colours and the meal's three marks in the legend.
-- The debt register: TD-006 and TD-007 now point into the archive. One item I propose and have not put in, because the close puts only accepted postponements there and you accepted these two points as exceptions, not as debt: in both breaths the diaphragm is drawn through the liver's surface, and in the deep breath the organs under it are out of shape, with the numbers and the ways measured and not built. It waits in the archive, `proposed-debt.md`. Say yes and it goes into the register as TD-008.
-- Under `src`, `tests`, `tools` and `public` nothing changed but two comments in a test file that name where the notes now lie.
+## What the plan builds
 
-## For a person at a screen
+- A handbook, `docs/dev/handbook.md`, the one page an agent reads first: installing and running on the three systems, which guide fits which change, one list of whose word each step needs, the sources, how to look at a result with a browser and without one, which documents to bring up to date, and one list for the handover.
+- The way in: a line to it at the end of `AGENTS.md` under "Project instructions", and from the README and `docs/context.md`.
+- The four guides made true to the code. The reading found, among other things, that the movement guide tells an agent to write words that its own test refuses, that no guide sends an agent to update the README or the help dialog, and that the help dialog names no process.
+- A test that keeps the documents true: links and paths, the joints and axes, the ids and names, the guides' example files; each check made to fail once on purpose.
 
-As you asked, one list in the record of what only a person at a screen can close:
+## How the exit evidence is taken
 
-- The play of the four processes, seen by nobody's eye: "Play" and "Pause" as a person sees them, whether the motion reads, how many pictures a second are drawn.
-- A phone: touch, a small screen held upright, its browser.
-- A reader trained in anatomy or medicine: the four files, row by row, against the texts; and whether the deep breath without its muscles, with organs out of shape near the ribs, teaches or misleads.
-- The keyboard alone, and another browser.
+A sub-agent stands for an agent with no other context. What it adds is a trial and does not enter the app unless you say so.
 
-## What the release plan names for the receipt
+- Given: a copy of the repository with no history and no remote, made from the commit that is tried, without this goal's own papers; the installed packages by a link; a task of a few lines, saved word for word; a text written for the trial and marked as made up; its tool's means, the browser pane included.
+- Not given: this conversation, my notes, any summary of what the documents lack, any earlier round's results, the network, anyone to ask.
+- Given by the tool and named in the report: `AGENTS.md`, the user's memory index (which names your 380 by 719 window), the main checkout's Git state, the path of my scratch folder.
+- Two rounds, an animation and a process in each, one agent at a time. Round 1: heel flicks on the spot, blinking. Round 2, the exit evidence: alternating forward lunges, a repeated swallow. A reader who is not me classes each stumble, and round 2 fails if one is "the documents were false or silent".
 
-What reaches the released movements: after "Leave" the chooser shows a second line, "Processes", with four names. Walking's and running's files, poses, panels, speeds and links are as released.
+## Decisions for you
 
-What this version is known to show poorly or without proof:
+1. The trial's texts: written by me for the trial and marked made up (recommended), or a real text, which needs the network and the human's word.
+2. Your word for those texts as the trial's texts, given with the approval, so the task can say so.
+3. Reading against downloading: the human's, through you. My proposal for them: reading a page or a text through a browser or a fetching tool, without saving it, is reading; saving a file is a download. Until they answer, the handbook says "ask before you fetch anything".
+4. `AGENTS.md` gets one line to the handbook at its end (recommended), or the way in stays through the README and `docs/context.md`.
+5. The help dialog names the four processes (recommended; it reaches the released app's text), or it stays as released and the handbook says so.
+6. For an agent that someone else brings: the handbook quotes the agreement's roles and adds "ask the person who brought you" (recommended). If you read that as a change of the agreement, it is the human's.
+7. Installing in the trial: the packages by a link, installing untried (recommended), or `npm ci` from the registry, a download of the project's own packages and so the human's word.
 
-- Each process's list "Not shown": the quiet breath's ribs stand still; Gray's 26 mm of widening is not drawn; the heart's valves do not open or shut; nothing flows; the body's fat is in words.
-- The fifth mark of the chest fails in both breaths; the deep breath's panel says so, and the quiet breath's point stands in the evidence, as you asked on 2026-12-15.
-- In the deep breath the muscles other than the diaphragm are named in words and drawn faint, and the liver, the stomach, the spleen and the heart are out of shape where the diaphragm's edge rises.
-- Each rib's angle, the collarbones' angles, the band of the diaphragm, the deep breath's 8 seconds and the meal's 24 are mine and marked so.
-- 24 rows of the joints' tables name OpenStax as today's text, TD-006.
-- The list for a person at a screen, above.
+Still waiting from goal 7's close: one debt item that I proposed and held out of the register, the diaphragm through the liver's surface and the organs out of shape, in the archive's `proposed-debt.md`. Say yes and it goes in as TD-008.
 
 ## Not verified
 
-- macOS for `1a9caca`: Skipped, the host never ran the job. The host's checks for the closeout's own commit: Pending when this was saved; I read them once after the upload and give the result in my report to you.
-- What the list for a person at a screen names.
+- No part of the plan is built or tried. The three cheap tests that it names (a copy's checks with linked packages, the pane showing the copy, the transcript's paths) come before round 1.
+- For goal 7, the list for a person at a screen: the play of the four processes seen by an eye, a phone, a reader trained in anatomy, the keyboard alone and another browser.
 
 ## Next
 
-From me, now: the plan of goal 8, the agent handbook, on a branch that stands on this one, up to "Awaiting plan approval". Yours then: approve the plan or change it. Your word to merge and to release goals 9 and 7 follows the human's answer, as before.
+Yours: approve the plan, answer its decisions, or change it; and the word on the proposed debt item. Merge and release of goals 9 and 7 stay held for the human's answer on running. From me after your approval: slice 1, the docs test first.
 
-Source: [work record](progress-agent.md), closed-18; [archive](workstreams/archive/2026/2026-12-16-feat-processes/workstream.md).
+Source: [work record](progress-agent.md), plan-1; [plan](workstreams/active/feat-agent-handbook/plan.md); goal 7's [archive](workstreams/archive/2026/2026-12-16-feat-processes/workstream.md).

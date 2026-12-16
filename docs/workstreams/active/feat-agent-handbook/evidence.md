@@ -10,8 +10,8 @@ Date: 2026-12-16. Read at `1a9caca` with the closeout of goal 7 uncommitted, by 
 
 - The README's "For developers and AI agents" links every guide, the architecture, the scripting page, the data pipeline, the data sources and `AGENTS.md`. It does not link `docs/context.md`.
 - `AGENTS.md` sends an agent to the work record and to `docs/context.md`; `docs/context.md` has one link onward, "Map and rules", to the architecture, whose "Where to change what" links the guides. Three steps, and the middle one does not say "how to add things".
-- `docs/dev/gray-passages.md` is reached only from the movement guide. "The owner", whom three guides tell an agent to ask, is defined only in `docs/context.md`, which only the movement guide links.
-- `AGENTS.md` names `docs/security/`, which does not exist.
+- `docs/dev/gray-passages.md` is reached only from the movement guide. "The owner", whom three guides tell an agent to ask, is defined only in `docs/context.md`, which of the guides only the movement guide and the data pipeline link.
+- `AGENTS.md` names `docs/security/`, which does not exist. Not a defect: that line is the framework's own text, and the framework creates the folder only when there is something to keep.
 
 ### The guide for a movement of a joint
 
@@ -48,7 +48,7 @@ Date: 2026-12-16. Read at `1a9caca` with the closeout of goal 7 uncommitted, by 
 
 - What needs the owner's word: in three guides, each with some of it; no single list.
 - Sources: StatPearls allowed for comparing on 2026-12-02, said three ways; OpenStax not to be read, while the README says that the rows were compared with it, and `gray-passages.md` names it.
-- A download is the human's (`docs/context.md`, `docs/data-sources.md`); `docs/dev/data-pipeline.md` says "the owner's word". Nothing says whether fetching a text to read it is a download.
+- A download is the human's (`docs/context.md`, `docs/data-sources.md`); `docs/dev/data-pipeline.md` says "the owner's word". Whether fetching a text to read it is a download is said in part and differently: the animation guide, that numbers read from a published table are not a download; the movement guide, to fetch Gray's text as a file and search it.
 - Required checks, window sizes, the handover: each said differently in each guide. Nothing says whether a new animation or process is a small change or a workstream with a plan, and the guides and `AGENTS.md` lead to different first steps.
 - Who the owner is for an agent that a builder starts, and what an agent does when nobody answers: not said.
 
@@ -66,5 +66,25 @@ Date: 2026-12-16, read at `1a9caca` by a second read-only sub-agent; its report,
 - Animations: walking and running. Running at another speed needs the data set's curves, which lie in `.cache/` and are not in a fresh copy. Walking with the arms has no text read for the arms' angles. An invented text, as in goal 6, needs nothing outside the repository. Squats, jumping jacks, stairs and cycling cannot be said by the file: both sides together, or the body travels, or no foot on the ground for half the round.
 - Processes: blinking, a swallow and the bladder's filling are each a thing the file can say, and the model has their parts. None has a text in the repository. Traps: the eyelids' skin is part of the one part "skin"; food and urine flow, which a file cannot say; a part can only shrink below the model's size.
 - Places: the left eye, the kidneys, the pelvis; no text needed.
-- Earlier trials: the movement guide on 2026-12-02 (the wrist's sideways movement, taken into the app) and on 2026-12-04 (the knee's turn, passed with a qualification: the agent read the build's code); the animation guide on 2026-12-04 (marching on the spot, invented text, not shipped). The process guide and the place guide were never tried. No guide has been tried in its current form.
+- Earlier trials: the movement guide on 2026-12-02 (the wrist's sideways movement, taken into the app) and on 2026-12-03 (the knee's turn, passed with a qualification: the agent read the build's code); the animation guide on 2026-12-04 (marching on the spot, invented text, not shipped). The process guide and the place guide were never tried. No guide has been tried in its current form.
 - Tests that hold a new file without the agent writing one: for an animation, `tests/stride.test.ts` over the list; for a process, `tests/process.test.ts` over the list, and the guide asks for one list of the parts that the text names; for a place, `tests/navigation.test.ts` and `tests/data.test.ts`.
+
+## The plan's review, by two readers
+
+Date: 2026-12-16, at `6fa4885`, the plan's first draft. Two read-only sub-agents, one on the rules and the code, one on the trial. 23 findings; each checked by the builder against the files or the framework's text. 22 held and are answered in the plan as it now stands; one did not.
+
+Answered in the plan:
+
+- A working copy of Git shares every branch and commit, so a trial agent could read the plan and an earlier round's results from the history. The copy is now an export with one first commit and no remote.
+- The tool gives every sub-agent the main checkout's `AGENTS.md`, the user's memory index, the main checkout's Git state and the path of the builder's scratch folder; the memory index names the human's window, 380 by 719. All named in the plan; the task forbids opening anything outside the copy, and the transcript counts it.
+- A new copy has no packages, and installing from the registry is a download: the copy gets the installed packages by a link, and installing is put to the owner session as decision 7.
+- Round 2's "Knee lifts on the spot, with the arms" was goal 6's marching on the spot, whose file is in the archive: replaced by "Alternating forward lunges".
+- The process guide tells the agent to read `src/model/process.ts`; the first H5 forbade it. The limits are to be written into the guide, and H5 now reads a list of allowed files fixed before the trial.
+- Classing stumbles was the builder's judgement on its own documents: H5 now counts stumbles by four plain kinds and gives their classing to a reader who is not the builder. Reads by `Grep` and the shell are counted as well as `Read`.
+- An agent that follows `AGENTS.md` may branch and push: the copy has no remote, and the task forbids a branch and a push.
+- Two agents at once would meet in one port and one browser pane: one agent at a time, each on a port of its own, and a test before round 1 that the pane shows the copy.
+- The docs test as first written: the animation example is a fragment, the README and the help name display names, the joints need a filter, the framework's text and placeholders must be left out, and one check had no mutation. Each narrowed in the plan.
+- Reading against downloading sets the reach of what the human keeps: decision 3 is now the human's, through the owner session. Who decides for an agent that is not the builder touches the agreement's roles: decision 6.
+- Smaller: H1 depends on decision 4; the help dialog is in H5's list; decisions 5 and 6 got another way and its consequence; the kinds and "nobody answers" are the builder's choices, stated; the swallow's turn about a moving hinge is a trap, written knowingly; the texts use a textbook's terms; what the trial does not show is listed in full; dates and two counts corrected; the record was "Awaiting plan approval" before its briefing was sent, and is set so only in the commit that sends it.
+
+Not held: one reader took the 6,000-byte limit for `docs/context.md`; `docs/framework/documents.md` sets it for the work record only.
