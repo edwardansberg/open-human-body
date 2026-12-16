@@ -1,37 +1,46 @@
-# No active workstream
+# Active workstream: feat-agent-handbook
 
-State revision: closed-18
-Status: Completed
-Next action: Agent: the plan of goal 8, the agent handbook, on a branch that stands on `dev/feat-processes`; stop at "Awaiting plan approval". Owner session: approve the plan or change it.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: The owner session's approval of the plan and its six decisions
+Next action: Owner session: approve the [plan](/docs/workstreams/active/feat-agent-handbook/plan.md), answer its six decisions, or change it. Agent: nothing until then; on approval, slice 1, the docs test first.
+Workspace: /docs/workstreams/active/feat-agent-handbook/
+Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
+Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
+Snapshot observation: 2026-12-16, agent, local checkout at `0792fab` with this plan uncommitted.
 
-Last outcome: the body's processes. In the Move mode, under "Processes", four play from one data file each: "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal", with walking's controls and a link that holds the process and its place. The parts that the text names stand out, the parts at work are marked, each row names its passage, and "How it is drawn" and "Not shown" say what the drawing does and leaves out. A guide by which a new process is one data file. Accepted result: `1a9caca`, by the owner session on 2026-12-16, with the exceptions that the evidence names. [Archive](/docs/workstreams/archive/2026/2026-12-16-feat-processes/workstream.md).
+## Goal and scope
 
-Among the exceptions that the evidence names and the owner session accepted: the fifth mark of criterion P5 Failed in both breaths, 8 and 36 of 3,392 points against 7 at rest, said in the deep breath's panel and for the quiet breath in the evidence; criterion P2 as worded Failed for the deep breath, whose muscles other than the diaphragm stand in rows in words; the muscles' layer switched on and drawn faint; the organs under the diaphragm and the heart drawn out of shape in the deep breath.
+Goal 8 of the [roadmap](/docs/roadmap.md): an AI agent extends the app from the repository's documents alone. Exit evidence: an agent with no other context adds a new movement or animation by following the documents.
 
-Host's checks for `1a9caca`, read 2026-12-16: Ubuntu and Windows Passed; macOS Skipped: the host cancelled it for want of a runner and no step ran.
+Included, as proposed: a handbook page that an agent finds from `AGENTS.md` and the README; the guides made true to the code; a test that keeps the documents true; the help dialog naming the four processes; two rounds of trials by sub-agents given only the repository. Excluded: a new movement, animation or process in the app; a change of a file's form or of the player; a release.
 
-Release plan of that outcome: the public site, version 0.8.0, by the [release runbook](/docs/ops/release.md), on the owner session's word. The goal's branch stands on running's, and the owner session's word follows the human's answer on running's open point of 2026-12-10: see running's [archive](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md). The receipt names what reaches the released movements, the line "Processes" in the chooser, and what is known to be poor; the archive's "Release plan" has both. Release receipts: annotated `live-*` tags.
+## Decisions and authorization
 
-## For a person at a screen
+- The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) names this goal after goal 7; the owner session's approval, acceptance and word to merge and release are the human's, for every release before 1.0. A download beyond the named ones is the human's. A refused step stops and its text goes to the owner session.
+- The owner session, 2026-12-16, in its acceptance of goal 7: plan goal 8 on a branch that stands on goal 7's; a sub-agent given only the repository can stand for the agent with no other context; say what it is given and what not; what it adds is a trial and does not enter the app unless the owner session says so. Its words: goal 7's [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "The owner session's acceptance of the goal".
+- Still in force: OpenStax is no source and is not read, by the builder or a sub-agent, until the human says otherwise; nothing of the table of the paper of 2001 in a file of the app until the human answers; a text not under an open licence is cited for facts, no copy kept; two readers at most for a review.
+- Goals 9 and 7: merge and release held. Goal 9 waits for the human's answer on the data set's other numbers; goal 7 stands on it. One debt item proposed at goal 7's close waits for the owner session's word: [proposed-debt.md](/docs/workstreams/archive/2026/2026-12-16-feat-processes/proposed-debt.md).
+- Proposed, not decided: the six decisions of the plan, "Decisions for you".
 
-What no instrument and no session has closed, in one list; none of it is authorized work:
+## Acceptance criteria and plan
 
-- The play of the four processes, seen by nobody's eye: "Play" and "Pause" as a person sees them, whether the motion reads, how many pictures a second are drawn. The builder measured clocks and pose times; the owner session's pane was hidden.
-- A phone: touch, a small screen held upright, its browser. Every measure was taken in one desktop browser pane, at 380 by 719 and at 1280 by 800.
-- A reader trained in anatomy or medicine: the four files, row by row, against the texts; and whether the deep breath without its muscles, with organs out of shape near the ribs, teaches or misleads.
-- The keyboard alone, and another browser.
-- A phone and a trained reader were left open for walking and for running too.
+H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams/active/feat-agent-handbook/plan.md).
 
-## For the next goal
+- [x] Plan written; the documents read by two sub-agents; checked in part by the builder: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
+- [ ] Slice 1: the docs test, failing first; the guides made true.
+- [ ] Slice 2: the handbook, the way in from `AGENTS.md` and the README, the help dialog.
+- [ ] Slice 3: round 1 of the trials; the documents mended.
+- [ ] Slice 4: round 2, the exit evidence.
+- [ ] Slice 5: the handover.
 
-- Goal 8, the agent handbook: an AI agent extends the app from the repository's documents alone. The [roadmap](/docs/roadmap.md) has the exit evidence. The owner session, 2026-12-16: the plan says how the exit evidence is taken; a sub-agent that is given only the repository can stand for the agent with no other context; the plan says what it is given and what it is not, and that what it adds is a trial and does not enter the app unless the owner session says so.
-- The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) governs: the owner session's approval, acceptance and word to merge and release are the human's, for every release before 1.0. A download beyond the named ones is the human's own decision. A refused step is stopped, not tried another way, and its text goes to the owner session.
-- OpenStax is no source and is not read, by the builder or by a sub-agent, until the human says otherwise. Nothing of the table of the paper of 2001 in a file of the app until the human answers.
-- A text that is not under an open licence is cited for facts, with where it was read; no copy is kept anywhere. A row needs a text; "set by the builder" is for keys, changes and times.
-- The conditions that held for goals 6, 9 and 7: the view never moves by itself; evidence at 380 by 719 and in a wide window; every slice ends in a pushed commit; two readers at most for a review.
-- Learned in goal 7: a criterion written for the parts that move says nothing of the parts they touch; a line copied from one file to the next is measured again; an instrument that needs the pane shown says so in the plan.
-- The sub-agents' three working folders under `.claude/worktrees` stay; removing them is the human's.
+## Evidence and unresolved risks
 
-To build on: `docs/dev/add-an-animation.md`, `docs/dev/add-a-process.md`, `docs/dev/scripting-api.md`, `docs/dev/architecture.md`.
+- Check: goal 7's closeout, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `0792fab`. Result: Passed, 17 files, 436 tests. The host's jobs: ask the host.
+- Risk: a trial agent cannot read a real text without the network and the owner's word; texts written for the trial leave reading a real text untried.
+- Risk: the agent tool gives every sub-agent `AGENTS.md`, the user's memory index and the checkout's Git state; the trial's report names them.
+- Risk: one agent per task is no sample.
 
-Open postponed problems: [debt register](/docs/techdebt.md), TD-001 to TD-007. Proposed to the owner session at the close and not in the register: [one item](/docs/workstreams/archive/2026/2026-12-16-feat-processes/proposed-debt.md).
+## Human review and next gate
+
+The owner session reads the plan and answers its decisions. The candidate is the commit that brings this record. The plan names how the owner sees each slice: the handbook and the guides as documents; the trials by their files, handovers and pictures at 380 by 719 and 1280 by 800 in the evidence.
