@@ -175,3 +175,30 @@ The owner session's message, word for word:
 > - Run `npm run check` and `npm run smoke` on the tree you hand over. Two readers at most. Update the pull request's text.
 >
 > Save after each part, the record first. If the limit comes near again, save and write the state into the record's next action, as you did.
+
+## The heart's beat accepted; "After a meal" accepted with one repair; the word for the deep breath, received 2026-12-16, at build-13 (`7cac735`)
+
+The owner session's message, word for word:
+
+> From the owner session: at commit 7cac735 the heart's beat is accepted, and "After a meal" is accepted with one repair. Then go on to the deep breath.
+>
+> What I checked myself, on a clean copy at 7cac735:
+> - `npm run check` passed with 417 tests; `npm run smoke` passed. Walking's and running's files are byte for byte as before; by the hook walking gives 28.4 and 28.9 mm and hips of minus 17 and 20, running 0.9, 3.2, 2.6, 4.6 and 10.9 mm, all as released.
+> - The heart at 380 by 719, from skeleton and organs alone: the layers afterwards are skeleton, vessels and organs. Blue and red can be told apart in the far view and framed; between 0 and 50 per cent the heart is plainly seen to grow smaller. "Go to the heart" by a real click, and the view moved only then. "Not shown" opened by a real click and stayed open when the place changed. At 1280 by 800 the heart is framed clear of the legend's box.
+> - "After a meal" at 380 by 719: by the hook at eight places the rows come to work in the order of your notes; the speeds begin with "As played"; "Go to the belly's organs" and "Leave" by real clicks; after "Leave" no process, the same view, and all five names in the chooser fit. No overflow, no console error.
+> - Not verified by me: Play, Pause, the clocks, the drawn poses. My pane is hidden. Your 0.799 and 23.996 seconds stand as your report.
+>
+> The one repair, "After a meal":
+> - At 40 and at 80 per cent the body looks almost the same: yellow arms and legs, yellow liver. That the body stores in one state and gives back in the other is what this process is about, and it stands only in the panel's words.
+> - Give a process a second mark, so that the two states are told apart at a glance: one mark for a part that takes up or stores, another for a part that gives out. Two colours, both named in the legend. Each row takes its mark from what its text says of it; a row whose text bears neither keeps "works". The muscles that burn fatty acids in the fast: say which mark the review's words bear, and if neither, "works".
+> - Put pictures at 40 and at 80 per cent, before and after, into the evidence.
+>
+> The point you put to me: as built, with the note the row carries. The liver's coming to work in the fed state should be seen.
+>
+> Your own choices in the file, each marked as yours: agreed.
+>
+> Then slice 6, the deep breath, on Gray alone: the dome 30 mm, the top of the sternum 30 up and 14 forward, each rib's share yours and marked so. Nothing of the table of 2001; the human has not answered. A trial in the page's memory first, as in slice 0, for what must follow the ribs: the collarbones and the chest's muscles. If the trial shows that the chest cannot stay whole within the plan's marks, or that it needs more than this one slice, stop and tell me with its numbers. With the deep breath, put to me whether the quiet breath's ribs should rise by a share of it.
+>
+> Then slice 7, the guide, the scripting page, the README and the architecture, and the goal's handover. Hand the repair of "After a meal" and the deep breath over together.
+>
+> Two readers at most. Save after each part, the record first.
