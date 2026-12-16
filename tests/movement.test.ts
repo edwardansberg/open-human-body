@@ -730,15 +730,21 @@ describe('the table of movements', () => {
 });
 
 describe('the colours of the marks', () => {
-  it('differ in brightness, so that none is told from another by its hue alone', async () => {
+  it('differ in brightness among those that are shown together, so that none is told from another by its hue alone', async () => {
     const { MARK_COLORS } = await import('../src/viewer/body-model');
     const linear = (v: number) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4);
     const lightness = (hex: string) => {
       const [r, g, b] = [1, 3, 5].map((i) => linear(parseInt(hex.slice(i, i + 2), 16) / 255));
       return 116 * Math.cbrt(0.2126 * r! + 0.7152 * g! + 0.0722 * b!) - 16;
     };
-    const steps = Object.entries(MARK_COLORS).map(([mark, look]) => ({ mark, at: lightness(look.color) }));
+    // A process's two marks of its own are never shown with a movement's: they are held to the marks that a process shows.
+    const ofAProcess = ['takes up', 'gives out'];
+    const all = Object.entries(MARK_COLORS).map(([mark, look]) => ({ mark, at: lightness(look.color) }));
+    const steps = all.filter((step) => !ofAProcess.includes(step.mark));
     expect(steps.length).toBe(8);
     for (const a of steps) for (const b of steps) if (a.mark < b.mark) expect(Math.abs(a.at - b.at), `${a.mark} and ${b.mark}`).toBeGreaterThan(8);
+    const shown = all.filter((step) => ['works', 'differs', ...ofAProcess].includes(step.mark));
+    expect(shown.length).toBe(4);
+    for (const a of shown) for (const b of shown) if (a.mark < b.mark) expect(Math.abs(a.at - b.at), `${a.mark} and ${b.mark}`).toBeGreaterThan(8);
   });
 });

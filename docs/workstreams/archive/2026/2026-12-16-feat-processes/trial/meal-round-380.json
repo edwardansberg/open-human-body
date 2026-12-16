@@ -1,0 +1,78 @@
+{
+ "id": "after-a-meal",
+ "places": 200,
+ "size": [
+  380,
+  719
+ ],
+ "hidden": false,
+ "layers": [
+  "skeleton",
+  "muscles",
+  "nervous",
+  "vessels",
+  "organs"
+ ],
+ "takingPart": 293,
+ "panelTakesPart": 293,
+ "wrongRows": 0,
+ "wrongPhase": 0,
+ "wrongMarks": 0,
+ "wrongMarksAt": {},
+ "wrongMarkOfRow": 0,
+ "wrongWordsInState": 0,
+ "marksAt": {
+  "18": {
+   "takes up": 92,
+   "works": 9
+  },
+  "40": {
+   "takes up": 281,
+   "works": 9,
+   "gives out": 1
+  },
+  "80": {
+   "works": 180,
+   "takes up": 86,
+   "gives out": 12
+  }
+ },
+ "firstWrong": [],
+ "legend": [
+  "▲ Works in this part of the round works",
+  "◄ Takes up or stores takes up or stores",
+  "► Gives out gives out"
+ ],
+ "looks": {
+  "switchingBetweenSolidAndSeeThrough": 0,
+  "takingPartDrawnSeeThrough": [],
+  "othersDrawnSolid": 0,
+  "takingPartNeverMarked": [],
+  "kinds": {
+   "faint": 2490,
+   "faint hidden": 233,
+   "base / mark": 207,
+   "mark": 86,
+   "not loaded": 6
+  }
+ },
+ "poseMs": {
+  "middle": 0,
+  "p95": 0.2,
+  "most": 0.4
+ },
+ "preparedMs": 0,
+ "moved": 0,
+ "speeds": [
+  "As played",
+  "Half speed",
+  "A quarter"
+ ],
+ "leave": {
+  "stateDiffers": [],
+  "viewSame": true,
+  "viewAfterChoiceSame": true,
+  "looksDifferOfPartsShownBefore": 0,
+  "looksDiffer": 0
+ }
+}

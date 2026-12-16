@@ -4,7 +4,7 @@ An open-source 3D model of the human body that runs in a web browser. Switch lay
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
-**Status: early.** The body can be explored, moved at its joints and set walking and running on the spot, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
+**Status: early.** The body can be explored, moved at its joints, set walking and running on the spot and shown breathing, with its heart beating and after a meal, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
 
 ## Run it
 
@@ -95,6 +95,21 @@ What this is and is not:
 - The toes are bent by the app so that they lie on the floor; the data set has no angle for them. The pelvis stands still, the trunk is not leaned, the arms hang and the body does not travel. The app lists these under "Not shown".
 - Nobody with anatomical training has checked the file.
 
+## Processes of the body
+
+In the Move mode, under "Processes": "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal". Each is something the body does in a round that repeats. "Play" and "Pause", a slider over the round, three speeds, "Go to …" for the view, and a link that holds the process and the place in its round. The parts that the text names stand out, solid or, where the panel says so, see-through; everything else is see-through or fainter still; the parts at work in each part of the round are marked, and a list names each with what it does and the passage it follows. Under "How it is drawn" the panel says of every moved part what moves it and where the number is from, and under "Not shown" what the drawing leaves out.
+
+What this is and is not:
+
+- A drawing from what named texts say, not a simulation. The app moves parts along a straight line, turns them as stiff pieces about a hinge, shrinks them toward their own middle and lets other parts follow; it knows nothing of pressure, flow or force. Nothing flows: no air, no blood, no food.
+- Which part works when is from Gray, "Anatomy of the Human Body", 1918, cited row by row by its page, and beside it from a text of today where one was read: StatPearls for breathing and for the heart's cycle, named for what it says in the app's own words, since its licence allows no changed copy. Where the two differ, the row says so, or the list "Not shown" does. A muscle that a text names and that the app cannot show at work stands in the list in words and is not marked.
+- Quiet breathing: the dome of the diaphragm goes down by 12.5 millimetres, Gray's X-ray measure, and the lungs, the liver, the stomach, the spleen and the heart go with it. One breath takes 4.27 seconds, the middle value of 21 adults at rest (Motamedi-Fakhr and others, Physiological Reports 5(3):e13124, 2017, CC BY). The ribs stand still, which is not as in life: no measure of a rib's turn in a quiet breath was found in a text that could be read.
+- A deep breath: the breastbone rises by 30 millimetres and goes forward by 14, Gray's measures of its top piece, and the dome goes down by 30, his measure too. Every rib but the last turns about its end at the spine, and the collarbones turn with the breastbone; how far each rib turns is this app's, set so that the breastbone goes where Gray puts it. The chest's muscles do not rise with the ribs: they are drawn faint and the ribs pass through them, and the skin, where it is switched on, stands still too. The liver, the stomach, the spleen and the heart follow the diaphragm and are drawn out of their shape where its edge rises with the ribs; the panel says so. The widening of the chest that Gray measures is not shown, and the 8 seconds of the breath are the app's, so the first speed reads "As played".
+- The heart's beat: the atria contract, then the ventricles, then the whole heart rests, in Gray's times of one beat of 0.8 seconds. The blood in each chamber shrinks by the share that groups of healthy adults were measured to empty (Zhan and others, 2016; Maceira and others, 2016; both in the Journal of Cardiovascular Magnetic Resonance, CC BY), and the walls follow it. The blood that comes from the body is drawn blue and the blood from the lungs red: that is a convention of drawing, and the panel says so. The valves do not open or shut.
+- "After a meal": nothing moves. The organs are marked in their turn from the stomach to the end of the fast that follows, in the order of Gray and of a review of today (Dimitriadis and others, Nutrients 13(1):159, 2021, CC BY 4.0). A second mark says whether an organ takes something up or stores it, gives something out, or works; where a row's words leave that open, the choice is the app's and the row says so. Twelve hours are drawn into 24 seconds, so the first speed reads "As played". The body's fat is named in words: the model has none.
+- No text other than these is behind a number. A number that no text gives is marked "set by the builder" in the panel.
+- Nobody with anatomical or medical training has checked the files.
+
 ## For developers and AI agents
 
 - `npm run check` runs the type check, the tests and a production build; `npm run smoke` serves that build and fetches every file.
@@ -102,6 +117,7 @@ What this is and is not:
 - [docs/dev/scripting-api.md](docs/dev/scripting-api.md): drive the running app from the browser console or a script.
 - [docs/dev/add-a-movement.md](docs/dev/add-a-movement.md): add a movement or a joint to the Move mode, from a passage of the reference to the test.
 - [docs/dev/add-an-animation.md](docs/dev/add-an-animation.md): add a predefined movement such as walking or running: one data file, written from a named text or from measured curves.
+- [docs/dev/add-a-process.md](docs/dev/add-a-process.md): add a process of the body such as breathing or the heart's beat: one data file, every row and number from a text you have read.
 - [docs/dev/add-a-place.md](docs/dev/add-a-place.md): add an entry to the "Places" list; the smallest complete change, good as a first one.
 - [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md): rebuild the model from the source data.
 - [docs/data-sources.md](docs/data-sources.md): every download and tool with its source, size and licence.

@@ -1,0 +1,323 @@
+{
+ "note": "The deep breath as the app plays it, measured at every half per cent, after the review's repairs",
+ "process": "deep-breath",
+ "revision": "77ae86f74999",
+ "places": 200,
+ "size": [
+  380,
+  719
+ ],
+ "hidden": false,
+ "layers": [
+  "skeleton",
+  "muscles",
+  "nervous",
+  "vessels",
+  "organs"
+ ],
+ "p1": {
+  "wrongRows": 0,
+  "wrongPhases": 0,
+  "wrongMarked": 0,
+  "legend": [
+   "▲ Works in this part of the breath works"
+  ],
+  "speeds": [
+   "As played",
+   "Half speed",
+   "A quarter"
+  ]
+ },
+ "gray": {
+  "deepestAt": 50,
+  "domeDownMm": 30,
+  "manubriumUpMm": 30,
+  "manubriumForwardMm": 14,
+  "frontEndsOfTheFirstSevenRibs": [
+   {
+    "rib": "left 1",
+    "upMm": 29.49,
+    "forwardMm": 15.8,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.87
+   },
+   {
+    "rib": "left 2",
+    "upMm": 29.51,
+    "forwardMm": 15.37,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.46
+   },
+   {
+    "rib": "left 3",
+    "upMm": 29.88,
+    "forwardMm": 14.21,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 0.24
+   },
+   {
+    "rib": "left 4",
+    "upMm": 29.92,
+    "forwardMm": 14.4,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 0.41
+   },
+   {
+    "rib": "left 5",
+    "upMm": 29.42,
+    "forwardMm": 15.04,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.19
+   },
+   {
+    "rib": "left 6",
+    "upMm": 29.05,
+    "forwardMm": 16.03,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 2.24
+   },
+   {
+    "rib": "left 7",
+    "upMm": 28.17,
+    "forwardMm": 17.85,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 4.26
+   },
+   {
+    "rib": "right 1",
+    "upMm": 29.55,
+    "forwardMm": 15.89,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.95
+   },
+   {
+    "rib": "right 2",
+    "upMm": 29.42,
+    "forwardMm": 15.33,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.45
+   },
+   {
+    "rib": "right 3",
+    "upMm": 29.97,
+    "forwardMm": 14.14,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 0.14
+   },
+   {
+    "rib": "right 4",
+    "upMm": 30.07,
+    "forwardMm": 14.41,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 0.42
+   },
+   {
+    "rib": "right 5",
+    "upMm": 29.47,
+    "forwardMm": 14.99,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.12
+   },
+   {
+    "rib": "right 6",
+    "upMm": 29.75,
+    "forwardMm": 15.59,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 1.61
+   },
+   {
+    "rib": "right 7",
+    "upMm": 28.16,
+    "forwardMm": 17.81,
+    "sidewaysMm": 0,
+    "fromTheSternumsWayMm": 4.23
+   }
+  ],
+  "farEndOfEachTurnedRibRisesMm": {
+   "least": 4.34,
+   "most": 31.45
+  }
+ },
+ "p5": {
+  "litresAtRest": 3.131,
+  "litresMost": 3.857,
+  "litresMostAt": 50,
+  "breathingInEndsAt": 50,
+  "gainLitres": 0.726,
+  "largestStepBackLitres": 0,
+  "lobesInHard": {
+   "placesRead": 100,
+   "atRest": 0.0051,
+   "most": 0.0051
+  },
+  "joints": {
+   "rib and its cartilage": {
+    "fartherMm": 0.09,
+    "atRestMm": 0.06,
+    "pair": "right first costal cartilage",
+    "at": 48
+   },
+   "cartilage and what it sits on": {
+    "fartherMm": 0.02,
+    "atRestMm": 0.22,
+    "pair": "left costal cartilage of ninth rib",
+    "at": 49.5
+   },
+   "collarbone and breastbone": {
+    "fartherMm": 0.3,
+    "atRestMm": 0.43,
+    "pair": "left clavicle",
+    "at": 11
+   },
+   "collarbone and shoulder blade": {
+    "fartherMm": 0.01,
+    "atRestMm": 2.8,
+    "pair": "left clavicle",
+    "at": 46
+   },
+   "rib and spine": {
+    "fartherMm": 0.37,
+    "atRestMm": 0.08,
+    "pair": "left second rib",
+    "at": 28
+   }
+  },
+  "rim": {
+   "points": 1335,
+   "atRestMm": 2,
+   "mostMm": 2
+  },
+  "base": {
+   "points": 2598,
+   "shareAtRest": 0.9996,
+   "shareLeast": 0.958,
+   "worstMm": 50
+  },
+  "domeInOrgans": {
+   "placesRead": 100,
+   "tested": 3392,
+   "atRest": 7,
+   "most": 36,
+   "mostAt": 50,
+   "atTheDeepest": 36,
+   "byOrgan": {
+    "hepatovenous segment viii": 27,
+    "hepatovenous segment ii": 5,
+    "hepatovenous segment v": 4
+   },
+   "worstOrgan": "hepatovenous segment viii",
+   "middleOfItsPoints": [
+    -0.0874,
+    1.2389,
+    0.1664
+   ]
+  }
+ },
+ "stiff": {
+  "ribsCollarbonesAndBreastboneBentAtMostMm": 0
+ },
+ "under": {
+  "hepatovenous segment ii": {
+   "mostDownMm": 29.97,
+   "leastDownMm": -30
+  },
+  "hepatovenous segment iii": {
+   "mostDownMm": 27.77,
+   "leastDownMm": -30
+  },
+  "hepatovenous segment iv": {
+   "mostDownMm": 29.95,
+   "leastDownMm": -30
+  },
+  "hepatovenous segment v": {
+   "mostDownMm": 1.9,
+   "leastDownMm": -29.88
+  },
+  "hepatovenous segment vi": {
+   "mostDownMm": 4.37,
+   "leastDownMm": -26.13
+  },
+  "hepatovenous segment vii": {
+   "mostDownMm": 4.37,
+   "leastDownMm": -25.99
+  },
+  "hepatovenous segment viii": {
+   "mostDownMm": 30,
+   "leastDownMm": -29.72
+  },
+  "hepatovenous segment ix": {
+   "mostDownMm": 25.02,
+   "leastDownMm": -23.73
+  },
+  "caudate lobe of liver": {
+   "mostDownMm": 29.95,
+   "leastDownMm": 0.15
+  },
+  "stomach": {
+   "mostDownMm": 29.67,
+   "leastDownMm": -29.84
+  },
+  "spleen": {
+   "mostDownMm": 8.29,
+   "leastDownMm": -20.58
+  }
+ },
+ "p3": {
+  "switchingBetweenSolidAndSeeThrough": 0,
+  "takingPartNotSolid": [],
+  "othersDrawnSolid": 0,
+  "kinds": {
+   "faint": 2693,
+   "base": 54,
+   "faint hidden": 232,
+   "base / mark": 1,
+   "dim": 35,
+   "dim hidden": 1,
+   "not loaded": 6
+  }
+ },
+ "p11": {
+  "poseMs": {
+   "middle": 12,
+   "p95": 16.9,
+   "most": 18.3
+  },
+  "preparedMs": 627,
+  "partsMoved": 89,
+  "waiting": []
+ },
+ "movedMostMm": [
+  [
+   "right first rib",
+   35.92
+  ],
+  [
+   "left first rib",
+   35.89
+  ],
+  [
+   "left first costal cartilage",
+   35.8
+  ],
+  [
+   "right first costal cartilage",
+   35.8
+  ],
+  [
+   "superior lobe of left lung",
+   35.76
+  ],
+  [
+   "superior lobe of right lung",
+   35.76
+  ]
+ ],
+ "leave": {
+  "partsTouched": 89,
+  "farthestFromRestMm": 0,
+  "stateDiffers": [],
+  "viewSame": true,
+  "viewAfterChoiceSame": true,
+  "looksDifferOfPartsShownBefore": 0
+ }
+}

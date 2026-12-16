@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Five items, 2026-12-10
+Status: Seven items, 2026-12-16
 
-Last substantive update: 2026-12-10, TD-004 and TD-005 added on the owner session's word: the times of running's muscles, and walking's landing foot
+Last substantive update: 2026-12-16, at the close of goal 7: the links of TD-006 and TD-007 lead into the archive
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -69,6 +69,30 @@ Reason for postponement: the owner session, 2026-12-10: "alternative 1, walking 
 Revisit trigger: the pelvis becomes a joint of the model; a text that says from where the hip is counted in walking; a user or the owner finds the landing misleading.
 Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Walking with its hip not held"; `docs/workstreams/archive/2026/2026-12-10-feat-running/trial/walking-hip-not-held.txt`, all 200 rows of both runs.
 Dependencies and cautions: the measure was made in the page's memory alone; walking's file was not changed. The app's own entry under "Not shown" says that the landing foot stands from 8 per cent on, because it was measured at every second per cent; this measure, at every half per cent, has 6.5. A hip at 20 degrees would pass the model's limit, and walking's hip keys are set by the builder: a further pass of a limit needs the owner's yes before it is built (the owner session, 2026-12-10).
+
+### TD-006: 24 rows marked "1918 and today differ" name OpenStax as today's text
+
+State: Deferred
+Area: movements of joints, the comparison with textbooks of today
+Date: 2026-12-15
+Problem and impact: of the 36 rows in `src/content/movements/` that the app marks "1918 and today differ", 24 name OpenStax "Anatomy and Physiology 2e" in `today.source`, three of them beside an article of StatPearls: hip 6; elbow, fingers, neck, shoulder, sole, thumb and toes 2 each; forearm, jaw, knee and wrist 1 each. Each was added or marked because of a comparison with that book in goals 4 and 5. Its pages say, in a folded block that the builder's reading of 2026-12-03 did not open, that the book may not be taken into language models without its publisher's written permission. The app shows the book's name in those 24 places. What a row says of today's books is in this project's own words.
+Accepted remedy: none now. Carrying the 24 rows to another text, row by row, is a goal of its own: where StatPearls or another text that may be read says the same, the row names that text; where none does, the row loses its mark or its place, and the count in the README and in the test changes with it.
+Reason for postponement: the owner session, 2026-12-15: "The 24 rows stay as released until the human has spoken"; "carrying them to another text is a goal of its own." OpenStax is not read, to compare or otherwise, until the human says otherwise.
+Revisit trigger: the human's word on OpenStax; a permission of its publisher; before version 1.0.
+Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "OpenStax: out of the guides, and what of it stands in the repository"; the notes of what was compared, [gray-passages.md](dev/gray-passages.md).
+Dependencies and cautions: the README says that the rows were compared with OpenStax, and `tests/movement.test.ts` lets `today.source` begin with its name; both stand until the rows are carried over. On 2026-12-15 the nine words of its table that two rows of the neck carried in their source line were taken out, and the quoted words of its tables in the notes on Gray's passages were put in the builder's own words.
+
+### TD-007: The chest's muscles do not follow the ribs
+
+State: Deferred
+Area: processes of the body, "A deep breath"
+Date: 2026-12-16
+Problem and impact: in `src/content/processes/deep-breath.json` the ribs, their cartilages, the breastbone and the collarbones move, and the muscles that lie on them stand still. The file switches the layer of the muscles on, because the model keeps the diaphragm there, and draws every muscle but the diaphragm faint; the ribs pass through them, and the muscles that the text names for a deep breath stand in the list in words and are not marked. A learner does not see a scalene or a sternocleidomastoid at work. The app says so in the rows' notes, under "How it is drawn" and under "Not shown".
+Accepted remedy: none now. The way that was measured and not built: the 90 muscles that lie on the moved bones follow them, point by point, so that the named muscles can be marked. Measured in the page's memory on 2026-12-16 at 1280 by 800, model `77ae86f74999`: one pose then takes 76.8 ms in the middle and 82.7 at most, against 21.6 and 24.6 for the chest alone in that trial, and against the plan's 50; a collarbone that follows instead of turning bends by up to 27.5 mm.
+Reason for postponement: the owner session, 2026-12-16: "Way B is not built in this goal. Put it into the debt register in one item: the chest's muscles do not follow the ribs."
+Revisit trigger: a way to move the muscles within the plan's time for a pose; a part of a layer that can be shown without the rest of its layer, so that the faint muscles are not needed; a user or the owner finds the still muscles misleading.
+Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers" and "Slice 6, the deep breath built as way A"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-trial.json`.
+Dependencies and cautions: the skin, the thin sheets between the ribs, their nerves and vessels and the pleura stand still as well. The same file fails the plan's fifth mark of criterion P5: at the deepest place 36 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest, and the liver, the stomach, the spleen and the heart are drawn out of shape where the sheet's edge rises with the ribs; the app says both under "How it is drawn".
 
 ## Resolved or Closed Debt
 

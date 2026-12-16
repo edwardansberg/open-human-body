@@ -27,9 +27,19 @@ export function atOfSide(at: number, side: string): number {
  * keys are the source's; the curve between them is this app's.
  */
 export function curveAt(keys: readonly AnimationKey[], at: number): number {
+  return curveThrough(keys, at, degreesOf);
+}
+
+const degreesOf = (key: AnimationKey): number => key.degrees;
+
+/**
+ * The same curve through keys of any kind: `value` reads a key's number. A movement's key has degrees, a process's
+ * key the number of its curve; both go through here.
+ */
+export function curveThrough<K extends { at: number }>(keys: readonly K[], at: number, value: (key: K) => number): number {
   const n = keys.length;
   if (n === 0) return 0;
-  if (n === 1) return keys[0]!.degrees;
+  if (n === 1) return value(keys[0]!);
   const x = wrap(at);
   // Keys counted on around the stride: key n is the first key again, a stride later; key -1 the last, a stride earlier.
   const key = (k: number) => keys[((k % n) + n) % n]!;
@@ -39,10 +49,10 @@ export function curveAt(keys: readonly AnimationKey[], at: number): number {
   for (let k = 0; k < n; k++) if (keys[k]!.at <= x) j = k;
   const x0 = place(j);
   const span = place(j + 1) - x0;
-  const y0 = key(j).degrees;
-  const y1 = key(j + 1).degrees;
+  const y0 = value(key(j));
+  const y1 = value(key(j + 1));
   if (span <= 0) return y0;
-  const slope = (k: number) => (key(k + 1).degrees - key(k).degrees) / (place(k + 1) - place(k));
+  const slope = (k: number) => (value(key(k + 1)) - value(key(k))) / (place(k + 1) - place(k));
   // The steepness at a key: none where the curve turns round or lies flat, else the weighted harmonic middle of its two sides.
   const tangent = (k: number) => {
     const before = slope(k - 1);

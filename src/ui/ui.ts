@@ -42,6 +42,7 @@ export interface UiActions {
   playStride(on: boolean): void;
   setStrideSpeed(speed: number): void;
   showStride(from: 'side' | 'front'): void;
+  showFrame(): void;
 }
 
 /** A snapshot of what the interface shows. */

@@ -739,6 +739,39 @@ body.working * {
   color: #b58fd9;
 }
 
+.mark-takes-up .mark-sign {
+  color: #4fb2ea;
+}
+
+.mark-gives-out .mark-sign {
+  color: #f0752a;
+}
+
+/* A process's long sections: folded until opened. The heading is the handle. */
+/* A process's rows and its folds stand in two boxes that take no room of their own. */
+.move-round {
+  display: contents;
+}
+
+.move-fold {
+  margin: 0;
+}
+
+.move-fold > summary {
+  cursor: pointer;
+  list-style-position: outside;
+  margin-left: 1.1em;
+}
+
+.move-fold > summary h3 {
+  display: inline;
+}
+
+.move-fold > summary:focus-visible {
+  outline: 2px solid var(--accent, #8ab4f8);
+  outline-offset: 2px;
+}
+
 .move-legend {
   position: absolute;
   left: 10px;

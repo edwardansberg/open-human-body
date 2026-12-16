@@ -1,0 +1,536 @@
+{
+  "id": "breathing",
+  "name": "Quiet breathing",
+  "about": "One quiet breath of a person at rest: the diaphragm draws its dome down and the lungs follow it; then all springs back. The ribs stand still here, which is not as in life: see \"Not shown\".",
+  "sources": {
+    "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray",
+    "motamedi": "Motamedi-Fakhr, Iles, Barney, de Boer, Conlon, Khalid and Wilson, Evaluation of the agreement of tidal breathing parameters measured simultaneously using pneumotachography and structured light plethysmography, Physiological Reports 5(3):e13124, 2017, doi 10.14814/phy2.13124, Creative Commons Attribution licence",
+    "wilson": "Wilson, Legrand, Gevenois and De Troyer, Respiratory effects of the external and internal intercostal muscles in humans, The Journal of Physiology 530(2):319-330, 2001, doi 10.1111/j.1469-7793.2001.0319l.x; not under an open licence, named for what it found, in this app's own words",
+    "statpearls": "StatPearls, the articles \"Physiology, Tidal Volume\" (updated 1 May 2023) and \"Anatomy, Thorax, Muscles\" (updated 24 July 2023), StatPearls Publishing; read through Europe PMC on 2026-12-15; under a licence that allows no changed copy and no commercial use, so named as the text of today for what it says, in this app's own words"
+  },
+  "round": {
+    "word": "breath",
+    "seconds": 4.27,
+    "source": "motamedi: table 5, the time of a whole breath, the median of 21 healthy adults sitting at rest (least 2.97, most 6.01 seconds)"
+  },
+  "phases": [
+    {
+      "id": "in",
+      "name": "Breathing in: the diaphragm draws its dome down",
+      "from": 0,
+      "to": 43,
+      "source": "motamedi: table 5, breathing in takes 0.43 of a breath, the median of the same 21 adults (least 0.34, most 0.54); what happens is from Gray, pp. 406 to 407"
+    },
+    {
+      "id": "out",
+      "name": "Breathing out: the walls and the lungs spring back",
+      "from": 43,
+      "to": 100,
+      "source": "motamedi: table 5, the rest of the breath; what happens is from Gray, p. 408, the elastic recoil of the walls, and StatPearls says the same of the lungs"
+    }
+  ],
+  "takesPart": [
+    {
+      "name": "The diaphragm",
+      "parts": [
+        "diaphragm"
+      ],
+      "source": "gray: p. 406, the principal muscle of breathing in"
+    },
+    {
+      "name": "The lungs, as their five lobes",
+      "parts": [
+        "superior lobe of left lung",
+        "inferior lobe of left lung",
+        "superior lobe of right lung",
+        "middle lobe of right lung",
+        "inferior lobe of right lung"
+      ],
+      "source": "gray: p. 407, the lungs are widened in every direction but backward and upward"
+    },
+    {
+      "name": "The ribs, their cartilages and the breastbone",
+      "parts": [
+        "left first rib",
+        "left second rib",
+        "left third rib",
+        "left fourth rib",
+        "left fifth rib",
+        "left sixth rib",
+        "left seventh rib",
+        "left eighth rib",
+        "left ninth rib",
+        "left tenth rib",
+        "left eleventh rib",
+        "left twelfth rib",
+        "right first rib",
+        "right second rib",
+        "right third rib",
+        "right fourth rib",
+        "right fifth rib",
+        "right sixth rib",
+        "right seventh rib",
+        "right eighth rib",
+        "right ninth rib",
+        "right tenth rib",
+        "right eleventh rib",
+        "right twelfth rib",
+        "left first costal cartilage",
+        "left second costal cartilage",
+        "left third costal cartilage",
+        "left fourth costal cartilage",
+        "left fifth costal cartilage",
+        "left sixth costal cartilage",
+        "left seventh costal cartilage",
+        "left costal cartilage of eighth rib",
+        "left costal cartilage of ninth rib",
+        "left costal cartilage of tenth rib",
+        "right first costal cartilage",
+        "right second costal cartilage",
+        "right third costal cartilage",
+        "right fourth costal cartilage",
+        "right fifth costal cartilage",
+        "right sixth costal cartilage",
+        "right seventh costal cartilage",
+        "right costal cartilage of eighth rib",
+        "right costal cartilage of ninth rib",
+        "right costal cartilage of tenth rib",
+        "manubrium",
+        "body of sternum"
+      ],
+      "seeThrough": "Drawn see-through, so that the diaphragm and the lungs behind them are seen. They stand still in this drawing.",
+      "source": "gray: p. 407, which ribs are held and which are raised in a quiet breath, and pp. 304 to 306, how a rib moves"
+    },
+    {
+      "name": "The intercostal muscles, outer and inner",
+      "parts": [
+        "external intercostal muscle",
+        "internal intercostal muscle"
+      ],
+      "seeThrough": "Drawn see-through: each is one sheet around the whole chest and would hide the lungs.",
+      "source": "gray: p. 407, they tighten together and stiffen the spaces between the ribs"
+    },
+    {
+      "name": "The quadratus lumborum of both sides",
+      "parts": [
+        "left quadratus lumborum muscle",
+        "right quadratus lumborum muscle"
+      ],
+      "seeThrough": "Drawn see-through, as the ribs that it holds.",
+      "source": "gray: p. 407, it holds the last pair of ribs, and through it the eleventh"
+    },
+    {
+      "name": "The muscles of the belly's wall, named by Gray in 1918",
+      "parts": [
+        "left rectus abdominis muscle",
+        "left external oblique",
+        "left internal abdominal oblique muscle",
+        "left transversus abdominis muscle",
+        "right rectus abdominis muscle",
+        "right external oblique",
+        "right internal abdominal oblique muscle",
+        "right transversus abdominis muscle"
+      ],
+      "seeThrough": "Drawn see-through: they lie in front of everything that moves here. Whether they work in a quiet breath is where Gray and the text of today differ: see their row.",
+      "source": "gray: p. 408, Gray has breathing out done by the recoil of the walls and by the muscles of the belly; the text of today calls it passive"
+    },
+    {
+      "name": "What lies under the dome: the liver, the stomach and the spleen",
+      "parts": [
+        "hepatovenous segment ii",
+        "hepatovenous segment iii",
+        "hepatovenous segment iv",
+        "hepatovenous segment v",
+        "hepatovenous segment vi",
+        "hepatovenous segment vii",
+        "hepatovenous segment viii",
+        "hepatovenous segment ix",
+        "caudate lobe of liver",
+        "stomach",
+        "spleen"
+      ],
+      "seeThrough": "Drawn see-through, so that the diaphragm above them is seen.",
+      "source": "gray: p. 407, the dome pushes the organs of the belly before it; the passage names the liver under its right half and the stomach under its left, and the spleen is counted among them by this app"
+    },
+    {
+      "name": "The heart in its pericardium",
+      "parts": [
+        "anterior cusp of aortic valve",
+        "anterior leaflet of mitral valve",
+        "anterior leaflet of tricuspid valve",
+        "anterior papillary muscle of right ventricle",
+        "anterolateral head of lateral papillary muscle of left ventricle",
+        "cavity of left atrium",
+        "cavity of left ventricle",
+        "cavity of right atrium",
+        "cavity of right ventricle",
+        "inferior papillary muscle of left ventricle",
+        "lateral papillary muscle of left ventricle",
+        "left anterior cusp of pulmonary valve",
+        "left posterior cusp of aortic valve",
+        "posterior cusp of pulmonary valve",
+        "posterior leaflet of mitral valve",
+        "posterior leaflet of tricuspid valve",
+        "posterior papillary muscle of right ventricle",
+        "right anterior cusp of pulmonary valve",
+        "right posterior cusp of aortic valve",
+        "septal leaflet of tricuspid valve",
+        "septal papillary muscle of right ventricle",
+        "wall of left atrium",
+        "wall of right atrium",
+        "wall of ventricle",
+        "pericardium"
+      ],
+      "seeThrough": "Drawn see-through; the pericardium is a covering and is hidden until coverings are switched on.",
+      "source": "gray: p. 406, the diaphragm draws its central tendon downward and forward with the pericardium that is attached to it; the heart lies in the pericardium"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The diaphragm",
+      "parts": [
+        "diaphragm"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 43
+        }
+      ],
+      "does": "tightens from the lowest ribs, which are held, and from its two pillars at the spine, and draws its middle downward and forward; the dome goes down nearly as it stood, its curve hardly changed",
+      "source": "gray: pp. 406 to 407, the diaphragm's actions"
+    },
+    {
+      "name": "The quadratus lumborum",
+      "parts": [
+        "left quadratus lumborum muscle",
+        "right quadratus lumborum muscle"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 43
+        }
+      ],
+      "does": "holds the last pair of ribs still, and through it the eleventh",
+      "marks": false,
+      "note": "Named in words and not marked: the ribs stand still in this drawing, and so nothing shows what the muscle does.",
+      "source": "gray: p. 407, Mechanism of Respiration, the quiet breath"
+    },
+    {
+      "name": "The intercostal muscles",
+      "parts": [
+        "external intercostal muscle",
+        "internal intercostal muscle"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 100
+        }
+      ],
+      "does": "tighten together and keep the spaces between the ribs from being drawn in or pushed out; Gray, in 1918, holds that they probably do not move the ribs",
+      "marks": false,
+      "today": {
+        "says": "The text of today has the outer muscles raise the ribs in breathing in and the inner ones lower them in forced breathing out, and does not say whether that holds for a quiet breath",
+        "source": "statpearls: \"Anatomy, Thorax, Muscles\", under \"Structure and Function\""
+      },
+      "note": "Not marked: the ribs stand still in this drawing. No text read for this app says when in a quiet breath these muscles work: that the row stands through the whole breath is this app's choice.",
+      "source": "gray: p. 407, the actions of the Intercostales"
+    },
+    {
+      "name": "The muscles of the belly's wall, by Gray in 1918",
+      "parts": [
+        "left rectus abdominis muscle",
+        "left external oblique",
+        "left internal abdominal oblique muscle",
+        "left transversus abdominis muscle",
+        "right rectus abdominis muscle",
+        "right external oblique",
+        "right internal abdominal oblique muscle",
+        "right transversus abdominis muscle"
+      ],
+      "active": [
+        {
+          "from": 43,
+          "to": 100
+        }
+      ],
+      "does": "by Gray, in 1918: push back the organs of the belly that the diaphragm had pushed down, beside the springing back of the chest's walls",
+      "marks": false,
+      "today": {
+        "says": "The text of today calls breathing out at rest passive: it comes from the springing back of the lungs once the diaphragm slackens, and the text names no muscle for it",
+        "source": "statpearls: \"Physiology, Tidal Volume\", under \"Mechanism\""
+      },
+      "note": "Not marked, and not given as a fact. Nothing of the belly's wall moves in this drawing.",
+      "source": "gray: p. 408, Mechanism of Respiration, the quiet breath"
+    }
+  ],
+  "curves": [
+    {
+      "id": "depth",
+      "says": "How far the dome has gone down: 0 at the start of the breath, 1 where breathing in ends. The even rise and fall between the two is this app's; no text read gives the dome's way against time.",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0,
+          "source": "builder: the breath is counted from where the dome stands highest"
+        },
+        {
+          "at": 43,
+          "value": 1,
+          "source": "motamedi: table 5, breathing in ends at 0.43 of the breath; that the dome is lowest there is the builder's reading of Gray, pp. 406 to 407"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "depth",
+      "parts": [
+        "diaphragm"
+      ],
+      "direction": "down",
+      "millimetres": 12.5,
+      "held": {
+        "by": [
+          "left seventh rib",
+          "left eighth rib",
+          "left ninth rib",
+          "left tenth rib",
+          "left eleventh rib",
+          "left twelfth rib",
+          "right seventh rib",
+          "right eighth rib",
+          "right ninth rib",
+          "right tenth rib",
+          "right eleventh rib",
+          "right twelfth rib",
+          "left seventh costal cartilage",
+          "left costal cartilage of eighth rib",
+          "left costal cartilage of ninth rib",
+          "left costal cartilage of tenth rib",
+          "right seventh costal cartilage",
+          "right costal cartilage of eighth rib",
+          "right costal cartilage of ninth rib",
+          "right costal cartilage of tenth rib",
+          "xiphoid process",
+          "first lumbar vertebra",
+          "second lumbar vertebra",
+          "third lumbar vertebra",
+          "twelfth thoracic vertebra"
+        ],
+        "from": 4,
+        "to": 40,
+        "source": "builder: where the diaphragm is held is from Gray, pp. 404 to 405: its fibres arise from the xiphoid process, from the lower six ribs and their cartilages, and from the upper lumbar vertebrae. The twelfth thoracic vertebra is added by the builder, because the model's sheet lies on it too and a sheet does not go through a bone. The 4 and 40 millimetres are not from a text: within 4 the sheet stays at the bone, beyond 40 it goes the whole way"
+      },
+      "says": "The diaphragm's dome goes down by 12.5 millimetres and comes back. Where the sheet lies at the lower ribs, their cartilages and the spine it stays; between that edge and the dome it goes part of the way.",
+      "source": "gray: p. 407, after Halls Dally, 1908, by X-ray: in quiet breathing 12.5 millimetres on the right side and 12 on the left; the larger is drawn for both halves"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "superior lobe of left lung",
+        "inferior lobe of left lung",
+        "superior lobe of right lung",
+        "middle lobe of right lung",
+        "inferior lobe of right lung"
+      ],
+      "after": [
+        "diaphragm",
+        "left first rib",
+        "left second rib",
+        "left third rib",
+        "left fourth rib",
+        "left fifth rib",
+        "left sixth rib",
+        "left seventh rib",
+        "left eighth rib",
+        "left ninth rib",
+        "left tenth rib",
+        "left eleventh rib",
+        "left twelfth rib",
+        "right first rib",
+        "right second rib",
+        "right third rib",
+        "right fourth rib",
+        "right fifth rib",
+        "right sixth rib",
+        "right seventh rib",
+        "right eighth rib",
+        "right ninth rib",
+        "right tenth rib",
+        "right eleventh rib",
+        "right twelfth rib",
+        "left first costal cartilage",
+        "left second costal cartilage",
+        "left third costal cartilage",
+        "left fourth costal cartilage",
+        "left fifth costal cartilage",
+        "left sixth costal cartilage",
+        "left seventh costal cartilage",
+        "left costal cartilage of eighth rib",
+        "left costal cartilage of ninth rib",
+        "left costal cartilage of tenth rib",
+        "right first costal cartilage",
+        "right second costal cartilage",
+        "right third costal cartilage",
+        "right fourth costal cartilage",
+        "right fifth costal cartilage",
+        "right sixth costal cartilage",
+        "right seventh costal cartilage",
+        "right costal cartilage of eighth rib",
+        "right costal cartilage of ninth rib",
+        "right costal cartilage of tenth rib",
+        "manubrium",
+        "body of sternum",
+        "first thoracic vertebra",
+        "second thoracic vertebra",
+        "third thoracic vertebra",
+        "fourth thoracic vertebra",
+        "fifth thoracic vertebra",
+        "sixth thoracic vertebra",
+        "seventh thoracic vertebra",
+        "eighth thoracic vertebra",
+        "ninth thoracic vertebra",
+        "tenth thoracic vertebra",
+        "eleventh thoracic vertebra",
+        "twelfth thoracic vertebra"
+      ],
+      "says": "The lobes of the lungs follow what lies next to them, point by point: their base goes down with the diaphragm, and where they lie at the ribs and the spine they stay. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; that the lungs follow the dome downward is Gray, p. 407"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "hepatovenous segment ii",
+        "hepatovenous segment iii",
+        "hepatovenous segment iv",
+        "hepatovenous segment v",
+        "hepatovenous segment vi",
+        "hepatovenous segment vii",
+        "hepatovenous segment viii",
+        "hepatovenous segment ix",
+        "caudate lobe of liver"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The liver follows the diaphragm that lies on it, point by point: under the dome it goes down the whole 12.5 millimetres, and near the sheet's held edge three of its lower right segments go down by no more than 2.7 to 4.1. So the liver is drawn pressed together by about 10 millimetres. This is drawn, not measured: no text read says how far the liver goes in a quiet breath.",
+      "source": "builder: drawn and not measured; that the dome pushes the liver before it is Gray, p. 407"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "stomach"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The stomach follows the diaphragm above it in the same way, point by point. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; that the left half of the dome lies over the stomach and pushes the organs before it is Gray, p. 407"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "spleen"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The spleen follows the part of the diaphragm that it lies at, point by point. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; Gray, p. 407, names the organs of the belly together and not the spleen"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "anterior cusp of aortic valve",
+        "anterior leaflet of mitral valve",
+        "anterior leaflet of tricuspid valve",
+        "anterior papillary muscle of right ventricle",
+        "anterolateral head of lateral papillary muscle of left ventricle",
+        "cavity of left atrium",
+        "cavity of left ventricle",
+        "cavity of right atrium",
+        "cavity of right ventricle",
+        "inferior papillary muscle of left ventricle",
+        "lateral papillary muscle of left ventricle",
+        "left anterior cusp of pulmonary valve",
+        "left posterior cusp of aortic valve",
+        "posterior cusp of pulmonary valve",
+        "posterior leaflet of mitral valve",
+        "posterior leaflet of tricuspid valve",
+        "posterior papillary muscle of right ventricle",
+        "right anterior cusp of pulmonary valve",
+        "right posterior cusp of aortic valve",
+        "septal leaflet of tricuspid valve",
+        "septal papillary muscle of right ventricle",
+        "wall of left atrium",
+        "wall of right atrium",
+        "wall of ventricle",
+        "pericardium"
+      ],
+      "after": [
+        "diaphragm"
+      ],
+      "says": "The heart and its pericardium follow the middle of the diaphragm on which they rest, point by point, and so go down nearly as one piece. This is drawn, not measured; the heart does not beat here.",
+      "source": "builder: drawn and not measured; that the central tendon goes down with the pericardium attached to it is Gray, p. 406"
+    }
+  ],
+  "layers": [
+    "skeleton",
+    "muscles",
+    "organs"
+  ],
+  "frame": {
+    "name": "the chest",
+    "parts": [
+      "diaphragm",
+      "superior lobe of left lung",
+      "inferior lobe of left lung",
+      "superior lobe of right lung",
+      "middle lobe of right lung",
+      "inferior lobe of right lung",
+      "manubrium"
+    ]
+  },
+  "notShown": [
+    {
+      "says": "The ribs rise a little in a quiet breath and the chest grows wider and deeper; Gray says so. They stand still here, because no measure of how far a rib turns in a quiet breath was found in a text that could be read.",
+      "source": "gray: p. 407, the ribs from the third to the tenth are raised; pp. 304 to 306"
+    },
+    {
+      "says": "The lungs here grow downward only. In life they also widen with the ribs, and how much air comes in is not held to any number here: no text read for this app gives the size of a quiet breath.",
+      "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "The air itself, the windpipe and its branches, and the small air sacs where the blood takes up oxygen: the windpipe and the branches stand still, and the model has no air sacs.",
+      "source": "builder: from what the model holds"
+    },
+    {
+      "says": "The belly's wall, which in life gives way as the organs are pushed down, and the organs below the liver, the stomach and the spleen: kidneys, bowels, gallbladder and pancreas stand still.",
+      "source": "gray: p. 407, the organs can go down because the wall of the belly is elastic, up to a limit"
+    },
+    {
+      "says": "The gullet and the pleura do not go with the parts that move; where they are switched on, they stand still.",
+      "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "The two halves of the dome go the same way here, and straight down. Gray has the middle of the diaphragm drawn downward and forward. By the X-ray measure that Gray gives, the left half goes half a millimetre less; and the dome moves most when lying on the back and least when sitting.",
+      "source": "gray: p. 406, downward and forward; p. 407, the measure after Halls Dally, 1908"
+    },
+    {
+      "says": "The time is one group's middle value: 21 adults sitting at rest breathed from 10.02 to 20.27 times a minute. Their middle time of breathing in, 1.70 seconds, is a little less than 0.43 of their middle breath of 4.27 seconds; the share is drawn.",
+      "source": "motamedi: table 5, the breaths a minute, the two times and the share of breathing in"
+    },
+    {
+      "says": "The rhythm set by the brain, the pressure in the chest that draws the air in, and the breath of work or of sleep.",
+      "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "Where the great vessels leave the heart. The heart sinks with the dome by up to 12.5 millimetres, and the aorta, the pulmonary artery and the veins stand still: with the layer of vessels switched on, their roots come away from the heart by up to 12 millimetres at the end of breathing in.",
+      "source": "builder: measured in this drawing at 43 per cent of the breath, where the roots stand 6 to 14 millimetres from the heart's wall against 2 at rest; the vessels take no part in this process"
+    }
+  ]
+}

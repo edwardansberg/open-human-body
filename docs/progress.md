@@ -1,35 +1,47 @@
-Running is closed: you accepted `13d81ad` on 2026-12-10, and the record of the goal is archived with your acceptance in your words. The release plan is version 0.7.0 on the public site, on your word, which you give after the human's answer on the one open point. The checks pass on the closeout; nothing under `src`, `tests`, `tools` or `public` was changed, and the version stands in `package.json` and `package-lock.json`.
+# Briefing: goal 7, the body's processes, is closed
+
+Date: 2026-12-16. Status: Completed.
+
+The body's processes are closed: you accepted `1a9caca` on 2026-12-16 with the exceptions that the evidence names, and the record of the goal is archived with your acceptance in your words. The release plan is version 0.8.0 on the public site, on your word, which follows the human's answer on running's open point, since this goal's branch stands on running's. `npm run check` and `npm run smoke` pass on the closeout. The host's check on macOS for `1a9caca` is shown as failed, but it never ran: the host cancelled it after 15 minutes because no macOS machine took the job ("The job was not acquired by Runner of type hosted even after multiple attempts"); no step ran. Ubuntu and Windows passed. So macOS is not verified for `1a9caca`. The closeout's commit has the same code and starts the three jobs again; I read them once after the upload.
 
 ## What the closeout wrote down
 
-- The record and its workspace are archived: your acceptance and your four answers in your words, your checks, the open point and the follow-ups.
-- The roadmap has goal 9 as completed and goal 7, the body's processes, as the current goal, by the order in the human's message of 2026-12-08. Its line on the download now says what the human allowed: on 2026-12-04 "Allow the download", put to them as "only angles worked out from it go into the repository, with the credit"; on 2026-12-08 the 40 named files and nothing else of the data set. It also says what the repository holds beside the angles, and that you put this to the human on 2026-12-10.
-- The release runbook has a step for this version: running chosen at 43 per cent, where no foot is on the ground; at 380 pixels "From the side", "Play" and "Leave" with the view that stays; the data set's credit with its two links in the About dialog.
-- The version is 0.7.0.
-- The debt register has two new items on your word. TD-004: the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push. It names the three ends where your sample differs. TD-005: walking's landing foot stands 28 mm above the floor at the landing, with the numbers of the hip not held. TD-003 now points into the archive.
+- The record and its workspace are archived: your acceptance and your four answers in your words, your checks, the exceptions and the follow-ups. Every pointer into the workspace now leads into the archive, and the pointers "last section" name their section.
+- The roadmap has goal 7 as completed and goal 8, the agent handbook, as the current goal.
+- The version is 0.8.0, in `package.json` and `package-lock.json`.
+- The release runbook has a step for this version: the deep breath chosen at 50 per cent, with nothing waiting and the first ribs about 36 mm from rest, and at 25 per cent with the diaphragm marked; at 380 pixels four names under "Processes", "Play", "Go to the chest" and "Leave"; the heart's two colours and the meal's three marks in the legend.
+- The debt register: TD-006 and TD-007 now point into the archive. One item I propose and have not put in, because the close puts only accepted postponements there and you accepted these two points as exceptions, not as debt: in both breaths the diaphragm is drawn through the liver's surface, and in the deep breath the organs under it are out of shape, with the numbers and the ways measured and not built. It waits in the archive, `proposed-debt.md`. Say yes and it goes into the register as TD-008.
+- Under `src`, `tests`, `tools` and `public` nothing changed but two comments in a test file that name where the notes now lie.
 
-## What the receipt will name
+## For a person at a screen
 
-The three things that reach walking:
+As you asked, one list in the record of what only a person at a screen can close:
 
-- The fixed sentence under "Not shown" is reworded for every movement.
-- "From the side" and "From the front" draw the body smaller, with the feet and the floor above the legend, in a wide window where the feet would otherwise come under the legend's box; elsewhere they are as released.
-- A movement opened by a link is posed again when its layers arrive.
+- The play of the four processes, seen by nobody's eye: "Play" and "Pause" as a person sees them, whether the motion reads, how many pictures a second are drawn.
+- A phone: touch, a small screen held upright, its browser.
+- A reader trained in anatomy or medicine: the four files, row by row, against the texts; and whether the deep breath without its muscles, with organs out of shape near the ribs, teaches or misleads.
+- The keyboard alone, and another browser.
+
+## What the release plan names for the receipt
+
+What reaches the released movements: after "Leave" the chooser shows a second line, "Processes", with four names. Walking's and running's files, poses, panels, speeds and links are as released.
 
 What this version is known to show poorly or without proof:
 
-- Not shown, and the app says so: the pelvis stands still, the trunk is not leaned, the arms hang, the body does not travel; the quadriceps and the calf are not marked in the push.
-- The thigh is drawn 14 degrees further back than measured, a number set by me. With it the body's height does not fit the runners' force.
-- Hip and ankle pass their sliders' limits, and the app says by how much.
-- The muscles' times are as coarse as one paper's words.
-- No drawn rate was measured at the released commit. Nobody trained in anatomy has read the rows.
+- Each process's list "Not shown": the quiet breath's ribs stand still; Gray's 26 mm of widening is not drawn; the heart's valves do not open or shut; nothing flows; the body's fat is in words.
+- The fifth mark of the chest fails in both breaths; the deep breath's panel says so, and the quiet breath's point stands in the evidence, as you asked on 2026-12-15.
+- In the deep breath the muscles other than the diaphragm are named in words and drawn faint, and the liver, the stomach, the spleen and the heart are out of shape where the diaphragm's edge rises.
+- Each rib's angle, the collarbones' angles, the band of the diaphragm, the deep breath's 8 seconds and the meal's 24 are mine and marked so.
+- 24 rows of the joints' tables name OpenStax as today's text, TD-006.
+- The list for a person at a screen, above.
 
-## What a no on the open point would touch
+## Not verified
 
-Then some worked-out numbers leave the repository, and that is more than a change of documents. The force, the rise, the spreads and the leaving's least and greatest are in `tools/running/measures.json`, and two test files read that file. The leaving with its least and greatest, a few counts and sentences built on the force are in `running.json`, where the list "Not shown" uses them. `DATA-LICENSE.md`, `README.md` and `docs/data-sources.md` name the force and the spread, and the archive's notes of the sources hold the same numbers. Say what goes out, and I make it as a change of its own with its checks, for you to look at.
+- macOS for `1a9caca`: Skipped, the host never ran the job. The host's checks for the closeout's own commit: Pending when this was saved; I read them once after the upload and give the result in my report to you.
+- What the list for a person at a screen names.
 
 ## Next
 
-Yours: your word, after the human's answer. From me after it: what your word asks, then the plan of goal 7, up to "Awaiting plan approval".
+From me, now: the plan of goal 8, the agent handbook, on a branch that stands on this one, up to "Awaiting plan approval". Yours then: approve the plan or change it. Your word to merge and to release goals 9 and 7 follows the human's answer, as before.
 
-Source: [work record](/docs/progress-agent.md), closed-9; [archive](/docs/workstreams/archive/2026/2026-12-10-feat-running/workstream.md).
+Source: [work record](progress-agent.md), closed-18; [archive](workstreams/archive/2026/2026-12-16-feat-processes/workstream.md).

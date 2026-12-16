@@ -30,7 +30,8 @@ export const HARD_GROUPS: ReadonlySet<string> = new Set(['bone', 'tooth', 'carti
 /**
  * How the Move mode shows the role of a part. None is told from another
  * by red against green: light yellow, dark blue, white, dark grey, light
- * purple. No two have the same brightness: the eight colours stand ten
+ * purple. No two that are shown together have the same brightness: a
+ * movement's eight colours stand ten
  * steps of lightness apart (CIE L* 100, 90, 80, 70, 60, 50, 40, 30 in the
  * order tight, tightens, works, differs, helps, slackens, gives way, slack),
  * so each is told from the others without its hue. The light in the view
@@ -47,8 +48,32 @@ export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
   slack: { color: '#464650', glow: 0 },
   slackens: { color: '#767681', glow: 0 },
   differs: { color: '#c39aea', glow: 0.15 },
+  // A process's two marks of its own, a blue and a red-orange. A process shows them with "works" and "differs" and
+  // never with a movement's other marks: among those four each step of brightness is kept, 80, 70, 60 and 50.
+  // They lie near a process's own colours below, so a rule of the form lets a file have marks or colours, not both.
+  'takes up': { color: '#1f9ad6', glow: 0.3 },
+  'gives out': { color: '#cf4c0b', glow: 0.35 },
 };
 const DIM_OPACITY = 0.1;
+/** Fainter than see-through: what takes no part in a process whose file asks for it, so that what takes part stands out. By the builder's eye. */
+const FAINT_OPACITY = 0.04;
+
+/**
+ * The colours that a process may give to parts for as long as it is chosen, by the names its file uses. The blue
+ * and the red of the blood are a convention of drawing.
+ */
+export const PROCESS_COLOURS = { blue: '#3f7be0', red: '#d93a34' } as const;
+export type ProcessColourName = keyof typeof PROCESS_COLOURS;
+
+/** How a process is drawn beyond its marks. */
+export interface ProcessLook {
+  /** The parts that take part and are drawn see-through. */
+  seeThrough: ReadonlySet<number>;
+  /** Whether every part that takes no part is drawn fainter than see-through. */
+  faint: boolean;
+  /** The parts that are drawn in a colour of the process's own, solid or see-through as they are. */
+  colours: ReadonlyMap<number, ProcessColourName>;
+}
 
 /** A part's points in the model's space, to be bent in place. */
 export interface PoseBuffers {
@@ -58,6 +83,8 @@ export interface PoseBuffers {
   /** The drawn points; write the bent ones here. */
   positions: Float32Array;
   normals: Float32Array | null;
+  /** The corners of the part's triangles, three numbers of points each; null for a part that is drawn without them. For a change that needs the part's surface. */
+  triangles?: ArrayLike<number> | null;
   /** Call after writing. */
   changed(): void;
 }
@@ -66,6 +93,8 @@ interface GroupMaterials {
   layer: string;
   /** Nearly see-through: what is not marked while the Move mode marks parts. */
   dim: THREE.MeshStandardMaterial;
+  /** Fainter still: what takes no part in a process that asks for it. */
+  faint: THREE.MeshStandardMaterial;
   base: THREE.MeshStandardMaterial;
   selected: THREE.MeshStandardMaterial;
   hovered: THREE.MeshStandardMaterial;
@@ -89,6 +118,10 @@ export class BodyModel {
   private hovered: number | null = null;
   private ghost = false;
   private marks: Map<number, Mark> | null = null;
+  /** While a process is chosen: the parts that it draws solid. Every other part is drawn see-through then, the hard ones too. */
+  private solid: ReadonlySet<number> | null = null;
+  private look: ProcessLook | null = null;
+  private readonly colourMaterials = new Map<string, THREE.MeshStandardMaterial>();
   private readonly markMaterials = new Map<Mark, THREE.MeshStandardMaterial>();
   private readonly poses = new Map<number, PoseBuffers>();
   private readonly loader: GLTFLoader;
@@ -127,7 +160,10 @@ export class BodyModel {
       dim.transparent = true;
       dim.opacity = DIM_OPACITY;
       dim.depthWrite = false;
-      this.materials.set(id, { layer: group.layer, dim, base, selected, hovered });
+      const faint = dim.clone();
+      faint.name = `${id}:faint`;
+      faint.opacity = FAINT_OPACITY;
+      this.materials.set(id, { layer: group.layer, dim, faint, base, selected, hovered });
     }
     for (const [mark, look] of Object.entries(MARK_COLORS) as [Mark, { color: string; glow: number }][]) {
       const material = new THREE.MeshStandardMaterial({ name: `mark:${mark}`, color: new THREE.Color(look.color), roughness: 0.55, metalness: 0, side: THREE.DoubleSide });
@@ -315,9 +351,14 @@ export class BodyModel {
   /**
    * Marks parts by their role in a movement and dims everything else that
    * is soft; bones stay as they are. Null ends the marking.
+   * A process names the parts that it draws `solid`: they keep their own colour, and every other part that is not
+   * marked is dimmed, the bones too, whether or not anything is marked just now. So the look of the body does not
+   * switch when a row begins or ends.
    */
-  setMarks(marks: Map<number, Mark> | null): void {
+  setMarks(marks: Map<number, Mark> | null, solid: ReadonlySet<number> | null = null, look: ProcessLook | null = null): void {
     this.marks = marks && marks.size > 0 ? marks : null;
+    this.solid = solid;
+    this.look = solid ? look : null;
     this.applyVisibility();
     this.applyPartMaterials();
     this.onChange();
@@ -380,6 +421,7 @@ export class BodyModel {
       restNormals,
       positions: positions.array as Float32Array,
       normals: normals ? (normals.array as Float32Array) : null,
+      triangles: old.index ? old.index.array : null,
       changed: () => {
         positions.needsUpdate = true;
         if (normals) normals.needsUpdate = true;
@@ -406,7 +448,7 @@ export class BodyModel {
     const part = this.catalog.parts[index]!;
     return (
       this.layerState(part.layer).visible &&
-      (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true) &&
+      (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true || this.solid?.has(index) === true) &&
       !this.hidden.has(index) &&
       (this.isolated === null || this.isolated.has(index))
     );
@@ -424,11 +466,18 @@ export class BodyModel {
       if (!mesh || !mesh.visible) continue;
       if (!this.selected.has(i)) {
         if (this.ghost) continue;
+        // In a process a click goes through what is drawn see-through, to the parts that take part.
+        if (this.solid && !this.solid.has(i) && this.marks?.has(i) !== true) continue;
         if (this.layerState(this.catalog.parts[i]!.layer).opacity <= PICK_THROUGH_OPACITY) continue;
       }
       out.push(mesh);
     }
     return out;
+  }
+
+  /** Whether parts are drawn see-through that a click passes: in see-through mode, and while a process is chosen. A click that meets no solid part then takes the see-through part under it. */
+  passesThrough(): boolean {
+    return this.ghost || this.solid !== null;
   }
 
   /** Every visible mesh, also the see-through ones: for camera navigation. */
@@ -446,9 +495,11 @@ export class BodyModel {
   }
 
   private applyMaterials(): void {
-    for (const { layer, base, hovered } of this.materials.values()) {
+    for (const [group, { layer, base, hovered }] of this.materials) {
       const opacity = this.ghost ? GHOST_OPACITY : this.layerState(layer).opacity;
-      for (const material of [base, hovered]) {
+      // A solid colour of a process is see-through with its layer and with the "See through" button, as the part's own colour is.
+      const coloured = (Object.keys(PROCESS_COLOURS) as ProcessColourName[]).flatMap((name) => this.colourMaterials.get(`${group}:${name}:solid`) ?? []);
+      for (const material of [base, hovered, ...coloured]) {
         const transparent = opacity < 1;
         if (material.transparent !== transparent) material.needsUpdate = true;
         material.transparent = transparent;
@@ -459,6 +510,24 @@ export class BodyModel {
     this.applyPartMaterials();
   }
 
+  /**
+   * The material of a process's own colour for the parts of one group: solid, or see-through as the dimmed parts are.
+   * Made once for each. The solid one is as see-through as the group's own colour is at that moment (applyMaterials).
+   */
+  private colourMaterial(group: string, name: ProcessColourName, solid: boolean): THREE.MeshStandardMaterial {
+    const key = `${group}:${name}:${solid ? 'solid' : 'dim'}`;
+    let material = this.colourMaterials.get(key);
+    if (!material) {
+      material = new THREE.MeshStandardMaterial({ name: `colour:${solid ? 'solid' : 'dim'}:${name}`, color: new THREE.Color(PROCESS_COLOURS[name]), roughness: 0.62, metalness: 0, side: THREE.DoubleSide });
+      const like = solid ? this.materials.get(group)!.base : null;
+      material.transparent = like ? like.transparent : true;
+      material.opacity = like ? like.opacity : DIM_OPACITY;
+      material.depthWrite = like ? like.depthWrite : false;
+      this.colourMaterials.set(key, material);
+    }
+    return material;
+  }
+
   private applyPartMaterials(): void {
     for (let i = 0; i < this.meshes.length; i++) {
       const mesh = this.meshes[i];
@@ -466,8 +535,20 @@ export class BodyModel {
       const set = this.materials.get(this.catalog.parts[i]!.group)!;
       const selected = this.selected.has(i);
       const mark = this.marks?.get(i);
-      const unmarked = this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group) ? set.dim : set.base;
-      mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered ? set.hovered : unmarked;
+      const colour = this.look?.colours.get(i);
+      const unmarked = this.solid
+        ? colour
+          ? this.colourMaterial(this.catalog.parts[i]!.group, colour, this.solid.has(i))
+          : this.solid.has(i)
+            ? set.base
+            : this.look?.faint && !this.look.seeThrough.has(i)
+              ? set.faint
+              : set.dim
+        : this.marks && !HARD_GROUPS.has(this.catalog.parts[i]!.group)
+          ? set.dim
+          : set.base;
+      // A mark and a colour of the process are kept under the pointer: the legend names them.
+      mesh.material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered && !(this.solid && colour) ? set.hovered : unmarked;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;
     }

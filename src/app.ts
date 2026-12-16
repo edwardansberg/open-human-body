@@ -4,15 +4,18 @@
 import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
+import { PROCESSES, type Process } from './content/processes';
 import { displayName, loadCatalog, type Bounds, type Catalog } from './model/catalog';
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
+import { PreparedChanges } from './model/changes';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
+import { curveValues, markOf, marksOf, roundPhaseAt, rowsAt, takingPart } from './model/process';
 import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, legendShare, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
-import { BodyModel } from './viewer/body-model';
+import { BodyModel, PROCESS_COLOURS, type PoseBuffers, type ProcessLook } from './viewer/body-model';
 import { Mover } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
@@ -29,6 +32,59 @@ const SEEN_ACROSS = 0.6;
 
 /** Layers shown on a first visit. */
 const DEFAULT_LAYERS = ['skeleton', 'muscles', 'nervous', 'vessels', 'organs'];
+
+/** What is kept of whatever plays, a predefined movement or a process: where its round stands and how it is played. */
+interface Played {
+  id: string;
+  /** How long one round takes at the speed of life, in seconds: a stride, a breath. */
+  seconds: number;
+  /** Per cent of the round; of a stride, that of the leading leg. */
+  at: number;
+  playing: boolean;
+  /** 1 is the speed of life. */
+  speed: number;
+  /** The clock at the last step of the play, in milliseconds. */
+  clock: number;
+  /** The rows that are marked now, as a key: the marks are set anew only when it changes. */
+  marked: string;
+  /** Poses made since the play began, and when it began: poses a second, for checks. */
+  poses: number;
+  since: number;
+  /** Poses a second over the last two seconds of the play; null until two seconds have been played. */
+  rate: number | null;
+}
+
+/** A predefined movement that is chosen: a stride of the joints. */
+interface PlayedMovement extends Played {
+  animation: Animation;
+  process?: undefined;
+  tracks: ReturnType<typeof sortTracks>;
+  /** The bones of the feet, and how low the lowest of them lies at rest: the body is lifted so that the lower foot stands on the floor. */
+  feet: number[];
+  restLowest: number;
+  lift: number;
+  /** How high the lowest point of each foot lies above the floor, in metres, by the side of the body. */
+  clearance: Record<string, number>;
+  /** The floats of the stride, where no foot is on the ground, each with the body's lift at the leaving and at the landing. */
+  floats: { from: number; liftFrom: number; liftTo: number }[];
+}
+
+/** A process that is chosen: a round in which named parts take part. */
+interface PlayedProcess extends Played {
+  process: Process;
+  animation?: undefined;
+  /** The parts that are drawn solid through the whole round: those under `takesPart` that are not said to be see-through. */
+  solid: Set<number>;
+  /** How the process is drawn beyond its marks: the see-through parts that take part, the fainter look, the colours of its own. */
+  look: ProcessLook;
+  /** The file's changes made ready for the parts that are loaded, and for which loaded layers: made anew when a layer arrives. Null before the first pose, and for a process that moves nothing. */
+  changes: PreparedChanges | null;
+  changesFor: string;
+  /** The points of the parts that the changes move. */
+  moved: PoseBuffers[];
+  /** How long making the changes ready took the last time, in milliseconds. */
+  preparedMs: number;
+}
 
 export class App {
   selection: Selection | null = null;
@@ -58,33 +114,10 @@ export class App {
   /** By how much each marked part got longer with the last step of a joint, in metres. */
   private readonly trend = new Map<number, number>();
   private readyLayers = '';
-  /** The predefined movement that is chosen: where its stride stands and whether it plays. Null while the joints are moved by hand. */
-  private stride: {
-    animation: Animation;
-    tracks: ReturnType<typeof sortTracks>;
-    /** Per cent of the stride of the leading leg. */
-    at: number;
-    playing: boolean;
-    /** 1 is the speed of life. */
-    speed: number;
-    /** The clock at the last step of the play, in milliseconds. */
-    clock: number;
-    /** The rows that are marked now, as a key: the marks are set anew only when it changes. */
-    marked: string;
-    /** Poses made since the play began, and when it began: poses a second, for checks. */
-    poses: number;
-    since: number;
-    /** Poses a second over the last two seconds of the play; null until two seconds have been played. */
-    rate: number | null;
-    /** The bones of the feet, and how low the lowest of them lies at rest: the body is lifted so that the lower foot stands on the floor. */
-    feet: number[];
-    restLowest: number;
-    lift: number;
-    /** How high the lowest point of each foot lies above the floor, in metres, by the side of the body. */
-    clearance: Record<string, number>;
-    /** The floats of the stride, where no foot is on the ground, each with the body's lift at the leaving and at the landing. */
-    floats: { from: number; liftFrom: number; liftTo: number }[];
-  } | null = null;
+  /** The predefined movement or the process that is chosen: where its round stands and whether it plays. Null while the joints are moved by hand. */
+  private stride: PlayedMovement | PlayedProcess | null = null;
+  /** The model's parts by their full names, for a process's file: made when the first process is chosen. */
+  private partsByName: Map<string, number> | null = null;
   private readonly strideParts = new Map<AnimationMuscle, Map<string, number[]>>();
 
   private constructor(
@@ -301,8 +334,9 @@ export class App {
    * and shows bones and muscles, which are what moves and what is marked.
    * Off: puts every joint back to rest.
    */
-  async setMoveMode(on: boolean): Promise<void> {
+  async setMoveMode(on: boolean, layers = true): Promise<void> {
     this.moveOn = on;
+    this.moveLayersOwed = on && !layers;
     if (!on) {
       this.restJoints();
       this.moveStatus = 'off';
@@ -332,7 +366,7 @@ export class App {
         return;
       }
     }
-    for (const layer of ['skeleton', 'muscles']) {
+    for (const layer of layers ? ['skeleton', 'muscles'] : []) {
       if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
     }
     this.queueUi();
@@ -352,6 +386,8 @@ export class App {
   }
   private readonly fittedMovements = new Map<string, JointMovements>();
   private moverLoading: Promise<Mover> | null = null;
+  /** The Move mode was switched on by a process, without the bones and the muscles: the next movement switches them on. */
+  private moveLayersOwed = false;
 
   /** How far a pair of a joint goes as the joint stands: the turn of the knee goes only as far as the knee is bent. */
   private reach(jointId: string, pair: MovementPair): { forth: number; back: number } {
@@ -370,7 +406,8 @@ export class App {
     const pair = movements?.pairs.find((p) => p.axis === axis);
     if (!this.mover || !joint || !movements || !pair) throw new Error(`The Move mode has no joint "${jointId}" with "${axis}", or it is not switched on.`);
     if (!Number.isFinite(degrees)) throw new Error(`"${degrees}" is not a number of degrees.`);
-    if (this.stride) throw new Error(`The movement "${this.stride.animation.id}" is chosen and sets the joints. Leave it first: chooseAnimation(null).`);
+    if (this.stride?.process) throw new Error(`The process "${this.stride.id}" is chosen, and the joints stay at rest while it plays. Leave it first: chooseAnimation(null).`);
+    if (this.stride) throw new Error(`The movement "${this.stride.id}" is chosen and sets the joints. Leave it first: chooseAnimation(null).`);
     const reach = this.reach(jointId, pair);
     const held = Math.min(reach.forth, Math.max(-reach.back, degrees));
     const key = `${jointId} ${axis}`;
@@ -732,7 +769,7 @@ export class App {
   // ---- Predefined movements ---------------------------------------------------
 
   /**
-   * Chooses a predefined movement, or leaves it with null. Choosing switches
+   * Chooses a predefined movement or a process, or leaves it with null. Choosing switches
    * the Move mode on, puts every joint to rest and sets the body to the
    * start of the stride, or to the per cent given, paused. The view is not
    * moved. Resolves when the body stands in that pose.
@@ -743,14 +780,24 @@ export class App {
       return;
     }
     const animation = ANIMATIONS.find((a) => a.id === id);
-    if (!animation) throw new Error(`There is no movement "${id}". Known: ${ANIMATIONS.map((a) => a.id).join(', ')}.`);
-    if (!this.moveOn || !this.mover) await this.setMoveMode(true);
+    const process = animation ? undefined : PROCESSES.find((p) => p.id === id);
+    if (!animation && !process) throw new Error(`There is no movement "${id}". Known: ${[...ANIMATIONS, ...PROCESSES].map((a) => a.id).join(', ')}.`);
+    // A process switches on the layers of its own file, and not the bones and muscles that a moved joint needs.
+    // A movement chosen after it switches those two on, once, as the Move mode's own switch would have.
+    if (!this.moveOn || !this.mover) await this.setMoveMode(true, !process);
+    else if (animation && this.moveLayersOwed) {
+      this.moveLayersOwed = false;
+      for (const layer of ['skeleton', 'muscles']) if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
+    }
     const mover = this.mover;
     if (!mover) throw new Error(`The joints could not be loaded. ${this.moveError}`);
     this.restJoints();
+    if (!animation) return this.startProcess(process!, at);
     // The bones of the feet: everything of the skeleton that lies under the ankles at rest.
     const feet = this.catalog.parts.flatMap((part, index) => (part.group === 'bone' && part.max[1] < 0.09 ? [index] : []));
     this.stride = {
+      id: animation.id,
+      seconds: animation.strideSeconds.value,
       animation,
       tracks: sortTracks(animation, (jointId, axis) => mover.joint(jointId)?.axes[axis] !== undefined),
       at: Number.isFinite(at) ? Math.min(100, Math.max(0, at)) : 0,
@@ -783,6 +830,106 @@ export class App {
     this.queueUi();
     this.queueUrl();
     await posed;
+  }
+
+  /**
+   * Chooses a process: switches on the layers that its file names, draws solid the parts that take part and that
+   * the file does not call see-through, every other part see-through, and sets the round to its start, or to the
+   * per cent given, paused. The view is not moved.
+   */
+  private async startProcess(process: Process, at: number): Promise<void> {
+    for (const layer of process.layers) {
+      if (!this.model.layerState(layer).visible) void this.setLayerVisible(layer, true);
+    }
+    this.stride = {
+      id: process.id,
+      seconds: process.round.seconds,
+      process,
+      solid: new Set(this.partsNamed(takingPart(process, 'solid'))),
+      look: {
+        seeThrough: new Set(this.partsNamed(takingPart(process, 'see-through'))),
+        faint: process.faint !== undefined,
+        colours: new Map((process.colours ?? []).flatMap((entry) => this.partsNamed(entry.parts).map((index) => [index, entry.colour] as const))),
+      },
+      changes: null,
+      changesFor: '',
+      moved: [],
+      preparedMs: 0,
+      at: Number.isFinite(at) ? Math.min(100, Math.max(0, at)) : 0,
+      playing: false,
+      speed: 1,
+      clock: 0,
+      marked: 'none yet',
+      poses: 0,
+      since: 0,
+      rate: null,
+    };
+    const posed = new Promise<void>((resolve) =>
+      this.afterSign(() => {
+        try {
+          this.poseStride();
+        } finally {
+          resolve();
+        }
+      }),
+    );
+    this.queueUi();
+    this.queueUrl();
+    await posed;
+  }
+
+  /** The model's parts for the names of a process's file. A name that the model does not have is passed over: the file's test holds every name to the model. */
+  private partsNamed(names: readonly string[]): number[] {
+    if (!this.partsByName) {
+      this.partsByName = new Map();
+      this.catalog.parts.forEach((part, index) => this.partsByName!.set(part.name, index));
+    }
+    return names.flatMap((name) => this.partsByName!.get(name) ?? []);
+  }
+
+  /** Sets the body to a place in a process's round: the marks, when a row begins or ends its work, over the parts that take part. */
+  private poseRound(stride: PlayedProcess): void {
+    const rows = rowsAt(stride.process, stride.at).filter((row) => row.marks !== false);
+    const key = rows.map((row) => row.name).join('|');
+    if (key !== stride.marked) {
+      stride.marked = key;
+      const marks = new Map<number, Mark>();
+      for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, markOf(row));
+      this.model.setMarks(marks, stride.solid, stride.look);
+    }
+    if (stride.process.changes.length > 0) {
+      // The changes are made ready once for the parts that are there, and anew when a layer has arrived: finding
+      // each point's neighbours is the long part of a process's first pose.
+      const loaded = this.loadedLayers();
+      if (!stride.changes || stride.changesFor !== loaded) {
+        stride.changes?.rest();
+        for (const buffers of stride.moved) buffers.changed();
+        const points = new Map<string, PoseBuffers>();
+        const began = performance.now();
+        stride.changes = new PreparedChanges(stride.process.changes, (name) => {
+          const [index] = this.partsNamed([name]);
+          const buffers = index === undefined ? null : this.model.poseBuffers(index);
+          if (buffers) points.set(name, buffers);
+          return buffers;
+        });
+        stride.changesFor = loaded;
+        stride.preparedMs = Math.round(performance.now() - began);
+        stride.moved = stride.changes.movedParts().map((name) => points.get(name)!);
+      }
+      stride.changes.pose(curveValues(stride.process, stride.at));
+      for (const buffers of stride.moved) buffers.changed();
+    }
+    stride.poses++;
+    this.viewer.invalidate();
+  }
+
+  /** The layers whose parts are loaded, as one word: a change of it says that parts have arrived. */
+  private loadedLayers(): string {
+    return this.model
+      .layerStatesList()
+      .filter((l) => l.status === 'ready')
+      .map((l) => l.id)
+      .join(' ');
   }
 
   /** Sets the place in the stride by hand, in per cent of the stride of the right leg, and stops the play. */
@@ -851,6 +998,30 @@ export class App {
     this.navigation.flyTo(share > 0 ? frame((body.max[1] * share) / (1 - share)) : plain, 0.7);
   }
 
+  /** Turns the view to what the chosen process names as its frame, seen from the front, on a click. Nothing else moves the view while a process is chosen. */
+  showFrame(): void {
+    const process = this.stride?.process;
+    if (!process) throw new Error('No process is chosen.');
+    const box = this.catalog.boundsOf(this.partsNamed(process.frame.parts));
+    const fill = 0.8;
+    // Where the legend lies across the foot of the view, or as a box in its corner under the framed parts, the box
+    // of the frame is drawn out downwards by as much, as for a stride, so that the framed parts stand above it.
+    const canvas = document.getElementById('view') as HTMLElement;
+    const legend = document.getElementById('move-legend');
+    const frame = (below: number): View => this.navigation.viewOfBox([box.min[0], box.min[1] - below, box.min[2]], box.max, fill, [0, 0, 1]);
+    const plain = frame(0);
+    const probe = this.viewer.camera.clone();
+    probe.position.set(...plain.position);
+    probe.lookAt(...plain.target);
+    probe.updateMatrixWorld();
+    // How far from the view's left edge the framed parts come at their lower end, when nothing is taken off.
+    const left = Math.min(...[box.min[0], box.max[0]].flatMap((x) => [box.min[2], box.max[2]].map((z) => ((probe.position.clone().set(x, box.min[1], z).project(probe).x + 1) / 2) * canvas.clientWidth)));
+    const lies = legend && !legend.hidden ? { width: legend.offsetWidth, height: legend.offsetHeight, right: legend.getBoundingClientRect().right - canvas.getBoundingClientRect().left } : null;
+    const covered = legendShare('front', lies, { width: canvas.clientWidth, height: canvas.clientHeight }, left);
+    const share = Math.max(0, (covered - (1 - fill) / 2) / fill);
+    this.navigation.flyTo(share > 0 ? frame(((box.max[1] - box.min[1]) * share) / (1 - share)) : plain, 0.7);
+  }
+
   /** One step of the play, at every frame: the stride goes on by the clock, not by the frames, so a slow machine shows fewer poses of the same stride. */
   private stepStride(): boolean {
     const stride = this.stride;
@@ -859,7 +1030,7 @@ export class App {
     // Half a second at most: after the page was held or hidden, the stride goes on from where it stood.
     const passed = Math.min(500, now - stride.clock) / 1000;
     stride.clock = now;
-    stride.at = wrap(stride.at + (passed * stride.speed * 100) / stride.animation.strideSeconds.value);
+    stride.at = wrap(stride.at + (passed * stride.speed * 100) / stride.seconds);
     this.poseStride();
     if (now - stride.since >= 2000) {
       stride.rate = (stride.poses * 1000) / (now - stride.since);
@@ -891,8 +1062,7 @@ export class App {
    * Bends every joint to a place in the stride and measures the feet: how low the lowest bone of each foot lies, by
    * the side of the body, and by how much the body has to be lifted so that the lower foot stands on the floor.
    */
-  private bendStride(at: number): { carried: number; low: Record<string, number> } {
-    const stride = this.stride!;
+  private bendStride(stride: PlayedMovement, at: number): { carried: number; low: Record<string, number> } {
     const mover = this.mover!;
     mover.setAngles(
       poseAt(stride.tracks, at).map(({ jointId, axis, degrees }) => {
@@ -922,11 +1092,11 @@ export class App {
    */
   private measureFloats(): void {
     const stride = this.stride;
-    if (!stride || !this.mover) return;
+    if (!stride || !stride.animation || !this.mover) return;
     stride.floats = floatsOf(stride.animation).map((float) => ({
       from: float.from,
-      liftFrom: this.bendStride(float.from).carried,
-      liftTo: this.bendStride(float.to).carried,
+      liftFrom: this.bendStride(stride, float.from).carried,
+      liftTo: this.bendStride(stride, float.to).carried,
     }));
   }
 
@@ -935,7 +1105,8 @@ export class App {
     const stride = this.stride;
     const mover = this.mover;
     if (!stride || !mover) return;
-    const { carried, low } = this.bendStride(stride.at);
+    if (!stride.animation) return this.poseRound(stride);
+    const { carried, low } = this.bendStride(stride, stride.at);
     const working = [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(stride.animation, stride.at, side).map((row) => ({ side, row })));
     const key = working.map(({ side, row }) => `${side} ${row.name}`).join('|');
     if (key !== stride.marked) {
@@ -951,7 +1122,7 @@ export class App {
     const floating = floatAt(stride.animation, stride.at);
     const measured = floating && stride.floats.find((f) => f.from === floating.float.from);
     if (floating && measured) {
-      const seconds = (floating.float.length / 100) * stride.animation.strideSeconds.value;
+      const seconds = (floating.float.length / 100) * stride.seconds;
       lift = Math.max(carried, arcLift(measured.liftFrom, measured.liftTo, floating.share, seconds));
     }
     stride.lift = lift;
@@ -966,6 +1137,7 @@ export class App {
   private strideView(): StrideView | null {
     const stride = this.stride;
     if (!stride) return null;
+    if (!stride.animation) return this.roundView(stride);
     const { animation } = stride;
     return {
       id: animation.id,
@@ -976,6 +1148,15 @@ export class App {
       speed: stride.speed,
       seconds: animation.strideSeconds.value,
       rate: stride.playing && stride.rate !== null ? Math.round(stride.rate) : null,
+      word: 'stride',
+      body: null,
+      marks: [],
+      colours: [],
+      takesPart: [],
+      moves: true,
+      drawn: [],
+      frame: null,
+      life: null,
       legs: [LEADING_SIDE, OTHER_SIDE].map((side) => ({
         side,
         phase: phaseAt(animation, stride.at, side)?.name ?? '',
@@ -999,9 +1180,72 @@ export class App {
     };
   }
 
+  /** A chosen process as the panel draws it. */
+  private roundView(stride: PlayedProcess): StrideView {
+    const { process } = stride;
+    return {
+      id: process.id,
+      name: process.name,
+      about: process.about,
+      at: stride.at,
+      playing: stride.playing,
+      speed: stride.speed,
+      seconds: process.round.seconds,
+      rate: stride.playing && stride.rate !== null ? Math.round(stride.rate) : null,
+      word: process.round.word,
+      body: {
+        phase: roundPhaseAt(process, stride.at)?.name ?? '',
+        rows: rowsAt(process, stride.at).map((row) => ({
+          name: row.name,
+          does: row.does,
+          note: row.note,
+          source: row.source,
+          parts: this.partsNamed(row.parts),
+          unmarked: row.marks === false || row.parts.length === 0,
+          mark: markOf(row),
+          today: row.today ? { says: row.today.says, source: row.today.source } : undefined,
+        })),
+      },
+      marks: marksOf(process),
+      colours: (process.colours ?? []).map((entry) => ({ name: entry.name, colour: PROCESS_COLOURS[entry.colour] })),
+      takesPart: process.takesPart.map((entry) => ({ name: entry.name, parts: this.partsNamed(entry.parts), seeThrough: entry.seeThrough ?? null, source: entry.source })),
+      moves: process.changes.length > 0,
+      drawn: process.changes.map((change) => ({
+        says: change.says,
+        source:
+          change.kind === 'shift'
+            ? change.held
+              ? `${change.source}. Where it is held: ${change.held.source}`
+              : change.source
+            : change.kind === 'follow' && change.reach
+              ? `${change.source}. How far it reaches: ${change.reach.source}`
+              : change.kind === 'turn'
+                ? `${change.source}. Where it is hinged: ${change.hinge.source}`
+                : change.source,
+      })).concat(process.drawing ?? [], (process.colours ?? []).map((entry) => ({ says: entry.says, source: entry.source })), process.faint ? [process.faint] : []),
+      frame: process.frame.name,
+      life: process.round.life ?? null,
+      floats: false,
+      legs: [],
+      ground: null,
+      beyond: [],
+      notShown: process.notShown.map((n) => n.says),
+      sources: [
+        ...Object.entries(process.sources).map(([key, text]) => `${key}: ${text}.`),
+        `Time of a ${process.round.word}: ${process.round.source}.`,
+        ...process.curves.map((curve) => `${curve.says} ${[...new Set(curve.keys.map((key) => key.source))].join('; ')}.`),
+      ],
+    };
+  }
+
   /** Puts every joint back to its rest position, and leaves a predefined movement. */
   restJoints(): void {
     if (this.stride) {
+      // A process puts the parts that it moved back where they lie at rest.
+      if (this.stride.process) {
+        this.stride.changes?.rest();
+        for (const buffers of this.stride.moved) buffers.changed();
+      }
       this.stride = null;
       this.viewer.setFloor(false);
       this.viewer.setBodyLift(0);
@@ -1131,6 +1375,7 @@ export class App {
       }),
       notYet: NOT_YET,
       animations: ANIMATIONS.map((a) => ({ id: a.id, name: a.name })),
+      processes: PROCESSES.map((p) => ({ id: p.id, name: p.name })),
       stride: this.strideView(),
     };
   }
@@ -1166,20 +1411,23 @@ export class App {
         marked: this.heldMoves().map((h) => `${h.joint.id} ${h.direction === 'forth' ? h.pair.forth.id : h.pair.back.id}`),
       },
       // The predefined movement that is chosen; null while the joints are moved by hand.
-      stride: this.stride
-        ? {
+      stride: !this.stride
+        ? null
+        : !this.stride.animation
+          ? this.roundState(this.stride)
+          : {
             id: this.stride.animation.id,
             at: this.stride.at,
             playing: this.stride.playing,
             speed: this.stride.speed,
             // The named part of the stride that each leg is in, by its id.
-            phases: Object.fromEntries([LEADING_SIDE, OTHER_SIDE].map((side) => [side, phaseAt(this.stride!.animation, this.stride!.at, side)?.id ?? null])),
+            phases: Object.fromEntries([LEADING_SIDE, OTHER_SIDE].map((side) => [side, phaseAt(this.stride!.animation!, this.stride!.at, side)?.id ?? null])),
             // The rows that are marked: "right quadriceps, as the weight comes on".
-            working: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).map((row) => `${side} ${row.name}`)),
+            working: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation!, this.stride!.at, side).map((row) => `${side} ${row.name}`)),
             // The angle of every joint that the file moves, at this place: in degrees from the standing body, as the file counts.
             pose: poseAt(this.stride.tracks, this.stride.at).map(({ jointId, axis, degrees }) => ({ joint: jointId, axis, degrees: Math.round(degrees * 10) / 10 })),
             // The parts that are marked, by their names.
-            marked: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation, this.stride!.at, side).flatMap((row) => this.partsOfRow(row, side).map((index) => this.catalog.parts[index]!.name))),
+            marked: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation!, this.stride!.at, side).flatMap((row) => this.partsOfRow(row, side).map((index) => this.catalog.parts[index]!.name))),
             // By how much the body is lifted so that the lower foot stands on the floor, in metres; below zero it is lowered.
             lift: this.stride.lift,
             // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.
@@ -1190,8 +1438,43 @@ export class App {
             onGround: onGround(this.stride.animation, this.stride.at),
             // Poses a second over the last two seconds of the play, as they were drawn; null until two seconds have been played.
             posesPerSecond: this.stride.rate,
-          }
-        : null,
+          },
+    };
+  }
+
+  /** `state().stride` for a process. It has `round` where a movement's has `pose`: by that a script tells the two apart. */
+  private roundState(stride: PlayedProcess) {
+    const { process } = stride;
+    const rows = rowsAt(process, stride.at);
+    return {
+      id: process.id,
+      at: stride.at,
+      playing: stride.playing,
+      speed: stride.speed,
+      // What one round is called: "breath".
+      round: process.round.word,
+      // The named part of the round, by its id.
+      phase: roundPhaseAt(process, stride.at)?.id ?? null,
+      // The rows that hold, by their names; and the names of the parts that are marked for them.
+      working: rows.map((row) => row.name),
+      // Those of them where the text of 1918 and the text of today differ.
+      differs: rows.filter((row) => row.today).map((row) => row.name),
+      // Those of them that carry one of the process's two marks of its own.
+      takesUp: rows.filter((row) => markOf(row) === 'takes up').map((row) => row.name),
+      givesOut: rows.filter((row) => markOf(row) === 'gives out').map((row) => row.name),
+      marked: rows.filter((row) => row.marks !== false).flatMap((row) => this.partsNamed(row.parts).map((index) => this.catalog.parts[index]!.name)),
+      // The parts that the file names as taking part, and those of them that are drawn see-through.
+      takesPart: takingPart(process),
+      seeThrough: takingPart(process, 'see-through'),
+      // Where each curve of the file stands at this place.
+      curves: Object.fromEntries(Object.entries(curveValues(process, stride.at)).map(([id, value]) => [id, Math.round(value * 10000) / 10000])),
+      // How far the point of each moved part that has gone farthest lies from its place at rest, in millimetres, by the part's name.
+      moved: stride.changes?.farthest() ?? {},
+      // The parts of the file's changes that are not loaded and so are left out, by their names.
+      waiting: stride.changes?.missing ?? [],
+      // How long it took to make the changes ready for the loaded parts, before the first pose, in milliseconds.
+      preparedMs: stride.preparedMs,
+      posesPerSecond: stride.rate,
     };
   }
 
@@ -1229,7 +1512,8 @@ export class App {
     if (state.move) {
       // A link with a moved body: switch the mode on, then turn each joint; an unknown joint is passed over.
       const wanted = state.move;
-      void this.setMoveMode(true).then(() => {
+      // With a process in the link, the mode leaves the layers as the link has them: the process switches on its own.
+      void this.setMoveMode(true, !PROCESSES.some((p) => p.id === state.stride?.id)).then(() => {
         if (state.stride) return;
         // Twice: a turn that needs another turn of its joint, the bent knee's, can be made only after that one,
         // wherever it stands in the link. A turn that is made already is passed over.
@@ -1281,6 +1565,7 @@ export class App {
       playStride: (on) => this.playStride(on),
       setStrideSpeed: (speed) => this.setStrideSpeed(speed),
       showStride: (from) => this.showStride(from),
+      showFrame: () => this.showFrame(),
     };
   }
 
@@ -1349,7 +1634,7 @@ export class App {
     requestAnimationFrame(() => {
       this.uiQueued = false;
       // A layer that has just loaded is still at rest: bend it like the others.
-      const ready = this.model.layerStatesList().filter((l) => l.status === 'ready').map((l) => l.id).join(' ');
+      const ready = this.loadedLayers();
       if (ready !== this.readyLayers) {
         this.readyLayers = ready;
         this.mover?.partsArrived();
@@ -1396,7 +1681,7 @@ export class App {
         mode: this.navigation.mode,
         ghost: this.model.isGhost(),
         move: this.moveOn ? Object.fromEntries(this.jointDegrees) : undefined,
-        stride: this.stride ? { id: this.stride.animation.id, at: this.stride.at } : undefined,
+        stride: this.stride ? { id: this.stride.id, at: this.stride.at } : undefined,
       });
       history.replaceState(null, '', `#${hash}`);
     }, 500);
