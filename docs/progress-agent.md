@@ -1,13 +1,13 @@
 # Active workstream: feat-agent-handbook
 
-State revision: build-4
+State revision: build-5
 Status: Implementing
-Current gate: Releases 0.7.0 and 0.8.0 on the owner's word, then goal 8's mends and round 3
+Current gate: Round 3, set before it began
 Next action: Agent: 0.7.0 and 0.8.0 released and verified on 2026-12-16 (`live-2026-12-16`, `.2`); main merged in; the runbook's note in draft pull request 17. Mends at `a6f4cf4`. Next round 3 as the evidence fixes it, one agent at a time; then H4 read again, slice 5 at 0.9.0; then plan the new goal.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
-Snapshot observation: 2026-12-16, agent, local checkout at `1b925a3` with the stop's papers uncommitted.
+Snapshot observation: 2026-12-16, agent, local checkout at `a6f4cf4`, clean.
 
 ## Goal and scope
 
@@ -37,7 +37,7 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 ## Evidence and unresolved risks
 
 - Check: the branch at the stop, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `1b925a3`. Result: Passed, 18 files, 454 tests; the host's three jobs read once, Passed.
-- Check: slices 1 and 2, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: the slices' tree on `feaece1`. Result: Passed, 18 files, 454 tests. The three cheap tests before round 1: Passed.
+- Check: the mends, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `a6f4cf4`. Result: Passed, 18 files, 454 tests.
 - Risk: a trial agent cannot read a real text without the network and the owner's word; texts written for the trial leave reading a real text untried.
 - Risk: the agent tool gives every sub-agent `AGENTS.md`, the user's memory index, the checkout's Git state and the scratch path; the reports name them.
 - Risk: one agent per task is no sample.
