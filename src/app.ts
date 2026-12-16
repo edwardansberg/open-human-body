@@ -9,7 +9,7 @@ import { displayName, loadCatalog, type Bounds, type Catalog } from './model/cat
 import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways, sweptBox } from './model/look';
 import { PreparedChanges } from './model/changes';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
-import { curveValues, marksOf, roundPhaseAt, rowsAt, takingPart } from './model/process';
+import { curveValues, markOf, marksOf, roundPhaseAt, rowsAt, takingPart } from './model/process';
 import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, legendShare, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
@@ -894,7 +894,7 @@ export class App {
     if (key !== stride.marked) {
       stride.marked = key;
       const marks = new Map<number, Mark>();
-      for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, row.today ? 'differs' : 'works');
+      for (const row of rows) for (const index of this.partsNamed(row.parts)) marks.set(index, markOf(row));
       this.model.setMarks(marks, stride.solid, stride.look);
     }
     if (stride.process.changes.length > 0) {
@@ -1202,6 +1202,7 @@ export class App {
           source: row.source,
           parts: this.partsNamed(row.parts),
           unmarked: row.marks === false || row.parts.length === 0,
+          mark: markOf(row),
           today: row.today ? { says: row.today.says, source: row.today.source } : undefined,
         })),
       },
@@ -1456,6 +1457,9 @@ export class App {
       working: rows.map((row) => row.name),
       // Those of them where the text of 1918 and the text of today differ.
       differs: rows.filter((row) => row.today).map((row) => row.name),
+      // Those of them that carry one of the process's two marks of its own.
+      takesUp: rows.filter((row) => markOf(row) === 'takes up').map((row) => row.name),
+      givesOut: rows.filter((row) => markOf(row) === 'gives out').map((row) => row.name),
       marked: rows.filter((row) => row.marks !== false).flatMap((row) => this.partsNamed(row.parts).map((index) => this.catalog.parts[index]!.name)),
       // The parts that the file names as taking part, and those of them that are drawn see-through.
       takesPart: takingPart(process),

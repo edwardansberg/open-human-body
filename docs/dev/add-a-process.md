@@ -135,6 +135,7 @@ The parts that your text names, in groups with a name for the panel. They are dr
 A part that works in a stretch of the round: its name for the list, the model's parts, the stretches in per cent, what the text says it does, and the place in the text. Its parts are marked while it holds. Every part of a row stands under `takesPart`.
 
 - `marks: false`: the row is named in the list and its parts are not marked. The `note` says why.
+- `mark`: `"takes up"` or `"gives out"`, where the row's text has the part take something up or store it, or give something out. The part is then drawn in that mark's colour, the list and the legend name it, and the process shows three marks in place of one. Read the mark from the row's own text, not from what you know of the organ. A row whose text has neither, or both, has no `mark` and is a part at work. Two rows that mark the same part at the same place carry the same mark, and a row with `today` has none: a test holds your file to both.
 - `today`: a text of today does not say what the row's text says. Give what it says, in your words, and where. The row then carries the mark "1918 and today differ" and is not shown as a part at work. Do not settle such a difference yourself, and do not leave it out.
 - `note`: what the drawing leaves out of the row, or why it marks nothing. Three sentences at most: a learner reads it in the panel. The weighing of the texts belongs in your notes, not here.
 - A stretch needs the text too. If your text does not say when in the round a part works, say so in the note.
@@ -208,7 +209,7 @@ await app.chooseAnimation(null);        // leave it: every moved part goes back 
 
 `state().stride` holds what an eye cannot judge:
 
-- `phase`, the id of the named part of the round; `working`, the rows that hold; `differs`, those of them with a text of today; `marked`, the names of the parts that are marked.
+- `phase`, the id of the named part of the round; `working`, the rows that hold; `differs`, those of them with a text of today; `takesUp` and `givesOut`, those of them with one of the two marks of a process; `marked`, the names of the parts that are marked.
 - `curves`: where each curve stands, by its id.
 - `moved`: by a part's name, how far its farthest point lies from its place at rest, in millimetres. Step through the round and hold the largest value to your file's number. After `chooseAnimation(null)` choose the process again at 0: every value is 0.
 - `waiting`: the parts of your changes that are not loaded. It should be empty once the layers are there.

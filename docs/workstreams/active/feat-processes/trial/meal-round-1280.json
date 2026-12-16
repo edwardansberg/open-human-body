@@ -19,7 +19,30 @@
  "wrongPhase": 0,
  "wrongMarks": 0,
  "wrongMarksAt": {},
+ "wrongMarkOfRow": 0,
+ "wrongWordsInState": 0,
+ "marksAt": {
+  "18": {
+   "takes up": 93,
+   "works": 8
+  },
+  "40": {
+   "takes up": 282,
+   "works": 8,
+   "gives out": 1
+  },
+  "80": {
+   "works": 180,
+   "takes up": 86,
+   "gives out": 12
+  }
+ },
  "firstWrong": [],
+ "legend": [
+  "▲ Works in this part of the round works",
+  "◄ Takes up or stores takes up or stores",
+  "► Gives out gives out"
+ ],
  "looks": {
   "switchingBetweenSolidAndSeeThrough": 0,
   "takingPartDrawnSeeThrough": [],
@@ -36,7 +59,7 @@
  "poseMs": {
   "middle": 0,
   "p95": 0.2,
-  "most": 0.6
+  "most": 0.5
  },
  "preparedMs": 0,
  "moved": 0,
@@ -46,32 +69,10 @@
   "A quarter"
  ],
  "leave": {
-  "stateDiffers": [
-   {
-    "path": "state.layers",
-    "switchedOn": [
-     "nervous",
-     "vessels"
-    ]
-   },
-   {
-    "path": "state.visibleMeshes",
-    "before": 1399,
-    "after": 2783
-   }
-  ],
+  "stateDiffers": [],
   "viewSame": true,
   "viewAfterChoiceSame": true,
   "looksDifferOfPartsShownBefore": 0,
-  "looksDiffer": 1386
- },
- "startedFrom": {
-  "hash": "#layers=skeleton,muscles,organs&view=-0.0005,0.9123,2.7141,-0.0005,0.86,0.101&move=rest",
-  "stride": null,
-  "layers": [
-   "skeleton",
-   "muscles",
-   "organs"
-  ]
+  "looksDiffer": 0
  }
 }

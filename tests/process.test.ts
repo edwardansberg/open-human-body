@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type AnimationKey } from '../src/content/animations';
 import { PROCESSES, type Process } from '../src/content/processes';
-import { curveValue, curveValues, DIRECTIONS, ledBy, marksOf, movedAlong, processFaults, roundPhaseAt, rowsAt, sentencesOf, takingPart } from '../src/model/process';
+import { curveValue, curveValues, DIRECTIONS, ledBy, markOf, marksOf, movedAlong, processFaults, roundPhaseAt, rowsAt, sentencesOf, takingPart } from '../src/model/process';
 import { curveAt } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
@@ -224,6 +224,22 @@ describe('the rules of a process file', () => {
     expect(drawing('Too short.', 'builder: made up for the tests').join('\n')).toMatch(/a line under "drawing" is too short/);
     expect(drawing('Only the muscles of the arms and the legs are marked, as a test.', 'nobody: nowhere').length).toBeGreaterThan(0);
     expect(faults(changed((p) => void (p.about = 'One sentence that says what is played and from what text. A second one. A third is one too many.'))).join('\n')).toMatch(/"about" has more than two sentences/);
+    // A row's mark of the process's own: one of two words, never beside the mark of the two texts, and one part has one mark at a time.
+    const marked = (change: (p: Process) => void) => faults(changed(change));
+    expect(marked((p) => void (p.rows[0]!.mark = 'takes up'))).toEqual([]);
+    expect(marksOf(changed((p) => void (p.rows[0]!.mark = 'gives out')))).toContain('gives out');
+    expect(marked((p) => void ((p.rows[0]!.mark as string) = 'burns')).join('\n')).toMatch(/"mark" is left out, "takes up" or "gives out"/);
+    expect(marked((p) => void ((p.rows[0]!.mark = 'takes up'), (p.rows[0]!.today = { says: 'A text of today, made up, says another thing of the sheet.', source: 'someone: the chapter on the sheet' }))).join('\n')).toMatch(/one row, one mark/);
+    const twoRows = (second: 'takes up' | 'gives out' | undefined, from: number) =>
+      marked((p) => {
+        p.rows[0]!.mark = 'takes up';
+        p.rows.push({ ...p.rows[0]!, name: 'The sheet, again', active: [{ from, to: from + 20 }], mark: second });
+        if (second === undefined) delete p.rows[p.rows.length - 1]!.mark;
+      });
+    expect(twoRows('takes up', 20)).toEqual([]);
+    expect(twoRows('gives out', 60)).toEqual([]);
+    expect(twoRows('gives out', 20).join('\n')).toMatch(/the part "diaphragm" is marked "takes up" and "gives out" at one place of the round: one part, one mark/);
+    expect(twoRows(undefined, 20).join('\n')).toMatch(/one part, one mark/);
   });
 
   it('let a round be played in another time than life\'s, if its file says life\'s time in words', () => {
@@ -525,7 +541,7 @@ describe('after a meal', () => {
     for (const name of taking) expect(inModel.has(name), name).toBe(true);
     const marked = new Set(meal.rows.flatMap((row) => row.parts));
     expect([...marked].sort()).toEqual([...taking].sort());
-    expect(marksOf(meal)).toEqual(['works']);
+    expect(marksOf(meal)).toEqual(['works', 'takes up', 'gives out']);
   });
 
   it('moves nothing, and is not played in life\'s time', () => {
@@ -570,6 +586,38 @@ describe('after a meal', () => {
       if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
     }
     for (const entry of meal.takesPart) expect(entry.source, entry.name).toMatch(/^(gray|dimitriadis): /);
+  });
+
+  // The owner session's repair of 2026-12-16: the two states are told apart by two marks, read from each row's own text.
+  it('marks what takes up or stores in one colour and what gives out in another, each row by its text', () => {
+    const byName = Object.fromEntries(meal.rows.map((row) => [row.name, markOf(row)]));
+    expect(byName).toEqual({
+      'The stomach': 'takes up',
+      "The duodenum, with the bile and the pancreas's juice": 'works',
+      'The jejunum and the ileum': 'takes up',
+      'The portal vein': 'works',
+      'The pancreas, after the meal': 'gives out',
+      'The liver, after the meal': 'takes up',
+      'The skeletal muscles, after the meal': 'takes up',
+      "The body's fat, after the meal": 'takes up',
+      'The brain': 'takes up',
+      'The pancreas, in the fasting state': 'gives out',
+      'The liver, in the fasting state': 'gives out',
+      'The kidneys, in the fasting state': 'gives out',
+      'The skeletal muscles, in the fasting state': 'works',
+      "The body's fat, in the fasting state": 'gives out',
+    });
+    // A word of the mark stands in the row's own text: "stores", "stored", "absorbed" or "take" for the one, "give" for the other.
+    for (const row of meal.rows) {
+      if (row.mark === 'takes up') expect(row.does, row.name).toMatch(/stor(es|ed)|absorbed|take/);
+      if (row.mark === 'gives out') expect(row.does, row.name).toMatch(/gives? out/);
+    }
+    expect(marksOf(meal)).toEqual(['works', 'takes up', 'gives out']);
+    // The two states at a glance: the liver in the one mark in the fed state and in the other in the fasting state.
+    const liver = (at: number) => rowsAt(meal, at).filter((row) => row.name.startsWith('The liver')).map(markOf);
+    expect(liver(40)).toEqual(['takes up']);
+    expect(liver(80)).toEqual(['gives out']);
+    expect(liver(10)).toEqual([]);
   });
 });
 

@@ -21,6 +21,8 @@ export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: s
   slack: { sign: '○', label: 'Ligament slack', meaning: 'a ligament that is loose at the end of this movement' },
   slackens: { sign: '○', label: 'Ligament slackening', meaning: 'a ligament that this movement loosens; it is slack at the end' },
   differs: { sign: '◆', label: '1918 and today differ', meaning: 'the textbook of 1918 says one thing, textbooks of today another' },
+  'takes up': { sign: '◄', label: 'Takes up or stores', meaning: 'the text has this part take something up or store it here' },
+  'gives out': { sign: '►', label: 'Gives out', meaning: 'the text has this part give something out here' },
 };
 
 const SHOW_TITLE = 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.';
@@ -65,6 +67,9 @@ export interface MoveRow {
   drawnFor?: string;
 }
 
+/** The marks that a process's row can carry. */
+export type ProcessMarkName = 'works' | 'takes up' | 'gives out' | 'differs';
+
 /** One row of muscles that work at this place of a stride, on one leg. */
 export interface StrideRow {
   name: string;
@@ -75,6 +80,8 @@ export interface StrideRow {
   parts: number[];
   /** A process's row that the file names in words alone: its parts are not marked in the view. */
   unmarked?: boolean;
+  /** A process's row: the mark that it carries. Left out, a part at work. */
+  mark?: ProcessMarkName;
   /** A process's row where the text of today does not say what the row's text says: what it says, and where. */
   today?: { says: string; source: string };
 }
@@ -98,7 +105,7 @@ export interface StrideView {
   /** A process: the named part of the round that the body is in, and the rows that hold there. Null for a movement, which has `legs`. */
   body: { phase: string; rows: StrideRow[] } | null;
   /** A process: the marks that its file uses, for the legend. Empty for a movement. */
-  marks: ('works' | 'differs')[];
+  marks: ProcessMarkName[];
   /** A process: the colours of its own, for the legend, each as the page draws it. Empty for a movement. */
   colours: { name: string; colour: string }[];
   /** A process: the parts that its text names, by the names of its file; and why some of them are drawn see-through. Empty for a movement. */
@@ -225,12 +232,14 @@ export class MovePanel {
    * The legend in the view: the marks of a moved joint, or, while a process is chosen, only the marks that its file
    * uses. A process has no helpers, no ligaments and nothing that gives way.
    */
-  private renderLegend(process: { word: string; marks: ('works' | 'differs')[]; colours: { name: string; colour: string }[]; moves: boolean } | null): void {
+  private renderLegend(process: { word: string; marks: ProcessMarkName[]; colours: { name: string; colour: string }[]; moves: boolean } | null): void {
     const key = process ? `${process.word}|${process.marks.join(',')}|${process.colours.map((c) => `${c.name}=${c.colour}`).join(',')}|${process.moves}` : '';
     if (key === this.legendKey) return;
     this.legendKey = key;
     const entries: [Mark, string, string][] = process
-      ? process.marks.map((mark) => (mark === 'works' ? ['works', `Works in this part of the ${process.word}`, 'works'] : ['differs', '1918 and today differ', '1918 and today differ']))
+      ? process.marks.map((mark): [Mark, string, string] =>
+          mark === 'works' ? ['works', `Works in this part of the ${process.word}`, 'works'] : [mark, MARK_LABELS[mark].label, mark === 'differs' ? MARK_LABELS[mark].label : MARK_LABELS[mark].label.toLowerCase()],
+        )
       : [
           ['works', 'Works: makes the movement', 'works'],
           ['helps', 'Helps: named as a helper', 'helps'],
@@ -529,14 +538,14 @@ export class MovePanel {
             ...body.rows.map((row) =>
               h(
                 'li',
-                { class: row.today ? 'mark-differs' : row.unmarked ? '' : 'mark-works' },
+                { class: (row.mark ?? 'works') !== 'works' ? `mark-${(row.mark ?? 'works').replace(' ', '-')}` : row.unmarked ? '' : 'mark-works' },
                 h(
                   'button',
                   { type: 'button', title: 'Select this part', onclick: select(row.parts) },
-                  ...(row.today ? [h('span', { class: 'mark-sign' }, MARK_LABELS.differs.sign), ' '] : row.unmarked ? [] : [h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign), ' ']),
+                  ...((row.mark ?? 'works') !== 'works' || !row.unmarked ? [h('span', { class: 'mark-sign' }, MARK_LABELS[row.mark ?? 'works'].sign), ' '] : []),
                   displayName(row.name),
                 ),
-                h('span', { class: 'move-kind' }, row.today ? `${MARK_LABELS.differs.label}${row.unmarked ? '; not marked' : ''}` : row.unmarked ? 'Named, not marked' : 'Works'),
+                h('span', { class: 'move-kind' }, (row.mark ?? 'works') !== 'works' ? `${MARK_LABELS[row.mark ?? 'works'].label}${row.unmarked ? '; not marked' : ''}` : row.unmarked ? 'Named, not marked' : 'Works'),
                 h('p', {}, sentence(row.does)),
                 row.today ? h('p', { class: 'move-today' }, `${sentence(row.today.says)} (${cite(row.today.source)})`) : '',
                 row.note ? h('p', { class: 'move-note' }, row.note) : '',

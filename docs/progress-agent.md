@@ -1,9 +1,9 @@
 # Active workstream: feat-processes
 
-State revision: build-14
+State revision: build-15
 Status: Implementing
 Current gate: the repair of "After a meal" and the deep breath, handed over together
-Next action: Agent: the second mark for "After a meal", with pictures at 40 and 80 per cent before and after; then slice 6, the deep breath, its trial in the page's memory first; hand both over together; then slice 7.
+Next action: Agent: slice 6, the deep breath, its trial in the page's memory first; review, check and smoke; hand it over with the second mark; then slice 7.
 Workspace: /docs/workstreams/active/feat-processes/
 Repository / branch: `open-human-body`, `dev/feat-processes`, begun at the closeout of goal 9 on `dev/feat-running`
 Implementation base: `5a98c2f17c37a5f25303e13ae7862fa55104c418`
@@ -45,6 +45,7 @@ All of it in the [evidence](/docs/workstreams/active/feat-processes/evidence.md)
 - Slices 0 to 3, 2026-12-15: OpenStax out of the guides, debt item TD-006; quiet breathing accepted at `2470382`, 4.2692 s a breath against 4.27, P5's fifth mark Failed by one point of 3,392, the owner's named exception; the guide's first version (P12).
 - Slices 4 and 4b, the heart, accepted at `7cac735`: P1, P3, P6, P10, P11 Passed in the page; 0.799 s a beat against 0.8.
 - Slice 5, "After a meal", at `7cac735`: P1, P2, P3, P7, P8, P10, P11 Passed at both sizes; 23.996 s a round against 24; P9 the same but the planned line; two readers, eighteen findings repaired; 417 tests; the host's three checks Passed, read 2026-12-16.
+- The second mark, 2026-12-16: built; each row's mark from its own text, the fasting muscles "works" (the text has them take and give); at both sizes 0 wrong at 200 places; pictures at 40 and 80 per cent. Not reviewed yet.
 - Not verified by the owner in slice 2: Play, the clock, poses a second.
 - Risk: the 2001 table's numbers, from a text without an open licence, stand in the trial's script and notes, in no file of the app.
 - Pull request 13, 2026-12-15 by `gh`: open draft.

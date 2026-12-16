@@ -29,7 +29,7 @@ export type Role = 'works' | 'gives way' | 'tight' | 'slack';
  * or "slackens" and only near the end of the movement "tight" or "slack";
  * or "differs" where today's teaching does not agree with the reference.
  */
-export type Mark = Role | 'helps' | 'tightens' | 'slackens' | 'differs';
+export type Mark = Role | 'helps' | 'tightens' | 'slackens' | 'differs' | 'takes up' | 'gives out';
 
 export interface RoleRow {
   /** The name of the muscle, ligament or group as the list shows it. */

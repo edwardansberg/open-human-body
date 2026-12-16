@@ -48,10 +48,18 @@ export function ledBy(change: ProcessChange): string[] {
   return change.kind === 'follow' ? change.after : change.kind === 'shift' ? (change.held?.by ?? []) : [];
 }
 
-/** The marks that a process's file uses, for the legend: a part at work, and a row where the text of 1918 and the text of today differ. */
-export function marksOf(process: Process): ('works' | 'differs')[] {
-  const marks = (row: ProcessRow) => row.marks !== false && row.parts.length > 0;
-  return [...(process.rows.some((row) => !row.today && marks(row)) ? (['works'] as const) : []), ...(process.rows.some((row) => row.today) ? (['differs'] as const) : [])];
+/** The mark that a row carries: "1918 and today differ" before one of the process's own two, and a part at work where the row names neither. */
+export const markOf = (row: ProcessRow): 'works' | 'takes up' | 'gives out' | 'differs' => (row.today ? 'differs' : (row.mark ?? 'works'));
+
+/**
+ * The marks that a process's file uses, for the legend, in a fixed order: a part at work, a part that takes up or
+ * stores, a part that gives out, and a row where the text of 1918 and the text of today differ. A row that marks
+ * nothing still brings its mark of the process's own, or the mark of the two texts, into the legend: the list shows it.
+ */
+export function marksOf(process: Process): ('works' | 'takes up' | 'gives out' | 'differs')[] {
+  const drawn = (row: ProcessRow) => row.marks !== false && row.parts.length > 0;
+  const used = new Set(process.rows.filter((row) => drawn(row) || markOf(row) !== 'works').map(markOf));
+  return (['works', 'takes up', 'gives out', 'differs'] as const).filter((mark) => used.has(mark));
 }
 
 /** The names of the parts under `takesPart`, all of them or only those drawn solid. */
@@ -190,6 +198,8 @@ export function processFaults(process: Process, parts: readonly { name: string; 
     }
     if (!isText(row.does) || row.does.length <= 20) fault(`${where}: "does" says what the part does there, in more than 20 letters`);
     if (row.marks !== undefined && row.marks !== false) fault(`${where}: "marks" is left out or false`);
+    if (row.mark !== undefined && row.mark !== 'takes up' && row.mark !== 'gives out') fault(`${where}: "mark" is left out, "takes up" or "gives out"`);
+    if (row.mark !== undefined && row.today !== undefined) fault(`${where}: has a mark of its own and the mark of the two texts: one row, one mark`);
     if (row.note !== undefined && (!isText(row.note) || row.note.length <= 10)) fault(`${where}: its note is too short`);
     // A learner reads the note in the panel: the weighing of the texts stands in the notes on the texts.
     else if (row.note !== undefined && sentencesOf(row.note) > 3) fault(`${where}: its note has more than three sentences`);
@@ -304,6 +314,22 @@ export function processFaults(process: Process, parts: readonly { name: string; 
   for (const entry of process.notShown) {
     if (!isText(entry.says) || entry.says.length <= 20) fault('a line under "notShown" is too short');
     cited(entry.source, `not shown, "${isText(entry.says) ? entry.says.slice(0, 30) : ''}"`);
+  }
+  // One part, one mark at a time: two rows that mark the same part at the same place carry the same mark.
+  if (faults.length === 0) {
+    const clashes = new Set<string>();
+    for (let step = 0; step < 200; step++) {
+      const seen = new Map<string, string>();
+      for (const row of rowsAt(process, step / 2)) {
+        if (row.marks === false) continue;
+        for (const name of row.parts) {
+          const other = seen.get(name);
+          if (other !== undefined && other !== markOf(row)) clashes.add(`the part "${name}" is marked "${other}" and "${markOf(row)}" at one place of the round: one part, one mark`);
+          seen.set(name, markOf(row));
+        }
+      }
+    }
+    for (const clash of clashes) fault(clash);
   }
   return faults;
 }

@@ -47,6 +47,10 @@ export const MARK_COLORS: Record<Mark, { color: string; glow: number }> = {
   slack: { color: '#464650', glow: 0 },
   slackens: { color: '#767681', glow: 0 },
   differs: { color: '#c39aea', glow: 0.15 },
+  // A process's two marks of its own, a blue and a red-orange. A process shows them with "works" and "differs" and
+  // never with a movement's other marks: among those four each step of brightness is kept, 80, 70, 60 and 50.
+  'takes up': { color: '#1f9ad6', glow: 0.3 },
+  'gives out': { color: '#cf4c0b', glow: 0.35 },
 };
 const DIM_OPACITY = 0.1;
 /** Fainter than see-through: what takes no part in a process whose file asks for it, so that what takes part stands out. By the builder's eye. */

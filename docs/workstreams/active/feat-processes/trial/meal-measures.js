@@ -26,7 +26,9 @@ export async function measure(id = 'after-a-meal') {
   const seeThrough = new Set(process.takesPart.filter((entry) => entry.seeThrough).flatMap((entry) => entry.parts));
   const poseMs = [];
   const kinds = new Map();
-  let wrongRows = 0, wrongMarks = 0, wrongPhase = 0;
+  let wrongRows = 0, wrongMarks = 0, wrongPhase = 0, wrongMarkOfRow = 0, wrongWordsInState = 0;
+  const markOf = (row) => (row.today ? 'differs' : (row.mark ?? 'works'));
+  const marksAt = {};
   const firstWrong = [];
   const wrongMarksAt = {};
   for (let k = 0; k < 200; k++) {
@@ -40,6 +42,18 @@ export async function measure(id = 'after-a-meal') {
     const phase = process.phases.find((p) => at >= p.from && at < p.to);
     if (s.phase !== phase.id) wrongPhase++;
     const marked = new Set(rows.filter((row) => row.marks !== false).flatMap((row) => row.parts));
+    // Which of the marks a part is drawn in: that of the row that marks it there, by the material's own name.
+    const markOfPart = new Map(rows.filter((row) => row.marks !== false).flatMap((row) => row.parts.map((name) => [name, markOf(row)])));
+    const tally = {};
+    ohb.model.meshes.forEach((mesh, i) => {
+      if (!mesh || !mesh.material.name.startsWith('mark:')) return;
+      const drawn = mesh.material.name.slice(5);
+      tally[drawn] = (tally[drawn] ?? 0) + 1;
+      if (drawn !== markOfPart.get(names[i])) { wrongMarkOfRow++; if (firstWrong.length < 3) firstWrong.push({ at, part: names[i], drawn, file: markOfPart.get(names[i]) ?? null }); }
+    });
+    if ([18, 40, 80].includes(at)) marksAt[at] = tally;
+    const named = (mark) => JSON.stringify(rows.filter((row) => markOf(row) === mark).map((row) => row.name));
+    if (JSON.stringify(s.takesUp) !== named('takes up') || JSON.stringify(s.givesOut) !== named('gives out')) wrongWordsInState++;
     looks().forEach((kind, i) => {
       if (kind.startsWith('mark') !== marked.has(names[i])) { wrongMarks++; wrongMarksAt[at] = (wrongMarksAt[at] ?? 0) + 1; if (firstWrong.length < 3) firstWrong.push({ at, part: names[i], kind }); }
       let set = kinds.get(i);
@@ -61,7 +75,8 @@ export async function measure(id = 'after-a-meal') {
     id, places: 200, size: [innerWidth, innerHeight], hidden: document.hidden,
     layers: ohb.state().layers.filter((l) => l.visible).map((l) => l.id),
     takingPart: taking.size, panelTakesPart: stride.takesPart.length,
-    wrongRows, wrongPhase, wrongMarks, wrongMarksAt, firstWrong,
+    wrongRows, wrongPhase, wrongMarks, wrongMarksAt, wrongMarkOfRow, wrongWordsInState, marksAt, firstWrong,
+    legend: [...document.querySelectorAll('.move-legend li')].map((li) => li.textContent.trim()),
     looks: { switchingBetweenSolidAndSeeThrough: switching.length, takingPartDrawnSeeThrough: takingSeeThrough, othersDrawnSolid: othersSolid.length, takingPartNeverMarked: neverMarked, kinds: count },
     poseMs: { middle: Math.round(poseMs[100] * 10) / 10, p95: Math.round(poseMs[190] * 10) / 10, most: Math.round(poseMs[199] * 10) / 10 },
     preparedMs: stride.preparedMs, moved: Object.keys(stride.moved ?? {}).length,

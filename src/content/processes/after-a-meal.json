@@ -397,6 +397,7 @@
         }
       ],
       "does": "stores the meal for a time, and the first stages of digestion take place in it",
+      "mark": "takes up",
       "note": "No text read says how long the meal stays: how long the stomach is marked is this app's choice.",
       "source": "gray: p. 1100, The Digestive Apparatus"
     },
@@ -438,6 +439,7 @@
         }
       ],
       "does": "are, with the duodenum, the small intestine, in which digestion is completed and its products are absorbed",
+      "mark": "takes up",
       "source": "gray: p. 1100, The Digestive Apparatus; Dimitriadis, section 4.6.1, has the carbohydrates absorbed in the first part of the small intestine"
     },
     {
@@ -466,6 +468,7 @@
         }
       ],
       "does": "gives out insulin from one kind of its cells and, within 30 minutes of the meal's beginning, stops giving out glucagon from another",
+      "mark": "gives out",
       "note": "The early rise of insulin stops the liver's giving out of glucose and the breaking down of fat, and starts the muscles' taking up of glucose. Gray, in 1918, has an inner secretion of the pancreas \"concerned with sugar metabolism\" and names no hormone.",
       "source": "dimitriadis: sections 4.3 and 4.7 and figure 4"
     },
@@ -489,6 +492,7 @@
         }
       ],
       "does": "stops giving out glucose within 30 to 60 minutes and stores on average half of the meal's glucose as glycogen, the form in which its cells keep carbohydrates",
+      "mark": "takes up",
       "source": "dimitriadis: section 4.2, on average 50 per cent, 40 to 70 between the studies; Gray, pp. 498 and 1188, has the carbohydrates stored in the liver's cells as glycogen"
     },
     {
@@ -682,6 +686,7 @@
         }
       ],
       "does": "take up glucose from 15 to 30 minutes after the meal's beginning, most at 60 to 90 minutes; they burn it first and lay down glycogen later",
+      "mark": "takes up",
       "note": "Liver, muscle and brain together account for about 80 per cent of the meal's load of glucose.",
       "source": "dimitriadis: section 4.3; in one study of the calf's muscle glycogen was laid down from 90 minutes on and not significantly before 3 hours. The note's 80 per cent: section 4.2"
     },
@@ -696,6 +701,7 @@
       ],
       "does": "stops giving out fatty acids within 30 minutes, and the meal's fats are stored in it",
       "marks": false,
+      "mark": "takes up",
       "note": "In words only: the model has no body fat as a part.",
       "source": "dimitriadis: section 4 and figure 3, adipose tissue"
     },
@@ -796,6 +802,7 @@
         }
       ],
       "does": "uses glucose all the time and relies on the blood to bring it; in the fasting state it takes 45 to 60 per cent of the glucose that the tissues take up",
+      "mark": "takes up",
       "note": "It is marked through the whole round.",
       "source": "dimitriadis: sections 1 and 3"
     },
@@ -811,6 +818,7 @@
         }
       ],
       "does": "gives out insulin and glucagon in another proportion: there is now less insulin to glucagon, which starts the breaking down of the liver's glycogen",
+      "mark": "gives out",
       "source": "dimitriadis: section 3, the ratio of insulin to glucagon falls; that both come from the pancreas: section 4.7 and figure 4"
     },
     {
@@ -833,6 +841,7 @@
         }
       ],
       "does": "breaks down its glycogen and makes new glucose, and gives out about 80 per cent of the glucose that enters the blood",
+      "mark": "gives out",
       "note": "The fasting liver has almost used up its glycogen within about 24 hours; the making of new glucose grows beside the breaking down and takes its place.",
       "source": "dimitriadis: section 3; Gray, p. 1188, has the liver's glycogen secreted as sugar into the blood"
     },
@@ -849,6 +858,7 @@
         }
       ],
       "does": "make new glucose and give out about 20 per cent of the glucose that enters the blood",
+      "mark": "gives out",
       "source": "dimitriadis: section 3, The Postabsorptive (Fasting) State"
     },
     {
@@ -1042,6 +1052,7 @@
         }
       ],
       "does": "take their fuel from fatty acids and give three substances, lactate, alanine and glutamine, back to the liver, which makes glucose from them",
+      "note": "The text has them take and give here, so they are marked as at work and in neither of the two other colours.",
       "source": "dimitriadis: section 3, The Postabsorptive (Fasting) State"
     },
     {
@@ -1055,6 +1066,7 @@
       ],
       "does": "gives out fatty acids, which muscle, liver and kidneys use as fuel when the blood's glucose is low",
       "marks": false,
+      "mark": "gives out",
       "note": "In words only: the model has no body fat as a part.",
       "source": "dimitriadis: sections 1 and 3, adipose tissue"
     }
@@ -1069,6 +1081,10 @@
     {
       "says": "A row may reach beyond its part of the round: the stomach and the intestine are still marked while the liver already stores and the muscles already take glucose up. Where each of these rows begins and ends is this app's choice.",
       "source": "builder: no text read gives how long the meal stays in the stomach or the intestine; the times in the rows' words are the text's"
+    },
+    {
+      "says": "A part is drawn in one of three marks, by what its row's text says of it: it takes something up or stores it, it gives something out, or it works. Where the text has a part do both, as the skeletal muscles in the fasting state, it is marked as at work.",
+      "source": "builder: the two marks are the owner's word; which row bears which is read from the row's own text"
     }
   ],
   "faint": {

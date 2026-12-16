@@ -47,6 +47,9 @@ export interface ProcessTakesPart {
 }
 
 /** A part that works in a stretch of the round. */
+/** A process's two marks of its own, beside the mark of a part at work. */
+export type ProcessMark = 'takes up' | 'gives out';
+
 export interface ProcessRow {
   /** The name as the list shows it. */
   name: string;
@@ -58,6 +61,12 @@ export interface ProcessRow {
   does: string;
   /** Only `false`: the row's parts are not marked while it holds, and only the list names them. The `note` says why. */
   marks?: false;
+  /**
+   * May be left out: one of a process's two marks of its own, where the row's text bears it. "takes up": the text has
+   * the part take something up or store it. "gives out": the text has it give something out. A row whose text bears
+   * neither, or both, has none and is marked as a part at work. A row that marks nothing still carries the word in the list.
+   */
+  mark?: ProcessMark;
   /**
    * Where a text of today does not say what the row's text says: what it says, in plain words, and where. The row
    * then carries the mark "1918 and today differ" in the list and never the mark of a part at work; its parts, if
