@@ -285,7 +285,16 @@ describe('the files of the predefined movements', () => {
     for (const id of ids) expect(id).toMatch(/^[a-z]+(-[a-z]+)*$/);
   });
 
-  for (const animation of ANIMATIONS) {
+  // The guide's example is held to the same rules as the files of the list: read from the page, it is a whole file.
+  const guide = readFileSync(join(__dirname, '..', 'docs', 'dev', 'add-an-animation.md'), 'utf8');
+  const example = JSON.parse(/## The file[\s\S]*?```json\r?\n([\s\S]*?)```/.exec(guide)![1]!) as Animation;
+
+  it('are not the guide\'s example, whose id no file of the app has', () => {
+    expect(example.id).toBe('made-up-step');
+    expect(ANIMATIONS.map((a) => a.id)).not.toContain(example.id);
+  });
+
+  for (const animation of [...ANIMATIONS, example]) {
     describe(animation.id, () => {
       const known = new Set([...Object.keys(animation.sources), 'builder']);
       /** A source names a key of the file's sources, or "builder", and then says where or why. */

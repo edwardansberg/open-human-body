@@ -69,3 +69,7 @@ A small, clear, reversible, low-risk change needs no workstream: inspect, change
 - Deployment, recovery or incidents: the runbooks in `docs/ops/`. Trust boundaries and secrets: `docs/security/`.
 - Choosing direction or closing work: roadmap and debt.
 - Only when the human asks: [optional features](docs/framework/optional/README.md), off otherwise.
+
+## Project instructions
+
+- To add a movement, a process or a place, or to change the app: read the [handbook](docs/dev/handbook.md) first.

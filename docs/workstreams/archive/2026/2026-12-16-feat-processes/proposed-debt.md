@@ -1,4 +1,6 @@
-# A debt item proposed at the close, not in the register
+# A debt item proposed at the close
+
+Taken into the [debt register](/docs/techdebt.md) as TD-008 on 2026-12-16, on the owner session's word at goal 8's approval; the register's item is the one that holds. What follows is the proposal as it stood.
 
 The builder's proposal of 2026-12-16 to the owner session. `docs/framework/close.md` puts accepted postponements only into the [debt register](/docs/techdebt.md); the owner session accepted these two points as named exceptions and as built, and did not name them as debt. On its word the item goes into the register as it stands here; without it, it stays here. Links are from this folder.
 

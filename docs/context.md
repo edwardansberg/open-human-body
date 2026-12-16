@@ -10,7 +10,7 @@ Licences: the code is MIT. The body data may keep its source's licence with cred
 
 ## Architecture and repository map
 
-A static web app in TypeScript with three.js, built by Vite. `src/app.ts` joins the catalog (`src/model/`), the 3D view (`src/viewer/`) and the interface (`src/ui/`) and is the scripting API `window.ohb`. `public/data/` is the body model, built by `tools/data/` from BodyParts3D and committed. Map and rules: [architecture](dev/architecture.md).
+A static web app in TypeScript with three.js, built by Vite. `src/app.ts` joins the catalog (`src/model/`), the 3D view (`src/viewer/`) and the interface (`src/ui/`) and is the scripting API `window.ohb`. `public/data/` is the body model, built by `tools/data/` from BodyParts3D, Z-Anatomy and parts drawn by hand, and committed ([data sources](data-sources.md)). To add a movement, a process or a place, or to change the app: the [handbook](dev/handbook.md), which leads to the map and rules in the architecture and to each guide.
 
 ## Runtime, data and trust boundaries
 

@@ -1,6 +1,6 @@
 # Open Human Body
 
-An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it.
+An open-source 3D model of the human body that runs in a web browser. Switch layers on and off, search for a part by name, select it, and fly the camera anywhere, also inside the nose or the ear. Switch on "Move" to turn the body at its joints and see which muscles work, which give way and which ligaments tighten. "Walking" and "Running" there play one stride on the spot and mark the muscles that work at each place of it. "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal" there play a process of the body in a round that repeats and mark the parts that take part in it.
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
@@ -112,6 +112,7 @@ What this is and is not:
 
 ## For developers and AI agents
 
+- [docs/dev/handbook.md](docs/dev/handbook.md): read this first. Installing and running, which guide fits which change, whose word each step needs, how to look at a result, and what to update and hand over.
 - `npm run check` runs the type check, the tests and a production build; `npm run smoke` serves that build and fetches every file.
 - [docs/dev/architecture.md](docs/dev/architecture.md): how the app is put together and where to change what.
 - [docs/dev/scripting-api.md](docs/dev/scripting-api.md): drive the running app from the browser console or a script.
@@ -121,7 +122,7 @@ What this is and is not:
 - [docs/dev/add-a-place.md](docs/dev/add-a-place.md): add an entry to the "Places" list; the smallest complete change, good as a first one.
 - [docs/dev/data-pipeline.md](docs/dev/data-pipeline.md): rebuild the model from the source data.
 - [docs/data-sources.md](docs/data-sources.md): every download and tool with its source, size and licence.
-- [AGENTS.md](AGENTS.md): how work is planned, checked and recorded in this repository.
+- [AGENTS.md](AGENTS.md): how work is planned, checked and recorded in this repository; [docs/context.md](docs/context.md): the project's lasting facts and its working agreement.
 
 ## Licences
 

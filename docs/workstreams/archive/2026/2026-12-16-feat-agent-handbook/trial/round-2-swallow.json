@@ -1,0 +1,630 @@
+{
+  "id": "swallow",
+  "name": "A swallow, repeated",
+  "about": "A person sipping water swallows once in a round of 3 seconds: the hyoid bone and the larynx rise, the epiglottis tips over the larynx, and the throat comes down and rests. The text behind it is made up, written for a trial of this app's documents, and describes no measured body.",
+  "sources": {
+    "nobody": "Dov Nobody, The Throat at Work: Invented Lectures, lecture 3, Swallowing, 2026: a made up text, written for a trial of this repository's documents on 2026-12-16, with an invented author and title, and no source of facts about the human body; read in docs/trial/swallow-text.md; its words may be cited and quoted in the trial's files"
+  },
+  "round": {
+    "word": "swallow",
+    "seconds": 3,
+    "source": "nobody: 3.1, a person who sips water swallows about once every 3 seconds"
+  },
+  "phases": [
+    {
+      "id": "rise",
+      "name": "Rising: the hyoid bone and the larynx go up and forward",
+      "from": 0,
+      "to": 10,
+      "source": "nobody: 3.1, the throat rises from 0 to 10 per cent"
+    },
+    {
+      "id": "up",
+      "name": "Held up: the epiglottis lies over the larynx",
+      "from": 10,
+      "to": 20,
+      "source": "nobody: 3.1, the throat stays up from 10 to 20 per cent"
+    },
+    {
+      "id": "down",
+      "name": "Coming down: the hyoid bone and the larynx go back",
+      "from": 20,
+      "to": 33,
+      "source": "nobody: 3.1, the throat comes down from 20 to 33 per cent"
+    },
+    {
+      "id": "rest",
+      "name": "Resting: the throat is still until the next swallow",
+      "from": 33,
+      "to": 100,
+      "source": "nobody: 3.1, the throat rests from 33 to 100 per cent"
+    }
+  ],
+  "takesPart": [
+    {
+      "name": "The hyoid bone",
+      "parts": [
+        "hyoid bone"
+      ],
+      "source": "nobody: 3.2, the hyoid bone moves up and forward at the height of the swallow"
+    },
+    {
+      "name": "The larynx, as its cartilages",
+      "parts": [
+        "thyroid cartilage",
+        "cricoid cartilage",
+        "left arytenoid cartilage",
+        "right arytenoid cartilage",
+        "left corniculate cartilage",
+        "right corniculate cartilage",
+        "left cuneiform cartilage",
+        "right cuneiform cartilage"
+      ],
+      "source": "nobody: 3.2, the larynx, with the thyroid cartilage and the cricoid cartilage, is drawn up with the hyoid bone; the small cartilages are those that the model counts to the larynx"
+    },
+    {
+      "name": "The epiglottis",
+      "parts": [
+        "epiglottis"
+      ],
+      "source": "nobody: 3.2, the epiglottis tips backwards and down over the entrance of the larynx"
+    },
+    {
+      "name": "The soft palate",
+      "parts": [
+        "soft palate"
+      ],
+      "source": "nobody: 3.2, the soft palate rises and closes the way to the nose"
+    },
+    {
+      "name": "The tongue",
+      "parts": [
+        "tongue"
+      ],
+      "seeThrough": "Drawn see-through: it lies above the hyoid bone and in front of the epiglottis, and would hide them.",
+      "source": "nobody: 3.2, the tongue presses up against the palate and pushes the mouthful back"
+    },
+    {
+      "name": "The pharynx and the oesophagus",
+      "parts": [
+        "nasopharynx",
+        "oropharynx",
+        "laryngopharynx",
+        "esophagus"
+      ],
+      "seeThrough": "Drawn see-through: the pharynx lies around the larynx and the epiglottis, and would hide them.",
+      "source": "nobody: 3.2, the mouthful passes down the pharynx into the oesophagus"
+    },
+    {
+      "name": "The muscles that raise the hyoid bone",
+      "parts": [
+        "left mylohyoid",
+        "right mylohyoid",
+        "left geniohyoid",
+        "right geniohyoid",
+        "left digastric",
+        "right digastric",
+        "left stylohyoid",
+        "right stylohyoid"
+      ],
+      "source": "nobody: 3.3, the mylohyoid, the geniohyoid, the digastric and the stylohyoid draw the hyoid bone up and forward"
+    },
+    {
+      "name": "The thyrohyoid",
+      "parts": [
+        "left thyrohyoid",
+        "right thyrohyoid"
+      ],
+      "source": "nobody: 3.3, the thyrohyoid draws the larynx up to the hyoid bone",
+      "seeThrough": "Drawn see-through: it lies on the thyroid cartilage and would hide it."
+    },
+    {
+      "name": "The constrictors of the pharynx",
+      "parts": [
+        "left superior pharyngeal constrictor",
+        "right superior pharyngeal constrictor",
+        "left middle pharyngeal constrictor",
+        "right middle pharyngeal constrictor",
+        "left inferior pharyngeal constrictor",
+        "right inferior pharyngeal constrictor"
+      ],
+      "source": "nobody: 3.3, the superior, middle and inferior constrictors squeeze the pharynx in turn from above downwards"
+    },
+    {
+      "name": "The sternohyoid and the omohyoid",
+      "parts": [
+        "left sternohyoid",
+        "right sternohyoid",
+        "left omohyoid",
+        "right omohyoid"
+      ],
+      "source": "nobody: 3.3, the sternohyoid and the omohyoid draw the hyoid bone back down",
+      "seeThrough": "Drawn see-through: they lie in front of the larynx and would hide it."
+    },
+    {
+      "name": "The levator veli palatini",
+      "parts": [
+        "left levator veli palatini",
+        "right levator veli palatini"
+      ],
+      "source": "nobody: 3.3, the levator veli palatini lifts the soft palate"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The mylohyoid, the geniohyoid, the digastric and the stylohyoid",
+      "parts": [
+        "left mylohyoid",
+        "right mylohyoid",
+        "left geniohyoid",
+        "right geniohyoid",
+        "left digastric",
+        "right digastric",
+        "left stylohyoid",
+        "right stylohyoid"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 20
+        }
+      ],
+      "does": "draw the hyoid bone up and forward from 0 to 10 per cent, and hold it there from 10 to 20",
+      "source": "nobody: 3.3, the first line"
+    },
+    {
+      "name": "The thyrohyoid",
+      "parts": [
+        "left thyrohyoid",
+        "right thyrohyoid"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 20
+        }
+      ],
+      "does": "draws the larynx up to the hyoid bone",
+      "source": "nobody: 3.3, the second line"
+    },
+    {
+      "name": "The superior constrictor of the pharynx",
+      "parts": [
+        "left superior pharyngeal constrictor",
+        "right superior pharyngeal constrictor"
+      ],
+      "active": [
+        {
+          "from": 5,
+          "to": 15
+        }
+      ],
+      "does": "squeezes the upper pharynx, the first of the three in turn from above downwards",
+      "note": "The squeeze is not drawn: the pharynx is carried up with the larynx, and nothing in it narrows.",
+      "source": "nobody: 3.3, the third line"
+    },
+    {
+      "name": "The middle constrictor of the pharynx",
+      "parts": [
+        "left middle pharyngeal constrictor",
+        "right middle pharyngeal constrictor"
+      ],
+      "active": [
+        {
+          "from": 10,
+          "to": 20
+        }
+      ],
+      "does": "squeezes the middle of the pharynx, after the superior constrictor",
+      "note": "The squeeze is not drawn: the pharynx is carried up with the larynx, and nothing in it narrows.",
+      "source": "nobody: 3.3, the third line"
+    },
+    {
+      "name": "The inferior constrictor of the pharynx",
+      "parts": [
+        "left inferior pharyngeal constrictor",
+        "right inferior pharyngeal constrictor"
+      ],
+      "active": [
+        {
+          "from": 15,
+          "to": 25
+        }
+      ],
+      "does": "squeezes the lowest part of the pharynx, the last of the three",
+      "note": "The squeeze is not drawn: the pharynx is carried up with the larynx, and nothing in it narrows.",
+      "source": "nobody: 3.3, the third line"
+    },
+    {
+      "name": "The sternohyoid and the omohyoid",
+      "parts": [
+        "left sternohyoid",
+        "right sternohyoid",
+        "left omohyoid",
+        "right omohyoid"
+      ],
+      "active": [
+        {
+          "from": 20,
+          "to": 33
+        }
+      ],
+      "does": "draw the hyoid bone back down",
+      "source": "nobody: 3.3, the fourth line"
+    },
+    {
+      "name": "The levator veli palatini",
+      "parts": [
+        "left levator veli palatini",
+        "right levator veli palatini"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 20
+        }
+      ],
+      "does": "lifts the soft palate, which closes the way to the nose while the throat is up",
+      "note": "The soft palate does not rise in this drawing: the text gives no measure of how far.",
+      "source": "nobody: 3.3, the fifth line, and 3.2, the soft palate"
+    },
+    {
+      "name": "The tongue",
+      "parts": [
+        "tongue"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 33
+        }
+      ],
+      "does": "presses up against the palate and pushes the mouthful back",
+      "marks": false,
+      "note": "Named, not marked: the tongue does not press or push in this drawing, and only its root is carried along with the hyoid bone. The text gives no time for it within the swallow: that the row stands through the whole swallow, 0 to 33 per cent, is this app's choice.",
+      "source": "nobody: 3.2, the fifth line; the swallow from 0 to 33 per cent is 3.1"
+    }
+  ],
+  "curves": [
+    {
+      "id": "rise",
+      "says": "How far the throat has risen: 0 at rest, 1 while it is up. The even rise and fall between the keys is this app's; the text gives only where each part of the round begins and ends.",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0,
+          "source": "nobody: 3.1, the throat begins to rise at 0 per cent"
+        },
+        {
+          "at": 10,
+          "value": 1,
+          "source": "nobody: 3.1, the throat is up from 10 per cent"
+        },
+        {
+          "at": 20,
+          "value": 1,
+          "source": "nobody: 3.1, the throat stays up until 20 per cent"
+        },
+        {
+          "at": 33,
+          "value": 0,
+          "source": "nobody: 3.1, the throat is down and rests from 33 per cent"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "rise",
+      "parts": [
+        "hyoid bone"
+      ],
+      "direction": "up",
+      "millimetres": 15,
+      "says": "The hyoid bone goes up by 15 millimetres while the throat rises, and back down.",
+      "source": "nobody: 3.2, the hyoid bone moves up by about 15 millimetres at the height of the swallow"
+    },
+    {
+      "kind": "shift",
+      "curve": "rise",
+      "parts": [
+        "hyoid bone"
+      ],
+      "direction": "forward",
+      "millimetres": 10,
+      "says": "The hyoid bone goes forward by 10 millimetres with it, and back.",
+      "source": "nobody: 3.2, and forward by about 10 at the height of the swallow"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "thyroid cartilage",
+        "cricoid cartilage",
+        "left arytenoid cartilage",
+        "right arytenoid cartilage",
+        "left corniculate cartilage",
+        "right corniculate cartilage",
+        "left cuneiform cartilage",
+        "right cuneiform cartilage",
+        "epiglottis",
+        "left thyrohyoid",
+        "right thyrohyoid"
+      ],
+      "after": [
+        "hyoid bone"
+      ],
+      "whole": true,
+      "says": "The larynx, the epiglottis and the thyrohyoid go with the hyoid bone as one piece, the same 15 millimetres up and 10 forward. The text says only that the larynx follows closely: the same way is this app's.",
+      "source": "nobody: 3.2, the larynx is drawn up with the hyoid bone and follows it closely; drawn as one piece with it by the builder"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left lateral crico-arytenoid",
+        "right lateral crico-arytenoid",
+        "left oblique arytenoid",
+        "right oblique arytenoid",
+        "left posterior crico-arytenoid",
+        "right posterior crico-arytenoid",
+        "left thyro-arytenoid",
+        "right thyro-arytenoid",
+        "left vocalis",
+        "right vocalis",
+        "transverse arytenoid",
+        "oblique part of left cricothyroid",
+        "oblique part of right cricothyroid",
+        "straight part of left cricothyroid",
+        "straight part of right cricothyroid",
+        "left vocal ligament",
+        "right vocal ligament",
+        "median cricothyroid ligament",
+        "left cricopharyngeal ligament",
+        "right cricopharyngeal ligament",
+        "left thyrohyoid membrane",
+        "right thyrohyoid membrane",
+        "median thyrohyoid ligament",
+        "left lateral thyrohyoid ligament",
+        "right lateral thyrohyoid ligament",
+        "left conus elasticus",
+        "right conus elasticus"
+      ],
+      "after": [
+        "hyoid bone"
+      ],
+      "whole": true,
+      "says": "The larynx's own small muscles and ligaments, which the text does not name, go with it the same way, so that they do not stay behind: left lateral crico-arytenoid, right lateral crico-arytenoid, left oblique arytenoid, right oblique arytenoid, left posterior crico-arytenoid, right posterior crico-arytenoid, left thyro-arytenoid, right thyro-arytenoid, left vocalis, right vocalis, transverse arytenoid, oblique part of left cricothyroid, oblique part of right cricothyroid, straight part of left cricothyroid, straight part of right cricothyroid, left vocal ligament, right vocal ligament, median cricothyroid ligament, left cricopharyngeal ligament, right cricopharyngeal ligament, left thyrohyoid membrane, right thyrohyoid membrane, median thyrohyoid ligament, left lateral thyrohyoid ligament, right lateral thyrohyoid ligament, left conus elasticus and right conus elasticus.",
+      "source": "builder: drawn and not measured, so that what lies inside the larynx and between it and the hyoid bone goes with them"
+    },
+    {
+      "kind": "turn",
+      "curve": "rise",
+      "parts": [
+        "epiglottis"
+      ],
+      "hinge": {
+        "by": [
+          "thyro-epiglottic ligament"
+        ],
+        "within": 3,
+        "source": "builder: the stalk is where the epiglottis meets the small thyro-epiglottic ligament of the model, its fastening to the thyroid cartilage; the 3 millimetres are this app's"
+      },
+      "about": "left",
+      "far": "backward",
+      "each": [
+        {
+          "parts": [
+            "epiglottis"
+          ],
+          "degrees": 60
+        }
+      ],
+      "says": "Then the epiglottis tips backwards and down about its stalk by 60 degrees, as one stiff piece; it is tipped all the way while the throat is up, and goes and comes back as the throat rises and comes down, which is this app's reading.",
+      "source": "nobody: 3.2, the epiglottis tips by about 60 degrees while the throat is up, turning about its stalk"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "hyo-epiglottic ligament"
+      ],
+      "after": [
+        "hyoid bone",
+        "epiglottis"
+      ],
+      "says": "The hyo-epiglottic ligament, between the hyoid bone and the epiglottis, follows the two point by point. This is drawn, not measured.",
+      "source": "builder: drawn and not measured, so that the ligament stays between the two parts that it joins"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left aryepiglotticus",
+        "right aryepiglotticus",
+        "left quadrangular membrane",
+        "right quadrangular membrane"
+      ],
+      "after": [
+        "epiglottis",
+        "left arytenoid cartilage",
+        "right arytenoid cartilage",
+        "left corniculate cartilage",
+        "right corniculate cartilage",
+        "left cuneiform cartilage",
+        "right cuneiform cartilage",
+        "thyroid cartilage"
+      ],
+      "says": "The left aryepiglotticus, the right aryepiglotticus, the left quadrangular membrane and the right quadrangular membrane, between the epiglottis and the small cartilages behind it, follow them point by point and are bent as the epiglottis tips. This is drawn, not measured.",
+      "source": "builder: drawn and not measured, so that what joins the epiglottis to the cartilages behind it goes with both"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left mylohyoid",
+        "right mylohyoid",
+        "left geniohyoid",
+        "right geniohyoid",
+        "left digastric",
+        "right digastric",
+        "left stylohyoid",
+        "right stylohyoid",
+        "left stylohyoid ligament",
+        "right stylohyoid ligament",
+        "right intermediate tendon",
+        "left submandibular gland",
+        "right submandibular gland",
+        "left submandibular duct",
+        "right submandibular duct",
+        "left sublingual gland",
+        "right sublingual gland"
+      ],
+      "after": [
+        "hyoid bone"
+      ],
+      "reach": {
+        "from": 0,
+        "to": 25,
+        "source": "builder: by eye, between a smooth stretch of the muscles and their ends at the jaw, which this way slide by up to 7 millimetres"
+      },
+      "says": "The muscles above the hyoid bone go with it where they lie at it, less and less farther away, and not at all from 25 millimetres off; so do the left stylohyoid ligament, the right stylohyoid ligament, the right intermediate tendon, the left submandibular gland, the right submandibular gland, the left submandibular duct, the right submandibular duct, the left sublingual gland and the right sublingual gland. This is drawn, not measured: the muscles are stretched, not shortened, and where they lie at the jaw they slide along it by up to 7 millimetres.",
+      "source": "builder: drawn and not measured; that these muscles draw the hyoid bone up and forward is 3.3"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left sternohyoid",
+        "right sternohyoid",
+        "left omohyoid",
+        "right omohyoid",
+        "left sternothyroid",
+        "right sternothyroid"
+      ],
+      "after": [
+        "hyoid bone",
+        "thyroid cartilage"
+      ],
+      "reach": {
+        "from": 5,
+        "to": 60,
+        "source": "builder: by eye, so that the ends at the breastbone and the shoulder blade stay where they are"
+      },
+      "says": "The sternohyoid and the omohyoid, and the left sternothyroid and the right sternothyroid, go with the hyoid bone and the larynx where they lie at them, less and less farther down, and not at all from 60 millimetres off. This is drawn, not measured.",
+      "source": "builder: drawn and not measured, so that these muscles stay at the parts that they join"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left superior pharyngeal constrictor",
+        "right superior pharyngeal constrictor",
+        "left middle pharyngeal constrictor",
+        "right middle pharyngeal constrictor",
+        "left inferior pharyngeal constrictor",
+        "right inferior pharyngeal constrictor",
+        "pharyngeal raphe",
+        "left palatopharyngeus",
+        "right palatopharyngeus",
+        "left stylopharyngeus",
+        "right stylopharyngeus",
+        "left salpingopharyngeus",
+        "right salpingopharyngeus",
+        "oropharynx",
+        "laryngopharynx"
+      ],
+      "after": [
+        "hyoid bone",
+        "thyroid cartilage",
+        "cricoid cartilage"
+      ],
+      "reach": {
+        "from": 3,
+        "to": 25,
+        "source": "builder: by eye, so that the top of the pharynx and the muscles of the soft palate stay where they are"
+      },
+      "says": "The lower pharynx and its constrictors go up with the larynx and the hyoid bone, less and less higher up, and not at all from 25 millimetres off; so do the pharyngeal raphe, the left palatopharyngeus, the right palatopharyngeus, the left stylopharyngeus, the right stylopharyngeus, the left salpingopharyngeus and the right salpingopharyngeus. This is drawn, not measured.",
+      "source": "builder: drawn and not measured, so that the pharynx stays around the larynx"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "tongue",
+        "left genioglossus",
+        "right genioglossus",
+        "left hyoglossus",
+        "right hyoglossus"
+      ],
+      "after": [
+        "hyoid bone"
+      ],
+      "reach": {
+        "from": 5,
+        "to": 30,
+        "source": "builder: by eye, so that the root of the tongue stays at the hyoid bone and its tip stays where it is"
+      },
+      "says": "The root of the tongue, with the left genioglossus, the right genioglossus, the left hyoglossus and the right hyoglossus, goes with the hyoid bone where it lies at it, and its front stays. This is drawn, not measured: the tongue does not press against the palate here.",
+      "source": "builder: drawn and not measured, so that the tongue stays at the hyoid bone"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "esophagus",
+        "trachea",
+        "tracheal cartilages",
+        "thyroid gland",
+        "left superior parathyroid gland",
+        "right superior parathyroid gland",
+        "left inferior parathyroid gland",
+        "right inferior parathyroid gland"
+      ],
+      "after": [
+        "thyroid cartilage",
+        "cricoid cartilage"
+      ],
+      "reach": {
+        "from": 5,
+        "to": 40,
+        "source": "builder: by eye, so that the oesophagus and the windpipe are stretched over a few centimetres below the larynx"
+      },
+      "says": "The top of the oesophagus, the trachea with the tracheal cartilages, and the thyroid gland with the left superior parathyroid gland, the right superior parathyroid gland, the left inferior parathyroid gland and the right inferior parathyroid gland go up with the larynx where they lie at it, less and less farther down. This is drawn, not measured.",
+      "source": "builder: drawn and not measured, so that the oesophagus and the windpipe stay at the larynx"
+    }
+  ],
+  "faint": {
+    "says": "Everything that takes no part in the swallow is drawn fainter than see-through, so that the throat stands out from the jaw and the neck's muscles around it.",
+    "source": "builder: by eye, so that the hyoid bone and the larynx are seen from the side"
+  },
+  "layers": [
+    "skeleton",
+    "muscles",
+    "organs"
+  ],
+  "frame": {
+    "name": "the throat",
+    "parts": [
+      "hyoid bone",
+      "thyroid cartilage",
+      "cricoid cartilage",
+      "epiglottis",
+      "soft palate"
+    ]
+  },
+  "notShown": [
+    {
+      "says": "Everything here is from a made up text, written for a trial of this app on 2026-12-16 under an invented author's name. It describes no measured body: do not learn the swallow from it.",
+      "source": "nobody: the text's own first paragraph, which says that it is made up"
+    },
+    {
+      "says": "The soft palate does not rise, and the tongue does not press against the palate or push: the text gives no measure for either. The levator veli palatini is marked while it works, and the palate stands still.",
+      "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "The mouthful, which passes down the pharynx into the oesophagus: nothing flows in this app. The constrictors are marked in their turn, but the pharynx does not narrow.",
+      "source": "nobody: 3.2 and 3.3; the drawing leaves the mouthful and the squeeze out"
+    },
+    {
+      "says": "The small thyro-epiglottic ligament marks where the epiglottis is hinged, and so it stands still while the larynx rises: it is left behind by up to 18 millimetres, drawn faint.",
+      "source": "builder: a hinge is found at a part that no change moves"
+    },
+    {
+      "says": "The muscles above and below the hyoid bone are drawn stretched where they follow it, not shortened where they work. The nerves, the vessels and the skin of the neck stand still where they are switched on.",
+      "source": "builder: from what this drawing leaves out"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+diff --git a/README.md b/README.md
+index 5be053c..f10b6a2 100644
+--- a/README.md
++++ b/README.md
+@@ -4,7 +4,7 @@ An open-source 3D model of the human body that runs in a web browser. Switch lay
+ 
+ **Try it:** https://edwardansberg.github.io/open-human-body/
+ 
+-**Status: early.** The body can be explored, moved at its joints, set walking and running on the spot and shown breathing, with its heart beating and after a meal, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
++**Status: early.** The body can be explored, moved at its joints, set walking and running on the spot and shown breathing, with its heart beating, after a meal and blinking, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
+ 
+ ## Run it
+ 
+@@ -97,7 +97,7 @@ What this is and is not:
+ 
+ ## Processes of the body
+ 
+-In the Move mode, under "Processes": "Quiet breathing", "A deep breath", "The heart's beat" and "After a meal". Each is something the body does in a round that repeats. "Play" and "Pause", a slider over the round, three speeds, "Go to …" for the view, and a link that holds the process and the place in its round. The parts that the text names stand out, solid or, where the panel says so, see-through; everything else is see-through or fainter still; the parts at work in each part of the round are marked, and a list names each with what it does and the passage it follows. Under "How it is drawn" the panel says of every moved part what moves it and where the number is from, and under "Not shown" what the drawing leaves out.
++In the Move mode, under "Processes": "Quiet breathing", "A deep breath", "The heart's beat", "After a meal" and "Blinking". Each is something the body does in a round that repeats. "Play" and "Pause", a slider over the round, three speeds, "Go to …" for the view, and a link that holds the process and the place in its round. The parts that the text names stand out, solid or, where the panel says so, see-through; everything else is see-through or fainter still; the parts at work in each part of the round are marked, and a list names each with what it does and the passage it follows. Under "How it is drawn" the panel says of every moved part what moves it and where the number is from, and under "Not shown" what the drawing leaves out.
+ 
+ What this is and is not:
+ 
+@@ -107,7 +107,8 @@ What this is and is not:
+ - A deep breath: the breastbone rises by 30 millimetres and goes forward by 14, Gray's measures of its top piece, and the dome goes down by 30, his measure too. Every rib but the last turns about its end at the spine, and the collarbones turn with the breastbone; how far each rib turns is this app's, set so that the breastbone goes where Gray puts it. The chest's muscles do not rise with the ribs: they are drawn faint and the ribs pass through them, and the skin, where it is switched on, stands still too. The liver, the stomach, the spleen and the heart follow the diaphragm and are drawn out of their shape where its edge rises with the ribs; the panel says so. The widening of the chest that Gray measures is not shown, and the 8 seconds of the breath are the app's, so the first speed reads "As played".
+ - The heart's beat: the atria contract, then the ventricles, then the whole heart rests, in Gray's times of one beat of 0.8 seconds. The blood in each chamber shrinks by the share that groups of healthy adults were measured to empty (Zhan and others, 2016; Maceira and others, 2016; both in the Journal of Cardiovascular Magnetic Resonance, CC BY), and the walls follow it. The blood that comes from the body is drawn blue and the blood from the lungs red: that is a convention of drawing, and the panel says so. The valves do not open or shut.
+ - "After a meal": nothing moves. The organs are marked in their turn from the stomach to the end of the fast that follows, in the order of Gray and of a review of today (Dimitriadis and others, Nutrients 13(1):159, 2021, CC BY 4.0). A second mark says whether an organ takes something up or stores it, gives something out, or works; where a row's words leave that open, the choice is the app's and the row says so. Twelve hours are drawn into 24 seconds, so the first speed reads "As played". The body's fat is named in words: the model has none.
+-- No text other than these is behind a number. A number that no text gives is marked "set by the builder" in the panel.
++- Blinking: the tarsal plates of the upper lids go down by 9 millimetres and come back, and the lids' palpebral muscle, the front of the levator and the skin of the lids go with them; the lower lids and the eyes stand still. Every row and number is from a text that was written for a trial of this app's documents on 2026-12-16 and is marked as made up (`docs/trial/blinking-text.md`): it describes no measured body, and the panel says so under "Not shown". The superior tarsal muscle is named in words: the model has none.
++- No text other than these, and the made-up text of "Blinking", is behind a number. A number that no text gives is marked "set by the builder" in the panel.
+ - Nobody with anatomical or medical training has checked the files.
+ 
+ ## For developers and AI agents
+diff --git a/docs/dev/scripting-api.md b/docs/dev/scripting-api.md
+index d9efbf3..1c6aa78 100644
+--- a/docs/dev/scripting-api.md
++++ b/docs/dev/scripting-api.md
+@@ -24,7 +24,7 @@ The page keeps its shareable state in the hash and reads it on load:
+ - `mode`: `fly`, or absent for orbit.
+ - `ghost`: `1` when see-through mode is on.
+ - `move`: the Move mode is on; `rest`, or the joints that are away from rest, as `left-elbow.flexion:90`.
+-- `stride`: a predefined movement and the place in its stride in per cent, paused: `stride=walking:35`, `stride=running:43`. A process of the body is opened by the same key, with the place in its round: `stride=breathing:43`, `stride=deep-breath:50`, `stride=heartbeat:30`, `stride=after-a-meal:40`.
++- `stride`: a predefined movement and the place in its stride in per cent, paused: `stride=walking:35`, `stride=running:43`. A process of the body is opened by the same key, with the place in its round: `stride=breathing:43`, `stride=deep-breath:50`, `stride=heartbeat:30`, `stride=after-a-meal:40`, `stride=blinking:2.5`.
+ 
+ Changing only the hash does not reload the page. Call `location.reload()` afterwards, or use the methods below.
+ 
+@@ -43,7 +43,7 @@ Changing only the hash does not reload the page. Call `location.reload()` afterw
+ - `app.goToPlace(id)`: a place from `src/content/places.ts`. `app.resetView()`.
+ - `await app.setMoveMode(true | false)`: the Move mode; on, it loads the joints and shows bones and muscles. `app.setJointAngle('left-elbow', 'flexion', 90)`: degrees from the rest position, held within the typical range; a negative number is the opposite movement. `app.restJoints()`. `app.showMovement('left-clavicle', 'protraction')` flies the view to where that movement is seen, from the front or from the joint's side; setting an angle never moves the view, from a script or by a slider. `app.showHelps('left-clavicle', 'protraction')` says whether a movement of that pair could not be seen as the view stands and would be seen there; the panel makes the "Show" button stand out by it. `app.state().move` shows the mode, the degrees of each moved joint (`joints`), the movement that is being made (`movement`) and every joint that is away from rest with the movement it is marked for (`marked`, the one being made first). Joints are `left-` or `right-` with `clavicle`, `scapula`, `shoulder`, `elbow`, `forearm`, `wrist`, `fingers`, `thumb`, `hip`, `knee`, `ankle`, `sole`, `toes` and `big-toe`, and `trunk`, `neck` and `jaw` without a side; their axes are in `public/data/joints.json`, and a joint has a slider for each axis that its table in `src/content/movements/` has. The knee's `medial rotation` goes only as far as the knee is bent: set `flexion` first. More in [add-a-movement.md](add-a-movement.md).
+ - `await app.chooseAnimation('walking')`, or `'running'`: a predefined movement from `src/content/animations.ts`; it switches the Move mode on, puts every joint to rest and sets the body to the start of the stride, paused, or to a per cent given as the second argument; it resolves when the body stands in that pose. `await app.chooseAnimation(null)` leaves it. While one is chosen, `setJointAngle` throws. `app.state().stride` then holds, beside `id`, `at`, `playing`, `speed`, `phases` and `posesPerSecond`: `pose`, the angle of every joint the file moves, in degrees from the standing body; `working`, the rows that hold, and `marked`, the names of the marked parts; `clearance`, how high each foot's lowest point is above the floor, in metres by side; `lift`, by how much the app lifted the whole body to set the lower foot on the floor, or along the arc of a free fall while no foot is on the ground; `onGround`, the sides whose foot is on the ground as the file says it in its field `ground` (from which per cent of the stride to which the right foot is on the ground; the left follows half a stride later), none in a float, and both for a file without that field; `beyond`, the tracks that go further than the model's joint does, as the file says it (`"hip flexion back 3.5"`), empty for a movement that stays within the limits. `app.setStride(35)`: the place in the stride in per cent, for the right leg; it stops the play. `app.playStride(true | false)`. `app.setStrideSpeed(0.5)`: 1 is the speed of life. `app.showStride('side' | 'front')`: turns the view to the whole body; on a narrow window, and on a wide one where the feet would come under the legend's box, the feet and the floor are put above the legend, as far as four tenths of the view's height allow; nothing else of these moves the view. `app.state().stride` is null while no movement is chosen. Of its fields, `phases` is the named part of the stride for `right` and `left`, and `posesPerSecond` is counted over the last two seconds of the play and null before. See [add-an-animation.md](add-an-animation.md).
+-- `await app.chooseAnimation('breathing')`, or `'deep-breath'`, `'heartbeat'`, `'after-a-meal'`: a process of the body from `src/content/processes.ts`, chosen, stepped, played and left by the same calls as a movement: `setStride`, `playStride`, `setStrideSpeed`, `chooseAnimation(null)`. It switches on the layers the process names and draws solid those parts that take part whose entry in the file does not say that they are drawn see-through (for quiet breathing the diaphragm and the five lobes of the lungs); every other part is see-through, the bones too, or fainter still where the file has `faint`, as the deep breath, the heart's beat and "After a meal" have. It moves no joint, and `setJointAngle` throws while a process is chosen; the view stays where it is. `app.showFrame()` turns the view to the process's own frame, for breathing the chest from the front, and puts it above the legend on a narrow window; it throws while no process is chosen, as `showStride` is for a movement. `app.state().stride` of a process holds `id`, `at`, `playing`, `speed` and `posesPerSecond` as for a movement, and beside them: `round`, the word for one round of it (`"breath"`), by which a process is told from a movement; `phase`, the id of the named part of the round; `working`, the names of the rows at work, `differs`, those of them where the text of 1918 and the text of today differ, `takesUp` and `givesOut`, those of them that carry one of a process's two marks of its own, and `marked`, the parts they mark; `takesPart`, every part the process names, and `seeThrough`, those of them that are drawn see-through; `curves`, where each of the file's curves stands, by its id (`depth` from 0 to 1 for breathing); `moved`, by a part's name how far its farthest point lies from its place at rest, in millimetres; `waiting`, the parts of the file's changes that are not loaded: such a part stands still, and a change that misses one of the parts that hold it or lead it moves nothing until they have arrived; `preparedMs`, how long the app took to sort each moved point to its neighbours before the first pose. A click selects a solid or a marked part first, through the see-through parts in front of it, as under "See through"; where no solid part lies under the click, it selects the nearest see-through part, whether that takes part or not.
++- `await app.chooseAnimation('breathing')`, or `'deep-breath'`, `'heartbeat'`, `'after-a-meal'`, `'blinking'`: a process of the body from `src/content/processes.ts`, chosen, stepped, played and left by the same calls as a movement: `setStride`, `playStride`, `setStrideSpeed`, `chooseAnimation(null)`. It switches on the layers the process names and draws solid those parts that take part whose entry in the file does not say that they are drawn see-through (for quiet breathing the diaphragm and the five lobes of the lungs); every other part is see-through, the bones too, or fainter still where the file has `faint`, as the deep breath, the heart's beat and "After a meal" have. It moves no joint, and `setJointAngle` throws while a process is chosen; the view stays where it is. `app.showFrame()` turns the view to the process's own frame, for breathing the chest from the front, and puts it above the legend on a narrow window; it throws while no process is chosen, as `showStride` is for a movement. `app.state().stride` of a process holds `id`, `at`, `playing`, `speed` and `posesPerSecond` as for a movement, and beside them: `round`, the word for one round of it (`"breath"`), by which a process is told from a movement; `phase`, the id of the named part of the round; `working`, the names of the rows at work, `differs`, those of them where the text of 1918 and the text of today differ, `takesUp` and `givesOut`, those of them that carry one of a process's two marks of its own, and `marked`, the parts they mark; `takesPart`, every part the process names, and `seeThrough`, those of them that are drawn see-through; `curves`, where each of the file's curves stands, by its id (`depth` from 0 to 1 for breathing); `moved`, by a part's name how far its farthest point lies from its place at rest, in millimetres; `waiting`, the parts of the file's changes that are not loaded: such a part stands still, and a change that misses one of the parts that hold it or lead it moves nothing until they have arrived; `preparedMs`, how long the app took to sort each moved point to its neighbours before the first pose. A click selects a solid or a marked part first, through the see-through parts in front of it, as under "See through"; where no solid part lies under the click, it selects the nearest see-through part, whether that takes part or not.
+ - `app.boundsOf(id)`: `{ min, max }` in metres for a part or a set, or null.
+ - `app.partAt(clientX, clientY)`: the part a click at that screen position would select, or null.
+ - `app.state()`: a plain snapshot: layers with status, selection, mode, view, `flying`, counts of hidden and visible parts, frames drawn.
+diff --git a/index.html b/index.html
+index a6c239e..ebd8c8f 100644
+--- a/index.html
++++ b/index.html
+@@ -184,6 +184,12 @@
+           a second mark says whether an organ takes something up or stores it, gives something out, or works. Twelve
+           hours are drawn into 24 seconds. The body's fat is named in words: the model has none.
+         </dd>
++        <dt>Blinking</dt>
++        <dd>
++          The upper lids fall over the eyes in a tenth of a second and rise again in two, once every 4 seconds; the
++          lower lids and the eyes stand still. The text behind it was made up for a trial of this app and describes no
++          measured body.
++        </dd>
+       </dl>
+       <p>
+         To go inside the nose or the ear, pick it under <em>Places</em>, or scroll into it and switch to fly mode. A
+diff --git a/src/content/processes.ts b/src/content/processes.ts
+index 39aceac..2206fc6 100644
+--- a/src/content/processes.ts
++++ b/src/content/processes.ts
+@@ -11,6 +11,7 @@ import breathing from './processes/breathing.json';
+ import deepBreath from './processes/deep-breath.json';
+ import afterAMeal from './processes/after-a-meal.json';
+ import heartbeat from './processes/heartbeat.json';
++import blinking from './processes/blinking.json';
+ 
+ /** A number that a source gives for a place in the round. */
+ export interface ProcessKey {
+@@ -231,4 +232,4 @@ export interface Process {
+ }
+ 
+ /** In the order of the panel. */
+-export const PROCESSES: readonly Process[] = [breathing as Process, deepBreath as Process, heartbeat as Process, afterAMeal as Process];
++export const PROCESSES: readonly Process[] = [breathing as Process, deepBreath as Process, heartbeat as Process, afterAMeal as Process, blinking as Process];
+diff --git a/tests/process.test.ts b/tests/process.test.ts
+index 26dfd1f..27e7351 100644
+--- a/tests/process.test.ts
++++ b/tests/process.test.ts
+@@ -832,3 +832,75 @@ describe('after a meal', () => {
+   });
+ });
+ 
++
++// Criterion P2 for blinking: the parts that the trial's made-up text names (docs/trial/blinking-text.md, 2.2 to 2.4),
++// written out here from the model's names and not from the file. The text names three things the model does not
++// have as parts of their own: the eyeball (the model has its cornea and sclera), the skin of the upper lid (the
++// model has one skin for the whole body) and the superior tarsal muscle (none).
++describe('blinking', () => {
++  const blink = PROCESSES.find((p) => p.id === 'blinking')!;
++  const both = (f: (side: string) => string[]) => ['left', 'right'].flatMap(f);
++  const named = [
++    ...both((side) => [`tarsal plate of ${side} upper eyelid`, `tarsal plate of ${side} lower eyelid`, `${side} cornea`, `${side} sclera`]),
++    ...both((side) => [`${side} palpebral part of orbicularis oculi`, `${side} orbital part of orbicularis oculi`, `${side} levator palpebrae superioris`]),
++    ...both((side) => [`${side} lacrimal gland`, `${side} lacrimal lake`]),
++    'skin',
++  ];
++  const inModel = new Map(index.parts.map((part) => [part.name, part]));
++  const taking = new Set(takingPart(blink));
++
++  it('names under "takes part" every part that the text names and the model has, and only the levator\'s tendon beside them', () => {
++    for (const name of named) expect(inModel.has(name), `${name} is in the model`).toBe(true);
++    expect(named.filter((name) => !taking.has(name))).toEqual([]);
++    expect([...taking].filter((name) => !named.includes(name))).toEqual(['tendon of right levator palpebrae superioris']);
++    expect(index.parts.filter((part) => /superior tarsal/.test(part.name))).toEqual([]);
++    for (const entry of blink.takesPart) expect(entry.source, entry.name).toMatch(/^nobody: /);
++    for (const row of blink.rows) expect(row.source, row.name).toMatch(/^nobody: /);
++  });
++
++  it('is written from the made-up text alone, and says so in its source, its "about" and the first line of "Not shown"', () => {
++    expect(Object.keys(blink.sources)).toEqual(['nobody']);
++    expect(blink.sources.nobody).toMatch(/MADE UP/);
++    expect(blink.about).toMatch(/made up/);
++    expect(blink.notShown[0]!.says).toMatch(/made up/);
++  });
++
++  it('closes the lid in the text\'s first 2.5 per cent, opens it by 7.5, and holds it open for the rest', () => {
++    expect(blink.round.seconds).toBe(4);
++    expect(blink.phases.map((phase) => [phase.id, phase.from, phase.to])).toEqual([
++      ['closing', 0, 2.5],
++      ['opening', 2.5, 7.5],
++      ['open', 7.5, 100],
++    ]);
++    const closed = blink.curves.find((curve) => curve.id === 'closed')!;
++    expect(curveValue(closed, 0)).toBe(0);
++    expect(curveValue(closed, 2.5)).toBe(1);
++    expect(curveValue(closed, 7.5)).toBe(0);
++    for (let at = 7.5; at < 100; at += 0.5) expect(curveValue(closed, at), `at ${at}`).toBe(0);
++    const down = blink.changes[0]!;
++    expect(down.kind === 'shift' && down.direction === 'down' && down.millimetres).toBe(9);
++    expect(down.source).toMatch(/^nobody: 2\.2/);
++  });
++
++  it('marks the closing muscle while the lid closes and the raising muscle after, and names the superior tarsal muscle in words', () => {
++    const marked = (at: number) => rowsAt(blink, at).filter((row) => row.marks !== false).flatMap((row) => row.parts);
++    expect(marked(1)).toEqual(['left palpebral part of orbicularis oculi', 'right palpebral part of orbicularis oculi']);
++    expect(marked(5)).toEqual(['left levator palpebrae superioris', 'right levator palpebrae superioris', 'tendon of right levator palpebrae superioris']);
++    expect(marked(50)).toEqual(['left levator palpebrae superioris', 'right levator palpebrae superioris', 'tendon of right levator palpebrae superioris']);
++    const tarsal = blink.rows.find((row) => row.name === 'The superior tarsal muscle')!;
++    expect(tarsal.parts).toEqual([]);
++    expect(rowsAt(blink, 50)).toContain(tarsal);
++    expect(rowsAt(blink, 5)).not.toContain(tarsal);
++    // The orbital part takes no part in a quiet blink: no row, and drawn see-through.
++    expect(blink.rows.flatMap((row) => row.parts).filter((name) => name.includes('orbital part'))).toEqual([]);
++    expect(takingPart(blink, 'see-through')).toContain('left orbital part of orbicularis oculi');
++    for (const row of blink.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
++  });
++
++  it('moves the upper lids and what goes with them, and never the lower lids, the eyes or the tear glands', () => {
++    const moved = new Set(blink.changes.flatMap((change) => change.parts));
++    for (const still of both((side) => [`tarsal plate of ${side} lower eyelid`, `${side} cornea`, `${side} sclera`, `${side} lacrimal gland`, `${side} lacrimal lake`, `${side} orbital part of orbicularis oculi`]))
++      expect(moved.has(still), still).toBe(false);
++    expect(movedAlong(blink)).toEqual([]);
++  });
++});

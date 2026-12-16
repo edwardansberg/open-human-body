@@ -1,72 +1,89 @@
 # Add an Animation
 
-A predefined movement of the Move mode, such as walking: the body goes through one stride again and again, a person can stop it and step through it with a slider, and the muscles that work at each place of the stride are marked. This page says how to add one. It is written so that you need nothing else: no other page, and no knowledge of the code.
+A predefined movement of the Move mode, such as walking: the body goes through one stride again and again, a person can stop it and step through it with a slider, and the muscles that work at each place of the stride are marked. This page says how to add one. Read the [handbook](handbook.md) first: it says how to install and run the app, whose word each step needs, how to look at the result, and which documents name every movement and must name yours. For the file itself you need nothing else: no other page, and no knowledge of the code.
 
-An animation is one data file. You write the file, add one line to a list, run two commands, and look at the result. You do not change the code of the app.
+An animation is one data file and one line in a list. You do not change the code of the app. The other places that must name your movement, and which of them a test holds, are in the [handbook](handbook.md#what-to-bring-up-to-date).
 
 Read first what an animation is and is not. It is a drawing from numbers that a named text gives, not a simulation. The app turns each joint to the angle the file gives for that moment; it knows nothing of forces, weight or balance. The muscles that are marked are the ones a text names, not ones the app works out.
 
 ## The pieces
 
 - `src/content/animations/<id>.json`: your file. One file per movement. `walking.json` is the example to copy from; `running.json` is the example of a movement from measured curves, in which the body leaves the ground and two joints go further than the model's. Its five tracks are not written by hand: `tools/running/keys.mjs` writes them from the mean curves in `tools/running/measures.json` (`node tools/running/keys.mjs --write`), and `tests/running-keys.test.ts` fails when the file's tracks are not what the tool gives. Do not change those keys by hand. The tool's way from a curve to keys: a key at every fifth per cent of the stride and at every turning point of the curve, and more keys until the app's curve through them lies within half a degree of the measured curve at every whole per cent. A new movement from measured curves needs its own such script and test; a movement from a text's named moments needs none.
-- `src/content/animations.ts`: the list `ANIMATIONS` and the meaning of every field. Add your file there: one `import` line and its name in the list. The order of the list is the order of the buttons.
-- `tests/stride.test.ts`: checks every file of the list. Run it alone with `npx vitest run tests/stride.test.ts`. A failure names the row or the key; some say only "expected 0 to be 1" after the name, which means: this part, or this place of the stride, was found that many times and should be found once. A file that passes is well formed. The test cannot tell whether your reading of the text is right.
-- `src/model/stride.ts`, `src/app.ts`, `src/ui/move-panel.ts`: the curve, the play and the panel. A new file does not touch them. If your movement needs something they cannot do (below, "What a file cannot say"), stop and say so before you change them.
+- `src/content/animations.ts`: the list `ANIMATIONS` and the meaning of every field. Add your file there: one `import` line and its name in the list; what its place in the list decides is in the [handbook](handbook.md#what-to-bring-up-to-date).
+- `tests/stride.test.ts`: checks every file of the list. The [handbook](handbook.md#install-and-run) says how to run it alone. A failure names the row or the key; some say only "expected 0 to be 1" after the name, which means: this part, or this place of the stride, was found that many times and should be found once. A file that passes is well formed. The test cannot tell whether your reading of the text is right.
+- `src/model/stride.ts`, `src/app.ts`, `src/ui/move-panel.ts`: the curve, the play and the panel. A new file does not touch them. If your movement needs something they cannot do (below, "What a file cannot say"), that is a change of the code, and the [handbook](handbook.md#which-guide) says what to do before you make it.
 
 ## Before you write: the source
 
-Every number and every row of muscles needs a text that says it, and you must have read that text yourself, in this session. Do not write from memory, however sure you are.
+Every row of muscles, and every number that you do not set yourself, rests on a text; a number that you set is marked as `sources` below says.
 
-- A new text is a new source, and a new source needs the owner's word before you use it. Ask, and name: author, title, year, where it can be read, and what its licence allows.
-- Take facts only: a number of degrees, a per cent of the stride, which muscle works when and what it does. Say them in your own words. Copy none of the text's sentences, tables or figures into the repository, unless its licence allows it and the owner has said yes.
-- A data set (measured curves as files) is a download. A download needs the owner's word, and the owner asks the human. Numbers that you read from a published table and cite are not a download. A data set whose licence asks for credit is named with its authors, its title, its address, its licence with the licence's address, and what you changed, in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog. The dialog is the one place where an animation touches a file of the app: a new item in the list `about-movements` in `index.html`, after the pattern of running's. The test of the credit knows running's data set alone; add yours to it. Its own files stay in `.cache/`, which Git ignores.
-- If a site answers an automated reader with a refusal or a check for robots, leave it alone and say so. Do not go around it.
-- One text may be read to compare, and never as a source of rows: StatPearls. Do not read OpenStax "Anatomy and Physiology" at all, to compare or otherwise: its pages say that the book may not be taken into language models without its publisher's permission (the owner session, 2026-12-15, until the human says otherwise).
+- Whose word a new text, a fetch and a download need, which texts you may read, how you read them, and what you may copy: the [handbook](handbook.md), under [Whose word each step needs](handbook.md#whose-word-each-step-needs) and [Texts](handbook.md#texts).
+- A data set (measured curves as files) whose licence asks for credit is named with its authors, its title, its address, its licence with the licence's address, and what you changed, in four places: your file's `sources`, `DATA-LICENSE.md`, `docs/data-sources.md` and the About dialog. In the About dialog that is a new item in the list `about-movements` in `index.html`, after the pattern of running's, and the dialog's sentences that name the movements whose angles or muscles come from such texts. The test of the credit, `tests/running-measures.test.ts` ("have their credit where the app and the repository credit their other sources"), knows running's data set alone; add yours beside it. Its own files stay in `.cache/`, which Git ignores.
 
 ## The file
 
+A whole file that keeps every rule. Its texts and numbers are made up; the test of the movements reads it from this page and holds it to the rules that it holds every file of the list to. `walking.json` and `running.json` are the real ones.
+
 ```json
 {
-  "id": "walking",
-  "name": "Walking",
-  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. ...",
+  "id": "made-up-step",
+  "name": "A made-up step",
+  "about": "A small step on the spot that no text describes, written for this page alone: its texts and its numbers are made up.",
   "sources": {
-    "perry": "Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics ..., 1992; read in ..., https://...",
-    "thompson": "Dave Thompson, Muscle activity during the gait cycle, ..., https://..."
+    "nobody": "Nobody, A Book That Does Not Exist, 1900, a made-up source for this page of the repository and for nothing else"
   },
-  "strideSeconds": { "value": 1.1, "source": "builder: neither text gives the time of a stride; ..." },
+  "strideSeconds": { "value": 1.2, "source": "builder: the made-up text gives no time; 1.2 seconds is set for an easy pace" },
   "phases": [
-    { "id": "loading-response", "name": "Loading response: the heel has landed and the weight comes onto the leg", "from": 0, "to": 12, "source": "thompson: Loading Response (0 to 12 per cent of the cycle)" }
+    { "id": "lift", "name": "Lift: the right thigh rises and comes down again", "from": 0, "to": 50, "source": "nobody: the first chapter, where the step begins" },
+    { "id": "stand", "name": "Stand: the right foot carries the body", "from": 50, "to": 100, "source": "nobody: the first chapter, where the other foot lifts" }
   ],
   "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: the first chapter, the thigh upright as the step begins" },
+        { "at": 25, "degrees": 20, "source": "nobody: the first chapter, the thigh at its highest" },
+        { "at": 50, "degrees": 0, "source": "nobody: the first chapter, the thigh upright again" }
+      ]
+    },
     {
       "joint": "knee",
       "axis": "flexion",
       "keys": [
-        { "at": 0, "degrees": 3, "source": "perry: Stance, Initial Contact (0 to 5 degrees bent; the file takes 3)" },
-        { "at": 12, "degrees": 15, "source": "perry: Stance, Loading Response, and Joint Motion (15 degrees)" }
+        { "at": 0, "degrees": 5, "source": "nobody: the first chapter, the knee nearly straight" },
+        { "at": 25, "degrees": 30, "source": "nobody: the first chapter, the knee bent as the thigh is highest" },
+        { "at": 50, "degrees": 5, "source": "nobody: the first chapter, the knee nearly straight again" }
       ]
     }
   ],
   "muscles": [
     {
-      "name": "quadriceps, as the weight comes on",
-      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
-      "active": [{ "from": 0, "to": 12 }],
-      "does": "the knee bends a little under the body's weight and the four heads hold it back: they keep the leg from folding",
-      "how": "lengthening",
-      "source": "perry: Stance, Loading Response (restrain the knee's bending); thompson: Loading Response (eccentric)"
+      "name": "hip flexors, lifting the thigh",
+      "parts": ["iliacus", "psoas major", "rectus femoris"],
+      "active": [{ "from": 0, "to": 25 }],
+      "does": "they bend the hip and lift the thigh forwards",
+      "how": "shortening",
+      "source": "nobody: the second chapter, the muscles that lift the thigh"
+    },
+    {
+      "name": "gluteus maximus, carrying the body",
+      "parts": ["gluteus maximus"],
+      "active": [{ "from": 25, "to": 75 }],
+      "does": "it holds the hip of the standing leg straight under the body",
+      "how": "holding",
+      "source": "nobody: the second chapter, the muscle of the standing leg"
     }
   ],
   "notShown": [
-    { "says": "The pelvis stands still. In a walking body it drops a little ...", "source": "perry: Functional Elements, Energy Conservation" }
+    { "says": "The pelvis stands still. In the made-up text it tilts a little with each step; this model has no joint for it.", "source": "nobody: the third chapter, the pelvis" }
   ]
 }
 ```
 
 ### `id`, `name`, `about`
 
-`id` is small letters and hyphens (`marching-on-the-spot`) and is also the file's name, the word in a link and the word for `chooseAnimation`. `name` stands on the button. `about` is one or two sentences for the panel: what is played and from which texts.
+`id` is small letters and hyphens (`marching-on-the-spot`), differs from the id of every other movement and every process (`src/content/processes.ts`), and is also the file's name, the word in a link and the word for `chooseAnimation`. `name` stands on the button. `about` is one or two sentences for the panel: what is played and from which texts.
 
 ### The stride and its two sides
 
@@ -78,18 +95,18 @@ Every number and every row of muscles needs a text that says it, and you must ha
 
 ### `sources`
 
-Each text once, under a short key of small letters (`"perry"`). The panel shows the key to the user, with a capital, as the text's name ("Perry: Stance, Midstance"), so take the author's surname or a word of the title. Where a text names no author or publisher, say so in the citation. The value is the full citation: author, title, edition, publisher, year, where you read it, and one sentence on what its licence allows. Every other `source` in the file begins with one of these keys, a colon and a space, and then says where in the text the fact stands: the heading of the passage, the number of the table, the page. Several texts are joined with a semicolon.
+Each text once, under a short key of small letters only, one word (`"perry"`); the citation is more than 60 characters long. The panel shows the key to the user, with a capital, as the text's name ("Perry: Stance, Midstance"), so take the author's surname or a word of the title. Where a text names no author or publisher, say so in the citation. The value is the full citation: author, title, edition, publisher, year, where you read it, and one sentence on what its licence allows. Every other `source` in the file begins with one of these keys, a colon and a space, and then says where in the text the fact stands, in more than ten characters: the heading of the passage, the number of the table, the page. Several texts are joined with a semicolon.
 
 The key `builder` is not listed and means "set by the builder". Use it where no text gives the value, and say why in the same string: `"builder: neither text gives the time of a stride; 1.1 seconds is set for an easy pace"`. The test accepts it for a key of a track, for a part of the stride, for the time of a stride and for an entry of `notShown`. It does not accept it for a row of muscles: a row that no text carries is left out.
 
 ### `strideSeconds`
 
-How long one stride takes at the speed of life. The play keeps this time on every machine. Where no text gives it, it is yours to set: `builder`, with the sentence that no text gives it. Play it at "As in life" and change it until it does not look hurried or slowed; that is all the ground it has, and the source says so.
+How long one stride takes at the speed of life: more than 0.2 and less than 5 seconds. The play keeps this time on every machine. Where no text gives it, it is yours to set: `builder`, with the sentence that no text gives it. Play it at "As in life" and change it until it does not look hurried or slowed; that is all the ground it has, and the source says so. If you cannot look at the app, choose it from what the text says of the pace and say in the source that it was set without a look; it is then one of the things you could not look at ([handbook](handbook.md#look-at-what-you-made)).
 
 ### `ground`, only for a body that leaves the ground
 
 ```
-"ground": { "from": 0, "to": 39, "source": "..." }
+"ground": { "from": 0, "to": 36, "source": "..." }
 ```
 
 Leave it out for a movement in which a foot is always on the ground, as in walking: then the lower foot carries the body at every place, and that is all the app needs.
@@ -178,9 +195,9 @@ In the handover, name every track that passes a limit, with its number, what it 
 
 A text will have the body do things this model cannot. Which of three things you do depends on what the text gives.
 
-1. The text gives angles for a joint or an axis that the model does not have (the pelvis; a single finger). Write a track all the same, with a field `says`: one sentence for the user about what a body does there. Name `joint` and `axis` in plain words (`"pelvis"`, `"backward tilt"`) and write the keys as the text gives them, at least two; a positive number is the movement the axis is named after. The app moves nothing and puts the sentence under "Not shown"; the keys keep the text's numbers for the day the model can. A joint without a side is taken as it stands, not twice. If the model does have the joint and the axis, the track is played and `says` is not shown: the example file carries one on the toes in case a model lacks them.
+1. The text gives angles for a joint or an axis that the model does not have (the pelvis; a single finger). Write a track all the same, with a field `says`: one sentence for the user about what a body does there. Name `joint` and `axis` in plain words (`"pelvis"`, `"backward tilt"`) and write the keys as the text gives them, at least two; a positive number is the movement the axis is named after. The app moves nothing and puts the sentence under "Not shown"; the keys keep the text's numbers for the day the model can. A joint without a side is taken as it stands, not twice. If the model does have the joint and the axis, the track is played and `says` is not shown: `walking.json` carries one on the toes in case a model lacks them.
 2. The body does something that the drawing does not, and the text gives no angle for it, or it is this app's own doing (the body does not travel; the arms' muscles are not named). Write an entry of `notShown`.
-3. The movement makes no sense without the thing (a jump without leaving the ground). That is the list under "What a file cannot say": stop and ask.
+3. The movement makes no sense without the thing (a jump without leaving the ground). That is the list under "What a file cannot say".
 
 The pelvis is the common case, and it is case 1 or 2, not 3: "as a thigh rises the pelvis tips backwards by about 5 degrees" is a `says` track; "the pelvis drops a little" with no number is a `notShown` entry. The movement is drawn with the pelvis still, and the user is told.
 
@@ -198,7 +215,7 @@ One row for a muscle or a group in one role. The same muscle may have several ro
 
 Ligaments are not marked in an animation.
 
-At every place of the stride at least one row must hold, on either leg, and a test asks for it. The reason is the model's look: while something is marked it draws every other soft part see-through, and where nothing is marked it draws the body solid, so a stretch without a row makes the whole body switch its look, and since the left leg follows half a stride later, at least four times in every stride. If your texts name no muscle for a stretch, do not invent a row: say so to the owner, because the app must then first learn to keep the look. Where a muscle's mark ends although the muscle still works, as with running's quadriceps in the push, say that under `notShown`: a learner reads a missing mark as a resting muscle.
+At every place of the stride at least one row must hold, on either leg, and a test asks for it. The reason is the model's look: while something is marked it draws every other soft part see-through, and where nothing is marked it draws the body solid, so a stretch without a row makes the whole body switch its look, and since the left leg follows half a stride later, at least four times in every stride. If your texts name no muscle for a stretch, do not invent a row: the app must then first learn to keep the look, which is a change of the code, and the [handbook](handbook.md#which-guide) says what to do before you build it. Where a muscle's mark ends although the muscle still works, as with running's quadriceps in the push, say that under `notShown`: a learner reads a missing mark as a resting muscle.
 
 ### `notShown`
 
@@ -213,23 +230,15 @@ Two things the app does by itself, and the panel says so: the body stays on the 
 - An angle that depends on another joint (the knee's turn, which the Move mode allows only while the knee is bent: a track for `knee` `medial rotation` is played without that rule).
 - A body that travels. (One that leaves the ground can be said: `ground`, above.)
 
-If your movement needs one of these, say so and ask before you build it. A pelvis that moves is not on this list: the model cannot move it, and the movement is drawn without it (above, "What the model lacks").
+Each of these is a change of the code, not of a file: the [handbook](handbook.md#which-guide) says what to do before you build it. A pelvis that moves is not on this list: the model cannot move it, and the movement is drawn without it (above, "What the model lacks").
 
 ## Prove it
 
-```
-npm run check     # types, all tests, the build
-npm run smoke     # the built site answers
-npm run dev       # then open http://localhost:5173
-```
-
-Then look at it. In the page: "Move", then the button with your movement's name, then "From the side". Or open it at a place of the stride with a link, which is also how you show somebody what you saw:
+Run the checks and start the app as the [handbook](handbook.md#install-and-run) says, and look at it as it says under "[Look at what you made](handbook.md#look-at-what-you-made)". In the page: "Move", then the button with your movement's name, then "From the side". Or open it at a place of the stride with a link, which is also how you show somebody what you saw: the address that `npm run dev` printed, followed by
 
 ```text
-http://localhost:5173/#layers=skeleton,muscles&move=rest&stride=walking:35
+#layers=skeleton,muscles&move=rest&stride=walking:35
 ```
-
-A link is read when the page loads. Pasted into a tab that already shows the app, it changes nothing until you reload.
 
 From a script (the app is `window.ohb`):
 
@@ -244,7 +253,7 @@ app.state().stride;                   // see below
 await app.chooseAnimation(null);      // leave it: the body goes back to rest
 ```
 
-`chooseAnimation` is the one call to wait for (`await`): it resolves when the body stands in the first pose. After it the other calls take effect at once; you need not wait for a picture before you read the state. `state().stride` holds what an eye cannot judge:
+Of these calls, `chooseAnimation` is the one that waits (`await`): it resolves when the body stands in the first pose. When the numbers of the state are true, and when the picture and the page's text follow, is in the [handbook](handbook.md#look-at-what-you-made). `state().stride` holds what an eye cannot judge:
 
 - `pose`: the angle of every joint that the file moves, at this place, in degrees from the standing body: `{ joint: "right-hip", axis: "flexion", degrees: 20 }`. Compare it with your text at each named moment. An eye tells 85 degrees from 0, not from 90.
 - `working`: the rows that hold here, with their side. `marked`: the names of the parts that are marked. Deep muscles are hidden behind others in the picture; this list is how you know they are marked.
@@ -264,17 +273,12 @@ rows.join('\n');
 
 A foot should be at 0 for as long as your text has it on the ground and above 0 while it swings. In a float both feet should be above 0; a foot at 0 there is one that the arc would have put under the floor, and it tells you that the angles or the time of the float are off. A foot that should stand and hangs, or that should swing and is at 0, is a fault: of a key's place (a foot pointed down before it left the floor), or of the count (above, under `tracks`: "From where a text counts"). The pelvis of this model stands still, so a few millimetres are not a fault; centimetres are.
 
-Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. Try a window 380 pixels wide and a wide one: nothing may run over the side, and after "From the side" and after "From the front" no part of the body lies under the legend.
+Then step through the whole stride with the slider, from the side and from the front, and look for what numbers do not show: a limb that passes through another, a foot turned oddly, a mark on the wrong leg. At both window sizes of the [handbook](handbook.md#look-at-what-you-made) nothing may run over the side, and after "From the side" and after "From the front" no part of the body lies under the legend.
 
 ## Your handover
 
-Say in it:
+The [handbook](handbook.md#your-notes-and-your-handover) says what every handover holds. A movement adds:
 
-- the texts, and that you read each passage yourself in this session; which passages you could not read (figures, pages behind a refusal);
-- how many keys and rows rest on a text and how many are set by the builder, and each of the latter by name. Count by the first word of the source; a key with the text's angle at a place you set counts as the text's, and you give the number of those too. A key that carries a number of yours on top of the text's, as running's 24 keys of the hip carry the count of 14 degrees, is counted apart, with that number named;
+- how you count what rests on a text and what you set: keys and rows, by the first word of the source; a key with the text's angle at a place you set counts as the text's, and you give the number of those too. A key that carries a number of yours on top of the text's, as running's 24 keys of the hip carry the count of 14 degrees, is counted apart, with that number named;
 - where the texts disagree and whom the file follows;
-- every track that passes a limit of the model's joint, with its number and what it rests on;
-- what you looked at in the app, at which window sizes, and what you did not try;
-- what the model does not show.
-
-Nobody trained in anatomy checks these files before a user sees them. What you write is what the user reads.
+- every track that passes a limit of the model's joint, with its number and what it rests on.

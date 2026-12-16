@@ -1,0 +1,329 @@
+{
+  "id": "blinking",
+  "name": "Blinking",
+  "about": "One quiet blink and the open eye that follows it: the upper lids fall over the eyes and rise again, and the lower lids and the eyes stand still. Drawn from a text that was made up for a trial of this app and describes no measured body: see \"Not shown\".",
+  "sources": {
+    "nobody": "Bram Nobody, Notes on the Eye at Work, chapter 2, \"The blink\", 2026; MADE UP: its author and title are invented, it was written for a trial of this repository's documents on 2026-12-16 and describes no measured body; kept in the repository as docs/trial/blinking-text.md, whose words may be cited and quoted in the trial's files"
+  },
+  "round": {
+    "word": "blink",
+    "seconds": 4,
+    "source": "nobody: 2.1, about 15 blinks a minute at rest, so one round lasts about 4 seconds"
+  },
+  "phases": [
+    {
+      "id": "closing",
+      "name": "Closing: the upper lid falls over the eye",
+      "from": 0,
+      "to": 2.5,
+      "source": "nobody: 2.1, the lid closes in about 0.1 seconds, from 0 to 2.5 per cent of the round"
+    },
+    {
+      "id": "opening",
+      "name": "Opening: the upper lid rises again",
+      "from": 2.5,
+      "to": 7.5,
+      "source": "nobody: 2.1, the lid opens again in about 0.2 seconds, from 2.5 to 7.5 per cent of the round"
+    },
+    {
+      "id": "open",
+      "name": "Open: the lid is held up until the next blink",
+      "from": 7.5,
+      "to": 100,
+      "source": "nobody: 2.1, for the rest of the round the eye stands open, from 7.5 to 100 per cent"
+    }
+  ],
+  "takesPart": [
+    {
+      "name": "The upper eyelids, as their tarsal plates",
+      "parts": [
+        "tarsal plate of left upper eyelid",
+        "tarsal plate of right upper eyelid"
+      ],
+      "source": "nobody: 2.2, the upper eyelid falls over the front of the eye, and its stiff tarsal plate goes down"
+    },
+    {
+      "name": "The lower eyelids, as their tarsal plates",
+      "parts": [
+        "tarsal plate of left lower eyelid",
+        "tarsal plate of right lower eyelid"
+      ],
+      "source": "nobody: 2.2, the lower eyelid rises by at most 1 or 2 millimetres and may be taken as still"
+    },
+    {
+      "name": "The eyeballs: the cornea and the sclera",
+      "parts": [
+        "left cornea",
+        "right cornea",
+        "left sclera",
+        "right sclera"
+      ],
+      "source": "nobody: 2.2, the eyeball stays where it is, and so do the cornea and the sclera; the plate glides over the eyeball's curve"
+    },
+    {
+      "name": "The palpebral part of the orbicularis oculi",
+      "parts": [
+        "left palpebral part of orbicularis oculi",
+        "right palpebral part of orbicularis oculi"
+      ],
+      "source": "nobody: 2.3, it closes the lid"
+    },
+    {
+      "name": "The levator palpebrae superioris",
+      "parts": [
+        "left levator palpebrae superioris",
+        "right levator palpebrae superioris",
+        "tendon of right levator palpebrae superioris"
+      ],
+      "source": "nobody: 2.3, it raises the lid again and holds it up; the model has the muscle's tendon as a part of its own on the right side alone"
+    },
+    {
+      "name": "The orbital part of the orbicularis oculi",
+      "parts": [
+        "left orbital part of orbicularis oculi",
+        "right orbital part of orbicularis oculi"
+      ],
+      "seeThrough": "Drawn see-through: by the text it takes no part in a quiet blink, and it lies around the palpebral part, which does the work.",
+      "source": "nobody: 2.3, it takes no part in a quiet blink and closes the eye tightly in a forced one"
+    },
+    {
+      "name": "The lacrimal glands and the lacrimal lakes, between which a blink spreads the tears",
+      "parts": [
+        "left lacrimal gland",
+        "right lacrimal gland",
+        "left lacrimal lake",
+        "right lacrimal lake"
+      ],
+      "source": "nobody: 2.4, each blink spreads the tear film from the lacrimal gland's side toward the lacrimal lake at the inner corner, where the tears drain away"
+    },
+    {
+      "name": "The skin, of which the skin of the upper lids goes down with them",
+      "parts": [
+        "skin"
+      ],
+      "seeThrough": "Drawn see-through: the model has the skin of the whole body as one part, and it would hide the eyes.",
+      "source": "nobody: 2.2, the skin of the upper lid goes down with the plate"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The palpebral part of the orbicularis oculi",
+      "parts": [
+        "left palpebral part of orbicularis oculi",
+        "right palpebral part of orbicularis oculi"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 2.5
+        }
+      ],
+      "does": "closes the lid: it draws the upper lid down over the eye",
+      "source": "nobody: 2.3, the palpebral part closes the lid, from 0 to 2.5 per cent"
+    },
+    {
+      "name": "The levator palpebrae superioris",
+      "parts": [
+        "left levator palpebrae superioris",
+        "right levator palpebrae superioris",
+        "tendon of right levator palpebrae superioris"
+      ],
+      "active": [
+        {
+          "from": 2.5,
+          "to": 100
+        }
+      ],
+      "does": "raises the lid again from 2.5 to 7.5 per cent, and holds it up for the rest of the round; it gives way while the lid closes",
+      "source": "nobody: 2.3, the levator raises the lid from 2.5 to 7.5 per cent and holds it up for the rest of the round"
+    },
+    {
+      "name": "The superior tarsal muscle",
+      "parts": [],
+      "active": [
+        {
+          "from": 7.5,
+          "to": 100
+        }
+      ],
+      "does": "a thin sheet of smooth muscle under the levator: it helps to hold the lid up while the eye is open",
+      "note": "Named in words and not marked: the model has no superior tarsal muscle. The text says that it helps while the eye is open, which is drawn here as the part of the round from 7.5 per cent on.",
+      "source": "nobody: 2.3, the superior tarsal muscle helps to hold the lid up while the eye is open"
+    }
+  ],
+  "curves": [
+    {
+      "id": "closed",
+      "says": "How far the upper lid has fallen: 0 where the eye stands open, 1 where it is closed. The text gives where closing and opening end; the curve between those places is this app's.",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0,
+          "source": "nobody: 2.1, the round is counted from the moment the upper lid begins to fall"
+        },
+        {
+          "at": 2.5,
+          "value": 1,
+          "source": "nobody: 2.1, closing ends at 2.5 per cent"
+        },
+        {
+          "at": 7.5,
+          "value": 0,
+          "source": "nobody: 2.1, opening ends at 7.5 per cent, and the eye stands open for the rest of the round"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "closed",
+      "parts": [
+        "tarsal plate of left upper eyelid",
+        "tarsal plate of right upper eyelid"
+      ],
+      "direction": "down",
+      "millimetres": 9,
+      "held": {
+        "by": [
+          "tarsal plate of left lower eyelid",
+          "tarsal plate of right lower eyelid"
+        ],
+        "from": 2,
+        "to": 10,
+        "source": "builder: the text gives no shape of the closed lid. Where the ends of the upper plate lie within 2 millimetres of the lower plate, at the corners of the eye, they stay with it; beyond 10 millimetres the plate goes the whole way. Held so, the upper plate does not pass over the lower one"
+      },
+      "says": "The tarsal plate of each upper lid goes down by 9 millimetres in its middle and comes back. At the corners of the eye, where it meets the lower lid, it stays, so the plate bends a little, which a stiff plate would not.",
+      "source": "nobody: 2.2, the tarsal plate of the upper eyelid goes down by about 9 millimetres as the eye closes"
+    },
+    {
+      "kind": "shift",
+      "curve": "closed",
+      "parts": [
+        "tarsal plate of left upper eyelid",
+        "tarsal plate of right upper eyelid"
+      ],
+      "direction": "forward",
+      "millimetres": 2,
+      "held": {
+        "by": [
+          "tarsal plate of left lower eyelid",
+          "tarsal plate of right lower eyelid"
+        ],
+        "from": 2,
+        "to": 10,
+        "source": "builder: the text gives no shape of the closed lid. Where the ends of the upper plate lie within 2 millimetres of the lower plate, at the corners of the eye, they stay with it; beyond 10 millimetres the plate goes the whole way. Held so, the upper plate does not pass over the lower one"
+      },
+      "says": "As it goes down, the plate also comes forward by up to 2 millimetres, so that it passes over the curve of the eye instead of through it. Its way is a straight slant, not the eye's curve: about a third of the way down and again on the way up, a few of its points still lie up to 0.2 millimetres inside the eye.",
+      "source": "builder: measured on the model, so that the plate keeps out of the cornea and the sclera; that the plate glides over the eyeball's curve is the text's, 2.2, and it gives no number for it"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left palpebral part of orbicularis oculi",
+        "right palpebral part of orbicularis oculi"
+      ],
+      "after": [
+        "tarsal plate of left upper eyelid",
+        "tarsal plate of right upper eyelid",
+        "tarsal plate of left lower eyelid",
+        "tarsal plate of right lower eyelid"
+      ],
+      "reach": {
+        "from": 3,
+        "to": 12,
+        "source": "builder: by measure on the model, so that the whole of the muscle in the lids goes with its plate and its outer edge stays"
+      },
+      "says": "The palpebral part of the orbicularis oculi lies in both lids and follows their plates, point by point: its upper half goes down with the upper lid, its lower half stays with the lower lid, and it is pressed together at the corners. This is drawn, not measured.",
+      "source": "builder: drawn and not measured; the text says that this muscle closes the lid and not how it moves with it"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left levator palpebrae superioris",
+        "right levator palpebrae superioris",
+        "tendon of right levator palpebrae superioris"
+      ],
+      "after": [
+        "tarsal plate of left upper eyelid",
+        "tarsal plate of right upper eyelid"
+      ],
+      "reach": {
+        "from": 0,
+        "to": 20,
+        "source": "builder: the front of the muscle, within 20 millimetres of the plate, goes with it; the rest, in the back of the orbit, stays. Not from a text"
+      },
+      "says": "The front of the levator palpebrae superioris, where it reaches the upper plate, goes down with it, and the muscle is drawn longer by up to 1.6 times; its back stays. This is drawn, not measured.",
+      "source": "builder: drawn and not measured, so that the muscle that raises the lid stays at the lid; the text says only that it gives way while the lid closes"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "skin"
+      ],
+      "after": [
+        "left palpebral part of orbicularis oculi",
+        "right palpebral part of orbicularis oculi",
+        "tarsal plate of left upper eyelid",
+        "tarsal plate of right upper eyelid",
+        "tarsal plate of left lower eyelid",
+        "tarsal plate of right lower eyelid",
+        "left orbital part of orbicularis oculi",
+        "right orbital part of orbicularis oculi"
+      ],
+      "reach": {
+        "from": 1,
+        "to": 8,
+        "source": "builder: by measure on the model, so that the skin of the lids goes with them and the skin of the brow and the cheek stays"
+      },
+      "says": "The skin of the upper lid goes down with the lid and the muscle under it, point by point; the skin of the lower lid, the brow and the cheek stays. Between the lid and the brow the skin is drawn stretched, up to about 4 times. This is drawn, not measured.",
+      "source": "nobody: 2.2, the skin of the upper lid goes down with the plate; how far around the lid the skin goes with it is the builder's, drawn and not measured"
+    }
+  ],
+  "layers": [
+    "muscles",
+    "organs",
+    "skin"
+  ],
+  "frame": {
+    "name": "the eyes",
+    "parts": [
+      "tarsal plate of left upper eyelid",
+      "tarsal plate of right upper eyelid",
+      "tarsal plate of left lower eyelid",
+      "tarsal plate of right lower eyelid",
+      "left palpebral part of orbicularis oculi",
+      "right palpebral part of orbicularis oculi"
+    ]
+  },
+  "notShown": [
+    {
+      "says": "Everything here rests on a text that was made up for a trial of this app. It describes no measured body, and nobody trained in anatomy has checked this drawing.",
+      "source": "nobody: the note at the head of the text, which calls it made up"
+    },
+    {
+      "says": "The tear film, which each blink spreads over the cornea from the side of the lacrimal gland toward the lacrimal lake, and the tears that drain away there: the model has no tear film, and this app draws nothing that flows.",
+      "source": "nobody: 2.4, the film is not seen as a part"
+    },
+    {
+      "says": "The lower lid rises by 1 or 2 millimetres in a blink; it stands still here, as the text allows.",
+      "source": "nobody: 2.2, the lower eyelid may be taken as still"
+    },
+    {
+      "says": "The superior tarsal muscle, which helps to hold the lid up: the model does not have it. It is named in the list in words.",
+      "source": "builder: from what the model holds; the muscle is named in the text, 2.3"
+    },
+    {
+      "says": "The forced blink, in which the orbital part of the orbicularis oculi closes the eye tightly: only the quiet blink is drawn.",
+      "source": "nobody: 2.3, the orbital part takes no part in a quiet blink"
+    },
+    {
+      "says": "The plate glides over the eye in a slanted straight line and bends at its ends, where in life a stiff plate follows the eye's curve. The lid's other layers and the skin go with it as a drawing; the eyelashes, the lid's crease and the fold of its skin are not drawn.",
+      "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "The text's times are about values: 15 blinks a minute, a closing of about 0.1 seconds and an opening of about 0.2. Blinks in life come at uneven times; here they repeat every 4 seconds.",
+      "source": "nobody: 2.1, the round and its times"
+    }
+  ]
+}

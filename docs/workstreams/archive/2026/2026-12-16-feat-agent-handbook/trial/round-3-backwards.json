@@ -1,0 +1,157 @@
+{
+  "id": "walking-backwards",
+  "name": "Walking backwards",
+  "about": "One stride of slow walking backwards, from the moment the right toes touch the floor behind the body to their next touch. MADE UP: the angles, the time and the muscles are from a text written for a trial of this app, which describes no measured body and whose author and title are invented; the curve between its moments is this app's.",
+  "sources": {
+    "primer": "Ida Nobody, \"Steps Less Taken: An Invented Primer\", chapter 4, \"Walking backwards\", 2026: an invented author and title, with no edition and no publisher; read in this repository, docs/trial/backwards-text.md. MADE UP: written for a trial of this repository's documents, it describes no measured body and is no source of facts about the human body. Its licence: its words may be cited and quoted in the trial's files"
+  },
+  "strideSeconds": {
+    "value": 1.4,
+    "source": "primer: 4.1, The stride (about 1.4 seconds, at about 0.6 metres a second)"
+  },
+  "phases": [
+    {
+      "id": "toe-touch",
+      "name": "Toe touch: the toes have touched the floor behind the body and the heel comes down",
+      "from": 0,
+      "to": 15,
+      "source": "primer: 4.2, The right leg, 0 and 15 per cent; the text names no parts of the stride, so the name is the builder's"
+    },
+    {
+      "id": "taking-the-weight",
+      "name": "Taking the weight: the foot stands flat and the body moves back over it",
+      "from": 15,
+      "to": 40,
+      "source": "primer: 4.2, The right leg, 15 and 40 per cent; the text names no parts of the stride, so the name is the builder's"
+    },
+    {
+      "id": "leaving",
+      "name": "Leaving: the body has passed back over the foot, which ends in front of it as the toes leave the floor",
+      "from": 40,
+      "to": 62,
+      "source": "primer: 4.1, The stride (the foot on the floor up to 62 per cent), and 4.2, The right leg, 40 and 62 per cent; the name is the builder's"
+    },
+    {
+      "id": "early-swing",
+      "name": "Early swing: the foot is off the floor and the knee bends most",
+      "from": 62,
+      "to": 80,
+      "source": "primer: 4.2, The right leg, 62 and 80 per cent; the text names no parts of the stride, so the name is the builder's"
+    },
+    {
+      "id": "late-swing",
+      "name": "Late swing: the leg reaches back for the toes to touch the floor behind the body",
+      "from": 80,
+      "to": 100,
+      "source": "primer: 4.2, The right leg, 80 and 100 per cent; the text names no parts of the stride, so the name is the builder's"
+    }
+  ],
+  "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": -15, "source": "primer: 4.2, The right leg, 0 per cent (the hip stretched backwards by about 15 degrees)" },
+        { "at": 40, "degrees": 0, "source": "primer: 4.2, The right leg, 40 per cent (the hip at 0)" },
+        { "at": 62, "degrees": 20, "source": "primer: 4.2, The right leg, 62 per cent (the hip bent by about 20 degrees)" },
+        { "at": 80, "degrees": 25, "source": "primer: 4.2, The right leg, 80 per cent (the hip bent by about 25 degrees)" }
+      ]
+    },
+    {
+      "joint": "knee",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 10, "source": "primer: 4.2, The right leg, 0 per cent (the knee bent by about 10 degrees)" },
+        { "at": 15, "degrees": 15, "source": "primer: 4.2, The right leg, 15 per cent (the knee bent by about 15 degrees)" },
+        { "at": 40, "degrees": 5, "source": "primer: 4.2, The right leg, 40 per cent (the knee about 5 degrees)" },
+        { "at": 62, "degrees": 10, "source": "primer: 4.2, The right leg, 62 per cent (the knee bent by about 10 degrees)" },
+        { "at": 80, "degrees": 55, "source": "primer: 4.2, The right leg, 80 per cent (the knee bent most, by about 55 degrees)" }
+      ]
+    },
+    {
+      "joint": "ankle",
+      "axis": "dorsiflexion",
+      "keys": [
+        { "at": 0, "degrees": -15, "source": "primer: 4.2, The right leg, 0 per cent (the ankle pointed by about 15 degrees)" },
+        { "at": 15, "degrees": 0, "source": "primer: 4.2, The right leg, 15 per cent (the heel down, the ankle at 0)" },
+        { "at": 62, "degrees": 10, "source": "primer: 4.2, The right leg, 62 per cent (the ankle bent up by about 10 degrees)" }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "name": "calf muscles, as the heel comes down",
+      "parts": ["soleus", "medial head of gastrocnemius", "lateral head of gastrocnemius"],
+      "active": [{ "from": 0, "to": 15 }],
+      "does": "the toes have touched the floor behind the body, and the calf muscles let the heel down onto it",
+      "note": "The text says \"the calf muscles\" and names none of them; the three parts are those that this app's \"Walking\" marks as \"soleus and gastrocnemius\" (walking.json). The text does not say whether they shorten, lengthen or hold here.",
+      "source": "primer: 4.3, The muscles (the calf muscles, 0 to 15 per cent)"
+    },
+    {
+      "name": "quadriceps",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 15, "to": 50 }],
+      "does": "the main work of walking backwards: they straighten the knee and push the body backwards",
+      "note": "The text says \"the quadriceps\"; the four parts are those of the row \"quadriceps femoris\" in this app's table of the knee (knee.json). The text does not say whether they shorten, lengthen or hold.",
+      "source": "primer: 4.3, The muscles (the quadriceps, 15 to 50 per cent)"
+    },
+    {
+      "name": "calf muscles, at the end of the stance",
+      "parts": ["soleus", "medial head of gastrocnemius", "lateral head of gastrocnemius"],
+      "active": [{ "from": 50, "to": 62 }],
+      "does": "the foot stands in front of the body, and the calf muscles lift the toes off the floor",
+      "note": "The text says \"the calf muscles\" and names none of them; the three parts are those that this app's \"Walking\" marks as \"soleus and gastrocnemius\" (walking.json). The text does not say how they lift the toes, nor whether they shorten, lengthen or hold; it has the ankle bent up by about 10 degrees as the toes leave.",
+      "source": "primer: 4.3, The muscles (the calf muscles, 50 to 62 per cent)"
+    },
+    {
+      "name": "hamstrings",
+      "parts": ["long head of biceps femoris", "semitendinosus", "semimembranosus"],
+      "active": [{ "from": 62, "to": 85 }],
+      "does": "they bend the knee in the swing",
+      "note": "The text says \"the hamstrings\"; the three parts are those of the row \"hamstring muscles\" in this app's table of the hip (hip.json).",
+      "source": "primer: 4.3, The muscles (the hamstrings, 62 to 85 per cent)"
+    },
+    {
+      "name": "tibialis anterior",
+      "parts": ["tibialis anterior"],
+      "active": [{ "from": 62, "to": 100 }],
+      "does": "the muscle on the front of the shin holds the foot up through the swing",
+      "note": "The text has the ankle bent up by about 10 degrees as the toes leave and pointed by about 15 as they touch again, and gives no angle between; the ankle's curve through the swing is this app's.",
+      "source": "primer: 4.3, The muscles (the tibialis anterior, 62 to 100 per cent)"
+    },
+    {
+      "name": "erector spinae",
+      "parts": ["iliocostalis lumborum", "iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
+      "active": [{ "from": 0, "to": 100 }],
+      "does": "the long muscles beside the spine keep the trunk upright through the whole stride",
+      "note": "The text says \"the erector spinae\"; the four parts are those of the row \"erector spinae\" in this app's table of the trunk (trunk.json). In this model the trunk does not move.",
+      "source": "primer: 4.3, The muscles (the erector spinae, through the whole stride)"
+    }
+  ],
+  "notShown": [
+    {
+      "says": "The body walks backwards on the spot: it does not travel, and the standing foot slides forwards under it as on a treadmill. The text has the body move backwards over the floor at about 0.6 metres a second.",
+      "source": "primer: 4.1, The stride, and 4.4, What else; that the body stays on the spot is the app's, which never moves the view"
+    },
+    {
+      "says": "The arms do not swing. The text has them swing a little and gives no angles for them.",
+      "source": "primer: 4.1, The stride"
+    },
+    {
+      "says": "The head does not turn. The text has the person look back over a shoulder now and then and gives no angles for the neck.",
+      "source": "primer: 4.4, What else"
+    },
+    {
+      "says": "The feet do not meet the floor as the text has them. The text has each foot on the floor from 0 to 62 per cent of its stride; drawn from its angles, the foot stands from 0 to about 34 per cent only, then hangs up to 5 centimetres above the floor until it leaves, and late in its swing, from about 84 per cent, it comes down to the floor's height, where it should be in the air. When both feet should stand, from 50 to 62 per cent, one of them hangs about 4 centimetres above the floor. The text does not say from where it counts the hip; its numbers are drawn as it gives them.",
+      "source": "builder: measured in the app, the lowest point of each foot at every per cent of the stride, on 2026-12-16"
+    },
+    {
+      "says": "The pelvis stands still. The text says nothing of it, and this model has no joint for it.",
+      "source": "builder: the text gives the pelvis no angle and no word"
+    },
+    {
+      "says": "Only the five muscles or groups that the text names are marked. It names no other, so no muscle of the buttock, of the sole of the foot or of the arms is marked.",
+      "source": "primer: 4.3, The muscles, which names the quadriceps, the calf muscles, the hamstrings, the tibialis anterior and the erector spinae"
+    }
+  ]
+}

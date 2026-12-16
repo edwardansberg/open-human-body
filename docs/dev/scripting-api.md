@@ -1,6 +1,6 @@
 # Scripting API
 
-The running app publishes itself as `window.ohb`. Everything the interface can do, a script can do: in the browser console, in a browser test, or from an AI agent that drives a browser. The object is the `App` instance from `src/app.ts`; this page lists the methods that are meant to be stable.
+The running app publishes itself as `window.ohb`. Everything the interface can do, a script can do: in the browser console, in a browser test, or from an AI agent that drives a browser. The object is the `App` instance from `src/app.ts`; this page lists the methods that are meant to be stable. How an agent gets a browser on the app, sets the window's size and takes a picture, and what it can learn without a browser, is in the [handbook](handbook.md#look-at-what-you-made).
 
 ## Start
 
@@ -26,7 +26,7 @@ The page keeps its shareable state in the hash and reads it on load:
 - `move`: the Move mode is on; `rest`, or the joints that are away from rest, as `left-elbow.flexion:90`.
 - `stride`: a predefined movement and the place in its stride in per cent, paused: `stride=walking:35`, `stride=running:43`. A process of the body is opened by the same key, with the place in its round: `stride=breathing:43`, `stride=deep-breath:50`, `stride=heartbeat:30`, `stride=after-a-meal:40`.
 
-Changing only the hash does not reload the page. Call `location.reload()` afterwards, or use the methods below.
+When the hash is read, and what a changed one does, is in the [handbook](handbook.md#look-at-what-you-made); to show a changed hash, call `location.reload()`, or use the methods below.
 
 ## Methods
 

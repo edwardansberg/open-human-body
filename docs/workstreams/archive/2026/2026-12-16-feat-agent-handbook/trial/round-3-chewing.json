@@ -1,0 +1,560 @@
+{
+  "id": "chewing",
+  "name": "Chewing",
+  "about": "One stroke of chewing bread, from a text written for a trial of this repository: the text is made up and describes no measured body. The lower jaw turns down, glides forward and to the right and comes back, and the muscles that the text names are marked in their turn.",
+  "sources": {
+    "nobody": "Ugo Nobody, \"The Mouth at Work: Invented Notes\", note 5, \"A chewing stroke\", 2026: MADE UP, an invented author and title, written for a trial of this repository and no source of facts about the human body; read in the repository's docs/trial/chewing-text.md; its words may be cited and quoted in the trial's files"
+  },
+  "round": {
+    "word": "stroke",
+    "seconds": 1,
+    "source": "nobody: 5.1, about one stroke a second"
+  },
+  "phases": [
+    {
+      "id": "open",
+      "name": "Opening: the jaw turns down and glides forward",
+      "from": 0,
+      "to": 35,
+      "source": "nobody: 5.1, the jaw opens from 0 to 35 per cent; 5.2, first and second points"
+    },
+    {
+      "id": "close",
+      "name": "Closing: the jaw comes back up and back",
+      "from": 35,
+      "to": 65,
+      "source": "nobody: 5.1, it closes from 35 to 65 per cent; 5.2, first and second points"
+    },
+    {
+      "id": "press",
+      "name": "Pressing: the teeth meet and grind toward the food",
+      "from": 65,
+      "to": 100,
+      "source": "nobody: 5.1, the teeth press together from 65 to 100 per cent; 5.2, third point"
+    }
+  ],
+  "takesPart": [
+    {
+      "name": "The lower jaw",
+      "parts": [
+        "mandible"
+      ],
+      "source": "nobody: 5.2, first point, the lower jaw, the mandible"
+    },
+    {
+      "name": "The lower teeth",
+      "parts": [
+        "left lower central secondary incisor tooth",
+        "left lower lateral secondary incisor tooth",
+        "left lower secondary canine tooth",
+        "left lower first secondary premolar tooth",
+        "left lower second secondary premolar tooth",
+        "left lower first secondary molar tooth",
+        "left lower second secondary molar tooth",
+        "right lower central secondary incisor tooth",
+        "right lower lateral secondary incisor tooth",
+        "right lower secondary canine tooth",
+        "right lower first secondary premolar tooth",
+        "right lower second secondary premolar tooth",
+        "right lower first secondary molar tooth",
+        "right lower second secondary molar tooth"
+      ],
+      "source": "nobody: 5.2, fourth point, the lower teeth go with the jaw"
+    },
+    {
+      "name": "The upper teeth",
+      "parts": [
+        "left upper central secondary incisor tooth",
+        "left upper lateral secondary incisor tooth",
+        "left upper secondary canine tooth",
+        "left upper first secondary premolar tooth",
+        "left upper second secondary premolar tooth",
+        "left upper first secondary molar tooth",
+        "left upper second secondary molar tooth",
+        "right upper central secondary incisor tooth",
+        "right upper lateral secondary incisor tooth",
+        "right upper secondary canine tooth",
+        "right upper first secondary premolar tooth",
+        "right upper second secondary premolar tooth",
+        "right upper first secondary molar tooth",
+        "right upper second secondary molar tooth"
+      ],
+      "source": "nobody: 5.2, fourth point, the upper teeth stand still"
+    },
+    {
+      "name": "The jaw's two joints",
+      "parts": [
+        "left articular capsule of temporomandibular joint",
+        "left articular disc of temporomandibular joint",
+        "left lateral temporomandibular ligament",
+        "right articular capsule of temporomandibular joint",
+        "right articular disc of temporomandibular joint",
+        "right lateral temporomandibular ligament"
+      ],
+      "seeThrough": "Drawn see-through, so that the head of the jaw in each is seen; the capsules are hidden until joint capsules are switched on.",
+      "source": "nobody: 5.2, first point, the line through the jaw's two joints"
+    },
+    {
+      "name": "The skull",
+      "parts": [
+        "ethmoid",
+        "frontal bone",
+        "left inferior nasal concha",
+        "right inferior nasal concha",
+        "left lacrimal bone",
+        "right lacrimal bone",
+        "left maxilla",
+        "right maxilla",
+        "left nasal bone",
+        "right nasal bone",
+        "left palatine bone",
+        "right palatine bone",
+        "left parietal bone",
+        "right parietal bone",
+        "left temporal bone",
+        "right temporal bone",
+        "left zygomatic bone",
+        "right zygomatic bone",
+        "occipital bone",
+        "sphenoid bone",
+        "vomer"
+      ],
+      "seeThrough": "Drawn see-through like the rest of the body: it stands still, and the muscles of the jaw lie over it.",
+      "source": "nobody: 5.2, fourth point, the skull stands still"
+    },
+    {
+      "name": "The lateral pterygoids",
+      "parts": [
+        "left superior head of lateral pterygoid muscle",
+        "left inferior head of lateral pterygoid muscle",
+        "right superior head of lateral pterygoid muscle",
+        "right inferior head of lateral pterygoid muscle"
+      ],
+      "source": "nobody: 5.3, first point"
+    },
+    {
+      "name": "The digastrics and the geniohyoids",
+      "parts": [
+        "left digastric",
+        "left geniohyoid",
+        "right digastric",
+        "right geniohyoid"
+      ],
+      "source": "nobody: 5.3, second point"
+    },
+    {
+      "name": "The temporalis muscles",
+      "parts": [
+        "left temporalis muscle",
+        "right temporalis muscle"
+      ],
+      "source": "nobody: 5.3, third point"
+    },
+    {
+      "name": "The masseters",
+      "parts": [
+        "left superficial part of masseter",
+        "left deep part of masseter",
+        "right superficial part of masseter",
+        "right deep part of masseter"
+      ],
+      "source": "nobody: 5.3, fourth point"
+    },
+    {
+      "name": "The medial pterygoids",
+      "parts": [
+        "left medial pterygoid muscle",
+        "right medial pterygoid muscle"
+      ],
+      "source": "nobody: 5.3, fourth point"
+    },
+    {
+      "name": "The buccinators",
+      "parts": [
+        "left buccinator",
+        "right buccinator"
+      ],
+      "source": "nobody: 5.3, fifth point"
+    },
+    {
+      "name": "The tongue",
+      "parts": [
+        "tongue"
+      ],
+      "seeThrough": "Drawn see-through: the text gives no measure of how it moves, and it stands still here.",
+      "source": "nobody: 5.2, fifth point, the tongue and the cheeks keep the bread between the teeth"
+    }
+  ],
+  "rows": [
+    {
+      "name": "The lateral pterygoids",
+      "parts": [
+        "left superior head of lateral pterygoid muscle",
+        "left inferior head of lateral pterygoid muscle",
+        "right superior head of lateral pterygoid muscle",
+        "right inferior head of lateral pterygoid muscle"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 35
+        }
+      ],
+      "does": "draw the jaw forward as it opens",
+      "source": "nobody: 5.3, first point"
+    },
+    {
+      "name": "The digastrics and the geniohyoids",
+      "parts": [
+        "left digastric",
+        "left geniohyoid",
+        "right digastric",
+        "right geniohyoid"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 35
+        }
+      ],
+      "does": "pull the jaw down as it opens",
+      "source": "nobody: 5.3, second point"
+    },
+    {
+      "name": "The temporalis muscles, closing",
+      "parts": [
+        "left temporalis muscle",
+        "right temporalis muscle"
+      ],
+      "active": [
+        {
+          "from": 35,
+          "to": 65
+        }
+      ],
+      "does": "lift the jaw as it closes",
+      "source": "nobody: 5.3, third point"
+    },
+    {
+      "name": "The temporalis muscles, holding",
+      "parts": [
+        "left temporalis muscle",
+        "right temporalis muscle"
+      ],
+      "active": [
+        {
+          "from": 65,
+          "to": 100
+        }
+      ],
+      "does": "hold the jaw closed while the teeth press together",
+      "source": "nobody: 5.3, third point"
+    },
+    {
+      "name": "The masseters and the medial pterygoids",
+      "parts": [
+        "left superficial part of masseter",
+        "left deep part of masseter",
+        "right superficial part of masseter",
+        "right deep part of masseter",
+        "left medial pterygoid muscle",
+        "right medial pterygoid muscle"
+      ],
+      "active": [
+        {
+          "from": 65,
+          "to": 100
+        }
+      ],
+      "does": "press the teeth together; the masseter is the stronger",
+      "source": "nobody: 5.3, fourth point"
+    },
+    {
+      "name": "The buccinators",
+      "parts": [
+        "left buccinator",
+        "right buccinator"
+      ],
+      "active": [
+        {
+          "from": 65,
+          "to": 100
+        }
+      ],
+      "does": "press the cheek against the teeth",
+      "note": "The model has no part for the cheek itself, so the cheek is not drawn.",
+      "source": "nobody: 5.3, fifth point"
+    },
+    {
+      "name": "The tongue and the cheeks",
+      "parts": [
+        "tongue"
+      ],
+      "active": [
+        {
+          "from": 0,
+          "to": 100
+        }
+      ],
+      "does": "keep the bread between the teeth",
+      "marks": false,
+      "note": "Named and not marked: the text gives no stretch of the round and no measure of how they move, so the tongue stands still here. The model has no part for the cheek.",
+      "source": "nobody: 5.2, fifth point"
+    }
+  ],
+  "curves": [
+    {
+      "id": "open",
+      "says": "How far the jaw is open: 0 with the teeth together, 1 where it is open most, at 35 per cent. The way between the keys is this app's.",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0,
+          "source": "nobody: 5.1, the round is counted from the moment the jaw begins to open"
+        },
+        {
+          "at": 35,
+          "value": 1,
+          "source": "nobody: 5.2, first point, turned down most at 35 per cent"
+        },
+        {
+          "at": 65,
+          "value": 0,
+          "source": "nobody: 5.2, first point, back up by 65 per cent"
+        }
+      ]
+    },
+    {
+      "id": "side",
+      "says": "How far the jaw has gone toward the side of the food: 0 in the middle, 1 at the farthest. The way between the keys is this app's.",
+      "keys": [
+        {
+          "at": 0,
+          "value": 0,
+          "source": "nobody: 5.2, third point, back to the middle by 100 per cent, where the next stroke begins"
+        },
+        {
+          "at": 65,
+          "value": 0,
+          "source": "nobody: 5.2, third point, it goes to the side while the teeth press together, from 65 per cent"
+        },
+        {
+          "at": 82.5,
+          "value": 1,
+          "source": "builder: the text does not say where in pressing the jaw is farthest to the side; set at the middle of it"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "kind": "shift",
+      "curve": "open",
+      "parts": [
+        "mandible"
+      ],
+      "direction": "forward",
+      "millimetres": 4,
+      "says": "The lower jaw glides forward by 4 millimetres as it opens, and back as it closes, in a straight line.",
+      "source": "nobody: 5.2, second point, about 4 millimetres"
+    },
+    {
+      "kind": "shift",
+      "curve": "side",
+      "parts": [
+        "mandible"
+      ],
+      "direction": "right",
+      "millimetres": 3,
+      "says": "While the teeth press together, the lower jaw goes 3 millimetres to the body's right, the side on which the text puts the food, and back to the middle.",
+      "source": "nobody: 5.2, third point, about 3 millimetres toward the side of the food, here the right"
+    },
+    {
+      "kind": "turn",
+      "curve": "open",
+      "parts": [
+        "mandible"
+      ],
+      "hinge": {
+        "by": [
+          "left temporal bone",
+          "right temporal bone"
+        ],
+        "within": 3,
+        "source": "builder: the jaw is hinged at the middle of its points that lie within 3 millimetres of the two temporal bones, the heads of the jaw in its two joints; the 3 millimetres are not from a text"
+      },
+      "about": "left",
+      "far": "down",
+      "each": [
+        {
+          "parts": [
+            "mandible"
+          ],
+          "degrees": 12
+        }
+      ],
+      "says": "The lower jaw turns down by 12 degrees and back, as one stiff piece, about the line from left to right through the middle of its two heads, where the glides have taken them.",
+      "source": "nobody: 5.2, first point, about 12 degrees, about a line through its two joints"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left lower central secondary incisor tooth",
+        "left lower lateral secondary incisor tooth",
+        "left lower secondary canine tooth",
+        "left lower first secondary premolar tooth",
+        "left lower second secondary premolar tooth",
+        "left lower first secondary molar tooth",
+        "left lower second secondary molar tooth",
+        "right lower central secondary incisor tooth",
+        "right lower lateral secondary incisor tooth",
+        "right lower secondary canine tooth",
+        "right lower first secondary premolar tooth",
+        "right lower second secondary premolar tooth",
+        "right lower first secondary molar tooth",
+        "right lower second secondary molar tooth"
+      ],
+      "after": [
+        "mandible"
+      ],
+      "says": "The lower teeth go with the jaw, each point with the points of the jaw nearest to it. Drawn so, their crowns lag behind the turn of the jaw by up to 2 millimetres where it is open most.",
+      "source": "nobody: 5.2, fourth point, the lower teeth go with the jaw; following point by point is this app's way to draw it"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left articular capsule of temporomandibular joint",
+        "left articular disc of temporomandibular joint",
+        "left lateral temporomandibular ligament",
+        "right articular capsule of temporomandibular joint",
+        "right articular disc of temporomandibular joint",
+        "right lateral temporomandibular ligament"
+      ],
+      "after": [
+        "mandible",
+        "left temporal bone",
+        "right temporal bone"
+      ],
+      "says": "The jaw's two joints follow the head of the jaw where they lie at it and stay with the temporal bone where they lie at that, and are stretched between the two. Drawn, not measured.",
+      "source": "builder: drawn and not measured; the text says nothing of how the joints change"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left superior head of lateral pterygoid muscle",
+        "left inferior head of lateral pterygoid muscle",
+        "right superior head of lateral pterygoid muscle",
+        "right inferior head of lateral pterygoid muscle",
+        "left temporalis muscle",
+        "right temporalis muscle",
+        "left superficial part of masseter",
+        "left deep part of masseter",
+        "right superficial part of masseter",
+        "right deep part of masseter",
+        "left medial pterygoid muscle",
+        "right medial pterygoid muscle",
+        "left digastric",
+        "right digastric",
+        "left masseteric fascia",
+        "right masseteric fascia"
+      ],
+      "after": [
+        "left temporal bone",
+        "right temporal bone",
+        "left zygomatic bone",
+        "right zygomatic bone",
+        "sphenoid bone",
+        "left parietal bone",
+        "right parietal bone",
+        "frontal bone",
+        "left maxilla",
+        "right maxilla",
+        "left palatine bone",
+        "right palatine bone",
+        "hyoid bone",
+        "mandible"
+      ],
+      "says": "The temporalis muscles, the masseters, the pterygoids and the digastrics follow the bones at which they lie, point by point, and so do the left masseteric fascia and the right masseteric fascia over the masseters: where a muscle lies nearest the jaw it goes with it, where it lies nearest a bone that stands still, the skull or the hyoid bone, it stays, and between the two it is stretched or pressed together. Drawn, not measured.",
+      "source": "builder: drawn and not measured; the text says nothing of how the muscles change their shape"
+    },
+    {
+      "kind": "follow",
+      "parts": [
+        "left buccinator",
+        "right buccinator",
+        "left geniohyoid",
+        "right geniohyoid",
+        "gingiva of lower jaw",
+        "left mylohyoid",
+        "left genioglossus",
+        "left mentalis muscle",
+        "left depressor labii inferioris",
+        "left depressor anguli oris",
+        "left orbicularis oris muscle",
+        "left platysma",
+        "right mylohyoid",
+        "right genioglossus",
+        "right mentalis muscle",
+        "right depressor labii inferioris",
+        "right depressor anguli oris",
+        "right orbicularis oris muscle",
+        "right platysma"
+      ],
+      "after": [
+        "mandible"
+      ],
+      "reach": {
+        "from": 2,
+        "to": 20,
+        "source": "builder: set so that these thin parts stretch evenly rather than tear; not from a text"
+      },
+      "says": "The buccinators and the geniohyoids follow the jaw as far as they lie near it: fully within 2 millimetres of it, less and less farther away, and not at all beyond 20. Where they are fastened to a bone that stands still, they leave it by up to about 6 millimetres where the jaw is open most. Other soft parts at the jaw follow it in the same way, so that it does not pass through them: the gingiva of lower jaw, and left mylohyoid, left genioglossus, left mentalis muscle, left depressor labii inferioris, left depressor anguli oris, left orbicularis oris muscle, left platysma, right mylohyoid, right genioglossus, right mentalis muscle, right depressor labii inferioris, right depressor anguli oris, right orbicularis oris muscle, right platysma. Drawn, not measured.",
+      "source": "builder: drawn and not measured; the text says nothing of how these parts change their shape, and names only the buccinators and the geniohyoids among them"
+    }
+  ],
+  "drawing": [
+    {
+      "says": "The text names each muscle once and gives no side: the muscles of both sides are marked.",
+      "source": "builder: the text gives no side for the muscles; the food lies on the right"
+    }
+  ],
+  "faint": {
+    "says": "Everything that takes no part is drawn fainter than see-through, so that the jaw, the teeth and the muscles that the text names stand out among the many muscles of the face and the neck.",
+    "source": "builder: by eye, for the many muscles that lie over the jaw"
+  },
+  "layers": [
+    "skeleton",
+    "muscles",
+    "organs"
+  ],
+  "frame": {
+    "name": "the jaw",
+    "parts": [
+      "mandible",
+      "left temporalis muscle",
+      "right temporalis muscle"
+    ]
+  },
+  "notShown": [
+    {
+      "says": "Everything here is from a text made up for a trial of this repository. It describes no measured body; nothing in this process is a fact about chewing.",
+      "source": "nobody: the note at its head: made up, written for a trial"
+    },
+    {
+      "says": "The bread is not drawn: the model has no food. The tongue and the cheeks, which keep it between the teeth, do not move: the text gives no measure of it, and the model has no part for the cheek.",
+      "source": "nobody: 5.2, fifth point"
+    },
+    {
+      "says": "The jaw glides in a straight line and turns about one fixed line; how the heads of the jaw run in their joints is not drawn.",
+      "source": "builder: from what this drawing leaves out"
+    },
+    {
+      "says": "The hyoid bone, the glands, the throat and the skin with the lips stand still, and so do the nerves and vessels in and at the jaw where their layers are switched on: the jaw passes through them.",
+      "source": "builder: from what this drawing leaves out; the text says nothing of these parts"
+    },
+    {
+      "says": "The muscles do not grow thicker as they shorten: they are stretched or pressed by the drawing, not by their work.",
+      "source": "builder: from what this drawing leaves out"
+    }
+  ]
+}
