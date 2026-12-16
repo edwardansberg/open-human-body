@@ -1,13 +1,13 @@
 # Active workstream: feat-arms-core-back
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session's approval of plan-1; the human's answer on fetching
-Next action: Owner session: the human's answer on searching the web and reading pages, quoted; approve plan-1 or change it, with its seven questions. Agent: on approval, slices 1 and 2; slice 0 only after the human's answer.
+State revision: build-1
+Status: Implementing
+Current gate: Slices 1 and 2, approved; slice 0 waits for the human's answer on fetching; slices 3 to 5 for plan-2
+Next action: Agent: slice 1, the deep breath by Wilson 2001, then slice 2. Owner session: the human's answer on fetching, quoted, when it comes.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
-Snapshot observation: 2026-12-16, agent, checkout after main was merged in, clean but for this plan.
+Snapshot observation: 2026-12-16, agent, at `8833179`, clean.
 
 ## Goal and scope
 
@@ -30,6 +30,7 @@ Plan-1 says that the goal may fill the gap only in part, as the texts allow.
 - The owner session, 2026-12-16: plan this goal by the plan playbook for its approval; any download goes through it to the human.
 - The owner session, 2026-12-16, with its acceptance of goal 8: "Do not search the web for goal 10 until the human answers; I have put that question to them. ... Until their answer reaches you through me, quoted, fetch nothing". Meanwhile, plan what needs no new text. "If the angles must be read again from the paper, that waits with the rest."
 - Decided by the builder, in plan-1: the sixteen angles stand on goal 7's reading of the paper on 2026-12-15 and need no new reading.
+- The owner session, 2026-12-16, at `8833179`: plan-1 approved for slices 1 and 2; yes to the change of the rows' form, the speed work (stop and ask if no change in sight brings a pose to 70 ms), the builder's yardsticks, and 0.10.0; Wikipedia's "Running" not as a source of angles or times. Its words and its watcher's sample: [approval](/docs/workstreams/active/feat-arms-core-back/approval.md), [sample](/docs/workstreams/active/feat-arms-core-back/watcher-sample.md).
 - Still in force:
   - OpenStax is not read;
   - a text not under an open licence is cited for facts, no copy kept;
@@ -44,7 +45,10 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - [x] Cheap measures of speed and of the hand's place: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md).
 - [x] Plan-1 written and read by two readers; their 38 findings answered: [review](/docs/workstreams/active/feat-arms-core-back/review.md).
 - [ ] Slice 0, the sources: waits for the human's answer on fetching.
-- [ ] Slices 1 to 5, on approval.
+- [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
+- [ ] Slice 1, the deep breath by the paper of 2001.
+- [ ] Slice 2, the groundwork.
+- [ ] Slices 3 to 5: wait for plan-2.
 
 ## Evidence and unresolved risks
 
@@ -54,4 +58,4 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 
 ## Human review and next gate
 
-The owner session's approval of plan-1, and the human's answer on fetching. Plan-1's candidate is the commit that carries it on `dev/feat-arms-core-back`.
+Walking's handover after slice 3, for the owner session's look. Before it, the human's answer on fetching and plan-2's approval.
