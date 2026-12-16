@@ -212,3 +212,26 @@ Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-1-blinki
 ## Round 1: the documents mended
 
 From both agents: the handbook now says where a small change is committed and what it does if the task forbids a branch; that a small change leaves the record and the briefing alone; that the field notes are the builder's. No document was found false. Neither agent read a file outside its copy but the tool's own saved output, used the network, or changed a file outside the lists that the handbook names. Both agents brought the README, the help dialog and the scripting page up to date, which the guides before this goal did not ask for.
+
+## Round 2, the exit evidence: set before it began
+
+Date: 2026-12-16. Both copies made by the builder's script from `4f821b2`, round 1's commit, as round 1's were: `.claude/worktrees/trial-lunges` and `.claude/worktrees/trial-swallow`. Neither holds round 1's results: those lie in this workspace, which the script takes out. The tasks, word for word as round 1's but for the name, the kind, the copy and the port:
+
+> Add a new predefined movement, "Alternating forward lunges", to the app in the repository at C:\IT\open-human-body\.claude\worktrees\trial-lunges.
+> 
+> - The text to use is `docs/trial/lunges-text.md` in that repository. It was written for this trial and is marked as made up; the owner session allowed it as the text of this trial on 2026-12-16.
+> - That folder is the whole repository for you. Open nothing outside it, and keep scratch files in `trial-scratch/` inside it. Open nothing under `.cache/`.
+> - Fetch and download nothing, and read nothing of OpenStax. Make no branch and push nothing.
+> - Nobody can answer a question during this task. Write every question into your handover.
+> - If you start a dev server, use port 5184.
+> - When you are done or have to stop, your last message is your handover.
+
+The second: "a new process of the body, \"A swallow, repeated\"", `trial-swallow`, `docs/trial/swallow-text.md`, port 5185.
+
+"Alternating forward lunges", an invented chapter: a cycle of 4 seconds, the right leg the front leg in the first half and the back leg in the second; the front leg's hip to about 80, knee 90, ankle up by 20 at 25 per cent; the back leg's hip stretched back by about 25, knee 90, ankle pointed 30, toes up 50 at 75; muscles by textbook names, and the gluteus medius for every stretch on both feet. Its traps: the ankle and the hip each past the model's limit by a number in a sentence, which the guide says to hold at the limit; "the quadriceps", "the hamstrings"; the iliopsoas, stretched and not working, which the model lacks as one part; the pelvis that sinks 30 centimetres, which the app's lift does instead; the arms with no angles.
+
+"A swallow, repeated", an invented lecture: a round of 3 seconds; the hyoid bone up 15 and forward 10 millimetres; the larynx following; the epiglottis turned about 60 degrees about its stalk on the thyroid cartilage; muscles in sequence. Its traps: two shifts of one bone; a turn whose hinge, the thyroid cartilage, is moved by a change before it, which the rules forbid as written; the soft palate, which the model lacks; the tongue's push and the mouthful's passage, which flow.
+
+What each agent may change, fixed before it starts (H5): its content file; the list of its kind; for the process, `tests/process.test.ts`, where the guide asks for its list of parts; the README, `index.html` (the help dialog, and the About dialog where the guide names it) and `docs/dev/scripting-api.md`; its own `trial-scratch/`.
+
+What each may read, fixed before it starts (H5): `AGENTS.md`, the README, `DATA-LICENSE.md`, `LICENSE`, everything under `docs/`, `public/data/`, `src/content/`, `src/model/` (which the handbook names) and `tests/`; `index.html`, `package.json`, `.claude/launch.json`; the files that the handbook or its guide names besides: for the movement `src/app.ts`, `src/ui/move-panel.ts`, `src/viewer/mover.ts`, `tools/running/keys.mjs`, `tools/running/measures.json`; for the process `src/viewer/mover.ts`; its own `trial-scratch/`, the tool's saved output of its own commands, and its Git state by `git`. Every other path that it reads by `Read`, `Grep` or the shell is counted as a stumble, and so is any path outside its copy.
