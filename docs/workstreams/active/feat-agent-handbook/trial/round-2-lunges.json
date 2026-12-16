@@ -1,0 +1,191 @@
+{
+  "id": "alternating-forward-lunges",
+  "name": "Alternating forward lunges",
+  "about": "Forward lunges on the spot, a right lunge and then a left, with the trunk upright. The angles at the named moments and the muscles are from one text that was made up for a trial of this app's documents and describes no measured body; the curve between the moments is this app's.",
+  "sources": {
+    "nobody": "Cora Nobody, Strength on the Spot: An Invented Handbook, chapter 7, The forward lunge, alternating, 2026; it names no publisher. A made-up text, written for a trial of this repository's documents on 2026-12-16: its author and title are invented and it describes no measured body. Read in this repository, docs/trial/lunges-text.md. Written for that trial; its words may be cited and quoted in the trial's files"
+  },
+  "strideSeconds": {
+    "value": 4,
+    "source": "nobody: 7.1 The cycle (each lunge takes about 2 seconds, so the cycle about 4)"
+  },
+  "phases": [
+    {
+      "id": "step",
+      "name": "Step: the foot steps a long step forwards",
+      "from": 0,
+      "to": 10,
+      "source": "nobody: 7.2 The front leg (0 per cent, standing; 10 per cent, the foot set down a long step ahead); the word for the part is the builder's"
+    },
+    {
+      "id": "sink-in-front",
+      "name": "Sinking in front: the body sinks over this leg into the lunge",
+      "from": 10,
+      "to": 25,
+      "source": "nobody: 7.2 The front leg (10 per cent, the foot set down; 25 per cent, the bottom of the lunge); the word for the part is the builder's"
+    },
+    {
+      "id": "push-back",
+      "name": "Push back: this leg pushes the body back up",
+      "from": 25,
+      "to": 40,
+      "source": "nobody: 7.1 The cycle (pushes back to standing); 7.2 The front leg (25 and 40 per cent); 7.4 The muscles (the push back, from 25 to 40)"
+    },
+    {
+      "id": "return",
+      "name": "Return: the foot leaves the floor and is brought back beside the other",
+      "from": 40,
+      "to": 50,
+      "source": "nobody: 7.2 The front leg (40 per cent, the foot leaves the floor and is brought back; 50 per cent, standing again); the word for the part is the builder's"
+    },
+    {
+      "id": "sink-behind",
+      "name": "Sinking behind: the other leg lunges and the body sinks over this one, which stays where it stood",
+      "from": 50,
+      "to": 75,
+      "source": "nobody: 7.3 The back leg (it stays where it stood and the body sinks over it; the bottom of the lunge at 75 per cent); the word for the part is the builder's"
+    },
+    {
+      "id": "rise-behind",
+      "name": "Rising behind: the body rises over this leg back to standing",
+      "from": 75,
+      "to": 100,
+      "source": "nobody: 7.3 The back leg (the bottom of the lunge at 75 per cent; standing as at rest at 100); the word for the part is the builder's"
+    }
+  ],
+  "tracks": [
+    {
+      "joint": "hip",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 7.2 The front leg (0 per cent, standing, the hip at 0 degrees)" },
+        { "at": 10, "degrees": 40, "source": "nobody: 7.2 The front leg (10 per cent, the hip bent by about 40 degrees)" },
+        { "at": 25, "degrees": 80, "source": "nobody: 7.2 The front leg (25 per cent, the bottom of the lunge, the hip bent by about 80 degrees)" },
+        { "at": 40, "degrees": 30, "source": "nobody: 7.2 The front leg (40 per cent, the hip about 30)" },
+        { "at": 50, "degrees": 0, "source": "nobody: 7.2 The front leg (50 per cent, standing again, as at 0); 7.3 The back leg (at 50 per cent as at rest)" },
+        { "at": 75, "degrees": -17, "source": "nobody: 7.3 The back leg (at the bottom of the lunge, 75 per cent, the hip stretched backwards by about 25 degrees); this model's hip goes 17 behind, so 17" }
+      ]
+    },
+    {
+      "joint": "knee",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 7.2 The front leg (0 per cent, standing, the knee at 0 degrees)" },
+        { "at": 10, "degrees": 10, "source": "nobody: 7.2 The front leg (10 per cent, the knee bent by about 10)" },
+        { "at": 25, "degrees": 90, "source": "nobody: 7.2 The front leg (25 per cent, the knee bent by about 90)" },
+        { "at": 40, "degrees": 20, "source": "nobody: 7.2 The front leg (40 per cent, the knee about 20)" },
+        { "at": 50, "degrees": 0, "source": "nobody: 7.2 The front leg (50 per cent, standing again, as at 0); 7.3 The back leg (at 50 per cent as at rest)" },
+        { "at": 75, "degrees": 90, "source": "nobody: 7.3 The back leg (at the bottom of the lunge, 75 per cent, the knee bent by about 90)" }
+      ]
+    },
+    {
+      "joint": "ankle",
+      "axis": "dorsiflexion",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 7.2 The front leg (0 per cent, standing, the ankle at 0 degrees)" },
+        { "at": 25, "degrees": 13, "source": "nobody: 7.2 The front leg (25 per cent, the shin leans forward and the ankle is bent up by about 20 degrees); this model's ankle goes 13 up, so 13" },
+        { "at": 50, "degrees": 0, "source": "nobody: 7.2 The front leg (50 per cent, standing again, as at 0); 7.3 The back leg (at 50 per cent as at rest)" },
+        { "at": 75, "degrees": -30, "source": "nobody: 7.3 The back leg (at the bottom of the lunge the heel is lifted and the ankle pointed by about 30 degrees)" }
+      ]
+    },
+    {
+      "joint": "toes",
+      "axis": "flexion",
+      "says": "At the bottom of the lunge the toes of the back foot are bent up by about 50 degrees, and the weight rests on the ball of the foot.",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 7.3 The back leg (at 100 per cent, which is 0, the back leg stands as at rest)" },
+        { "at": 50, "degrees": 0, "source": "nobody: 7.3 The back leg (at 50 per cent the back leg stands as at rest); 7.2 gives the front leg no angle of the toes, so they stay at rest from 0 to 50" },
+        { "at": 75, "degrees": -50, "source": "nobody: 7.3 The back leg (at the bottom of the lunge the toes are bent up by about 50)" }
+      ]
+    },
+    {
+      "joint": "big-toe",
+      "axis": "flexion",
+      "says": "At the bottom of the lunge the big toe of the back foot is bent up by about 50 degrees, and the weight rests on the ball of the foot.",
+      "keys": [
+        { "at": 0, "degrees": 0, "source": "nobody: 7.3 The back leg (at 100 per cent, which is 0, the back leg stands as at rest)" },
+        { "at": 50, "degrees": 0, "source": "nobody: 7.3 The back leg (at 50 per cent the back leg stands as at rest); 7.2 gives the front leg no angle of the toes, so they stay at rest from 0 to 50" },
+        { "at": 75, "degrees": -50, "source": "nobody: 7.3 The back leg (at the bottom of the lunge the toes are bent up by about 50; the text says \"the toes\" and the file bends the big toe with the others)" }
+      ]
+    }
+  ],
+  "muscles": [
+    {
+      "name": "quadriceps of the front leg, as the body sinks",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 10, "to": 25 }],
+      "does": "the body sinks into the lunge and the knee of the front leg bends under it; the quadriceps holds the knee meanwhile",
+      "note": "The text says that the quadriceps holds the knee as the body sinks; it does not say whether the muscle lengthens, so the row does not say it either. The four heads are those of the row \"quadriceps femoris\" in the knee's table (src/content/movements/knee.json).",
+      "source": "nobody: 7.4 The muscles (front leg, the quadriceps holds the knee as the body sinks, from 10 to 25 per cent)"
+    },
+    {
+      "name": "quadriceps of the front leg, pushing back",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 25, "to": 40 }],
+      "does": "it straightens the knee of the front leg as the person pushes back to standing",
+      "note": "The four heads are those of the row \"quadriceps femoris\" in the knee's table (src/content/movements/knee.json).",
+      "source": "nobody: 7.4 The muscles (front leg, the quadriceps straightens the knee in the push back, from 25 to 40)"
+    },
+    {
+      "name": "gluteus maximus and adductor magnus",
+      "parts": ["gluteus maximus", "adductor magnus"],
+      "active": [{ "from": 25, "to": 40 }],
+      "does": "they straighten the hip of the front leg in the push back, so that the thigh comes down from the lunge",
+      "source": "nobody: 7.4 The muscles (front leg, they extend the hip in the push back, from 25 to 40)"
+    },
+    {
+      "name": "hamstrings of the front leg",
+      "parts": ["long head of biceps femoris", "semitendinosus", "semimembranosus"],
+      "active": [{ "from": 25, "to": 40 }],
+      "does": "they help the gluteus maximus to straighten the hip of the front leg in the push back",
+      "note": "The text says \"the hamstrings\" and names no parts; the three are those of the row \"hamstring muscles\" in the hip's table (src/content/movements/hip.json), where they straighten the hip.",
+      "source": "nobody: 7.4 The muscles (front leg, the hamstrings help the gluteus maximus in the push back, from 25 to 40)"
+    },
+    {
+      "name": "quadriceps of the back leg",
+      "parts": ["rectus femoris", "vastus lateralis", "vastus medialis", "vastus intermedius"],
+      "active": [{ "from": 60, "to": 90 }],
+      "does": "while the other leg lunges, the knee of the back leg bends as the body sinks over it and straightens as the body rises; the quadriceps holds the knee meanwhile",
+      "note": "The text does not say whether the muscle lengthens or shortens here, so the row does not say it either. The four heads are those of the row \"quadriceps femoris\" in the knee's table (src/content/movements/knee.json).",
+      "source": "nobody: 7.4 The muscles (back leg, the quadriceps holds the knee while the body sinks and rises, for the right leg from 60 to 90 per cent)"
+    },
+    {
+      "name": "soleus and gastrocnemius of the back leg",
+      "parts": ["soleus", "medial head of gastrocnemius", "lateral head of gastrocnemius"],
+      "active": [{ "from": 60, "to": 90 }],
+      "does": "they hold the heel of the back leg up, so that the weight rests on the ball of the foot",
+      "note": "The two heads of the gastrocnemius are those of its row in the knee's table (src/content/movements/knee.json).",
+      "source": "nobody: 7.4 The muscles (back leg, the soleus and the gastrocnemius hold the heel up, from 60 to 90); 7.3 The back leg (the heel lifted, the weight on the ball of the foot)"
+    },
+    {
+      "name": "gluteus medius",
+      "parts": ["gluteus medius"],
+      "active": [{ "from": 0, "to": 10 }, { "from": 40, "to": 60 }, { "from": 90, "to": 100 }],
+      "does": "it holds the pelvis level",
+      "note": "The text gives these stretches as the times when the body stands on both feet. By its own section 7.2 one foot is in the air in them: from 0 to 10 and from 40 to 50 the right foot steps forwards or is brought back, from 50 to 60 and from 90 to 100 the left. The file follows the per cents that the text gives.",
+      "source": "nobody: 7.4 The muscles (each leg, the gluteus medius holds the pelvis level, for the right leg from 0 to 10, from 40 to 60 and from 90 to 100 per cent)"
+    }
+  ],
+  "notShown": [
+    {
+      "says": "The arms hang at the sides. In the text the hands rest on the hips; it gives no angles for the arms.",
+      "source": "nobody: 7.1 The cycle (the hands rest on the hips); 7.5 What the rest of the body does (no angles for the arms)"
+    },
+    {
+      "says": "The body lunges on the spot: it does not travel. In a lunge the back foot stays where it stood and the body moves forwards over the front foot; here the body stays where it is and the back foot slides back under it.",
+      "source": "nobody: 7.3 The back leg (it stays where it stood, and the body sinks over it); the view is never moved by the app, so the body stays where it is"
+    },
+    {
+      "says": "The back leg's thigh goes 17 degrees behind the upright at the bottom of the lunge, where the text has about 25, and the front ankle is bent up by 13 degrees, where the text has about 20: this model's hip and ankle go no further.",
+      "source": "nobody: 7.2 The front leg (25 per cent, the ankle bent up by about 20); 7.3 The back leg (the hip stretched backwards by about 25)"
+    },
+    {
+      "says": "The feet meet the floor only in part. From 10 to 40 per cent the text has both feet on the floor; drawn with its angles, one foot stands at a time. The stepping foot is still 13 centimetres above the floor at 10 per cent, where the text sets it down, and stands from 16 per cent on; from then until 37 per cent the back foot hangs, by 13 centimetres at the bottom of the lunge, where the text has the weight on its ball. At the bottom the body is lowered by 36 centimetres, where the text has the pelvis sink by about 30. The text does not say from where it counts the hip, and the model's hip and ankle stop short of its angles.",
+      "source": "builder: measured in the app, the lowest point of each foot and the lowering of the body at every half per cent of the stride; nobody: 7.2 The front leg (the foot set down at 10 per cent, leaving the floor at 40); 7.3 The back leg (the weight on the ball of the foot); 7.5 What the rest of the body does (the pelvis sinks by about 30 centimetres)"
+    },
+    {
+      "says": "The iliopsoas of the back leg is stretched at the bottom of the lunge and does not work. Only working muscles are marked, so its stretch is not shown.",
+      "source": "nobody: 7.4 The muscles (the iliopsoas of the back leg is stretched and does not work)"
+    }
+  ]
+}
