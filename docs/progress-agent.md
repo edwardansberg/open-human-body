@@ -54,7 +54,7 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 
 ## Evidence and unresolved risks
 
-- Observation, 2026-12-16, at the code of `879037a`: a pose of walking took 58.3 ms to work out, 79.0 ms with swinging arms, and 164.6 ms with a trunk that turns. A held lean cost nothing measurable.
+- Observation, 2026-12-16, at `879037a`: a pose of walking took 58.3 ms to work out, 79.0 with swinging arms, 164.6 with a turning trunk.
 - Risk: no text read so far gives the arms' angles by per cent of the stride, or the times of the arm, belly and back muscles.
 - Check, 2026-12-16, slice 2 before its last commit, this machine: `npm run check` Passed, 469 tests, again after the readers' fix; `npm run smoke` Passed. The time to the first pose before the speed work: not measured.
 - Check, 2026-12-16, slice 1 before its commit, this machine: `npm run check` Passed, 459 tests; `npm run smoke` Passed; goal 7's deep breath measures at 380 by 719 in the dev server: as in the evidence, the fifth mark Failed as before (39 of 3,392). Not run at 1280 by 800.
