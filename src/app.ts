@@ -1145,6 +1145,7 @@ export class App {
       marks: [],
       colours: [],
       takesPart: [],
+      moves: true,
       drawn: [],
       frame: null,
       life: null,
@@ -1199,6 +1200,7 @@ export class App {
       marks: marksOf(process),
       colours: (process.colours ?? []).map((entry) => ({ name: entry.name, colour: PROCESS_COLOURS[entry.colour] })),
       takesPart: process.takesPart.map((entry) => ({ name: entry.name, parts: this.partsNamed(entry.parts), seeThrough: entry.seeThrough ?? null, source: entry.source })),
+      moves: process.changes.length > 0,
       drawn: process.changes.map((change) => ({
         says: change.says,
         source:
@@ -1209,7 +1211,7 @@ export class App {
             : change.kind === 'follow' && change.reach
               ? `${change.source}. How far it reaches: ${change.reach.source}`
               : change.source,
-      })).concat((process.colours ?? []).map((entry) => ({ says: entry.says, source: entry.source })), process.faint ? [process.faint] : []),
+      })).concat(process.drawing ?? [], (process.colours ?? []).map((entry) => ({ says: entry.says, source: entry.source })), process.faint ? [process.faint] : []),
       frame: process.frame.name,
       life: process.round.life ?? null,
       floats: false,

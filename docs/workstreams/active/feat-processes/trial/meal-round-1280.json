@@ -1,0 +1,77 @@
+{
+ "id": "after-a-meal",
+ "places": 200,
+ "size": [
+  1280,
+  800
+ ],
+ "hidden": false,
+ "layers": [
+  "skeleton",
+  "muscles",
+  "nervous",
+  "vessels",
+  "organs"
+ ],
+ "takingPart": 293,
+ "panelTakesPart": 293,
+ "wrongRows": 0,
+ "wrongPhase": 0,
+ "wrongMarks": 0,
+ "wrongMarksAt": {},
+ "firstWrong": [],
+ "looks": {
+  "switchingBetweenSolidAndSeeThrough": 0,
+  "takingPartDrawnSeeThrough": [],
+  "othersDrawnSolid": 0,
+  "takingPartNeverMarked": [],
+  "kinds": {
+   "faint": 2490,
+   "faint hidden": 233,
+   "base / mark": 207,
+   "mark": 86,
+   "not loaded": 6
+  }
+ },
+ "poseMs": {
+  "middle": 0,
+  "p95": 0.2,
+  "most": 0.3
+ },
+ "preparedMs": 0,
+ "moved": 0,
+ "speeds": [
+  "As played",
+  "Half speed",
+  "A quarter"
+ ],
+ "leave": {
+  "stateDiffers": [
+   {
+    "path": "state.layers",
+    "switchedOn": [
+     "nervous",
+     "vessels"
+    ]
+   },
+   {
+    "path": "state.visibleMeshes",
+    "before": 1399,
+    "after": 2783
+   }
+  ],
+  "viewSame": true,
+  "viewAfterChoiceSame": true,
+  "looksDifferOfPartsShownBefore": 0,
+  "looksDiffer": 1386
+ },
+ "startedFrom": {
+  "hash": "#layers=skeleton,muscles,organs&view=-0.0005,0.9123,2.7141,-0.0005,0.86,0.101&move=rest",
+  "stride": null,
+  "layers": [
+   "skeleton",
+   "muscles",
+   "organs"
+  ]
+ }
+}

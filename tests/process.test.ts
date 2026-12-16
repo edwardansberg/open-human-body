@@ -478,3 +478,91 @@ describe('the heart\'s beat', () => {
     for (const row of heart.rows) if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
   });
 });
+
+describe('after a meal', () => {
+  const meal = PROCESSES.find((process) => process.id === 'after-a-meal')!;
+  const inModel = new Map(index.parts.map((part) => [part.name, part]));
+  // Criterion P7. The order in which the organs come to work, as the notes on the texts list it from Gray and from
+  // the review of 2021, saved before the file's rows were written (sources.md, "The order in which the organs come to
+  // work"): its eleven lines, the second in the file's two rows.
+  const order = [
+    'The stomach',
+    'The duodenum, with the bile and the pancreas\'s juice',
+    'The jejunum and the ileum',
+    'The portal vein',
+    'The pancreas, after the meal',
+    'The liver, after the meal',
+    'The skeletal muscles, after the meal',
+    'The brain',
+    'The pancreas, in the fasting state',
+    'The liver, in the fasting state',
+    'The kidneys, in the fasting state',
+    'The skeletal muscles, in the fasting state',
+  ];
+
+  it('has the organs come to work in the order of the notes\' list', () => {
+    const marking = meal.rows.filter((row) => row.parts.length > 0);
+    expect(marking.map((row) => row.name)).toEqual(order);
+    // But for the brain, which works through the whole round, no row begins before the one above it.
+    const begins = marking.filter((row) => row.name !== 'The brain').map((row) => row.active[0]!.from);
+    for (let k = 1; k < begins.length; k++) expect(begins[k]!, order[k]).toBeGreaterThanOrEqual(begins[k - 1]!);
+    expect(meal.rows.find((row) => row.name === 'The brain')!.active).toEqual([{ from: 0, to: 100 }]);
+    // The meal's way comes to work inside the first part of the round, the storing inside the second, the giving back inside the third.
+    const [way, fed, fasting] = meal.phases;
+    for (const row of marking.slice(0, 4)) expect(row.active[0]!.from, row.name).toBeLessThan(way!.to);
+    for (const row of marking.slice(4, 7)) expect(row.active[0]!.from >= fed!.from && row.active[0]!.to <= fed!.to, row.name).toBe(true);
+    for (const row of marking.slice(8)) expect(row.active, row.name).toEqual([{ from: fasting!.from, to: fasting!.to }]);
+  });
+
+  it('finds every part of its rows in the model and under "takes part", and names no part that no row marks', () => {
+    const taking = takingPart(meal);
+    for (const name of taking) expect(inModel.has(name), name).toBe(true);
+    const marked = new Set(meal.rows.flatMap((row) => row.parts));
+    expect([...marked].sort()).toEqual([...taking].sort());
+    expect(marksOf(meal)).toEqual(['works']);
+  });
+
+  it('moves nothing, and is not played in life\'s time', () => {
+    expect(meal.changes).toEqual([]);
+    expect(meal.curves).toEqual([]);
+    expect(meal.round.life).toMatch(/^about twelve hours/);
+    expect(meal.round.source).toMatch(/^builder: /);
+    for (const phase of meal.phases.slice(0, 2)) expect(phase.source).toMatch(/^builder: /);
+  });
+
+  it('keeps the body\'s fat in words: two rows without a part, and no omentum', () => {
+    const fat = meal.rows.filter((row) => row.name.startsWith('The body\'s fat'));
+    expect(fat.map((row) => [row.parts.length, row.marks])).toEqual([[0, false], [0, false]]);
+    for (const row of fat) expect(row.source).toMatch(/^dimitriadis: /);
+    expect(JSON.stringify(meal)).not.toMatch(/omentum/);
+    expect(meal.notShown[0]!.says).toMatch(/the model has no body fat as a part/);
+  });
+
+  it('marks the skeletal muscles on the arms and the legs only, and of the brain no space', () => {
+    const muscles = meal.takesPart.find((entry) => entry.name.startsWith('The skeletal muscles'))!.parts;
+    expect(muscles).toHaveLength(180);
+    for (const name of muscles) {
+      const part = index.parts.find((p) => p.name === name)!;
+      expect(part.group, name).toBe('muscle');
+      const middle = [(part.min[0]! + part.max[0]!) / 2, (part.min[1]! + part.max[1]!) / 2];
+      expect(middle[1]! < 0.83 || Math.abs(middle[0]!) > 0.17, name).toBe(true);
+    }
+    for (const trunk of ['diaphragm', 'left rectus abdominis muscle', 'left pectoralis major', 'right gluteus maximus']) {
+      if (inModel.has(trunk)) expect(muscles).not.toContain(trunk);
+    }
+    expect(meal.drawing!.some((line) => /arms and the legs only/.test(line.says) && line.source.startsWith('builder: '))).toBe(true);
+    const brain = meal.takesPart.find((entry) => entry.name === 'The brain')!.parts;
+    expect(brain).toHaveLength(86);
+    for (const name of brain) expect(name).not.toMatch(/ventricle|aqueduct|central canal|foramen|fossa|choroid plexus/);
+    for (const name of brain) expect(inModel.get(name)!.group).toBe('brain');
+  });
+
+  it('gives every row a text and keeps every note to three sentences', () => {
+    for (const row of meal.rows) {
+      expect(row.source, row.name).toMatch(/^(gray|dimitriadis): /);
+      if (row.note) expect(sentencesOf(row.note), row.name).toBeLessThanOrEqual(3);
+    }
+    for (const entry of meal.takesPart) expect(entry.source, entry.name).toMatch(/^(gray|dimitriadis): /);
+  });
+});
+

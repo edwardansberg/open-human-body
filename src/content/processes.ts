@@ -8,6 +8,7 @@
 // parts by its `changes`.
 import type { AnimationPhase } from './animations';
 import breathing from './processes/breathing.json';
+import afterAMeal from './processes/after-a-meal.json';
 import heartbeat from './processes/heartbeat.json';
 
 /** A number that a source gives for a place in the round. */
@@ -173,6 +174,8 @@ export interface Process {
   curves: ProcessCurve[];
   /** In the order in which they are worked out: a change that follows or is held by a part comes after every change that moves that part. May be empty. */
   changes: ProcessChange[];
+  /** May be left out: lines for the panel under "How it is drawn" that belong to no change, each with its origin: which parts stand for a tissue, and why. */
+  drawing?: { says: string; source: string }[];
   /** May be left out: the parts that the process draws in a colour of its own. */
   colours?: ProcessColour[];
   /**
@@ -189,4 +192,4 @@ export interface Process {
 }
 
 /** In the order of the panel. */
-export const PROCESSES: readonly Process[] = [breathing as Process, heartbeat as Process];
+export const PROCESSES: readonly Process[] = [breathing as Process, heartbeat as Process, afterAMeal as Process];

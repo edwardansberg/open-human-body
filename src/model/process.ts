@@ -287,6 +287,10 @@ export function processFaults(process: Process, parts: readonly { name: string; 
     if (!isText(entry.says) || entry.says.length <= 20) fault(`${where}: "says" tells what the colour stands for, in more than 20 letters`);
     cited(entry.source, where);
   }
+  for (const entry of process.drawing ?? []) {
+    if (!isText(entry.says) || entry.says.length <= 20) fault('a line under "drawing" is too short');
+    cited(entry.source, `how it is drawn, "${isText(entry.says) ? entry.says.slice(0, 30) : ''}"`);
+  }
   if (process.faint !== undefined) {
     if (!isText(process.faint.says) || process.faint.says.length <= 20) fault('"faint" says why what takes no part is drawn fainter, in more than 20 letters');
     cited(process.faint.source, 'the fainter look');

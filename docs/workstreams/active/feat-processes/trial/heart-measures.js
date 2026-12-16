@@ -63,8 +63,11 @@ function gridOf(sets, cell = 0.005) {
   };
 }
 
-/** How every part is drawn: the kind of its material, and whether it is shown. */
-function looks() {
+/**
+ * How every part is drawn: the kind of its material, and whether it is shown. "base" is solid in the part's own
+ * colour and "solid" solid in a colour of the process; "dim" is see-through, in either, and "faint" fainter still.
+ */
+export function looks() {
   return Array.from(window.ohb.model.meshes, (mesh) => {
     if (!mesh) return 'not loaded';
     const name = mesh.material.name;
@@ -75,7 +78,7 @@ function looks() {
 
 const frames = (n) => new Promise((done) => { const step = () => (n-- > 0 ? requestAnimationFrame(step) : done()); step(); });
 const mm = (v) => Math.round(v * 100000) / 100;
-const state = () => { const s = structuredClone(window.ohb.state()); delete s.frames; return s; };
+export const state = () => { const s = structuredClone(window.ohb.state()); delete s.frames; return s; };
 
 /**
  * The nesting, by rays, as slice 0 measured the heart at rest: from the middle of each blood space a ray through
@@ -196,7 +199,7 @@ export function at(m, place, heavy = true) {
 export async function round(m, { heavyEvery = 8 } = {}) {
   const ohb = window.ohb;
   const file = await import('/src/content/processes.ts');
-  const process = [...file.PROCESSES, ...file.LOOKS].find((p) => p.id === m.id);
+  const process = [...file.PROCESSES, ...(file.LOOKS ?? [])].find((p) => p.id === m.id);
   const stretchOf = (name) => process.rows.find((row) => row.name === name).active[0];
   const atria = stretchOf('The walls of the two atria'), ventricles = stretchOf('The wall of the two ventricles');
   const steps = [];
@@ -238,8 +241,8 @@ export async function round(m, { heavyEvery = 8 } = {}) {
     set.add(kind);
   }));
   const switching = [...kinds].filter(([, set]) => set.size > 1).map(([i, set]) => `${names[i]}: ${[...set].join(' / ')}`);
-  const solidSeeThrough = [...kinds].filter(([i, set]) => m.solid.has(names[i]) && [...set].some((k) => k.startsWith('dim'))).map(([i]) => names[i]);
-  const otherSolid = [...kinds].filter(([i, set]) => !m.solid.has(names[i]) && [...set].some((k) => k === 'base' && rest[i] !== 'not loaded')).map(([i]) => names[i]);
+  const solidSeeThrough = [...kinds].filter(([i, set]) => m.solid.has(names[i]) && [...set].some((k) => k.startsWith('dim') || k.startsWith('faint'))).map(([i]) => names[i]);
+  const otherSolid = [...kinds].filter(([i, set]) => !m.solid.has(names[i]) && [...set].some((k) => (k === 'base' || k === 'solid') && rest[i] !== 'not loaded')).map(([i]) => names[i]);
   const count = {};
   for (const [, set] of kinds) { const k = [...set].sort().join(' / '); count[k] = (count[k] ?? 0) + 1; }
   poseMs.sort((a, b) => a - b);

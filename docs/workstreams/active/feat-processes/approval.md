@@ -161,3 +161,17 @@ The owner session's message, in its words:
 
 "Keep the review lean, two readers at most. Save after each part, the record first."
 
+## The word to go on after the usage limit, with five decisions, received 2026-12-16 at 10:15, at build-11 (`3c3bc9e`)
+
+The owner session's message, word for word:
+
+> From the owner session: go on from 3c3bc9e, where the usage limit stopped you at 00:19; it is 10:15 on 2026-12-16 now. Your tree is clean and pushed. The record's next action stands: measure the heart's repair, then metabolism, then hand both over together.
+>
+> What I found and decide, so that you need not ask:
+> - The host's check on macOS failed for your last push after 15 minutes; Ubuntu and Windows passed. Read its log first. If a test failed, repair it. If the runner hung with no failing test, run that job once more and write into the evidence what the log said.
+> - I looked at your two pictures of the heart after the repair, at 0 and at 50 per cent. Blue and red can be told apart, and the heart is seen to grow smaller. That is what I asked for. I check it in the page myself at the handover.
+> - The fainter look in a far view: one value while a process is chosen, set by your eye so that the skeleton is still seen with the whole body in view. Put one picture of the far view into the evidence.
+> - Metabolism: the stretches of the meal's stay that no text gives are yours and marked so, and the speeds are not called "As in life". The skeletal muscles marked on arms and legs only, with the reason said under "How it is drawn": agreed.
+> - Run `npm run check` and `npm run smoke` on the tree you hand over. Two readers at most. Update the pull request's text.
+>
+> Save after each part, the record first. If the limit comes near again, save and write the state into the record's next action, as you did.

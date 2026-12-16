@@ -103,7 +103,9 @@ export interface StrideView {
   colours: { name: string; colour: string }[];
   /** A process: the parts that its text names, by the names of its file; and why some of them are drawn see-through. Empty for a movement. */
   takesPart: { name: string; parts: number[]; seeThrough: string | null; source: string }[];
-  /** A process: one line for each change of its file, what the drawing does, with its origin. Empty for a movement. */
+  /** A process: whether its file moves any part. False where the parts are only marked in their turn. */
+  moves: boolean;
+  /** A process: one line for each change of its file, what the drawing does, with its origin, and the file's other lines on how it is drawn. Empty for a movement. */
   drawn: { says: string; source: string }[];
   /** A process: what its button "Go to …" frames, "the chest". Null for a movement. */
   frame: string | null;
@@ -552,7 +554,7 @@ export class MovePanel {
         { class: 'move-note' },
         `Which part works when, and the numbers at the moments of the ${stride.word} that the file names: from the sources below, each by the place that it names there. The curve between those moments, the way the parts are moved to follow it, and everything marked "set by the builder" are this app's. ${
           stride.life === null ? `One ${stride.word} takes ${stride.seconds} seconds at the speed of life.` : `One ${stride.word} is played in ${stride.seconds} seconds. In life: ${stride.life}`
-        } ${stride.drawn.length > 0 ? 'The movement is a drawing, not a simulation.' : 'Nothing moves: the parts are marked in their turn.'}`,
+        } ${stride.moves ? 'The movement is a drawing, not a simulation.' : 'Nothing moves: the parts are marked in their turn.'}`,
         ),
         ...stride.sources.map((text) => h('p', { class: 'move-note stride-source' }, cite(text))),
       ),

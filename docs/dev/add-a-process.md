@@ -155,13 +155,15 @@ Each change has `says`, one line for the panel under "How it is drawn", and its 
 
 While a part that holds or leads a change is not loaded yet, the change waits and moves nothing.
 
-### `colours` and `faint`
+### `colours`, `faint` and `drawing`
 
 Both may be left out.
 
 `colours` gives parts a colour of the process's own for as long as it is chosen: a name for the legend, `blue` or `red`, the parts, a line for the panel under "How it is drawn", and its source. Each part stands under `takesPart` and has one colour only; a part that is drawn see-through stays see-through, in the colour. If the colour is a convention of drawing and not what the part looks like, the line says so: the heart's beat draws the blood that comes from the body blue and says that in life it is dark red.
 
 `faint` draws everything that takes no part fainter than see-through, so that what takes part stands out. It has the line for the panel and its source, which is yours. Use it where what matters lies behind much else, as the heart lies behind the ribs.
+
+`drawing` holds further lines for the panel under "How it is drawn" that belong to no change: which of the model's parts stand for a tissue that the text names as one, and why the others are left out. Each has its words and its source, which is yours unless a text gives it. A process that moves nothing has an empty list of `changes`; its panel then says that nothing moves and that the parts are marked in their turn, and "After a meal" is the example.
 
 ### `layers`, `frame`, `notShown`
 
