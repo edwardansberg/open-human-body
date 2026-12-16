@@ -1,6 +1,6 @@
 # The agent handbook: the plan
 
-The detailed plan for the goal `feat-agent-handbook`, goal 8 of the [roadmap](/docs/roadmap.md). The [work record](/docs/progress-agent.md) carries the summary and the state. Written on 2026-12-16 on the branch `dev/feat-agent-handbook`, which stands on goal 7's closeout `0792fab`; attacked the same day by two sub-agents, whose 23 findings were checked by the builder (22 held, one did not) and answered here; nothing of it is built. The owner session's request is the last paragraph of its acceptance of goal 7, in goal 7's [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "The owner session's acceptance of the goal".
+The detailed plan for the goal `feat-agent-handbook`, goal 8 of the [roadmap](/docs/roadmap.md). The [work record](workstream.md) carries the summary and the state. Written on 2026-12-16 on the branch `dev/feat-agent-handbook`, which stands on goal 7's closeout `0792fab`; attacked the same day by two sub-agents, whose 23 findings were checked by the builder (22 held, one did not) and answered here; nothing of it is built. The owner session's request is the last paragraph of its acceptance of goal 7, in goal 7's [approval](/docs/workstreams/archive/2026/2026-12-16-feat-processes/approval.md), "The owner session's acceptance of the goal".
 
 ## What the goal is for
 

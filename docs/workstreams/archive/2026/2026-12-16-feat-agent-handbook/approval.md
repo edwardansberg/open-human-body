@@ -1,6 +1,6 @@
 # The agent handbook: the request, the approval and its conditions
 
-The owner session's words, each whole. The [work record](/docs/progress-agent.md) carries the summary.
+The owner session's words, each whole. The [work record](workstream.md) carries the summary.
 
 ## The request for the plan, received 2026-12-16
 
@@ -28,3 +28,31 @@ The last paragraph of the owner session's acceptance of goal 7, whose whole mess
 > - The goal's version at its close is 0.9.0. Version 1.0 is the human's word, and nothing in this goal proposes it.
 >
 > Merge and release stay held for the human's answer on running. Save after each part, record first. If a limit comes near, save and write the state into the record's next action. Hand the goal over after slice 5, or stop earlier with numbers if round 2 cannot succeed.
+
+## The decision after round 3, received 2026-12-16 after 21:40, at `7ef80b5`
+
+The owner session's words on goal 8, as received:
+
+> Goal 8, way 1:
+> - Make the README true rather than the rule shorter: its opening names the four processes beside walking and running, as the human would read it.
+> - Add one check to the docs test that holds the README's opening to the lists, both ways, and make it fail once on purpose.
+> - Read H4 again.
+> - Round 3 stands Failed in the evidence for chewing, with the one matter and its mend named. Walking backwards, a new movement, passed round 3 clean, and that is the roadmap's exit evidence.
+> - Slice 5, the handover, version 0.9.0. Hand it to me for a look before the close. On my acceptance, the close, merge and release 0.9.0 under the same word, never 1.0.
+
+## The owner session's acceptance of the goal, received 2026-12-16, at `879037a`
+
+The owner session's words on goal 8, as received:
+
+> 1. Goal 8, the agent handbook. What I checked myself on a clean copy at 879037a:
+> - `npm run check` passed with 455 tests, and `npm run smoke` passed.
+> - Against the released main 60fe364, only index.html, the version, tests/docs.test.ts and tests/stride.test.ts change. No trial's content is in the tree.
+> - The six movement and process files are byte for byte as at 1a9caca.
+> - AGENTS.md ends with the "Project instructions" line to the handbook.
+> - The README's opening names the four processes.
+> - The help dialog names all four.
+> Accepted with the exceptions your handover names: H4 failed as read and then mended, with the 8 mends read by no reader; H5 failed as worded for whole rounds 2 and 3, and walking backwards' clean pass is the exit evidence.
+> Close it by the close playbook, merge pull request 16 into main with a merge commit and release 0.9.0 by the release playbook, under my word of 20:46, never 1.0. Then bring main into dev/feat-arms-core-back. I check the public site at the receipt myself.
+
+The builder read the same difference outside `docs/`, the README and `AGENTS.md` at the close: `index.html`, `package.json`, `package-lock.json`, `tests/docs.test.ts` and `tests/stride.test.ts`, and nothing else.
+
