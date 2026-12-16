@@ -259,3 +259,40 @@ Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-2-swallo
 - In its copy, by the builder: `npm run check` Passed, 459 tests in 18 files; `npm run smoke` Passed.
 - Looked at by the builder in its copy, the pane hidden: at 380 by 719 after the frame, the throat above the legend with the working muscles marked, the page 380 wide; at 1280 by 800 the same. From `state().stride`: the hyoid bone 18.03 mm at 15 per cent, at most 20.39 mm moved, nothing waiting at any point read, nothing moved from 33 per cent.
 - Its questions, word for word in its handover: where to commit; "the palate"; the larynx as its cartilages; whether a made-up text belongs in the lists; a model part's side. And three things that it would have noted: a hinge on a moving part, the view of "Go to …", a panel line of 29 parts.
+
+## Round 2: the stumbles classed by readers who are not the builder
+
+Date: 2026-12-16. The readers' words, each stumble with both classes and their evidence: [trial/round-2-classing.md](trial/round-2-classing.md). One reader per trial listed the stumbles from the handover and a numbered rendering of the whole transcript, and checked the handover against the handbook's list; two readers classed each stumble alone, given the documents as the trial was given them (from the copy's one commit), the stumble and the transcript, and not the builder's view; a third reader decided where the two differed. The classes given to them: the documents false or silent; the documents answered it; the text; the app or the model; the task.
+
+- Lunges: 11 stumbles. The documents answered it 5, the text 5, the task 1; none false or silent. The two readers differed on 5, which the third decided: the arms and the gluteus medius's per cents to the text, the travelling body and the big toe to the documents, the search of `tools/smoke.mjs` to the task. Its handover holds 7 of the handbook's 7 items.
+- Swallow: 15 stumbles. The documents answered it 6, the text 4, the task 2, the app or the model 1, and the documents false or silent 2, both by both readers alone. Its handover holds 7 of 7.
+- The two classed false or silent, each checked by the builder in the files as given:
+  - swallow-7: `npm run check` prints a warning that the build has a chunk over 900 kB (`vite.config.ts` sets `chunkSizeWarningLimit: 900`, and the bundle was over it before the trial). No document names the warning; the agent could not tell whether its change caused it and said it had not confirmed. The builder searched every document as given for "chunk": none.
+  - swallow-15: no document says how a part of a see-through group of `takesPart` is drawn while a row marks it. `docs/dev/add-a-process.md` says so for `colours` alone ("a part that is drawn see-through stays see-through, in the colour"); the agent searched `src/app.ts`, `src/viewer/viewer.ts` and `src/ui/` to find out.
+
+## H4, one home: one reader's search
+
+Date: 2026-12-16, at `1b925a3`. One reader, not the builder, read the handbook, listed every rule that it holds, and searched every guide under `docs/dev/` for each, by its words and its matter. It was told the claim and nothing of the builder's view.
+
+- Rules found in the handbook: 48. Stated again in a guide: 28. One home: 20.
+- Of the 28, most agree with the handbook and many of those link to it. The reader found one that contradicts it and five that narrow it.
+- The contradiction, checked by the builder in the files: the handbook (`docs/dev/handbook.md:65`) says to read the state after a frame has been drawn; the animation guide (`docs/dev/add-an-animation.md:266`) says that after `chooseAnimation` "you need not wait for a picture before you read the state". The builder's own reads of `state().stride` this goal, taken at once after `setStride`, agreed with the handovers' numbers, so the guide's narrower sentence held for the stride's state; the two sentences still say different things.
+- The narrowings: the guides' `npm run dev # then open http://localhost:5173`, which is wrong when the port is taken; two guides' "stop and say so" without "ask"; the guides' "name its author, title, year, where it can be read, and what its licence allows" when asking for a text, which the handbook does not hold; "take facts only, in your own words" applied to every text, where the handbook applies it to a text whose licence forbids a copy; the animation and process guides naming three of the documents to update where the handbook names five.
+- Also named: the movement guide's "that day" for OpenStax with no day before it; the movement and data guides' "commit … together" without the handbook's exception for a task that forbids a commit.
+
+Result: Failed as worded. The builder did not mend the documents: round 2 was taken on them as they stand, and a mend after it would leave the exit evidence about documents that are no longer the ones shipped.
+
+## The criteria at the stop
+
+Date: 2026-12-16, at the commit that carries this section. Round 2 failed on two stumbles classed "the documents were false or silent", so the builder stopped as the owner's approval says, without slice 5's close, version 0.9.0 or a third round.
+
+- H1, the way in: Passed. The docs test holds the handbook's link in `AGENTS.md` and the README; it passes in `npm run check`.
+- H2, true documents: Passed for what the test checks. The docs test passes; each of its checks failed on its mutation in slices 1 and 2 (nineteen mutations). Round 2 found two silences that no check of it reads.
+- H3, every finding answered: Passed. Slices 1 and 2: 30 findings of two readers, each mended or left with its reason.
+- H4, one home: Failed. 48 rules; 28 stated again in a guide; one contradiction and five narrowings (section above).
+- H5, round 2: Failed.
+  - Lunges: its checks Passed, run by the builder; its changed files within the list; its reads within the list but one, `tools/smoke.mjs`, so Failed as worded; its handover 7 of 7; no stumble false or silent.
+  - Swallow: its checks Passed, run by the builder; its changed files within the list; its reads outside the list in three searches (`src/viewer/`, `vite.config.ts`, `src/app.ts` and `src/ui/`), so Failed as worded; its handover 7 of 7; two stumbles false or silent, so Failed.
+- H6, nothing released changes: Passed. Walking, running and the four processes are byte for byte as at `1a9caca`; `npm run check` (454 tests in 18 files) and `npm run smoke` Passed at `1b925a3`; the host's checks on Ubuntu, Windows and macOS Passed for `1b925a3`, read once.
+- H7, the trials stay out: Passed. The branch's diff against `dev/feat-processes` changes no file under `src/content/`.
+- Network and outside paths, all four trials: none, but the tool's own saved output in round 1.

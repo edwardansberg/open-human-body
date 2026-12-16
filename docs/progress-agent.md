@@ -1,13 +1,13 @@
 # Active workstream: feat-agent-handbook
 
-State revision: build-3
-Status: Implementing
-Current gate: Slice 4, round 2 of the trials, the exit evidence
-Next action: Agent: both trials of round 2 done and checked by the builder (evidence). Next, a reader who is not the builder classes every stumble of round 2 from the documents, the stumble and its transcript lines (renderings and handovers in the builder's scratch folder); then slice 5, or a stop with the numbers if a stumble is classed "the documents were false or silent".
+State revision: stop-1
+Status: Implementing, stopped at a missing decision
+Current gate: The owner's decision after round 2 failed
+Next action: Owner: decide what follows round 2, which failed on two stumbles classed "the documents were false or silent" (the build's chunk warning; how a see-through part looks while marked), with H4 failed too: mend the documents and run a third round, or another way. The builder does nothing more of the goal until then.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
-Snapshot observation: 2026-12-16, agent, local checkout with round 1 uncommitted on `66b82b0`.
+Snapshot observation: 2026-12-16, agent, local checkout at `1b925a3` with the stop's papers uncommitted.
 
 ## Goal and scope
 
@@ -29,13 +29,13 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 
 - [x] Plan approved at `4eb3625`. Plan written; the documents read by two sub-agents and checked in part by the builder; the plan attacked by two readers, 22 of 23 findings held and answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 - [x] Slices 1 and 2, built together: TD-008 in the register; `tests/docs.test.ts`, failing first, nineteen mutations each failing; the guides made true; the handbook; the way in; the help dialog seen at 380 by 719 and 1280 by 800; two readers, 30 findings answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
-- [x] Slice 3: round 1, heel flicks and blinking, from `66b82b0`: both files pass `npm run check` and `npm run smoke` in their copies, run by the builder; no network, no path outside the copies but the tool's own saved output; three silences of the handbook mended.
-- [ ] Slice 4: round 2, the exit evidence.
-- [ ] Slice 5: the handover.
+- [x] Slice 3: round 1, heel flicks and blinking, from `66b82b0`: both files pass `npm run check` and `npm run smoke` in their copies, run by the builder; three silences of the handbook mended.
+- [ ] Slice 4: round 2 Failed: swallow, 2 of 15 stumbles false or silent; lunges, none; both with reads outside the list. H4 Failed, 28 of 48 rules stated again: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
+- [ ] Slice 5: not begun; the owner's approval says to stop with numbers if round 2 fails.
 
 ## Evidence and unresolved risks
 
-- Check: goal 7's closeout, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `0792fab`. Result: Passed, 17 files, 436 tests. The host's jobs: ask the host; read once on 2026-12-16 after the upload, Ubuntu, Windows and macOS Passed for `0792fab`, whose code is that of `1a9caca`, where the macOS job had never run.
+- Check: the branch at the stop, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `1b925a3`. Result: Passed, 18 files, 454 tests; the host's three jobs read once, Passed.
 - Check: slices 1 and 2, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: the slices' tree on `feaece1`. Result: Passed, 18 files, 454 tests. The three cheap tests before round 1: Passed.
 - Risk: a trial agent cannot read a real text without the network and the owner's word; texts written for the trial leave reading a real text untried.
 - Risk: the agent tool gives every sub-agent `AGENTS.md`, the user's memory index (which names the 380 by 719 window), the checkout's Git state and the builder's scratch path; the trial's report names them. A trial copy is an export with no history and no remote, so the plan and earlier rounds cannot be read from Git.
@@ -43,4 +43,4 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 
 ## Human review and next gate
 
-None until the goal's handover after slice 5, or an earlier stop with numbers if round 2 cannot succeed. The owner session sees each slice by its commit and the evidence.
+The owner session: what follows the failed round 2. The builder's recommendation, in the briefing: mend the two silences and the guides' repeats of the handbook, then a third round with two new agents, on the owner's word.

@@ -1,46 +1,45 @@
-# Briefing: goal 7 closed; the plan of goal 8, the agent handbook, for your approval
+# Briefing: goal 8, the agent handbook, stopped: round 2 failed
 
-Date: 2026-12-16. Status: Awaiting plan approval.
+Date: 2026-12-16. Status: Implementing, stopped at a missing decision.
 
-Goal 7 is closed as you asked, without merge or release: the record archived with your acceptance in your words, the roadmap, the debt register, the release runbook's check for 0.8.0, version 0.8.0, and one list in the record of what only a person at a screen can close. The host's macOS job for `1a9caca` never ran: the host cancelled it after 15 minutes for want of a machine, and GitHub shows that as failed. The closeout commit `0792fab` has the same code, and its three jobs, macOS included, passed when I read them once after the upload.
+Round 2, the exit evidence, failed, and I stopped as your approval says: no slice 5, no version 0.9.0, no third round. One of its two agents had two stumbles classed "the documents were false or silent", and the reader of H4 found the handbook's rules stated again in the guides. Everything is on `dev/feat-agent-handbook`; nothing is merged or released.
 
-Goal 8 has a plan on its own branch, which stands on goal 7's. It was attacked by two readers before it came to you; 22 of their 23 findings held and are answered in it.
+## What stands
 
-## What the plan builds
+- Slices 1 and 2: the docs test, the guides made true to the code, the handbook, the way in from `AGENTS.md`, the README and `docs/context.md`, and the help dialog naming the four processes.
+- Slice 3, round 1 (heel flicks, blinking): both done; the handbook mended where both agents were left without an answer.
+- Round 2 (alternating forward lunges, a repeated swallow): both agents finished. In their copies I ran `npm run check` and `npm run smoke`, and both passed. I looked at both files in the app at 380 by 719 and 1280 by 800. Neither used the network or read outside its copy. Both handovers hold all seven items of the handbook's list.
 
-- A handbook, `docs/dev/handbook.md`, the one page an agent reads first: installing and running on the three systems, which guide fits which change, one list of whose word each step needs, the sources, how to look at a result with a browser and without one, which documents to bring up to date, and one list for the handover.
-- The way in: a line to it at the end of `AGENTS.md` under "Project instructions", and from the README and `docs/context.md`.
-- The four guides made true to the code. The reading found, among other things, that the movement guide tells an agent to write words that its own test refuses, that no guide sends an agent to update the README or the help dialog, and that the help dialog names no process.
-- A test that keeps the documents true: links and paths, the joints and axes, the ids and names, the guides' example files; each check made to fail once on purpose.
+## Why round 2 failed
 
-## How the exit evidence is taken
+Readers who are not me listed and classed every stumble, given the documents as the agents were given them, the stumble and the transcript, and not my view.
 
-A sub-agent stands for an agent with no other context. What it adds is a trial and does not enter the app unless you say so.
+- Lunges: 11 stumbles. 5 the documents answered, 5 the text's own gaps, 1 the task's; none false or silent.
+- Swallow: 15 stumbles; 2 classed "false or silent" by both readers, each alone. I checked both in the files:
+  - `npm run check` prints a warning that the bundle is over 900 kB, before any change. No document names it, so the agent could not tell whether it had caused it.
+  - No document says how a see-through part looks while a row marks it; the guide says so only for parts with a colour. The agent searched the app's code to find out.
+- Both agents also read files outside the list fixed before the round: lunges one, `tools/smoke.mjs`, for its port; swallow three searches of the viewer and the interface. By the plan's words that fails H5 for both.
 
-- Given: a copy of the repository with no history and no remote, made from the commit that is tried, without this goal's own papers; the installed packages by a link; a task of a few lines, saved word for word; a text written for the trial and marked as made up; its tool's means, the browser pane included.
-- Not given: this conversation, my notes, any summary of what the documents lack, any earlier round's results, the network, anyone to ask.
-- Given by the tool and named in the report: `AGENTS.md`, the user's memory index (which names your 380 by 719 window), the main checkout's Git state, the path of my scratch folder.
-- Two rounds, an animation and a process in each, one agent at a time. Round 1: heel flicks on the spot, blinking. Round 2, the exit evidence: alternating forward lunges, a repeated swallow. A reader who is not me classes each stumble, and round 2 fails if one is "the documents were false or silent".
+## H4, one home
 
-## Decisions for you
+H4 Failed. One reader found 48 rules in the handbook, 28 of them stated again in a guide. Most agree. Five narrow the handbook. One contradicts it: the handbook says read the state after a frame is drawn, and the animation guide says you need not wait.
 
-1. The trial's texts: written by me for the trial and marked made up (recommended), or a real text, which needs the network and the human's word.
-2. Your word for those texts as the trial's texts, given with the approval, so the task can say so.
-3. Reading against downloading: the human's, through you. My proposal for them: reading a page or a text through a browser or a fetching tool, without saving it, is reading; saving a file is a download. Until they answer, the handbook says "ask before you fetch anything".
-4. `AGENTS.md` gets one line to the handbook at its end (recommended), or the way in stays through the README and `docs/context.md`.
-5. The help dialog names the four processes (recommended; it reaches the released app's text), or it stays as released and the handbook says so.
-6. For an agent that someone else brings: the handbook quotes the agreement's roles and adds "ask the person who brought you" (recommended). If you read that as a change of the agreement, it is the human's.
-7. Installing in the trial: the packages by a link, installing untried (recommended), or `npm ci` from the registry, a download of the project's own packages and so the human's word.
+## The other criteria
 
-Still waiting from goal 7's close: one debt item that I proposed and held out of the register, the diaphragm through the liver's surface and the organs out of shape, in the archive's `proposed-debt.md`. Say yes and it goes in as TD-008.
+H1, H2, H3, H6 and H7 Passed. H6: walking, running and the four processes are byte for byte as released. The branch passes `npm run check` (454 tests) and `npm run smoke`, and the host's checks on three systems for `1b925a3`.
+
+## Decision for you
+
+What follows the failed round. I did not mend the documents: round 2 was taken on them as they stand.
+
+1. Recommended: I mend the two silences, the guides' repeats of the handbook and the contradiction, and run a third round with two new agents and new texts, read and classed as round 2 was. It costs one more round of the same size.
+2. Accept the goal with round 2 and H4 named as failed, the mends left as debt.
+3. Stop the goal here and hold the branch.
 
 ## Not verified
 
-- No part of the plan is built or tried. The three cheap tests that it names (a copy's checks with linked packages, the pane showing the copy, the transcript's paths) come before round 1.
-- For goal 7, the list for a person at a screen: the play of the four processes seen by an eye, a phone, a reader trained in anatomy, the keyboard alone and another browser.
-
-## Next
-
-Yours: approve the plan, answer its decisions, or change it; and the word on the proposed debt item. Merge and release of goals 9 and 7 stay held for the human's answer on running. From me after your approval: slice 1, the docs test first.
-
-Source: [work record](progress-agent.md), plan-1; [plan](workstreams/active/feat-agent-handbook/plan.md); goal 7's [archive](workstreams/archive/2026/2026-12-16-feat-processes/workstream.md).
+- No agent read a real text; every trial text was made up, so reading a real one is untried.
+- One agent per task is no sample.
+- Installing the packages in a trial is untried; the copies linked them.
+- The "small change" reading of `AGENTS.md` for a new file with its line is mine.
+- The plays were not timed: my browser pane was hidden.

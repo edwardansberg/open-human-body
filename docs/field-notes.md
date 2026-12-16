@@ -916,3 +916,15 @@ The owner decided the deep breath with the words "the muscles' layer is left off
 One reader found that the deep breath's file said of the heart what the quiet breath's file says, that it goes down nearly as one piece. The line had been carried over with the change it describes. In the quiet breath it is true; in the deep breath the heart is drawn out of shape by up to 35 mm. The builder's instrument measured the three organs that the plan's mark names, and not the fourth that follows the same sheet. A line that is copied with its change is a claim about a new drawing, and needs its measure again.
 
 The build was stopped once by a usage limit, in the middle of a slice. The record's next action then held the order of what was left, and the next session went on from it without a question.
+
+### 105. Silences that only a second kind of agent found, and rules that moved without leaving
+
+2026-12-16, goal 8, rounds 1 and 2 and the stop. `build.md`, `checkpoint.md`. Kind: Unsure, Slowed.
+
+Round 1's two agents ran on documents that two readers had checked against the code, and still found three silences, all about the agent's own place (where to commit, the record, the field notes); they were mended. Round 2's swallow then found two more that no reader had looked for, because they lie between the guide and the running app: a warning the build prints before any change, and how a marked see-through part is drawn. A reader checks what a document says; only a use of the documents finds what they leave out, and each new kind of file finds new gaps.
+
+The handbook was written to be the one home of the rules, and the guides were made to link it. One reader then found 28 of its 48 rules still stated in the guides, one of them the other way. Moving a rule did not take it out of the places it came from; a search for each rule by its matter, not by its words, is the instrument, and it was run only at the end.
+
+The stumbles were classed by readers who saw the documents and the transcript and not the builder's view, as the plan promised; two of them, alone, gave the same two "silent" verdicts. The builder had read both trials first and had not seen either as a fault of the documents.
+
+The build was stopped once by a usage limit after the lunges trial; the record's next action held the order, and the owner's message to go on named it back.
