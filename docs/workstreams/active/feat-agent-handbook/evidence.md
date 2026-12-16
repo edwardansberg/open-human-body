@@ -378,3 +378,24 @@ Date: 2026-12-16, at `99d0cd1`, after the mends of `a6f4cf4` and the README's. T
 - Compared with the first reading at `1b925a3`: 28 of 48 rules stated again, one contradiction and five narrowings; now 8 findings of 47, no contradiction.
 
 Result as read: Failed as worded, by 8 small findings. The builder mended all 8 in the documents' words: three of the guides' sentences now link to the handbook, the handbook's credit line links to the animation guide alone, and the handbook says that where a guide names the owner as the one to ask, the person who brought an agent stands in the owner's place for its own work. The mends were checked by the builder line by line and by the docs test; no reader has read them. At the mends' commit: the docs test Passed, 11 tests; `npm run check` Passed, 455 tests in 18 files; `npm run smoke` Passed.
+
+## The goal's handover: every criterion, and every exception
+
+On 2026-12-16, at the commit that carries this section, version 0.9.0, on the owner session's word of way 1. Each result stands with its measure in its section above; here they stand together.
+
+- H1, the way in: Passed. `AGENTS.md`, the README and `docs/context.md` lead to the handbook; the docs test holds the links. Each of the six trial agents found the handbook from `AGENTS.md`.
+- H2, true documents: Passed for what the docs test checks: 11 tests; each check failed on its mutation (nineteen in slices 1 and 2; the README's opening three ways on 2026-12-16). The rounds found four silences or falsehoods that no check reads; each was mended.
+- H3, every finding answered: Passed. Slices 1 and 2: 30 findings of two readers, each mended or left with its reason.
+- H4, one home: Failed as read at `99d0cd1`, by 8 small findings of 47 rules and no contradiction, where the first reading had 28 of 48 and one contradiction; all 8 mended at `1bcbd67`. The mends were checked by the builder and the docs test, not read again by a reader.
+- H5, the exit evidence: walking backwards, a new movement by an agent with only the repository, Passed in round 3 on every count: its checks, its changes and reads within the lists fixed before it, its handover 7 of 7, and no stumble against the documents. As worded for a round, Failed in round 2 (swallow, 2 false or silent; both agents with reads outside the list) and in round 3 (chewing, 2 stumbles on one rule, the README's opening). That rule was mended by making the README true and is now held by the docs test.
+- H6, nothing released changes: Passed. `src/` and `public/` equal the released main; `src/content/` equals `1a9caca`. The released app changes in one place, as planned: the help dialog names the four processes beside walking and running, seen at 380 by 719 on 2026-12-16, and the runbook checks it from 0.9.0.
+- H7, the trials stay out: Passed. No file of a trial is in the branch but its saved copies under this workspace.
+- The checks on the tree handed over: `npm run check` Passed, 455 tests in 18 files; `npm run smoke` Passed. The host's checks: read once after the push, in the briefing.
+
+Every exception, named:
+
+- H4's 8 mends are the builder's and unread by a reader.
+- H5 as worded for a round failed twice; the exit evidence is one agent's movement, as the owner's word of 2026-12-16 names it.
+- Six trials, one agent each; no trial read a real text, and none installed the packages.
+- The plays of the trials were not timed.
+- The chewing agent saw "1 seconds" in a panel, for a round of one second; no released file has such a round.

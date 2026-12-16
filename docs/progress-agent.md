@@ -1,9 +1,9 @@
 # Active workstream: feat-agent-handbook
 
-State revision: build-6
-Status: Implementing
-Current gate: Way 1: the README's mend, H4, slice 5; then goal 10's plan
-Next action: Agent: merge pull request 17; mend the README's opening with its docs check; H4 read again; slice 5 at 0.9.0 to the owner; then goal 10's plan.
+State revision: handover-1
+Status: Ready for user validation
+Current gate: The owner's look at goal 8's handover, then its acceptance
+Next action: Owner: look at goal 8's handover. Agent: plan goal 10 meanwhile; on acceptance, close, merge and release 0.9.0.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
@@ -32,8 +32,8 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 - [x] Plan approved at `4eb3625`. Plan written; the documents read by two sub-agents and checked in part by the builder; the plan attacked by two readers, 22 of 23 findings held and answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 - [x] Slices 1 and 2, built together: TD-008 in the register; `tests/docs.test.ts`, failing first, nineteen mutations each failing; the guides made true; the handbook; the way in; the help dialog seen at 380 by 719 and 1280 by 800; two readers, 30 findings answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 - [x] Slice 3: round 1, heel flicks and blinking, from `66b82b0`: both files pass `npm run check` and `npm run smoke` in their copies, run by the builder; three silences of the handbook mended.
-- [ ] Slice 4: round 2 Failed (swallow, 2 of 15 false or silent). Mends at `a6f4cf4`. Round 3 Failed: walking backwards Passed; chewing, 2 of 13 false or silent, one matter: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
-- [ ] Slice 5: not begun; stopped as the owner said.
+- [x] Slice 4: round 2 Failed; mends; round 3: walking backwards Passed, chewing Failed on one rule, since mended.
+- [x] Slice 5: the README's opening mended and held by the docs test; H4 read again, 8 small findings mended; version 0.9.0; the handover: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 
 ## Evidence and unresolved risks
 
