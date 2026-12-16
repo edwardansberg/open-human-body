@@ -2,7 +2,7 @@
 
 How `public/data/` is made: from BodyParts3D, from Z-Anatomy for what BodyParts3D lacks and, where no open data exists, from shapes drawn by hand. You need this only to change the model: other colours or layers, another level of detail, or a new release of the source. Running the app does not need it.
 
-Source, licence and exact files: [data sources](../data-sources.md). Another source of data is a new download. A download beyond the named ones is the human's decision: ask the owner first, and the owner asks the human ([context](../context.md#standing-working-agreement); the [handbook](handbook.md) has the one list of whose word each step needs).
+Source, licence and exact files: [data sources](../data-sources.md). Another source of data is a new download; whose word a download needs is in the [handbook](handbook.md#whose-word-each-step-needs).
 
 ## Commands
 
@@ -50,11 +50,11 @@ The build is repeatable: the same input and the same package versions give byte-
 
 The source meshes differ a lot in density: a femur has 3,200 triangles, the sclera of an eye 39,000. The build thins a mesh only down to a common density per layer (`AREA_PER_TRIANGLE_MM2`), never moves the surface by more than 0.3 mm (`MAX_ERROR_M`) and never goes below 600 triangles (`MIN_TRIANGLES`). Bones keep all their triangles in practice. The result is 3.7 million triangles and 23 MB, from 6.7 million in BodyParts3D and the Z-Anatomy export. Hand-made parts are not thinned.
 
-To change it, edit the constants at the top of `build.mjs`, rebuild, look at the result in the app from close up, and commit `public/data/` together with the script.
+To change it, edit the constants at the top of `build.mjs`, rebuild, and look at the result in the app from close up. `public/data/` and the script go into one commit; where and whether you commit is in the [handbook](handbook.md#whose-word-each-step-needs).
 
 ## Changing a colour, a group or a layer
 
-Edit `GROUPS` or the rules in `tools/data/classify.mjs`, add a case to `tests/classify.test.ts`, run `npm run data:build` and `npm test`, and commit the script and `public/data/` together. The test `tests/data.test.ts` fails when they disagree.
+Edit `GROUPS` or the rules in `tools/data/classify.mjs`, add a case to `tests/classify.test.ts`, run `npm run data:build`, then the checks of the [handbook](handbook.md#install-and-run). The script and `public/data/` go into one commit, as above. The test `tests/data.test.ts` fails when they disagree.
 
 ## The fit of Z-Anatomy
 

@@ -2,24 +2,23 @@
 
 A process of the body in the Move mode, such as quiet breathing: something the body does in a round that repeats. A person chooses it under "Processes", plays it, stops it and steps through it with a slider; the parts that the text names stand out, and the parts at work in each part of the round are marked. This page says how to add one. It covers what the four processes of the app needed: quiet breathing, a deep breath, the heart's beat and "After a meal". Read the [handbook](handbook.md) first: it says how to install and run the app, whose word each step needs, how to look at the result, and which documents name every process and must name yours.
 
-A process is one data file. You write the file, add one line to a list, run two commands, and look at the result. You do not change the code of the app. You do bring up to date the texts that name every process: the README, the help dialog in `index.html` and the scripting page; `tests/docs.test.ts` fails until they name yours.
+A process is one data file and one line in a list. You do not change the code of the app. The other places that must name your process, and which of them a test holds, are in the [handbook](handbook.md#what-to-bring-up-to-date).
 
 Read first what a process is and is not. It is a drawing from what a named text says, not a simulation. The app moves named parts along a straight line, turns them as stiff pieces about a hinge, or shrinks them toward their own middle, by a number that goes through the round, and lets other parts follow them. It knows nothing of pressure, flow or force. The parts that are marked are the ones a text names, not ones the app works out.
 
 ## The pieces
 
 - `src/content/processes/<id>.json`: your file. One file per process. `breathing.json` is the example of a real one; `deep-breath.json` is the one with parts that turn.
-- `src/content/processes.ts`: the list `PROCESSES` and the meaning of every field. Add your file there: one `import` line and its name in the list. The order of the list is the order of the buttons.
+- `src/content/processes.ts`: the list `PROCESSES` and the meaning of every field. Add your file there: one `import` line and its name in the list; what its place in the list decides is in the [handbook](handbook.md#what-to-bring-up-to-date).
 - `tests/process.test.ts`: holds every file of the list to the rules below. You change it only to add what is yours alone: the list of the parts that your text names (below, "Before you write").
 - Read, not changed: `src/model/process.ts`, the rules and their words; `public/data/index.json`, the model's parts with their names and layers.
 
 ## Before you write
 
-Every row and every number needs a text that says it, and you must have read that text yourself, in this session. Do not write from memory, however sure you are.
+Every row, and every number that you do not set yourself, rests on a text; what may be yours is under `sources` below.
 
-- Whose word a new text, a fetch and a download need, which texts you may read, and what you may copy: the [handbook](handbook.md), "Whose word each step needs" and "Texts". When you ask for a new text, name its author, title, year, where it can be read, and what its licence allows. Take facts only, in your own words.
-- Gray's book is the textbook; StatPearls may stand beside it for what it says. Any other text needs the owner's word first: "After a meal" takes most of its rows from a review of today (`dimitriadis` in its file), read on the owner's word.
-- Before you write a row, list the parts that your text names, with the places in the text, and save the list in your notes: a file of your own outside `src/` and `public/`, which the [handbook](handbook.md) says where to keep. Then write that list into a test from the model's names, as `tests/process.test.ts` does for quiet breathing: every part that the text names and the model has stands under `takesPart`. Written first, the list cannot be fitted to the file afterwards. A named part that your drawing cannot show at work may stay out of `takesPart` only on the owner's word, as the chest's muscles of the deep breath do: it then stands in a row in words, see `rows`, and the test says so.
+- Whose word a new text, a fetch and a download need, which texts you may read, how you read them, and what you may copy: the [handbook](handbook.md), under [Whose word each step needs](handbook.md#whose-word-each-step-needs) and [Texts](handbook.md#texts). "After a meal" is the example of a text beyond those that need no asking: it takes most of its rows from a review of today (`dimitriadis` in its file), read on the owner's word.
+- Before you write a row, list the parts that your text names, with the places in the text, and save the list in your notes, where the [handbook](handbook.md#your-notes-and-your-handover) says to keep them. Then write that list into a test from the model's names, as `tests/process.test.ts` does for quiet breathing: every part that the text names and the model has stands under `takesPart`. Written first, the list cannot be fitted to the file afterwards. A named part that your drawing cannot show at work may stay out of `takesPart` only on the owner's word, as the chest's muscles of the deep breath do: it then stands in a row in words, see `rows`, and the test says so.
 - Find the model's names in `public/data/index.json`. A name is written as the model has it, with the side: `inferior lobe of left lung`.
 
 ## The file
@@ -135,7 +134,7 @@ A part that works in a stretch of the round: its name for the list, the model's 
 - `marks: false`: the row is named in the list and its parts are not marked. The `note` says why.
 - An empty `parts` list: a row in words. The list shows it as "Named, not marked", nothing is drawn for it, and it needs a `note` that says why. Seven rows of the deep breath are such rows, and the two rows of the body's fat in "After a meal".
 - `mark`: `"takes up"` or `"gives out"`, where the row's text has the part take something up or store it, or give something out. The part is then drawn in that mark's colour, and the list and the legend name each mark that your file uses. Write into `does` everything that your text has the part take or give there, and read the mark from those words, not from what you know of the organ. A row whose words have neither, or both, has no `mark` and is a part at work. Storing means what the body will use: a part that only holds the meal for a time, as the stomach does, is a part at work, on the owner's word of 2026-12-16, and its note says so. A row with `marks: false` may carry a mark: the list and the legend name it, and nothing is drawn in it. A test holds your file to three things: two rows that mark the same part at the same place carry the same mark, and a row without a `mark` counts there as a part at work; a row with `today` has no `mark`; and a file with `colours` has no `mark` at all, because the colours of the two lie too near each other.
-- `today`: a text of today does not say what the row's text says. Give what it says, in your words, and where. The row then carries the mark "1918 and today differ" and is not shown as a part at work. Do not settle such a difference yourself, and do not leave it out.
+- `today`: a text of today does not say what the row's text says. Give what it says, and where. The row then carries the mark "1918 and today differ" and is not shown as a part at work. Do not settle such a difference yourself, and do not leave it out.
 - `note`: what the drawing leaves out of the row, or why it marks nothing. Three sentences at most: a learner reads it in the panel. The weighing of the texts belongs in your notes, not here.
 - A stretch needs the text too. If your text does not say when in the round a part works, say so in the note.
 
@@ -179,23 +178,15 @@ All three may be left out.
 - A round that does not repeat, or whose parts change their order.
 - Anything that flows: air, blood, food.
 
-If your process needs one of these, say so and ask before you build it.
+Each of these is a change of the code, not of a file: the [handbook](handbook.md#which-guide) says what to do before you build it.
 
 ## Prove it
 
-```
-npm run check     # types, all tests, the build
-npm run smoke     # the built site answers
-npm run dev       # then open http://localhost:5173
-```
-
-Then look at it. In the page: "Move", then the button with your process's name under "Processes", then "Go to …". Or open it at a place of the round with a link:
+Run the checks and start the app as the [handbook](handbook.md#install-and-run) says, and look at it as it says under "[Look at what you made](handbook.md#look-at-what-you-made)". In the page: "Move", then the button with your process's name under "Processes", then "Go to …". Or open it at a place of the round with a link: the address that `npm run dev` printed, followed by
 
 ```text
-http://localhost:5173/#layers=skeleton,muscles,organs&move=rest&stride=breathing:43
+#layers=skeleton,muscles,organs&move=rest&stride=breathing:43
 ```
-
-A link is read when the page loads. Pasted into a tab that already shows the app, it changes nothing until you reload.
 
 From a script (the app is `window.ohb`):
 
@@ -217,18 +208,11 @@ await app.chooseAnimation(null);        // leave it: every moved part goes back 
 - `waiting`: the parts of your changes that are not loaded, and the parts that a `turn` could not turn: no point within half a metre of what they are hinged at, or a far end that cannot set out the way named. It should be empty once the layers are there.
 - `takesPart`, `seeThrough`, `preparedMs`, `at`, `playing`, `speed`, `posesPerSecond`.
 
-Then step through the whole round with the slider and look for what numbers do not show: a part that passes through another, a part that tears from what it lies at, a mark on the wrong part. Following is a drawing: where a soft part lies between something that moves and something that stays, it is pressed together, and you say under `says` by how much. Try a window of 380 by 719 pixels and a wide one, 1280 by 800: nothing may run over the side, and after "Go to …" no part of the frame lies under the legend.
+Then step through the whole round with the slider and look for what numbers do not show: a part that passes through another, a part that tears from what it lies at, a mark on the wrong part. Following is a drawing: where a soft part lies between something that moves and something that stays, it is pressed together, and you say under `says` by how much. At both window sizes of the [handbook](handbook.md#look-at-what-you-made) nothing may run over the side, and after "Go to …" no part of the frame lies under the legend.
 
 ## Your handover
 
-Say in it:
+The [handbook](handbook.md#your-notes-and-your-handover) says what every handover holds. A process adds:
 
-- the texts, and that you read each passage yourself in this session; which passages you could not read;
-- how many rows, keys and changes rest on a text and how many are set by the builder, and each of the latter by name;
-- where the texts disagree, and that the file gives both;
-- what you looked at in the app, at which window sizes, and what you did not try;
-- what the drawing does not show.
-
-The [handbook](handbook.md) has what every handover holds besides.
-
-Nobody trained in anatomy checks these files before a user sees them. What you write is what the user reads.
+- what you count when you say what rests on a text and what you set: the rows, the keys and the changes;
+- where the texts disagree, and that the file gives both.

@@ -88,10 +88,8 @@ A drag makes the movement whose axis points most nearly at the viewer (`draggedA
 
 ## Where to change what
 
-- A new place in the "Places" list: [add-a-place.md](add-a-place.md). Data only.
-- A new predefined movement, beside walking and running: [add-an-animation.md](add-an-animation.md). One data file and one line in a list.
-- A new process of the body, beside breathing, the heart's beat and "After a meal": [add-a-process.md](add-a-process.md). One data file and one line in a list; a new kind of change is code in `src/model/changes.ts` with its rules in `src/model/process.ts`.
-- A new movement or joint of the Move mode: [add-a-movement.md](add-a-movement.md). Data and one entry in the build's list of joints.
+- A new place, predefined movement, process, or movement or joint of the Move mode: the guide that the [handbook](handbook.md#which-guide) names.
+- A new kind of change of a process: code in `src/model/changes.ts`, with its rules in `src/model/process.ts`.
 - A colour, a group, or which layer a part belongs to: `tools/data/classify.mjs`, then rebuild the data ([data-pipeline.md](data-pipeline.md)).
 - A new button or panel: the HTML in `index.html`, the wiring in `src/ui/ui.ts`, the action in `UiActions` and `App`.
 - A new keyboard shortcut: camera keys in `src/viewer/navigation.ts`; app shortcuts in `App.shortcut`; then the help dialog in `index.html`.
@@ -102,13 +100,13 @@ A drag makes the movement whose axis points most nearly at the viewer (`draggedA
 ## Rules of the code
 
 - TypeScript in strict mode. No framework, and one runtime dependency: three.js.
-- `src/model/` must not import three.js or touch the DOM; it is tested in Node.
+- `src/model/` and `src/content/` must not import three.js or touch the DOM; they run and are tested in Node.
 - No network requests except for the files in `public/data/`.
 - Every control has a visible label or an `aria-label` and works with the keyboard.
 - An error the user can do something about is shown on the page with a way to retry, not only in the console.
 
 ## Checks
 
-`npm run check` runs the type check, the tests and a production build. `npm run smoke` then serves that build and fetches the page and every model file. The tests in `tests/data.test.ts` open the committed model and compare it with its index; they fail if someone edits one without the other. A workflow runs both commands on Linux, Windows and macOS for every pull request.
+What `npm run check` and `npm run smoke` do, and where the host runs them: [handbook](handbook.md#install-and-run). The workflow is `.github/workflows/check.yml`. The tests in `tests/data.test.ts` open the committed model and compare it with its index; they fail if someone edits one without the other.
 
-What the automatic checks do not cover: the 3D picture itself and the feel of the camera. Check those in a browser; [scripting-api.md](scripting-api.md) shows how to drive the app from a script.
+How to look at what the checks do not see is in the [handbook](handbook.md#look-at-what-you-made). Beside the picture, the feel of the camera is one more thing that only a person in the app can judge.

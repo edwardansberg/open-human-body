@@ -4,7 +4,7 @@ A place is an entry in the "Places" list: a named camera position, optionally wi
 
 ## Steps
 
-1. Start the app: `npm run dev`, and open the printed address.
+1. Start the app and open it, as the [handbook](handbook.md#look-at-what-you-made) says.
 2. Decide which kind of place it is.
    - It frames a part or a set from outside. Find the id with the search field (the panel shows "Id"), then run in the browser console:
      ```js
@@ -29,8 +29,8 @@ A place is an entry in the "Places" list: a named camera position, optionally wi
      mode: 'orbit',                    // 'fly' for a spot inside a cavity
    },
    ```
-4. Run `npm run check` and `npm run smoke`. The tests check ids, the layer names in `layers` and `hide`, that `select` names a part or set that exists, and that each place has either `fit` or `view`.
-5. Open the place in the app and look at it in a wide window and in a narrow one, 380 by 719 pixels; the [handbook](handbook.md) says how to look with a browser and without one, and what to hand over.
+4. Run the checks of the [handbook](handbook.md#install-and-run). The tests check ids, the layer names in `layers` and `hide`, that `select` names a part or set that exists, and that each place has either `fit` or `view`.
+5. Open the place in the app and look at it at the two window sizes of the [handbook](handbook.md#look-at-what-you-made), which also says what to [hand over](handbook.md#your-notes-and-your-handover).
 
 ## Tips
 
