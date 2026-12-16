@@ -1,9 +1,9 @@
 # Active workstream: feat-agent-handbook
 
-State revision: build-5
+State revision: stop-2
 Status: Implementing
-Current gate: Round 3, set before it began
-Next action: Agent: 0.7.0 and 0.8.0 released and verified on 2026-12-16 (`live-2026-12-16`, `.2`); main merged in; the runbook's note in draft pull request 17. Mends at `a6f4cf4`. Next round 3 as the evidence fixes it, one agent at a time; then H4 read again, slice 5 at 0.9.0; then plan the new goal.
+Current gate: The owner's decision after round 3 failed
+Next action: Owner: decide what follows round 3's failure (chewing: 2 of 13 stumbles, one matter, false or silent). Agent: stopped; no H4 read, slice 5 or goal 10 plan until then. 0.7.0 and 0.8.0 released 2026-12-16.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
@@ -31,12 +31,12 @@ H1 to H7, each with its instrument, and the slices: the [plan](/docs/workstreams
 - [x] Plan approved at `4eb3625`. Plan written; the documents read by two sub-agents and checked in part by the builder; the plan attacked by two readers, 22 of 23 findings held and answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 - [x] Slices 1 and 2, built together: TD-008 in the register; `tests/docs.test.ts`, failing first, nineteen mutations each failing; the guides made true; the handbook; the way in; the help dialog seen at 380 by 719 and 1280 by 800; two readers, 30 findings answered: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
 - [x] Slice 3: round 1, heel flicks and blinking, from `66b82b0`: both files pass `npm run check` and `npm run smoke` in their copies, run by the builder; three silences of the handbook mended.
-- [ ] Slice 4: round 2 Failed: swallow, 2 of 15 stumbles false or silent; lunges, none; both with reads outside the list. H4 Failed, 28 of 48 rules stated again: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
-- [ ] Slice 5: not begun; the owner's approval says to stop with numbers if round 2 fails.
+- [ ] Slice 4: round 2 Failed (swallow, 2 of 15 false or silent). Mends at `a6f4cf4`. Round 3 Failed: walking backwards Passed; chewing, 2 of 13 false or silent, one matter: [evidence](/docs/workstreams/active/feat-agent-handbook/evidence.md).
+- [ ] Slice 5: not begun; stopped as the owner said.
 
 ## Evidence and unresolved risks
 
-- Check: the branch at the stop, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `1b925a3`. Result: Passed, 18 files, 454 tests; the host's three jobs read once, Passed.
+- Check: the trials of round 3 in their copies, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Result: Passed, 461 and 460 tests.
 - Check: the mends, `npm run check` and `npm run smoke`. Basis: the agent, 2026-12-16. Scope: `a6f4cf4`. Result: Passed, 18 files, 454 tests.
 - Risk: a trial agent cannot read a real text without the network and the owner's word; texts written for the trial leave reading a real text untried.
 - Risk: the agent tool gives every sub-agent `AGENTS.md`, the user's memory index, the checkout's Git state and the scratch path; the reports name them.

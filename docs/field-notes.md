@@ -928,3 +928,13 @@ The handbook was written to be the one home of the rules, and the guides were ma
 The stumbles were classed by readers who saw the documents and the transcript and not the builder's view, as the plan promised; two of them, alone, gave the same two "silent" verdicts. The builder had read both trials first and had not seen either as a fault of the documents.
 
 The build was stopped once by a usage limit after the lunges trial; the record's next action held the order, and the owner's message to go on named it back.
+
+### 106. A third round found a silence of another kind, in the list of what to bring up to date
+
+2026-12-16, goal 8, the mends and round 3. `build.md`, `checkpoint.md`. Kind: Unsure, Slowed.
+
+The mends closed round 2's two silences, its reads outside the list and the 28 rules stated twice, and round 3's agents read nothing outside their lists. The walking-backwards agent had no stumble that a reader classed against the documents. The chewing agent found one: the handbook asks a process to be named in the README's opening, which names no process. That line was written when the opening named every movement and was read by two readers in slice 2; it is a rule about another document's sentence, and it went false when that sentence was not written as the rule expected. A rule that points at prose in another file is held by no test, and only an agent that obeys it finds that it no longer fits.
+
+Two readers, each alone, gave that one verdict on both of its stumbles. The builder had read the handover first and taken the agent's note as a gap of the README, not of the handbook.
+
+The second release of the day showed a cached page in the builder's browser pane; the release had served the new bundle, as a fetch of it showed. A pane shown on the screen made the trial checks run at once, where a hidden one had to be driven by pictures.

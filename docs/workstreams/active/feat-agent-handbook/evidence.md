@@ -326,3 +326,37 @@ Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-3-backwa
 - In its copy, by the builder: `npm run check` Passed, 461 tests in 18 files; `npm run smoke` Passed.
 - Looked at by the builder in its copy, the pane shown: at 380 by 719 from the side at 40 per cent, the right quadriceps and the erector spinae marked, the page 380 wide; at 1280 by 800 from the front at 10. From `state().stride` at eight places: the rows at work as its handover gives them, nothing beyond a limit, and the floor as it reports it: the right foot 43 mm up at 40 per cent and on the floor at 90, where the text has it standing at 40 and swinging at 90.
 - Its questions, word for word in its handover: the floor; the calf muscles at the end of the stance; the tibialis anterior in the swing; a made-up text in the app; the order of the buttons.
+
+## Round 3, chewing: what the builder read
+
+Date: 2026-12-16. Its handover, file and diff: [trial/](trial/), `round-3-chewing-*`.
+
+- 76 tool calls in about 12 minutes. It loaded the tool's own skill for the browser pane.
+- Network: none; the only addresses in its calls are its dev server's. Paths outside its copy: none but the tool's saved output of its own commands.
+- Reads outside the list fixed before the round (H5), by the builder's script for round 3's list: none, of 34 paths named in its reads.
+- Its changes: the file and its line in the list; a block of its own in `tests/process.test.ts`; the README's Status line and its section on the processes; the help dialog; the scripting page. All within the list. Not changed, and named so: the README's opening sentence, which names no process. No commit, as the task forbade a branch.
+- In its copy, by the builder: `npm run check` Passed, 460 tests in 18 files; `npm run smoke` Passed.
+- Looked at by the builder in its copy, the pane shown: at 380 by 719 after "Go to the jaw" at 35 per cent, the temporalis marked and the page 380 wide; at 1280 by 800 the same. From `state().stride` at six places: the phases and rows as its handover gives them, nothing waiting, the mandible at most 19.82 mm moved and a lower incisor 18.41 at 35, 3 mm at 82.5, 0.03 at 99.
+- Its questions, word for word in its handover: which parts stand for "the skull" and for "the two joints"; the tongue's row; the README's opening; a made-up text in the app. Two things that it saw and left: "1 seconds" in the panel; the Move mode's note that the jaw cannot be moved forwards or sideways.
+
+## Round 3: the stumbles classed by readers who are not the builder
+
+Date: 2026-12-16. The readers' words: [trial/round-3-classing.md](trial/round-3-classing.md). Read and classed as round 2's were, with the same instructions to the readers.
+
+- Walking backwards: 7 stumbles. The documents answered it 4, the text 3; none false or silent. The two readers differed on 1, which the third decided: the order of the buttons, to the documents. Its handover holds 7 of 7.
+- Chewing: 13 stumbles. The documents answered it 8, the text 3, and the documents false or silent 2, both by both readers alone. The readers differed on 2, which the third decided to the documents. Its handover holds 7 of 7.
+- The two classed false or silent are one matter, as a question (chewing-4) and as a note (chewing-11). The builder checked it in the files as given: the handbook (`docs/dev/handbook.md:83` at `a6f4cf4`) says that a process is named in "the sentences that list what the body does, in the README's opening and in its \"Status\" line"; the README's opening (`README.md:3`) names "Walking" and "Running" and no process of the four, while its Status line names them. The rule speaks of a sentence that does not do what it says.
+
+## The criteria at the stop after round 3
+
+Date: 2026-12-16, at the commit that carries this section. Round 3 failed on two stumbles classed "the documents were false or silent", so the builder stopped as the owner's word of that day says: no H4 read again, no slice 5, no version 0.9.0, no fourth round.
+
+- H1, H2, H3: as at the stop after round 2, Passed. The docs test passes at `a6f4cf4`.
+- H4, one home: Pending. Mended at `a6f4cf4` from the reader's list of 28; not read again.
+- H5, round 3: Failed.
+  - Walking backwards: its checks Passed, run by the builder; its changed files and its reads within the lists; its handover 7 of 7; no stumble false or silent. Passed.
+  - Chewing: its checks Passed, run by the builder; its changed files and its reads within the lists; its handover 7 of 7; two stumbles, one matter, false or silent. Failed.
+- H6, nothing released changes: Passed. `src/` and `public/` equal the released main at `17d6cb9`; `src/content/` equals `1a9caca`; `index.html` differs from main by the help dialog's entries of slice 1. At `a6f4cf4`, `npm run check` (454 tests) and `npm run smoke` Passed.
+- H7, the trials stay out: Passed. No file of a trial is in the branch but under this workspace.
+- Network and outside paths, round 3: none, but the tool's own saved output.
+- Rounds compared: round 2, 26 stumbles, 2 false or silent, 4 reads outside the list; round 3, 20 stumbles, 2 false or silent on one matter, no read outside the list.
