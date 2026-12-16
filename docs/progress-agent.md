@@ -3,7 +3,7 @@
 State revision: build-4
 Status: Implementing
 Current gate: Releases 0.7.0 and 0.8.0 on the owner's word, then goal 8's mends and round 3
-Next action: Agent: merge pull request 13 and release 0.7.0 by the release playbook; then pull request 15 and 0.8.0; then main into this branch; then the mends, round 3, H4, slice 5 at 0.9.0; then plan the new goal.
+Next action: Agent: 0.7.0 released and verified on 2026-12-16 (`6535eea`, receipt `live-2026-12-16`). Next pull request 15 to main and 0.8.0; then main into this branch; then the mends, round 3, H4, slice 5 at 0.9.0; then plan the new goal.
 Workspace: /docs/workstreams/active/feat-agent-handbook/
 Repository / branch: `open-human-body`, `dev/feat-agent-handbook`, begun at `0792fab`, the closeout of goal 7 on `dev/feat-processes`
 Implementation base: `0792fab57f880975bba7c84d4dddc5fb91105295`
