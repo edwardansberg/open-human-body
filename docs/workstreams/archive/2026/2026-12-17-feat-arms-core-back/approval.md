@@ -177,3 +177,5 @@ Received as a message from the owner session. Saved word for word.
 > Tell me the merge commit and the receipt, and I will check the public site.
 >
 > Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
+
+Note, 2026-12-17: the owner session's quote of point 3 above was not word for word, as the owner session itself wrote in a later message of the same day; the authority is the same. The human's exact words are in [context](/docs/context.md#standing-working-agreement), line 49. The message above stays as it was sent.
