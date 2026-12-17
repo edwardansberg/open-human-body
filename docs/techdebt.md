@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Eight items, 2026-12-16
+Status: Eleven items, 2026-12-17
 
-Last substantive update: 2026-12-16, TD-008 added on the owner session's word: the diaphragm drawn through the liver's surface, and the organs under it out of shape in the deep breath
+Last substantive update: 2026-12-17, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -51,12 +51,12 @@ Dependencies and cautions: why the height does not fit is not established: no sh
 State: Deferred
 Area: predefined movements, running
 Date: 2026-12-10
-Problem and impact: the nine rows of muscles in `src/content/animations/running.json` are from one text, Novacheck's review of 1998, read as text; its figures were not read. It gives one per cent for the measured activity, the quadriceps' beginning at 87. Every other end of a row is a half of the time on or off the ground that the builder reckoned, or a place that the builder chose; the note of a row with a chosen place names it, and the two rows from the joints' moments, the hip's flexors and gluteus medius, give their halves in `source` alone. The quadriceps and the calf are not marked in the push, because the paper's measured activity has ended there, though it says that their force is still there. A reader of other books will miss the calf in the push; the app says so under "Not shown".
+Problem and impact: the nine rows of the legs' muscles in `src/content/animations/running.json` are from one text, Novacheck's review of 1998, read as text; its figures were not read. It gives one per cent for the measured activity, the quadriceps' beginning at 87. Every other end of a row is a half of the time on or off the ground that the builder reckoned, or a place that the builder chose; the note of a row with a chosen place names it, and the two rows from the joints' moments, the hip's flexors and gluteus medius, give their halves in `source` alone. The quadriceps and the calf are not marked in the push, because the paper's measured activity has ended there, though it says that their force is still there. A reader of other books will miss the calf in the push; the app says so under "Not shown".
 Accepted remedy: none now. A measured source of the muscles' activity in running, with times by per cent of the stride at a named speed, would sharpen the rows; first the calf in the push.
 Reason for postponement: the owner session, 2026-12-10, at the acceptance of goal 9: "the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push, where a reader of other books will miss it." The owner session gave no further reason. What the record bears: no measured source under an open licence has been read; each row has its section of the paper, and the owner session wrote of the three ends that differ from its sample: "my sample does not overrule a source".
 Revisit trigger: an open source with measured times of the muscles in running; a user or the owner finds a row misleading; before version 1.0.
 Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Slice 3"; [the builder's notes of the paper](workstreams/archive/2026/2026-12-10-feat-running/sources.md), last section.
-Dependencies and cautions: against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
+Dependencies and cautions: since goal 10 the file has two rows of the trunk from other texts: the lower back's erector spinae from the words of Bach and others, 2021, its per cents 0 to 18 and 52 to 84 the builder's reading, and the belly's straight and outer oblique muscles from Engeler and others, 2025, who measured the right side over the time on the ground, written 0 to 36 and 50 to 86 for both sides; see goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 4". Against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
 
 ### TD-005: Walking's landing foot stands 28 mm above the floor at the landing
 
@@ -91,7 +91,7 @@ Problem and impact: in `src/content/processes/deep-breath.json` the ribs, their 
 Accepted remedy: none now. The way that was measured and not built: the 90 muscles that lie on the moved bones follow them, point by point, so that the named muscles can be marked. Measured in the page's memory on 2026-12-16 at 1280 by 800, model `77ae86f74999`: one pose then takes 76.8 ms in the middle and 82.7 at most, against 21.6 and 24.6 for the chest alone in that trial, and against the plan's 50; a collarbone that follows instead of turning bends by up to 27.5 mm.
 Reason for postponement: the owner session, 2026-12-16: "Way B is not built in this goal. Put it into the debt register in one item: the chest's muscles do not follow the ribs."
 Revisit trigger: a way to move the muscles within the plan's time for a pose; a part of a layer that can be shown without the rest of its layer, so that the faint muscles are not needed; a user or the owner finds the still muscles misleading.
-Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers" and "Slice 6, the deep breath built as way A"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-trial.json`.
+Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "Slice 6, the deep breath: the trial in the page's memory, stopped with its numbers" and "Slice 6, the deep breath built as way A"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-trial.json`; goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 1".
 Dependencies and cautions: the skin, the thin sheets between the ribs, their nerves and vessels and the pleura stand still as well. The same file fails the plan's fifth mark of criterion P5: at the deepest place 39 of 3,392 tested points of the diaphragm lie inside the liver, against 7 at rest (36 before the ribs took the angles of the paper of 2001 in goal 10), and the liver, the stomach, the spleen and the heart are drawn out of shape where the sheet's edge rises with the ribs; the app says both under "How it is drawn".
 
 ### TD-008: In both breaths the diaphragm is drawn through the liver's surface, and in the deep breath the organs under it are out of shape
@@ -103,8 +103,44 @@ Problem and impact: the fifth mark of the plan's criterion P5 asks that no more 
 Accepted remedy: none now. Measured and not built, in the page's memory on 2026-12-16, model `77ae86f74999`: a wider band in which the sheet goes part of the way gives 13 points at 80 mm and 8 at 96, with the dome then sinking 29.7 and 26.0 mm against Gray's 30; the liver, the stomach and the spleen carried down as stiff pieces give 91 points; the heart as one stiff piece gives 151 points of the sheet inside the pericardium against 85 as drawn and 88 at rest.
 Reason for postponement: the owner session, 2026-12-15, of the quiet breath's one point: the mark stays as worded and stays Failed, accepted as a named exception. The owner session, 2026-12-16, of the deep breath: "a named exception of the goal, as for the quiet breath. It stays Failed in the evidence with its number and stays said in the app"; and of the organs: "as built, with each organ's line." Put into the register on the owner session's word of 2026-12-16, at goal 8's approval: "An exception I accepted is a known problem postponed, and the register is where the next agent looks for it."
 Revisit trigger: a way for a part to keep its shape while it follows a sheet that bends; a text that gives how far the liver or the heart goes in a deep breath; a user or the owner finds the organs' shape misleading.
-Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "The fifth mark of P5: a wider band, tried as the owner asked", "What the organs under the dome do, found while measuring" and "The heart in the deep breath, found by a reader"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-bands.json` and `deep-organs.json`.
+Evidence: goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 1", for the 39 points; [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "The fifth mark of P5: a wider band, tried as the owner asked", "What the organs under the dome do, found while measuring" and "The heart in the deep breath, found by a reader"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-bands.json` and `deep-organs.json`.
 Dependencies and cautions: the 75 mm of the band in the deep breath's file are the widest that leave the dome's 30 mm whole; a number that moves a part is not chosen to make the mark pass. TD-007 is the same file's other open point.
+
+### TD-009: Running's arms do not swing
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-17
+Problem and impact: in `src/content/animations/running.json` the elbows are held at 92 degrees (Yegian and others, 2019) and the shoulders stay at rest, because no text that could be read gives the shoulder's swing in running in degrees. Both forearms point forward together through the whole stride; a watcher expects the arms to swing further than in walking, each opposite its leg. The fresh reader of goal 10's pictures found it the first thing wrong. Running's "Not shown" says that the arms wait for a source.
+Accepted remedy: none now. A source with the shoulder's angles through a stride of running at about 3.5 metres a second. The one found is a data download, SimTK's `nmbl_running` (Hamner and Delp), whose download is the human's to allow.
+Reason for postponement: the owner session, 2026-12-17, at `f1bfa47`: "Running's shoulder swing stays at rest with its "Not shown" words. The SimTK question is still with the human. If they say yes, it becomes a slice after this handover."
+Revisit trigger: the human's answer on the download; an open text with the swing in degrees.
+Evidence: goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 4" and "Slice 5"; its [sources](workstreams/active/feat-arms-core-back/sources.md).
+Dependencies and cautions: Arellano and Kram (2014) have the hands cross a little in front of the trunk; `tests/watcher.test.ts` holds that no hand passes the body's middle line, so a crossing cannot be drawn without changing that test.
+
+### TD-010: In running the head bends with the trunk's lean
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-17
+Problem and impact: the head has no joint of its own and goes with the neck, which running holds at rest. With the trunk leaned by 3.1 file degrees, the head bends forward by 3.1 degrees at every place of the stride, where the watcher's yardstick W5 asks for level within 2: not met by 1.1. Pontzer and others (2009) give the head a turn of about 6 degrees a stride in running, not drawn. Running's "Not shown" says both.
+Accepted remedy: none now. A text that gives the neck's or the head's angle in running.
+Reason for postponement: the owner session, 2026-12-17, at `f1bfa47`: "Leave the head as measured, and say it under "Not shown". At the handover, name W5 as not met by 1.1 degrees in running and say why. No number of yours turns the neck."
+Revisit trigger: a text with the neck's or the head's angle in running; the head as a joint apart from the neck.
+Evidence: goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 4" and "The owner's look, and the head left as measured".
+Dependencies and cautions: `tests/watcher.test.ts` counts the head's bend beyond the trunk's, so it passes while W5 as worded does not.
+
+### TD-011: The deep breath's ribs miss the breastbone's way by 10.2 to 12.9 mm
+
+State: Deferred
+Area: processes of the body, "A deep breath"
+Date: 2026-12-17
+Problem and impact: in `src/content/processes/deep-breath.json` ribs two to eleven turn by the angles of Wilson, Legrand, Gevenois and De Troyer (2001), first about the line from left to right and then about the forward line through the same hinge. Their front ends then miss the way of the breastbone by 10.2 to 12.9 mm, most at the fifth rib, 7.2 to 11.2 mm of it outward: against the builder's yardstick of 10 mm, Failed. Turning about the rib's own slanted plane would miss by 2.5 to 7.3 mm, but a file cannot say that line. The panel says the miss under "How it is drawn".
+Accepted remedy: none now. A turn about a line that slants, which is a change of the code.
+Reason for postponement: the owner session, 2026-12-16, at `b99280e`: "The ribs' front ends missing the breastbone's way by 10.2 to 12.9 mm, mostly outward: a named exception, as for the 4.3 mm before. Do not fit the angles to the model; they are the paper's."
+Revisit trigger: a process file that can turn a part about a slanting line; a user or the owner finds the ribs misleading.
+Evidence: goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 1".
+Dependencies and cautions: TD-007 and TD-008 are the same file's other open points.
 
 ## Resolved or Closed Debt
 

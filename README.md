@@ -4,7 +4,7 @@ An open-source 3D model of the human body that runs in a web browser. Switch lay
 
 **Try it:** https://edwardansberg.github.io/open-human-body/
 
-**Status: early.** The body can be explored, moved at its joints, set walking and running on the spot and shown breathing, with its heart beating and after a meal, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
+**Status: early.** The body can be explored, moved at its joints, set walking on the spot with its arms swinging and running on the spot with its elbows bent and its trunk leaning a little, with the muscles of the back and the belly marked in both, and shown breathing, the ribs of a deep breath turning by a measured paper's angles, with its heart beating and after a meal, and it has gaps, listed below. What comes next is on the [roadmap](docs/roadmap.md).
 
 ## Run it
 
@@ -139,5 +139,5 @@ What this is and is not:
 
 - Code and documents: [MIT](LICENSE).
 - Body model data in `public/data/`: each source has a directory of its own for its model files and keeps its licence; the index beside them describes the parts of all sources. BodyParts3D is © The Database Center for Life Science, CC BY 4.0. The Z-Anatomy parts are CC BY-SA 4.0, share-alike: what you make from those files keeps that licence. See [DATA-LICENSE.md](DATA-LICENSE.md).
-- The angles of running in `src/content/animations/running.json` and the means in `tools/running/measures.json` are worked out from the running data set of Fukuchi, Fukuchi and Duarte, CC BY 4.0: keep its credit when you pass them on. See [DATA-LICENSE.md](DATA-LICENSE.md).
+- The angles of hip, knee and ankle in `src/content/animations/running.json` and the means in `tools/running/measures.json` are worked out from the running data set of Fukuchi, Fukuchi and Duarte, CC BY 4.0: keep its credit when you pass them on. See [DATA-LICENSE.md](DATA-LICENSE.md). The same file's elbow and lean are from Yegian and others and Carson and others, named in the file and in the panel.
 - The process documents in `docs/framework/` come from [Progress-Driven SDLC](https://github.com/edwardansberg/progress-driven-sdlc) and keep [their notice](docs/framework/LICENSE).

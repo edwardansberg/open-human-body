@@ -172,7 +172,7 @@ All three may be left out.
 ## What a file cannot say
 
 - A part that swells beyond its size in the model, or that changes its shape as it shrinks or turns: a ventricle that shortens from its base to its tip and twists, a rib that bends as it rises. A part that must bend follows, as the cartilages of the deep breath follow their ribs and the breastbone.
-- A turn about a line that slants, or about two joints at once: a rib turns here about one line through its end at the spine, and how far its front end then lies from where the text puts it is for you to measure and to say.
+- A turn about a line that slants, or about two joints at once: a rib turns here about two lines in turn, each through its end at the spine, and not about its own slanted plane; how far its front end then lies from where the text puts it is for you to measure and to say. The deep breath's front ends miss the breastbone's way by 10.2 to 12.9 mm, and its file says so under "How it is drawn".
 - A layer of which only some parts are shown. A part that the file names lies in a layer that the file switches on, and that layer is then there whole: the deep breath needs the diaphragm, which the model keeps among the muscles, and so draws every other muscle faint.
 - Two processes at once.
 - A round that does not repeat, or whose parts change their order.
