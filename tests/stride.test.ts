@@ -443,7 +443,7 @@ describe('walking, as the file has it', () => {
 
   it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
-    expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion']);
+    expect(tracks.whole).toEqual([]);
     expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'elbow flexion']);
   });
 
@@ -462,12 +462,9 @@ describe('walking, as the file has it', () => {
     expect(turn(5, 'right-elbow', 'flexion')).toBeCloseTo(0, 6);
   });
 
-  it('rocks the trunk a little, leaning most just before each heel lands', () => {
-    expect(turn(46, 'trunk', 'flexion')).toBeCloseTo(1.6, 6);
-    expect(turn(97, 'trunk', 'flexion')).toBeCloseTo(1.6, 6);
-    expect(turn(24, 'trunk', 'flexion')).toBeCloseTo(-1.6, 6);
-    expect(turn(73, 'trunk', 'flexion')).toBeCloseTo(-1.6, 6);
-    expect(tracks.whole.find((t) => t.axis === 'rotation')).toBeUndefined();
+  it('holds the trunk upright and says why, with the rocking that it leaves out', () => {
+    expect(walking.tracks.some((t) => t.joint === 'trunk' || t.joint === 'neck')).toBe(false);
+    expect(walking.notShown.some((item) => item.says.startsWith('The trunk is held upright') && item.source.startsWith('ceccato: '))).toBe(true);
   });
 
   it('lands on the right heel at 0 with the hip bent and the knee nearly straight, and on the left half a stride later', () => {

@@ -210,3 +210,11 @@ Not changed, for the owner: the owner's answer 4 puts Pontzer's words under "How
 ### Checks
 
 After the readers' fixes, this machine: `npm run check` Passed, 472 tests; `npm run smoke` Passed.
+
+### The owner's look, and the trunk held upright
+
+The owner session, at `aab9a39`, on screen at 380 by 719: walking drew 45 poses in 5.1 seconds, and the app's own rate said 8.5, under the aim of 12. Its decision, A: the trunk upright, the rocking under "Not shown" with Ceccato's 3 degrees and its timing ([approval](approval.md)).
+
+Done: the trunk's track is gone; "Not shown" has the rocking, with its moments in Ceccato's cycle and why it is left out; the head's entry says the head and the trunk stay upright; the README, the help and the guide say so. W7 now reads: upright, as Perry says.
+
+The time to work out a pose, measured again at 380 by 719, Browser pane not on screen: walking 42.2 and 42.1 ms in the middle of 40 poses, two runs, the longest 52.3; it bends 1,299 parts a pose, where it bent 2,890. In `trial/speed.js`'s cases: walking 41.5, with a held lean 40.4, running with a held lean and swinging arms 45.0. The aim of 70 ms: Passed. Poses drawn a second will be measured by the owner session.

@@ -221,7 +221,7 @@ At every place of the stride at least one row must hold, on either side, and a t
 
 ### `notShown`
 
-What a body does in this movement and the model cannot: one sentence each for the user, with its source. Be complete: a person who sees the drawing should not take its gaps for facts. For walking: the pelvis stands still, the body does not travel, the trunk's turn and its bend to the side are not drawn.
+What a body does in this movement and the model cannot: one sentence each for the user, with its source. Be complete: a person who sees the drawing should not take its gaps for facts. For walking: the pelvis stands still, the body does not travel, the trunk's rocking, its turn and its bend to the side are not drawn.
 
 Two things the app does by itself, and the panel says so: the body stays on the spot, because the app never moves the view; and the whole body is lifted or lowered so that the lower foot stands on a floor while a foot is on the ground; in a float the body follows the arc of a free fall from where it left to where it lands. That lift is the app's reckoning, not a number of a text.
 

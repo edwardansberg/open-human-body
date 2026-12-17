@@ -1,9 +1,9 @@
 # Active workstream: feat-arms-core-back
 
-State revision: build-8
+State revision: build-9
 Status: Implementing
-Current gate: Walking's handover, for the owner's look and one choice: the trunk's rocking against the time a pose takes
-Next action: Owner session: look at walking and choose. Agent, meanwhile: slice 4 without running's arm swing; nothing of the rocking changes before the choice.
+Current gate: Slice 4, running without the arm swing, then its handover
+Next action: Agent: slice 4, running without the arm swing, by plan-2's answers; a lean that costs time goes to the owner first.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
@@ -28,6 +28,7 @@ Plan-1 says that the goal may fill the gap only in part, as the texts allow.
   - at 20:30: "also, i noticed that running only shows how leg muscles work. but in real life it is hands, core and back muscles are activated as well. i consider it as a gap in our current implementation that has to be filled.";
   - at 20:40, on walking: "Yes, walking too".
 - The owner session, 2026-12-16: plan this goal by the plan playbook for its approval; any download goes through it to the human.
+- The owner session, 2026-12-17, at `aab9a39`: walking seen, 8.5 poses a second drawn; the trunk held upright, its rocking under "Not shown"; Pontzer in the note is fine: [approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
 - The owner session, 2026-12-17, at `359d48f`: plan-2 approved for slices 3 and 4, except running's arm swing, which waits for the human on the SimTK download. Its eight answers, among them its own word on Mazaheri 2016 and Engeler 2025 (CC BY-NC) for facts in the app's words, which it tells the human: [approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
 - The human, 2026-12-17, in the owner session, asked whether the builder may search the web and read pages to find sources: "yes, of course, it can even save the found relevant data in the notes or conspectus or something like that." The rule is in the [handbook](/docs/dev/handbook.md).
 - The owner session, 2026-12-16, at `b99280e`: slices 1 and 2 accepted; the ribs' miss of 10.2 to 12.9 mm a named exception.
@@ -48,7 +49,7 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
 - [x] Slice 1, the deep breath by the paper of 2001: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 1". The ribs' miss of 10.2 to 12.9 mm: Failed against the 10 mm yardstick, a named exception; the same at 1280 by 800.
 - [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections. With legs, arms and a held lean 16 to 17 poses a second drawn; with the trunk and the neck turning, 10. The picture's difference after it: the same as between two draws of one scene with see-through parts, 2026-12-17.
-- [x] Slice 3, walking, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 3". W1, W2, W6, W7, A7 Passed; W9 by the notes; W8 Failed: 88.7 ms a pose, as the rocking trunk bends 2,890 parts each pose. W10 Pending, with running.
+- [x] Slice 3, walking, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 3". The trunk held upright by the owner's word: 42 ms a pose; drawn rate the owner's to measure. W10 Pending, with running.
 - [ ] Slice 4, running without the arm swing; slice 5.
 
 ## Evidence and unresolved risks

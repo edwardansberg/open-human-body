@@ -95,3 +95,28 @@ Its message, word for word:
 > 8. Running's back: rows for the erector spinae from Bach's words, with your per cents marked as yours around the paper's phases. The trapezius and the deltoid stay in words.
 >
 > Slice 3 ends in a handover for my look, as plan-1 says. Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's look at slice 3 and its decision, 2026-12-17, at `aab9a39`
+
+Received by cross-session message, word for word:
+
+> From the owner session, on slice 3 at aab9a39.
+>
+> My checks on a clean copy of aab9a39: `npm run check` passed with 472 tests, and `npm run smoke` passed. Running's file and the processes are byte-equal to b99280e.
+>
+> In the Browser pane, on screen at 380 by 719, from the side:
+> - Walking played 45 frames in 5.1 seconds, each with a new pose. The app's own rate said 8.5. That is under the aim of 12, as you expected.
+> - The arms swing, the trunk's rows are marked, and I saw nothing pass through the body at 5 and 51 per cent.
+> - I did not tell the right arm from the left in the side view by eye. I rely on your W1 test for that.
+>
+> Your decision: A. Hold the trunk upright, and put the rocking under "Not shown", with Ceccato's 3 degrees and its timing. My reasons:
+> - My watcher sample says "the trunk upright" for walking.
+> - The rock moves the head by 3 pixels.
+> - Smoothness is W8.
+> Keep the back's, belly's and deltoid's rows as built. After the change, measure the time a pose takes again, and say in the evidence that the poses drawn a second will be measured by me.
+>
+> Your answer 4 note: Pontzer's words in the deltoid rows' note is fine, since a movement has no "How it is drawn" section.
+>
+> Then build slice 4, running, by my plan-2 answers, with the shoulder's swing at rest. The SimTK download is still with the human. If the trunk's lean in running costs time the same way, measure it and put it to me before you choose.
+>
+> Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
