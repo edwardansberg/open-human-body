@@ -1,9 +1,9 @@
 # Active workstream: feat-running-trunk
 
-State revision: plan-1 draft
-Status: Planning
-Current gate: Investigation and plan
-Next action: Agent: have plan-1 read by at most two readers, answer them, then publish it and hand it to the owner session; stop there.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: The owner session's approval of plan-1
+Next action: Owner session: answer plan-1's six questions and approve or change it. Agent: wait; draw nothing in the app before that word.
 Workspace: /docs/workstreams/active/feat-running-trunk/
 Repository / branch: `open-human-body`, `dev/feat-running-trunk`, from main
 Implementation base: `aea9d7a52d4612f745649861803980bf7edfa784`
@@ -26,7 +26,7 @@ Not in it: a new download; this runner's legs (the legs stay the 39 runners' of 
 
 ## Acceptance criteria and plan
 
-Plan-1, drafted 2026-12-18: [plan](/docs/workstreams/active/feat-running-trunk/plan.md). The pelvis as a turn of the whole body; the lumbar columns on the trunk joint; this runner's lean recommended; the neck holds the head level; the spine's bend on the graphics card as slice 1; walking's turn and rock if its gate holds. Five questions for the owner session.
+Plan-1, 2026-12-18, reviewed by two readers ([review](/docs/workstreams/active/feat-running-trunk/review.md)): [plan](/docs/workstreams/active/feat-running-trunk/plan.md). The pelvis as a turn of the whole body; the lumbar columns on the trunk joint; this runner's lean as his changes from standing recommended; the neck holds the head level; the spine's bend on the graphics card as slice 1; walking's turn and rock if its gate holds. Six questions for the owner session.
 
 ## Evidence and unresolved risks
 

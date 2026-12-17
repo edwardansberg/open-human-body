@@ -3,8 +3,10 @@
 //   await ohb.chooseAnimation('running', 0)   // then let the page draw a frame
 //   s.add('running, the trunk moving')         // adds the case's tracks in the page's memory; nothing is saved
 //   s.time(40)                                 // the median time to work out a pose, at 40 places, and what was bent
+//   s.frame(24)                                // the median whole frame: the pose, the drawing with its upload, and a read
+//                                              // of one pixel that waits for the graphics card to finish
 // The trunk's numbers are round numbers near the runner's ranges (subject 01 of Hamner and Delp, 3 and 4 m/s): a turn
-// of 10 degrees each way, a side bend of 7 and a bend forward and back of 2 to 7. They are a load for the clock, not
+// of 10 degrees each way, a side bend of 7 and a bend forward and back of 1 to 7. They are a load for the clock, not
 // the plan's angles.
 const key = (pairs) => pairs.map(([at, degrees]) => ({ at, degrees, source: 'builder: a trial' }));
 const TRUNK = [
@@ -65,4 +67,25 @@ export function time(n = 40) {
     if (chains.length === 1 && chains[0] === 'spine' && typeof level === 'number') { rigidPoints += n; rigidParts++; }
   }
   return { ms: median(times), min: Math.round(Math.min(...times) * 10) / 10, partsBent: bent.size, points, spineOnlyOneLevel: { parts: rigidParts, points: rigidPoints } };
+}
+
+/** The whole frame, as evidence.md gives it: at n places, the pose, then the drawing, then one pixel read back, which waits until the graphics card has finished. Medians in ms. */
+export function frame(n = 24) {
+  const app = window.ohb;
+  const v = app.viewer;
+  const gl = v.renderer.getContext();
+  const px = new Uint8Array(4);
+  for (let i = 0; i < 4; i++) { app.setStride(i * 7); v.renderer.render(v.scene, v.camera); }
+  gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  const pose = [], draw = [], all = [];
+  for (let i = 1; i <= n; i++) {
+    const t0 = performance.now();
+    app.setStride((i * 4.13) % 100);
+    const t1 = performance.now();
+    v.renderer.render(v.scene, v.camera);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    const t2 = performance.now();
+    pose.push(t1 - t0); draw.push(t2 - t1); all.push(t2 - t0);
+  }
+  return { pose: median(pose), drawWithUpload: median(draw), frame: median(all), size: [innerWidth, innerHeight], pixelRatio: devicePixelRatio };
 }
