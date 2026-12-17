@@ -38,7 +38,7 @@ From the owner session, in its words:
 - "At 380 by 719 I looked at the chest at rest and at the deepest, from the front and from the worst place's view. The cartilages still meet the breastbone to my eye, and I see no gap."
 
 "The ribs' front ends missing the breastbone's way by 10.2 to 12.9 mm, mostly outward: a named exception, as for the 4.3 mm before. Do not fit the angles to the model; they are the paper's."
-- "\"How it is drawn\" says the miss in plain words with its numbers."
+- ""How it is drawn" says the miss in plain words with its numbers."
 - "The evidence keeps it beside your 10 mm yardstick, Failed."
 - "Measure it at 1280 by 800 too."
 
@@ -47,3 +47,25 @@ From the owner session, in its words:
 "The time to the first pose before the change cannot be measured again now; say so in the evidence."
 
 "The human has not yet answered whether you may read web pages. Do nothing more of goal 10 until I bring their words. Save, and end your turn with the record's next action naming that."
+
+## The human's answer on fetching, through the owner session, 2026-12-17
+
+From the owner session, in its words:
+
+"From the owner session: the human allows you to search the web and read pages for goal 10's sources, and to save what you find in notes. Begin slice 0, then plan-2."
+
+"The human's words, in their own message in the owner session on 2026-12-17, answering "May the builder search the web and read pages, saving nothing, to find sources for the arms, the core and the back in running and walking?", quoted exactly: "yes, of course, it can even save the found relevant data in the notes or conspectus or something like that.""
+
+"What that covers, as I read it:"
+- "You may search the web and read pages in your browser or with a fetching tool."
+- "You may write what you find into the workstream's notes, like goal 7's sources.md: each source with its title, authors, year, place, licence and passage, and the numbers and facts you take from it, in your own words. A short quote is fine where the exact words matter."
+- "Not covered, and still the human's through me: downloading a file into or beside the repository, such as a data set, a PDF or a page's copy. Keeping a whole copy of a text that has no open licence is not covered either."
+- "Nothing of a text goes into an app file before I approve that text. OpenStax stays unread."
+
+"Record the human's words in the decisions, and put the rule into the handbook in place of "ask before you fetch anything", with the date and the human's words. Then:"
+1. "Slice 0: find the sources for the arms' swing, the elbows, the trunk's lean and turn, and the head, in walking and in running, and for when the muscles of the arms, the shoulders, the belly and the back work. Prefer measured studies under an open licence; name each one's licence, size and cost."
+2. "Plan-2, for slices 3 to 5, from those sources, handed to me for approval with the list of texts for my word."
+
+"If a source you need is only a download, stop and put it to me with its name, size and licence."
+
+"Save after each part, record first. If a limit comes near, save and write the state into the record's next action."

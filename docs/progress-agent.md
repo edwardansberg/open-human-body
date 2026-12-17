@@ -1,9 +1,9 @@
 # Active workstream: feat-arms-core-back
 
-State revision: build-5
-Status: Implementing
-Current gate: Slices 1 and 2 accepted; slice 0 waits for the human's answer on fetching; slices 3 to 5 for plan-2
-Next action: Agent: nothing of goal 10, by the owner session's word, until it brings the human's answer on reading web pages, quoted. Then slice 0. Before the handover: the cause of the picture's difference after the speed work, or name it as unexplained.
+State revision: build-6
+Status: Planning
+Current gate: Slice 0, the sources, then plan-2 for the owner's approval; slices 1 and 2 accepted
+Next action: Agent: slice 0, search and read the sources, notes in `sources.md`; then plan-2 for the owner. Before the handover: the cause of the picture's difference after the speed work, or name it as unexplained.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
@@ -28,8 +28,8 @@ Plan-1 says that the goal may fill the gap only in part, as the texts allow.
   - at 20:30: "also, i noticed that running only shows how leg muscles work. but in real life it is hands, core and back muscles are activated as well. i consider it as a gap in our current implementation that has to be filled.";
   - at 20:40, on walking: "Yes, walking too".
 - The owner session, 2026-12-16: plan this goal by the plan playbook for its approval; any download goes through it to the human.
-- The owner session, 2026-12-16, with its acceptance of goal 8: "Do not search the web for goal 10 until the human answers; I have put that question to them. ... Until their answer reaches you through me, quoted, fetch nothing". Meanwhile, plan what needs no new text. "If the angles must be read again from the paper, that waits with the rest."
 - Decided by the builder, in plan-1: the sixteen angles stand on goal 7's reading of the paper on 2026-12-15 and need no new reading.
+- The human, 2026-12-17, in the owner session, asked whether the builder may search the web and read pages to find sources: "yes, of course, it can even save the found relevant data in the notes or conspectus or something like that." The owner session's reading: notes in the builder's words; no download into or beside the repository and no whole copy of a closed text; nothing of a text in the app before its approval. Now in the [handbook](/docs/dev/handbook.md). [Approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
 - The owner session, 2026-12-16, at `b99280e`: slices 1 and 2 accepted; the ribs' miss of 10.2 to 12.9 mm a named exception, the angles the paper's; nothing more built until the human answers on fetching. [Approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
 - The owner session, 2026-12-16, at `8833179`: plan-1 approved for slices 1 and 2; yes to the change of the rows' form, the speed work (stop and ask if no change in sight brings a pose to 70 ms), the builder's yardsticks, and 0.10.0; Wikipedia's "Running" not as a source of angles or times. Its words and its watcher's sample: [approval](/docs/workstreams/active/feat-arms-core-back/approval.md), [sample](/docs/workstreams/active/feat-arms-core-back/watcher-sample.md).
 - Still in force:
