@@ -42,7 +42,7 @@ A stride is from one landing of a foot to its next, where the force on that foot
 
 Each measured pose was turned into this model's angles by the directions of its bones: from the shoulder to the elbow, from the elbow to the wrist, and across the wrist. So this model's own rest is counted in full: the upper arm that stands 11 degrees out, the bent elbow, the palm that faces forward. The fit is exact at every place. The means are in [trial/arm-means.json](trial/arm-means.json).
 
-Strides: at 3 m/s five of the right arm and six of the left; at 4 m/s six and six. A stride takes 0.72 seconds at 3 and 0.69 at 4.
+Strides: at 3 m/s five of the right arm and six of the left; at 4 m/s six and six.
 
 How much one stride differs from the next (standard deviation, the mean over the stride), at 3 and at 4 m/s:
 - shoulder, forward and back: right 0.8 and 1.7 degrees, left 1.4 and 1.6;
@@ -53,6 +53,7 @@ How much one stride differs from the next (standard deviation, the mean over the
 
 Right against left, 3 and 4 m/s together:
 - the shoulder swings through 34.5 degrees on the right and 25.8 on the left, and the right one is on average 5.8 further forward;
+- each is furthest forward at its own moment of its own stride: the right at 28 to 29 per cent, the left at 19; both are furthest back at 90 to 91;
 - the right arm stands 7.6 further out;
 - the right elbow is 10.5 less bent: 99.9 against 110.3 in the mean. Both open and close through about 40 (43.8 and 39.8);
 - the forearm is turned 6.3 further on the right.
@@ -61,8 +62,8 @@ Right against left, 3 and 4 m/s together:
 
 At 2 m/s the left arm leaves its rhythm in some strides, through 20 to 64 degrees at the shoulder. That recording is not used. The one at 5 m/s is not needed.
 
-Both arms and both speeds together, 3.5 m/s, counted from this model's rest, by per cent of the stride from the landing of the foot of the same side:
-- shoulder, forward and back: furthest back, 45.0, at 91; furthest forward, 15.7 behind rest, at 25, and within a degree of it from 18 to 32. The upper arm never comes forward of the trunk's line;
+Both arms and both speeds together, 3.5 m/s, the plain mean of the four means, counted from this model's rest, by per cent of the stride from the landing of the foot of the same side:
+- shoulder, forward and back: furthest back, 45.05 before rounding, at 91 (the rounded means in the file give 45.08 at 90); furthest forward, 15.7 behind rest, at 25, and within a degree of it from 18 to 32. The upper arm never comes forward of the trunk's line;
 - shoulder, sideways: 5.3 to 11.2 further out than at rest;
 - shoulder, turned in by 3.6 to 12.3;
 - elbow: 84.4 at 67 to 126.1 at 40, 105.1 in the mean;
@@ -71,8 +72,21 @@ Both arms and both speeds together, 3.5 m/s, counted from this model's rest, by 
 ## How far the angles can be trusted
 
 - Against the study's own cameras: the distances between markers on the trunk, the upper arm and the forearm, in the fitted model, follow the cameras' to 2 to 6 mm through the stride, once a constant part is taken off. The constant part is up to 27 mm, between the breastbone's marker and the elbow's. So the movement is well held, and the place of the zero less so.
-- The zero: the file also holds the middle of the shoulder as found on the standing runner. Counted from there instead of from the model's own joint, the arm is 4.6 to 5.0 degrees further forward all through, and the elbow 4.7 to 5.3 less bent. So both are uncertain by about 5 degrees. The shape of the swing is not.
+- The zero: the file also holds the middle of the shoulder as found on the standing runner. Counted from there instead of from the model's own joint, the arm is 4.6 to 5.0 degrees further forward all through, and the elbow 4.7 to 5.3 less bent. So both are uncertain by about 5 degrees. The movement is held better than that.
 - Against Yegian's 92 degrees at the elbow (eight adults at 2.90 to 3.22 m/s, spread 0.10 radians, 5.7 degrees): this runner at 3 m/s has 97.8 on the right and 109.2 on the left between the same bones, 103.5 together. That is two of Yegian's spreads above the mean of eight, or a little over one with the other zero. So the elbow agrees only roughly, and this runner may bend more than most.
 - Against Yegian's and Pontzer's words: each arm does swing with the leg of the other side, as Pontzer has it. But Yegian has the shoulder furthest forward near the other foot's contact, which is at 50 here; this runner's is furthest forward at 18 to 32, and by 50 it has gone back 6.4 degrees. Why they differ is not known. One possible reason: here the arm is counted against a trunk that turns itself.
 - Against Arellano's hands that cross a little in front: this runner's wrists stay outside the shoulders' line, counted against the trunk.
 - The study's own figures of the arms, in the paper, were not read. So the check is against its markers, not against its printed curves.
+
+## The trial on the model
+
+Run by the builder on 2026-12-17, outside the app, in a temporary test that is removed again: the real skeleton and muscles, the app's own mover and its own curve, running's file with the five angles in place of the held elbow. A key stood at every fifth per cent and every second per cent was looked at. With these keys alone the elbow runs up to 1.2 degrees and the forearm up to 0.8 off the mean, so everything here is measured again on the file that will be drawn.
+
+With the mean of both arms:
+- No more points of an arm's bones inside a bone of the trunk, the pelvis or a leg than at rest, and none of its muscles inside a muscle of the trunk or a thigh. The same with the right arm alone, the left alone, 3 m/s alone and 4 m/s alone.
+- The nearest point of a hand to the body's middle: 65 mm on the left, 73 on the right. As released: 167 and 175.
+- The middle of the hand's bones: 168 and 169 mm forward and back (left, right), furthest forward at 26 per cent of the right arm's stride; between 97 and 120 cm above the floor; at the furthest back 128 to 132 mm on the model's front-to-back line, where the hip joints are at 79. The breastbone's lower end is at 124 cm at rest.
+- In pixels from the side at 380 by 719, by goal 10's scale (387.5 mm are 40.3 pixels on the right, 385.6 are 35.1 on the left): about 18 and 15. Reckoned, not looked at.
+- The time to work out a pose, bones and muscles only, in one run each: 19.4 ms with the five angles, 17.5 with the shoulder's swing and the elbow alone, 10.9 as released. Not the app's own time.
+
+Nobody has looked at a picture of it.

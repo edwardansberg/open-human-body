@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
 State revision: plan-1
-Status: Planning
-Current gate: Plan-1 is written; its two readers' review, then the owner session's approval
-Next action: Agent: have plan-1 reviewed by two readers, fix, hand it to the owner session and stop. Draw nothing in the app before the approval.
+Status: Awaiting plan approval
+Current gate: The owner session's approval of plan-1
+Next action: Owner session: answer plan-1's six decisions. Agent after the approval: slice 1, the tool. Draw nothing in the app before it.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -37,7 +37,8 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
 - The use agreement, read 2026-12-17 on the project page: the MIT licence, Stanford University; nothing in it forbids worked-out angles in an MIT project: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
 - The human fetched subject 01's file, 2026-12-17: `Subject01-latest.zip`, 207,415,296 bytes, SHA-256 `80b5a346…cdaa0`. A copy with the same sum lies outside the repository; the owner session has the path.
 - Read 2026-12-17, plain data, nothing run: five to six strides an arm at 3 and at 4 m/s, 1 to 3 degrees apart (once 7); right and left up to 11 apart in the mean; the zero uncertain by about 5 degrees: [sources](/docs/workstreams/active/feat-running-arms/sources.md), [means](/docs/workstreams/active/feat-running-arms/trial/arm-means.json).
-- Trial outside the app, 2026-12-17, real meshes at every second per cent: nothing in the body beyond rest, hands 65 mm or more from the middle, hand's travel 17 cm. W1 as written would fail, 8 per cent apart for 5.
+- Trial outside the app, 2026-12-17, real meshes at every second per cent: nothing in the body beyond rest, hands 65 mm or more from the middle, hand's travel 17 cm. W1 as written would fail, 8 per cent apart for 5: the right arm alone 4 to 5 off, the left 14.
+- Plan-1 reviewed by two readers, 2026-12-17: 22 findings, all answered in the plan or the notes; the fixes were not read again by them.
 - Pending: W8 on the screen; pictures; a second tool's agreement with the means.
 - Limit: only the arm's angles
 
