@@ -938,3 +938,13 @@ The mends closed round 2's two silences, its reads outside the list and the 28 r
 Two readers, each alone, gave that one verdict on both of its stumbles. The builder had read the handover first and taken the agent's note as a gap of the README, not of the handbook.
 
 The second release of the day showed a cached page in the builder's browser pane; the release had served the new bundle, as a fetch of it showed. A pane shown on the screen made the trial checks run at once, where a hidden one had to be driven by pictures.
+
+### 107. A second way of working a number out found the builder's own slip, and one word of the human's reached its limit
+
+2026-12-17, goal 11. `build.md`, `evidence.md`, `authority.md`. Kind: Slowed, Open question.
+
+The plan asked for the trial's numbers to be found again by a tool written anew. Written to solve another way, and not only retyped, it disagreed by up to 300 degrees at one joint of one arm at its first run; the other arm agreed. The slip was in the new tool. Had the trial's own code been moved into the repository, as is usual, the comparison would have compared it with itself. `evidence.md` says that an agent's report is not one's own check; it has no word on a check that shares its method with what it checks.
+
+The human's yes covered one use of a file that holds more than that use. The agent can name the other columns and not look at them; looking would already be a use. The framework says who grants and not how fine a grant may be cut; here the owner session cut it, in words the agent could follow.
+
+A download that asks for an account stopped the work for one exchange: accounts are the human's. It was ended by the human fetching the file by hand, which the framework does not name and which was the shortest way.

@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import running from '../src/content/animations/running.json';
 import type { AnimationKey } from '../src/content/animations';
 import { curveAt } from '../src/model/stride';
-import { COUNT, curveAt as toolCurveAt, FIT, isOwn, LEAVES, LIMITS, mergedTracks, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
+import { armTracksOf, armValues, COUNT, curveAt as toolCurveAt, FIT, isOwn, LEAVES, LIMITS, mergedTracks, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
+import arms from '../tools/running/arm-measures.json';
 import measures from '../tools/running/measures.json';
 
 const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
@@ -74,8 +75,8 @@ describe('the example of the guide', () => {
 });
 
 describe('the tracks of running against the measures', () => {
-  it('are what the tool gives from tools/running/measures.json, first in the list; any other track is the file\'s own', () => {
-    const own = JSON.parse(JSON.stringify(tracksOf(measures)));
+  it('are what the tool gives from the two files of measures, first in the list; any other track is the file\'s own', () => {
+    const own = JSON.parse(JSON.stringify([...tracksOf(measures), ...armTracksOf(arms)]));
     expect(running.tracks.slice(0, own.length)).toEqual(own);
     expect(running.tracks.filter((t) => isOwn(t, own))).toEqual(own);
   });
@@ -102,6 +103,20 @@ describe('the tracks of running against the measures', () => {
     expect(COUNT).toBe(14);
   });
 
+  it('of the arm lie within half a degree of the measure at every per cent, and go no further back than the shoulder does', () => {
+    const own = armTracksOf(arms);
+    expect(own.map((t) => `${t.joint} ${t.axis}`)).toEqual(Object.keys(arms.mean));
+    for (const { joint, axis } of own) {
+      const keys = running.tracks.find((t) => t.joint === joint && t.axis === axis)!.keys as AnimationKey[];
+      const measured = (arms.mean as Record<string, number[]>)[`${joint} ${axis}`]!;
+      for (let at = 0; at < 100; at++) expect(Math.abs(curveAt(keys, at) - measured[at]!), `${joint} ${axis} at ${at}`).toBeLessThanOrEqual(FIT + 0.06);
+    }
+    const back = armValues(arms, 'shoulder', 'flexion');
+    expect(Math.min(...back)).toBe(-LIMITS.armBack);
+    // Held only where a rounding does it: a measure further beyond stops the tool.
+    expect(() => armValues({ mean: { 'shoulder flexion': [-45.2] } }, 'shoulder', 'flexion')).toThrow(/beyond the model's 45/);
+  });
+
   it('bend the toes by the drawn foot\'s tilt through stance, within half a degree, and both toes alike', () => {
     const hip = drawn('hip');
     const knee = drawn('knee');
@@ -121,5 +136,6 @@ describe('the tracks of running against the measures', () => {
     expect((await limit('hip', 'flexion')).back.limit).toBe(LIMITS.hipBack);
     expect((await limit('ankle', 'dorsiflexion')).forth.limit).toBe(LIMITS.ankleUp);
     expect((await limit('toes', 'flexion')).back.limit).toBe(LIMITS.toesUp);
+    expect((await limit('shoulder', 'flexion')).back.limit).toBe(LIMITS.armBack);
   });
 });

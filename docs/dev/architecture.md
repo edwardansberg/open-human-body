@@ -38,7 +38,7 @@ src/styles.css
 public/data/             the built model (generated, committed)
 tools/data/              the data build (Node scripts); joints.mjs measures the joints
 tools/smoke.mjs          npm run smoke: serves the build and fetches every file
-tools/running/           running's means and keys from the data set of measured runners (Node scripts)
+tools/running/           running's means and keys from two sets of measured runners, the legs' and the arms' (Node scripts)
 tests/                   unit tests and checks of the built model
 docs/dev/                these documents; handbook.md is the one to read first
 ```
@@ -58,7 +58,7 @@ docs/dev/                these documents; handbook.md is the one to read first
 `public/data/index.json` lists sources, layers, groups, parts and sets. Each source of data has a directory of its own with one `.glb` file per layer, so a layer can consist of several files; a mesh node's name is the part's id. Details and the build: [data-pipeline.md](data-pipeline.md).
 
 - Part: one selectable mesh, for example "left femur". Its id is its id in the Foundational Model of Anatomy, for example `FMA24475`; a part from Z-Anatomy has an id that starts with `ZA-`, a hand-made part one that starts with `OHB-`. Each part names its source, and a hand-made one is marked schematic.
-- Source: where data comes from, with its licence and credit, for example BodyParts3D. The app lists all sources in the About dialog and the status line. The data set behind running's angles is no source of the model: it stands in the About dialog under the model's sources, as static text in `index.html`.
+- Source: where data comes from, with its licence and credit, for example BodyParts3D. The app lists all sources in the About dialog and the status line. The two data sets behind running's angles are no source of the model: they stand in the About dialog under the model's sources, as static text in `index.html`.
 - Set: a named collection of parts, for example "femur" (both), "muscle of forearm", "heart".
 - Group: a tissue class inside a layer with one colour, for example "Arteries". A group marked `hiddenAtFirst`, such as the fasciae, covers what lies under it: it is drawn only after the user switches it on or selects one of its parts.
 - Layer: skeleton, muscles, nervous, vessels, organs, skin. A layer loads all its files the first time it is shown.

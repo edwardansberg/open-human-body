@@ -1,12 +1,13 @@
 // Writes the tracks of running, src/content/animations/running.json, out of the mean curves in
-// tools/running/measures.json: the keys of hip, knee and ankle, and the toes' bend.
+// tools/running/measures.json and tools/running/arm-measures.json: the keys of hip, knee and ankle, the toes' bend,
+// and the arm's: the shoulder in its three ways, the elbow and the forearm.
 //
 //   node tools/running/keys.mjs            prints the keys' places and how well the curve through them fits
 //   node tools/running/keys.mjs --write    also writes its tracks into running.json; the rest of that file is by hand
 //   node tools/running/keys.mjs --check    fails if the tracks in running.json are not what this tool gives
 //
 // The tool writes the tracks of the joints and axes it measures, first in the list, and keeps every other track of
-// the file where it stands after them: a track of an arm or of the trunk, written by hand from a text, is the file's.
+// the file where it stands after them: the trunk's track, written by hand from a text, is the file's.
 // The whole list is written out in the tool's own layout, so a track by hand is laid out as the tool lays out its own.
 //
 // What is a measure and what is not:
@@ -16,6 +17,9 @@
 //   builder; docs/workstreams/.../feat-running/evidence.md says how it was found and how badly it fits.
 // - Toes: no measure. They are bent up by as much as the foot is tilted on its ball while it is on the ground,
 //   so that they lie on the floor, and brought back after the foot has left. Set by the builder.
+// - The arm: one runner of another study, the mean of both his arms at 3 and 4 m/s, as tools/running/arms.mjs turned
+//   it into this model's angles, rounded to a tenth. Where it passes the shoulder's limit by less than that rounding
+//   it is held at the limit.
 // - A key stands at every fifth per cent and at every turning point of the curve; further keys are added where
 //   the app's curve through the keys would differ from the mean by more than FIT degrees.
 
@@ -25,6 +29,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const MEASURES = join(ROOT, 'tools', 'running', 'measures.json');
+const ARMS = join(ROOT, 'tools', 'running', 'arm-measures.json');
 const FILE = join(ROOT, 'src', 'content', 'animations', 'running.json');
 
 /** Degrees taken off the data set's hip angle: the pelvis's lean, as one number. Set by the builder on the owner session's word of 2026-12-09. */
@@ -36,7 +41,7 @@ export const TOES_BACK = 10;
 /** The curve through the keys stays within so many degrees of the mean at every whole per cent. */
 export const FIT = 0.5;
 /** The model's limits that the tracks meet, src/content/movements/<joint>.json: degrees. */
-export const LIMITS = { hipBack: 17, ankleUp: 13, toesUp: 50 };
+export const LIMITS = { hipBack: 17, ankleUp: 13, toesUp: 50, armBack: 45 };
 
 const round1 = (value) => Math.round(value * 10) / 10;
 const wrap = (at) => ((at % 100) + 100) % 100;
@@ -141,7 +146,7 @@ export function stretches(test) {
   return found.join(' and ');
 }
 
-/** The five tracks of running, as running.json holds them. */
+/** The five tracks of running's legs, as running.json holds them. */
 export function tracksOf(measures) {
   const runners = measures.runners;
   const hip = measures.hip.mean.map((v) => v - COUNT);
@@ -223,6 +228,42 @@ export function tracksOf(measures) {
   ];
 }
 
+/** The arm's five angles: the joint and axis, and how a key's source calls the joint and the count. */
+const ARM = [
+  ['shoulder', 'flexion', 'the shoulder forward and back', 'from this model\'s rest, below zero is back'],
+  ['shoulder', 'abduction', 'the shoulder sideways', 'further out than at this model\'s rest'],
+  ['shoulder', 'medial rotation', 'the arm\'s turn', 'turned in from this model\'s rest'],
+  ['elbow', 'flexion', 'the elbow', 'from a straight arm'],
+  ['forearm', 'pronation', 'the forearm\'s turn', 'from this model\'s rest, the palm forward'],
+];
+
+/** The values of the arm's angle as they are drawn: the measure, held at the shoulder's limit where it passes it by less than a tenth. */
+export function armValues(arms, joint, axis) {
+  return arms.mean[`${joint} ${axis}`].map((v) => {
+    if (joint !== 'shoulder' || axis !== 'flexion' || v >= -LIMITS.armBack) return v;
+    if (v < -LIMITS.armBack - 0.1) throw new Error(`the arm goes back by ${-v} degrees, beyond the model's ${LIMITS.armBack} by more than a rounding`);
+    return -LIMITS.armBack;
+  });
+}
+
+/** The five tracks of running's arms, as running.json holds them. */
+export function armTracksOf(arms) {
+  const who = 'one runner, subject 01, the mean of both arms at 3 and 4 m/s';
+  return ARM.map(([joint, axis, name, count]) => {
+    const measured = arms.mean[`${joint} ${axis}`];
+    const values = armValues(arms, joint, axis);
+    return {
+      joint,
+      axis,
+      keys: placesOf(values).map((at) => ({
+        at,
+        degrees: round1(values[at]),
+        source: `hamner: ${who}, ${name} at ${at} per cent of the stride: ${measured[at].toFixed(2)} degrees ${count}${values[at] === measured[at] ? '' : `, held at the model's limit of ${LIMITS.armBack}`}`,
+      })),
+    };
+  });
+}
+
 /** A track as the file holds it: the keys one to a line. */
 function textOf(tracks) {
   const lines = tracks.map((track) => {
@@ -246,12 +287,14 @@ export function mergedTracks(own, there) {
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
   const measures = JSON.parse(readFileSync(MEASURES, 'utf8'));
-  const tracks = tracksOf(measures);
-  const means = { hip: measures.hip.mean.map((v) => v - COUNT), knee: measures.knee.mean, ankle: measures.ankle.mean };
+  const arms = JSON.parse(readFileSync(ARMS, 'utf8'));
+  const tracks = [...tracksOf(measures), ...armTracksOf(arms)];
+  const means = { 'hip flexion': measures.hip.mean.map((v) => v - COUNT), 'knee flexion': measures.knee.mean, 'ankle dorsiflexion': measures.ankle.mean };
+  for (const [joint, axis] of ARM) means[`${joint} ${axis}`] = armValues(arms, joint, axis);
   for (const track of tracks) {
-    const values = means[track.joint];
+    const values = means[`${track.joint} ${track.axis}`];
     const fit = values ? worst(values, track.keys.map((k) => k.at)) : null;
-    console.log(`${track.joint}: ${track.keys.length} keys at ${track.keys.map((k) => k.at).join(' ')}${fit ? `; the curve lies within ${fit.most.toFixed(2)} degrees of the mean, worst at ${fit.where} per cent` : `; from ${Math.min(...track.keys.map((k) => k.degrees))} to ${Math.max(...track.keys.map((k) => k.degrees))} degrees`}`);
+    console.log(`${track.joint} ${track.axis}: ${track.keys.length} keys at ${track.keys.map((k) => k.at).join(' ')}${fit ? `; the curve lies within ${fit.most.toFixed(2)} degrees of the mean, worst at ${fit.where} per cent` : `; from ${Math.min(...track.keys.map((k) => k.degrees))} to ${Math.max(...track.keys.map((k) => k.degrees))} degrees`}`);
     if (track.beyond) console.log(`  beyond its limit, ${track.beyond.direction}, by ${track.beyond.degrees} degrees`);
   }
   const marks = /  "tracks": \[\n(?:[\s\S]*?\n)?  \],/;

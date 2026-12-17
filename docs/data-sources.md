@@ -69,6 +69,19 @@ What the tools change: the mean over the runners and both legs is taken and roun
 
 Not downloaded: the marker files at 3.5 m/s and the standing trials, 164 MB. TD-003 names them as the way to replace that number by a measure; their download is the human's to allow.
 
+### The running arms of Hamner and Delp
+
+Publisher: Samuel R. Hamner and Scott L. Delp, Stanford University; described in "Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds", Journal of Biomechanics 46(4):780-787, 2013. Ten runners; one file for each.
+Source: SimTK, project nmbl_running, https://simtk.org/projects/nmbl_running
+Licence: MIT, https://opensource.org/license/mit, Copyright (c) 2013 Stanford University for subject 01. The copyright line and the permission go with every copy or substantial part of the files. The authors ask to cite the paper.
+Allowed by: the human's own word of 2026-12-17, for the angles of the arms worked out from the data and for nothing else of it ([debt register](techdebt.md), TD-013).
+Required credit: the authors, the title, the source, the licence and what was changed. It stands in `src/content/animations/running.json`, in [DATA-LICENSE.md](../DATA-LICENSE.md), in this section and in the app's About dialog, and a test reads these four; `tools/running/arm-measures.json` and the README carry it too.
+Downloaded: 2026-12-17, by the human, for SimTK asks for an account: one file of eleven, `Subject01-latest.zip`, 207,415,296 bytes, SHA-256 `80b5a3468ed218b0d90e9a41dccae7e00b2b45b8fcdd0989497f94ea7dfcdaa0`.
+
+Where it lives: outside the repository. `tools/running/arms.mjs` is given its path, compares the checksum, reads five of its files as plain text in memory and runs nothing of them. The repository holds only what was worked out: the arms' angles in `tools/running/arm-measures.json`, and the keys of shoulder, elbow and forearm in `src/content/animations/running.json`, written by `tools/running/keys.mjs`.
+
+What the tools change: the study's angles are turned into this model's by the directions of the bones; the mean over 11 strides of the right arm and 12 of the left, at 3 and 4 metres a second, is taken and rounded; the file keeps it at 21 to 25 places of the stride, and the app draws its own curve between them. The shoulder's furthest back, 45.05 degrees, is held at the model's limit of 45.
+
 Texts that were read and not kept have no entry here; each movement's file names its texts under `sources`. One of them came as a file: Novacheck's paper on running was fetched to be read on 2026-12-04 and again on 2026-12-10, from a copy that is not the publisher's; its text was extracted with `pdftotext` outside the repository, and the file and the extracts were removed after each reading.
 
 ## Software
