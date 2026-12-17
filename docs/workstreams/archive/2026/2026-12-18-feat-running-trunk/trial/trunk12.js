@@ -1,6 +1,6 @@
 // Goal 12, slice 3: the trunk against the pelvis, and the head, measured in the room as the app draws them. Not part
 // of the app and not loaded by it. In the builder's preview:
-// `const T = await import('/docs/workstreams/active/feat-running-trunk/trial/trunk12.js')`, then `await T.trunk()`
+// `const T = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/trial/trunk12.js')`, then `await T.trunk()`
 // with a movement chosen. It reads the app's private fields, which only an unminified build has.
 //
 // Landmarks, each one point of a bone's mesh, chosen at rest and then followed:

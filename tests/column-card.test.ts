@@ -1,5 +1,5 @@
 // The spine's bend on the graphics card (src/viewer/column-card.ts) draws what the main processor drew: goal 12's
-// slice 1 (docs/workstreams/active/feat-running-trunk/plan.md, section 5). Two holds:
+// slice 1 (docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/plan.md, section 5). Two holds:
 // - the card's arithmetic, copied line by line in single precision, against `alongColumn`, at levels all along the
 //   spine: points within 0.05 mm, directions within 0.1 degree;
 // - the mover with the card against the mover without it, on the real skeleton and muscles, at 12 places of running

@@ -2,7 +2,7 @@
 
 ## The study and its licence
 
-- Hamner and Delp 2013, the SimTK project "Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds". Subject 01, the same copy the arms used in goal 11. Its licence, MIT, Stanford University 2013, was read then: [goal 11's sources](../../archive/2026/2026-12-17-feat-running-arms/sources.md). No new download. The data stays outside the repository; only means worked out from it would enter, with the study named.
+- Hamner and Delp 2013, the SimTK project "Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds". Subject 01, the same copy the arms used in goal 11. Its licence, MIT, Stanford University 2013, was read then: [goal 11's sources](../2026-12-17-feat-running-arms/sources.md). No new download. The data stays outside the repository; only means worked out from it would enter, with the study named.
 - The columns read for this goal: `pelvis_tilt`, `pelvis_list`, `pelvis_rotation`, `pelvis_ty`, `lumbar_extension`, `lumbar_bending`, `lumbar_rotation`, from the joint-angle files at 3 and 4 m/s; the markers listed in the [evidence](evidence.md).
 
 ## How the angles are read
@@ -43,7 +43,7 @@ Unmirrored, before the builder's rule, the means are: list 0.2, pelvis rotation 
 
 ## The 39 runners' hip columns X and Y: the builder's reading of the data
 
-The data set's files name the hip's three columns `hipAngX`, `hipAngY` and `hipAngZ`, for each leg and speed. Its paper was not read: its page refused the builder's reader, and a second route was refused by the builder's permission check. The owner session ruled on 2026-12-18 that the paper is not tried again by any route. So which movement each column is, and its sign, is the builder's reading of the data below, and the paper's confirmation is left open ([debt register](../../../techdebt.md), TD-015).
+The data set's files name the hip's three columns `hipAngX`, `hipAngY` and `hipAngZ`, for each leg and speed. Its paper was not read: its page refused the builder's reader, and a second route was refused by the builder's permission check. The owner session ruled on 2026-12-18 that the paper is not tried again by any route. So which movement each column is, and its sign, is the builder's reading of the data below, and the paper's confirmation is left open ([debt register](../../../../techdebt.md), TD-015).
 
 Read by the builder on 2026-12-18 from all the runners' files, at each speed, the right and the left leg apart, with `tools/running/measures.mjs` and a check of the builder's own outside the repository:
 - Z is the bending used since goal 9: from about -6 to 53 degrees at 3.5 m/s, most at 83 per cent, in swing. Each runner's left curve has the right one's shape, with a median correlation of 1.00, and the same sign.
@@ -65,10 +65,10 @@ The floor's test of the signs, on the owner session's word:
 
 ## Texts already read that the plan sets beside the runner
 
-- Carson 2024, [goal 10's sources](../../archive/2026/2026-12-17-feat-arms-core-back/sources.md): runners asked to run as upright as they could kept the line from the sacrum to C7 at 4.9 ± 1.0 degrees forward. Their habitual lean was not measured. This runner's line, on his own markers, leans 10.9 degrees forward, the mean of 10.65 and 11.09.
+- Carson 2024, [goal 10's sources](../2026-12-17-feat-arms-core-back/sources.md): runners asked to run as upright as they could kept the line from the sacrum to C7 at 4.9 ± 1.0 degrees forward. Their habitual lean was not measured. This runner's line, on his own markers, leans 10.9 degrees forward, the mean of 10.65 and 11.09.
 - Pontzer 2009, same place, running at 3.0 m/s:
   - the line of the shoulders turns through 23.75 degrees; this runner's turns through 19.85 at 3 m/s and 23.24 at 4;
   - the head turns through 6.1 ± 1.6;
   - the shoulders' turn lags the pelvis's by 93.9 ± 60.9 degrees of the cycle. This runner's trunk, against the room, is furthest at 40, and his pelvis at 60: about 20 per cent of the stride earlier, about 72 degrees of the cycle. Why the two differ was not found. Pontzer's spread is wide, and lead and lag may be counted from different points.
-- Prins 2016 and Ceccato 2009, [goal 10's sources](../../archive/2026/2026-12-17-feat-arms-core-back/sources.md), for walking: the thorax turns against the pelvis through 6.0 ± 2.2 degrees at 1.06 m/s, and rocks forward and back by 3 ± 1 degrees, twice a stride.
-- Fukuchi 2017, [goal 9's sources](../../archive/2026/2026-12-10-feat-running/sources.md): the hip is the thigh against the pelvis, as Cardan angles, the bending first. The paper does not say that the standing trial's angles were taken off.
+- Prins 2016 and Ceccato 2009, [goal 10's sources](../2026-12-17-feat-arms-core-back/sources.md), for walking: the thorax turns against the pelvis through 6.0 ± 2.2 degrees at 1.06 m/s, and rocks forward and back by 3 ± 1 degrees, twice a stride.
+- Fukuchi 2017, [goal 9's sources](../2026-12-10-feat-running/sources.md): the hip is the thigh against the pelvis, as Cardan angles, the bending first. The paper does not say that the standing trial's angles were taken off.

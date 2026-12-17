@@ -1,5 +1,5 @@
 // W10's sheets for goal 12, drawn in the page of the builder's preview, never by the app:
-//   const t = await import('/docs/workstreams/active/feat-running-trunk/trial/w10-12.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/trial/w10-12.js');
 //   await t.sheets('http://127.0.0.1:5199')
 // Eight places of each stride, from the side, the front and above, each view laid out on one sheet of four by two,
 // places in order from the top left. Each picture is the middle of the canvas, as wide as 0.6 of its height, drawn 540

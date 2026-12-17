@@ -1,5 +1,5 @@
 // Goal 12, slice 2: where the feet stand once the pelvis turns the whole body. Not part of the app and not loaded by
-// it. In the builder's preview: `const P = await import('/docs/workstreams/active/feat-running-trunk/trial/pelvis12.js')`,
+// it. In the builder's preview: `const P = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/trial/pelvis12.js')`,
 // then `await P.feet()` with running chosen. It reads the app's private fields, which only an unminified build has.
 //
 // For every whole per cent it sets the stride with the app's own posing and reads each foot's bones in the room, as
@@ -65,7 +65,7 @@ export async function feet(step = 1) {
 /** The same with the tracks as released before this goal, then the file's own again. */
 export async function before(step = 1) {
   const app = window.ohb;
-  const old = await (await fetch('/docs/workstreams/active/feat-running-trunk/trial/running-before-12.json')).json();
+  const old = await (await fetch('/docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/trial/running-before-12.json')).json();
   const stride = app.stride;
   const kept = stride.tracks;
   const sort = (animation) => {

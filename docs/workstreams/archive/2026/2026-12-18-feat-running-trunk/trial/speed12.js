@@ -1,5 +1,5 @@
 // What a moving trunk costs a pose, for goal 12's plan. Read by the page of the builder's preview, never by the app:
-//   const s = await import('/docs/workstreams/active/feat-running-trunk/trial/speed12.js');
+//   const s = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/trial/speed12.js');
 //   await ohb.chooseAnimation('running', 0)   // then let the page draw a frame
 //   s.add('running, the trunk moving')         // adds the case's tracks in the page's memory; nothing is saved
 //   s.time(40)                                 // the median time to work out a pose, at 40 places, and what was bent

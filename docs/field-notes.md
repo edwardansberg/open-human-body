@@ -948,3 +948,13 @@ The plan asked for the trial's numbers to be found again by a tool written anew.
 The human's yes covered one use of a file that holds more than that use. The agent can name the other columns and not look at them; looking would already be a use. The framework says who grants and not how fine a grant may be cut; here the owner session cut it, in words the agent could follow.
 
 A download that asks for an account stopped the work for one exchange: accounts are the human's. It was ended by the human fetching the file by hand, which the framework does not name and which was the shortest way.
+
+### 108. A hidden pane left the speed to the owner's count, and a reader's eye and the bones disagreed
+
+2026-12-18, goal 12. `evidence.md`, `checkpoint.md`. Kind: Slowed, Open question.
+
+The plan made the play's speed on screen the final word, and the builder's pane was hidden for the whole build, so it drew about one frame a second and no time could be taken from it. The builder's figures came from the first slice; the final tracks were counted only by the owner session, with its own window shown, at the acceptance. Writing W8 as Pending in every slice kept the gap visible; nothing in the framework says who measures when the builder cannot.
+
+The fresh reader saw running's trunk as upright. The bones, measured at the same places, lean 9 to 11 degrees, twice as far as before the goal. Neither is wrong about what it measured. A reader's look and a measure answer different questions, and the evidence holds both without choosing; the owner made it an open question (TD-016).
+
+A second reader of the change found eleven lines that still told the old state, some in files the slices had not touched: the licences, the architecture page, a note on the toes. A search by matter, as note 105 found, would have caught them; the slices searched by the words they changed.
