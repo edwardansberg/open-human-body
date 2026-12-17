@@ -5,7 +5,7 @@ Authority: Direction, not implementation or release authorization. The human des
 
 ## Current
 
-None named.
+12. A living trunk in running: the pelvis turns, tilts and drops, and the trunk moves against it, by the pelvis's and the lower back's angles of the runner of Hamner and Delp (2013) whose arms goal 11 drew. The human allowed it on 2026-12-17, in the owner session: "yes, absolutely". The owner session named the goal on the same day; it begins with a plan for the owner session's approval.
 
 ## Next
 
