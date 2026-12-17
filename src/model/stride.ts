@@ -3,6 +3,7 @@
 // of muscles work there. Pure functions over an animation file; nothing here
 // knows the 3D view. docs/dev/add-an-animation.md describes the file.
 import type { Animation, AnimationKey, AnimationMuscle, AnimationPhase, AnimationTrack } from '../content/animations';
+import { isPelvisAxis, PELVIS, PELVIS_AT_REST, type PelvisAngles } from './pelvis';
 
 /** The leg whose stride the file counts: it meets the ground at 0. The other leg runs half a stride later. */
 export const LEADING_SIDE = 'right';
@@ -100,16 +101,26 @@ export interface TrackNotShown {
  * whether the model has a joint with that id and axis. A track is tried with
  * its name alone ("trunk") and with a side before it ("right-hip").
  */
-export function sortTracks(animation: Animation, has: (jointId: string, axis: string) => boolean): { whole: AnimationTrack[]; sided: AnimationTrack[]; notShown: TrackNotShown[] } {
+export function sortTracks(animation: Animation, has: (jointId: string, axis: string) => boolean): { whole: AnimationTrack[]; sided: AnimationTrack[]; pelvis: AnimationTrack[]; notShown: TrackNotShown[] } {
   const whole: AnimationTrack[] = [];
   const sided: AnimationTrack[] = [];
+  // The pelvis is no joint of the mover: it turns the whole body (./pelvis.ts).
+  const pelvis: AnimationTrack[] = [];
   const notShown: TrackNotShown[] = [];
   for (const track of animation.tracks) {
-    if (has(track.joint, track.axis)) whole.push(track);
+    if (track.joint === PELVIS && isPelvisAxis(track.axis)) pelvis.push(track);
+    else if (has(track.joint, track.axis)) whole.push(track);
     else if (has(`${LEADING_SIDE}-${track.joint}`, track.axis) && has(`${OTHER_SIDE}-${track.joint}`, track.axis)) sided.push(track);
     else notShown.push({ track, says: track.says ?? `The model has no joint "${track.joint}" that turns in "${track.axis}".` });
   }
-  return { whole, sided, notShown };
+  return { whole, sided, pelvis, notShown };
+}
+
+/** The pelvis's angles at a place in the stride, in degrees; 0 for an axis that no track moves. */
+export function pelvisAt(tracks: { pelvis?: readonly AnimationTrack[] }, at: number): PelvisAngles {
+  const angles = { ...PELVIS_AT_REST };
+  for (const track of tracks.pelvis ?? []) if (isPelvisAxis(track.axis)) angles[track.axis] = curveAt(track.keys, at);
+  return angles;
 }
 
 /** The tracks that are played and go further than the model's joint does, in the order of the file. */

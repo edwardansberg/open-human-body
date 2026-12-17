@@ -1,9 +1,9 @@
 # Active workstream: feat-running-trunk
 
-State revision: build-1
+State revision: build-2
 Status: Implementing
-Current gate: Slice 2, the pelvis and the hip
-Next action: Agent: slice 2: the pelvis's turn of the whole body and its plumbing; this runner's means file; the hip's count split 6.5 and 7.5; the 39 runners' hipAngX/Y after the left-right sign check; W3 leg against leg. Stop and ask, with pictures, if his pelvis does not fit their hips.
+Current gate: Slice 2 stopped: one runner's pelvis over 39 runners' hips; the owner session's choice
+Next action: Owner session: choose how the pelvis's drop and turn meet the legs. Agent, after the choice: finish slice 2 (floor and floats measured again, the hip bones' line at rest, W3 leg against leg, the file's words), then slice 3.
 Workspace: /docs/workstreams/active/feat-running-trunk/
 Repository / branch: `open-human-body`, `dev/feat-running-trunk`, from main
 Implementation base: `aea9d7a52d4612f745649861803980bf7edfa784`
@@ -32,9 +32,10 @@ Plan-1, 2026-12-18, reviewed by two readers ([review](/docs/workstreams/active/f
 
 - 2026-12-18, `32a6e22`, in the page: a moving trunk takes running from 63 to 101 ms a frame, about 16 to 10 poses a second; walking 48 to 93 ms. Not counted on screen: Pending. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md).
 - 2026-12-18, slice 1, the spine's bend on the graphics card: points and directions as before by test, pictures as before within the drawing's own noise, picking and marks the same; a frame with a moving trunk 55.8 ms running, 48.5 walking, against the gate of 63: Passed in the page. The owner's count on screen: Pending. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md#slice-1-the-spines-bend-on-the-graphics-card).
+- 2026-12-18, slice 2 on `a53c8b7`: the pelvis turns the whole body; the hip counts 7.5. With the pelvis's drop and turn the standing foot slides 63 mm sideways and pivots about 11 degrees on the floor; the feet never cross. With the tilt alone the feet stay as released. The 39 runners' sideways and turning hip angles were not taken: the paper's page answered 403, and a second route was refused by the permission check. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md#slice-2-the-pelvis-and-where-it-stopped).
 - The runner's angles, read and checked against his markers: [sources](/docs/workstreams/active/feat-running-trunk/sources.md).
 - Risk: one runner's pelvis over 39 runners' hips; tested early in slice 2.
 
 ## Human review and next gate
 
-The owner session's acceptance of goal 12, after slices 2 to 5, a fresh reader and its count on screen.
+The owner session's choice for the pelvis's drop and turn. Then its acceptance of goal 12, after slices 2 to 5, a fresh reader and its count on screen.

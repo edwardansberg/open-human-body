@@ -4,9 +4,10 @@ import { describe, expect, it } from 'vitest';
 import running from '../src/content/animations/running.json';
 import type { AnimationKey } from '../src/content/animations';
 import { curveAt } from '../src/model/stride';
-import { armTracksOf, armValues, COUNT, curveAt as toolCurveAt, FIT, isOwn, LEAVES, LIMITS, mergedTracks, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
+import { armTracksOf, armValues, COUNT, LEAN_IN_ALL, pelvisTracksOf, curveAt as toolCurveAt, FIT, isOwn, LEAVES, LIMITS, mergedTracks, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
 import arms from '../tools/running/arm-measures.json';
 import measures from '../tools/running/measures.json';
+import trunk from '../tools/running/trunk-measures.json';
 
 const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
 const drawn = (joint: string) => Array.from({ length: 100 }, (_, at) => curveAt(track(joint).keys as AnimationKey[], at));
@@ -49,7 +50,7 @@ describe('the tool that writes the keys of running', () => {
     expect(bend[80]).toBe(0);
     // Nothing is cut off: a knee that is bent 40 degrees more as the foot leaves tilts the foot beyond what the toes can follow.
     const more = { ...measures, knee: { ...measures.knee, mean: measures.knee.mean.map((v: number, at: number) => (at >= 26 && at <= LEAVES ? v + 40 : v)) } };
-    expect(() => tracksOf(more)).toThrow(/the toes would be bent up by .* beyond the model's 50/);
+    expect(() => tracksOf(more, trunk)).toThrow(/the toes would be bent up by .* beyond the model's 50/);
   });
 
   it('takes the foot from the ground where the file says that it leaves', () => {
@@ -75,14 +76,14 @@ describe('the example of the guide', () => {
 });
 
 describe('the tracks of running against the measures', () => {
-  it('are what the tool gives from the two files of measures, first in the list; any other track is the file\'s own', () => {
-    const own = JSON.parse(JSON.stringify([...tracksOf(measures), ...armTracksOf(arms)]));
+  it('are what the tool gives from the three files of measures, first in the list; any other track is the file\'s own', () => {
+    const own = JSON.parse(JSON.stringify([...tracksOf(measures, trunk), ...armTracksOf(arms), ...pelvisTracksOf(trunk)]));
     expect(running.tracks.slice(0, own.length)).toEqual(own);
     expect(running.tracks.filter((t) => isOwn(t, own))).toEqual(own);
   });
 
   it('keeps, when it writes, every track of the file that it does not write, after its own and in the file\'s order', () => {
-    const own = tracksOf(measures);
+    const own = tracksOf(measures, trunk);
     const byHand = [
       { joint: 'shoulder', axis: 'flexion', keys: [{ at: 0, degrees: 1, source: 'builder: a test' }, { at: 50, degrees: -1, source: 'builder: a test' }] },
       { joint: 'trunk', axis: 'flexion', keys: [{ at: 0, degrees: 2, source: 'builder: a test' }, { at: 50, degrees: 2, source: 'builder: a test' }] },
@@ -100,7 +101,36 @@ describe('the tracks of running against the measures', () => {
       const curve = drawn(joint);
       for (let at = 0; at < 100; at++) expect(Math.abs(curve[at]! - mean[at]!), `${joint} at ${at}`).toBeLessThanOrEqual(FIT + 1e-9);
     }
-    expect(COUNT).toBe(14);
+    // Of the 14 degrees that goal 9 drew the thigh further back, the pelvis's measured lean now draws 6.5.
+    expect(COUNT).toBe(7.5);
+    expect(COUNT + trunk.lines.pelvis.change).toBeCloseTo(LEAN_IN_ALL, 6);
+    expect(LEAN_IN_ALL).toBe(14);
+  });
+
+  it('of the pelvis lie within half a degree of one runner\'s symmetric means, with keys at the same places in both halves', () => {
+    const own = pelvisTracksOf(trunk);
+    expect(own.map((t) => `${t.joint} ${t.axis}`)).toEqual(['pelvis tilt', 'pelvis list', 'pelvis rotation']);
+    const tilt = trunk.angles['pelvis tilt'];
+    const means: Record<string, number[]> = {
+      tilt: tilt.mean.map((v: number) => trunk.lines.pelvis.change - (v - tilt.shape.mean)),
+      list: trunk.angles['pelvis list'].mean,
+      rotation: trunk.angles['pelvis rotation'].mean,
+    };
+    for (const { axis } of own) {
+      const keys = running.tracks.find((t) => t.joint === 'pelvis' && t.axis === axis)!.keys as AnimationKey[];
+      expect(keys, axis).toEqual(own.find((t) => t.axis === axis)!.keys);
+      for (let at = 0; at < 100; at++) expect(Math.abs(curveAt(keys, at) - means[axis]![at]!), `${axis} at ${at}`).toBeLessThanOrEqual(FIT + 1e-9);
+      // The halves: the tilt alike, the list and the rotation alike but to the other side.
+      const sign = axis === 'tilt' ? 1 : -1;
+      for (const k of keys) {
+        const other = keys.find((o) => o.at === (k.at + 50) % 100);
+        expect(other, `${axis} at ${k.at}`).toBeDefined();
+        expect(other!.degrees, `${axis} at ${k.at}`).toBeCloseTo(sign * k.degrees, 9);
+      }
+      for (const k of keys) expect(k.source, `${axis} at ${k.at}`).toMatch(/^hamner: one runner, subject 01/);
+    }
+    // The lean of the pelvis: 6.5 degrees from his standing, the tilt's mean in the stride.
+    expect(trunk.lines.pelvis.change).toBe(6.5);
   });
 
   it('of the arm lie within half a degree of the measure at every per cent, and go no further back than the shoulder does', () => {
@@ -122,8 +152,10 @@ describe('the tracks of running against the measures', () => {
     const knee = drawn('knee');
     const ankle = drawn('ankle');
     const toes = drawn('toes');
+    // The hip counts against the pelvis; the pelvis's tilt takes the thigh back in the room.
+    const pelvis = running.tracks.find((t) => t.joint === 'pelvis' && t.axis === 'tilt')!.keys as AnimationKey[];
     for (let at = 0; at <= LEAVES; at++) {
-      const tilt = hip[at]! - knee[at]! + ankle[at]!;
+      const tilt = hip[at]! - curveAt(pelvis, at) - knee[at]! + ankle[at]!;
       expect(Math.abs(toes[at]! + Math.max(0, -tilt)), `at ${at}`).toBeLessThanOrEqual(FIT + 0.06);
     }
     for (let at = LEAVES + TOES_BACK; at < 100; at++) expect(toes[at], `at ${at}`).toBeCloseTo(0, 9);

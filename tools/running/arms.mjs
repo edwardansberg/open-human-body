@@ -254,7 +254,7 @@ export function turnsFor(rest, asked) {
 
 // ---- the means
 
-const between = (time, values, at) => {
+export const between = (time, values, at) => {
   if (!(at >= time[0] && at <= time[time.length - 1])) throw new Error(`a stride reaches ${at} s, outside the motion table`);
   const next = time.findIndex((t) => t > at);
   const i = next < 0 ? time.length - 2 : next - 1;
@@ -330,13 +330,13 @@ async function lowerEnds() {
   return ends;
 }
 
-/** The five files of the study that are read, out of the archive in the archive, kept in memory. */
-function readArchive(path) {
+/** The five files of the study that are read, out of the archive in the archive, kept in memory, and any more that are asked by a name of their own. */
+export function readArchive(path, more = {}) {
   const bytes = readFileSync(path);
   const sum = createHash('sha256').update(bytes).digest('hex');
   if (bytes.length !== FILE.bytes || sum !== FILE.sha256) throw new Error(`${path} is not the file that was read: ${bytes.length} bytes, SHA-256 ${sum}`);
   const outer = unzipSync(bytes, { filter: (f) => f.name === 'subject01.zip' });
-  const names = { model: 'subject01/scale/subject01_scaled_v191.osim' };
+  const names = { model: 'subject01/scale/subject01_scaled_v191.osim', ...more };
   for (const v of SPEEDS) {
     names[`motion ${v}`] = `subject01/ik/Results_191/Run_${v}0002.mot`;
     names[`forces ${v}`] = `subject01/ExportedData/Run_${v}00 02_newCOP3.mot`;

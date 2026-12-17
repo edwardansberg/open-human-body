@@ -80,3 +80,36 @@ The gate, page at 380 by 719, device pixel ratio 2, `frame` of [trial/speed12.js
 - The gate was 63 ms, running as released before this goal. Running and walking with a moving trunk now take 55.8 and 48.5: Passed in the page. A moving trunk costs nothing more a frame. The owner's count on screen, the final word on W8, is Pending.
 
 Checks of the slice: typecheck, every test in two shards (488 tests), the build and the smoke check passed on 2026-12-18.
+
+The fresh reader of slice 1, 2026-12-18, one reader on the uncommitted code: no defect that draws a wrong picture, misses a pick or leaves out a visible part. Two small findings. A misplaced comment in `src/app.ts`, mended in slice 2. And picking costs something of its own while a moving trunk plays: after each pose the drawn points of a part are worked out again when a ray's sphere test lets it through, which the measure above, taken in a still pose, does not show. A third finding, about a process on a bent trunk, cannot happen: the joints cannot be turned while a process is chosen.
+
+## Slice 2: the pelvis, and where it stopped
+
+Measured by the builder on 2026-12-18, on top of `a53c8b7`.
+
+This runner's means, in the repository: [trunk-measures.json](/tools/running/trunk-measures.json), written by [trunk.mjs](/tools/running/trunk.mjs) from the study's archive outside it, the study named in the file. 11 strides of the right foot and 12 of the left at 3 m/s and 4 m/s together. The tool gives again the figures of plan-1 to the hundredth.
+
+What the builder's rule of symmetric halves takes away, as the owner session asked, the mean of 3 and 4 m/s, before and after:
+- The pelvis's turn: from 5.78 to the right at 10 per cent and 5.83 to the left at 60, range 11.61; after, 5.80 each way at 10 and 60, range 11.61. The rule takes away a mean of 0.50 to one side.
+- The lumbar turn: from 12.04 at 26 to 6.95 the other way at 90, range 18.99; after, 9.19 each way at 26 and 76, range 18.38. It takes away a mean of 2.26 to one side.
+- The pelvis's drop: from 3.08 at 10 to 4.68 at 68, range 7.76; after, 3.74 each way at 17 and 67, range 7.48.
+- The tilt's wobble: from its least at 87 to its most at 50, range 3.71; after, range 2.51, 1.25 each way, its least at 37 and 87, its most at 0 and 50. Its mean, 13.51, does not change.
+- The owner session's own cruder cut gave 5.8, about 9.7, about 4.0 and 1.85 each way.
+
+Drawn in the app, at the slice's code:
+- The pelvis turns the whole body about the middle of the hips (`src/model/pelvis.ts`); the feet, the near plane and the framing of a chosen part read the body as the turn puts it.
+- The hip's keys are the 39 runners' mean less 7.5. The thigh in the room is where it was, but for the tilt's wobble. The hip's least is 14.0 degrees behind upright, so it no longer passes its slider's 17, and its "beyond" line is gone.
+- The toes' bend now takes the pelvis's tilt off the foot's tilt. They bend up by 49.5 degrees at most, within their 50.
+
+The check that one runner's pelvis fits 39 runners' hips. Feet in the room at every whole per cent of running ([trial/pelvis12.js](trial/pelvis12.js)), the stride with all three of the pelvis's angles against the stride as released ([trial/running-before-12.json](trial/running-before-12.json)):
+- The feet never cross. The least gap across between them, where they overlap front to back, is 127 mm; as released, 126.
+- The standing foot does not stay under the body. The right heel lands 117 mm right of the middle, where it landed at 76. Through the time on the ground it moves sideways over 63 mm, from 133 to 70 mm right of the middle; as released, over 7 mm. Against the stride as released, its heading changes by 6.3 degrees one way to 4.8 the other while it stands. So the foot slides sideways and pivots on the floor.
+- The cause: the pelvis drops and turns, and the leg hangs from it as it hung from an upright pelvis, because the hip's sideways and turning angles are not drawn.
+- With the tilt alone, list and rotation held at 0: the heel moves sideways over 9 mm in stance and lands 78 mm right of the middle; its heading stays within 1.0 degree of the stride as released; the least gap is 125 mm.
+- Three pictures of 10 per cent from the front, at 380 by 719, all three angles, the tilt alone and as released, were saved in the owner session's notes folder.
+
+The hip's sideways and turning angles of the 39 runners (question 6): not taken. Their meaning and signs are to be read from the data set's paper. The paper's page refused the builder's reader: HTTP 403, Forbidden. A second route, the same paper through Europe PMC's service, was refused by the builder's permission check: "Permission for this action was denied by the Claude Code auto mode classifier. Reason: [Unauthorized Access]." By the human's rule of 2026-12-08 no other route was tried.
+
+Not yet done in slice 2: the floor and the floats measured again against goal 9's figures; the hip bones' line at rest against his standing 14.95; the leg-against-leg check in the watcher test; the file's words on the pelvis and the hip.
+
+Checks of the slice so far, 2026-12-18: typecheck, every test in two shards (489 tests) and the build passed.
