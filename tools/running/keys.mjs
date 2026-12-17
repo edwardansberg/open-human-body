@@ -434,8 +434,8 @@ export function neckTracksOf(joints, pelvisTracks, trunkTracks) {
   }));
 }
 
-/** A track as the file holds it: the keys one to a line. */
-function textOf(tracks) {
+/** A track as the file holds it: the keys one to a line. Walking's tool lays its file out the same way. */
+export function textOf(tracks) {
   const lines = tracks.map((track) => {
     const head = Object.entries(track).filter(([name]) => name !== 'keys').map(([name, value]) => `      ${JSON.stringify(name)}: ${JSON.stringify(value)},`);
     const keys = track.keys.map((k) => `        { "at": ${k.at}, "degrees": ${k.degrees}, "source": ${JSON.stringify(k.source)} }`);

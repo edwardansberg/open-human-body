@@ -154,3 +154,34 @@ The speed with the final tracks: not measured. The page was hidden and the sessi
 Pictures: running at 26 per cent from the front, at 380 by 719, saved in the owner session's notes folder; the wide size was looked at.
 
 Checks, 2026-12-18: typecheck, every test in two shards (493 tests), the build and the smoke check passed.
+
+## Slice 4: walking's trunk turns and rocks, and the neck holds the head's turn
+
+Drawn in the app, at the slice's code, 2026-12-18 ([tools/walking/trunk.mjs](/tools/walking/trunk.mjs), which writes the tracks and checks them):
+- The turn: the trunk against the still pelvis, 3 degrees each way, half of Prins's 6.0 from one side to the other. The right shoulder is forward at 42 per cent and the left at 97, where Ceccato's turn reverses (its 63 and 18, less its heel's contact at 21.2), as goal 10's plan-2 placed them.
+- The rock: Ceccato's 3 degrees, peak to peak, on his thorax line from T3 to the breastbone. It is most forward at 46 and 97 and least at 24 and 73, about the upright rest.
+  - On this model a degree of the trunk's bend turns that line by 0.945 degrees. The builder measured this on the drawn bones at 1.5, 3 and -3 degrees, and the watcher test checks it again.
+  - So the file's angle is 1.5 / 0.945, which is 1.6.
+- The neck's turn holds the head's heading against the trunk's turn. It is solved with the app's own column at the five places where a trunk key stands, from 3 degrees one way to 3 the other. The head rocks with the trunk, as the plan leaves it.
+- The walking file's lines "The trunk is held upright" and "The trunk turns against the pelvis" leave "Not shown". The head's line now says what is drawn. The side bend stays under "Not shown": its size is in a figure only. The pelvis stays still (TD-005).
+
+Measured in the page on the drawn meshes, every whole per cent ([trial/trunk12.js](trial/trunk12.js), walking):
+- The shoulders' line, seen from above, turns 2.5 degrees each way: the right end forward most at 42 per cent, the left at 97.
+- The lean, from the sacrum to C7, averages 3.1 degrees, the rest's 3.1, from 2.2 to 4.0. Walking stays upright on the mean.
+- The thorax, from C7 to the breastbone, rocks 1.6 degrees each way. Seen from the front, the trunk's line sways by 0.2 degrees at most.
+- W5, the head: it turns 0.3 degrees at most and tilts by nothing. It bends 1.6 degrees each way with the trunk, within W5's 2. De Blasiis's walking head moves through about 4 degrees. Passed.
+
+In the tests:
+- `tests/walking-trunk.test.ts`: the file's tracks are what the tool gives, and the head's heading stays within 0.5 degrees at every half per cent, by the app's column.
+- `tests/stride.test.ts`: the turn is furthest at 42 and 97, the rock is at plus and minus 1.6 at its four moments with a mean within 0.2 of upright, the neck turns against the trunk, the sources are named, and the two lines are gone from "Not shown".
+- `tests/watcher.test.ts`:
+  - W5 for walking is now counted in the room with no subtraction, since walking has a neck track.
+  - W3 holds at every per cent of walking with the moving trunk: nothing passes through, arm against trunk or leg against leg.
+  - The thorax line's factor is checked on the meshes.
+
+The speed: not timed. The page was hidden, the same limit as slice 3. Slice 1 measured walking with a trial trunk turning and rocking and the neck against it at 48.5 ms a frame, against 48.1 as released. Pending: the owner's count on screen, at least 12 poses a second.
+
+Pictures: walking at 42 per cent from the front, at 380 by 719, saved in the owner session's notes folder; the wide size was looked at.
+
+Checks, 2026-12-18:
+- Passed: typecheck, all 495 tests in two shards, the build, the smoke check, and both tools' `--check`.

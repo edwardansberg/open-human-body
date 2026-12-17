@@ -446,9 +446,10 @@ describe('walking, as the file has it', () => {
   const tracks = sortTracks(walking, has);
   const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
 
-  it('moves the legs and the arms, holds the trunk upright, and moves nothing that the model lacks', () => {
+  it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
-    expect(tracks.whole).toEqual([]);
+    expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion', 'trunk rotation', 'neck rotation']);
+    expect(tracks.pelvis).toEqual([]);
     expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'elbow flexion']);
   });
 
@@ -468,9 +469,23 @@ describe('walking, as the file has it', () => {
     expect(turn(5, 'right-elbow', 'flexion')).toBeCloseTo(0, 6);
   });
 
-  it('holds the trunk upright and says why, with the rocking that it leaves out', () => {
-    expect(walking.tracks.some((t) => t.joint === 'trunk' || t.joint === 'neck')).toBe(false);
-    expect(walking.notShown.some((item) => item.says.startsWith('The trunk is held upright') && item.source.startsWith('ceccato: '))).toBe(true);
+  it('turns the trunk 3 degrees each way and rocks it about the upright, by Prins and Ceccato, and holds the head\'s turn with the neck', () => {
+    const at = Array.from({ length: 100 }, (_, i) => i);
+    const most = (axis: string, sign: 1 | -1) => at.reduce((best, i) => (sign * turn(i, 'trunk', axis) > sign * turn(best, 'trunk', axis) ? i : best), 0);
+    // The right shoulder forward at 42, while the left leg swings; the left at 97.
+    expect(most('rotation', 1)).toBe(42);
+    expect(most('rotation', -1)).toBe(97);
+    expect(turn(42, 'trunk', 'rotation')).toBeCloseTo(3, 6);
+    // Leaning most just before each heel lands, least a quarter of a stride later; upright on the mean.
+    for (const place of [46, 97]) expect(turn(place, 'trunk', 'flexion')).toBeCloseTo(1.6, 6);
+    for (const place of [24, 73]) expect(turn(place, 'trunk', 'flexion')).toBeCloseTo(-1.6, 6);
+    expect(Math.abs(at.reduce((sum, i) => sum + turn(i, 'trunk', 'flexion'), 0) / 100)).toBeLessThan(0.2);
+    // The neck turns against the trunk, about as much the other way.
+    for (const place of [42, 97]) expect(turn(place, 'neck', 'rotation')).toBeCloseTo(-turn(place, 'trunk', 'rotation'), 0);
+    expect(walking.tracks.find((t) => t.joint === 'trunk' && t.axis === 'rotation')!.keys.every((k) => /^prins: /.test(k.source) && /ceccato: /.test(k.source))).toBe(true);
+    expect(walking.tracks.find((t) => t.joint === 'trunk' && t.axis === 'flexion')!.keys.every((k) => k.source.startsWith('ceccato: '))).toBe(true);
+    expect(walking.notShown.some((item) => item.says.startsWith('The head rocks forward and back with the trunk') && item.source.startsWith('deblasiis: '))).toBe(true);
+    expect(walking.notShown.some((item) => item.says.startsWith('The trunk is held upright') || item.says.startsWith('The trunk turns against the pelvis'))).toBe(false);
   });
 
   it('lands on the right heel at 0 with the hip bent and the knee nearly straight, and on the left half a stride later', () => {

@@ -240,6 +240,27 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
     expect(bentRight.c7[0] - rest.c7[0]).toBeLessThan(-0.02);
     const bentForward = pose('flexion', 3);
     expect(bentForward.c7[2] - rest.c7[2]).toBeGreaterThan(0.01);
+    // Walking's rock: Ceccato's thorax line, from T3's back point to the top of the breastbone, turns by
+    // THORAX_PER_DEGREE (tools/walking/trunk.mjs) for each degree of the trunk's bend.
+    const t3 = named('third thoracic vertebra');
+    const breastbone = named('manubrium');
+    const pick = (part: number, better: (p: Float32Array, k: number, b: number) => boolean) => {
+      const p = meshes.get(part)!.buffers.rest;
+      let best = 0;
+      for (let k = 0; k < p.length / 3; k++) if (better(p, k, best)) best = k;
+      return best;
+    };
+    const back = pick(t3, (p, k, b) => p[k * 3 + 2]! < p[b * 3 + 2]!);
+    const top = pick(breastbone, (p, k, b) => p[k * 3 + 1]! > p[b * 3 + 1]!);
+    const thorax = () => {
+      const a = meshes.get(t3)!.buffers.positions;
+      const m = meshes.get(breastbone)!.buffers.positions;
+      return (Math.atan2(a[back * 3 + 1]! - m[top * 3 + 1]!, m[top * 3 + 2]! - a[back * 3 + 2]!) * 180) / Math.PI;
+    };
+    pose('flexion', 0);
+    const upright = thorax();
+    pose('flexion', 1.6);
+    expect(thorax() - upright).toBeCloseTo(1.6 * 0.945, 2);
     // Back to rest: the meshes are shared with the tests after this one.
     pose('flexion', 0);
     expect(middle(c7)).toEqual(rest.c7);
