@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
-State revision: work-4
-Status: Implementing
-Current gate: Slices 1 to 3 to the handover; the owner session then accepts or not
-Next action: Agent: the pictures; slice 3, the proof; hand over. Merge and release wait for the owner session's word.
+State revision: work-5
+Status: Ready for user validation
+Current gate: The owner session's look at version 0.11.0, W8 on the screen, and its decision on the four proposed rows
+Next action: Owner session: look, measure the play, decide on the four rows, accept or not. Agent, after its word: take out or keep the rows, remove "Proposed" where accepted, then archive, merge and release only as it says.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -43,7 +43,8 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
 - Slice 1, 2026-12-17: `tools/running/arms.mjs`, written anew and solving another way than the trial, gives the trial's means again within 0.05 degrees, the trial's rounding: Passed; its own 7 tests: Passed.
 - Slice 2, 2026-12-17: the five angles, the words and the credits are in; the whole suite, 484 tests, the watcher's among them: Passed. A pose takes about 60 ms in the hidden page, goal 10's trial with swinging arms about 72 in the same page.
 - The search for the arm's muscles, 2026-12-17: one text gives times in words, the abstract of Hinrichs' thesis (1982), read by the builder. Four rows stand in the file, each marked as proposed, in a commit of their own; the owner session decides: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
-- Pending: W8 on the screen; pictures.
+- Slice 3, 2026-12-17, at version 0.11.0: types, 485 tests, build, smoke: Passed. W2 to W4, W6, W7: Passed. W1: 8 apart at the front, the accepted exception. W5: as TD-010. A fresh reader of 32 pictures: "Nothing is plainly wrong". A second reader of the change: ten findings, all answered: [evidence](/docs/workstreams/active/feat-running-arms/evidence.md).
+- Pending: W8 on the screen, the owner session's to measure.
 - Limit: only the arm's angles enter the notes, the plan or the app; no trunk number.
 
 ## Human review and next gate

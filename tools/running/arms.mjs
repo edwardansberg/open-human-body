@@ -147,6 +147,11 @@ export function readArm(text, side) {
 /** The study's axes run forward, up and to the right; this model's to the left, up and forward. */
 const toOurs = ([forward, up, right]) => [-right, up, forward];
 
+const angleOf = (angles, name) => {
+  if (!Number.isFinite(angles[name])) throw new Error(`no angle "${name}"`);
+  return angles[name];
+};
+
 /** The directions of the study's arm at its angles, in this model's axes: along the upper arm, along the forearm, across the wrist. */
 export function directions(arm, angles) {
   // From the last bone back to the trunk: each joint's turns, the last named first, then the step to the bone above.
@@ -154,7 +159,7 @@ export function directions(arm, angles) {
     let p = point;
     for (let j = from; j >= 0; j--) {
       const { at, axes } = arm.joints[j];
-      for (const { angle, axis } of [...axes].reverse()) p = turned(p, axis, (angles[angle] ?? 0) * DEG);
+      for (const { angle, axis } of [...axes].reverse()) p = turned(p, axis, angleOf(angles, angle) * DEG);
       if (j > 0) p = plus(p, at);
     }
     return toOurs(p);
@@ -206,7 +211,9 @@ function bendFor(rest, low, cosine, near) {
   const p = dot(rest.upper, low) - r;
   const q = dot(rest.upper, cross(rest.bend, low));
   const span = Math.hypot(p, q);
-  const spread = Math.acos(Math.max(-1, Math.min(1, (cosine - r) / span)));
+  const asked = (cosine - r) / span;
+  if (Math.abs(asked) > 1 + 1e-9) throw new Error('the elbow cannot be bent or stretched that far');
+  const spread = Math.acos(Math.max(-1, Math.min(1, asked)));
   const at = Math.atan2(q, p);
   return [at + spread, at - spread].sort((a, b) => Math.abs(a - near) - Math.abs(b - near))[0];
 }
@@ -234,7 +241,13 @@ export function turnsFor(rest, asked) {
     // The axis of the forearm's turn runs up the right arm and down the left; the difference is seen along that axis.
     const more = turnBetween(minus(low[0], low[1]), acrossAtRest, along) * Math.sign(dot(along, rest.turn));
     turn += more;
-    if (Math.abs(more) < 1e-10) return [flexion, abduction, rotation, bend, turn].map((v) => v / DEG);
+    if (Math.abs(more) < 1e-10) {
+      const turns = [flexion, abduction, rotation, bend, turn].map((v) => v / DEG);
+      // The answer is put back into the arm: it must point as it was asked to, within a hundredth of a degree or so.
+      const drawn = drawnDirections(rest, turns);
+      for (const name of ['upper', 'forearm', 'across']) if (Math.hypot(...minus(drawn[name], asked[name])) > 2e-4) throw new Error(`the turns found do not give the ${name} direction`);
+      return turns;
+    }
   }
   throw new Error('the turns of the arm were not found in 30 rounds');
 }
@@ -242,8 +255,9 @@ export function turnsFor(rest, asked) {
 // ---- the means
 
 const between = (time, values, at) => {
-  let i = time.findIndex((t) => t > at) - 1;
-  if (i < 0) i = time.length - 2;
+  if (!(at >= time[0] && at <= time[time.length - 1])) throw new Error(`a stride reaches ${at} s, outside the motion table`);
+  const next = time.findIndex((t) => t > at);
+  const i = next < 0 ? time.length - 2 : next - 1;
   return values[i] + ((values[i + 1] - values[i]) * (at - time[i])) / (time[i + 1] - time[i]);
 };
 const mean = (values) => values.reduce((a, b) => a + b, 0) / values.length;

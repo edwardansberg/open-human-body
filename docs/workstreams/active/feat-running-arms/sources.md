@@ -106,7 +106,7 @@ Found, one text that gives times:
 
 Against it, or beside it:
 - Pontzer and others 2009, 10 runners, the two parts of the deltoid only, read by the two readers on the journal's page: in running the front and the back fire nearly always together. So a clean taking of turns, as Hinrichs' words give it, is doubtful for the deltoid. The rows say so.
-- Bach and others 2021, open licence: curves of seven muscles of the arm and the shoulder against the stride, in a figure only (2A). Nothing was read off the figure.
+- Bach and others 2021, open licence: in running the back of the deltoid, like the trapezius, has two clear peaks a stride, whose places stand in no words. The second row marks it once; the row and "Not shown" say so. Its curves of seven muscles of the arm and the shoulder against the stride are in a figure only (2A). Nothing was read off the figure.
 
 Not readable, or without times: Hinrichs' paper of 1985 (no page found) and his chapter in Cavanagh's book (no text found); his papers of 1987 are about momentum; Cappellini and others 2006 (the journal refused; not tried again); Smoliga's thesis of 2007 (its abstract has no times) and paper of 2010 (its file could not be read as text); sprint studies give the part of the sprint and not of the stride. Two copies of Smoliga's file that the reading tool had kept by itself were removed unread.
 

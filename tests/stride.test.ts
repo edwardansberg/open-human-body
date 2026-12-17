@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import armMeasures from '../tools/running/arm-measures.json';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ANIMATIONS, type Animation, type AnimationKey, type AnimationMuscle, type AnimationTrack } from '../src/content/animations';
@@ -577,7 +578,10 @@ describe('running, as the file has it', () => {
   it('marks the arm by the turns of its own swing and bend, 10 per cent either side, as the thesis has them in words', () => {
     const rows = running.muscles.filter((row) => row.of === 'arm');
     expect(rows.map((row) => row.source.split(':')[0])).toEqual(['hinrichs', 'hinrichs', 'hinrichs', 'hinrichs']);
-    // The elbow is bent most at 40 and stops opening at 16 and 67; the arm is furthest back at 91 and furthest forward at 25.
+    // The arm was measured furthest back at 91 and furthest forward at 25; the elbow is bent most at 40 and stops opening at 16 and 67.
+    const swing = armMeasures.mean['shoulder flexion'];
+    expect(swing.indexOf(Math.min(...swing))).toBe(91);
+    expect(swing.indexOf(Math.max(...swing))).toBe(25);
     const elbow = (at: number) => turn((at + 100) % 100, 'right-elbow', 'flexion');
     for (const [at, sign] of [[40, 1], [16, -1], [67, -1]] as const) for (const d of [-3, 3]) expect(sign * (elbow(at) - elbow(at + d)), `the elbow at ${at}`).toBeGreaterThan(0);
     expect(rows.map((row) => row.active.map(({ from, to }) => [from, to]))).toEqual([[[91 - 10, 1]], [[1, 41]], [[40 - 10, 40 + 10]], [[16 - 10, 16 + 10], [67 - 10, 67 + 10]]]);

@@ -48,7 +48,9 @@ describe('the tool that works the arm\'s angles out of the measured runner', () 
     for (const [side] of SIDES) {
       const out = side === 'r' ? -1 : 1;
       const arm = readArm(modelOf(), side);
-      const at = (angles: Record<string, number>) => directions(arm, Object.fromEntries(Object.entries(angles).map(([k, v]) => [`${k}_${side}`, v])));
+      const all = { arm_flex: 0, arm_add: 0, arm_rot: 0, elbow_flex: 0, pro_sup: 0 };
+      const at = (angles: Record<string, number>) => directions(arm, Object.fromEntries(Object.entries({ ...all, ...angles }).map(([k, v]) => [`${k}_${side}`, v])));
+      expect(() => directions(arm, { [`arm_flex_${side}`]: 0 })).toThrow(/no angle/);
       close(at({}).upper, [0, -1, 0]);
       // Across the wrist, from the little finger's side to the thumb's: outward, as the palm faces forward.
       close(at({}).across, [out, 0, 0]);
@@ -78,6 +80,9 @@ describe('the tool that works the arm\'s angles out of the measured runner', () 
       const rest = armAtRest(joints, ends, side);
       expect(rest.bent).toBe(side === 'right' ? 15 : 14);
       for (const want of [[0, 0, 0, 60, 90], [-45, 11, 5, 90, 105], [-16, 6, 12, 112, 120], [20, -5, -10, 40, 60]]) close(turnsFor(rest, drawnDirections(rest, want)), want, 2);
+      // A forearm in line with the upper arm is out of this elbow's reach: the tool stops and does not write the nearest bend.
+      const straight = drawnDirections(rest, [0, 0, 0, 40, 90]);
+      expect(() => turnsFor(rest, { ...straight, forearm: straight.upper })).toThrow(/cannot be bent or stretched|not give/);
     }
   });
 
@@ -102,12 +107,28 @@ describe('the tool that works the arm\'s angles out of the measured runner', () 
       // The model's two arms are not quite each other's mirror, so the angles agree to within two degrees and not to the last digit.
       for (let at = 0; at < 100; at += 5) expect(Math.abs(right!.mean[k]![at]! - left!.mean[k]![at]!), `${nameOf(angle)} at ${at}`).toBeLessThan(2);
     });
+    // And they are the pose that was put in, in its own order of time. This model at zero hangs otherwise than the study's,
+    // so the two are compared by where they point: the upper arm's and the forearm's directions at places of the stride.
+    const rest = armAtRest(joints, ends, 'right');
+    const arm = readArm(modelOf(), 'r');
+    for (const at of [10, 35, 60, 85]) {
+      const [flex, add, rot, bend, turnOfHand] = pose(at / 100);
+      const asked = directions(arm, { arm_flex_r: flex!, arm_add_r: add!, arm_rot_r: rot!, elbow_flex_r: bend!, pro_sup_r: turnOfHand! });
+      const turns = ANGLES.map((_, k) => right!.mean[k]![at]! - (k === 3 ? rest.bent : 0));
+      const drawn = drawnDirections(rest, turns);
+      for (const name of ['upper', 'forearm', 'across'] as const) close(drawn[name], asked[name], 1);
+    }
+    // A stride that the motion table does not cover stops the tool.
+    const late = motion.split('\r\n').filter((_, i) => i < 4 || i > 120).join('\r\n');
+    expect(() => measureArm({ motion: late, forces, model: modelOf(), rest, side: 'r' })).toThrow(/outside the motion table/);
     const file = asFile([{ arm: 'right', speed: 3, ...right! }, { arm: 'left', speed: 3, ...left! }]);
     expect(file.mean['shoulder flexion']![25]).toBeCloseTo((right!.mean[0]![25]! + left!.mean[0]![25]!) / 2, 1);
   });
 
   it('kept the arms\' angles and nothing else of the study', () => {
+    expect(Object.keys(arms)).toEqual(['about', 'credit', 'runners', 'degrees', 'positive', 'mean', 'arms']);
     expect(Object.keys(arms.mean)).toEqual(ANGLES.map(nameOf));
+    for (const a of arms.arms) for (const kept of [a.mean, a.spreadBetweenStrides]) expect(Object.keys(kept)).toEqual(ANGLES.map(nameOf));
     expect(arms.arms.map((a) => [a.arm, a.speed, a.strides])).toEqual([['right', 3, 5], ['left', 3, 6], ['right', 4, 6], ['left', 4, 6]]);
     for (const a of arms.arms) expect(Object.keys(a)).toEqual(['arm', 'speed', 'strides', 'spreadBetweenStrides', 'mean']);
     for (const name of Object.keys(arms.mean)) {

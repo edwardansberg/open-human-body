@@ -1,25 +1,37 @@
-# Briefing: goal 11, running's arm swing: the plan is ready
+# Briefing: goal 11, running's arms swing
 
-Date: 2026-12-17. Status: Awaiting plan approval.
+Date: 2026-12-17. Status: Ready for user validation.
 
-The file that the human fetched holds what running's arms need: the angles of shoulder, elbow and forearm, measured on one runner. The plan is written, and nothing of it is in the app. I tried the angles outside the app on the real skeleton and muscles: the arms swing opposite the legs, nothing passes through the body, and no hand crosses the middle. Nobody has looked at a picture yet, and the speed on the screen is not measured. Next are your six decisions on the plan.
+In "Running" the arms now swing, each opposite its leg, with elbows that open and close, as one measured runner's did. Nothing passes through the body, all tests pass, and a fresh reader of the pictures saw a runner and found nothing plainly wrong. The speed of the play on the screen is not measured, because nobody had my window open. Next are your look, your measure of the speed and one decision on four rows of arm muscles; then your word on accepting, merging and releasing version 0.11.0.
 
-## What you should know before you decide
+## Your decision: the arm's muscles
 
-- It is one man. Each arm repeats from stride to stride within 1 to 3 degrees, but his two arms differ: the right shoulder swings through 34 degrees, the left through 26. The plan draws their mean.
-- One check of ours will fail as it is written. It asks that the arm and the opposite thigh are furthest forward at nearly the same moment, within 5 per cent of the stride. They are 8 apart. At the furthest back they are 1 to 2 apart. I moved no number to pass it.
-- He bends his elbows more than the runners we had read of: 105 degrees on average, against 92. Where zero lies is uncertain by about 5 degrees.
-- The hand travels 17 cm forward and back, less than in walking, and does not go back past the hip. The elbow does. Your sample expected the hand to.
+The one search found a text that gives times in words: the abstract of Hinrichs' thesis of 1982, ten runners. I read the abstract, not the thesis. It gives no per cent of the stride. Four rows are built from it, and each says in the app "Proposed, not yet accepted":
 
-## Your decisions
+- the front of the deltoid with the upper part of the great chest muscle, as the swing back ends and the swing forward begins;
+- the middle and the back of the deltoid with latissimus dorsi, through most of the swing forward and into the swing back;
+- the triceps, as the elbow begins to open;
+- the biceps with brachioradialis, each time the elbow stops opening.
 
-1. One runner, and the app says so. I recommend yes: it ends the still arms, and his strides repeat. The other way: the human first downloads three more, subjects 02, 03 and 04. By the spread known for elbows, the doubt by chance falls from about 6 degrees to 3, and we would see whether his timing is his own.
-2. The failed check as a named exception. I recommend yes. The other ways: wait for three more runners, or leave the arms still.
-3. The mean of his two arms on both sides. I recommend yes. The other way: each arm as measured, so that left and right swing unlike each other.
-4. His elbow, which opens and closes between 84 and 126 degrees. I recommend yes. The other way: it stays still at 92, the mean of eight other runners.
-5. No muscle of the arm marked, as now. I recommend yes: no text and nothing in this file gives their times.
-6. Two questions for the human, which hold nothing up. The same file measures the trunk against the pelvis, and the pelvis itself. May the app later use them too: this one runner's trunk, its turn and lean, and his pelvis's lean?
+The widths are mine: 10 per cent of the stride either side of the turn, as in walking, and for the second row a stretch that I chose from the words.
 
-The plan: `docs/workstreams/active/feat-running-arms/plan.md`. The numbers and how they were found: `sources.md` beside it.
+1. Accept all four. I recommend this: the human named the missing arm muscles, the text measured running, and each row says what is mine. One doubt stays, at the deltoid: Pontzer found its front and back firing nearly together in running, and Bach found two peaks a stride at its back, where the row has one stretch. The app says both. I would take the word "Proposed" out before the release.
+2. Accept only the triceps and the biceps with brachioradialis. The deltoid, the chest muscle and latissimus dorsi go back under "Not shown". This avoids the doubt about the deltoid.
+3. Accept none. All four rows go, and "Not shown" says what was looked for.
 
-Source: `docs/progress-agent.md`, revision plan-1.
+## The accepted exceptions
+
+- The arm and the opposite thigh are furthest forward 8 per cent of the stride apart, where our check allows 5. At the furthest back they are 1 apart. By your own check the miss is this man's left arm.
+- Your sample says that the elbows "stay so". They open and close, between 84 and 126 degrees, as measured.
+- Your sample has the hand go "back past the hip". It stays 6 cm in front of the hip joints; the elbow goes behind the back.
+- The head bends 3.1 degrees with the lean, 1.1 over our check, as before.
+
+## What else you should know
+
+- It is one man, the mean of his two arms, and zero is uncertain by about 5 degrees. The app says all three.
+- The fresh reader's first complaint was the stiff trunk, the second the spread fingers. Both stand under "Not shown". What the same file holds of the trunk and the pelvis is in the register as open, with no number: it needs the human's word.
+- My build emptied its output folder, and with it the human's first copy of the study's file. The checked copy outside the project is whole.
+
+The evidence: `docs/workstreams/active/feat-running-arms/evidence.md`. The sources: `sources.md` beside it.
+
+Source: `docs/progress-agent.md`, revision work-5.

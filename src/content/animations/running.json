@@ -442,7 +442,7 @@
       ],
       "active": [{ "from": 81, "to": 1 }],
       "does": "they end the arm's swing back and begin its swing forward",
-      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this drawn arm's own. Here the arm is furthest back at 91. The text ties the two muscles to the turning force at the shoulder, not to a start and an end of their own. Another study found the front and the back of the deltoid firing nearly together in running, so that they need not take turns as cleanly as drawn.",
+      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this one runner's own. His arm was measured furthest back at 91. The text ties the two muscles to the turning force at the shoulder, not to a start and an end of their own. Another study found the front and the back of the deltoid firing nearly together in running, so that they need not take turns as cleanly as drawn.",
       "source": "hinrichs: Abstract, the results on muscles and moments, the flexor moment at the shoulder; pontzer: Results, Muscle activity (the two parts of the deltoid firing together)"
     },
     {
@@ -455,8 +455,8 @@
       ],
       "active": [{ "from": 1, "to": 41 }],
       "does": "they hold back the arm's swing forward and begin to draw it back",
-      "note": "Proposed, not yet accepted. The text has them at work through most of the swing forward and into the first half of the swing back, with no per cent. Here the arm swings forward from 91 to 25 and back from 25 to 91; that they begin at 1, where the mark of the front of the deltoid ends, and end at 41, halfway through the first half of the swing back, is the builder's reading. Another study found the front and the back of the deltoid firing nearly together in running. The left ones face away from both views: drag beside the body to turn the view round to its back.",
-      "source": "hinrichs: Abstract, the results on muscles and moments, the extensor moment at the shoulder; pontzer: Results, Muscle activity (the two parts of the deltoid firing together)"
+      "note": "Proposed, not yet accepted. The text has them at work through most of the swing forward and into the first half of the swing back, with no per cent. This runner's arm swings forward from 91 to 25 and back from 25 to 91; that they begin at 1, where the mark of the front of the deltoid ends, and end at 41, halfway through the first half of the swing back, is the builder's reading. Two other studies speak against one clean stretch for the deltoid: in one its front and back fired nearly together in running, in the other its back had two clear peaks a stride, whose places it does not give in words. The left ones face away from both views: drag beside the body to turn the view round to its back.",
+      "source": "hinrichs: Abstract, the results on muscles and moments, the extensor moment at the shoulder; pontzer: Results, Muscle activity (the two parts of the deltoid firing together); bach: Results, the back deltoid with two clear peaks a stride"
     },
     {
       "name": "triceps brachii, long head",
@@ -466,7 +466,7 @@
       ],
       "active": [{ "from": 30, "to": 50 }],
       "does": "it begins to open the elbow, which opens as the other foot lands",
-      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this drawn arm's own. Here the elbow is bent most at 40 and opens from there to 67; the other foot lands at 50. The text measured the long head alone.",
+      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this one runner's own. Here the elbow is bent most at 40 and opens from there to 67; the other foot lands at 50. The text measured the long head alone.",
       "source": "hinrichs: Abstract, the results on muscles and moments, the triceps at its peak as the elbow's main opening begins"
     },
     {
@@ -478,7 +478,7 @@
       ],
       "active": [{ "from": 6, "to": 26 }, { "from": 57, "to": 77 }],
       "does": "they stop the elbow's opening and bend it again, twice in a stride",
-      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this drawn arm's own. Here the elbow stops opening at 16 and at 67. The opening that ends at 16 is the small one, as the foot of this side lands; some runners of the study did not have it. The text measured the long head of the biceps alone.",
+      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this one runner's own. Here the elbow stops opening at 16 and at 67. The opening that ends at 16 is the small one, as the foot of this side lands; some runners of the study did not have it. The text measured the long head of the biceps alone.",
       "source": "hinrichs: Abstract, the results on muscles and moments, the flexor moments at the elbow that end each opening"
     }
   ],
@@ -500,11 +500,11 @@
       "source": "builder: the toes' bend is set so that they lie on the floor; how the runners land is in the data set's table of the runners"
     },
     {
-      "says": "The arms are one runner's, a man on a treadmill, and not the mean of many: no other measure of the shoulder's swing in running, in degrees, could be read. Both sides show the mean of his two arms at 3 and at 4 metres a second, each half a stride after the other. His own arms differ: the right shoulder swings through 34 degrees and the left through 26, and the right elbow is bent 10 degrees less. Where zero lies, at the shoulder and at the elbow, is uncertain by about 5 degrees. He bends his elbows more than others: 105 degrees in the mean of a stride, where eight other runners had 92.",
+      "says": "The arms are one runner's, a man on a treadmill, and not the mean of many: the study has nine more, whose files were not fetched, and no other text that could be read gives the shoulder's swing in running in degrees. Both sides show the mean of his two arms at 3 and at 4 metres a second, each half a stride after the other. His own arms differ: the right shoulder swings through 34 degrees and the left through 26, and the right elbow is bent 10 degrees less. Where zero lies, at the shoulder and at the elbow, is uncertain by about 5 degrees. He bends his elbows more than others: 105 degrees in the mean of a stride, where eight other runners had 92.",
       "source": "hamner: subject 01, the arms' angles at 3 and 4 m/s, and the zero counted from the two places of the shoulder's middle that the file gives; yegian: Results, the elbow's mean in running"
     },
     {
-      "says": "Sources differ on where in the stride an arm is furthest forward. Here it is from 18 to 32 per cent after the landing of the foot on its side, as this runner was measured against his trunk; eight other runners had it near the landing of the other foot, at 50. The legs are other runners' too: the drawn arm is furthest forward 8 per cent of the stride before the thigh of the other side. This runner's upper arm never comes in front of the trunk's line and his hands stay on their own side, where in most runners the hands come a little across in front of the trunk.",
+      "says": "Sources differ on where in the stride an arm is furthest forward. Here it is at 25 per cent after the landing of the foot on its side, and within a degree of that from 18 to 32, as this runner was measured against his trunk; eight other runners had it near the landing of the other foot, at 50. The legs are other runners' too: the drawn arm is furthest forward 8 per cent of the stride before the thigh of the other side. This runner's upper arm never comes in front of the trunk's line and his hands stay on their own side, where in most runners the hands come a little across in front of the trunk.",
       "source": "hamner: subject 01, the arms' angles at 3 and 4 m/s; yegian: Results, the shoulder furthest forward near the other foot's contact; arellano: the paper's account of normal arm swing, the hands crossing a little in front of the trunk, as the builder's readers read it; builder: the two moments compared in the app"
     },
     {
@@ -520,8 +520,8 @@
       "source": "engeler: Methods, the mean over each step's time on the ground; bach: Results, the erector spinae's two bursts in a stride"
     },
     {
-      "says": "The muscles of the arm are marked from one text, the abstract of a thesis, which gives their times in words: the rest of the thesis and its later papers could not be read. It had no signal of the trapezius, the muscles that turn the shoulder, the brachialis or the muscles of the hand, so none of these is marked. The trapezius works twice a stride in running, and no text that could be read says when.",
-      "source": "hinrichs: Abstract, the eight muscles; bach: Results, the trapezius with two clear peaks a stride; builder: one search on 2026-12-17 for the times of the shoulder's and the arm's muscles in running"
+      "says": "The muscles of the arm are marked from one text, the abstract of a thesis, which gives their times in words: the rest of the thesis and its later papers could not be read. It had no signal of the trapezius, the muscles that turn the shoulder, the brachialis or the muscles of the hand, so none of these is marked. The trapezius works twice a stride in running, and no text that could be read says when. One study found the back of the deltoid working twice a stride too, where here it is marked once.",
+      "source": "hinrichs: Abstract, the eight muscles; bach: Results, the trapezius and the back deltoid with two clear peaks a stride; builder: one search on 2026-12-17 for the times of the shoulder's and the arm's muscles in running"
     },
     {
       "says": "The trunk leans forward by 4.9 degrees, on the line from the sacrum to the base of the neck: the least lean that a text gave, of runners asked to run as upright as they could. Recreational runners lean further as they go faster, where elite runners stay upright; no text that could be read gives the lean that runners choose, in degrees. The lean is drawn as a bend of the back above an upright pelvis.",
