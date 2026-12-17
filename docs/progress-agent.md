@@ -3,7 +3,7 @@
 State revision: build-6
 Status: Planning
 Current gate: Slice 0, the sources, then plan-2 for the owner's approval; slices 1 and 2 accepted
-Next action: Agent: slice 0, search and read the sources, notes in `sources.md`; then plan-2 for the owner. Before the handover: the cause of the picture's difference after the speed work, or name it as unexplained.
+Next action: Agent: slice 0, search and read the sources, notes in `sources.md`; then plan-2 for the owner.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
@@ -46,7 +46,7 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - [ ] Slice 0, the sources: waits for the human's answer on fetching.
 - [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
 - [x] Slice 1, the deep breath by the paper of 2001: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 1". The ribs' miss of 10.2 to 12.9 mm: Failed against the 10 mm yardstick, a named exception; the same at 1280 by 800.
-- [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections. With legs, arms and a held lean 16 to 17 poses a second drawn; with the trunk and the neck turning, 10. Open: the picture's difference after the speed work.
+- [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections. With legs, arms and a held lean 16 to 17 poses a second drawn; with the trunk and the neck turning, 10. The picture's difference after it: the same as between two draws of one scene with see-through parts, 2026-12-17.
 - [ ] Slices 3 to 5: wait for plan-2.
 
 ## Evidence and unresolved risks

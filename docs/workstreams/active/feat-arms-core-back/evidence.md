@@ -115,7 +115,7 @@ Date: 2026-12-16. Model `77ae86f74999`. The dev server, the page shown and in fr
 ### Same positions, same picture, same clicks
 
 - Positions: the points of every loaded part, summed at 12 places of each of the 6 cases, before and after steps 1 and 2: 72 of 72 sums equal to the last bit. Step 3 moves no point.
-- The picture, step 4, read back from the canvas at 760 by 506 pixels with the step undone in the page's memory: walking at 30, 272 pixels differ, by at most 8 of 255 levels; the deep breath at 50, 657 pixels, at most 2; the heart's beat at 30, 599 pixels, at most 3. That is under 0.2 per cent of the pixels. Not explained. Open: the owner session, 2026-12-16, asks for its cause before the goal's handover, or for it to be named there as unexplained with what was tried.
+- The picture, step 4, read back from the canvas at 760 by 506 pixels with the step undone in the page's memory: walking at 30, 272 pixels differ, by at most 8 of 255 levels; the deep breath at 50, 657 pixels, at most 2; the heart's beat at 30, 599 pixels, at most 3. That is under 0.2 per cent of the pixels. Its cause, found on 2026-12-17 at the code of `261865f`, as the owner session asked: the picture is not the same from one draw to the next whenever see-through parts are drawn, and the step's difference lies within that. See "The picture's difference after step 4" below.
 - Clicks, step 4: 60 rays through the walking body hit the same 496 points of the same parts with the two materials as with the one.
 - Tests: `tests/movement.test.ts` (the turn by its cosine and sine is exact), `tests/mover.test.ts` (a pose of arm, leg and trunk bends the skin once, where one joint at a time puts it), `tests/drawing.test.ts` (the sphere holds every point; the two materials, the groups, a ray).
 
@@ -156,3 +156,18 @@ Date: 2026-12-16. As plan-1 asks and the owner session approved.
 - Running's tool keeps the file's tracks that it does not write (`mergedTracks`). Tried on 2026-12-16: a shoulder track of a trial put into `running.json`, `--write` kept it unchanged and wrote the five tracks as before, `--check` passed; the file was then put back to its committed bytes. `tests/running-keys.test.ts` holds it.
 - W3 to W5: `tests/watcher.test.ts`, with the real meshes and the real mover at every per cent of every movement. W3: arm bones and arm muscles inside the trunk's and the legs' against rest; W4: no point of a hand past the middle line; W5: the head's turn, bend and tilt against rest within 2 degrees. Passed for walking and running as released. The shoulder girdle counts with the arm, not with the trunk, and the head's bend is counted from rest, since the line between the skull's bones rises by the skull's shape.
 - W2: [watch.js](trial/watch.js) reads the hand's travel from the mover's box of each hand's 27 bones and turns it into pixels in the side view at the window's size. At 380 by 719, where the view is 380 by 253: walking and running as released, 0 mm, as the arms stand still. With the speed trial's swing in the page's memory: 386.4 mm and 40.9 pixels for the right hand, 384.6 mm and 34.5 pixels for the far, left hand. The instrument is ready for slices 3 and 4.
+
+## The picture's difference after step 4
+
+Date: 2026-12-17. The dev server, the page at 380 by 719, the canvas read back at 760 by 506 pixels, ANGLE on Direct3D 11 on an NVIDIA GeForce RTX 5080 Laptop GPU, four samples of antialiasing. Every draw below is made in one run of the page's script, so the app's own loop draws nothing between them and nothing in the scene changes.
+
+- With no movement chosen, nothing drawn see-through: five draws are equal to the pixel.
+- Walking at 30, five draws with the two materials and five with the one, the old way:
+  - two draws of the new way differ in up to 180 pixels, by up to 9 levels of 255;
+  - two draws of the old way, up to 189 pixels, 9 levels;
+  - a draw of the new way against one of the old, 62 to 180 pixels, 9 levels.
+- The deep breath at 50: new against new up to 579 pixels, 3 levels; old against old 211, 2; across 118 to 437, 3.
+- The heart's beat at 30: new against new up to 513 pixels, 3 levels; old against old 464, 2; across 210 to 612, 3.
+- Walking at 30 with the sorting of see-through parts switched off, so that every draw has the same order: five draws differ in up to 341 pixels, by up to 18 levels.
+
+So the difference after step 4 is the size of the difference between two draws of the same scene. It comes from the drawing of see-through parts on this machine, which is not the same twice even in the same order. Why the graphics card blends the same fragments differently from one draw to the next was not found. The first measure of 272 to 657 pixels compared one draw of each way and took this variation for the step's.
