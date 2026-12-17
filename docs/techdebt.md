@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Eleven items, 2026-12-17
+Status: Twelve items, 2026-12-17
 
-Last substantive update: 2026-12-17, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-17, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -101,7 +101,7 @@ Area: processes of the body, "Quiet breathing" and "A deep breath"
 Date: 2026-12-16
 Problem and impact: the fifth mark of the plan's criterion P5 asks that no more points of the diaphragm lie inside the liver, the stomach or the spleen than at rest, where 7 of 3,392 tested points do. In `src/content/processes/breathing.json` it is 8 from 34 to about 55 per cent of the breath. In `src/content/processes/deep-breath.json` it is 39 at the deepest place, all in the liver, 28 of them in its segment viii at the right front; it was 36 before goal 10 gave the ribs the angles of the paper of 2001, measured on 2026-12-16. In the deep breath the liver, the stomach, the spleen and the heart follow the diaphragm point by point while its edge rises with the ribs and its dome sinks: more than half of the liver's points, by up to 37 mm, and 5 of 100 of the heart's rise where no text read says that they do, and the organs are drawn pulled out of their shape. The organs are drawn see-through, and the owner session, looking at the worst place on 2026-12-16, saw no organ come through the sheet there. The deep breath's panel says both under "How it is drawn"; the quiet breath's point stands in the evidence, as the owner session asked on 2026-12-15.
 Accepted remedy: none now. Measured and not built, in the page's memory on 2026-12-16, model `77ae86f74999`: a wider band in which the sheet goes part of the way gives 13 points at 80 mm and 8 at 96, with the dome then sinking 29.7 and 26.0 mm against Gray's 30; the liver, the stomach and the spleen carried down as stiff pieces give 91 points; the heart as one stiff piece gives 151 points of the sheet inside the pericardium against 85 as drawn and 88 at rest.
-Reason for postponement: the owner session, 2026-12-15, of the quiet breath's one point: the mark stays as worded and stays Failed, accepted as a named exception. The owner session, 2026-12-16, of the deep breath: "a named exception of the goal, as for the quiet breath. It stays Failed in the evidence with its number and stays said in the app"; and of the organs: "as built, with each organ's line." Put into the register on the owner session's word of 2026-12-16, at goal 8's approval: "An exception I accepted is a known problem postponed, and the register is where the next agent looks for it."
+Reason for postponement: the owner session, 2026-12-15, of the quiet breath's one point: the mark stays as worded and stays Failed, accepted as a named exception. The owner session, 2026-12-16, of the deep breath: "a named exception of the goal, as for the quiet breath. It stays Failed in the evidence with its number and stays said in the app"; and of the organs: "as built, with each organ's line." The owner session, 2026-12-17, at `64ac685`, of the 39 points: "Accepted: the deep breath's fifth mark at 39 points, as part of TD-008." Put into the register on the owner session's word of 2026-12-16, at goal 8's approval: "An exception I accepted is a known problem postponed, and the register is where the next agent looks for it."
 Revisit trigger: a way for a part to keep its shape while it follows a sheet that bends; a text that gives how far the liver or the heart goes in a deep breath; a user or the owner finds the organs' shape misleading.
 Evidence: goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 1", for the 39 points; [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "The fifth mark of P5: a wider band, tried as the owner asked", "What the organs under the dome do, found while measuring" and "The heart in the deep breath, found by a reader"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-bands.json` and `deep-organs.json`.
 Dependencies and cautions: the 75 mm of the band in the deep breath's file are the widest that leave the dome's 30 mm whole; a number that moves a part is not chosen to make the mark pass. TD-007 is the same file's other open point.
@@ -141,6 +141,22 @@ Reason for postponement: the owner session, 2026-12-16, at `b99280e`: "The ribs'
 Revisit trigger: a process file that can turn a part about a slanting line; a user or the owner finds the ribs misleading.
 Evidence: goal 10's [evidence](workstreams/active/feat-arms-core-back/evidence.md), "Slice 1".
 Dependencies and cautions: TD-007 and TD-008 are the same file's other open points.
+
+### TD-012: The pelvis has no joint
+
+State: Deferred
+Area: the Move mode and the predefined movements, walking and running
+Date: 2026-12-17
+Problem and impact: `public/data/joints.json` has no joint for the pelvis, so in every movement it stands upright and still. What that blocks:
+- the trunk's turn: walking's turn against the pelvis, about 6 degrees (Prins and others, 2016), and running's line of the shoulders, about 24 degrees (Pontzer and others, 2009), stand under "Not shown" only; running's entry says that the pelvis cannot turn;
+- the pelvis's own movement: in walking its drop, turn and forward tilt, about 4 degrees each by Perry's chapter, and in running its lean, drop and turn, all under "Not shown"; with them the hip's sideways and turning angles that running's data set gives, which are counted against the pelvis and so not drawn;
+- the remedies of TD-003, running's hip counted by one number for the pelvis's lean, and TD-005, walking's landing foot above the floor: both name a pelvis that moves as their revisit trigger;
+- running's lean, drawn as a bend of the back above an upright pelvis and not as the body leaning in one line, which the owner's watcher sample asks for.
+Accepted remedy: none now. A joint for the pelvis is a change of the code and of the joints' data, not of a movement's file; `docs/dev/add-an-animation.md`, "What the model lacks", says how a file gives the pelvis's angles meanwhile, as a `says` track or a `notShown` entry.
+Reason for postponement: the owner session, 2026-12-17, at `64ac685`: "Open a debt item for the pelvis's missing joint, with what it blocks." Goal 10's plan left "the pelvis as a joint" out of the goal.
+Revisit trigger: a goal that gives the model a pelvis that moves; a user or the owner finds the still pelvis misleading.
+Evidence: goal 10's [ground](workstreams/active/feat-arms-core-back/ground.md), the model's joints, and its [evidence](workstreams/active/feat-arms-core-back/evidence.md), W11 in "Slice 3" and "Slice 4".
+Dependencies and cautions: a turn of the trunk also costs time. A trunk whose angle changes at every pose bends the whole spine again; measured in walking, each pose took about twice as long (running's "Not shown" and its source). TD-003 and TD-005 depend on this item.
 
 ## Resolved or Closed Debt
 
