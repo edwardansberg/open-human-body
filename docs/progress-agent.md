@@ -1,9 +1,9 @@
 # Active workstream: feat-arms-core-back
 
-State revision: build-6
-Status: Planning
-Current gate: Slice 0, the sources, then plan-2 for the owner's approval; slices 1 and 2 accepted
-Next action: Agent: slice 0's notes in `sources.md` (four readers, two checkers and the builder's own reading of 2026-12-17); search the gaps: running's shoulder swing in degrees, running's lean, the muscles' times; then plan-2 for the owner.
+State revision: plan-2
+Status: Awaiting plan approval
+Current gate: Plan-2 for slices 3 to 5, with the texts, to the owner session for approval
+Next action: Owner session: the eight answers of [plan-2](/docs/workstreams/active/feat-arms-core-back/plan-2.md), "Asked of you", among them the human's word on Mazaheri 2016 and on any download. Agent: nothing of slices 3 and 4 until then.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
@@ -28,9 +28,8 @@ Plan-1 says that the goal may fill the gap only in part, as the texts allow.
   - at 20:30: "also, i noticed that running only shows how leg muscles work. but in real life it is hands, core and back muscles are activated as well. i consider it as a gap in our current implementation that has to be filled.";
   - at 20:40, on walking: "Yes, walking too".
 - The owner session, 2026-12-16: plan this goal by the plan playbook for its approval; any download goes through it to the human.
-- Decided by the builder, in plan-1: the sixteen angles stand on goal 7's reading of the paper on 2026-12-15 and need no new reading.
 - The human, 2026-12-17, in the owner session, asked whether the builder may search the web and read pages to find sources: "yes, of course, it can even save the found relevant data in the notes or conspectus or something like that." The owner session's reading: notes in the builder's words; no download into or beside the repository and no whole copy of a closed text; nothing of a text in the app before its approval. Now in the [handbook](/docs/dev/handbook.md). [Approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
-- The owner session, 2026-12-16, at `b99280e`: slices 1 and 2 accepted; the ribs' miss of 10.2 to 12.9 mm a named exception, the angles the paper's; nothing more built until the human answers on fetching. [Approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
+- The owner session, 2026-12-16, at `b99280e`: slices 1 and 2 accepted; the ribs' miss of 10.2 to 12.9 mm a named exception, the angles the paper's. [Approval](/docs/workstreams/active/feat-arms-core-back/approval.md).
 - The owner session, 2026-12-16, at `8833179`: plan-1 approved for slices 1 and 2; yes to the change of the rows' form, the speed work (stop and ask if no change in sight brings a pose to 70 ms), the builder's yardsticks, and 0.10.0; Wikipedia's "Running" not as a source of angles or times. Its words and its watcher's sample: [approval](/docs/workstreams/active/feat-arms-core-back/approval.md), [sample](/docs/workstreams/active/feat-arms-core-back/watcher-sample.md).
 - Still in force:
   - OpenStax is not read;
@@ -43,16 +42,16 @@ Plan-1 says that the goal may fill the gap only in part, as the texts allow.
 Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven questions: the [plan](/docs/workstreams/active/feat-arms-core-back/plan.md).
 
 - [x] [Ground](/docs/workstreams/active/feat-arms-core-back/ground.md), first measures, plan-1 and its [review](/docs/workstreams/active/feat-arms-core-back/review.md) of 38 findings.
-- [ ] Slice 0, the sources: waits for the human's answer on fetching.
+- [x] Slice 0, the sources, 2026-12-17: [sources](/docs/workstreams/active/feat-arms-core-back/sources.md). Walking's arms, trunk and back muscles have numbers in open texts; running's shoulder swing, lean and muscle times have none that could be read.
+- [ ] Plan-2 for slices 3 to 5: [plan-2](/docs/workstreams/active/feat-arms-core-back/plan-2.md), to the owner session.
 - [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
 - [x] Slice 1, the deep breath by the paper of 2001: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 1". The ribs' miss of 10.2 to 12.9 mm: Failed against the 10 mm yardstick, a named exception; the same at 1280 by 800.
 - [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections. With legs, arms and a held lean 16 to 17 poses a second drawn; with the trunk and the neck turning, 10. The picture's difference after it: the same as between two draws of one scene with see-through parts, 2026-12-17.
-- [ ] Slices 3 to 5: wait for plan-2.
+- [ ] Slices 3 to 5: wait for plan-2's approval.
 
 ## Evidence and unresolved risks
 
-- Observation, 2026-12-16, at `879037a`: a pose of walking took 58.3 ms to work out, 79.0 with swinging arms, 164.6 with a turning trunk.
-- Risk: no text read so far gives the arms' angles by per cent of the stride, or the times of the arm, belly and back muscles.
+- Risk, 2026-12-17: no text that could be read gives running's shoulder swing in degrees, its lean, or any running muscle's per cent; plan-2 puts the choices to the owner.
 - Check, 2026-12-16, at `b99280e`, this machine: `npm run check` Passed, 469 tests; `npm run smoke` Passed. The owner session's own check at `b99280e`: the same, and walking's and running's files as released.
 - The deep breath's fifth mark: Failed as before, 39 of 3,392 (TD-008).
 

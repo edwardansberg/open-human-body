@@ -301,3 +301,7 @@ Each was refused by the site, behind a sign-in, or only a PDF:
 - Thorstensson 1982 and 1984, the trunk in walking and running: HTTP 403.
 - Teng and Powers 2014, the trunk's lean at 3.4 m/s: a cookie check.
 - Several theses and conference papers: PDF only.
+- Searched by the builder itself on 2026-12-17, for running's lean:
+  - Braun and others 2025, "Humans choose trunk lean angles consistent with minimal metabolic costs", Proceedings of the Royal Society B, doi 10.1098/rspb.2025.2717: a bot check.
+  - A paper of 2021 in Human Movement Science on the trunk's bend and the leg in running, ScienceDirect: a CAPTCHA. A search engine's summary gave a lean of its own choosing at 3.0 m/s; it is not used, because the page was not read.
+  - Neither was tried again by another route.

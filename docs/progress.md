@@ -1,20 +1,43 @@
-# Briefing: goal 10, the arms, the core and the back, waiting
+# Briefing: goal 10, the arms, the core and the back: plan-2 for your approval
 
-Date: 2026-12-16. Status: Implementing, paused. You accepted slices 1 and 2 at `b99280e`.
+Date: 2026-12-17. Status: Awaiting plan approval, for slices 3 to 5.
 
 ## Done
 
-- Slice 1: "A deep breath" turns each rib by the angles of Wilson and others, 2001. The ribs' front ends miss the breastbone's way by 10.2 to 12.9 mm: Failed against my 10 mm yardstick, and a named exception on your word. It is the same at 1280 by 800, and the panel says it under "How it is drawn".
-- Slice 2: the speed work, and rows of the arms and the trunk. With arms and a held lean, 16 to 17 poses a second are drawn.
+- Slices 1 and 2 accepted at `b99280e`.
+- The picture's difference after the speed work is explained. Two draws of one scene with see-through parts differ as much as the old way against the new, and with nothing see-through, two draws are equal.
+- Slice 0, the sources, are in `sources.md`:
+  - four readers and two checkers searched and read about 30 papers and 7 data sets;
+  - I read six papers myself;
+  - nothing was downloaded, and no bot check was worked around.
 
-## Open
+## What the texts give
 
-- The picture after the speed work differs in under 0.2 per cent of its pixels. I find its cause before the goal's handover, or name it there as unexplained with what I tried.
-- The time to the first pose before the speed work cannot be measured again; the evidence says so.
+- Walking, in open texts, has numbers for:
+  - the arm's swing, from 7.7 degrees back to 16.7 forward, and when each comes;
+  - the elbow, up to 27.4 degrees bent, most at 50 to 60 per cent;
+  - the thorax rocking 3 degrees twice a stride, and its 6-degree turn;
+  - when the back's long muscles fire, level by level.
+- Running, in texts that could be read, has:
+  - the elbow at about 92 degrees;
+  - when the arm is furthest forward;
+  - the head barely turning;
+  - the back's muscles firing twice a stride, in words only.
+  - No degrees of the shoulder's swing, no lean of runners' own choosing, and no muscle times in per cent.
 
-## Waiting
+## Your decisions
 
-- Nothing more of goal 10 is built until you bring the human's answer on reading web pages, quoted.
-- Then slice 0, the sources, and plan-2 for slices 3 to 5.
+Plan-2, "Asked of you", has eight answers to give:
 
-Source: `docs/progress-agent.md`, revision build-5.
+- your word on each text;
+- the human's word on one CC BY-NC paper, for walking's belly muscles;
+- walking's trunk turn (I recommend not drawing it: 3 degrees each way costs the aim of 12 poses a second);
+- walking's deltoid row;
+- running's arm (I recommend asking the human for the SimTK running data, size not listed, "MIT Use Agreement");
+- running's lean (I recommend upright, with words);
+- running's turn (I recommend "Not shown");
+- running's back muscles (I recommend rows from the paper's words).
+
+Slice 3, walking, can begin on answers 1 to 4.
+
+Source: `docs/progress-agent.md`, revision plan-2.
