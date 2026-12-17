@@ -5,7 +5,7 @@ Authority: Direction, not implementation or release authorization. The human des
 
 ## Current
 
-None named. The owner session, 2026-12-17: "The SimTK question is still with the human. If they say yes, it becomes a slice after this handover." Running's arm swing waits on it: [debt register](techdebt.md), TD-009.
+11. Running's arm swing: the shoulders swing the arms in running, each opposite its leg, by angles worked out from the measured runners of Hamner and Delp (2013). The gap is TD-009 of the [debt register](techdebt.md). The human allowed the download on 2026-12-17, in the owner session: "yes, absolutely, go ahead". The owner session named the goal on the same day; it begins with a plan for the owner session's approval.
 
 ## Next
 
