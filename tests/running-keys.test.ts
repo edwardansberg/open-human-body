@@ -77,7 +77,7 @@ describe('the example of the guide', () => {
 });
 
 describe('the tracks of running against the measures', () => {
-  it('are what the tool gives from the three files of measures, first in the list; any other track is the file\'s own', () => {
+  it('begin with what the tool gives from the three files of measures for the legs, the arms and the pelvis; the trunk\'s and the neck\'s follow, tested below', () => {
     const own = JSON.parse(JSON.stringify([...tracksOf(measures, trunk), ...armTracksOf(arms), ...pelvisTracksOf(trunk)]));
     expect(running.tracks.slice(0, own.length)).toEqual(own);
     expect(running.tracks.filter((t) => isOwn(t, own))).toEqual(own);

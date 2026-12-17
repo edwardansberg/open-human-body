@@ -417,7 +417,7 @@
   ],
   "notShown": [
     {
-      "says": "The pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.",
+      "says": "The pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This app does not move walking's pelvis yet.",
       "source": "perry: Functional Elements, Energy Conservation"
     },
     {

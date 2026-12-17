@@ -1,9 +1,9 @@
 # Active workstream: feat-running-trunk
 
-State revision: build-6
-Status: Implementing
-Current gate: Slice 5, notes, debt, fresh reader, handover
-Next action: Agent: slice 5: the handbook's "14 degrees" lines, TD-003, TD-010, TD-012, TD-013, TD-005, TD-015's links at close; the fresh reader (W10); full checks; the handover, where the owner counts poses a second on screen.
+State revision: build-7
+Status: Ready for user validation
+Current gate: The owner session's acceptance of goal 12
+Next action: Owner session: count poses a second on screen, running and walking (at least 12, W8); accept goal 12 or say what to change. After acceptance, agent: close, merge and release as 0.12.0.
 Workspace: /docs/workstreams/active/feat-running-trunk/
 Repository / branch: `open-human-body`, `dev/feat-running-trunk`, from main
 Implementation base: `aea9d7a52d4612f745649861803980bf7edfa784`
@@ -30,13 +30,15 @@ Plan-1, 2026-12-18, reviewed by two readers ([review](/docs/workstreams/active/f
 
 ## Evidence and unresolved risks
 
-- 2026-12-18, `32a6e22`, in the page: a moving trunk takes running from 63 to 101 ms a frame, about 16 to 10 poses a second; walking 48 to 93 ms. Not counted on screen: Pending. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md).
-- 2026-12-18, slice 1, the spine's bend on the graphics card: points and directions as before by test, pictures as before within the drawing's own noise, picking and marks the same; a frame with a moving trunk 55.8 ms running, 48.5 walking, against the gate of 63: Passed in the page. The owner's count on screen: Pending. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md#slice-1-the-spines-bend-on-the-graphics-card).
-- 2026-12-18, slice 2: the pelvis turns the whole body; the hip counts 7.5. One runner's drop and turn over 39 runners' hips made the standing foot slide 63 mm. By the owner session's route: hipAngX and Y read from the data by shape, left signed as right in all 39; no sign choice met its gate (least 86 mm, 6.4 degrees), so the tilt alone, as it ruled; TD-015. Tilt alone: slide 9 mm, pivot 0.8; W3 leg against leg Passed; floor and floats a little worse than released, the hip bones' line at rest 5.2 and 5.6 against his 14.95. Checks Passed. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md#slice-2-the-pelvis-and-where-it-stopped).
-- 2026-12-18, slice 4: walking's trunk turns 3 each way (Prins, Ceccato's moments) and rocks 1.6 in the file, 1.5 on Ceccato's thorax line; the neck holds the head's turn (tools/walking/trunk.mjs). In the page: shoulders 2.5 each way at 42 and 97, head turn 0.3 at most, bend 1.6 (W5 2). Tests and checks Passed. Speed not timed: page hidden; Pending the owner's count.
-- 2026-12-18, slice 3: the trunk plays his lumbar joint against the pelvis; the neck holds the head (tool with the app's column and pelvis). In the page: lean 10.1 (his 10.9, Carson 4.9), thorax 7.0 (his 6.8 to 7.7), shoulders 7.5 each way (81 per cent of 9.2), head within 0.1. Tests and checks Passed. Speed with the final tracks not timed: page hidden; Pending the owner's count. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md#slice-3-the-trunk-against-the-pelvis-and-the-head).
-- The runner's angles, read and checked against his markers: [sources](/docs/workstreams/active/feat-running-trunk/sources.md).
+All in the [evidence](/docs/workstreams/active/feat-running-trunk/evidence.md); figures measured in the page, 2026-12-18.
+- Slice 1: the spine's bend on the graphics card; a frame with a moving trunk 55.8 ms running, 48.5 walking, against the gate of 63: Passed in the page.
+- Slice 2: the pelvis tilts as one runner's; the hip counts 7.5. No sign of hipAngX and Y met the owner's gate (least 86 mm, 6.4 degrees), so the tilt alone; TD-015. Slide 9 mm, pivot 0.8; W3 leg against leg Passed.
+- Slice 3, `6259106`: the trunk plays his lumbar joint; the neck holds the head. Lean 10.1 (his 10.9, Carson 4.9), shoulders 7.5 each way, head within 0.1.
+- Slice 4, `389aee2`: walking's trunk turns 3 each way and rocks 1.5 on Ceccato's thorax line; head turn 0.3 at most, bend 1.6 (W5 2).
+- Slice 5, `4ade40d` and the handover's commit: the guide, the architecture page and the debt register brought up to the goal (TD-010 and TD-013 promoted and remedied). A fresh reader of six sheets: every movement and view named, nothing plainly through; its "no moment with both feet in the air" is TD-003 and the floats, and its "trunk upright" is contradicted by the bones (lean 9.0 to 11.0, against 4.9 as released). Two readers of the change: no wrong number; 13 findings, all answered.
+- Checks on the handover's tree: typecheck, 495 tests, build, smoke, both tools' check: Passed.
+- W8, poses a second on screen with the final tracks: Pending. The page was hidden; no time was taken from it.
 
 ## Human review and next gate
 
-The owner session's choice of 2026-12-18 for the pelvis and the legs is done: word for word in [approval](/docs/workstreams/active/feat-running-trunk/approval.md). Next its acceptance of goal 12, after slices 2 to 5, a fresh reader and its count on screen.
+The owner session's acceptance of goal 12, with its count of poses a second on screen, running and walking. Version 0.12.0 at the release, never 1.0.

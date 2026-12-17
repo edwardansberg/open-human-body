@@ -229,3 +229,30 @@ Its faults, in its order, each answered:
    - a hand merging into the belly's edge, running from the front, pictures 1 and 7;
    - an arm across the belly, walking from the side, pictures 4 and 8.
    W3 holds at every per cent of both movements: no bone or muscle of an arm lies further inside the trunk than at rest. The skin was not measured.
+
+### The review of the change
+
+On 2026-12-18 two readers read slices 2 to 5, `a53c8b7..4ade40d`, read only. One read the numbers and the code, the other the words.
+
+The first recomputed the keys from the measure files and found no wrong number and no broken mirror:
+- the trunk's bend, 0.77 less the extension's change about its mean;
+- the pelvis's tilt, 6.5 less the tilt's change about its mean;
+- walking's 1.6 and its moments;
+- the hip's least, 6.53 + 7.5 = 14.0 behind;
+- the head's matrices against the mover's.
+
+Its two findings, both answered:
+- A test's name in `tests/running-keys.test.ts` still said that tracks after the tool's were the file's own. The name now says what it checks.
+- The hip's `beyond` words in `tools/running/keys.mjs` still said this model's pelvis stands upright. They run only if the hip passes its limit again; they now name the tilted pelvis.
+
+The second found lines that still told the old state. All are corrected:
+- running's note on the toes, now 49.5 degrees at most;
+- DATA-LICENSE.md and README.md's licences, now giving the lean to Hamner and Delp's subject 01 with Carson's reported beside it;
+- the guide's account of `running.json`, now one joint past its limit, every track by the tools, and walking's tool;
+- the guide's line on the hip, now the hip's least angle against the tilted pelvis, the thigh in the room about as before;
+- the guide's floor check, now that running's pelvis tilts;
+- `docs/dev/architecture.md`, now the tools, the pelvis's turn of the whole body, and the spine's bend on the graphics card, which slice 1 had not written there;
+- walking's pelvis note, now "This app does not move walking's pelvis yet";
+- the About text: walking's two trunk studies named, and running's credits' lead-in now naming the pelvis and the trunk.
+
+Its last finding, that the briefing called his shoulders' turn 13 each way where 13.4 is his trunk's by the study, is corrected in the handover's briefing.
