@@ -1,25 +1,24 @@
-# Briefing: goal 8, the agent handbook, closed
+# Briefing: goal 10 closed, the arms, the core and the back
 
-Date: 2026-12-16. Status: Completed.
+Date: 2026-12-17. Status: Completed. Accepted by the owner session at `64ac685`.
 
-You accepted goal 8 at `879037a`. It is closed and archived on `dev/feat-agent-handbook`, and its record is reset to "No active workstream". The release plan is the public site, version 0.9.0, by the release runbook, on your word of 2026-12-16, given with the acceptance; the receipt is an annotated `live-*` tag.
+## Done
 
-## What the close did
+- Your acceptance and your word to close, merge and release are saved word for word in the archive's approval file.
+- The deep breath's 39 points are part of TD-008, as you accepted.
+- TD-012, the pelvis has no joint, names what that blocks: the trunk's turn in both movements, the pelvis's own drop, turn and tilt, the remedies of TD-003 and TD-005, and running's lean as one line.
+- The workspace is archived under `docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/`, with the record as `workstream.md`. The links point there. The roadmap has goal 10 completed and names no next goal.
+- The release plan: the public site, version 0.10.0, by the release runbook, on your word; the receipt names the accepted exceptions; after it you check the site.
 
-- Your acceptance, and your decision after round 3, are saved word for word in the archive's `approval.md`.
-- The workspace and the record are moved to `docs/workstreams/archive/2026/2026-12-16-feat-agent-handbook/`. Every link in it was checked from its new place: 38 links, none missing.
-- The roadmap lists goal 8 as completed and goal 10 as current.
-- Nothing under `src`, `public`, `tools` or `tests` changed in the close.
+## Checked
 
-## For you
+- Your checks on a clean copy of `64ac685` and on screen, and mine before it: in the archive's record.
+- The host's jobs on `64ac685`, read at the close: Ubuntu and Windows Passed; macOS Pending. Your word: merge only when all three have passed at the merged head.
+- Not measured by anyone: the deep breath's played clock and drawn rate.
 
-Nothing at the close. Goal 10's plan is being written now from what needs no new text, and it comes to you at "Awaiting plan approval". Fetching anything for it waits for the human's answer, which you are asking for.
+## Your next step
 
-## Not verified
-
-- The host's job on macOS for `879037a` was cancelled for want of a runner and never ran (Skipped). Ubuntu and Windows passed.
-- The close's first commit failed the host's docs test: the handbook named `docs/workstreams/active/`, a folder that is empty after archiving and so missing from a fresh checkout. The handbook now points to the plan playbook instead; the docs test passes here.
-- H4's 8 mends were read by no reader. H5 failed as worded for whole rounds 2 and 3; walking backwards' clean pass is the exit evidence.
-- Every trial was one sub-agent of this tool with a made-up text: no agent of another maker, no person, no real text.
+- Name the next goal, or none. Version 1.0 is the human's word.
+- The SimTK question stays with the human (TD-009).
 
 Source: `docs/progress-agent.md`, revision closed-1.

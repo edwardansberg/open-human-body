@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest';
 import running from '../src/content/animations/running.json';
 import type { AnimationKey } from '../src/content/animations';
 import { curveAt } from '../src/model/stride';
-import { COUNT, curveAt as toolCurveAt, FIT, LEAVES, LIMITS, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
+import { COUNT, curveAt as toolCurveAt, FIT, isOwn, LEAVES, LIMITS, mergedTracks, placesOf, stretches, toesBend, TOES_BACK, tracksOf, turns, worst } from '../tools/running/keys.mjs';
 import measures from '../tools/running/measures.json';
 
 const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
@@ -74,8 +74,23 @@ describe('the example of the guide', () => {
 });
 
 describe('the tracks of running against the measures', () => {
-  it('are what the tool gives from tools/running/measures.json', () => {
-    expect(JSON.parse(JSON.stringify(tracksOf(measures)))).toEqual(running.tracks);
+  it('are what the tool gives from tools/running/measures.json, first in the list; any other track is the file\'s own', () => {
+    const own = JSON.parse(JSON.stringify(tracksOf(measures)));
+    expect(running.tracks.slice(0, own.length)).toEqual(own);
+    expect(running.tracks.filter((t) => isOwn(t, own))).toEqual(own);
+  });
+
+  it('keeps, when it writes, every track of the file that it does not write, after its own and in the file\'s order', () => {
+    const own = tracksOf(measures);
+    const byHand = [
+      { joint: 'shoulder', axis: 'flexion', keys: [{ at: 0, degrees: 1, source: 'builder: a test' }, { at: 50, degrees: -1, source: 'builder: a test' }] },
+      { joint: 'trunk', axis: 'flexion', keys: [{ at: 0, degrees: 2, source: 'builder: a test' }, { at: 50, degrees: 2, source: 'builder: a test' }] },
+    ];
+    // The file's own tracks may stand anywhere; a changed key of the tool's is written back as the tool gives it.
+    const stale = { ...own[1]!, keys: own[1]!.keys.map((k: AnimationKey) => ({ ...k, degrees: k.degrees + 1 })) };
+    const merged = mergedTracks(own, [byHand[0], stale, ...own.filter((_: unknown, i: number) => i !== 1), byHand[1]]);
+    expect(merged).toEqual([...own, ...byHand]);
+    expect(mergedTracks(own, own)).toEqual(own);
   });
 
   it('lie within half a degree of the mean of the runners at every per cent, the hip less its count', () => {

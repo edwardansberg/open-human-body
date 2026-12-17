@@ -1,0 +1,63 @@
+{
+  "measuredOn": "2026-12-16",
+  "by": "the builder, in the dev server, the page shown, 380 by 719, with goal 7's instrument docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-measures.js: prepare(), round(), leave(), organs()",
+  "file": "src/content/processes/deep-breath.json with the ribs' two turns by the paper of 2001; the lines of the organs and the drawing were written after this measure and move nothing",
+  "note": "Copied by the builder from the instrument's printed answer; the instrument's lists of how each part was drawn (p3.kinds) and of the parts moved most were not printed and are not here.",
+  "gray": {
+    "deepestAt": 50,
+    "domeDownMm": 30,
+    "manubriumUpMm": 30,
+    "manubriumForwardMm": 14,
+    "frontEndsOfTheFirstSevenRibs": [
+      { "rib": "left 1", "upMm": 22.02, "forwardMm": 10.26, "sidewaysMm": 7.18, "fromTheSternumsWayMm": 8.81 },
+      { "rib": "left 2", "upMm": 33.21, "forwardMm": 14.4, "sidewaysMm": 9.8, "fromTheSternumsWayMm": 3.24 },
+      { "rib": "left 3", "upMm": 33.83, "forwardMm": 12.99, "sidewaysMm": 11.23, "fromTheSternumsWayMm": 3.97 },
+      { "rib": "left 4", "upMm": 35.48, "forwardMm": 14.09, "sidewaysMm": 10.16, "fromTheSternumsWayMm": 5.48 },
+      { "rib": "left 5", "upMm": 37.3, "forwardMm": 14.54, "sidewaysMm": 10.57, "fromTheSternumsWayMm": 7.32 },
+      { "rib": "left 6", "upMm": 36.06, "forwardMm": 15.48, "sidewaysMm": 9.17, "fromTheSternumsWayMm": 6.24 },
+      { "rib": "left 7", "upMm": 31.46, "forwardMm": 14.26, "sidewaysMm": 10.1, "fromTheSternumsWayMm": 1.48 },
+      { "rib": "right 1", "upMm": 22.06, "forwardMm": 10.31, "sidewaysMm": -7.23, "fromTheSternumsWayMm": 8.75 },
+      { "rib": "right 2", "upMm": 33.14, "forwardMm": 14.37, "sidewaysMm": -9.78, "fromTheSternumsWayMm": 3.16 },
+      { "rib": "right 3", "upMm": 33.85, "forwardMm": 12.92, "sidewaysMm": -11.15, "fromTheSternumsWayMm": 4 },
+      { "rib": "right 4", "upMm": 35.54, "forwardMm": 14.1, "sidewaysMm": -10.16, "fromTheSternumsWayMm": 5.54 },
+      { "rib": "right 5", "upMm": 37.24, "forwardMm": 14.49, "sidewaysMm": -10.53, "fromTheSternumsWayMm": 7.25 },
+      { "rib": "right 6", "upMm": 36.21, "forwardMm": 15.06, "sidewaysMm": -8.86, "fromTheSternumsWayMm": 6.3 },
+      { "rib": "right 7", "upMm": 31.43, "forwardMm": 14.23, "sidewaysMm": -10.07, "fromTheSternumsWayMm": 1.45 }
+    ],
+    "fromTheSternumsWayNote": "The instrument counts this distance up and forward only. With the sideways way, which the breastbone does not go, it is 10.2 to 12.9 mm: ribs-2001.js, way world.",
+    "farEndOfEachTurnedRibRisesMm": { "least": 7.32, "most": 38.47 }
+  },
+  "p5": {
+    "litresAtRest": 3.131,
+    "litresMost": 4.226,
+    "litresMostAt": 50,
+    "gainLitres": 1.095,
+    "largestStepBackLitres": 0,
+    "lobesInHard": { "placesRead": 100, "atRest": 0.0051, "most": 0.0053 },
+    "joints": {
+      "rib and its cartilage": { "fartherMm": 0.09, "atRestMm": 0.16, "pair": "left second costal cartilage", "at": 30 },
+      "cartilage and what it sits on": { "fartherMm": 0, "atRestMm": 0.43, "pair": "left costal cartilage of tenth rib", "at": 16 },
+      "collarbone and breastbone": { "fartherMm": 0.3, "atRestMm": 0.43, "pair": "left clavicle", "at": 11 },
+      "collarbone and shoulder blade": { "fartherMm": 0.01, "atRestMm": 2.8, "pair": "left clavicle", "at": 46 },
+      "rib and spine": { "fartherMm": 0.33, "atRestMm": 0.08, "pair": "left second rib", "at": 29 }
+    },
+    "rim": { "points": 1335, "atRestMm": 2, "mostMm": 2 },
+    "base": { "points": 2598, "shareAtRest": 0.9996, "shareLeast": 0.9507, "worstMm": 50 },
+    "domeInOrgans": { "placesRead": 100, "tested": 3392, "atRest": 7, "most": 39, "mostAt": 47, "atTheDeepest": 39, "byOrgan": { "hepatovenous segment viii": 28, "hepatovenous segment ii": 7, "hepatovenous segment v": 4 } }
+  },
+  "stiff": { "ribsCollarbonesAndBreastboneBentAtMostMm": 0 },
+  "p1": { "wrongRows": 0, "wrongPhases": 0, "wrongMarked": 0, "legend": ["▲ Works in this part of the breath works"], "speeds": ["As played", "Half speed", "A quarter"] },
+  "p3": { "switchingBetweenSolidAndSeeThrough": 0, "takingPartNotSolid": [], "othersDrawnSolid": 0 },
+  "p11": { "poseMs": { "middle": 16.3, "p95": 27, "most": 38.7 }, "preparedMs": 958, "partsMoved": 89, "waiting": [] },
+  "leave": { "partsTouched": 89, "farthestFromRestMm": 0, "stateDiffers": ["state.move.on false to true", "state.move.status off to ready"], "viewSame": true, "viewAfterChoiceSame": true, "looksDifferOfPartsShownBefore": 0 },
+  "organsAtTheDeepest": {
+    "sheetInOrgans": "39 of 3392, 7 at rest",
+    "sheetInPericardium": "85 of 3392, 88 at rest",
+    "liver": { "mostUpMm": 36.8, "mostDownMm": 30, "shareOfPointsThatRise": 0.558, "volumeAgainstRest": 0.964 },
+    "stomach": { "mostUpMm": 36.76, "mostDownMm": 29.69, "shareOfPointsThatRise": 0.487, "volumeAgainstRest": 1.1 },
+    "spleen": { "mostUpMm": 25.14, "mostDownMm": 5.61, "shareOfPointsThatRise": 0.901, "volumeAgainstRest": 1.169 },
+    "wall of the ventricles": { "mostUpMm": 11.4, "mostDownMm": 29.96, "shareOfPointsThatRise": 0.052, "volumeAgainstRest": 1.092 },
+    "pericardium": { "mostUpMm": 16.63, "mostDownMm": 29.94, "shareOfPointsThatRise": 0.056, "volumeAgainstRest": 1.048 }
+  },
+  "firstRibsMovedAt50Mm": { "left": 28.3, "right": 28.36 }
+}

@@ -1,9 +1,10 @@
 {
   "id": "deep-breath",
   "name": "A deep breath",
-  "about": "The deepest breath in and out, by the measures that Gray gives: the ribs and the breastbone rise, the dome of the diaphragm goes down, and the lungs follow both. The chest's muscles are named in words and not drawn at work: see \"Not shown\".",
+  "about": "The deepest breath in and out: the ribs and the breastbone rise, the dome of the diaphragm goes down, and the lungs follow both; the breastbone and the dome go by Gray's measures, the ribs by the angles of a paper of 2001. The chest's muscles are named in words and not drawn at work: see \"Not shown\".",
   "sources": {
-    "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray"
+    "gray": "Gray, Anatomy of the Human Body, 20th edition, 1918, public domain; read in the Internet Archive's item anatomyofhumanbo1918gray",
+    "wilson": "Wilson, Legrand, Gevenois and De Troyer, \"Respiratory effects of the external and internal intercostal muscles in humans\", The Journal of Physiology 530(2), 319 to 330, 2001; free to read in PubMed Central, PMC2278403, with no open licence: its numbers are cited as facts and no copy is kept; read for this app on 2026-12-15"
   },
   "round": {
     "word": "breath",
@@ -363,81 +364,210 @@
             "left first rib",
             "right first rib"
           ],
-          "degrees": 26.4
+          "degrees": 14.3
         },
         {
           "parts": [
             "left second rib",
             "right second rib"
           ],
-          "degrees": 15.6
+          "degrees": 14.3
         },
         {
           "parts": [
             "left third rib",
             "right third rib"
           ],
-          "degrees": 12.8
+          "degrees": 11.4
         },
         {
           "parts": [
             "left fourth rib",
             "right fourth rib"
           ],
-          "degrees": 11
+          "degrees": 10.7
         },
         {
           "parts": [
             "left fifth rib",
             "right fifth rib"
           ],
-          "degrees": 10
+          "degrees": 9.6
         },
         {
           "parts": [
             "left sixth rib",
             "right sixth rib"
           ],
-          "degrees": 9.8
+          "degrees": 9.4
         },
         {
           "parts": [
             "left seventh rib",
             "right seventh rib"
           ],
-          "degrees": 10.2
+          "degrees": 7.9
         },
         {
           "parts": [
             "left eighth rib",
             "right eighth rib"
           ],
-          "degrees": 10.2
+          "degrees": 7.9
         },
         {
           "parts": [
             "left ninth rib",
             "right ninth rib"
           ],
-          "degrees": 10.2
+          "degrees": 6
         },
         {
           "parts": [
             "left tenth rib",
             "right tenth rib"
           ],
-          "degrees": 10.2
+          "degrees": 6
         },
         {
           "parts": [
             "left eleventh rib",
             "right eleventh rib"
           ],
-          "degrees": 5.1
+          "degrees": 3
         }
       ],
-      "says": "Each rib turns as one stiff piece about the line that runs from left to right through its end at the spine, and its front end rises: the first rib by 26.4 degrees, the second by 15.6, the third by 12.8, the fourth by 11, the fifth by 10, the sixth by 9.8, the seventh to the tenth by 10.2 and the eleventh by 5.1; the twelfth stands still. The angles are this app's: see \"Not shown\".",
-      "source": "builder: no text read gives a rib's angle. Each of the first seven is the angle that carries the rib's front end nearest to where Gray puts the sternum, 30 millimetres up and 14 forward; the eighth to the tenth are set as the seventh and the eleventh as half of it. As drawn, the front ends of the first seven ribs miss the breastbone's way by 0.1 to 4.3 millimetres, most at the seventh. That all ribs are raised but the last is Gray, p. 408"
+      "says": "First each rib turns as one stiff piece about the line that runs from left to right through its end at the spine, and its front end rises: the second rib by 14.3 degrees, the third by 11.4, the fourth by 10.7, the fifth by 9.6, the sixth by 9.4, the seventh and the eighth by 7.9 and the ninth by 6, as a paper of 2001 measured them; the first rib as the second, the tenth as the ninth, and the eleventh by half of that, 3. The twelfth stands still.",
+      "source": "wilson: Table 1, how much the plane of each of the ribs two to nine turned forward between the resting level and full lungs; the text gives the second's and the ninth's, and the six between are the builder's, worked out from the table's two columns. The builder's too: the first rib as the second, the tenth as the ninth, the eleventh by half of the tenth, and the line of the turn, for the paper does not say where a rib's axis stands. That all the ribs are raised but the last is Gray, p. 408"
+    },
+    {
+      "kind": "turn",
+      "curve": "depth",
+      "parts": [
+        "left first rib",
+        "right first rib",
+        "left second rib",
+        "right second rib",
+        "left third rib",
+        "right third rib",
+        "left fourth rib",
+        "right fourth rib",
+        "left fifth rib",
+        "right fifth rib",
+        "left sixth rib",
+        "right sixth rib",
+        "left seventh rib",
+        "right seventh rib",
+        "left eighth rib",
+        "right eighth rib",
+        "left ninth rib",
+        "right ninth rib",
+        "left tenth rib",
+        "right tenth rib",
+        "left eleventh rib",
+        "right eleventh rib"
+      ],
+      "hinge": {
+        "by": [
+          "first thoracic vertebra",
+          "second thoracic vertebra",
+          "third thoracic vertebra",
+          "fourth thoracic vertebra",
+          "fifth thoracic vertebra",
+          "sixth thoracic vertebra",
+          "seventh thoracic vertebra",
+          "eighth thoracic vertebra",
+          "ninth thoracic vertebra",
+          "tenth thoracic vertebra",
+          "eleventh thoracic vertebra",
+          "twelfth thoracic vertebra"
+        ],
+        "within": 3,
+        "source": "builder: the same hinge as for the first turn, at the spine"
+      },
+      "about": "forward",
+      "far": "up",
+      "each": [
+        {
+          "parts": [
+            "left first rib",
+            "right first rib"
+          ],
+          "degrees": 13.7
+        },
+        {
+          "parts": [
+            "left second rib",
+            "right second rib"
+          ],
+          "degrees": 13.7
+        },
+        {
+          "parts": [
+            "left third rib",
+            "right third rib"
+          ],
+          "degrees": 13.3
+        },
+        {
+          "parts": [
+            "left fourth rib",
+            "right fourth rib"
+          ],
+          "degrees": 10.1
+        },
+        {
+          "parts": [
+            "left fifth rib",
+            "right fifth rib"
+          ],
+          "degrees": 8.9
+        },
+        {
+          "parts": [
+            "left sixth rib",
+            "right sixth rib"
+          ],
+          "degrees": 6.9
+        },
+        {
+          "parts": [
+            "left seventh rib",
+            "right seventh rib"
+          ],
+          "degrees": 6.6
+        },
+        {
+          "parts": [
+            "left eighth rib",
+            "right eighth rib"
+          ],
+          "degrees": 6.2
+        },
+        {
+          "parts": [
+            "left ninth rib",
+            "right ninth rib"
+          ],
+          "degrees": 6.3
+        },
+        {
+          "parts": [
+            "left tenth rib",
+            "right tenth rib"
+          ],
+          "degrees": 6.3
+        },
+        {
+          "parts": [
+            "left eleventh rib",
+            "right eleventh rib"
+          ],
+          "degrees": 3.15
+        }
+      ],
+      "says": "Then each rib turns about the line that runs forward through the same end, and its side rises, so that the chest grows wider: the second rib by 13.7 degrees, the third by 13.3, the fourth by 10.1, the fifth by 8.9, the sixth by 6.9, the seventh by 6.6, the eighth by 6.2 and the ninth by 6.3, as the same paper measured them; the first as the second, the tenth as the ninth, and the eleventh by half of that, 3.15. Turned so, the front ends of the first seven ribs go 10.2 to 12.9 millimetres from where the breastbone goes by Gray, most of it outward, and their cartilages, which follow both, bend between.",
+      "source": "wilson: Table 1, how much the plane of each of the ribs two to nine turned sideways between the resting level and full lungs; the text gives the second's and the ninth's, and the six between are the builder's, worked out from the table's two columns. The builder's too: the first, the tenth and the eleventh, the line of the turn and the order of the two turns"
     },
     {
       "kind": "follow",
@@ -714,7 +844,7 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The liver follows the diaphragm that lies on it, point by point. Under the dome it goes down by up to 30 millimetres; near the sheet's edge, which rises with the ribs, about half of its points rise instead, by up to 30. So the liver is drawn pulled out of its shape, and it has nine tenths of the volume that it has at rest. This is the drawing's doing and not measured: no text read says how far the liver goes in a deep breath.",
+      "says": "The liver follows the diaphragm that lies on it, point by point. Under the dome it goes down by up to 30 millimetres; near the sheet's edge, which rises with the ribs, more than half of its points rise instead, by up to 37. So the liver is drawn pulled out of its shape, and it has 96 hundredths of the volume that it has at rest. This is the drawing's doing and not measured: no text read says how far the liver goes in a deep breath.",
       "source": "builder: drawn and not measured; that the dome pushes the liver before it is Gray, p. 407"
     },
     {
@@ -725,7 +855,7 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The stomach follows the diaphragm above it in the same way: its top goes down by up to 30 millimetres, and nearly half of its points rise with the sheet's edge. This is drawn, not measured.",
+      "says": "The stomach follows the diaphragm above it in the same way: its top goes down by up to 30 millimetres, and nearly half of its points rise with the sheet's edge, by up to 37. This is drawn, not measured.",
       "source": "builder: drawn and not measured; that the left half of the dome lies over the stomach and pushes the organs before it is Gray, p. 407"
     },
     {
@@ -736,7 +866,7 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The spleen follows the part of the diaphragm that it lies at, point by point. That part lies at the ribs and rises with them, so three quarters of the spleen's points rise, by up to 21 millimetres. This is drawn, not measured.",
+      "says": "The spleen follows the part of the diaphragm that it lies at, point by point. That part lies at the ribs and rises with them, so nine tenths of the spleen's points rise, by up to 25 millimetres. This is drawn, not measured.",
       "source": "builder: drawn and not measured; Gray, p. 407, names the organs of the belly together and not the spleen"
     },
     {
@@ -771,13 +901,13 @@
       "after": [
         "diaphragm"
       ],
-      "says": "The heart and its pericardium follow the diaphragm on which they rest, point by point. Most of the heart goes down, by up to 30 millimetres. Its front lies near the sheet's edge, which rises with the breastbone, and there about 6 of 100 of its points rise instead, by up to 11 millimetres in the wall of the ventricles and 17 in the pericardium. So the heart is drawn pulled out of its shape. This is the drawing's doing and not measured; the heart does not beat here.",
+      "says": "The heart and its pericardium follow the diaphragm on which they rest, point by point. Most of the heart goes down, by up to 30 millimetres. Its front lies near the sheet's edge, which rises with the breastbone, and there about 5 of 100 of its points rise instead, by up to 11 millimetres in the wall of the ventricles and 17 in the pericardium. So the heart is drawn pulled out of its shape. This is the drawing's doing and not measured; the heart does not beat here.",
       "source": "builder: drawn and not measured; that the central tendon goes down with the pericardium attached to it is Gray, p. 406"
     }
   ],
   "drawing": [
     {
-      "says": "Near its edge the diaphragm is drawn through the surface of the liver. Between the edge, which rises with the ribs, and the top of the dome, which goes down, the sheet is drawn out steeply, and the liver, which follows it more smoothly, does not keep out of its way. Measured at the deepest place: 36 of 3,392 tested points of the sheet lie inside the liver, where 7 lie inside the liver, the stomach or the spleen at rest.",
+      "says": "Near its edge the diaphragm is drawn through the surface of the liver. Between the edge, which rises with the ribs, and the top of the dome, which goes down, the sheet is drawn out steeply, and the liver, which follows it more smoothly, does not keep out of its way. Measured at the deepest place: 39 of 3,392 tested points of the sheet lie inside the liver, where 7 lie inside the liver, the stomach or the spleen at rest.",
       "source": "builder: measured on the drawn points on 2026-12-16, every fourth point of the sheet; the breadth of the stretch in which the sheet goes part of the way is this app's, and a narrower one gave more such points"
     }
   ],
@@ -804,12 +934,12 @@
   },
   "notShown": [
     {
-      "says": "The chest grows wider as well as deeper: Gray has the middle of each rib carried outward and the lower ribs moved outward and back, and gives 26 millimetres by which the angle under the ribs opens in the deepest breath. Here each rib only lifts its front end, and the model cannot show that widening: where Gray measures it, the model has the seventh cartilages close to the breastbone.",
+      "says": "How far the angle under the ribs opens: Gray gives 26 millimetres in the deepest breath, and has the lower ribs moved outward and back. Here the chest grows wider as the ribs turn sideways by the paper's angles, and the angle under the ribs is not held to Gray's 26 millimetres: where Gray measures it, the model has the seventh cartilages close to the breastbone.",
       "source": "gray: pp. 304 to 306, how a rib moves; p. 408, the angle under the ribs, after Halls Dally. What the model has at that place was looked up in the model for this app and is not Gray's"
     },
     {
-      "says": "How far each rib turns is this app's, set so that the breastbone goes where Gray puts it. No text read gives an angle or a length for a rib.",
-      "source": "builder: see \"How it is drawn\", the ribs"
+      "says": "The paper of 2001 measured five healthy people lying on their backs, whose chests were filled from the resting level to full lungs without their own breathing: not a breath drawn standing. Its ribs at rest slope forward by 40 to 51 degrees, the model's by 34 to 20, and the paper's turns are drawn on the model's ribs as they lie. The lines about which a rib turns, the order of the two turns, and the turns of the first, the tenth and the eleventh ribs are this app's: the paper measured ribs two to nine and does not say where a rib's axis stands.",
+      "source": "wilson: the people, how they lay and how their chests were filled, and the ribs' slopes at the resting level, Table 1; the model's slopes were measured on the model for this app, as the deep breath's notes give them"
     },
     {
       "says": "The muscles of the chest's wall, which in life rise with the ribs: they stand still here, drawn faint, and the ribs pass through them. The thin sheets between the ribs and the pleura stand still as well, and so do the skin and the nerves and vessels between the ribs where their layers are switched on.",

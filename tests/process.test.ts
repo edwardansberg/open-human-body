@@ -470,9 +470,13 @@ describe('a deep breath', () => {
   type Turn = Extract<Process['changes'][number], { kind: 'turn' }>;
   const turns = deep.changes.filter((change): change is Turn => change.kind === 'turn');
 
-  it('is written from Gray alone: no other source, and nothing of the table of 2001', () => {
-    expect(Object.keys(deep.sources)).toEqual(['gray']);
-    expect(JSON.stringify(deep)).not.toMatch(/wilson|2001|De Troyer/i);
+  // The human's word of 2026-12-16, through the owner session: the paper's angles of the ribs in the app as facts, with the paper named.
+  it('is written from Gray, and takes from the paper of 2001 the ribs\' angles alone', () => {
+    expect(Object.keys(deep.sources)).toEqual(['gray', 'wilson']);
+    expect(deep.sources.wilson).toMatch(/^Wilson, Legrand, Gevenois and De Troyer, .*2001.*no copy is kept/);
+    // What cites the paper: the ribs' two turns and the line of "Not shown" on what it measured. Nothing else.
+    const citing = [...deep.changes.map((change) => change.source), ...deep.notShown.map((entry) => entry.source), ...deep.rows.map((row) => row.source), ...deep.takesPart.map((entry) => entry.source)].filter((source) => source.startsWith('wilson:'));
+    expect(citing).toHaveLength(3);
     for (const row of deep.rows) expect(row.source, row.name).toMatch(/^gray: p\. 40[78]/);
     for (const entry of deep.takesPart) expect(entry.source, entry.name).toMatch(/^gray: /);
   });
@@ -526,20 +530,37 @@ describe('a deep breath', () => {
     expect(held.to).toBeGreaterThan(40);
   });
 
-  it('turns every rib but the last about its end at the spine, by an angle that is the builder\'s and marked so', () => {
-    const [ribTurn, ...collar] = turns;
-    expect(ribTurn!.parts).toEqual(both(() => []).concat(ORD.slice(0, 11).flatMap((o) => [`left ${o} rib`, `right ${o} rib`])));
-    expect(ribTurn!.hinge.by).toEqual(ORD.map((o) => `${o} thoracic vertebra`));
-    expect([ribTurn!.about, ribTurn!.far]).toEqual(['left', 'up']);
-    expect(ribTurn!.source).toMatch(/^builder: no text read gives a rib's angle/);
-    // Left and right of a pair by one angle; the angles fall from the first rib to the sixth, and the last that turns goes least.
-    const degrees = ribTurn!.each.map((group) => group.degrees);
-    for (const [n, group] of ribTurn!.each.entries()) expect(group.parts).toEqual([`left ${ORD[n]} rib`, `right ${ORD[n]} rib`]);
-    expect(degrees.slice(0, 6)).toEqual([...degrees.slice(0, 6)].sort((a, b) => b - a));
-    expect(Math.min(...degrees)).toBe(degrees[10]);
-    // Every angle stands in the panel's line, as a learner reads it.
-    for (const value of new Set(degrees)) expect(ribTurn!.says).toContain(String(value));
-    expect(ribTurn!.says).toMatch(/the twelfth stands still/);
+  // The paper's change of each rib's plane, ribs two to nine, forward and sideways, as goal 7's notes give them
+  // (docs/workstreams/archive/2026/2026-12-16-feat-processes/sources.md), written out here and not taken from the file.
+  const PUMP = [14.3, 11.4, 10.7, 9.6, 9.4, 7.9, 7.9, 6.0];
+  const BUCKET = [13.7, 13.3, 10.1, 8.9, 6.9, 6.6, 6.2, 6.3];
+  it('turns every rib but the last twice about its end at the spine, by the paper\'s angles, first forward and then sideways', () => {
+    const [pump, bucket, ...collar] = turns;
+    const turned = ORD.slice(0, 11).flatMap((o) => [`left ${o} rib`, `right ${o} rib`]);
+    for (const turn of [pump!, bucket!]) {
+      expect(turn.parts).toEqual(turned);
+      expect(turn.hinge.by).toEqual(ORD.map((o) => `${o} thoracic vertebra`));
+      for (const [n, group] of turn.each.entries()) expect(group.parts).toEqual([`left ${ORD[n]} rib`, `right ${ORD[n]} rib`]);
+      // Every angle stands in the panel's line, as a learner reads it.
+      for (const value of new Set(turn.each.map((group) => group.degrees))) expect(turn.says).toContain(String(value));
+      // The line of the turn is the builder's, and the source says so.
+      expect(turn.source).toMatch(/^wilson: Table 1, .*the builder's.*the line of the turn/);
+    }
+    expect([pump!.about, pump!.far, bucket!.about, bucket!.far]).toEqual(['left', 'up', 'forward', 'up']);
+    // Ribs two to nine by the paper; the first as the second, the tenth as the ninth, the eleventh by half of the tenth.
+    for (const [turn, table] of [[pump!, PUMP], [bucket!, BUCKET]] as const) {
+      const degrees = turn.each.map((group) => group.degrees);
+      expect(degrees.slice(1, 9)).toEqual(table);
+      expect(degrees[0]).toBe(table[0]);
+      expect(degrees[9]).toBe(table[7]);
+      expect(degrees[10]).toBeCloseTo(table[7]! / 2, 10);
+    }
+    expect(pump!.says).toMatch(/The twelfth stands still/);
+    // Both turns come before the cartilages follow the ribs, and the sideways turn right after the forward one.
+    const at = (change: Process['changes'][number]) => deep.changes.indexOf(change);
+    expect(at(bucket!)).toBe(at(pump!) + 1);
+    const firstFollow = deep.changes.findIndex((change) => change.kind === 'follow');
+    expect(at(bucket!)).toBeLessThan(firstFollow);
     // The collarbones: two turns about the end at the shoulder blade, and the line says that this is the drawing's way.
     expect(collar.map((turn) => [turn.parts.join(), turn.hinge.by.join(), turn.about, turn.far])).toEqual([
       ['left clavicle,right clavicle', 'left scapula,right scapula', 'forward', 'up'],
@@ -567,7 +588,9 @@ describe('a deep breath', () => {
   it('says what it leaves out: the widening, whose the angles are, and the muscles and the skin over the ribs', () => {
     const notShown = deep.notShown.map((entry) => entry.says).join('\n');
     expect(notShown).toMatch(/26 millimetres/);
-    expect(notShown).toMatch(/How far each rib turns is this app's/);
+    // What the paper measured, and what of the ribs' turns is this app's.
+    expect(notShown).toMatch(/lying on their backs/);
+    expect(notShown).toMatch(/does not say where a rib's axis stands/);
     expect(notShown).toMatch(/muscles of the chest's wall, which in life rise with the ribs/);
     expect(notShown).toMatch(/so do the skin and the nerves and vessels between the ribs where their layers are switched on/);
     // The diaphragm lies in the layer of the muscles, so the file switches it on, draws faint what takes no part, and says why.

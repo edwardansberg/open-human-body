@@ -1,10 +1,10 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { ANIMATIONS, type Animation, type AnimationKey, type AnimationTrack } from '../src/content/animations';
+import { ANIMATIONS, type Animation, type AnimationKey, type AnimationMuscle, type AnimationTrack } from '../src/content/animations';
 import { MOVEMENTS, fitted, plainName } from '../src/content/movements';
 import type { JointsFile } from '../src/model/movement';
-import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, inStretch, legendShare, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
+import { arcLift, atOfSide, beyondWords, curveAt, floatAt, floatsOf, fromRest, GRAVITY, groundWords, headingsOf, inStretch, legendShare, listedAt, onGround, phaseAt, poseAt, sortTracks, workingAt, wrap } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import { decodeState, encodeState } from '../src/url-state';
 
@@ -389,7 +389,8 @@ describe('the files of the predefined movements', () => {
         const ends = animation.muscles.flatMap((row) => row.active.flatMap((a) => [a.from, a.to, a.from + 50, a.to + 50]));
         const places = [...Array.from({ length: 200 }, (_, i) => i / 2), ...ends.flatMap((end) => [end - 0.001, end, end + 0.001])].map((at) => ((at % 100) + 100) % 100);
         for (const at of places) {
-          expect(workingAt(animation, at, 'right').length + workingAt(animation, at, 'left').length, `at ${at}`).toBeGreaterThan(0);
+          // What the app lists is what it marks: a row of the trunk on both sides holds once, in the right leg's stride.
+          expect(listedAt(animation, at).length, `at ${at}`).toBeGreaterThan(0);
         }
       });
 
@@ -416,6 +417,9 @@ describe('the files of the predefined movements', () => {
           }
           expect(row.does.length, row.name).toBeGreaterThan(20);
           if (row.how) expect(['lengthening', 'shortening', 'holding'], row.name).toContain(row.how);
+          if (row.of !== undefined) expect(['leg', 'arm', 'trunk'], row.name).toContain(row.of);
+          // Both sides at once is said of the trunk only: a leg or an arm has a stride of its own on each side.
+          if (row.bothSides !== undefined) expect([row.bothSides, row.of], row.name).toEqual([true, 'trunk']);
           cited(row.source, row.name);
           // A row that no listed text carries would be the builder's invention.
           expect(row.source.startsWith('builder: '), `${row.name}: a row of muscles needs a text; "builder" cannot carry one, so leave the row out`).toBe(false);
@@ -437,10 +441,31 @@ describe('walking, as the file has it', () => {
   const tracks = sortTracks(walking, has);
   const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
 
-  it('moves hip, knee, ankle and toes of both legs and nothing that the model lacks', () => {
+  it('moves the legs and the arms, holds the trunk upright, and moves nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
     expect(tracks.whole).toEqual([]);
-    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion']);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'elbow flexion']);
+  });
+
+  it('swings each arm against the leg of the other side, by the measured extremes', () => {
+    // Kahn's Table 2: 7.7 degrees back at the heel's landing, 16.7 forward as the other heel lands.
+    expect(turn(0, 'right-shoulder', 'flexion')).toBeCloseTo(-7.7, 6);
+    expect(turn(50, 'right-shoulder', 'flexion')).toBeCloseTo(16.7, 6);
+    expect(turn(0, 'left-shoulder', 'flexion')).toBeCloseTo(16.7, 6);
+    for (let at = 0; at < 100; at += 0.5) {
+      expect(turn(at, 'right-shoulder', 'flexion')).toBeGreaterThanOrEqual(-7.7 - 1e-9);
+      expect(turn(at, 'right-shoulder', 'flexion')).toBeLessThanOrEqual(16.7 + 1e-9);
+      // Kahn's 6.4 degrees out, counted from this model's upper arm, which stands 11.0 degrees out at rest.
+      expect(turn(at, 'right-shoulder', 'abduction')).toBeCloseTo(-4.6, 6);
+    }
+    // The elbow is bent most in the push-off and nearly straight as the arm is back.
+    expect(turn(55, 'right-elbow', 'flexion')).toBeCloseTo(27.4, 6);
+    expect(turn(5, 'right-elbow', 'flexion')).toBeCloseTo(0, 6);
+  });
+
+  it('holds the trunk upright and says why, with the rocking that it leaves out', () => {
+    expect(walking.tracks.some((t) => t.joint === 'trunk' || t.joint === 'neck')).toBe(false);
+    expect(walking.notShown.some((item) => item.says.startsWith('The trunk is held upright') && item.source.startsWith('ceccato: '))).toBe(true);
   });
 
   it('lands on the right heel at 0 with the hip bent and the knee nearly straight, and on the left half a stride later', () => {
@@ -475,8 +500,30 @@ describe('walking, as the file has it', () => {
     // The hamstrings brake the leg before it lands.
     expect(names(95, 'right')).toContain('hamstrings, before the landing');
     expect(names(45, 'left')).toContain('hamstrings, before the landing');
-    // In midswing the chapter has the iliacus and the shin's front; nothing else.
-    expect(names(80, 'right').sort()).toEqual(['iliacus, swinging the leg', 'muscles in front of the shin, in swing']);
+    // In midswing the chapter has the iliacus and the shin's front; nothing else of the leg.
+    const legs = (at: number, side: string) => workingAt(walking, at, side).filter((row) => row.of === undefined).map((row) => row.name);
+    expect(legs(80, 'right').sort()).toEqual(['iliacus, swinging the leg', 'muscles in front of the shin, in swing']);
+  });
+
+  it('marks the back, the belly and the deltoid as the papers time them', () => {
+    const listed = (at: number) => listedAt(walking, at).map((row) => row.label);
+    // The back's long muscles on the side of the standing leg, from the neck down, until the foot leaves the floor.
+    expect(listed(40)).toContain('Trunk, right side: erector spinae, neck part');
+    expect(listed(40)).not.toContain('Trunk, right side: erector spinae, chest part');
+    expect(listed(58)).toEqual(expect.arrayContaining(['Trunk, right side: erector spinae, neck part', 'Trunk, right side: erector spinae, chest part', 'Trunk, right side: erector spinae, lower back part']));
+    expect(listed(64)).not.toContain('Trunk, right side: erector spinae, neck part');
+    expect(listed(90)).toContain('Trunk, left side: erector spinae, neck part');
+    // The belly through the whole stride, listed once.
+    for (const at of [0, 33, 66, 99]) expect(listed(at).filter((label) => label === 'Trunk: rectus abdominis and external oblique')).toHaveLength(1);
+    // The front of one deltoid with the back of the other, as the leg of the front's side leaves the floor.
+    expect(listed(62)).toEqual(expect.arrayContaining(['Right arm: front of the deltoid', 'Left arm: back of the deltoid']));
+    expect(listed(12)).toEqual(expect.arrayContaining(['Left arm: front of the deltoid', 'Right arm: back of the deltoid']));
+    expect(listed(40)).not.toContain('Right arm: front of the deltoid');
+    // The multifidus as the heel takes the weight, at the push-off and at the end of the swing; not in midstance.
+    for (const at of [5, 55, 95]) expect(listed(at)).toContain('Trunk, right side: multifidus, lower back');
+    for (const at of [20, 40, 70]) expect(listed(at)).not.toContain('Trunk, right side: multifidus, lower back');
+    // Thompson's row of the back stands under the trunk, not under a leg.
+    expect(listed(5)).toContain('Trunk, right side: muscles along the spine');
   });
 
   it('says where a muscle works while it is drawn out', () => {
@@ -491,10 +538,40 @@ describe('running, as the file has it', () => {
   const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
   const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
 
-  it('moves hip, knee, ankle and toes of both legs and nothing that the model lacks', () => {
+  it('moves the legs, the elbows and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
-    expect(tracks.whole).toEqual([]);
-    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion']);
+    expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion']);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'elbow flexion']);
+  });
+
+  it('holds the elbows at 92 degrees and the trunk leaned by 3.1, and leaves the shoulders at rest', () => {
+    for (let at = 0; at < 100; at += 0.5) {
+      expect(turn(at, 'right-elbow', 'flexion')).toBeCloseTo(92, 6);
+      expect(turn(at, 'left-elbow', 'flexion')).toBeCloseTo(92, 6);
+      expect(turn(at, 'trunk', 'flexion')).toBeCloseTo(3.1, 6);
+    }
+    expect(running.tracks.some((t) => t.joint === 'shoulder' || t.joint === 'neck')).toBe(false);
+    expect(running.notShown.some((item) => item.says.startsWith('The shoulders do not swing the arms') && /wait for a source/.test(item.says))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The trunk leans forward by 4.9 degrees') && /preece: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The trunk does not turn') && /pontzer: /.test(item.source) && /lang: /.test(item.source))).toBe(true);
+  });
+
+  it('marks the lower back twice a stride and the belly while a foot is on the ground', () => {
+    const listed = (at: number) => listedAt(running, at).map((row) => row.label);
+    for (const at of [5, 60, 80]) expect(listed(at)).toContain('Trunk, right side: erector spinae, lower back');
+    for (const at of [25, 45, 90]) expect(listed(at)).not.toContain('Trunk, right side: erector spinae, lower back');
+    expect(listed(55)).toContain('Trunk, left side: erector spinae, lower back');
+    for (const at of [10, 30, 55, 80]) expect(listed(at).filter((label) => label === 'Trunk: rectus abdominis and external oblique')).toHaveLength(1);
+    for (const at of [40, 45, 90, 95]) expect(listed(at)).not.toContain('Trunk: rectus abdominis and external oblique');
+  });
+
+  it('cites its texts for the trunk rows and names the rest of the arm and the head under "Not shown"', () => {
+    const trunk = running.muscles.filter((row) => row.of === 'trunk');
+    expect(trunk.map((row) => row.source.split(':')[0])).toEqual(['bach', 'engeler']);
+    for (const row of trunk) expect(row.note?.length ?? 0).toBeGreaterThan(40);
+    expect(running.notShown.some((item) => /hands come a little across/.test(item.says) && /arellano: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The trapezius and the back of the deltoid') && /bach: /.test(item.source) && /pontzer: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The head is not moved on its own') && /6\.1/.test(item.source))).toBe(true);
   });
 
   it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {
@@ -570,8 +647,8 @@ describe('running, as the file has it', () => {
   });
 
   it('marks nine rows from the paper, each at its own time; the rows of the calf and of the quadriceps end in the middle of stance', () => {
-    const names = (at: number, side: string) => workingAt(running, at, side).map((row) => row.name).sort();
-    expect(running.muscles.map((row) => row.name)).toEqual([
+    const names = (at: number, side: string) => workingAt(running, at, side).filter((row) => row.of === undefined).map((row) => row.name).sort();
+    expect(running.muscles.filter((row) => row.of === undefined).map((row) => row.name)).toEqual([
       'quadriceps, from before the landing to the middle of stance',
       'rectus femoris alone, in the middle of the swing',
       'hamstrings, from the second half of swing to the middle of stance',
@@ -607,7 +684,7 @@ describe('running, as the file has it', () => {
       expect(running.muscles.find((row) => row.name === name)!.note).toMatch(/joints' moments, not from measured activity/);
     }
     for (let at = 0; at < 100; at += 0.5) {
-      const parts = workingAt(running, at, 'right').flatMap((row) => row.parts);
+      const parts = workingAt(running, at, 'right').filter((row) => row.of === undefined).flatMap((row) => row.parts);
       expect(new Set(parts).size, `at ${at}`).toBe(parts.length);
     }
   });
@@ -621,7 +698,8 @@ describe('running, as the file has it', () => {
   it('holds every row to its stretch, to its word for how the muscle works, to a section of the paper and to a note', () => {
     // 87 is the paper's one per cent for the measured activity. 0, 18, 36 and 68 are the landing, the leaving and the
     // halves of this file's time on and off the ground; 57, 79 and 6 are places that the builder chose.
-    expect(running.muscles.map((row) => [row.name.split(',')[0], row.active.map((a) => `${a.from} to ${a.to}`).join('; '), row.how ?? 'not said'])).toEqual([
+    const legs = running.muscles.filter((row) => row.of === undefined);
+    expect(legs.map((row) => [row.name.split(',')[0], row.active.map((a) => `${a.from} to ${a.to}`).join('; '), row.how ?? 'not said'])).toEqual([
       ['quadriceps', '87 to 18', 'not said'],
       ['rectus femoris alone', '57 to 79', 'not said'],
       ['hamstrings', '68 to 18', 'not said'],
@@ -632,12 +710,12 @@ describe('running, as the file has it', () => {
       ['psoas major and iliacus', '18 to 68', 'not said'],
       ['gluteus medius', '0 to 36', 'not said'],
     ]);
-    for (const row of running.muscles) {
+    for (const row of legs) {
       expect(row.source, row.name).toMatch(/^novacheck: section \d/);
       expect((row.note ?? '').length, row.name).toBeGreaterThan(60);
     }
     // Only the two rows from the moments say that they are not from measured activity.
-    expect(running.muscles.filter((row) => /not from measured activity/.test(row.note ?? '')).map((row) => row.name.split(',')[0])).toEqual(['psoas major and iliacus', 'gluteus medius']);
+    expect(legs.filter((row) => /not from measured activity/.test(row.note ?? '')).map((row) => row.name.split(',')[0])).toEqual(['psoas major and iliacus', 'gluteus medius']);
   });
 });
 
@@ -702,5 +780,49 @@ describe('a paused stride in a link', () => {
     expect(decodeState('#stride=<x>:3').stride).toBeUndefined();
     expect(decodeState('#stride=walking:101').stride).toBeUndefined();
     expect(decodeState('#stride=walking:-3').stride).toBeUndefined();
+  });
+});
+
+describe('the rows of the arms and of the trunk', () => {
+  const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
+  const row = (name: string, from: number, to: number, more: Partial<AnimationMuscle> = {}): AnimationMuscle => ({ name, parts: ['deltoid'], active: [{ from, to }], does: 'a row of a trial, for this test', source: 'nobody: a trial', ...more });
+  const trial: Animation = {
+    ...walking,
+    muscles: [
+      row('calf', 10, 40),
+      row('deltoid, forward', 10, 40, { of: 'arm' }),
+      row('erector spinae', 0, 20, { of: 'trunk', bothSides: true }),
+      row('external oblique', 10, 40, { of: 'trunk' }),
+    ],
+  };
+
+  it('are headed by the legs, the arms, the trunk on both sides and the trunk by side, in that order', () => {
+    expect(headingsOf(trial)).toEqual(['Right leg', 'Left leg', 'Right arm', 'Left arm', 'Trunk', 'Trunk, right side', 'Trunk, left side']);
+    // A file without them has the legs alone, as before.
+    for (const animation of ANIMATIONS) if (animation.muscles.every((r) => !r.of)) expect(headingsOf(animation)).toEqual(['Right leg', 'Left leg']);
+  });
+
+  it('hold on each side in that side\'s stride, except a row of the trunk on both sides, which holds once in the right leg\'s', () => {
+    expect(listedAt(trial, 15).map((r) => [r.heading, r.label, r.sides])).toEqual([
+      ['Right leg', 'right calf', ['right']],
+      ['Right arm', 'Right arm: deltoid, forward', ['right']],
+      ['Trunk', 'Trunk: erector spinae', ['right', 'left']],
+      ['Trunk, right side', 'Trunk, right side: external oblique', ['right']],
+    ]);
+    expect(listedAt(trial, 65).map((r) => r.label)).toEqual(['left calf', 'Left arm: deltoid, forward', 'Trunk, left side: external oblique']);
+    expect(listedAt(trial, 50)).toEqual([]);
+    // Half a stride after its stretch, the left side's copy of a row on both sides is neither listed nor marked.
+    expect(workingAt(trial, 60, 'left').map((r) => r.name)).toContain('erector spinae');
+    expect(listedAt(trial, 60).map((r) => r.label)).toEqual(['left calf', 'Left arm: deltoid, forward', 'Trunk, left side: external oblique']);
+  });
+
+  it('leave the rows of a leg named as they were, at every place of every movement', () => {
+    for (const animation of ANIMATIONS) {
+      if (animation.muscles.some((r) => r.of && r.of !== 'leg')) continue;
+      for (let at = 0; at < 100; at += 0.5) {
+        const before = ['right', 'left'].flatMap((side) => workingAt(animation, at, side).map((r) => `${side} ${r.name}`));
+        expect(listedAt(animation, at).map((r) => r.label), `${animation.id} at ${at}`).toEqual(before);
+      }
+    }
   });
 });

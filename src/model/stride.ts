@@ -154,6 +154,58 @@ export function workingAt(animation: Animation, at: number, side: string): Anima
   return animation.muscles.filter((row) => row.active.some((stretch) => inStretch(own, stretch.from, stretch.to)));
 }
 
+/** A row of muscles at work at a place of the stride, as the panel and the state list it. */
+export interface ListedRow {
+  row: AnimationMuscle;
+  /** The panel's heading: "Right leg", "Left arm", "Trunk", "Trunk, right side". */
+  heading: string;
+  /** As `state().stride.working` names it: a leg's row by its side, "right soleus", as it always was; any other by its heading, "Right arm: deltoid". */
+  label: string;
+  /** The sides whose parts it marks: one, or both for a row of the trunk that works on both sides at once. */
+  sides: string[];
+}
+
+const capital = (word: string) => `${word.charAt(0).toUpperCase()}${word.slice(1)}`;
+
+/** The headings of the panel that a movement's rows fill, in their order: the legs, the arms, the trunk on both sides, the trunk by side. */
+export function headingsOf(animation: Animation): string[] {
+  const sides = [LEADING_SIDE, OTHER_SIDE];
+  const has = (test: (row: AnimationMuscle) => boolean) => animation.muscles.some(test);
+  return [
+    ...sides.map((side) => `${capital(side)} leg`),
+    ...(has((row) => row.of === 'arm') ? sides.map((side) => `${capital(side)} arm`) : []),
+    ...(has((row) => row.of === 'trunk' && !!row.bothSides) ? ['Trunk'] : []),
+    ...(has((row) => row.of === 'trunk' && !row.bothSides) ? sides.map((side) => `Trunk, ${side} side`) : []),
+  ];
+}
+
+/** Every row at work at a place of the stride, under its heading, in the order of `headingsOf`. */
+export function listedAt(animation: Animation, at: number): ListedRow[] {
+  const listed: ListedRow[] = [];
+  const sides = [LEADING_SIDE, OTHER_SIDE];
+  const of = (row: AnimationMuscle) => row.of ?? 'leg';
+  for (const kind of ['leg', 'arm'] as const) {
+    for (const side of sides) {
+      for (const row of workingAt(animation, at, side)) {
+        if (of(row) !== kind) continue;
+        const heading = `${capital(side)} ${kind}`;
+        listed.push({ row, heading, label: kind === 'leg' ? `${side} ${row.name}` : `${heading}: ${row.name}`, sides: [side] });
+      }
+    }
+  }
+  for (const row of workingAt(animation, at, LEADING_SIDE)) {
+    if (of(row) === 'trunk' && row.bothSides) listed.push({ row, heading: 'Trunk', label: `Trunk: ${row.name}`, sides });
+  }
+  for (const side of sides) {
+    for (const row of workingAt(animation, at, side)) {
+      if (of(row) !== 'trunk' || row.bothSides) continue;
+      const heading = `Trunk, ${side} side`;
+      listed.push({ row, heading, label: `${heading}: ${row.name}`, sides: [side] });
+    }
+  }
+  return listed;
+}
+
 /** Metres a second, each second: how fast a falling body gains speed. */
 export const GRAVITY = 9.81;
 

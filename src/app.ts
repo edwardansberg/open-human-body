@@ -10,7 +10,7 @@ import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways
 import { PreparedChanges } from './model/changes';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import { curveValues, markOf, marksOf, roundPhaseAt, rowsAt, takingPart } from './model/process';
-import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, LEADING_SIDE, legendShare, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, workingAt, wrap } from './model/stride';
+import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, headingsOf, LEADING_SIDE, legendShare, listedAt, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, wrap, type ListedRow } from './model/stride';
 import type { Selection } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
@@ -1041,6 +1041,11 @@ export class App {
     return true;
   }
 
+  /** The model's parts that a listed row marks: on its side, or on both sides for a row of the trunk that works on both at once. */
+  private partsOfListed(listed: ListedRow): number[] {
+    return listed.sides.flatMap((side) => this.partsOfRow(listed.row, side));
+  }
+
   /** The model's parts that a row of muscles names, on one side of the body. */
   private partsOfRow(row: AnimationMuscle, side: string): number[] {
     // Kept by the row itself, not by its name: two movements may each have a row of one name with other parts.
@@ -1107,12 +1112,12 @@ export class App {
     if (!stride || !mover) return;
     if (!stride.animation) return this.poseRound(stride);
     const { carried, low } = this.bendStride(stride, stride.at);
-    const working = [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(stride.animation, stride.at, side).map((row) => ({ side, row })));
-    const key = working.map(({ side, row }) => `${side} ${row.name}`).join('|');
+    const working = listedAt(stride.animation, stride.at);
+    const key = working.map(({ label }) => label).join('|');
     if (key !== stride.marked) {
       stride.marked = key;
       const marks = new Map<number, Mark>();
-      for (const { side, row } of working) for (const index of this.partsOfRow(row, side)) marks.set(index, 'works');
+      for (const listed of working) for (const index of this.partsOfListed(listed)) marks.set(index, 'works');
       this.model.setMarks(marks);
     }
     // While a foot is on the ground the floor carries the lower foot. In a float nothing carries the body: it follows
@@ -1139,6 +1144,11 @@ export class App {
     if (!stride) return null;
     if (!stride.animation) return this.roundView(stride);
     const { animation } = stride;
+    const listed = listedAt(animation, stride.at);
+    const rowsUnder = (heading: string) =>
+      listed
+        .filter((entry) => entry.heading === heading)
+        .map((entry) => ({ name: entry.row.name, does: entry.row.does, how: entry.row.how, note: entry.row.note, source: entry.row.source, parts: this.partsOfListed(entry) }));
     return {
       id: animation.id,
       name: animation.name,
@@ -1160,8 +1170,12 @@ export class App {
       legs: [LEADING_SIDE, OTHER_SIDE].map((side) => ({
         side,
         phase: phaseAt(animation, stride.at, side)?.name ?? '',
-        rows: workingAt(animation, stride.at, side).map((row) => ({ name: row.name, does: row.does, how: row.how, note: row.note, source: row.source, parts: this.partsOfRow(row, side) })),
+        rows: rowsUnder(`${side.charAt(0).toUpperCase()}${side.slice(1)} leg`),
       })),
+      // The arms and the trunk, for a movement whose file has rows of them; each heading stands, with or without a row at work.
+      groups: headingsOf(animation)
+        .filter((heading) => !heading.endsWith(' leg'))
+        .map((heading) => ({ heading, rows: rowsUnder(heading) })),
       ground: animation.ground ? groundWords(onGround(animation, stride.at)) : null,
       // By the file, not by what was measured: a movement opened by a link is drawn before its feet are there.
       floats: floatsOf(animation).length > 0,
@@ -1227,6 +1241,7 @@ export class App {
       life: process.round.life ?? null,
       floats: false,
       legs: [],
+      groups: [],
       ground: null,
       beyond: [],
       notShown: process.notShown.map((n) => n.says),
@@ -1423,11 +1438,12 @@ export class App {
             // The named part of the stride that each leg is in, by its id.
             phases: Object.fromEntries([LEADING_SIDE, OTHER_SIDE].map((side) => [side, phaseAt(this.stride!.animation!, this.stride!.at, side)?.id ?? null])),
             // The rows that are marked: "right quadriceps, as the weight comes on".
-            working: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation!, this.stride!.at, side).map((row) => `${side} ${row.name}`)),
+            // A row of an arm or of the trunk by its heading: "Right arm: deltoid", "Trunk: erector spinae".
+            working: listedAt(this.stride.animation, this.stride.at).map(({ label }) => label),
             // The angle of every joint that the file moves, at this place: in degrees from the standing body, as the file counts.
             pose: poseAt(this.stride.tracks, this.stride.at).map(({ jointId, axis, degrees }) => ({ joint: jointId, axis, degrees: Math.round(degrees * 10) / 10 })),
             // The parts that are marked, by their names.
-            marked: [LEADING_SIDE, OTHER_SIDE].flatMap((side) => workingAt(this.stride!.animation!, this.stride!.at, side).flatMap((row) => this.partsOfRow(row, side).map((index) => this.catalog.parts[index]!.name))),
+            marked: listedAt(this.stride.animation, this.stride.at).flatMap((listed) => this.partsOfListed(listed).map((index) => this.catalog.parts[index]!.name)),
             // By how much the body is lifted so that the lower foot stands on the floor, in metres; below zero it is lowered.
             lift: this.stride.lift,
             // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.

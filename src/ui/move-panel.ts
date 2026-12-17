@@ -73,7 +73,7 @@ export interface MoveRow {
 /** The marks that a process's row can carry. */
 export type ProcessMarkName = 'works' | 'takes up' | 'gives out' | 'differs';
 
-/** One row of muscles that work at this place of a stride, on one leg. */
+/** One row of muscles that work at this place of a stride: of a leg, an arm or the trunk. */
 export interface StrideRow {
   name: string;
   does: string;
@@ -125,6 +125,8 @@ export interface StrideView {
   floats: boolean;
   /** The right leg first: the named part of the stride it is in, and the rows that work there. */
   legs: { side: string; phase: string; rows: StrideRow[] }[];
+  /** After the legs, for a movement whose file has rows of them: "Right arm", "Left arm", "Trunk", "Trunk, right side", "Trunk, left side", each with the rows that work now. Empty for a process. */
+  groups: { heading: string; rows: StrideRow[] }[];
   /** For a movement that leaves the ground: which foot is on the ground now, in words; null for one that never does. */
   ground: string | null;
   /** One line for each track that goes further than the model's joint does; empty for a movement that stays within the joints' limits. */
@@ -440,7 +442,7 @@ export class MovePanel {
   /** The muscles that work at this place of the stride, leg by leg, and what the model does not show. Drawn anew only when a muscle begins or ends its work. */
   private renderStrideRows(stride: StrideView): void {
     if (stride.body) return this.renderRoundRows(stride, stride.body);
-    const key = `${stride.id}|${stride.legs.map((leg) => `${leg.phase}:${leg.rows.map((r) => r.name).join(',')}`).join('|')}`;
+    const key = `${stride.id}|${[...stride.legs.map((leg) => ({ heading: leg.phase, rows: leg.rows })), ...stride.groups].map((group) => `${group.heading}:${group.rows.map((r) => r.name).join(',')}`).join('|')}`;
     if (key === this.strideRowsKey) return;
     this.strideRowsKey = key;
     this.activeKey = 'a stride is drawn';
@@ -449,39 +451,43 @@ export class MovePanel {
     const keys = new Set(stride.sources.map((text) => text.split(': ')[0]!));
     const cite = (source: string) =>
       source.replace(/\b([a-z]+): /g, (whole, name: string) => (name === 'builder' ? 'Set by the builder: ' : keys.has(name) ? `${name.charAt(0).toUpperCase()}${name.slice(1)}: ` : whole));
+    const rowList = (rows: StrideRow[]) =>
+      h(
+    'ul',
+    { class: 'move-rows' },
+    ...rows.map((row) =>
+      h(
+        'li',
+        { class: 'mark-works' },
+        h(
+          'button',
+          {
+            type: 'button',
+            title: 'Select this part',
+            onclick: () => {
+              if (row.parts.length > 0) this.actions.select({ type: 'part', index: row.parts[0]! }, false);
+            },
+          },
+          h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign),
+          ` ${displayName(row.name)}`,
+        ),
+        h('span', { class: 'move-kind' }, row.how ? `${HOW_WORDS[row.how].charAt(0).toUpperCase()}${HOW_WORDS[row.how].slice(1)}` : 'Works'),
+        h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.`),
+        row.note ? h('p', { class: 'move-note' }, row.note) : '',
+        h('small', {}, cite(row.source)),
+      ),
+    ),
+  );
     this.activeBox.replaceChildren(
       h('p', { class: 'move-note' }, stride.about),
       ...stride.legs.flatMap((leg) => [
         h('h3', {}, `${leg.side.charAt(0).toUpperCase()}${leg.side.slice(1)} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`),
         h('p', { class: 'move-term' }, leg.phase.split(': ').slice(1).join(': ')),
-        leg.rows.length === 0
-          ? h('p', { class: 'move-note' }, 'No muscle of this leg is named for this part of the stride.')
-          : h(
-              'ul',
-              { class: 'move-rows' },
-              ...leg.rows.map((row) =>
-                h(
-                  'li',
-                  { class: 'mark-works' },
-                  h(
-                    'button',
-                    {
-                      type: 'button',
-                      title: 'Select this part',
-                      onclick: () => {
-                        if (row.parts.length > 0) this.actions.select({ type: 'part', index: row.parts[0]! }, false);
-                      },
-                    },
-                    h('span', { class: 'mark-sign' }, MARK_LABELS.works.sign),
-                    ` ${displayName(row.name)}`,
-                  ),
-                  h('span', { class: 'move-kind' }, row.how ? `${HOW_WORDS[row.how].charAt(0).toUpperCase()}${HOW_WORDS[row.how].slice(1)}` : 'Works'),
-                  h('p', {}, `${row.does.charAt(0).toUpperCase()}${row.does.slice(1)}.`),
-                  row.note ? h('p', { class: 'move-note' }, row.note) : '',
-                  h('small', {}, cite(row.source)),
-                ),
-              ),
-            ),
+        leg.rows.length === 0 ? h('p', { class: 'move-note' }, 'No muscle of this leg is named for this part of the stride.') : rowList(leg.rows),
+      ]),
+      ...stride.groups.flatMap((group) => [
+        h('h3', {}, group.heading),
+        group.rows.length === 0 ? h('p', { class: 'move-note' }, `No muscle ${group.heading.startsWith('Trunk') ? 'of the trunk' : 'of this arm'} is named for this part of the stride.`) : rowList(group.rows),
       ]),
       ...(stride.beyond.length > 0 ? [h('h3', {}, 'Further than the sliders go'), h('ul', { class: 'stride-not-shown stride-beyond' }, ...stride.beyond.map((text) => h('li', {}, text)))] : []),
       h('h3', {}, 'Not shown'),
