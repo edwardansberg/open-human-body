@@ -252,6 +252,7 @@ Mazaheri, Sanjari, Radmehr, Halabchi and Angoorani.
   - Read again by the builder on 2026-12-17, on PubMed Central (PMC11135760), where Table 1 is text; on the journal's page it is a picture. Table 1, the upright trials: "torso flexion angle", the line from the sacral marker to the C7 marker against the vertical, 4.9 ± 1.0 degrees; "postural lean angle", from the stance ankle to C7, 1.7 ± 0.7. 16 runners, 8 women and 8 men. Licence: Creative Commons Attribution, on the journal's page.
 - Folland 2017: PMC5473370, CC BY-NC-ND. The mean forward lean of the trunk varies by about 20 degrees between runners. The table of means was not readable as text.
 - Preece 2016: Gait and Posture 46:132-134, Elsevier, abstract only. Recreational runners lean more as they go faster; elite runners stay upright. No degrees were read.
+  - Authors and title, as a web search listed them on 2026-12-17: Preece, Mason and Bramah, "How do elite endurance runners alter movements of the spine and pelvis as running speed increases". The Salford repository's page showed a bot check and PubMed a CAPTCHA, so the builder did not read them; nothing was worked around.
 
 ## Running: the muscles
 

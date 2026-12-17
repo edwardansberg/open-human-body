@@ -1,10 +1,18 @@
 {
   "id": "running",
   "name": "Running",
-  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's.",
+  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's. The elbows are held bent as one paper measured runners, and the trunk leans by the least lean that another found; the shoulders do not swing the arms yet, for no text that could be read gives their degrees. Two more papers mark the muscles of the lower back and the belly.",
   "sources": {
     "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
-    "novacheck": "Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section"
+    "novacheck": "Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section",
+    "yegian": "Yegian AK, Tucker Y, Gillinov S and Lieberman DE, Straight arm walking, bent arm running: gait-specific elbow angles, Journal of Experimental Biology 222(13):jeb197228, 2019, doi 10.1242/jeb.197228; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
+    "pontzer": "Pontzer H, Holloway JH, Raichlen DA and Lieberman DE, Control and function of arm swing in human walking and running, Journal of Experimental Biology 212(4):523-534, 2009, doi 10.1242/jeb.024927; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
+    "carson": "Nina M. Carson, Daniel H. Aslan and Justus D. Ortega, The effect of forward postural lean on running economy, kinematics, and muscle activation, PLoS ONE 19(5):e0302249, 2024, doi 10.1371/journal.pone.0302249; read on the journal's page, and its Table 1 as text on PubMed Central, PMC11135760; 16 runners at 3.58 metres a second. Under the Creative Commons Attribution licence: free to use with credit",
+    "preece": "Preece, Mason and Bramah, How do elite endurance runners alter movements of the spine and pelvis as running speed increases?, Gait and Posture 46:132-134, 2016; its abstract only, read by the builder's readers; the authors and the title as a web search listed them, for the repository's and PubMed's pages showed a bot check. Not under an open licence; cited for facts, in this app's own words",
+    "lang": "Lang, Schleichardt, Warschun, Walter, Fleckenstein, Berkel and Ueberschär, Relationship between Longitudinal Upper Body Rotation and Energy Cost of Running in Junior Elite Long-Distance Runners, Sports 11(10):204, 2023, doi 10.3390/sports11100204; 86 young elite runners on a treadmill. Under the Creative Commons Attribution 4.0 licence: free to use with credit",
+    "arellano": "Arellano and Kram, The metabolic cost of human running: is swinging the arms worth it?, Journal of Experimental Biology 217(14):2456-2461, 2014, doi 10.1242/jeb.100420; read by the builder's readers; 13 runners at 3 metres a second. Not under an open licence; cited for facts, in this app's own words",
+    "bach": "Margit M. Bach, Andreas Daffertshofer and Nadia Dominici, Muscle Synergies in Children Walking and Running on a Treadmill, Frontiers in Human Neuroscience 15, 2021, doi 10.3389/fnhum.2021.637157; read on the journal's page; 23 children and 7 adults, 16 muscles on both sides. Under the Creative Commons Attribution licence: free to use with credit",
+    "engeler": "Nadine Engeler, Eric Lichtenstein, Oliver Faude and Ralf Roth, How Downhill and Uphill Running Interfere Posture and Muscle Activity: A Descriptive Laboratory Study, International Journal of Sports Physical Therapy 20(8):1186-1197, 2025, doi 10.26603/001c.142485; read on the journal's page. Under the Creative Commons Attribution-NonCommercial 4.0 licence; its finding is told in this app's own words, with no sentence or figure of it, on the owner's word"
   },
   "strideSeconds": {
     "value": 0.7,
@@ -170,6 +178,22 @@
         { "at": 36, "degrees": -48.4, "source": "builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at 36 per cent of the stride, 48.4 degrees, so that they lie on the floor" },
         { "at": 46, "degrees": 0, "source": "builder: the data set has no angle of the toes; straight again 10 per cent of the stride after the foot has left, a time that is set by the builder" }
       ]
+    },
+    {
+      "joint": "elbow",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 92, "source": "yegian: Results, running with the arms bent as runners bend them, the elbow bent by 1.61 radians on average, about 92 degrees, as the builder's readers read it; held through the stride, as its range is given only in a figure" },
+        { "at": 50, "degrees": 92, "source": "yegian: Results, the mean bend of the elbow in running, held as at 0" }
+      ]
+    },
+    {
+      "joint": "trunk",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": 3.1, "source": "carson: Table 1, the upright trials, where runners were asked to run as upright as they could: the line from the sacrum to the seventh neck vertebra leans 4.9 degrees from the upright, the least lean the paper found. This model's line between the back points of the sacrum and of that vertebra leans 3.12 degrees at rest and turns by 0.570 for each degree of this joint, so 3.1 brings it to 4.9; measured by the builder. Held through the stride" },
+        { "at": 50, "degrees": 3.1, "source": "carson: Table 1, the upright trials, held as at 0" }
+      ]
     }
   ],
   "muscles": [
@@ -245,6 +269,25 @@
       "does": "it holds the hip from the side: while the weight is taken it lengthens, and in the push it shortens",
       "note": "This is from the paper's reckoning of the joints' moments, not from measured activity. The paper says the hip's abductors, chiefly gluteus medius. Gluteus minimus, which this app's table of the hip, \"Move the leg out sideways\", names beside it, and that table's helpers are not marked: gluteus medius is the only one that the paper names.",
       "source": "novacheck: section 5.4 (through stance the hip's abductors hold, chiefly gluteus medius)"
+    },
+    {
+      "name": "erector spinae, lower back",
+      "of": "trunk",
+      "parts": ["iliocostalis lumborum"],
+      "active": [{ "from": 0, "to": 18 }, { "from": 52, "to": 84 }],
+      "does": "the long muscles of the lower back work twice a stride: early in the time that the foot of their side is on the ground, and in the middle of its swing",
+      "note": "The paper gives the two bursts in words; its per cents are only in a figure, with children and adults drawn together. 0 to 18, the first half of the time on the ground, and 52 to 84, the middle half of the swing, are the builder's reading of its words, and so is the foot they are counted from. It measured at the level of the second lumbar vertebra; the part of the model that stands for that level is the builder's match. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press \"See through\" at the top to make the rest see-through.",
+      "source": "bach: Results, the lower trunk muscle in running, with bursts in early stance and in the middle of the swing"
+    },
+    {
+      "name": "rectus abdominis and external oblique",
+      "of": "trunk",
+      "bothSides": true,
+      "parts": ["rectus abdominis muscle", "external oblique"],
+      "active": [{ "from": 0, "to": 36 }, { "from": 50, "to": 86 }],
+      "does": "the straight muscle of the belly and the outer oblique work while a foot is on the ground",
+      "note": "The paper measured the right side of runners on a treadmill and took each muscle's mean over the time on the ground of each step; it says nothing of the time in the air. That both sides work, at each foot's time on the ground, is the builder's reading. On the right, this model's straight muscle lies mostly under its obliques: search for \"right rectus abdominis\", select it, then press \"See through\" at the top.",
+      "source": "engeler: Methods and Results, level running, the muscles' mean activity during the stance phase"
     }
   ],
   "notShown": [
@@ -265,12 +308,24 @@
       "source": "builder: the toes' bend is set so that they lie on the floor; how the runners land is in the data set's table of the runners"
     },
     {
-      "says": "The arms hang still. No text that was read gives their angles with their moments in the stride.",
-      "source": "builder: the data set has no marker above the pelvis, and novacheck, the paper on the muscles, gives the arms' role in words only"
+      "says": "The shoulders do not swing the arms. Runners swing each arm forward and back with the leg of the other side, furthest forward near the other foot's landing, and their hands come a little across in front of the trunk; no text that could be read gives the swing in degrees, so the arms wait for a source. The elbows are held at 92 degrees, where in a runner they open and close a little.",
+      "source": "yegian: Results, the shoulder furthest forward near the other foot's contact, and the elbow's range only in a figure; pontzer: Results, the right arm forward with the left leg; arellano: the paper's account of normal arm swing, the hands crossing a little in front of the trunk, as the builder's readers read it"
     },
     {
-      "says": "The trunk is not leaned. Novacheck's paper on running says that the trunk and the pelvis lean further forward with speed and gives no degrees.",
-      "source": "novacheck: section 4.1 (with speed the pelvis and the trunk tilt further forward; no degrees)"
+      "says": "The trapezius and the back of the deltoid work twice a stride, and the front and the back of the deltoid fire together; no text that could be read places them in the stride, so they are not marked.",
+      "source": "bach: Results, the trapezius and the back deltoid with two clear peaks a stride; pontzer: Results, Muscle activity, the two parts of the deltoid firing together in running"
+    },
+    {
+      "says": "The trunk leans forward by 4.9 degrees, on the line from the sacrum to the base of the neck: the least lean that a text gave, of runners asked to run as upright as they could. Runners lean more of their own accord, and recreational runners lean further as they go faster, where elite runners stay upright; no text that could be read gives the lean that runners choose, in degrees. The lean is drawn as a bend of the back above an upright pelvis.",
+      "source": "carson: Table 1, the upright trials; preece: Abstract, recreational and elite runners as speed rises; novacheck: section 4.1 (with speed the pelvis and the trunk tilt further forward; no degrees)"
+    },
+    {
+      "says": "The trunk does not turn. In a runner the line of the shoulders turns through about 24 degrees a stride at 3 metres a second, and in young elite runners the shoulder blades through 34 to 45 degrees; both are counted against the room, not against the pelvis. This model's pelvis cannot turn, and turning the trunk slows the play, so neither is drawn.",
+      "source": "pontzer: Results, the shoulders' line through 23.75 degrees at 3.0 m/s; lang: section 3.1, the shoulder blades' turn about the upright; builder: the pelvis has no joint, and a turning trunk was measured to halve the poses drawn"
+    },
+    {
+      "says": "The head is not moved on its own: it does not turn, where a runner's turns through about 6 degrees a stride, and it bends forward with the leaning trunk, as the neck is held at rest.",
+      "source": "pontzer: Results, the head's turn of 6.1 degrees at 3.0 m/s; builder: the neck is held at rest, as no text gives its angle in running"
     },
     {
       "says": "The body runs on the spot: it does not travel, and the standing foot slides back under it as on a treadmill.",

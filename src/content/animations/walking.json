@@ -318,7 +318,7 @@
       "parts": ["iliocostalis lumborum", "iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
       "active": [{ "from": 0, "to": 12 }, { "from": 50, "to": 62 }],
       "does": "they steady the trunk as the weight passes from one leg to the other, and keep it from tipping forwards; they work again, and more, on the side of the leg that is about to leave the floor",
-      "note": "This row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. These muscles lie under the trapezius and the latissimus dorsi, where neither view shows them: click the row's name to select one, then press G to make the rest see-through.",
+      "note": "This row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. These muscles lie under the trapezius and the latissimus dorsi, where neither view shows them: click the row's name to select one, then press \"See through\" at the top to make the rest see-through.",
       "source": "thompson: Loading Response, Preswing"
     },
     {
@@ -327,7 +327,7 @@
       "parts": ["iliocostalis cervicis", "longissimus cervicis", "longissimus capitis", "spinalis colli muscle", "spinalis capitis muscle"],
       "active": [{ "from": 38, "to": 62 }],
       "does": "on the side of the standing leg the long muscles of the back fire in a wave that runs down the back, beginning at the neck after the other leg has swung halfway",
-      "note": "The paper timed them by electrodes over the vertebrae: this row is its burst at C7, which begins at 59 per cent of its cycle, 38 here. Which parts of the model stand for that level is the builder's match by their names, and so is the end at 62 for the paper's end just after the foot leaves the floor. Thompson's page, in the row under each leg, has the back's muscles at work at 0 to 12 and 50 to 62; the paper times one side at a time. Most of these parts lie under the trapezius, where neither view shows them: click the row's name to select one, then press G to make the rest see-through.",
+      "note": "The paper timed them by electrodes over the vertebrae: this row is its burst at C7, which begins at 59 per cent of its cycle, 38 here. Which parts of the model stand for that level is the builder's match by their names, and so is the end at 62 for the paper's end just after the foot leaves the floor. Thompson's page, in the row under each leg, has the back's muscles at work at 0 to 12 and 50 to 62; the paper times one side at a time. Most of these parts lie under the trapezius, where neither view shows them: click the row's name to select one, then press \"See through\" at the top to make the rest see-through.",
       "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: the main bursts start on the side of the standing leg, at C7 after mid-swing, and end just after toe off"
     },
     {
@@ -336,7 +336,7 @@
       "parts": ["iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
       "active": [{ "from": 52, "to": 62 }],
       "does": "the wave of the back's long muscles reaches the middle of the back as the other heel lands",
-      "note": "The paper's burst at T7 begins at 73 per cent of its cycle, 52 here. The match of the parts to that level and the end at 62 are the builder's, as for the neck part. They lie under the trapezius and the latissimus dorsi, where neither view shows them: click the row's name to select one, then press G to make the rest see-through.",
+      "note": "The paper's burst at T7 begins at 73 per cent of its cycle, 52 here. The match of the parts to that level and the end at 62 are the builder's, as for the neck part. They lie under the trapezius and the latissimus dorsi, where neither view shows them: click the row's name to select one, then press \"See through\" at the top to make the rest see-through.",
       "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: at T7 the main burst starts at heel on"
     },
     {
@@ -345,7 +345,7 @@
       "parts": ["iliocostalis lumborum"],
       "active": [{ "from": 56, "to": 62 }],
       "does": "the wave reaches the lower back last, while both feet are on the floor",
-      "note": "The paper's burst at L3 begins at 77 per cent of its cycle, 56 here. The match and the end at 62 are the builder's, as for the neck part. The paper's weaker bursts on the other side come at the same time and are not marked. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press G to make the rest see-through.",
+      "note": "The paper's burst at L3 begins at 77 per cent of its cycle, 56 here. The match and the end at 62 are the builder's, as for the neck part. The paper's weaker bursts on the other side come at the same time and are not marked. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press \"See through\" at the top to make the rest see-through.",
       "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: at L3 the main burst starts in the middle of double support"
     },
     {
@@ -355,7 +355,7 @@
       "parts": ["rectus abdominis muscle", "external oblique"],
       "active": [{ "from": 0, "to": 100 }],
       "does": "the straight muscle of the belly and the outer oblique work through the whole stride",
-      "note": "The paper measured the right side of 19 men and found both muscles at work through the whole stride in every one of them, on the ground and on a treadmill. That the left side works alike is the builder's reading.",
+      "note": "The paper measured the right side of 19 men and found both muscles at work through the whole stride in every one of them, on the ground and on a treadmill. That the left side works alike is the builder's reading. On the right, this model's straight muscle lies mostly under its obliques: search for \"right rectus abdominis\", select it, then press \"See through\" at the top.",
       "source": "mazaheri: Results and Table 1, active through the whole gait cycle"
     },
     {
@@ -364,7 +364,7 @@
       "parts": ["multifidus lumborum muscle"],
       "active": [{ "from": 0, "to": 12 }, { "from": 50, "to": 62 }, { "from": 87, "to": 100 }],
       "does": "the deep short muscle beside the lower spine works as the heel takes the weight, as the foot pushes off, and at the end of the swing",
-      "note": "The paper names the parts of the stride and found it in all 19 men in the first two and in nine of ten in the last; the per cents are this file's own parts of the stride. It measured the right side. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press G to make the rest see-through.",
+      "note": "The paper names the parts of the stride and found it in all 19 men in the first two and in nine of ten in the last; the per cents are this file's own parts of the stride. It measured the right side. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press \"See through\" at the top to make the rest see-through.",
       "source": "mazaheri: Results, the multifidus in loading response, pre-swing and terminal swing"
     },
     {

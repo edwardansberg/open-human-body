@@ -203,7 +203,7 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
   });
 
   for (const animation of ANIMATIONS) {
-    it(`${animation.id}: nothing passes through, the hands stay on their side, the head faces forward and level`, () => {
+    it(`${animation.id}: nothing passes through, the hands stay on their side, the head faces forward and level but for the trunk's bend`, () => {
       const mover = new Mover(catalog, model, joints);
       const tracks = sortTracks(animation, (jointId, axis) => Boolean(mover.joint(jointId)?.axes[axis]));
       const at = (place: number) =>
@@ -223,8 +223,11 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
           if (crossed > 0) found.push(`W4 at ${place}: the ${side} hand reaches ${(crossed * 1000).toFixed(1)} mm across the middle line`);
         }
         const head = headWay();
+        // The neck adds nothing: where the trunk bends forward, the head goes with it by as much, and the evidence
+        // reports that against W5's "level"; any turn or tilt, or a bend beyond the trunk's, is found.
+        const trunkBend = poseAt(tracks, place).find((t) => t.jointId === 'trunk' && t.axis === 'flexion')?.degrees ?? 0;
         for (const [name, value] of Object.entries(head)) {
-          const moved = value - rest[name as keyof typeof rest];
+          const moved = value - rest[name as keyof typeof rest] - (name === 'bend' ? trunkBend : 0);
           if (Math.abs(moved) > LEVEL) found.push(`W5 at ${place}: the head ${name} ${moved.toFixed(1)} degrees from rest`);
         }
       }
