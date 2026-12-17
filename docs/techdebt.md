@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Twelve active items and one resolved, 2026-12-17
+Status: Thirteen active items and one resolved, 2026-12-17
 
-Last substantive update: 2026-12-17, in goal 11: TD-009 resolved and TD-013 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -56,7 +56,7 @@ Accepted remedy: none now. A measured source of the muscles' activity in running
 Reason for postponement: the owner session, 2026-12-10, at the acceptance of goal 9: "the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push, where a reader of other books will miss it." The owner session gave no further reason. What the record bears: no measured source under an open licence has been read; each row has its section of the paper, and the owner session wrote of the three ends that differ from its sample: "my sample does not overrule a source".
 Revisit trigger: an open source with measured times of the muscles in running; a user or the owner finds a row misleading; before version 1.0.
 Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Slice 3"; [the builder's notes of the paper](workstreams/archive/2026/2026-12-10-feat-running/sources.md), last section.
-Dependencies and cautions: since goal 10 the file has two rows of the trunk from other texts: the lower back's erector spinae from the words of Bach and others, 2021, its per cents 0 to 18 and 52 to 84 the builder's reading, and the belly's straight and outer oblique muscles from Engeler and others, 2025, who measured the right side over the time on the ground, written 0 to 36 and 50 to 86 for both sides; see goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), "Slice 4". Goal 11 added four rows of the arm from the words of one thesis abstract, Hinrichs 1982, their per cents the builder's: [sources](workstreams/active/feat-running-arms/sources.md). Against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
+Dependencies and cautions: since goal 10 the file has two rows of the trunk from other texts: the lower back's erector spinae from the words of Bach and others, 2021, its per cents 0 to 18 and 52 to 84 the builder's reading, and the belly's straight and outer oblique muscles from Engeler and others, 2025, who measured the right side over the time on the ground, written 0 to 36 and 50 to 86 for both sides; see goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), "Slice 4". Goal 11 added four rows of the arm from the words of one thesis abstract, Hinrichs 1982, their per cents the builder's: [sources](workstreams/archive/2026/2026-12-17-feat-running-arms/sources.md). Against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
 
 ### TD-005: Walking's landing foot stands 28 mm above the floor at the landing
 
@@ -155,8 +155,20 @@ Problem and impact: the file that gave running's arms also has columns for the t
 Accepted remedy: none. The question is the human's: may the trunk's and the pelvis's angles of this runner, or of more runners of the study, be worked out and used as the arms' were? It needs the human's own word.
 Reason for postponement: the owner session, 2026-12-17, at `87decda`: the questions are not put to the human now; they are named here as open, with no number.
 Revisit trigger: the human's word; a goal that gives the model a pelvis that moves (TD-012).
-Evidence: goal 11's [plan](workstreams/active/feat-running-arms/plan.md), "Questions for the human".
+Evidence: goal 11's [plan](workstreams/archive/2026/2026-12-17-feat-running-arms/plan.md), "Questions for the human".
 Dependencies and cautions: one runner's trunk would be drawn over other runners' legs. Drawing a trunk that turns slows the play (TD-012). The pelvis's lean of this runner would not replace TD-003's number cleanly: the legs' data set has its own marker files for that. The study has no column for the neck or the head, so TD-010 stays.
+
+### TD-014: The skin nerve at the back of the thigh hangs free
+
+State: Deferred
+Area: model data, seen in the predefined movements
+Date: 2026-12-17
+Problem and impact: in running and in walking, seen from the side, a small olive wisp stands between the thighs below the buttock. It is the posterior femoral cutaneous nerve of each side, from Z-Anatomy, drawn faint as a part that takes no part. A nerve of the skin, it has no muscle to lie on, and the fat and the skin that cover it are not shown there. At rest its furthest point already lies 38 to 40 mm from the nearest corner point of any muscle's mesh; in the two movements 34 to 58, most in the leg that is behind. A fresh reader took it for "a stray loose piece".
+Accepted remedy: none now. Candidates, none tried: leave the nerves of the skin out of the faint drawing of a movement; lay the nerve closer to the muscles in the model's data; tie it to the thigh's surface as it moves.
+Reason for postponement: the owner session, 2026-12-17, at its acceptance of goal 11: "Give this a short look only. Repair nothing: put what you find into the debt register."
+Revisit trigger: a change of how the parts that take no part are drawn; other nerves of the skin found hanging free; a user or the owner finds it misleading.
+Evidence: goal 11's [evidence](workstreams/archive/2026/2026-12-17-feat-running-arms/evidence.md), "The olive wisp".
+Dependencies and cautions: only this nerve was measured. Whether it lies inside the model's skin was not. Other nerves of the skin may stand off in the same way.
 
 ## Resolved or Closed Debt
 
@@ -167,4 +179,4 @@ Area: predefined movements, running
 Problem: the elbows were held at 92 degrees and the shoulders stood at rest, because no text that could be read gives the shoulder's swing in running in degrees.
 Remedy: the arms' angles of one measured runner, worked out from the data of Hamner and Delp (2013), which the human allowed and fetched.
 What stays: one runner, the mean of his two arms, and a zero uncertain by about 5 degrees; running's "Not shown" says so. A crossing of the hands before the trunk, as Arellano and Kram (2014) have it, is not drawn; `tests/watcher.test.ts` holds that no hand passes the body's middle line.
-Evidence: goal 11's [sources](workstreams/active/feat-running-arms/sources.md); before it goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md).
+Evidence: goal 11's [sources](workstreams/archive/2026/2026-12-17-feat-running-arms/sources.md); before it goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md).

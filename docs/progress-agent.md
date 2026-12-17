@@ -1,52 +1,31 @@
-# Active workstream: feat-running-arms
+# No active workstream
 
-State revision: work-6
-Status: Ready for user validation
-Current gate: The owner session accepted `b7cdccc`, 2026-12-17, with all four rows, and gave its word to close, merge and release 0.11.0
-Next action: Agent: what the olive wisp between the thighs is, into the debt register; close; merge pull request 20 when all three host checks passed; release 0.11.0 with its receipt; the runbook note.
-Workspace: /docs/workstreams/active/feat-running-arms/
-Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
-Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
-Snapshot observation: 2026-12-17, agent, checkout at `a4565ee`, clean.
+State revision: closed-1
+Status: Completed
+Next action: Owner session: name the next goal, or none. The human: the question on the trunk and the pelvis of the running study (TD-013).
 
-## Goal and scope
+Last outcome: running's arm swing, goal 11. In running each arm swings opposite its leg by five angles of one measured runner, the mean of both his arms (Hamner and Delp 2013); four rows of the arm's muscles are marked from the abstract of Hinrichs' thesis (1982). Version 0.11.0. Accepted result: `b7cdccc`, by the owner session on 2026-12-17. [Archive](/docs/workstreams/archive/2026/2026-12-17-feat-running-arms/workstream.md).
 
-Goal 11 of the [roadmap](/docs/roadmap.md): running's arm swing, [debt register](/docs/techdebt.md) TD-009. The shoulder's swing, and if the data gives them the elbow's and the forearm's, from Hamner and Delp's measured runners (2013).
+The exceptions that the owner session accepted: the arm and the opposite thigh are furthest forward 8 per cent of the stride apart, where W1 allows 5; the elbows open and close, and the hand stays in front of the hip, as measured and against the owner's sample; the head bends with running's lean, W5 not met by 1.1 degrees (TD-010); W8, the poses a second on the screen, Pending.
 
-Not in it: any other number of that data, the legs, the trunk, the pelvis, other speeds.
+Release plan of that outcome: the public site, version 0.11.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
 
-## Decisions and authorization
+## For a person at a screen
 
-- Standing agreement: [context](/docs/context.md#standing-working-agreement).
-- The human, 2026-12-17, in the owner session, asked about this download, its use agreement, and the arm angles worked out from it in the app: "yes, absolutely, go ahead". The question and the words: [approval](/docs/workstreams/active/feat-running-arms/approval.md).
-- The owner session, 2026-12-17, the task and its limits, word for word there:
-  - read the use agreement first; stop if it forbids derived numbers in an MIT project or asks for more than naming the study;
-  - no account, no sign-in, no personal detail; stop if asked;
-  - one runner first; the others only for a mean, under 5 GB in all;
-  - the files outside the repository, untrusted, run nothing of them, delete nothing;
-  - a refused permission is stopped, not gone around;
-  - a plan, then stop. Version 0.11.0 at the release, never 1.0.
-- The owner session approved plan-1, 2026-12-17, at `87decda`: one runner; W1 a named exception; the mean of both arms; his elbow; one more search for the arm's muscles, rows only as proposed; the trunk's and pelvis's columns into the register as open. Stops: an arm in the body, under 12 poses a second, something plainly wrong in the pictures.
-- Still in force: OpenStax is not read; closed texts are cited for facts; two readers at most for a review; a number that moves a part is never chosen to make a mark pass.
+What no instrument and no session has closed; none of it is authorized work:
 
-## Acceptance criteria and plan
+- W8 for running: at least 12 poses a second on the screen. The owner session expects about 14 and measures it; under 12, it comes back as a fix.
+- The deep breath's played clock of 8 seconds and its drawn rate since goal 10.
+- The play of the movements and processes as a person sees it, a phone, the keyboard alone, another browser, and a reader trained in anatomy: still open from goals 6, 9 and 7.
 
-[Plan-1](/docs/workstreams/active/feat-running-arms/plan.md): five arm angles of one runner, the mean of both arms at 3 and 4 m/s, in running's file; three slices, the tool, the file and its words, the proof. Criteria A1 to A4 stand there.
+## For the next goal
 
-## Evidence and unresolved risks
+- The roadmap names no next goal. Version 1.0 is the human's word.
+- The running study's file lies outside the repository, with the checksum that `docs/data-sources.md` gives; the owner session has the path. Only the arms' angles of it may be used. Its trunk and pelvis wait for the human's own word (TD-013); do not read them before.
+- The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) governs: the owner session's approval, acceptance and word to merge and release are the human's, for every release before 1.0. A download beyond the named ones is the human's.
+- OpenStax is no source and is not read. A text not under an open licence is cited for facts, no copy kept. A row needs a text. Two readers at most for a review. A number that moves a part is never chosen to make a mark pass.
+- The sub-agents' worktree folders under `.claude/worktrees` stay; removing them is the human's.
 
-- The use agreement, read 2026-12-17 on the project page: the MIT licence, Stanford University; nothing in it forbids worked-out angles in an MIT project: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
-- The human fetched subject 01's file, 2026-12-17: `Subject01-latest.zip`, 207,415,296 bytes, SHA-256 `80b5a346…cdaa0`. A copy with the same sum lies outside the repository; the owner session has the path.
-- Read 2026-12-17, plain data, nothing run: five to six strides an arm at 3 and at 4 m/s, 1 to 3 degrees apart (once 7); right and left up to 11 apart in the mean; the zero uncertain by about 5 degrees: [sources](/docs/workstreams/active/feat-running-arms/sources.md), [means](/docs/workstreams/active/feat-running-arms/trial/arm-means.json).
-- Trial outside the app, 2026-12-17, real meshes at every second per cent: nothing in the body beyond rest, hands 65 mm or more from the middle, hand's travel 17 cm. W1 as written would fail, 8 per cent apart for 5: the right arm alone 4 to 5 off, the left 14.
-- Plan-1 reviewed by two readers, 2026-12-17: 22 findings, all answered in the plan or the notes; the fixes were not read again by them.
-- Slice 1, 2026-12-17: `tools/running/arms.mjs`, written anew and solving another way than the trial, gives the trial's means again within 0.05 degrees, the trial's rounding: Passed; its own 7 tests: Passed.
-- Slice 2, 2026-12-17: the five angles, the words and the credits are in; the whole suite, 484 tests, the watcher's among them: Passed. A pose takes about 60 ms in the hidden page, goal 10's trial with swinging arms about 72 in the same page.
-- The search for the arm's muscles, 2026-12-17: one text gives times in words, the abstract of Hinrichs' thesis (1982), read by the builder. Four rows stand in the file, each marked as proposed, in a commit of their own; the owner session decides: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
-- Slice 3, 2026-12-17, at version 0.11.0: types, 485 tests, build, smoke: Passed. W2 to W4, W6, W7: Passed. W1: 8 apart at the front, the accepted exception. W5: as TD-010. A fresh reader of 32 pictures: "Nothing is plainly wrong". A second reader of the change: ten findings, all answered: [evidence](/docs/workstreams/active/feat-running-arms/evidence.md).
-- Pending: W8 on the screen, the owner session's to measure.
-- Limit: only the arm's angles enter the notes, the plan or the app; no trunk number.
+To build on: `docs/dev/handbook.md`, `docs/dev/add-an-animation.md`, `docs/dev/add-a-process.md`, `docs/dev/scripting-api.md`, `tests/watcher.test.ts`, `tools/running/`.
 
-## Human review and next gate
-
-The owner session's look at the handover of version 0.11.0, then its word to merge and release.
+Open postponed problems: [debt register](/docs/techdebt.md), TD-001 to TD-008 and TD-010 to TD-014.

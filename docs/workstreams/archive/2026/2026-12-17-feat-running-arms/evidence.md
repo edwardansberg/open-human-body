@@ -45,9 +45,13 @@ Its faults, in its words and order, under "Nothing is plainly wrong. All of thes
 4. "Elbows never come forward [...] Even at the front of the swing the elbow is behind the shoulder, so the arms look held back. Some real joggers do this." As this runner was measured, with a zero uncertain by about 5 degrees. Under "Not shown".
 5. "Little bounce [...] The head barely rises, and the stride looks grounded." The body's height, TD-003; not changed.
 6. "Belly muscles switch off completely at 4 and 8 [...] It may flicker in motion." As its source has it, with a foot on the ground; under "Not shown"; not changed.
-7. "Small olive wisp behind the upper thigh in picture 1, most numbers. It looks like a stray loose piece." Not a part of the arm. Seen by the builder too, between the thighs at the pelvis's lower edge; not looked into in this goal.
+7. "Small olive wisp behind the upper thigh in picture 1, most numbers. It looks like a stray loose piece." The posterior femoral cutaneous nerve of each side, the skin nerve at the back of the thigh: below.
 
 On the hands at the hip it wrote: "The fingertips overlap the edge of the waist or hip there. The side view puts the hand beside or just ahead of the hip, so I read it as a near miss. A light brush is possible; I cannot rule it out." The measure under W3 rules it out for bones and muscles at every per cent; for the skin it was not measured.
+
+### The olive wisp
+
+A short look on 2026-12-17, on the owner session's word. In the page the two nerves named "posterior femoral cutaneous nerve", from Z-Anatomy, were taken out of a close view from behind the right hip and put back: the wisp goes and comes with them, at 0 and 50 per cent of running and of walking. At rest the same nerve is seen standing off the back of the thigh as a thin line. How far the nerve's most distant point lies from the nearest corner point of any muscle's mesh, on every third point of the nerve: 40 mm on the right and 38 on the left at rest; 34 to 58 in running at 0, 25, 50 and 90 per cent; 34 to 54 in walking at 0 and 50. About a third of its points lie over 15 mm off, 32 to 39 per cent, at rest as in the movements. It is most in the leg that is behind. So it hangs free at rest already, and the movements add up to about 20 mm. Whether it lies inside the skin was not measured. Nothing was changed: TD-014.
 
 ## Beside the owner's sample
 
