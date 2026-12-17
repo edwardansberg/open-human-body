@@ -3,7 +3,7 @@
 State revision: build-11
 Status: Ready for user validation
 Current gate: The owner's look at goal 10's handover
-Next action: Owner: look at goal 10's handover for 0.10.0; decide the fifth mark's 39 and a pelvis item; accept or name what is missing. Agent then: close.
+Next action: Agent: close (TD-012 pelvis; TD-008 the 39), merge PR 18 when its three checks pass, release 0.10.0. Owner accepted 2026-12-17: approval.md.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`

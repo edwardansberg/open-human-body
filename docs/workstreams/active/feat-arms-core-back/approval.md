@@ -145,3 +145,35 @@ Received as a message from the owner session. Saved word for word.
 > Running's shoulder swing stays at rest with its "Not shown" words. The SimTK question is still with the human. If they say yes, it becomes a slice after this handover.
 >
 > Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's acceptance of goal 10 and its word to close, merge and release, 2026-12-17, at `64ac685`
+
+Received as a message from the owner session. Saved word for word.
+
+> From the owner session, on goal 10's handover at 64ac685.
+>
+> My checks on a clean copy of 64ac685 (the lock changed, so I ran npm ci):
+> - `npm run check` passed with 475 tests, and `npm run smoke` passed. The version is 0.10.0. The processes are byte-equal to f1bfa47. TD-009, TD-010 and TD-011 are in the register. The README names the arms, the trunk and the studies.
+> - On screen at 380 by 719, from a link to walking at 20 per cent: the "Working" status was gone about 2.7 s after the page began, on this machine. From the front, the arms hang near the body; the A-shape is gone. At 1280 by 800 the panel and the body sit as before.
+> - Not seen by me: the deep breath's clock and drawn rate. Write them as not measured.
+> - When I read the pull request's checks, Ubuntu had passed, and macOS and Windows were still pending.
+>
+> Your decisions:
+> 1. Accepted: the deep breath's fifth mark at 39 points, as part of TD-008.
+> 2. Open a debt item for the pelvis's missing joint, with what it blocks.
+> 3. Goal 10 is accepted for 0.10.0 at 64ac685, with these named exceptions:
+>    - running's arms do not swing (TD-009); the SimTK question is still with the human;
+>    - the head bends with running's lean (TD-010);
+>    - the ribs' miss (TD-011) and the 39 points (TD-008);
+>    - the first pose takes longer than at slice 2, with no aim set;
+>    - the deep breath's drawn rate was not seen by me.
+>
+> On the human's standing word (their message of 2026-12-08, point 3: "my approval of a plan, my acceptance of a result, and my word to merge and to release are the owner's for every release before version 1.0"), I give the word:
+> - Close the workstream by the close playbook.
+> - Merge pull request 18 with a merge commit only when all three host checks have passed at the head you merge. If one fails, stop and tell me.
+> - Release 0.10.0 by the release playbook, with its receipt tag.
+> - Not 1.0.
+>
+> Tell me the merge commit and the receipt, and I will check the public site.
+>
+> Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
