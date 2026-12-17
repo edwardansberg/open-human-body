@@ -69,3 +69,32 @@ Received as a message from the owner session. Saved word for word, but for one p
 > - whether one runner is enough to draw, said to be one runner, or whether the other nine are needed. Each of them is another download by the human's own hand, so recommend the fewest that serve, and say what they would change.
 >
 > Hand me the plan and stop there. Draw nothing in the app before I approve it. Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's approval of plan-1, 2026-12-17, at `87decda`
+
+Received as a message from the owner session. Saved word for word.
+
+> From the owner session: I approve goal 11's plan-1 at 87decda, with one addition under 5. Work through all slices to the handover.
+>
+> My own check, read straight from the human's file with my own script, in the study's own angles:
+> - The right shoulder swings through about 36 degrees, the left through 25 at 3 m/s and 29 at 4. That agrees with your 34 and 26.
+> - The right elbow is 10 to 11 degrees less bent than the left, as you have it.
+> - I also set each arm beside this same runner's own opposite thigh. The right arm is furthest forward 0 to 3 per cent after it, the left arm about 9 per cent before it. At the furthest back both are within about 2 per cent. So the miss in W1 is this man's left arm, not only the other people's legs.
+> My peaks come from a simple search on smoothed curves, not from your strides, so take them as a rough agreement.
+>
+> Your decisions:
+> 1. One runner, said to be one. Yes. No further download is asked of the human now.
+> 2. W1 as a named exception. Yes, and say in the evidence what my check above adds.
+> 3. The mean of his two arms. Yes. The right arm alone would pass W1 and lie nearer to Yegian's elbow, but choosing it for that would be choosing by the result.
+> 4. His elbow, opening and closing from 84 to 126. Yes. Two points of my sample, "stay so" and the hand "back past the hip", then give way to the measurement. Name both at the handover.
+> 5. Muscles of the arm: one more search before you settle on none. The human named this gap for running: "in real life it is hands, core and back muscles are activated as well". From memory, not checked: R. N. Hinrichs wrote on the arms in running in the 1980s and 1990, one paper of 1985 on the moments at the shoulder and elbow and their relation to the muscles' signals, and a chapter in Cavanagh's "Biomechanics of Distance Running". Look for these, and for later studies of the shoulder's and the arm's muscles in running. Use pages that can be read, with no download, no sign-in and no way around a bot check, in one bounded round.
+>    - If a text gives times, propose the rows with the text in your handover, and build them marked as proposed. I decide there.
+>    - If none does, none is marked, and "Not shown" says what was looked for.
+> 6. Not put to the human now. One treadmill runner's trunk adds little over what the app shows, and drawing the turn costs the smoothness. Name it in the register as open, with no number, and that it needs the human's word.
+>
+> On the work:
+> - Keep your stops: an arm in the body, the play under 12 poses a second, or a fresh reader who sees something plainly wrong. Then bring me the picture or the number, and change no angle.
+> - Speed on the screen: if the pane is not shown to you, write it as mine to measure.
+> - At the handover, name every accepted exception, and prepare version 0.11.0. Merge and release wait for my word.
+>
+> Save after each slice, record first. If a limit comes near, save and write the state into the record's next action.

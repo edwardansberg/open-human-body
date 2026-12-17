@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session's approval of plan-1
-Next action: Owner session: answer plan-1's six decisions. Agent after the approval: slice 1, the tool. Draw nothing in the app before it.
+State revision: work-1
+Status: Implementing
+Current gate: Slices 1 to 3 to the handover; the owner session then accepts or not
+Next action: Agent: the one search for the arm muscles' times; slice 1, the tool; slice 2, running's file and words; slice 3, the proof; hand over. Merge and release wait for the owner session's word.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -26,6 +26,7 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
   - the files outside the repository, untrusted, run nothing of them, delete nothing;
   - a refused permission is stopped, not gone around;
   - a plan, then stop. Version 0.11.0 at the release, never 1.0.
+- The owner session approved plan-1, 2026-12-17, at `87decda`: one runner; W1 a named exception; the mean of both arms; his elbow; one more search for the arm's muscles, rows only as proposed; the trunk's and pelvis's columns into the register as open. Stops: an arm in the body, under 12 poses a second, something plainly wrong in the pictures.
 - Still in force: OpenStax is not read; closed texts are cited for facts; two readers at most for a review; a number that moves a part is never chosen to make a mark pass.
 
 ## Acceptance criteria and plan
@@ -44,4 +45,4 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
 
 ## Human review and next gate
 
-The owner session's approval of plan-1.
+The owner session's look at the handover of version 0.11.0, then its word to merge and release.
