@@ -441,7 +441,7 @@ describe('walking, as the file has it', () => {
   const tracks = sortTracks(walking, has);
   const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
 
-  it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
+  it('moves the legs and the arms, holds the trunk upright, and moves nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
     expect(tracks.whole).toEqual([]);
     expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'elbow flexion']);
@@ -562,6 +562,15 @@ describe('running, as the file has it', () => {
     expect(listed(55)).toContain('Trunk, left side: erector spinae, lower back');
     for (const at of [10, 30, 55, 80]) expect(listed(at).filter((label) => label === 'Trunk: rectus abdominis and external oblique')).toHaveLength(1);
     for (const at of [40, 45, 90, 95]) expect(listed(at)).not.toContain('Trunk: rectus abdominis and external oblique');
+  });
+
+  it('cites its texts for the trunk rows and names the rest of the arm and the head under "Not shown"', () => {
+    const trunk = running.muscles.filter((row) => row.of === 'trunk');
+    expect(trunk.map((row) => row.source.split(':')[0])).toEqual(['bach', 'engeler']);
+    for (const row of trunk) expect(row.note?.length ?? 0).toBeGreaterThan(40);
+    expect(running.notShown.some((item) => /hands come a little across/.test(item.says) && /arellano: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The trapezius and the back of the deltoid') && /bach: /.test(item.source) && /pontzer: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The head is not moved on its own') && /6\.1/.test(item.source))).toBe(true);
   });
 
   it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {

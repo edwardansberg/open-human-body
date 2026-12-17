@@ -184,7 +184,7 @@ Built at `656749f` and after it, by plan-2 and the owner's eight answers of 2026
 - W6, the elbow: 27.4 degrees at 55, straight at 5. Kahn's least is -0.6 with a spread of 7.9, drawn as 0 by plan-2; the first build had -0.6, and the readers caught it. Passed.
 - W7, the trunk: on the line from the back of T3 to the manubrium's centre, the thorax leans 1.48 degrees forward at 46 and 96 and 1.48 back at 24 and 72, against Ceccato's 3 degrees peak to peak. The factor 0.9245 from the file to this line is the builder's, measured before. Passed. The top of the skull moves 27.2 mm forward and back, 2.9 pixels from the side at 380 by 719.
 - W8, the time to work out a pose, at 380 by 719: walking 88.7 ms in the middle of 40 poses, the longest 116.4; running 27.0 and 41.9. In `trial/speed.js`'s cases every walking case now takes 87 to 92 ms and bends 2,890 parts a pose, where running with a held lean and swinging arms bends 1,299 in 46.5 ms. The cause: the trunk's angle changes at every pose, so every part that the spine carries is bent again; a held lean is bent once. Plan-2 said a rocking lean costs no more than a held one; that was wrong. The aim of 70 ms: Failed. Poses drawn a second: Pending, as the pane was not on screen.
-- W9, the marks: the rows stand under "Right arm", "Left arm", "Trunk", "Trunk, right side" and "Trunk, left side"; the belly's row is listed once. Of 28 marked parts of the arms and the trunk, 8 were hit by a ray from "From the side" or "From the front" at 380 by 719: both external obliques, the left rectus abdominis, the right longissimus capitis and spinalis capitis, and three parts of the deltoid. The others lie under the trapezius, the latissimus dorsi or the deltoid; from behind too, all but two. With the part selected and G pressed, three of them were tried and seen from the side. So each back row's note now says so, and the back of the left deltoid's says to turn the body. Passed by the note, as W9 allows. The right rectus abdominis was missed by 8 rays and hit on the left; taken as the rays, not the part.
+- W9, the marks: the rows stand under "Right arm", "Left arm", "Trunk", "Trunk, right side" and "Trunk, left side"; the belly's row is listed once. Of 28 marked parts of the arms and the trunk, 8 were hit by a ray from "From the side" or "From the front" at 380 by 719: both external obliques, the left rectus abdominis, the right longissimus capitis and spinalis capitis, and three parts of the deltoid. The others lie under the trapezius, the latissimus dorsi or the deltoid; from behind too, all but two. With the part selected and the see-through mode on, set in the page's memory, three of them were tried and seen from the side; G from the keyboard needs the view's focus, which slice 4 found and the notes now take into account. So each back row's note now says so, and the back of the left deltoid's says to turn the body. Passed by the note, as W9 allows. The right rectus abdominis was missed by 8 rays and hit on the left; taken as the rays, not the part.
 - W10, the watcher's look: Pending; with running, at the end of slice 4.
 - W11: way 2, the turn under "Not shown", as the owner chose.
 
@@ -218,3 +218,50 @@ The owner session, at `aab9a39`, on screen at 380 by 719: walking drew 45 poses 
 Done: the trunk's track is gone; "Not shown" has the rocking, with its moments in Ceccato's cycle and why it is left out; the head's entry says the head and the trunk stay upright; the README, the help and the guide say so. W7 now reads: upright, as Perry says.
 
 The time to work out a pose, measured again at 380 by 719, Browser pane not on screen: walking 42.2 and 42.1 ms in the middle of 40 poses, two runs, the longest 52.3; it bends 1,299 parts a pose, where it bent 2,890. In `trial/speed.js`'s cases: walking 41.5, with a held lean 40.4, running with a held lean and swinging arms 45.0. The aim of 70 ms: Passed. Poses drawn a second will be measured by the owner session.
+
+## Slice 4: running, without the arm swing
+
+Built at `ef41c8e`, by plan-2, the owner's eight answers and its word at `aab9a39`. Measured on 2026-12-17 in the builder's preview with `trial/run-4.js`; the Browser pane was not on screen, so no frame rate here counts.
+
+### What was built
+
+- The elbows held at 92 degrees, Yegian 2019's mean as the builder's readers read it. Within the elbow's limits.
+- The trunk leaned by 3.1 file degrees, held. Carson 2024, Table 1, read by the builder on PubMed Central: in the upright trials the line from the sacral marker to the C7 marker leans 4.9 ± 1.0 degrees from the vertical. In this model the line between the back points of the sacrum and of the seventh cervical vertebra leans 3.12 degrees at rest, and turns 0.570 degrees for each file degree, measured at 2, 4.9, 6 and 10; so 3.1 brings it to 4.9. Measured in the page at 20 per cent: 4.88. Passed (W7). The owner asked for "How it is drawn" words; a movement has no such section, so they stand in the lean's "Not shown" entry and in the about text, with Preece 2016's abstract and Novacheck's section 4.1.
+- Rows: the lower back's erector spinae, sided, 0 to 18 and 52 to 84, from Bach 2021's words, the per cents the builder's; the belly's straight and outer oblique muscles, both sides, 0 to 36 and 50 to 86, from Engeler 2025. Engeler measured the right side and took the mean over each step's time on the ground. The owner's answer said 0 to 36; a row of both sides is written for the whole stride, so the left foot's time on the ground, 50 to 86, is there too, and the note says so.
+- "Not shown": the shoulders' swing, waiting for a source; the hands' crossing (Arellano); the trapezius and the deltoid (Bach, Pontzer); the lean, the least that a text gave, with Preece's words; the turn, with Pontzer's 23.75 and Lang's 34 to 45 degrees against the room; the head.
+
+### The yardsticks
+
+- W3, W4: `tests/watcher.test.ts`, every per cent: nothing of an arm inside the trunk or a leg beyond rest, no hand across the middle. Passed.
+- W5: the head's turn and tilt within 2 degrees: Passed. Its bend: 3.1 degrees forward at every per cent, the trunk's own lean, as the neck is held at rest and no text gives its angle in running. Against the yardstick "level and forward" within 2 degrees: Failed, reported as measured; the owner's watcher sample says "the head stays level". The test now counts the head's bend beyond the trunk's.
+- W6: the elbow at 92 through the stride. Passed.
+- W8: the time to work out a pose at 380 by 719: running 25.2 and 26.6 ms in the middle of 40 poses, two runs; the longest of a run 92.7 and 80.8, at its start. Running still bends 618 parts a pose: a held lean is bent once, so it costs nothing that these measures tell. The aim of 70 ms: Passed. Poses drawn a second: the owner session's to measure.
+- W9: the belly's left straight muscle and both outer obliques are hit from the front or the side at 380 by 719. The lower back's muscle and the right straight muscle are not: the right rectus abdominis lies mostly under this model's right external and internal obliques, 0 of 40 rays from the front in running, 1 of 40 in walking. The notes say where to look.
+- A7, real clicks on "From the side" and "From the front" at 380 by 719 and 1280 by 800: none of the 60 arm bones' corners under the legend or outside the canvas, at every second per cent. Passed.
+
+### Where to look, tried with real clicks
+
+At 1280 by 800, in running at 10 per cent: a click on "Erector spinae, lower back" selected the right iliocostalis lumborum, and a click on "See through" turned the rest see-through; from the side, 19 of 20 rays then reached it. Pressing G did nothing there: the app takes its keys only while the view has the focus, and after a click in the panel it has not. A click on "Rectus abdominis and external oblique" selects the right external oblique, the row's first part. So every note that said "press G" now names "See through" at the top, in walking too, and the belly's notes say to find the right rectus abdominis by the search; typing its name lists it.
+
+### Reading the web
+
+- Engeler 2025 read on the journal's page: the authors, the right side, the mean over each step's time on the ground, the licence tag CC BY-NC 4.0.
+- Bach 2021 read on the journal's page: the erector spinae at L2 on both sides, CC BY.
+- Carson 2024 read on the journal's page and on PubMed Central for Table 1, a picture on the journal's page.
+- Preece 2016: the Salford repository showed a bot check and PubMed a CAPTCHA; the authors and the title are as a web search listed them, and the source says so. Nothing was worked around.
+- Opening the address of Carson's Table 1 picture on the journal's site started a download in the Browser pane; a save dialog may have been shown. The builder did not save the file and did not open the address again.
+
+### Two readers
+
+On 2026-12-17, at `ef41c8e`, two readers read the change: one for numbers, sources and the owner's answers, one for the words a user reads and the tests. Fifteen findings, eleven distinct, all fixed and checked by the builder against the files:
+
+- walking's entry and the README said the rocking made a pose take three times as long; the measures say about twice (88.7 against 42.2 ms). Fixed to "about twice".
+- The source notes give Lang's turn against the room, but no frame for Pontzer's; the words now say so of Lang only.
+- "Runners lean more of their own accord" is in no text; removed. What stays is Preece's: recreational runners lean further as they go faster, elite runners stay upright.
+- "The elbows open and close a little" gave a size that only a figure holds; it now says the range is in a figure only.
+- The turn's note said a turning trunk halved the poses drawn; it now gives the measure in walking: about twice as long a pose.
+- The help and the README said running's muscles came from one text; now the legs' muscles. The licence paragraph no longer says the shoulder in running is from a study.
+- The guide said running's five tracks were the tool's; it now says the legs' five are, and the elbow and the trunk are written by hand.
+- Walking's test title said it moves the trunk; renamed. A new test pins the sources of running's trunk rows, their notes, and the crossing, the trapezius and deltoid, and the head's 6.1 under "Not shown".
+
+After the fixes: `npm run check` 475 Passed, `npm run smoke` Passed.

@@ -1,9 +1,9 @@
 # Active workstream: feat-arms-core-back
 
-State revision: build-9
+State revision: build-10
 Status: Implementing
-Current gate: Slice 4, running without the arm swing, then its handover
-Next action: Agent: running built and measured (held lean: no cost); next two readers, evidence, briefing, handover. The head bends 3.1 with the lean: for the owner.
+Current gate: Running's handover, after slice 4
+Next action: Owner: look at running (slice 4) and choose for the head's 3.1-degree bend (A keep, B a neck number). Agent then: slice 5.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`
@@ -48,16 +48,17 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - [x] [Plan-2](/docs/workstreams/active/feat-arms-core-back/plan-2.md) approved, 2026-12-17.
 - [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
 - [x] Slice 1, the deep breath by the paper of 2001: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 1". The ribs' miss of 10.2 to 12.9 mm: Failed against the 10 mm yardstick, a named exception; the same at 1280 by 800.
-- [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections. With legs, arms and a held lean 16 to 17 poses a second drawn; with the trunk and the neck turning, 10. The picture's difference after it: the same as between two draws of one scene with see-through parts, 2026-12-17.
+- [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections, 2026-12-17.
 - [x] Slice 3, walking, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 3". The trunk held upright by the owner's word: 42 ms a pose; drawn rate the owner's to measure. W10 Pending, with running.
-- [ ] Slice 4, running without the arm swing; slice 5.
+- [x] Slice 4, running, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 4". Elbow 92, lean on Carson's line 4.88 in the page, 25 to 27 ms a pose; two readers' 15 findings fixed. W5 Failed: the head bends 3.1 with the lean, for the owner.
+- [ ] Slice 5.
 
 ## Evidence and unresolved risks
 
-- Risk, 2026-12-17: no text that could be read gives running's shoulder swing in degrees, its lean, or any running muscle's per cent; plan-2 puts the choices to the owner.
-- Check, 2026-12-17, slice 3's working tree, this machine: `npm run check` Passed, 472 tests; `npm run smoke` Passed.
+- Risk, 2026-12-17: no text that could be read gives running's shoulder swing in degrees; the SimTK download is with the human.
+- Check, 2026-12-17, slice 4's working tree, this machine: `npm run check` Passed, 475 tests; `npm run smoke` Passed.
 - The deep breath's fifth mark: Failed as before, 39 of 3,392 (TD-008).
 
 ## Human review and next gate
 
-Walking's handover after slice 3, for the owner session's look; running's after slice 4.
+Running's handover after slice 4, for the owner session's look and its choice on the head.

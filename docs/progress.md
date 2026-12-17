@@ -1,40 +1,32 @@
-# Briefing: goal 10, the arms, the core and the back: walking, for your look
+# Briefing: goal 10, the arms, the core and the back: running, for your look
 
-Date: 2026-12-17. Status: Implementing. Walking's handover after slice 3.
+Date: 2026-12-17. Status: Implementing. Running's handover after slice 4.
 
 ## Done
 
-- Walking swings its arms and bends its elbows by Kahn 2019's healthy walkers:
-  - the shoulder moves from 7.7 degrees back to 16.7 forward;
-  - the elbow bends up to 27.4 degrees;
-  - the arm is held out by 6.4 degrees.
-- Each arm is furthest forward as the other heel lands (Yegian, De Blasiis). From the side the hand travels about 39 cm: 43 pixels at 380 by 719, 113 at 1280 by 800.
-- The trunk rocks forward and back by 1.5 degrees either way, twice a stride, by Ceccato 2009. The head goes with it; it moves 27 mm, about 3 pixels from the side at 380 by 719.
-- New rows of muscles, each with its text, under "Right arm", "Left arm", "Trunk" and "Trunk, right side" or "left side":
-  - the back's long muscles, from the neck down, on the side of the standing leg (Ceccato);
-  - the belly's straight and outer oblique muscles through the whole stride, and the multifidus (Mazaheri, on your word);
-  - the front of one deltoid with the back of the other (La Scaleia, with Pontzer in the source and the note).
-- "Not shown" now has the trunk's turn of about 6 degrees, its side bend, the arm's turn and side swing, the arm muscles without times, and the head.
-- Your sample point "the shoulders turn a little against the hips" is not drawn: it is the turn, left under "Not shown" by your answer 3.
-- A movement's panel has no "How it is drawn" section, so Pontzer's words sit in the deltoid rows' note.
+- Walking's trunk is held upright by your choice A. The rocking is under "Not shown", with Ceccato's 3 degrees and its moments. A pose takes 42 ms again, where it took 88.7. The entry first said "three times as long"; a reader found it is about twice, and it now says so.
+- Running holds its elbows at 92 degrees (Yegian 2019).
+- Running's trunk leans forward, so that the line from the sacrum to the base of the neck stands at Carson 2024's 4.9 degrees. That is the least lean the paper found, in runners asked to run upright. The model's own line already leans 3.12 degrees at rest, so the trunk is bent by 3.1. The words you asked for, that recreational runners lean further as they go faster and elite runners stay upright (Preece), sit in the lean's "Not shown" entry and in the about text. A movement's panel has no "How it is drawn" section.
+- The held lean costs no time: running takes 25 to 27 ms a pose and bends the same 618 parts as before. So there was nothing to put to you first.
+- New rows:
+  - the lower back's erector spinae twice a stride, from Bach 2021's words, the per cents mine;
+  - the belly's straight and outer oblique muscles while a foot is on the ground, from Engeler 2025.
+- Your answer said 0 to 36 for the belly. A row of both sides is written for the whole stride, so the left foot's time on the ground, 50 to 86, is in it too, and its note says so.
+- "Not shown" has the shoulders' swing (waiting for a source), the hands' crossing, the trapezius and the deltoid, the turn with Pontzer's 23.75 and Lang's 34 to 45 degrees, and the head.
 
 ## Checked
 
-- Passed: W1, W2, W6, W7, and A7 by real clicks at both sizes. W3 to W5 Passed by the watcher test.
-- W9: most of the back's muscles lie under the trapezius and the latissimus dorsi, where neither view button shows them. Each such row's note now says: click the row's name, then press G. I tried that on three of them, and they show.
-- Two readers checked the change against plan-2, your answers and the sources notes. They found 16 defects, and I fixed them all. Among them: the elbow's straightest key is back to plan-2's 0, and the back row from Thompson's page now stands under the trunk, not under a leg.
-- `npm run check` (472 tests) and `npm run smoke` passed on this machine.
-- W10, a fresh reader's look at pictures: Pending, together with running at the end of slice 4.
-- The Browser pane was not on screen, so poses drawn a second are Pending. Please measure them as you did for running.
+- Passed: W3, W4, W6, W7 (the line at 4.88 degrees in the page), and A7 by real clicks at both sizes. `npm run check` (475 tests) and `npm run smoke` passed.
+- Two readers found 15 problems, 11 distinct, all fixed. For example: "runners lean more of their own accord" was in no text and is gone; the help no longer says running's muscles are from one text.
+- Found by real clicks: G does nothing after a click in the panel, because the app takes keys only while the view has the focus. A click on the belly row selects the external oblique. So every "where to look" note, in walking too, now names the "See through" button. The right rectus abdominis, which lies mostly under this model's obliques, is found by the search. Both paths work.
+- Poses drawn a second and W10: Pending, yours to measure, and W10 for slice 5.
+- Reading the web: Preece's pages showed a bot check and a CAPTCHA, so its authors and title are as a web search listed them, and the source says so. Opening the address of a table picture on Carson's journal site started a download in the Browser pane. I did not save it, and did not open it again.
 
 ## Your decision
 
-The rocking trunk makes walking slow. A pose now takes 88.7 ms to work out, against the aim of 70 and about 30 before. The trunk's angle changes at every pose, so all 2,890 parts that the spine carries are bent again each time. Plan-2 said a rocking lean costs no more than a held one. That was my mistake.
+The head bends 3.1 degrees forward with the leaning trunk, because the neck is held at rest. Your sample says "the head stays level", and W5's yardstick is 2 degrees.
 
-- A. Hold the trunk upright and put the rocking under "Not shown", with Ceccato's 3 degrees. Walking goes back to about 30 ms a pose. The rocking moves the head by only 3 pixels at 380 by 719. I recommend this.
-- B. Keep the rocking, and accept fewer poses a second, likely about 10, as with the turning trunk.
-- C. Keep the rocking and give the trunk its own speed work, as a later slice: the upper body would move as one piece. It is larger work, and I have not tried it.
+- A. Leave it, as measured and said under "Not shown". No number of mine moves the neck. I recommend this.
+- B. Turn the neck back by 3.1 so that the head faces level. It is a number of mine, with no text behind it, chosen to pass a mark, which the rules forbid unless you allow it.
 
-Until you choose, I build slice 4, running without the arm swing, and leave the rocking as it is.
-
-Source: `docs/progress-agent.md`, revision build-8.
+Source: `docs/progress-agent.md`, revision build-10.
