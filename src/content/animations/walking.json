@@ -143,8 +143,8 @@
       "joint": "shoulder",
       "axis": "abduction",
       "keys": [
-        { "at": 0, "degrees": 6.4, "source": "kahn: Table 2, the healthy people's mean abduction of the shoulder, 6.4 degrees; held through the stride, because the paper gives its range of 5.8 degrees without the moments, and the places 0 and 50 only carry a flat line" },
-        { "at": 50, "degrees": 6.4, "source": "kahn: Table 2, the mean abduction, held as at 0" }
+        { "at": 0, "degrees": -4.6, "source": "kahn: Table 2, the healthy people's mean abduction of the shoulder, 6.4 degrees out from the body; builder: this model's upper arm, from the middle of the shoulder's ball to the middle of the elbow, already stands 11.0 degrees out at rest, measured in the app, so the file turns it in by 4.6 to stand at 6.4, as the joints take a rest bend of 3 degrees or more off; held through the stride, because the paper gives its range of 5.8 degrees without the moments, and the places 0 and 50 only carry a flat line" },
+        { "at": 50, "degrees": -4.6, "source": "kahn: Table 2, the mean abduction, 6.4 degrees out, counted from the model's 11.0 at rest as at 0" }
       ]
     },
     {
@@ -400,8 +400,8 @@
       "source": "builder: measured in the app, the lowest point of each foot at every second per cent of the stride"
     },
     {
-      "says": "The arm's turn and its small swing sideways are not drawn. Walking people hold the arm turned inwards by about 10 degrees, with a spread between people larger than that, and move it sideways through about 6 degrees at moments the paper gives only in a figure; the arm is held out by its mean of 6.4 degrees.",
-      "source": "kahn: Table 2, shoulder abduction and rotation"
+      "says": "The arm's turn and its small swing sideways are not drawn. Walking people hold the arm turned inwards by about 10 degrees, with a spread between people larger than that, and move it sideways through about 6 degrees at moments the paper gives only in a figure; the arm is held out by its mean of 6.4 degrees. This model's upper arm stands 11.0 degrees out at rest, so the arm is turned in by 4.6 to stand at 6.4.",
+      "source": "kahn: Table 2, shoulder abduction and rotation; builder: the upper arm's 11.0 degrees at rest, measured in the app"
     },
     {
       "says": "Of the muscles of the arm and the shoulder only the deltoid is marked. When the latissimus dorsi, the trapezius, the rhomboids, the pectoralis major, the biceps and the triceps work in walking was not found in a text that could be read.",

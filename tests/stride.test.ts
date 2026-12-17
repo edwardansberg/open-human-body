@@ -455,7 +455,8 @@ describe('walking, as the file has it', () => {
     for (let at = 0; at < 100; at += 0.5) {
       expect(turn(at, 'right-shoulder', 'flexion')).toBeGreaterThanOrEqual(-7.7 - 1e-9);
       expect(turn(at, 'right-shoulder', 'flexion')).toBeLessThanOrEqual(16.7 + 1e-9);
-      expect(turn(at, 'right-shoulder', 'abduction')).toBeCloseTo(6.4, 6);
+      // Kahn's 6.4 degrees out, counted from this model's upper arm, which stands 11.0 degrees out at rest.
+      expect(turn(at, 'right-shoulder', 'abduction')).toBeCloseTo(-4.6, 6);
     }
     // The elbow is bent most in the push-off and nearly straight as the arm is back.
     expect(turn(55, 'right-elbow', 'flexion')).toBeCloseTo(27.4, 6);
