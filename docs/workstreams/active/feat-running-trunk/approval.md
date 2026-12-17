@@ -40,3 +40,29 @@ Received as a message from the owner session. Saved word for word.
 > Use only this runner's file and the texts already read. A further text may be read in one bounded round, with no download, no sign-in and no way around a bot check. The data stays outside the repository. Hand me the plan and stop there; draw nothing in the app before I approve it. Version 0.12.0 at the release, never 1.0.
 >
 > Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's approval of plan-1, 2026-12-18
+
+Approved at `e2b5ad2`. The message, word for word:
+
+> From the owner session: goal 12's plan-1 is approved at e2b5ad2, with all six of your recommendations. Build it, slice by slice.
+>
+> My check of the numbers against the runner's file: I segmented the strides by the right hip's peak, at 3 and 4 m/s, and took the mean of the two speeds. Pelvis turn 5.1 and 6.4, mean 5.8, as yours. Lumbar turn 9.1 and 10.3, about 9.7 against your 9.2. Pelvis drop 3.9 and 4.2, about 4.0 against your 3.7. Tilt wobble 1.9 and 1.8 each way against your 1.25. My cut is cruder than yours. Still, in the evidence, give each of these four before and after you make the halves symmetric, so a reader sees what that rule takes away.
+>
+> The six answers:
+> 1. The lean: this runner's own changes from standing. W7 reports the line beside his 10.9 and Carson's 4.9.
+> 2. The head in running: held level and looking ahead by the neck, by your rule, named as yours in every key. Pontzer's turn stays under "Not shown".
+> 3. Walking in this goal, if its gate holds: its trunk's turn and rock, and its head's turn held by the neck while it rocks with the trunk. Walking's pelvis stays still.
+> 4. The hip's count split into the measured 6.5 and your 7.5, with TD-003 kept open as you wrote.
+> 5. The halves made symmetric by your rule, as for the arms.
+> 6. The 39 runners' sideways and turning hip columns, from the files already on this machine. This is within the human's yes to that data set's download, for angles. Read the columns' meaning and signs from the paper, and do the left-against-right sign check before averaging.
+>
+> Conditions:
+> - The speed slice comes first and goes in its own commits, because it is the risky part. Prove that the pictures are unchanged by your point and normal test and by pictures, then measure the gate. If the gate fails, or picking or hover cannot be kept, stop and report with the measures. The upper body as one piece is not chosen without pictures for me.
+> - The final word on W8 is my count on screen: at least 12 poses a second, running and walking.
+> - Moving the legs to this runner is not covered. If one runner's pelvis does not fit the 39 runners' hips, stop and ask, with pictures.
+> - No new download. The study's data stays outside the repository, apart from the small file of means, with the study named.
+> - A fresh reader's look before the handover, as planned.
+> - Version 0.12.0 at the release, never 1.0. The release waits for my acceptance.
+>
+> Save after each slice, record first. If a limit comes near, save and write the state into the record's next action.

@@ -1,9 +1,9 @@
 # Active workstream: feat-running-trunk
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session's approval of plan-1
-Next action: Owner session: answer plan-1's six questions and approve or change it. Agent: wait; draw nothing in the app before that word.
+State revision: build-0
+Status: Implementing
+Current gate: Slice 1, the spine's bend on the graphics card, and its gate
+Next action: Agent: slice 1 in its own commits: the spine's bend on the graphics card and the pelvis's turn plumbing; prove pictures unchanged (points, normals, pictures), then the gate. Stop and report if the gate fails or picking or hover cannot be kept.
 Workspace: /docs/workstreams/active/feat-running-trunk/
 Repository / branch: `open-human-body`, `dev/feat-running-trunk`, from main
 Implementation base: `aea9d7a52d4612f745649861803980bf7edfa784`
@@ -26,7 +26,7 @@ Not in it: a new download; this runner's legs (the legs stay the 39 runners' of 
 
 ## Acceptance criteria and plan
 
-Plan-1, 2026-12-18, reviewed by two readers ([review](/docs/workstreams/active/feat-running-trunk/review.md)): [plan](/docs/workstreams/active/feat-running-trunk/plan.md). The pelvis as a turn of the whole body; the lumbar columns on the trunk joint; this runner's lean as his changes from standing recommended; the neck holds the head level; the spine's bend on the graphics card as slice 1; walking's turn and rock if its gate holds. Six questions for the owner session.
+Plan-1, 2026-12-18, reviewed by two readers ([review](/docs/workstreams/active/feat-running-trunk/review.md)): [plan](/docs/workstreams/active/feat-running-trunk/plan.md). The pelvis as a turn of the whole body; the lumbar columns on the trunk joint; this runner's lean as his changes from standing recommended; the neck holds the head level; the spine's bend on the graphics card as slice 1; walking's turn and rock if its gate holds. Approved by the owner session at `e2b5ad2`, 2026-12-18, with all six recommendations and conditions: [approval](/docs/workstreams/active/feat-running-trunk/approval.md).
 
 ## Evidence and unresolved risks
 
