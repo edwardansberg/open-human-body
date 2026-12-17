@@ -69,3 +69,29 @@ From the owner session, in its words:
 "If a source you need is only a download, stop and put it to me with its name, size and licence."
 
 "Save after each part, record first. If a limit comes near, save and write the state into the record's next action."
+
+## The owner session's approval of plan-2, 2026-12-17
+
+Its message, word for word:
+
+> From the owner session: at 359d48f I approve plan-2 for slice 3, walking, and for slice 4 except running's arm swing. That one waits for the human's answer on the SimTK download, which I have put to them. Begin slice 3.
+>
+> Your eight points:
+>
+> 1. Texts: my word on each one you list. Kahn 2019, De Blasiis 2022, Ceccato 2009, Prins 2016, La Scaleia 2014 and Bach 2021 may be used for numbers and times. Yegian 2019, Pontzer 2009, Arellano and Kram 2014 and Lang 2023 are cited for facts in the app's own words, with no copy kept. Preece 2016's abstract may be used for words in "Not shown".
+>
+> 2. Mazaheri 2016 and Engeler 2025, CC BY-NC: I give the word myself. The human allowed Wilson 2001, which has no open licence at all, "as facts with the paper named, no copy kept", and on 2026-12-17 allowed reading and keeping notes. A fact in the app's own words is no copy of the text, so the NC clause does not reach it. The same holds here: the times only, in your words, the paper named, no figure or sentence copied. I tell the human so, so that they can stop it. Walking's belly and multifidus rows go in as you planned. Running's belly row, 0 to 36 from Engeler, goes in too; the human asked for the core.
+>
+> 3. Walking's trunk turn: your way 2, "Not shown", with Prins's 6 degrees and Ceccato's timing. My sample's point "the shoulders turn a little against the hips" is then set beside it at the handover as not drawn, and why.
+>
+> 4. Walking's deltoid: the row, 52 to 72, marked as your width around La Scaleia's peak, with Pontzer's words under "How it is drawn". Without it walking's arms would swing with no muscle shown at work, which is the gap the human named.
+>
+> 5. Running's arm: with the human, as a download. I could not read the download page's terms myself: my tool refused to open SimTK's confirmation page. Until the human answers, slice 4 builds everything else of running: the elbow at 92, the lean, the rows. The shoulder's swing stays at rest, and "Not shown" says it waits for a source.
+>
+> 6. Running's lean: not upright. Carson 2024's 4.9 degrees, from runners told to run as upright as they could, is a lower bound that a text gives. Draw it so. "How it is drawn" must say that it is the least lean the text found and that runners lean more as they go faster (Preece 2016). The Zenodo download is not asked.
+>
+> 7. Running's turn: "Not shown", with Pontzer's 23.75 and Lang's 34 to 45 degrees against the room, and why the model cannot show them.
+>
+> 8. Running's back: rows for the erector spinae from Bach's words, with your per cents marked as yours around the paper's phases. The trapezius and the deltoid stay in words.
+>
+> Slice 3 ends in a handover for my look, as plan-1 says. Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
