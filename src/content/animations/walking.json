@@ -1,14 +1,14 @@
 {
   "id": "walking",
   "name": "Walking",
-  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The legs' angles at the named moments and the legs' muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's. The arms, the trunk's rocking and the muscles of the back, the belly and the shoulder are from measured studies, named where they are used.",
+  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The legs' angles at the named moments, the legs' muscles and one row of the back's are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's. The arms, the trunk's rocking and the other muscles of the back, the belly and the shoulder are from measured studies, named where they are used.",
   "sources": {
     "perry": "Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage",
     "thompson": "Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage",
     "kahn": "Kahn MB, Clark RA, Williams G, Bower KJ, Banky M, Olver J and Mentiplay BF, The nature and extent of upper limb associated reactions during walking in people with acquired brain injury, Journal of NeuroEngineering and Rehabilitation 16:160, 2019, doi 10.1186/s12984-019-0637-2; read on PubMed Central, PMC6935151; its 36 healthy people walked at 1.27 metres a second. Under the Creative Commons Attribution 4.0 licence: free to use with credit",
     "deblasiis": "De Blasiis P, Fullin A, Sansone M, Perna A, Caravelli S, Mosca M, De Luca A and Lucariello A, Kinematic Evaluation of the Sagittal Posture during Walking in Healthy Subjects by 3D Motion Analysis Using DB-Total Protocol, Journal of Functional Morphology and Kinesiology 7(3):57, 2022, doi 10.3390/jfmk7030057; read on the journal's page. Under the Creative Commons Attribution 4.0 licence: free to use with credit",
     "yegian": "Yegian AK, Tucker Y, Gillinov S and Lieberman DE, Straight arm walking, bent arm running: gait-specific elbow angles, Journal of Experimental Biology 222(13):jeb197228, 2019, doi 10.1242/jeb.197228; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
-    "ceccato": "Ceccato JC, de Sèze M, Azevedo C and Cazalets JR, Comparison of Trunk Activity during Gait Initiation and Walking in Humans, PLoS ONE 4(12):e8193, 2009, doi 10.1371/journal.pone.0008193; read on the journal's page; nine men walking at 1.4 metres a second. Under the Creative Commons Attribution licence: free to use with credit",
+    "ceccato": "Ceccato JC, de Sèze M, Azevedo C and Cazalets JR, Comparison of Trunk Activity during Gait Initiation and Walking in Humans, PLoS ONE 4(12):e8193, 2009, doi 10.1371/journal.pone.0008193; read on the journal's page, and its Table 1, a picture there, as text on PubMed Central by the builder's readers; nine men walking at 1.4 metres a second. Under the Creative Commons Attribution licence: free to use with credit",
     "prins": "Prins MR, van der Wurff P, Meijer OG, Bruijn SM and van Dieën JH, Mechanical Perturbations of the Walking Surface Reveal Unaltered Axial Trunk Stiffness in Chronic Low Back Pain Patients, PLoS One 11(6):e0157253, 2016, doi 10.1371/journal.pone.0157253; read on PubMed Central, PMC4911008. Under the Creative Commons Attribution licence: free to use with credit",
     "lascaleia": "La Scaleia V, Sylos-Labini F, Hoellinger T, Wang L, Cheron G, Lacquaniti F and Ivanenko YP, Control of Leg Movements Driven by EMG Activity of Shoulder Muscles, Frontiers in Human Neuroscience 8:838, 2014, doi 10.3389/fnhum.2014.00838; read on the journal's page. Under the Creative Commons Attribution licence: free to use with credit",
     "pontzer": "Pontzer H, Holloway JH, Raichlen DA and Lieberman DE, Control and function of arm swing in human walking and running, Journal of Experimental Biology 212(4):523-534, 2009, doi 10.1242/jeb.024927; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
@@ -151,7 +151,7 @@
       "joint": "elbow",
       "axis": "flexion",
       "keys": [
-        { "at": 5, "degrees": -0.6, "source": "kahn: Table 2, the healthy people's least bend of the elbow, 0.6 degrees beyond straight; the moment is set by the builder, half a stride from the most bent, because neither text gives it" },
+        { "at": 5, "degrees": 0, "source": "kahn: Table 2, the healthy people's least bend of the elbow, -0.6 degrees with a spread of 7.9, so drawn straight; the moment is set by the builder, half a stride from the most bent, because neither text gives it" },
         { "at": 55, "degrees": 27.4, "source": "kahn: Table 2, the healthy people's greatest bend of the elbow, 27.4 degrees; deblasiis: Results, the elbow most bent in the push-off, 50 to 60 per cent; the middle, 55, is set by the builder" }
       ]
     },
@@ -324,10 +324,11 @@
     },
     {
       "name": "muscles along the spine",
+      "of": "trunk",
       "parts": ["iliocostalis lumborum", "iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
       "active": [{ "from": 0, "to": 12 }, { "from": 50, "to": 62 }],
       "does": "they steady the trunk as the weight passes from one leg to the other, and keep it from tipping forwards; they work again, and more, on the side of the leg that is about to leave the floor",
-      "note": "This row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. In this model the trunk does not move.",
+      "note": "This row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. These muscles lie under the trapezius and the latissimus dorsi, where neither view shows them: click the row's name to select one, then press G to make the rest see-through.",
       "source": "thompson: Loading Response, Preswing"
     },
     {
@@ -335,8 +336,8 @@
       "of": "trunk",
       "parts": ["iliocostalis cervicis", "longissimus cervicis", "longissimus capitis", "spinalis colli muscle", "spinalis capitis muscle"],
       "active": [{ "from": 38, "to": 62 }],
-      "does": "on the side of the standing leg the long muscles of the back fire in a wave that runs down the back, beginning at the neck after the other leg has swung halfway, and the trunk then bends a little toward that side",
-      "note": "The paper timed them by electrodes over the vertebrae: this row is its burst at C7, which begins at 59 per cent of its cycle, 38 here. Which parts of the model stand for that level is the builder's match by their names, and so is the end at 62 for the paper's \"just after toe off\". Thompson's page, in the row under each leg, has the back's muscles at work at 0 to 12 and 50 to 62; the paper times one side at a time.",
+      "does": "on the side of the standing leg the long muscles of the back fire in a wave that runs down the back, beginning at the neck after the other leg has swung halfway",
+      "note": "The paper timed them by electrodes over the vertebrae: this row is its burst at C7, which begins at 59 per cent of its cycle, 38 here. Which parts of the model stand for that level is the builder's match by their names, and so is the end at 62 for the paper's end just after the foot leaves the floor. Thompson's page, in the row under each leg, has the back's muscles at work at 0 to 12 and 50 to 62; the paper times one side at a time. Most of these parts lie under the trapezius, where neither view shows them: click the row's name to select one, then press G to make the rest see-through.",
       "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: the main bursts start on the side of the standing leg, at C7 after mid-swing, and end just after toe off"
     },
     {
@@ -345,7 +346,7 @@
       "parts": ["iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
       "active": [{ "from": 52, "to": 62 }],
       "does": "the wave of the back's long muscles reaches the middle of the back as the other heel lands",
-      "note": "The paper's burst at T7 begins at 73 per cent of its cycle, 52 here. The match of the parts to that level and the end at 62 are the builder's, as for the neck part.",
+      "note": "The paper's burst at T7 begins at 73 per cent of its cycle, 52 here. The match of the parts to that level and the end at 62 are the builder's, as for the neck part. They lie under the trapezius and the latissimus dorsi, where neither view shows them: click the row's name to select one, then press G to make the rest see-through.",
       "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: at T7 the main burst starts at heel on"
     },
     {
@@ -354,7 +355,7 @@
       "parts": ["iliocostalis lumborum"],
       "active": [{ "from": 56, "to": 62 }],
       "does": "the wave reaches the lower back last, while both feet are on the floor",
-      "note": "The paper's burst at L3 begins at 77 per cent of its cycle, 56 here. The match and the end at 62 are the builder's, as for the neck part. The paper's weaker bursts on the other side come at the same time and are not marked.",
+      "note": "The paper's burst at L3 begins at 77 per cent of its cycle, 56 here. The match and the end at 62 are the builder's, as for the neck part. The paper's weaker bursts on the other side come at the same time and are not marked. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press G to make the rest see-through.",
       "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: at L3 the main burst starts in the middle of double support"
     },
     {
@@ -363,7 +364,7 @@
       "bothSides": true,
       "parts": ["rectus abdominis muscle", "external oblique"],
       "active": [{ "from": 0, "to": 100 }],
-      "does": "the straight muscle of the belly and the outer oblique work at a low level through the whole stride",
+      "does": "the straight muscle of the belly and the outer oblique work through the whole stride",
       "note": "The paper measured the right side of 19 men and found both muscles at work through the whole stride in every one of them, on the ground and on a treadmill. That the left side works alike is the builder's reading.",
       "source": "mazaheri: Results and Table 1, active through the whole gait cycle"
     },
@@ -373,7 +374,7 @@
       "parts": ["multifidus lumborum muscle"],
       "active": [{ "from": 0, "to": 12 }, { "from": 50, "to": 62 }, { "from": 87, "to": 100 }],
       "does": "the deep short muscle beside the lower spine works as the heel takes the weight, as the foot pushes off, and at the end of the swing",
-      "note": "The paper names the parts of the stride and found it in all 19 men in the first two and in nine of ten in the last; the per cents are this file's own parts of the stride. It measured the right side.",
+      "note": "The paper names the parts of the stride and found it in all 19 men in the first two and in nine of ten in the last; the per cents are this file's own parts of the stride. It measured the right side. The muscle lies deep in the lower back, where neither view shows it: click the row's name to select it, then press G to make the rest see-through.",
       "source": "mazaheri: Results, the multifidus in loading response, pre-swing and terminal swing"
     },
     {
@@ -382,8 +383,8 @@
       "parts": ["clavicular part of deltoid"],
       "active": [{ "from": 52, "to": 72 }],
       "does": "it peaks as the leg of its side leaves the floor, at the same moment as the back of the other shoulder's deltoid",
-      "note": "The paper gives the moment of the peak and no start or end: 10 per cent either side of this leg's lift-off at 62 is the builder's width. Pontzer and his colleagues found the front and the back of the deltoid firing largely together, steadying the shoulder more than swinging the arm, and many bursts working while the arm moves the other way (pontzer: Results, Muscle activity).",
-      "source": "lascaleia: Results, the front deltoid of one side and the back deltoid of the other peak around the start of the swing of the leg on the front's side"
+      "note": "The paper gives the moment of the peak and no start or end: 10 per cent either side of this leg's lift-off at 62 is the builder's width. Another study found the front and the back of the deltoid firing largely together, steadying the shoulder more than swinging the arm, and many bursts working while the arm moves the other way.",
+      "source": "lascaleia: Results, the front deltoid of one side and the back deltoid of the other peak around the start of the swing of the leg on the front's side; pontzer: Results, Muscle activity (the two parts firing together)"
     },
     {
       "name": "back of the deltoid",
@@ -391,8 +392,8 @@
       "parts": ["spinal part of deltoid"],
       "active": [{ "from": 2, "to": 22 }],
       "does": "it peaks as the other leg leaves the floor, at the same moment as the front of the other shoulder's deltoid",
-      "note": "The paper gives the moment of the peak and no start or end: 10 per cent either side of the other leg's lift-off at 12 is the builder's width. Pontzer and his colleagues found the two parts firing largely together (pontzer: Results, Muscle activity).",
-      "source": "lascaleia: Results, the back deltoid of one side peaks with the front deltoid of the other, around the start of the swing of the other leg"
+      "note": "The paper gives the moment of the peak and no start or end: 10 per cent either side of the other leg's lift-off at 12 is the builder's width. Another study found the two parts firing largely together. The left one faces away from both views: drag beside the body to turn the view round to its back.",
+      "source": "lascaleia: Results, the back deltoid of one side peaks with the front deltoid of the other, around the start of the swing of the other leg; pontzer: Results, Muscle activity"
     }
   ],
   "notShown": [

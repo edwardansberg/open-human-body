@@ -171,3 +171,42 @@ Date: 2026-12-17. The dev server, the page at 380 by 719, the canvas read back a
 - Walking at 30 with the sorting of see-through parts switched off, so that every draw has the same order: five draws differ in up to 341 pixels, by up to 18 levels.
 
 So the difference after step 4 is the size of the difference between two draws of the same scene. It comes from the drawing of see-through parts on this machine, which is not the same twice even in the same order. Why the graphics card blends the same fragments differently from one draw to the next was not found. The first measure of 272 to 657 pixels compared one draw of each way and took this variation for the step's.
+
+## Slice 3: walking
+
+Built at `656749f` and after it, by plan-2 and the owner's eight answers of 2026-12-17. Measured on 2026-12-17 in the builder's preview, with the trial script `trial/walk-3.js` and `trial/watch.js`. The Browser pane was not on screen: the page drew about one frame a second, so no frame rate here counts.
+
+### The yardsticks
+
+- W1, the arm against the other leg: the right shoulder is furthest forward, 16.7 degrees, at 50 per cent, where the left hip holds its most forward angle, 20 degrees, from 37 to 62. Furthest back, 7.7 degrees, at 0. The left arm half a stride later. Passed.
+- W2, the hand's travel, from the side: right 393.8 mm, left 391.3 mm. At 380 by 719, 42.6 and 34.5 pixels; at 1280 by 800, 112.7 and 92.6. The builder's yardstick of 10 pixels: Passed.
+- W3, W4, W5: `tests/watcher.test.ts` with the real meshes and the real mover, at every per cent: nothing more of an arm inside the trunk, the pelvis or a leg than at rest, no hand across the middle line, the head within 2 degrees of rest in its turn, its side bend and its bend forward and back, though it goes with the trunk's 1.5 degrees. Passed.
+- W6, the elbow: 27.4 degrees at 55, straight at 5. Kahn's least is -0.6 with a spread of 7.9, drawn as 0 by plan-2; the first build had -0.6, and the readers caught it. Passed.
+- W7, the trunk: on the line from the back of T3 to the manubrium's centre, the thorax leans 1.48 degrees forward at 46 and 96 and 1.48 back at 24 and 72, against Ceccato's 3 degrees peak to peak. The factor 0.9245 from the file to this line is the builder's, measured before. Passed. The top of the skull moves 27.2 mm forward and back, 2.9 pixels from the side at 380 by 719.
+- W8, the time to work out a pose, at 380 by 719: walking 88.7 ms in the middle of 40 poses, the longest 116.4; running 27.0 and 41.9. In `trial/speed.js`'s cases every walking case now takes 87 to 92 ms and bends 2,890 parts a pose, where running with a held lean and swinging arms bends 1,299 in 46.5 ms. The cause: the trunk's angle changes at every pose, so every part that the spine carries is bent again; a held lean is bent once. Plan-2 said a rocking lean costs no more than a held one; that was wrong. The aim of 70 ms: Failed. Poses drawn a second: Pending, as the pane was not on screen.
+- W9, the marks: the rows stand under "Right arm", "Left arm", "Trunk", "Trunk, right side" and "Trunk, left side"; the belly's row is listed once. Of 28 marked parts of the arms and the trunk, 8 were hit by a ray from "From the side" or "From the front" at 380 by 719: both external obliques, the left rectus abdominis, the right longissimus capitis and spinalis capitis, and three parts of the deltoid. The others lie under the trapezius, the latissimus dorsi or the deltoid; from behind too, all but two. With the part selected and G pressed, three of them were tried and seen from the side. So each back row's note now says so, and the back of the left deltoid's says to turn the body. Passed by the note, as W9 allows. The right rectus abdominis was missed by 8 rays and hit on the left; taken as the rays, not the part.
+- W10, the watcher's look: Pending; with running, at the end of slice 4.
+- W11: way 2, the turn under "Not shown", as the owner chose.
+
+### A7, real clicks
+
+"From the side" and "From the front", clicked at 1280 by 800 and at 380 by 719. At every second per cent, the corners of the 32 bones of each arm: none under the legend, none outside the canvas. The view did not move while the stride was stepped. Passed.
+
+### The two readers
+
+Two readers, one for the numbers and sources, one for the words and tests, read the change against plan-2, the owner's answers and `sources.md`. 16 findings, all taken:
+
+- a sentence left over in Thompson's back row, "the trunk does not move";
+- the elbow's key at 5 back to plan-2's 0;
+- a side bend toward the standing leg in the neck row's words, which no text gives, removed; so are "at a low level" for the belly, and quotation marks around words not checked against the paper;
+- Thompson's back row listed under the legs: it now has `of: "trunk"` and stands under "Trunk, right side" or "left side", beside Ceccato's rows of the same parts at other times;
+- the about text, the README and the help: one back row is from the two texts; the muscles are marked on the arms and the trunk too; Prins named; the headings "Trunk, right side" and "Trunk, left side";
+- Ceccato's Table 1 was read as text on PubMed Central by the builder's readers, as the source now says;
+- the lower back row's note, and the left deltoid's "turn the body round", now say how;
+- a test for the multifidus and for Thompson's row's heading.
+
+Not changed, for the owner: the owner's answer 4 puts Pontzer's words under "How it is drawn", and a movement's panel has none; they stand in the deltoid rows' notes and sources.
+
+### Checks
+
+After the readers' fixes, this machine: `npm run check` Passed, 472 tests; `npm run smoke` Passed.

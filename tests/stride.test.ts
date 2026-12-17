@@ -459,7 +459,7 @@ describe('walking, as the file has it', () => {
     }
     // The elbow is bent most in the push-off and nearly straight as the arm is back.
     expect(turn(55, 'right-elbow', 'flexion')).toBeCloseTo(27.4, 6);
-    expect(turn(5, 'right-elbow', 'flexion')).toBeCloseTo(-0.6, 6);
+    expect(turn(5, 'right-elbow', 'flexion')).toBeCloseTo(0, 6);
   });
 
   it('rocks the trunk a little, leaning most just before each heel lands', () => {
@@ -521,6 +521,11 @@ describe('walking, as the file has it', () => {
     expect(listed(62)).toEqual(expect.arrayContaining(['Right arm: front of the deltoid', 'Left arm: back of the deltoid']));
     expect(listed(12)).toEqual(expect.arrayContaining(['Left arm: front of the deltoid', 'Right arm: back of the deltoid']));
     expect(listed(40)).not.toContain('Right arm: front of the deltoid');
+    // The multifidus as the heel takes the weight, at the push-off and at the end of the swing; not in midstance.
+    for (const at of [5, 55, 95]) expect(listed(at)).toContain('Trunk, right side: multifidus, lower back');
+    for (const at of [20, 40, 70]) expect(listed(at)).not.toContain('Trunk, right side: multifidus, lower back');
+    // Thompson's row of the back stands under the trunk, not under a leg.
+    expect(listed(5)).toContain('Trunk, right side: muscles along the spine');
   });
 
   it('says where a muscle works while it is drawn out', () => {
