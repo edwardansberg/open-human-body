@@ -90,3 +90,24 @@ With the mean of both arms:
 - The time to work out a pose, bones and muscles only, in one run each: 19.4 ms with the five angles, 17.5 with the shoulder's swing and the elbow alone, 10.9 as released. Not the app's own time.
 
 Nobody has looked at a picture of it.
+
+## When the arm's muscles work in running: one search
+
+The owner session asked for one more bounded round, 2026-12-17. Two readers searched and a third checked what they found; the builder then read the page that the rows rest on.
+
+Found, one text that gives times:
+- Richard N. Hinrichs, Upper Extremity Function in Running, PhD thesis, Pennsylvania State University, 1982. Its abstract, on the page of a thesis index, https://wbldb.lievers.net/10340286.html, read by the builder on 2026-12-17 as the page's own text. Ten male recreational runners, on a treadmill at 3.8 to 5.4 m/s, eight muscles. No open licence: cited for facts, no copy kept. The thesis itself sits behind a library's access and was not read.
+- What it says, in the builder's words, with no per cent anywhere:
+  - the upper part of pectoralis major and the front of the deltoid go with the turning force that ends the swing back and begins the swing forward;
+  - the middle and the back of the deltoid and latissimus dorsi pull the arm back through most of the swing forward and into the first half of the swing back; early in the swing forward they brake it;
+  - the elbow opens twice a stride: mainly as the other foot lands, and a little as the foot of its own side lands, which some runners lack. The triceps (long head) is at its peak as the main opening begins;
+  - the biceps (long head) and brachioradialis end each opening and bend the elbow again.
+- It also supports the one runner's elbow: his opens from 40 to 67 per cent and a little from 98 to 16, the other foot landing at 50 and his own at 0.
+
+Against it, or beside it:
+- Pontzer and others 2009, 10 runners, the two parts of the deltoid only, read by the two readers on the journal's page: in running the front and the back fire nearly always together. So a clean taking of turns, as Hinrichs' words give it, is doubtful for the deltoid. The rows say so.
+- Bach and others 2021, open licence: curves of seven muscles of the arm and the shoulder against the stride, in a figure only (2A). Nothing was read off the figure.
+
+Not readable, or without times: Hinrichs' paper of 1985 (no page found) and his chapter in Cavanagh's book (no text found); his papers of 1987 are about momentum; Cappellini and others 2006 (the journal refused; not tried again); Smoliga's thesis of 2007 (its abstract has no times) and paper of 2010 (its file could not be read as text); sprint studies give the part of the sprint and not of the stride. Two copies of Smoliga's file that the reading tool had kept by itself were removed unread.
+
+The four rows in running's file are proposed, and each says so. From the text: which muscles, and the moment in words. The builder's: 10 per cent of the stride either side of a turn of the drawn arm, the width that goal 10 used for walking's deltoid; and for the second row, from 1, where the first row ends, to 41, halfway through the first half of the swing back.

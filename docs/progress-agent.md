@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
-State revision: work-3
+State revision: work-4
 Status: Implementing
 Current gate: Slices 1 to 3 to the handover; the owner session then accepts or not
-Next action: Agent: slice 2's last part, the arm muscles' rows as proposed from Hinrichs' abstract, and the pictures; slice 3, the proof; hand over. Merge and release wait for the owner session's word.
+Next action: Agent: the pictures; slice 3, the proof; hand over. Merge and release wait for the owner session's word.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -42,6 +42,7 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
 - Plan-1 reviewed by two readers, 2026-12-17: 22 findings, all answered in the plan or the notes; the fixes were not read again by them.
 - Slice 1, 2026-12-17: `tools/running/arms.mjs`, written anew and solving another way than the trial, gives the trial's means again within 0.05 degrees, the trial's rounding: Passed; its own 7 tests: Passed.
 - Slice 2, 2026-12-17: the five angles, the words and the credits are in; the whole suite, 484 tests, the watcher's among them: Passed. A pose takes about 60 ms in the hidden page, goal 10's trial with swinging arms about 72 in the same page.
+- The search for the arm's muscles, 2026-12-17: one text gives times in words, the abstract of Hinrichs' thesis (1982), read by the builder. Four rows stand in the file, each marked as proposed, in a commit of their own; the owner session decides: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
 - Pending: W8 on the screen; pictures.
 - Limit: only the arm's angles enter the notes, the plan or the app; no trunk number.
 

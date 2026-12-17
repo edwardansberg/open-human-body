@@ -1,7 +1,7 @@
 {
   "id": "running",
   "name": "Running",
-  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's. The arms are one other runner's, the mean of his two arms as a second study measured them: one man, not a mean of many. The trunk leans by the least lean that a paper found. Two more papers mark the muscles of the lower back and the belly.",
+  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's. The arms are one other runner's, the mean of his two arms as a second study measured them: one man, not a mean of many. The trunk leans by the least lean that a paper found. Two more papers mark the muscles of the lower back and the belly, and the abstract of a thesis those of the arm.",
   "sources": {
     "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
     "hamner": "Samuel R. Hamner and Scott L. Delp, Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds, Journal of Biomechanics 46(4):780-787, 2013. The data at SimTK, project nmbl_running, https://simtk.org/projects/nmbl_running: the file of subject 01, read on 2026-12-17; the paper itself was not read. Copyright (c) 2013 Stanford University, MIT licence, https://opensource.org/license/mit. Changes: the arms' angles were turned into this model's, the mean over 11 strides of the right arm and 12 of the left, at 3 and 4 metres a second, was taken and rounded; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/arm-measures.json; none of the study's own files is in the app",
@@ -11,6 +11,7 @@
     "carson": "Nina M. Carson, Daniel H. Aslan and Justus D. Ortega, The effect of forward postural lean on running economy, kinematics, and muscle activation, PLoS ONE 19(5):e0302249, 2024, doi 10.1371/journal.pone.0302249; read on the journal's page, and its Table 1 as text on PubMed Central, PMC11135760; 16 runners at 3.58 metres a second. Under the Creative Commons Attribution licence: free to use with credit",
     "preece": "Preece, Mason and Bramah, How do elite endurance runners alter movements of the spine and pelvis as running speed increases?, Gait and Posture 46:132-134, 2016; its abstract only, read by the builder's readers; the authors and the title as a web search listed them, for the repository's and PubMed's pages showed a bot check. Not under an open licence; cited for facts, in this app's own words",
     "lang": "Lang, Schleichardt, Warschun, Walter, Fleckenstein, Berkel and Ueberschär, Relationship between Longitudinal Upper Body Rotation and Energy Cost of Running in Junior Elite Long-Distance Runners, Sports 11(10):204, 2023, doi 10.3390/sports11100204; 86 young elite runners on a treadmill. Under the Creative Commons Attribution 4.0 licence: free to use with credit",
+    "hinrichs": "Richard N. Hinrichs, Upper Extremity Function in Running, PhD thesis, Pennsylvania State University, 1982; its abstract only, read on 2026-12-17 on the page of a thesis index, https://wbldb.lievers.net/10340286.html; ten male recreational runners on a treadmill at 3.8 to 5.4 metres a second, the signals of eight muscles of the shoulder and the arm. Not under an open licence; cited for facts, in this app's own words",
     "arellano": "Arellano and Kram, The metabolic cost of human running: is swinging the arms worth it?, Journal of Experimental Biology 217(14):2456-2461, 2014, doi 10.1242/jeb.100420; read by the builder's readers; 13 runners at 3 metres a second. Not under an open licence; cited for facts, in this app's own words",
     "bach": "Margit M. Bach, Andreas Daffertshofer and Nadia Dominici, Muscle Synergies in Children Walking and Running on a Treadmill, Frontiers in Human Neuroscience 15, 2021, doi 10.3389/fnhum.2021.637157; read on the journal's page; 23 children and 7 adults, 16 muscles on both sides. Under the Creative Commons Attribution licence: free to use with credit",
     "engeler": "Nadine Engeler, Eric Lichtenstein, Oliver Faude and Ralf Roth, How Downhill and Uphill Running Interfere Posture and Muscle Activity: A Descriptive Laboratory Study, International Journal of Sports Physical Therapy 20(8):1186-1197, 2025, doi 10.26603/001c.142485; read on the journal's page. Under the Creative Commons Attribution-NonCommercial 4.0 licence; its finding is told in this app's own words, with no sentence or figure of it, on the owner's word"
@@ -431,6 +432,54 @@
       "does": "the straight muscle of the belly and the outer oblique work while a foot is on the ground",
       "note": "The paper measured the right side of runners on a treadmill and took each muscle's mean over the time on the ground of each step; it says nothing of the time in the air. That both sides work, at each foot's time on the ground, is the builder's reading. On the right, this model's straight muscle lies mostly under its obliques: search for \"right rectus abdominis\", select it, then press \"See through\" at the top.",
       "source": "engeler: Methods and Results, level running, the muscles' mean activity during the stance phase"
+    },
+    {
+      "name": "front of the deltoid and upper part of pectoralis major",
+      "of": "arm",
+      "parts": [
+        "clavicular part of deltoid",
+        "clavicular part of pectoralis major"
+      ],
+      "active": [{ "from": 81, "to": 1 }],
+      "does": "they end the arm's swing back and begin its swing forward",
+      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this drawn arm's own. Here the arm is furthest back at 91. The text ties the two muscles to the turning force at the shoulder, not to a start and an end of their own. Another study found the front and the back of the deltoid firing nearly together in running, so that they need not take turns as cleanly as drawn.",
+      "source": "hinrichs: Abstract, the results on muscles and moments, the flexor moment at the shoulder; pontzer: Results, Muscle activity (the two parts of the deltoid firing together)"
+    },
+    {
+      "name": "middle and back of the deltoid and latissimus dorsi",
+      "of": "arm",
+      "parts": [
+        "acromial part of deltoid",
+        "spinal part of deltoid",
+        "latissimus dorsi muscle"
+      ],
+      "active": [{ "from": 1, "to": 41 }],
+      "does": "they hold back the arm's swing forward and begin to draw it back",
+      "note": "Proposed, not yet accepted. The text has them at work through most of the swing forward and into the first half of the swing back, with no per cent. Here the arm swings forward from 91 to 25 and back from 25 to 91; that they begin at 1, where the mark of the front of the deltoid ends, and end at 41, halfway through the first half of the swing back, is the builder's reading. Another study found the front and the back of the deltoid firing nearly together in running. The left ones face away from both views: drag beside the body to turn the view round to its back.",
+      "source": "hinrichs: Abstract, the results on muscles and moments, the extensor moment at the shoulder; pontzer: Results, Muscle activity (the two parts of the deltoid firing together)"
+    },
+    {
+      "name": "triceps brachii, long head",
+      "of": "arm",
+      "parts": [
+        "long head of triceps brachii"
+      ],
+      "active": [{ "from": 30, "to": 50 }],
+      "does": "it begins to open the elbow, which opens as the other foot lands",
+      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this drawn arm's own. Here the elbow is bent most at 40 and opens from there to 67; the other foot lands at 50. The text measured the long head alone.",
+      "source": "hinrichs: Abstract, the results on muscles and moments, the triceps at its peak as the elbow's main opening begins"
+    },
+    {
+      "name": "biceps brachii, long head, and brachioradialis",
+      "of": "arm",
+      "parts": [
+        "long head of biceps brachii",
+        "brachioradialis"
+      ],
+      "active": [{ "from": 6, "to": 26 }, { "from": 57, "to": 77 }],
+      "does": "they stop the elbow's opening and bend it again, twice in a stride",
+      "note": "Proposed, not yet accepted. The text gives the moment in words and no per cent: 10 per cent of the stride either side of it is the builder's width, and the per cent is this drawn arm's own. Here the elbow stops opening at 16 and at 67. The opening that ends at 16 is the small one, as the foot of this side lands; some runners of the study did not have it. The text measured the long head of the biceps alone.",
+      "source": "hinrichs: Abstract, the results on muscles and moments, the flexor moments at the elbow that end each opening"
     }
   ],
   "notShown": [
@@ -471,8 +520,8 @@
       "source": "engeler: Methods, the mean over each step's time on the ground; bach: Results, the erector spinae's two bursts in a stride"
     },
     {
-      "says": "The trapezius and the back of the deltoid work twice a stride, and the front and the back of the deltoid fire together; no text that could be read places them in the stride, so they are not marked.",
-      "source": "bach: Results, the trapezius and the back deltoid with two clear peaks a stride; pontzer: Results, Muscle activity, the two parts of the deltoid firing together in running"
+      "says": "The muscles of the arm are marked from one text, the abstract of a thesis, which gives their times in words: the rest of the thesis and its later papers could not be read. It had no signal of the trapezius, the muscles that turn the shoulder, the brachialis or the muscles of the hand, so none of these is marked. The trapezius works twice a stride in running, and no text that could be read says when.",
+      "source": "hinrichs: Abstract, the eight muscles; bach: Results, the trapezius with two clear peaks a stride; builder: one search on 2026-12-17 for the times of the shoulder's and the arm's muscles in running"
     },
     {
       "says": "The trunk leans forward by 4.9 degrees, on the line from the sacrum to the base of the neck: the least lean that a text gave, of runners asked to run as upright as they could. Recreational runners lean further as they go faster, where elite runners stay upright; no text that could be read gives the lean that runners choose, in degrees. The lean is drawn as a bend of the back above an upright pelvis.",

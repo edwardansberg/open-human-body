@@ -574,12 +574,24 @@ describe('running, as the file has it', () => {
     for (const at of [40, 45, 90, 95]) expect(listed(at)).not.toContain('Trunk: rectus abdominis and external oblique');
   });
 
+  it('marks the arm by the turns of its own swing and bend, 10 per cent either side, as the thesis has them in words', () => {
+    const rows = running.muscles.filter((row) => row.of === 'arm');
+    expect(rows.map((row) => row.source.split(':')[0])).toEqual(['hinrichs', 'hinrichs', 'hinrichs', 'hinrichs']);
+    // The elbow is bent most at 40 and stops opening at 16 and 67; the arm is furthest back at 91 and furthest forward at 25.
+    const elbow = (at: number) => turn((at + 100) % 100, 'right-elbow', 'flexion');
+    for (const [at, sign] of [[40, 1], [16, -1], [67, -1]] as const) for (const d of [-3, 3]) expect(sign * (elbow(at) - elbow(at + d)), `the elbow at ${at}`).toBeGreaterThan(0);
+    expect(rows.map((row) => row.active.map(({ from, to }) => [from, to]))).toEqual([[[91 - 10, 1]], [[1, 41]], [[40 - 10, 40 + 10]], [[16 - 10, 16 + 10], [67 - 10, 67 + 10]]]);
+    const listed = (at: number) => listedAt(running, at).map((row) => row.label).filter((label) => label.startsWith('Right arm'));
+    expect(listed(45)).toEqual(['Right arm: triceps brachii, long head']);
+    expect(listed(90)).toEqual(['Right arm: front of the deltoid and upper part of pectoralis major']);
+  });
+
   it('cites its texts for the trunk rows and names the rest of the arm and the head under "Not shown"', () => {
     const trunk = running.muscles.filter((row) => row.of === 'trunk');
     expect(trunk.map((row) => row.source.split(':')[0])).toEqual(['bach', 'engeler']);
     for (const row of trunk) expect(row.note?.length ?? 0).toBeGreaterThan(40);
     expect(running.notShown.some((item) => /hands come a little across/.test(item.says) && /arellano: /.test(item.source))).toBe(true);
-    expect(running.notShown.some((item) => item.says.startsWith('The trapezius and the back of the deltoid') && /bach: /.test(item.source) && /pontzer: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The muscles of the arm are marked from one text') && /hinrichs: /.test(item.source) && /bach: /.test(item.source))).toBe(true);
     expect(running.notShown.some((item) => item.says.startsWith('The head is not moved on its own') && /6\.1/.test(item.source))).toBe(true);
   });
 
