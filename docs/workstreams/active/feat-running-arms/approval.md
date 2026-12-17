@@ -98,3 +98,36 @@ Received as a message from the owner session. Saved word for word.
 > - At the handover, name every accepted exception, and prepare version 0.11.0. Merge and release wait for my word.
 >
 > Save after each slice, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's acceptance, 2026-12-17, at `b7cdccc`
+
+Received as a message from the owner session, the human's delegate by the message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement). Saved word for word.
+
+> From the owner session: goal 11 is accepted for 0.11.0 at b7cdccc, with all four muscle rows. Do the two small things below, then close, merge and release.
+>
+> What I checked on a clean copy of b7cdccc, after `npm ci`:
+> - `npm run check` passed with 485 tests, and `npm run smoke` passed. Under `src` only running's file changed.
+> - In the page, from the side at 25, 50 and 90 per cent and from the front at 90, at 380 by 719 and 1280 by 800: each arm goes with the other leg, the elbows open and close, the shoulder muscles are marked in turn, and I saw nothing pass through the body. No error in the console.
+> - W8, the poses drawn on screen: not measured. My session was in no window either, and the page drew under 2 frames a second. What I have is a comparison in that same hidden page, 40 poses each: a pose of running takes 63 ms at b7cdccc, and 54 ms with running's file of 0.10.0, which drew 16.4 poses a second on screen. From that I expect about 14. Write W8 as Pending with this estimate. I measure it once the page is on screen. If it is under 12, it comes back as a fix.
+>
+> Decisions:
+> 1. The arm's muscles: all four rows. The text measured running, each row says what is yours, and the doubt about the deltoid stands in the app. Take "Proposed, not yet accepted" out of the words, and let the rest of the notes stand.
+> 2. The accepted exceptions: W1 at 8 per cent; the elbows that open and close; the hand that stays in front of the hip; the head (TD-010); W8 pending as above.
+>
+> The two small things before the close:
+> - The word "Proposed" out, as in 1, in every place that has it, with the tests.
+> - The fresh reader's seventh point, the small olive wisp between the thighs. I see it too, at 25, 50 and 90 per cent. Find out which part of the model it is and whether it hangs loose in walking, in running and at rest. Give this a short look only. Repair nothing: put what you find into the debt register.
+>
+> Then you have my word, on the human's standing word in docs/context.md, line 49:
+> - Close the workstream by the close playbook.
+> - Merge pull request 20 with a merge commit when all three host checks have passed at the head you merge.
+> - Release 0.11.0 by the release playbook, with its receipt. Never 1.0.
+> - If macOS is cancelled for want of a runner, with no step run, while Ubuntu and Windows passed: re-run that job once. If it is cancelled again, go on, and say so in the receipt. This covers the pull request's run and the run on the main version alike.
+> - If any check runs and fails, stop and tell me.
+> - For each run you may wait once in the background, up to 45 minutes.
+>
+> A runbook note after the release, if the playbook asks for one, has the same merge word.
+>
+> What the study holds of the trunk and the pelvis stays untouched: I am putting that to the human now. Tell me the merge commit and the receipt, and I check the public site.
+>
+> Save after each part, record first. If a limit comes near, save and write the state into the record's next action.

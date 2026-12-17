@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
-State revision: work-5
+State revision: work-6
 Status: Ready for user validation
-Current gate: The owner session's look at version 0.11.0, W8 on the screen, and its decision on the four proposed rows
-Next action: Owner session: look, measure the play, decide on the four rows, accept or not. Agent, after its word: take out or keep the rows, remove "Proposed" where accepted, then archive, merge and release only as it says.
+Current gate: The owner session accepted `b7cdccc`, 2026-12-17, with all four rows, and gave its word to close, merge and release 0.11.0
+Next action: Agent: what the olive wisp between the thighs is, into the debt register; close; merge pull request 20 when all three host checks passed; release 0.11.0 with its receipt; the runbook note.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`

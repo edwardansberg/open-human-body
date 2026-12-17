@@ -16,7 +16,7 @@ Passed. The five angles of shoulder, elbow and forearm in running's file are wri
 - W5, the head level within 2 degrees: not met by 1.1, as accepted before (TD-010); this goal changes nothing of it.
 - W6, the elbow as its source gives it: between 84.4 at 67 and 126.1 at 40 per cent, 105.1 in the mean, within half a degree of the measure at every per cent: Passed.
 - W7, the trunk's lean: unchanged, 3.1 degrees at every place: Passed.
-- W8, at least 12 poses a second on the screen: Pending. The builder's pane was not shown to anyone, and a hidden page draws about one frame a second. Reckoned only: to work a pose out took about 60 ms in that page with the five angles, and 72 with goal 10's arms, which drew 16 poses a second on screen. The owner session measures it.
+- W8, at least 12 poses a second on the screen: Pending. The builder's pane was not shown to anyone, and a hidden page draws about one frame a second. Reckoned only: to work a pose out took about 60 ms in that page with the five angles, and 72 with goal 10's arms, which drew 16 poses a second on screen. The owner session's own comparison, 2026-12-17, in a hidden page too, 40 poses each: 63 ms a pose at `b7cdccc`, 54 with running's file of version 0.10.0, which drew 16.4 poses a second on screen; from that it expects about 14. It accepted W8 as Pending and measures it once the page is on a screen; under 12, it comes back as a fix.
 
 ## A3: the numbers come from the data, and only the arms'
 
@@ -30,7 +30,7 @@ The abstract of Hinrichs' thesis (1982), ten other runners: the elbow opens twic
 
 ## The pictures
 
-At eight places of the stride, 0 to 87.5 per cent, from the side and from the front, at 380 by 719 and at 1280 by 800, 32 pictures, drawn by goal 10's `trial/w10.js` and kept outside the repository. The builder looked at all of them: each arm goes with the other leg, the elbows open and close, the hands stay beside the trunk, nothing passes through. In the panel at 380 by 719 nothing runs over the side, the rows of the arms are listed and each says that it is proposed; no error in the page's console.
+At eight places of the stride, 0 to 87.5 per cent, from the side and from the front, at 380 by 719 and at 1280 by 800, 32 pictures, drawn by goal 10's `trial/w10.js` and kept outside the repository. The builder looked at all of them: each arm goes with the other leg, the elbows open and close, the hands stay beside the trunk, nothing passes through. In the panel at 380 by 719 nothing runs over the side, the rows of the arms are listed; no error in the page's console.
 
 ## A4: a fresh reader's look
 
@@ -58,7 +58,7 @@ The sample is a watcher's expectation; it moved no angle.
 - "and back past the hip": no. At its furthest back the hand's middle lies 6 cm in front of the hip joints. The elbow goes behind the back. The owner session let the sample give way here too.
 - "toward the middle but not across it": as drawn.
 - "Left and right look the same, half a stride apart": as drawn, by the mean of his two arms.
-- "The muscles of the shoulder take turns, front and back": as the proposed rows have it, from Hinrichs; Pontzer found them firing nearly together, and the rows say so.
+- "The muscles of the shoulder take turns, front and back": as the rows have it, from Hinrichs; Pontzer found them firing nearly together, and the rows say so.
 
 ## The whole
 

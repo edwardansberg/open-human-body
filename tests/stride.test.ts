@@ -578,6 +578,11 @@ describe('running, as the file has it', () => {
   it('marks the arm by the turns of its own swing and bend, 10 per cent either side, as the thesis has them in words', () => {
     const rows = running.muscles.filter((row) => row.of === 'arm');
     expect(rows.map((row) => row.source.split(':')[0])).toEqual(['hinrichs', 'hinrichs', 'hinrichs', 'hinrichs']);
+    // Accepted on 2026-12-17: no row calls itself proposed any more, and each still says what is the builder's.
+    for (const row of rows) {
+      expect(row.note).not.toMatch(/proposed|accepted/i);
+      expect(row.note).toMatch(/the builder's (width|reading)/);
+    }
     // The arm was measured furthest back at 91 and furthest forward at 25; the elbow is bent most at 40 and stops opening at 16 and 67.
     const swing = armMeasures.mean['shoulder flexion'];
     expect(swing.indexOf(Math.min(...swing))).toBe(91);
