@@ -13,7 +13,7 @@ Date: 2026-12-17. Status: Completed. Accepted by the owner session at `64ac685`.
 ## Checked
 
 - Your checks on a clean copy of `64ac685` and on screen, and mine before it: in the archive's record.
-- The host's jobs on `64ac685`, read at the close: Ubuntu and Windows Passed; macOS Pending.
+- The host's jobs on `64ac685`, read at the close: Ubuntu and Windows Passed; macOS Pending. By your word the merge waits until all three have passed at the merged head.
 - Not measured by anyone: the deep breath's played clock and drawn rate.
 
 ## Your next step

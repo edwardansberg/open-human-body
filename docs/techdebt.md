@@ -155,7 +155,7 @@ Problem and impact: `public/data/joints.json` has no joint for the pelvis, so in
 Accepted remedy: none now. A joint for the pelvis is a change of the code and of the joints' data, not of a movement's file; `docs/dev/add-an-animation.md`, "What the model lacks", says how a file gives the pelvis's angles meanwhile, as a `says` track or a `notShown` entry.
 Reason for postponement: the owner session, 2026-12-17, at `64ac685`: "Open a debt item for the pelvis's missing joint, with what it blocks." Goal 10's plan left "the pelvis as a joint" out of the goal.
 Revisit trigger: a goal that gives the model a pelvis that moves; a user or the owner finds the still pelvis misleading.
-Evidence: goal 10's [ground](workstreams/archive/2026/2026-12-17-feat-arms-core-back/ground.md), the model's joints, and its [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), W11 in "Slice 3" and "Slice 4".
+Evidence: goal 10's [ground](workstreams/archive/2026/2026-12-17-feat-arms-core-back/ground.md), the model's joints, and its [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), W11 in "Slice 3" and, for running, in "Slice 5".
 Dependencies and cautions: a turn of the trunk also costs time. A trunk whose angle changes at every pose bends the whole spine again; measured in walking, each pose took about twice as long (running's "Not shown" and its source). TD-003 and TD-005 depend on this item.
 
 ## Resolved or Closed Debt
