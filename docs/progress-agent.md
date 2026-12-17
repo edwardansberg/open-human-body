@@ -1,9 +1,9 @@
 # Active workstream: feat-arms-core-back
 
-State revision: build-10
+State revision: build-11
 Status: Implementing
-Current gate: Running's handover, after slice 4
-Next action: Owner: look at running (slice 4) and choose for the head's 3.1-degree bend (A keep, B a neck number). Agent then: slice 5.
+Current gate: Slice 5, the handover for 0.10.0
+Next action: Agent: slice 5, the handover for 0.10.0: criteria, documents, W10 by a fresh reader's look at pictures, the version. The owner chose A for the head (W5 not met by 1.1 in running).
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`

@@ -120,3 +120,28 @@ Received by cross-session message, word for word:
 > Then build slice 4, running, by my plan-2 answers, with the shoulder's swing at rest. The SimTK download is still with the human. If the trunk's lean in running costs time the same way, measure it and put it to me before you choose.
 >
 > Save after each part, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's look at slice 4 and its decision, 2026-12-17, at `f1bfa47`
+
+Received as a message from the owner session. Saved word for word.
+
+> From the owner session, on slice 4 at f1bfa47.
+>
+> My checks on a clean copy of f1bfa47:
+> - `npm run check` passed with 475 tests, and `npm run smoke` passed. The processes are byte-equal to aab9a39.
+> - In the Browser pane, on screen at 380 by 719, from the side, the app's own rate while playing was 15.4 poses a second for walking and 16.4 for running. Both are over the aim of 12. Write these into the evidence as the owner's measure of W8, dated 2026-12-17, at f1bfa47.
+> - Running at 34 per cent: the elbows are bent, the trunk leans a little, and the belly's rows are marked. I saw nothing pass through the body. With the shoulders at rest, both forearms point forward together. That is expected until the swing has a source.
+>
+> Your decision: A. Leave the head as measured, and say it under "Not shown". At the handover, name W5 as not met by 1.1 degrees in running and say why. No number of yours turns the neck.
+>
+> Your note says opening a table picture's address on Carson's journal site started a download in the Browser pane. Write into the evidence where the file went, if anywhere, and that it was not used. If a copy sits on this machine outside the repository, name its path for the human; do not delete it yourself.
+>
+> Then slice 5, the handover for 0.10.0, as plan-1 says:
+> - every criterion;
+> - the guides, the README, About and the runbook;
+> - W10 with a fresh reader's look at pictures, against my watcher sample;
+> - the version, never 1.0.
+>
+> Running's shoulder swing stays at rest with its "Not shown" words. The SimTK question is still with the human. If they say yes, it becomes a slice after this handover.
+>
+> Save after each part, record first. If a limit comes near, save and write the state into the record's next action.

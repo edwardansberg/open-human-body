@@ -265,3 +265,16 @@ On 2026-12-17, at `ef41c8e`, two readers read the change: one for numbers, sourc
 - Walking's test title said it moves the trunk; renamed. A new test pins the sources of running's trunk rows, their notes, and the crossing, the trapezius and deltoid, and the head's 6.1 under "Not shown".
 
 After the fixes: `npm run check` 475 Passed, `npm run smoke` Passed.
+
+### The owner's look, and the head left as measured
+
+From the owner session's message of 2026-12-17 at `f1bfa47`, saved in [approval](approval.md):
+
+- The owner's checks on a clean copy of `f1bfa47`: `npm run check` Passed, 475 tests; `npm run smoke` Passed; the processes byte-equal to `aab9a39`.
+- W8, the owner's measure, 2026-12-17, at `f1bfa47`: in the Browser pane on screen at 380 by 719, from the side, the app's own rate while playing was 15.4 poses a second for walking and 16.4 for running. Both over the aim of 12: Passed.
+- The owner's look at running at 34 per cent: the elbows bent, the trunk leaning a little, the belly's rows marked, nothing seen passing through the body; both forearms point forward together, as the shoulders are at rest until the swing has a source.
+- The head: the owner chose A. It is left as measured, bent forward by 3.1 degrees with the lean, and "Not shown" says so with the number. W5 in running: not met, by 1.1 degrees beyond the yardstick of 2, because the neck is held at rest and no text gives its angle in running; no number of the builder's turns the neck.
+
+### Where the table picture's download went
+
+The builder opened the address of Carson 2024's Table 1 picture on the journal's site at 14:32:24 UTC on 2026-12-17; the pane answered at 14:32:26 that the navigation was denied or failed. The builder searched the user's Downloads, Desktop, Documents and Pictures folders, the app's data folders and the temporary folder for files written from 14:32 to 14:34. One was found, written at 14:32:26, 299,847 bytes, in the app's folder of unfinished downloads: `%LOCALAPPDATA%\Claude-Data\<the app's profile folder>\downloads-under-way\49308\`, a file named by a random id. Nothing was found in Downloads. The builder did not open, read, move or delete it, and nothing of it was used: Table 1 was read as text on PubMed Central. The full path is given to the human through the owner; removing it is the human's.
