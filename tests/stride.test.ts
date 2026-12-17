@@ -538,20 +538,29 @@ describe('running, as the file has it', () => {
   const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
   const track = (joint: string) => running.tracks.find((t) => t.joint === joint)!;
 
-  it('moves the legs, the elbows and the trunk, and nothing that the model lacks', () => {
+  it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
     expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion']);
-    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'elbow flexion']);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'shoulder medial rotation', 'elbow flexion', 'forearm pronation']);
   });
 
-  it('holds the elbows at 92 degrees and the trunk leaned by 3.1, and leaves the shoulders at rest', () => {
-    for (let at = 0; at < 100; at += 0.5) {
-      expect(turn(at, 'right-elbow', 'flexion')).toBeCloseTo(92, 6);
-      expect(turn(at, 'left-elbow', 'flexion')).toBeCloseTo(92, 6);
-      expect(turn(at, 'trunk', 'flexion')).toBeCloseTo(3.1, 6);
+  it('swings each arm against the leg of the other side, as the one runner did, and holds the trunk leaned by 3.1', () => {
+    const at = Array.from({ length: 100 }, (_, i) => i);
+    const most = (jointId: string, axis: string, sign: 1 | -1) => at.reduce((best, i) => (sign * turn(i, jointId, axis) > sign * turn(best, jointId, axis) ? i : best), 0);
+    // Furthest back together with the thigh of the other side; furthest forward 8 per cent before it, the named exception.
+    expect(Math.abs(most('right-shoulder', 'flexion', -1) - most('left-hip', 'flexion', -1))).toBeLessThanOrEqual(2);
+    expect(most('left-hip', 'flexion', 1) - most('right-shoulder', 'flexion', 1)).toBe(8);
+    for (const i of at) {
+      // The upper arm stays behind its place at rest and within the shoulder's reach; the elbow opens and closes.
+      expect(turn(i, 'right-shoulder', 'flexion')).toBeGreaterThanOrEqual(-45);
+      expect(turn(i, 'right-shoulder', 'flexion')).toBeLessThan(-15);
+      expect(turn(i, 'right-elbow', 'flexion')).toBeGreaterThan(84);
+      expect(turn(i, 'right-elbow', 'flexion')).toBeLessThan(126.5);
+      expect(turn(i, 'left-elbow', 'flexion')).toBeCloseTo(turn((i + 50) % 100, 'right-elbow', 'flexion'), 6);
+      expect(turn(i, 'trunk', 'flexion')).toBeCloseTo(3.1, 6);
     }
-    expect(running.tracks.some((t) => t.joint === 'shoulder' || t.joint === 'neck')).toBe(false);
-    expect(running.notShown.some((item) => item.says.startsWith('The shoulders do not swing the arms') && /wait for a source/.test(item.says))).toBe(true);
+    expect(running.tracks.some((t) => t.joint === 'neck')).toBe(false);
+    expect(running.notShown.some((item) => item.says.startsWith('The arms are one runner\'s') && /uncertain by about 5 degrees/.test(item.says) && item.source.startsWith('hamner: '))).toBe(true);
     expect(running.notShown.some((item) => item.says.startsWith('The trunk leans forward by 4.9 degrees') && /preece: /.test(item.source))).toBe(true);
     expect(running.notShown.some((item) => item.says.startsWith('The trunk does not turn') && /pontzer: /.test(item.source) && /lang: /.test(item.source))).toBe(true);
   });

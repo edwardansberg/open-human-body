@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Twelve items, 2026-12-17
+Status: Twelve active items and one resolved, 2026-12-17
 
-Last substantive update: 2026-12-17, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-17, in goal 11: TD-009 resolved and TD-013 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -106,18 +106,6 @@ Revisit trigger: a way for a part to keep its shape while it follows a sheet tha
 Evidence: goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), "Slice 1", for the 39 points; [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "The fifth mark of P5: a wider band, tried as the owner asked", "What the organs under the dome do, found while measuring" and "The heart in the deep breath, found by a reader"; `docs/workstreams/archive/2026/2026-12-16-feat-processes/trial/deep-bands.json` and `deep-organs.json`.
 Dependencies and cautions: the 75 mm of the band in the deep breath's file are the widest that leave the dome's 30 mm whole; a number that moves a part is not chosen to make the mark pass. TD-007 is the same file's other open point.
 
-### TD-009: Running's arms do not swing
-
-State: Deferred
-Area: predefined movements, running
-Date: 2026-12-17
-Problem and impact: in `src/content/animations/running.json` the elbows are held at 92 degrees (Yegian and others, 2019) and the shoulders stay at rest, because no text that could be read gives the shoulder's swing in running in degrees. Both forearms point forward together through the whole stride; a watcher expects the arms to swing further than in walking, each opposite its leg. The fresh reader of goal 10's pictures found it the first thing wrong. Running's "Not shown" says that the arms wait for a source.
-Accepted remedy: none now. A source with the shoulder's angles through a stride of running at about 3.5 metres a second. The one found is a data download, SimTK's `nmbl_running` (Hamner and Delp), whose download is the human's to allow.
-Reason for postponement: the owner session, 2026-12-17, at `f1bfa47`: "Running's shoulder swing stays at rest with its "Not shown" words. The SimTK question is still with the human. If they say yes, it becomes a slice after this handover."
-Revisit trigger: the human's answer on the download; an open text with the swing in degrees.
-Evidence: goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), "Slice 4" and "Slice 5"; its [sources](workstreams/archive/2026/2026-12-17-feat-arms-core-back/sources.md).
-Dependencies and cautions: Arellano and Kram (2014) have the hands cross a little in front of the trunk; `tests/watcher.test.ts` holds that no hand passes the body's middle line, so a crossing cannot be drawn without changing that test.
-
 ### TD-010: In running the head bends with the trunk's lean
 
 State: Deferred
@@ -158,6 +146,25 @@ Revisit trigger: a goal that gives the model a pelvis that moves; a user or the 
 Evidence: goal 10's [ground](workstreams/archive/2026/2026-12-17-feat-arms-core-back/ground.md), the model's joints, and its [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), W11 in "Slice 3" and, for running, in "Slice 5".
 Dependencies and cautions: a turn of the trunk also costs time. A trunk whose angle changes at every pose bends the whole spine again; measured in walking, each pose took about twice as long (running's "Not shown" and its source). TD-003 and TD-005 depend on this item.
 
+### TD-013: What the running arms' study holds of the trunk and the pelvis is not opened
+
+State: Open question to the human
+Area: predefined movements, running
+Date: 2026-12-17
+Problem and impact: the file that gave running's arms also has columns for the trunk's lean, side bend and turn against the pelvis and for the pelvis's own lean, drop and turn. The human's yes covers the arms' angles and nothing else of that data, so nothing of these columns is in the app, the notes or the plan. In the app running's trunk does not turn and the pelvis stands still.
+Accepted remedy: none. The question is the human's: may the trunk's and the pelvis's angles of this runner, or of more runners of the study, be worked out and used as the arms' were? It needs the human's own word.
+Reason for postponement: the owner session, 2026-12-17, at `87decda`: the questions are not put to the human now; they are named here as open, with no number.
+Revisit trigger: the human's word; a goal that gives the model a pelvis that moves (TD-012).
+Evidence: goal 11's [plan](workstreams/active/feat-running-arms/plan.md), "Questions for the human".
+Dependencies and cautions: one runner's trunk would be drawn over other runners' legs. Drawing a trunk that turns slows the play (TD-012). The pelvis's lean of this runner would not replace TD-003's number cleanly: the legs' data set has its own marker files for that. The study has no column for the neck or the head, so TD-010 stays.
+
 ## Resolved or Closed Debt
 
-No items yet.
+### TD-009: Running's arms did not swing
+
+State: Resolved, 2026-12-17, goal 11, on the owner session's acceptance of its handover
+Area: predefined movements, running
+Problem: the elbows were held at 92 degrees and the shoulders stood at rest, because no text that could be read gives the shoulder's swing in running in degrees.
+Remedy: the arms' angles of one measured runner, worked out from the data of Hamner and Delp (2013), which the human allowed and fetched.
+What stays: one runner, the mean of his two arms, and a zero uncertain by about 5 degrees; running's "Not shown" says so. A crossing of the hands before the trunk, as Arellano and Kram (2014) have it, is not drawn; `tests/watcher.test.ts` holds that no hand passes the body's middle line.
+Evidence: goal 11's [sources](workstreams/active/feat-running-arms/sources.md); before it goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md).

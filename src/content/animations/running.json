@@ -1,9 +1,10 @@
 {
   "id": "running",
   "name": "Running",
-  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's. The elbows are held bent as one paper measured runners, and the trunk leans by the least lean that another found; the shoulders do not swing the arms yet, for no text that could be read gives their degrees. Two more papers mark the muscles of the lower back and the belly.",
+  "about": "One stride of running at 3.5 metres a second, from the landing of the right foot to its next landing. The angles of hip, knee and ankle are the mean of 39 measured runners. The thigh is drawn 14 degrees further back than the hip was measured, because a runner's pelvis leans forward and this model's stands upright: that number is not measured. It, the toes' bend, the body's height and the curve between the measured moments are this app's. The arms are one other runner's, the mean of his two arms as a second study measured them: one man, not a mean of many. The trunk leans by the least lean that a paper found. Two more papers mark the muscles of the lower back and the belly.",
   "sources": {
     "fukuchi": "Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte, A public dataset of running biomechanics and the effects of running speed on lower extremity kinematics and kinetics, PeerJ 5:e3298, 2017; the data at Figshare, version 5, https://doi.org/10.6084/m9.figshare.4543435.v5. Licence CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Changes: the mean over the runners and both legs was taken and rounded, at 3.5 m/s; 14 degrees were taken off the hip's angle; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/measures.json; none of the data set's own files is in the app",
+    "hamner": "Samuel R. Hamner and Scott L. Delp, Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds, Journal of Biomechanics 46(4):780-787, 2013. The data at SimTK, project nmbl_running, https://simtk.org/projects/nmbl_running: the file of subject 01, read on 2026-12-17; the paper itself was not read. Copyright (c) 2013 Stanford University, MIT licence, https://opensource.org/license/mit. Changes: the arms' angles were turned into this model's, the mean over 11 strides of the right arm and 12 of the left, at 3 and 4 metres a second, was taken and rounded; between the means that this file keeps the curve is this app's. The means are in this app's file tools/running/arm-measures.json; none of the study's own files is in the app",
     "novacheck": "Tom F. Novacheck, The biomechanics of running, Gait and Posture 7 (1998) 77-95, Elsevier. Read on 2026-12-04 and again on 2026-12-10 as text from a copy on a physiotherapist's site, not the publisher's; its figures were not read. Not under an open licence; cited for facts, by its section",
     "yegian": "Yegian AK, Tucker Y, Gillinov S and Lieberman DE, Straight arm walking, bent arm running: gait-specific elbow angles, Journal of Experimental Biology 222(13):jeb197228, 2019, doi 10.1242/jeb.197228; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
     "pontzer": "Pontzer H, Holloway JH, Raichlen DA and Lieberman DE, Control and function of arm swing in human walking and running, Journal of Experimental Biology 212(4):523-534, 2009, doi 10.1242/jeb.024927; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
@@ -180,11 +181,153 @@
       ]
     },
     {
+      "joint": "shoulder",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": -41.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 0 per cent of the stride: -41.19 degrees from this model's rest, below zero is back" },
+        { "at": 5, "degrees": -36.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 5 per cent of the stride: -36.37 degrees from this model's rest, below zero is back" },
+        { "at": 10, "degrees": -28.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 10 per cent of the stride: -28.59 degrees from this model's rest, below zero is back" },
+        { "at": 15, "degrees": -19.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 15 per cent of the stride: -19.25 degrees from this model's rest, below zero is back" },
+        { "at": 20, "degrees": -16.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 20 per cent of the stride: -16.08 degrees from this model's rest, below zero is back" },
+        { "at": 25, "degrees": -15.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 25 per cent of the stride: -15.75 degrees from this model's rest, below zero is back" },
+        { "at": 30, "degrees": -16.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 30 per cent of the stride: -16.16 degrees from this model's rest, below zero is back" },
+        { "at": 35, "degrees": -17.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 35 per cent of the stride: -17.57 degrees from this model's rest, below zero is back" },
+        { "at": 40, "degrees": -19.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 40 per cent of the stride: -19.10 degrees from this model's rest, below zero is back" },
+        { "at": 45, "degrees": -20.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 45 per cent of the stride: -20.29 degrees from this model's rest, below zero is back" },
+        { "at": 50, "degrees": -22.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 50 per cent of the stride: -22.11 degrees from this model's rest, below zero is back" },
+        { "at": 55, "degrees": -23.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 55 per cent of the stride: -23.73 degrees from this model's rest, below zero is back" },
+        { "at": 56, "degrees": -23.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 56 per cent of the stride: -23.80 degrees from this model's rest, below zero is back" },
+        { "at": 60, "degrees": -23.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 60 per cent of the stride: -23.59 degrees from this model's rest, below zero is back" },
+        { "at": 65, "degrees": -24.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 65 per cent of the stride: -24.61 degrees from this model's rest, below zero is back" },
+        { "at": 70, "degrees": -28, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 70 per cent of the stride: -27.99 degrees from this model's rest, below zero is back" },
+        { "at": 75, "degrees": -33.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 75 per cent of the stride: -33.57 degrees from this model's rest, below zero is back" },
+        { "at": 80, "degrees": -39.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 80 per cent of the stride: -39.69 degrees from this model's rest, below zero is back" },
+        { "at": 85, "degrees": -43.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 85 per cent of the stride: -43.71 degrees from this model's rest, below zero is back" },
+        { "at": 90, "degrees": -45, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 90 per cent of the stride: -45.04 degrees from this model's rest, below zero is back, held at the model's limit of 45" },
+        { "at": 95, "degrees": -44.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder forward and back at 95 per cent of the stride: -44.31 degrees from this model's rest, below zero is back" }
+      ]
+    },
+    {
+      "joint": "shoulder",
+      "axis": "abduction",
+      "keys": [
+        { "at": 0, "degrees": 7.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 0 per cent of the stride: 7.81 degrees further out than at this model's rest" },
+        { "at": 1, "degrees": 7.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 1 per cent of the stride: 7.80 degrees further out than at this model's rest" },
+        { "at": 5, "degrees": 7.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 5 per cent of the stride: 7.93 degrees further out than at this model's rest" },
+        { "at": 10, "degrees": 8.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 10 per cent of the stride: 8.15 degrees further out than at this model's rest" },
+        { "at": 14, "degrees": 8.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 14 per cent of the stride: 8.25 degrees further out than at this model's rest" },
+        { "at": 15, "degrees": 8.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 15 per cent of the stride: 8.24 degrees further out than at this model's rest" },
+        { "at": 20, "degrees": 7.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 20 per cent of the stride: 7.45 degrees further out than at this model's rest" },
+        { "at": 25, "degrees": 6.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 25 per cent of the stride: 6.07 degrees further out than at this model's rest" },
+        { "at": 30, "degrees": 5.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 30 per cent of the stride: 5.30 degrees further out than at this model's rest" },
+        { "at": 35, "degrees": 5.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 35 per cent of the stride: 5.85 degrees further out than at this model's rest" },
+        { "at": 40, "degrees": 7.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 40 per cent of the stride: 7.21 degrees further out than at this model's rest" },
+        { "at": 44, "degrees": 7.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 44 per cent of the stride: 7.65 degrees further out than at this model's rest" },
+        { "at": 45, "degrees": 7.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 45 per cent of the stride: 7.63 degrees further out than at this model's rest" },
+        { "at": 50, "degrees": 7.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 50 per cent of the stride: 7.34 degrees further out than at this model's rest" },
+        { "at": 55, "degrees": 7.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 55 per cent of the stride: 7.05 degrees further out than at this model's rest" },
+        { "at": 60, "degrees": 6.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 60 per cent of the stride: 6.17 degrees further out than at this model's rest" },
+        { "at": 64, "degrees": 5.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 64 per cent of the stride: 5.72 degrees further out than at this model's rest" },
+        { "at": 65, "degrees": 5.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 65 per cent of the stride: 5.77 degrees further out than at this model's rest" },
+        { "at": 70, "degrees": 7.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 70 per cent of the stride: 7.48 degrees further out than at this model's rest" },
+        { "at": 75, "degrees": 9.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 75 per cent of the stride: 9.76 degrees further out than at this model's rest" },
+        { "at": 80, "degrees": 11, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 80 per cent of the stride: 11.01 degrees further out than at this model's rest" },
+        { "at": 83, "degrees": 11.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 83 per cent of the stride: 11.20 degrees further out than at this model's rest" },
+        { "at": 85, "degrees": 11.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 85 per cent of the stride: 11.06 degrees further out than at this model's rest" },
+        { "at": 90, "degrees": 9.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 90 per cent of the stride: 9.84 degrees further out than at this model's rest" },
+        { "at": 95, "degrees": 8.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the shoulder sideways at 95 per cent of the stride: 8.50 degrees further out than at this model's rest" }
+      ]
+    },
+    {
+      "joint": "shoulder",
+      "axis": "medial rotation",
+      "keys": [
+        { "at": 0, "degrees": 3.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 0 per cent of the stride: 3.78 degrees turned in from this model's rest" },
+        { "at": 5, "degrees": 4.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 5 per cent of the stride: 4.25 degrees turned in from this model's rest" },
+        { "at": 10, "degrees": 4.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 10 per cent of the stride: 4.88 degrees turned in from this model's rest" },
+        { "at": 15, "degrees": 6.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 15 per cent of the stride: 6.13 degrees turned in from this model's rest" },
+        { "at": 20, "degrees": 4.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 20 per cent of the stride: 4.77 degrees turned in from this model's rest" },
+        { "at": 24, "degrees": 4.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 24 per cent of the stride: 4.14 degrees turned in from this model's rest" },
+        { "at": 25, "degrees": 4.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 25 per cent of the stride: 4.22 degrees turned in from this model's rest" },
+        { "at": 30, "degrees": 5.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 30 per cent of the stride: 5.51 degrees turned in from this model's rest" },
+        { "at": 35, "degrees": 6.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 35 per cent of the stride: 6.67 degrees turned in from this model's rest" },
+        { "at": 40, "degrees": 8.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 40 per cent of the stride: 8.29 degrees turned in from this model's rest" },
+        { "at": 45, "degrees": 10, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 45 per cent of the stride: 10.01 degrees turned in from this model's rest" },
+        { "at": 50, "degrees": 10.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 50 per cent of the stride: 10.62 degrees turned in from this model's rest" },
+        { "at": 55, "degrees": 11, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 55 per cent of the stride: 11.00 degrees turned in from this model's rest" },
+        { "at": 58, "degrees": 11.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 58 per cent of the stride: 11.22 degrees turned in from this model's rest" },
+        { "at": 60, "degrees": 11.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 60 per cent of the stride: 11.18 degrees turned in from this model's rest" },
+        { "at": 64, "degrees": 10.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 64 per cent of the stride: 10.93 degrees turned in from this model's rest" },
+        { "at": 65, "degrees": 11, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 65 per cent of the stride: 10.97 degrees turned in from this model's rest" },
+        { "at": 70, "degrees": 12.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 70 per cent of the stride: 12.06 degrees turned in from this model's rest" },
+        { "at": 72, "degrees": 12.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 72 per cent of the stride: 12.27 degrees turned in from this model's rest" },
+        { "at": 75, "degrees": 11.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 75 per cent of the stride: 11.65 degrees turned in from this model's rest" },
+        { "at": 80, "degrees": 9.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 80 per cent of the stride: 9.27 degrees turned in from this model's rest" },
+        { "at": 85, "degrees": 7.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 85 per cent of the stride: 7.23 degrees turned in from this model's rest" },
+        { "at": 90, "degrees": 5.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 90 per cent of the stride: 5.55 degrees turned in from this model's rest" },
+        { "at": 95, "degrees": 4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 95 per cent of the stride: 3.99 degrees turned in from this model's rest" },
+        { "at": 98, "degrees": 3.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the arm's turn at 98 per cent of the stride: 3.62 degrees turned in from this model's rest" }
+      ]
+    },
+    {
       "joint": "elbow",
       "axis": "flexion",
       "keys": [
-        { "at": 0, "degrees": 92, "source": "yegian: Results, running with the arms bent as runners bend them, the elbow bent by 1.61 radians on average, about 92 degrees, as the builder's readers read it; held through the stride, as its range is given only in a figure" },
-        { "at": 50, "degrees": 92, "source": "yegian: Results, the mean bend of the elbow in running, held as at 0" }
+        { "at": 0, "degrees": 108.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 0 per cent of the stride: 108.76 degrees from a straight arm" },
+        { "at": 5, "degrees": 106.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 5 per cent of the stride: 106.46 degrees from a straight arm" },
+        { "at": 10, "degrees": 100.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 10 per cent of the stride: 100.38 degrees from a straight arm" },
+        { "at": 15, "degrees": 93.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 15 per cent of the stride: 93.48 degrees from a straight arm" },
+        { "at": 16, "degrees": 93.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 16 per cent of the stride: 93.36 degrees from a straight arm" },
+        { "at": 20, "degrees": 97.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 20 per cent of the stride: 97.79 degrees from a straight arm" },
+        { "at": 25, "degrees": 107, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 25 per cent of the stride: 106.99 degrees from a straight arm" },
+        { "at": 30, "degrees": 115.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 30 per cent of the stride: 115.85 degrees from a straight arm" },
+        { "at": 35, "degrees": 123.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 35 per cent of the stride: 123.24 degrees from a straight arm" },
+        { "at": 40, "degrees": 126.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 40 per cent of the stride: 126.14 degrees from a straight arm" },
+        { "at": 45, "degrees": 123, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 45 per cent of the stride: 122.96 degrees from a straight arm" },
+        { "at": 50, "degrees": 116.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 50 per cent of the stride: 116.18 degrees from a straight arm" },
+        { "at": 55, "degrees": 106.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 55 per cent of the stride: 106.81 degrees from a straight arm" },
+        { "at": 60, "degrees": 94.7, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 60 per cent of the stride: 94.72 degrees from a straight arm" },
+        { "at": 65, "degrees": 85.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 65 per cent of the stride: 85.36 degrees from a straight arm" },
+        { "at": 67, "degrees": 84.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 67 per cent of the stride: 84.41 degrees from a straight arm" },
+        { "at": 70, "degrees": 86.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 70 per cent of the stride: 86.25 degrees from a straight arm" },
+        { "at": 75, "degrees": 93.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 75 per cent of the stride: 93.05 degrees from a straight arm" },
+        { "at": 80, "degrees": 99.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 80 per cent of the stride: 99.53 degrees from a straight arm" },
+        { "at": 85, "degrees": 103.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 85 per cent of the stride: 103.87 degrees from a straight arm" },
+        { "at": 90, "degrees": 106.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 90 per cent of the stride: 106.48 degrees from a straight arm" },
+        { "at": 95, "degrees": 108.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 95 per cent of the stride: 108.06 degrees from a straight arm" },
+        { "at": 98, "degrees": 108.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 98 per cent of the stride: 108.33 degrees from a straight arm" },
+        { "at": 99, "degrees": 108.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the elbow at 99 per cent of the stride: 108.26 degrees from a straight arm" }
+      ]
+    },
+    {
+      "joint": "forearm",
+      "axis": "pronation",
+      "keys": [
+        { "at": 0, "degrees": 106.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 0 per cent of the stride: 106.38 degrees from this model's rest, the palm forward" },
+        { "at": 5, "degrees": 105.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 5 per cent of the stride: 105.88 degrees from this model's rest, the palm forward" },
+        { "at": 10, "degrees": 104.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 10 per cent of the stride: 104.49 degrees from this model's rest, the palm forward" },
+        { "at": 15, "degrees": 107.8, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 15 per cent of the stride: 107.81 degrees from this model's rest, the palm forward" },
+        { "at": 18, "degrees": 108.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 18 per cent of the stride: 108.85 degrees from this model's rest, the palm forward" },
+        { "at": 20, "degrees": 108.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 20 per cent of the stride: 108.17 degrees from this model's rest, the palm forward" },
+        { "at": 25, "degrees": 106.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 25 per cent of the stride: 106.49 degrees from this model's rest, the palm forward" },
+        { "at": 26, "degrees": 106.4, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 26 per cent of the stride: 106.44 degrees from this model's rest, the palm forward" },
+        { "at": 30, "degrees": 107, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 30 per cent of the stride: 106.95 degrees from this model's rest, the palm forward" },
+        { "at": 35, "degrees": 108.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 35 per cent of the stride: 108.19 degrees from this model's rest, the palm forward" },
+        { "at": 40, "degrees": 107.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 40 per cent of the stride: 107.07 degrees from this model's rest, the palm forward" },
+        { "at": 44, "degrees": 106.5, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 44 per cent of the stride: 106.50 degrees from this model's rest, the palm forward" },
+        { "at": 45, "degrees": 106.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 45 per cent of the stride: 106.55 degrees from this model's rest, the palm forward" },
+        { "at": 50, "degrees": 108, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 50 per cent of the stride: 108.04 degrees from this model's rest, the palm forward" },
+        { "at": 55, "degrees": 111, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 55 per cent of the stride: 110.96 degrees from this model's rest, the palm forward" },
+        { "at": 60, "degrees": 115.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 60 per cent of the stride: 115.10 degrees from this model's rest, the palm forward" },
+        { "at": 65, "degrees": 119.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 65 per cent of the stride: 119.62 degrees from this model's rest, the palm forward" },
+        { "at": 70, "degrees": 113.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 70 per cent of the stride: 113.30 degrees from this model's rest, the palm forward" },
+        { "at": 72, "degrees": 110.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 72 per cent of the stride: 110.91 degrees from this model's rest, the palm forward" },
+        { "at": 75, "degrees": 109.6, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 75 per cent of the stride: 109.62 degrees from this model's rest, the palm forward" },
+        { "at": 80, "degrees": 108.1, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 80 per cent of the stride: 108.08 degrees from this model's rest, the palm forward" },
+        { "at": 85, "degrees": 105.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 85 per cent of the stride: 105.85 degrees from this model's rest, the palm forward" },
+        { "at": 89, "degrees": 105.2, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 89 per cent of the stride: 105.24 degrees from this model's rest, the palm forward" },
+        { "at": 90, "degrees": 105.3, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 90 per cent of the stride: 105.26 degrees from this model's rest, the palm forward" },
+        { "at": 95, "degrees": 105.9, "source": "hamner: one runner, subject 01, the mean of both arms at 3 and 4 m/s, the forearm's turn at 95 per cent of the stride: 105.90 degrees from this model's rest, the palm forward" }
       ]
     },
     {
@@ -308,12 +451,20 @@
       "source": "builder: the toes' bend is set so that they lie on the floor; how the runners land is in the data set's table of the runners"
     },
     {
-      "says": "The shoulders do not swing the arms. Runners swing each arm forward and back with the leg of the other side, furthest forward near the other foot's landing, and their hands come a little across in front of the trunk; no text that could be read gives the swing in degrees, so the arms wait for a source. The elbows are held at 92 degrees: a runner's open and close, by a range that a text gives only in a figure.",
-      "source": "yegian: Results, the shoulder furthest forward near the other foot's contact, and the elbow's range only in a figure; pontzer: Results, the right arm forward with the left leg; arellano: the paper's account of normal arm swing, the hands crossing a little in front of the trunk, as the builder's readers read it"
+      "says": "The arms are one runner's, a man on a treadmill, and not the mean of many: no other measure of the shoulder's swing in running, in degrees, could be read. Both sides show the mean of his two arms at 3 and at 4 metres a second, each half a stride after the other. His own arms differ: the right shoulder swings through 34 degrees and the left through 26, and the right elbow is bent 10 degrees less. Where zero lies, at the shoulder and at the elbow, is uncertain by about 5 degrees. He bends his elbows more than others: 105 degrees in the mean of a stride, where eight other runners had 92.",
+      "source": "hamner: subject 01, the arms' angles at 3 and 4 m/s, and the zero counted from the two places of the shoulder's middle that the file gives; yegian: Results, the elbow's mean in running"
     },
     {
-      "says": "The forearms and the hands are left as they stand at rest: the forearm keeps its turn, and the wrist and the fingers do not move. No text that could be read gives them in running.",
-      "source": "builder: the forearm, the wrist and the fingers are held at rest, as the texts read give the elbow's bend alone (yegian: Results)"
+      "says": "Sources differ on where in the stride an arm is furthest forward. Here it is from 18 to 32 per cent after the landing of the foot on its side, as this runner was measured against his trunk; eight other runners had it near the landing of the other foot, at 50. The legs are other runners' too: the drawn arm is furthest forward 8 per cent of the stride before the thigh of the other side. This runner's upper arm never comes in front of the trunk's line and his hands stay on their own side, where in most runners the hands come a little across in front of the trunk.",
+      "source": "hamner: subject 01, the arms' angles at 3 and 4 m/s; yegian: Results, the shoulder furthest forward near the other foot's contact; arellano: the paper's account of normal arm swing, the hands crossing a little in front of the trunk, as the builder's readers read it; builder: the two moments compared in the app"
+    },
+    {
+      "says": "The hands move by the arms alone. A runner's upper trunk turns with the arms and carries the hands along; this trunk does not turn.",
+      "source": "hamner: the arms' angles are counted against the trunk; pontzer: Results, the turn of the shoulders' line; builder: the trunk's turn is not drawn"
+    },
+    {
+      "says": "The wrists and the fingers are left as they stand at rest, and so are the collarbones and the shoulder blades: the study's model of the arm has no angle for them.",
+      "source": "hamner: the study's model, in which the wrist is locked and the shoulder is one joint on the trunk"
     },
     {
       "says": "In the two times in the air no muscle of the trunk is marked. That is no rest: the belly's muscles were measured only while a foot was on the ground, and the lower back's two bursts end before each time in the air; no text read says what these muscles do there.",
@@ -340,7 +491,7 @@
       "source": "builder: the view is never moved by the app, so the body stays where it is"
     },
     {
-      "says": "One speed, 3.5 metres a second, and the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman. No runner runs like the mean, and this model wears no shoe.",
+      "says": "One speed, 3.5 metres a second. The legs are the mean of 39 runners on a treadmill in neutral shoes, 38 men and one woman; no runner runs like the mean, and this model wears no shoe.",
       "source": "fukuchi: the page of the data set and its table of the runners"
     },
     {

@@ -147,6 +147,32 @@ describe('the measures of running that are in the repository', () => {
     }
   });
 
+  it('have beside them the credit of the arms\' study, in the same four places', () => {
+    const root = join(__dirname, '..');
+    const read = (path: string) => readFileSync(join(root, path), 'utf8').replace(/\s+/g, ' ');
+    const running = JSON.parse(readFileSync(join(root, 'src/content/animations/running.json'), 'utf8')) as { sources: Record<string, string> };
+    const part = (text: string, from: string, to: string) => {
+      expect(text.indexOf(from), from).toBeGreaterThan(-1);
+      return text.slice(text.indexOf(from), text.indexOf(to, text.indexOf(from)));
+    };
+    const about = read('index.html');
+    const places = {
+      'running.json': running.sources.hamner!,
+      'the About dialog': part(about, 'https://simtk.org/projects/nmbl_running', '</li>'),
+      'DATA-LICENSE.md': part(read('DATA-LICENSE.md'), '## The arms in', '## The texts'),
+      'docs/data-sources.md': part(read('docs/data-sources.md'), '### The running arms of', '## Software'),
+    };
+    for (const [place, text] of Object.entries(places)) {
+      expect(text, place).toContain('Samuel R. Hamner and Scott L. Delp');
+      expect(text, place).toContain('Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds');
+      expect(text, place).toContain('https://simtk.org/projects/nmbl_running');
+      expect(text, place).toContain('https://opensource.org/license/mit');
+      expect(text, place).toMatch(/Copyright \(c\) 2013 Stanford University/);
+      expect(text, place).toMatch(/subject 01/);
+      expect(text, place).toMatch(/angles (of the arms )?(were|are) turned into this model's/);
+    }
+  });
+
   it('hold a hundred means for each curve and none of a single runner', () => {
     for (const curve of [measures.hip.mean, measures.hip.spread, measures.knee.mean, measures.knee.spread, measures.ankle.mean, measures.ankle.spread, measures.upwardForce.mean]) {
       expect(curve).toHaveLength(100);

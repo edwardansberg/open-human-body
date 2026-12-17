@@ -9,7 +9,7 @@
 //   node tools/running/arms.mjs <Subject01-latest.zip> --write    also writes tools/running/arm-measures.json
 //   node tools/running/arms.mjs <Subject01-latest.zip> --check    fails if that file is not what the data give
 //
-// The file is untrusted: its checksum is compared first, six of its files are read as plain text, and nothing of it
+// The file is untrusted: its checksum is compared first, five of its files are read as plain text, and nothing of it
 // is unpacked to the disk or run.
 //
 // What is worked out, and how:
@@ -39,7 +39,7 @@ export const LANDS = 50;
 const STEP = 400;
 /** The arm's angles in the order in which they are kept: this model's joint and axis. */
 export const ANGLES = [['shoulder', 'flexion'], ['shoulder', 'abduction'], ['shoulder', 'medial rotation'], ['elbow', 'flexion'], ['forearm', 'pronation']];
-export const nameOf = ([joint, axis]) => `${joint} ${axis}`;
+export const nameOf = (angle) => `${angle[0]} ${angle[1]}`;
 
 // ---- vectors and turns
 
@@ -191,7 +191,8 @@ export function armAtRest(joints, ends, side) {
 }
 
 /** The directions of this model's arm at the turns of its joints, in degrees from rest, made in the order of src/model/movement.ts. */
-export function drawnDirections(rest, [flexion, abduction, rotation, bend, turn]) {
+export function drawnDirections(rest, turns) {
+  const [flexion, abduction, rotation, bend, turn] = turns;
   const low = [rest.radius, rest.ulna].map((p) => minus(plus(rest.pivot, turned(minus(p, rest.pivot), rest.turn, turn * DEG)), rest.elbow));
   const all = (v, withBend) => turned(turned(turned(withBend ? turned(v, rest.bend, bend * DEG) : v, rest.rotation, rotation * DEG), rest.abduction, abduction * DEG), rest.flexion, flexion * DEG);
   const forearm = unit(all(middle(low[0], low[1]), true));
@@ -315,7 +316,7 @@ async function lowerEnds() {
   return ends;
 }
 
-/** The six files of the study that are read, out of the archive in the archive, kept in memory. */
+/** The five files of the study that are read, out of the archive in the archive, kept in memory. */
 function readArchive(path) {
   const bytes = readFileSync(path);
   const sum = createHash('sha256').update(bytes).digest('hex');
