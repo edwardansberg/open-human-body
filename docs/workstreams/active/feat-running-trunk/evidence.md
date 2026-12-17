@@ -54,3 +54,29 @@ Running against standing, from the markers alone:
 ## The 39 runners' files hold the sideways and turning angles of the hip
 
 From the first line of one of the 39 runners' files in the repository's ignored folder, read by a script kept elsewhere: each file has `hipAngX`, `hipAngY` and `hipAngZ` for each side at 2.5, 3.5 and 4.5 m/s. Today only `hipAngZ`, the bending, is used. The data set has no column for the pelvis itself.
+
+## Slice 1: the spine's bend on the graphics card
+
+Measured by the builder on 2026-12-18 on the slice's own code, uncommitted on top of `d7fad53` and committed as it was measured. The graphics card now bends every part that the spine carries as it draws it ([column-card.ts](/src/viewer/column-card.ts)); the main processor bends the limbs alone. The app's call `setColumnOnCard(false)` gives the old way back in the same page, so each check below draws or reads the same pose both ways.
+
+Points and directions, by test ([column-card.test.ts](/tests/column-card.test.ts)):
+- The card's arithmetic, copied in single precision, against `alongColumn`, at every stop of the spine, between them and beyond both ends, with the trunk and the neck bent every way: points differ by at most 0.0002 mm, directions by at most 0.00002 degrees. The bounds of the test: 0.05 mm and 0.1 degree.
+- The mover with the card against the mover without it, on the real skeleton and muscles, at 12 places of running and of walking with trial trunk and neck tracks: the card's points, put through the column, are the old points exactly; directions differ by at most 0.000002 degrees.
+
+Pictures, in the builder's preview, page at the pane's own size (464 by 693 pixels drawn), running with the trial trunk and neck tracks, the same pose drawn with the card and without it at 12 places of the stride:
+- Pixels that differ at all: 1,012 to 5,147 of 321,552, of about 74,000 lit by the body. Pixels that differ by more than 8 of 255 in a channel: 0 to 19. The largest difference: 7 to 22 of 255.
+- For scale, at 41.7 per cent: the same pose drawn twice the same way differs in 901 pixels (card) and 1,063 (main processor), by up to 11; the card against the main processor in 4,081, by up to 12; a step of a tenth of a per cent of the stride in 27,691, by up to 88. So the two ways differ by about what drawing the same pose twice does, and far less than the smallest step of the play.
+- Two pictures of that pose, card and main processor, at 380 by 719, were saved in the owner session's notes folder; by eye they are the same.
+
+Picking, hover and the Move mode's marks:
+- 192 points over the body at 10, 41.7 and 75 per cent: the same part under every point both ways, at the same distance to 0.01 mm. A click and the hover use the same pick. One pick took 10.5 to 11.2 ms with the card, 10.2 to 10.9 without.
+- The trunk turned 25 and bent 30 degrees by hand: the same 27 marked parts, the same state, and the same change of length in each of 400 parts that the spine carries, both ways.
+
+The gate, page at 380 by 719, device pixel ratio 2, `frame` of [trial/speed12.js](trial/speed12.js), medians of 24 frames, same page and build, card against main processor:
+- Running as released: pose 35.6 ms, drawing 19.9, frame 55.5; without the card 61.4.
+- Running with the trial trunk moving and the neck against it: 35.6, 20.1, frame 55.8; without the card 97.8.
+- Walking as released: frame 48.1; without the card 48.0.
+- Walking with the trial trunk turning and rocking and the neck against it: 28.6, 20.1, frame 48.5; without the card 90.1.
+- The gate was 63 ms, running as released before this goal. Running and walking with a moving trunk now take 55.8 and 48.5: Passed in the page. A moving trunk costs nothing more a frame. The owner's count on screen, the final word on W8, is Pending.
+
+Checks of the slice: typecheck, every test in two shards (488 tests), the build and the smoke check passed on 2026-12-18.

@@ -16,7 +16,7 @@ import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
 import { BodyModel, PROCESS_COLOURS, type PoseBuffers, type ProcessLook } from './viewer/body-model';
-import { Mover } from './viewer/mover';
+import { Mover, type ColumnCard } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
 
@@ -334,6 +334,22 @@ export class App {
    * and shows bones and muscles, which are what moves and what is marked.
    * Off: puts every joint back to rest.
    */
+  /** What the mover gives the graphics card for the spine's bend: the body model takes the column and each part's levels. */
+  private columnCard(): ColumnCard {
+    return { column: (step) => this.model.setColumn(step), levels: (index, levels) => this.model.setColumnLevels(index, levels) };
+  }
+
+  /**
+   * Whether the graphics card makes the spine's bend, as it does from the start, or the main processor, as before
+   * version 0.12.0. For a check that the two draw the same picture; the app never switches it itself.
+   */
+  setColumnOnCard(on: boolean): void {
+    if (!this.mover || this.mover.onCard() === on) return;
+    this.model.setColumn(null);
+    this.mover.setCard(on ? this.columnCard() : null);
+    this.viewer.invalidate();
+  }
+
   async setMoveMode(on: boolean, layers = true): Promise<void> {
     this.moveOn = on;
     this.moveLayersOwed = on && !layers;
@@ -350,7 +366,9 @@ export class App {
       this.moverLoading ??= (async () => {
         const response = await fetch(`${this.dataUrl}${this.catalog.index.movement.file}?v=${this.catalog.index.revision}`);
         if (!response.ok) throw new Error(`The server answered ${response.status}.`);
-        return new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
+        const mover = new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
+        mover.setCard(this.columnCard());
+        return mover;
       })();
       try {
         this.mover ??= await this.moverLoading;

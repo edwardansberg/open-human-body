@@ -5,6 +5,8 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import type { Mark } from '../content/movements';
 import type { Catalog } from '../model/catalog';
+import { alongColumn, type ColumnStep, type Shares } from '../model/movement';
+import { columnUniforms, drawsColumn, LEVEL_ATTRIBUTE, setColumn as putColumn } from './column-card';
 
 export type LayerStatus = 'idle' | 'loading' | 'ready' | 'error';
 
@@ -89,6 +91,19 @@ export interface PoseBuffers {
   changed(): void;
 }
 
+/** A part that the spine carries while the graphics card makes the spine's bend. */
+interface Carried {
+  levels: Shares;
+  /** The lowest and the highest level of its points. */
+  lo: number;
+  hi: number;
+  /** The sphere round its points as the main processor leaves them: bent by the limbs, not by the spine. */
+  limb: THREE.Sphere;
+  /** Its points with the spine's bend, worked out when something asks for them, and the bend they were worked out for. */
+  drawn: Float32Array | null;
+  drawnFor: number;
+}
+
 interface GroupMaterials {
   layer: string;
   /** Nearly see-through: what is not marked while the Move mode marks parts. */
@@ -132,6 +147,13 @@ export class BodyModel {
   private readonly twoSided = new Map<THREE.Material, THREE.Material[]>();
   private readonly poses = new Map<number, PoseBuffers>();
   private readonly loader: GLTFLoader;
+  /** The spine's bend as the graphics card has it: one table for every material of the body (column-card.ts). */
+  private readonly columnUniforms = columnUniforms();
+  /** The bent column; null at rest. */
+  private column: ColumnStep | null = null;
+  /** Counts each change of a carried part's points or of the column: drawn points are worked out again after one. */
+  private drawnCount = 0;
+  private readonly carried = new Map<number, Carried>();
 
   constructor(
     private readonly catalog: Catalog,
@@ -434,12 +456,128 @@ export class BodyModel {
       changed: () => {
         positions.needsUpdate = true;
         if (normals) normals.needsUpdate = true;
-        boxSphere(positions.array as Float32Array, geometry.boundingSphere!);
+        const carried = this.carried.get(index);
+        if (carried) {
+          boxSphere(positions.array as Float32Array, carried.limb);
+          carried.drawn = null;
+          this.drawnSphere(carried, geometry.boundingSphere!);
+        } else boxSphere(positions.array as Float32Array, geometry.boundingSphere!);
         this.onChange();
       },
     };
     this.poses.set(index, buffers);
     return buffers;
+  }
+
+  // ---- the spine's bend on the graphics card ---------------------------------
+
+  /**
+   * Gives a part that the spine carries its level at each point, for the graphics card. Its points stay as the main
+   * processor bends them, by the limbs alone; the card adds the spine's bend as it draws them. A click, the bounds
+   * and the lengths ask for the drawn points, which are worked out then.
+   */
+  setColumnLevels(index: number, levels: Shares): void {
+    const buffers = this.poseBuffers(index);
+    const mesh = this.meshes[index];
+    if (!buffers || !mesh) return;
+    const count = buffers.rest.length / 3;
+    const values = typeof levels === 'number' ? new Float32Array(count).fill(levels) : Float32Array.from(levels);
+    let lo = Infinity;
+    let hi = -Infinity;
+    for (const v of values) {
+      if (v < lo) lo = v;
+      if (v > hi) hi = v;
+    }
+    const geometry = mesh.geometry;
+    geometry.setAttribute(LEVEL_ATTRIBUTE, new THREE.BufferAttribute(values, 1));
+    const carried: Carried = { levels, lo: count > 0 ? lo : 0, hi: count > 0 ? hi : 0, limb: new THREE.Sphere(), drawn: null, drawnFor: -1 };
+    boxSphere(buffers.positions, carried.limb);
+    this.carried.set(index, carried);
+    this.drawnSphere(carried, geometry.boundingSphere ?? (geometry.boundingSphere = new THREE.Sphere()));
+    const sphere = new THREE.Sphere();
+    mesh.raycast = (raycaster, intersects) => {
+      if (!this.column) return THREE.Mesh.prototype.raycast.call(mesh, raycaster, intersects);
+      // The drawn sphere first, so that the points are worked out only for a part the ray may meet.
+      sphere.copy(geometry.boundingSphere!).applyMatrix4(mesh.matrixWorld);
+      if (!raycaster.ray.intersectsSphere(sphere)) return;
+      const attribute = geometry.getAttribute('position') as THREE.BufferAttribute;
+      const held = attribute.array;
+      attribute.array = this.drawnPoints(index);
+      try {
+        THREE.Mesh.prototype.raycast.call(mesh, raycaster, intersects);
+      } finally {
+        attribute.array = held;
+      }
+    };
+  }
+
+  /** The spine's bend for the graphics card: the bent column, or null at rest. */
+  setColumn(column: ColumnStep | null): void {
+    this.column = column;
+    this.drawnCount++;
+    putColumn(this.columnUniforms, column);
+    for (const [index, carried] of this.carried) {
+      const geometry = this.meshes[index]?.geometry;
+      if (geometry?.boundingSphere) this.drawnSphere(carried, geometry.boundingSphere);
+    }
+    this.onChange();
+  }
+
+  /** A part's points as they are drawn, with the spine's bend when the graphics card makes it. Its own points otherwise. Empty for a part that is not loaded. */
+  drawnPoints(index: number): Float32Array {
+    const buffers = this.poseBuffers(index);
+    if (!buffers) return new Float32Array(0);
+    const carried = this.carried.get(index);
+    if (!carried || !this.column) return buffers.positions;
+    if (!carried.drawn || carried.drawnFor !== this.drawnCount) {
+      carried.drawn = Float32Array.from(buffers.positions);
+      alongColumn(carried.drawn, undefined, this.column, carried.levels);
+      carried.drawnFor = this.drawnCount;
+    }
+    return carried.drawn;
+  }
+
+  /**
+   * A sphere that holds a carried part's drawn points, without working them out. Each point is placed by a blend of
+   * the two stops of the table on either side of its level; a blend of turns moves no point further from the
+   * sphere's middle than the turns do. So the middle is placed by the part's middle level, and the radius grows by
+   * the furthest that any stop between the part's lowest and highest level puts the middle from there.
+   */
+  private drawnSphere(carried: Carried, out: THREE.Sphere): void {
+    const column = this.column;
+    if (!column || carried.limb.isEmpty()) {
+      out.copy(carried.limb);
+      return;
+    }
+    const { table, steps } = column;
+    const stops = table.length / 12 - 1;
+    const c = carried.limb.center;
+    const place = (stop: number, t: number, into: THREE.Vector3) => {
+      const a = stop * 12;
+      const m = (n: number) => table[a + n]! + (table[a + 12 + n]! - table[a + n]!) * t;
+      into.set(m(0) * c.x + m(1) * c.y + m(2) * c.z + m(3), m(4) * c.x + m(5) * c.y + m(6) * c.z + m(7), m(8) * c.x + m(9) * c.y + m(10) * c.z + m(11));
+    };
+    const at = (level: number, into: THREE.Vector3) => {
+      const f = Math.min(stops, Math.max(0, level * steps));
+      const stop = Math.min(stops - 1, Math.floor(f));
+      place(stop, f - stop, into);
+    };
+    const middle = new THREE.Vector3();
+    at((carried.lo + carried.hi) / 2, middle);
+    let reach = 0;
+    const p = new THREE.Vector3();
+    for (const level of [carried.lo, carried.hi]) {
+      at(level, p);
+      reach = Math.max(reach, p.distanceTo(middle));
+    }
+    const first = Math.max(0, Math.min(stops, Math.ceil(carried.lo * steps)));
+    const last = Math.max(0, Math.min(stops, Math.floor(carried.hi * steps)));
+    for (let stop = first; stop <= last; stop++) {
+      place(Math.min(stops - 1, stop), stop === stops ? 1 : 0, p);
+      reach = Math.max(reach, p.distanceTo(middle));
+    }
+    out.center.copy(middle);
+    out.radius = carried.limb.radius + reach;
   }
 
   /** Makes everything except the selection nearly transparent. */
@@ -561,6 +699,7 @@ export class BodyModel {
       const material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered && !(this.solid && colour) ? set.hovered : unmarked;
       const pair = this.twoSided.get(material);
       if (pair) bothFaces(mesh.geometry);
+      for (const one of pair ?? [material]) drawsColumn(one, this.columnUniforms);
       mesh.material = pair ?? material;
       // Draw the selection last, so that it shows through see-through layers.
       mesh.renderOrder = selected ? 1 : 0;

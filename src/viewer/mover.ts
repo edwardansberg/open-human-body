@@ -4,7 +4,13 @@
 import type { Catalog } from '../model/catalog';
 import { alongColumn, bend, columnTable, geared, hasHandle, inOrder, levelAt, longestDirection, membership, nearer, pathLength, shareAt, sharesOf, spanOf, tied, timesShares, turnInPlace, type BoneLine, type Column, type ColumnStep, type Joint, type JointsFile, type Pose, type Shares, type Span, type Turn } from '../model/movement';
 import type { Vec3 } from '../model/types';
-import { HARD_GROUPS, type BodyModel } from './body-model';
+import { HARD_GROUPS, type BodyModel, type PoseBuffers } from './body-model';
+
+/** What the graphics card is given to make the spine's bend: the bent column, or null at rest, and each carried part's levels. */
+export interface ColumnCard {
+  column(step: ColumnStep | null): void;
+  levels(partIndex: number, levels: Shares): void;
+}
 
 /** Over how many metres the skin passes from what a joint of the shoulder girdle carries to what stays: wide, so that it is drawn out and not cut. Set by eye. */
 const SKIN_BAND = 0.08;
@@ -67,6 +73,16 @@ export class Mover {
   private drawnFrom = Infinity;
   /** The highest level of each part's points, computed once. */
   private readonly topLevels = new Map<number, number>();
+  /**
+   * Where the spine's bend goes when the graphics card makes it (column-card.ts): the app's body model. Null: the
+   * main processor bends every point by the column too, as the tests do. With it, a part that only the spine moves
+   * is not bent here at all; a part that a limb also moves is bent here by the limb's turns alone.
+   */
+  private card: ColumnCard | null = null;
+  /** The parts whose levels the card has been given. */
+  private readonly cardLevels = new Set<number>();
+  /** Set when the card is switched on or off: the next bend bends every part again, the spine's own too. */
+  private cardFresh = false;
   /** The pins that a joint leads: the joints of the fingers under "fingers". */
   private readonly led = new Map<string, Joint[]>();
   /** The bones of one finger or toe, and the other bones of its limb: key "limb finger". */
@@ -122,6 +138,20 @@ export class Mover {
       this.chainParts.set('spine', [...carried]);
       for (const index of carried) this.partChains.set(index, [...(this.partChains.get(index) ?? []), 'spine']);
     }
+  }
+
+  /** Lets the graphics card make the spine's bend, or, with null, the main processor again. Bends everything again. */
+  setCard(card: ColumnCard | null): void {
+    this.card = card;
+    this.cardLevels.clear();
+    this.cardFresh = true;
+    this.drawnFrom = Infinity;
+    this.refresh();
+  }
+
+  /** Whether the graphics card makes the spine's bend. */
+  onCard(): boolean {
+    return this.card !== null;
   }
 
   joint(id: string): Joint | undefined {
@@ -629,14 +659,19 @@ export class Mover {
     if (!buffers) return null;
     const along = this.directionOf(partIndex, buffers.rest);
     const before = pathLength(buffers.rest, buffers.rest, along);
-    const after = pathLength(buffers.rest, buffers.positions, along);
+    const after = pathLength(buffers.rest, this.drawn(partIndex, buffers), along);
     return before > 0 ? after / before - 1 : null;
   }
 
   /** The drawn length of a part as it is now, in metres; null if the part is not loaded. */
   lengthNow(partIndex: number): number | null {
     const buffers = this.model.poseBuffers(partIndex);
-    return buffers ? pathLength(buffers.rest, buffers.positions, this.directionOf(partIndex, buffers.rest)) : null;
+    return buffers ? pathLength(buffers.rest, this.drawn(partIndex, buffers), this.directionOf(partIndex, buffers.rest)) : null;
+  }
+
+  /** A part's points as they are drawn: with the spine's bend, also when the graphics card makes it. */
+  private drawn(partIndex: number, buffers: PoseBuffers): Float32Array {
+    return this.card ? this.model.drawnPoints(partIndex) : buffers.positions;
   }
 
   /** The direction in which a part is longest at rest: its length is measured along its own middle line that way. */
@@ -654,8 +689,9 @@ export class Mover {
     const min: [number, number, number] = [Infinity, Infinity, Infinity];
     const max: [number, number, number] = [-Infinity, -Infinity, -Infinity];
     for (const index of parts) {
-      const points = this.model.poseBuffers(index)?.positions;
-      if (!points) continue;
+      const buffers = this.model.poseBuffers(index);
+      if (!buffers) continue;
+      const points = this.drawn(index, buffers);
       for (let i = 0; i < points.length; i += 3) {
         for (let k = 0; k < 3; k++) {
           const v = points[i + k]!;
@@ -729,14 +765,32 @@ export class Mover {
     // "Before" is what was last drawn, not what was last worked out: when everything is put to rest, a limb's turn
     // works the column out at rest before the spine's own parts are drawn.
     const spine = chains.includes('spine');
-    const untouched = spine ? Math.min(this.drawnFrom, this.columnFrom) : 0;
-    if (spine) this.drawnFrom = this.columnFrom;
+    const card = this.card;
+    const fresh = this.cardFresh;
+    this.cardFresh = false;
+    if (card && spine) {
+      // The card needs each carried part's levels once, before it bends it.
+      if (column) {
+        for (const index of this.chainParts.get('spine') ?? []) {
+          if (this.cardLevels.has(index)) continue;
+          const buffers = this.model.poseBuffers(index);
+          if (!buffers) continue;
+          card.levels(index, this.levelsFor(index, buffers.rest));
+          this.cardLevels.add(index);
+        }
+      }
+      card.column(column);
+    }
+    const untouched = spine && !card ? Math.min(this.drawnFrom, this.columnFrom) : 0;
+    if (spine) this.drawnFrom = card ? Infinity : this.columnFrom;
     // The spine's own joints turn the column, not a part: as a limb's turns they are none.
     const limbTurns = (chain: string) => (chain === 'spine' ? [] : turnsIn(chain));
     const done = new Set<number>();
     for (const chain of chains) {
       for (const index of this.chainParts.get(chain) ?? []) {
         if (done.has(index)) continue;
+        // On the card the spine bends nothing here; a limb that has changed bends its parts in its own turn.
+        if (card && chain === 'spine' && !fresh) continue;
         const buffers = this.model.poseBuffers(index);
         if (!buffers) continue;
         const part = this.catalog.parts[index]!;
@@ -763,7 +817,7 @@ export class Mover {
             if (ends.length > 0) turn.carriesEnds = ends.map(([, span]) => ({ span, share: typeof turn.shares === 'number' ? turn.shares : turn.shares[span.far]! }));
           }
         }
-        const carried = column && (this.partChains.get(index) ?? []).includes('spine');
+        const carried = !card && column && (this.partChains.get(index) ?? []).includes('spine');
         bend(buffers.rest, buffers.positions, turns, buffers.restNormals ?? undefined, buffers.normals ?? undefined, carried ? column : undefined, carried ? this.levelsFor(index, buffers.rest) : 0);
         buffers.changed();
       }

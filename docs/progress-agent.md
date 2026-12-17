@@ -1,9 +1,9 @@
 # Active workstream: feat-running-trunk
 
-State revision: build-0
+State revision: build-1
 Status: Implementing
-Current gate: Slice 1, the spine's bend on the graphics card, and its gate
-Next action: Agent: slice 1 in its own commits: the spine's bend on the graphics card and the pelvis's turn plumbing; prove pictures unchanged (points, normals, pictures), then the gate. Stop and report if the gate fails or picking or hover cannot be kept.
+Current gate: Slice 2, the pelvis and the hip
+Next action: Agent: slice 2: the pelvis's turn of the whole body and its plumbing; this runner's means file; the hip's count split 6.5 and 7.5; the 39 runners' hipAngX/Y after the left-right sign check; W3 leg against leg. Stop and ask, with pictures, if his pelvis does not fit their hips.
 Workspace: /docs/workstreams/active/feat-running-trunk/
 Repository / branch: `open-human-body`, `dev/feat-running-trunk`, from main
 Implementation base: `aea9d7a52d4612f745649861803980bf7edfa784`
@@ -31,9 +31,10 @@ Plan-1, 2026-12-18, reviewed by two readers ([review](/docs/workstreams/active/f
 ## Evidence and unresolved risks
 
 - 2026-12-18, `32a6e22`, in the page: a moving trunk takes running from 63 to 101 ms a frame, about 16 to 10 poses a second; walking 48 to 93 ms. Not counted on screen: Pending. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md).
+- 2026-12-18, slice 1, the spine's bend on the graphics card: points and directions as before by test, pictures as before within the drawing's own noise, picking and marks the same; a frame with a moving trunk 55.8 ms running, 48.5 walking, against the gate of 63: Passed in the page. The owner's count on screen: Pending. [Evidence](/docs/workstreams/active/feat-running-trunk/evidence.md#slice-1-the-spines-bend-on-the-graphics-card).
 - The runner's angles, read and checked against his markers: [sources](/docs/workstreams/active/feat-running-trunk/sources.md).
 - Risk: one runner's pelvis over 39 runners' hips; tested early in slice 2.
 
 ## Human review and next gate
 
-The owner session's approval of plan-1.
+The owner session's acceptance of goal 12, after slices 2 to 5, a fresh reader and its count on screen.

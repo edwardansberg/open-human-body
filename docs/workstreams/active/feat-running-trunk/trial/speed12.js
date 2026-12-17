@@ -89,3 +89,42 @@ export function frame(n = 24) {
   }
   return { pose: median(pose), drawWithUpload: median(draw), frame: median(all), size: [innerWidth, innerHeight], pixelRatio: devicePixelRatio };
 }
+
+/**
+ * The same pose drawn twice, with the spine's bend made by the graphics card and by the main processor, and the two
+ * pictures compared pixel by pixel. At n places of the movement being played, with the trial tracks already added.
+ * Returns, for each place, how many pixels differ at all, by more than 8 of 255 in a channel, and the largest
+ * difference. The card is switched back on at the end.
+ */
+export async function pictures(n = 12) {
+  const app = window.ohb;
+  const v = app.viewer;
+  const gl = v.renderer.getContext();
+  const w = gl.drawingBufferWidth;
+  const h = gl.drawingBufferHeight;
+  const grab = (place, onCard) => {
+    app.setColumnOnCard(onCard);
+    app.setStride(place);
+    v.renderer.render(v.scene, v.camera);
+    const px = new Uint8Array(w * h * 4);
+    gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+    return px;
+  };
+  const out = [];
+  for (let i = 0; i < n; i++) {
+    const place = Math.round(((i * 100) / n) * 10) / 10;
+    const a = grab(place, true);
+    const b = grab(place, false);
+    let any = 0, more = 0, most = 0, drawn = 0;
+    for (let k = 0; k < a.length; k += 4) {
+      const d = Math.max(Math.abs(a[k] - b[k]), Math.abs(a[k + 1] - b[k + 1]), Math.abs(a[k + 2] - b[k + 2]));
+      if (d > 0) any++;
+      if (d > 8) more++;
+      if (d > most) most = d;
+      if (a[k] + a[k + 1] + a[k + 2] > 90) drawn++;
+    }
+    out.push({ place, pixels: w * h, lit: drawn, differ: any, differMoreThan8: more, largest: most });
+  }
+  app.setColumnOnCard(true);
+  return { size: [w, h], out };
+}
