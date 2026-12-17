@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
-State revision: plan-0
+State revision: plan-1
 Status: Planning
-Current gate: Investigation and plan
-Next action: Agent: read the arm columns of subject 01's files at 3 and 4 m/s, the strides, their spread, left against right, and the axes against this model's; then plan-1, reviewed, for the owner session. Draw nothing.
+Current gate: Plan-1 is written; its two readers' review, then the owner session's approval
+Next action: Agent: have plan-1 reviewed by two readers, fix, hand it to the owner session and stop. Draw nothing in the app before the approval.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -30,13 +30,16 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
 
 ## Acceptance criteria and plan
 
-To be written in plan-1.
+[Plan-1](/docs/workstreams/active/feat-running-arms/plan.md): five arm angles of one runner, the mean of both arms at 3 and 4 m/s, in running's file; three slices, the tool, the file and its words, the proof. Criteria A1 to A4 stand there.
 
 ## Evidence and unresolved risks
 
 - The use agreement, read 2026-12-17 on the project page: the MIT licence, Stanford University; nothing in it forbids worked-out angles in an MIT project: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
 - The human fetched subject 01's file, 2026-12-17: `Subject01-latest.zip`, 207,415,296 bytes, SHA-256 `80b5a346…cdaa0`. A copy with the same sum lies outside the repository; the owner session has the path.
-- Limit: only the arm's angles enter the notes, the plan or the app; no trunk number.
+- Read 2026-12-17, plain data, nothing run: five to six strides an arm at 3 and at 4 m/s, 1 to 3 degrees apart (once 7); right and left up to 11 apart in the mean; the zero uncertain by about 5 degrees: [sources](/docs/workstreams/active/feat-running-arms/sources.md), [means](/docs/workstreams/active/feat-running-arms/trial/arm-means.json).
+- Trial outside the app, 2026-12-17, real meshes at every second per cent: nothing in the body beyond rest, hands 65 mm or more from the middle, hand's travel 17 cm. W1 as written would fail, 8 per cent apart for 5.
+- Pending: W8 on the screen; pictures; a second tool's agreement with the means.
+- Limit: only the arm's angles
 
 ## Human review and next gate
 
