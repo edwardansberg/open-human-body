@@ -62,7 +62,7 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - The deep breath's fifth mark: Failed as before, 39 of 3,392; accepted by the owner session as part of TD-008, 2026-12-17.
 - Check: the handover, `npm run check` and `npm run smoke`. Basis: the agent, and the owner session on a clean copy after `npm ci`, 2026-12-17. Scope: `64ac685`. Result: Passed, 475 tests.
 - Check: the owner session on screen at 380 by 719, 2026-12-17, at `64ac685`: from a link to walking at 20 per cent, "Working" gone about 2.7 s after the page began; the arms hang near the body; at 1280 by 800 the panel and the body as before. Not measured by anyone: the deep breath's played clock and drawn rate.
-- Check: the host's jobs on `64ac685`, read 2026-12-17 at the close. Result: Ubuntu and Windows Passed; macOS Pending. The owner session's word makes all three host jobs Passed at the merged head the merge's condition; the close was written with macOS Pending, and the merge waits for it.
+- Check: the host's jobs on `64ac685`, read 2026-12-17 at the close. Result: Ubuntu and Windows Passed; macOS Pending. The owner session's word makes all three host jobs Passed at the merged head the merge's condition.
 - Risk: the time to the first pose grew to about 1.5 s of work, up to 2.5 s when running comes first, from about 0.85 s at slice 2; no aim was set. Accepted as a named exception.
 
 ## Human review and next gate

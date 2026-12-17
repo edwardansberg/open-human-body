@@ -8,7 +8,7 @@ Last outcome: the arms, the core and the back, goal 10. In walking the arms swin
 
 The exceptions that the owner session accepted: running's arms do not swing (TD-009); the head bends with running's lean, W5 not met by 1.1 degrees (TD-010); the ribs' miss of 10.2 to 12.9 mm (TD-011) and the deep breath's 39 points (TD-008); the first pose takes about 1.5 s of work, up to 2.5 s, where it took about 0.85 s, with no aim set; the deep breath's drawn rate, not measured. Its played clock was not measured either.
 
-Host's checks for `64ac685`, read 2026-12-17 at the close: Ubuntu and Windows Passed; macOS Pending. The owner session's word makes all three host jobs Passed at the merged head the merge's condition; the close was written with macOS Pending, and the merge waits for it.
+Host's checks for `64ac685`, read 2026-12-17 at the close: Ubuntu and Windows Passed; macOS Pending. The owner session's word makes all three host jobs Passed at the merged head the merge's condition.
 
 Release plan of that outcome: the public site, version 0.10.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
 
