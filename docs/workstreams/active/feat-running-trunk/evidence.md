@@ -256,3 +256,14 @@ The second found lines that still told the old state. All are corrected:
 - the About text: walking's two trunk studies named, and running's credits' lead-in now naming the pelvis and the trunk.
 
 Its last finding, that the briefing called his shoulders' turn 13 each way where 13.4 is his trunk's by the study, is corrected in the handover's briefing.
+
+## The owner's acceptance
+
+The owner session accepted goal 12 at `53c5329` for version 0.12.0 on 2026-12-18 ([approval](approval.md)). Its own checks, reported by it, on a clean copy of that commit:
+- typecheck, the 495 tests in 23 files, the build and the smoke check: Passed;
+- W8 on screen at 380 by 719, with the session shown in a window: running 19.5 poses a second, walking 23.0, against the bar of 12. Passed, 2026-12-18, the owner session's count;
+- pictures of walking from the side, running from the front and from above: nothing through, the head level, no error in the console.
+
+The accepted exceptions: the pelvis's drop and turn in running are not drawn (TD-015), the hip's other columns read from the data and not the paper; the trunk turns 9.2 degrees each way against the room, where the runner's turned about 13; the fresh reader read the lean as upright (TD-016, an open question); no moment with both feet off the ground (TD-003); the hip's count of 7.5 is the builder's number.
+
+Version 0.12.0 is set in `package.json` and `package-lock.json` at the closeout, on the owner's "for 0.12.0"; the accepted tree is otherwise unchanged by it.

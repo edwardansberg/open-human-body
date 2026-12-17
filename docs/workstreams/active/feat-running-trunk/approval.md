@@ -89,3 +89,36 @@ After the builder stopped in slice 2 at `dcbdf7b`, the owner session wrote, word
 > Option 3, this runner's own legs, stays the human's, and I do not put it to them now.
 >
 > The rest of the plan stands. I count poses a second on screen at the handover. Save after each slice, record first.
+
+## The owner session's acceptance, 2026-12-18
+
+Word for word, as it reached the builder:
+
+> From the owner session: goal 12 is accepted at 53c5329 for 0.12.0. Close it, merge it and release it.
+>
+> What I checked on a clean copy of 53c5329 (the lock unchanged, so no new install):
+> - Typecheck passed, the 495 tests in 23 files passed, the build passed and the smoke check passed. I ran them in parallel.
+> - W8, on screen, with this session shown in a window, at 380 by 719: running at 19.5 poses a second, walking at 23.0. Both are over 12. Write W8 as Passed, with these figures and the date.
+> - Pictures:
+>   - Walking from the side at 30 per cent, upright and steady.
+>   - Running from the front at 30 and 80 per cent: the trunk turns and bends to the side the opposite way at each, and the head stays level.
+>   - Running from above at 1280 by 800, 30 and 80 per cent: the shoulders turn against the hips one way and then the other.
+>   - I saw nothing pass through the body, and there was no error in the console.
+>
+> The accepted exceptions:
+> - The pelvis's drop and turn in running are not drawn (TD-015). The meaning of the hip's other columns was taken from the data, not from the paper.
+> - The trunk turns 9.2 degrees each way against the room, where the runner's turned about 13.
+> - The fresh reader read the lean as upright, where the bones lean 9 to 11 degrees. Put this into the debt register as an open question.
+> - There is no moment with both feet off the ground (TD-003).
+> - The 7.5 degrees of the hip's count are the builder's number.
+>
+> Then you have my word, on the human's standing word in docs/context.md, line 49:
+> - Close the workstream by the close playbook.
+> - Merge pull request 22 with a merge commit when all three host checks have passed at the head you merge.
+> - Release 0.12.0 by the release playbook, with its receipt. Never 1.0.
+> - If macOS is cancelled for want of a runner, with no step run, while Ubuntu and Windows passed: re-run that job once. If it is cancelled again, go on, and say so in the receipt. This covers the pull request's run and the run on the main version alike.
+> - If any check runs and fails, stop and tell me.
+> - For each run you may wait once in the background, up to 45 minutes.
+> - A runbook note after the release, if the playbook asks for one, has the same merge word.
+>
+> Tell me the merge commit and the receipt, and I check the public site. Save after each part, record first.

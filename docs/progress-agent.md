@@ -1,9 +1,9 @@
 # Active workstream: feat-running-trunk
 
-State revision: build-7
-Status: Ready for user validation
-Current gate: The owner session's acceptance of goal 12
-Next action: Owner session: count poses a second on screen, running and walking (at least 12, W8); accept goal 12 or say what to change. After acceptance, agent: close, merge and release as 0.12.0.
+State revision: close-1
+Status: Completed
+Current gate: Closeout, merge of pull request 22 and the release of 0.12.0, on the owner session's word
+Next action: Agent: archive, merge with a merge commit when the three host checks pass, release 0.12.0 with its receipt, report the merge commit and the receipt to the owner session.
 Workspace: /docs/workstreams/active/feat-running-trunk/
 Repository / branch: `open-human-body`, `dev/feat-running-trunk`, from main
 Implementation base: `aea9d7a52d4612f745649861803980bf7edfa784`
@@ -37,8 +37,12 @@ All in the [evidence](/docs/workstreams/active/feat-running-trunk/evidence.md); 
 - Slice 4, `389aee2`: walking's trunk turns 3 each way and rocks 1.5 on Ceccato's thorax line; head turn 0.3 at most, bend 1.6 (W5 2).
 - Slice 5, `4ade40d` and the handover's commit: the guide, the architecture page and the debt register brought up to the goal (TD-010 and TD-013 promoted and remedied). A fresh reader of six sheets: every movement and view named, nothing plainly through; its "no moment with both feet in the air" is TD-003 and the floats, and its "trunk upright" is contradicted by the bones (lean 9.0 to 11.0, against 4.9 as released). Two readers of the change: no wrong number; 13 findings, all answered.
 - Checks on the handover's tree: typecheck, 495 tests, build, smoke, both tools' check: Passed.
-- W8, poses a second on screen with the final tracks: Pending. The page was hidden; no time was taken from it.
+- W8, on screen at 380 by 719, the owner session's count, 2026-12-18: running 19.5 poses a second, walking 23.0, bar 12: Passed.
 
 ## Human review and next gate
 
-The owner session's acceptance of goal 12, with its count of poses a second on screen, running and walking. Version 0.12.0 at the release, never 1.0.
+The owner session accepted goal 12 at `53c5329` for 0.12.0 on 2026-12-18, with its own checks and the exceptions it accepted, word for word in [approval](/docs/workstreams/active/feat-running-trunk/approval.md): the pelvis's drop and turn not drawn (TD-015); the trunk 9.2 each way against the room, his about 13; the lean read as upright (TD-016); no moment with both feet off the ground (TD-003); the hip's count of 7.5 the builder's.
+
+Development outcome: goal 12 as planned in plan-1 with the owner's choice of 2026-12-18 for the pelvis, accepted at `53c5329` by the owner session on 2026-12-18; version 0.12.0 set at the closeout.
+Release plan: GitHub Pages, released by the agent on the owner session's word with `docs/ops/release.md`, and its checks after the release.
+Release receipts: annotated `live-*` tags.
