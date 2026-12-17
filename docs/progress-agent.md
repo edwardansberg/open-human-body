@@ -3,9 +3,9 @@
 State revision: build-9
 Status: Implementing
 Current gate: Slice 4, running without the arm swing, then its handover
-Next action: Agent: slice 4, running's file: elbow 92; lean 3.1 file degrees (Carson's 4.9 on the sacrum-C7 line, which leans 3.12 at rest and turns 0.570 a file degree); Bach's and Engeler's rows. A lean that costs time goes to the owner first.
+Next action: Agent: slice 4, running's file: elbow 92; lean 3.1 file degrees for Carson's 4.9 (evidence will say how); Bach's and Engeler's rows. A lean that costs time goes to the owner first.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
-Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
+Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`
 Snapshot observation: 2026-12-16, agent, at `8833179`, clean.
 
