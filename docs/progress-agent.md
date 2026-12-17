@@ -1,9 +1,9 @@
 # Active workstream: feat-running-arms
 
-State revision: work-1
+State revision: work-2
 Status: Implementing
 Current gate: Slices 1 to 3 to the handover; the owner session then accepts or not
-Next action: Agent: the one search for the arm muscles' times; slice 1, the tool; slice 2, running's file and words; slice 3, the proof; hand over. Merge and release wait for the owner session's word.
+Next action: Agent: slice 2, running's file and words, with what the one search for the arm muscles' times found; slice 3, the proof; hand over. Merge and release wait for the owner session's word.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -40,8 +40,9 @@ Not in it: any other number of that data, the legs, the trunk, the pelvis, other
 - Read 2026-12-17, plain data, nothing run: five to six strides an arm at 3 and at 4 m/s, 1 to 3 degrees apart (once 7); right and left up to 11 apart in the mean; the zero uncertain by about 5 degrees: [sources](/docs/workstreams/active/feat-running-arms/sources.md), [means](/docs/workstreams/active/feat-running-arms/trial/arm-means.json).
 - Trial outside the app, 2026-12-17, real meshes at every second per cent: nothing in the body beyond rest, hands 65 mm or more from the middle, hand's travel 17 cm. W1 as written would fail, 8 per cent apart for 5: the right arm alone 4 to 5 off, the left 14.
 - Plan-1 reviewed by two readers, 2026-12-17: 22 findings, all answered in the plan or the notes; the fixes were not read again by them.
-- Pending: W8 on the screen; pictures; a second tool's agreement with the means.
-- Limit: only the arm's angles
+- Slice 1, 2026-12-17: `tools/running/arms.mjs`, written anew and solving another way than the trial, gives the trial's means again within 0.05 degrees, the trial's rounding: Passed; its own 7 tests: Passed.
+- Pending: W8 on the screen; pictures.
+- Limit: only the arm's angles enter the notes, the plan or the app; no trunk number.
 
 ## Human review and next gate
 
