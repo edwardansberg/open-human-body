@@ -135,7 +135,7 @@ After step 3: 21.8, 23.6, 29.5, 67.6, 20.6, 37.9. The plan's mark, 70 ms with le
 - Before step 4, after steps 1 to 3: walking 12.4 poses a second, walking with arms and a held lean 10.0, running 12.4, running with a held lean and arms 10.1. A picture took 52 to 56 ms to draw, against 9 ms with no movement chosen: a movement dims the parts that do not take part, and the draw calls go from 2,783 to 5,249.
 - Drawing a picture after step 4: walking 24.3 ms against 55.6, the deep breath 23.2 against 59.7, the heart's beat 24.5 against 57.7, with the same draw calls.
 - Drawn after step 4: walking 26.0 poses a second, with arms 17.6, with arms and a held lean 16.6, with arms and the trunk and the neck turning 10.0, running 22.8, running with a held lean and arms 16.2. The frame in the middle is 56 ms with arms and a lean, the longest 88. The aim of 12: Passed with legs, arms and a held lean; the turning trunk is under it.
-- Not measured: at 1280 by 800; the times from choosing a movement to its first pose; the owner's own measure.
+- Not measured in that run: at 1280 by 800, and the owner's own measure. The times to the first pose were measured after it, in the next bullet.
 - At 1280 by 800, the same build, drawn: walking 25.1, with arms and a held lean 16.5, running with a held lean and arms 15.8.
 - From choosing a movement to its first pose, `await chooseAnimation(id, 35)` on a page just loaded: walking 849 ms at 380 by 719 and 841 at 1280 by 800; running after it 184 and 206. From the page's start with a link `#layers=skeleton,muscles&stride=walking:35` to that pose in the state: 1,004 ms at 380 by 719 and 1,018 at 1280 by 800, the layers in the browser's cache. Before the speed work: not measured, and it cannot be measured again now, as the owner session said on 2026-12-16; the build before it was not run beside this one.
 
@@ -278,3 +278,14 @@ From the owner session's message of 2026-12-17 at `f1bfa47`, saved in [approval]
 ### Where the table picture's download went
 
 The builder opened the address of Carson 2024's Table 1 picture on the journal's site at 14:32:24 UTC on 2026-12-17; the pane answered at 14:32:26 that the navigation was denied or failed. The builder searched the user's Downloads, Desktop, Documents and Pictures folders, the app's data folders and the temporary folder for files written from 14:32 to 14:34. One was found, written at 14:32:26, 299,847 bytes, in the app's folder of unfinished downloads: `%LOCALAPPDATA%\Claude-Data\<the app's profile folder>\downloads-under-way\49308\`, a file named by a random id. Nothing was found in Downloads. The builder did not open, read, move or delete it, and nothing of it was used: Table 1 was read as text on PubMed Central. The full path is given to the human through the owner; removing it is the human's.
+
+## Slice 5: the handover
+
+### W8 again: the time to the first pose, after slices 3 and 4
+
+Measured on 2026-12-17 at `e9f393b` in the builder's preview with `trial/first-pose.js`, on pages just loaded with the link `#layers=skeleton,muscles&move=rest`. The Browser pane was hidden and this session was open in no window, so it drew one frame each 1,006 ms and slowed its timers; times with a frame in them are void. So the work alone was timed: the app's two steps after the sign "Working" is drawn, the floating parts' measure and the first pose, each wrapped in the page's memory for the trial.
+
+- At 380 by 719, walking then running then walking: walking's first pose 1,505 ms; running's floating parts' measure 1,506 ms and its pose 21; walking again 33.
+- At 1280 by 800, running then walking then running: running's measure 2,457 ms and its pose 24; walking's first pose 447; running again, its measure 121.
+- The cause, tried at 380 by 719: with the shoulders, the elbows and the trunk bent once by hand and set back to rest before, walking's first pose took 793 ms and running's measure 181, as at slice 2 (849 and 184, with a frame in them). The rest is the one-time sorting of the arms' and the spine's points to their bones, which slices 3 and 4 brought, as walking now moves the arms and running the elbows and the trunk. It is paid once in a page, by the first movement that bends those joints.
+- Before and after: slice 2 measured walking 849 ms and running after it 184 at 380 by 719, as drawn. After slices 3 and 4, the work alone is about 1.5 s for the first movement chosen in a page, at most 2.5 s when running comes first. No aim was set for this time; it is reported as measured. The time as drawn, and from a link with a stride, with the page on screen: Pending, the owner's to measure.

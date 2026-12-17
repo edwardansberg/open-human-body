@@ -3,7 +3,7 @@
 State revision: build-11
 Status: Implementing
 Current gate: Slice 5, the handover for 0.10.0
-Next action: Agent: slice 5, the handover for 0.10.0: criteria, documents, W10 by a fresh reader's look at pictures, the version. The owner chose A for the head (W5 not met by 1.1 in running).
+Next action: Agent: slice 5. Done: version 0.10.0, W8 first-pose work, W10 pictures and a fresh reader, audits. Next: walking's abduction counted from the model's rest (11.0), measures, P3, documents, W10 answers, checks.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`
@@ -61,4 +61,4 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 
 ## Human review and next gate
 
-Running's handover after slice 4, for the owner session's look and its choice on the head.
+Slice 5, the handover of goal 10 for 0.10.0, for the owner session.
