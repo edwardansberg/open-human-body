@@ -305,3 +305,55 @@ The fresh reader of W10 (below) saw walking's arms held out from the body in an 
 - W4, as plan-2 asks, the hand's place reported: running's hands come no nearer the body's middle line than 174.4 mm on the right and 167.7 on the left, at 0 per cent; walking's 156.2 and 155.3. Arellano's crossing of the hands in front of the trunk is not drawn and "Not shown" names it.
 - W6, the elbow's rest: `joints.json` has the right elbow bent 14.8 degrees at rest and the left 14. `fromRest` takes off the rounded bend, 15 and 14, so a file's 92 is drawn as 91.8 on the right and 92 on the left, and walking's straight elbow as -0.2 and 0.
 - W11, running: way 2. "Not shown" gives Pontzer's 23.75 degrees as "about 24" for the line of the shoulders at 3 metres a second, and Lang's 34 to 45 for the shoulder blades against the room.
+
+### A6: goal 7's measures not taken in slice 1, taken now
+
+On 2026-12-17, at `729ddee`, in the builder's preview, the pane hidden:
+
+- A pose of the deep breath, 60 places, two runs: at 380 by 719, 17.5 and 27.7 ms in the middle, 38.7 at most; at 1280 by 800, 27.0 and 26.5, 36.1 at most. Under goal 7's 50: Passed. Slice 1 took it at 380 by 719 only, before the speed work.
+- At 1280 by 800 the first ribs at 50 moved 28.30 and 28.36 mm, as at 380 by 719. The other measures are of the model's points and do not depend on the window; slice 1 says so.
+- Real clicks at 380 by 719, goal 7's P1: the button "A deep breath" chose it at 0, the view unchanged; "Play" moved `at` on and left the view as it was; "Pause" held it; the speed list offers "As played", "Half speed" and "A quarter", and "Half speed" set 0.5 (set through the list's own control, not a mouse click on the open list); a click on the slider set 24, the view unchanged; "Go to the chest" turned the view to the chest; "Leave" took the stride away, the view unchanged. A link with `stride=deep-breath:50` opened it at 50, the first ribs at 28.30 and 28.36 mm, nothing waiting. Passed.
+- Not taken, as the pane was hidden and draws one frame a second: the played clock of 8 seconds a breath, and the poses drawn a second while playing (goal 7: 17.7 at 380 and 28.7 at 1280). The owner's to measure on screen.
+- The fifth mark: 39 of 3,392 against goal 7's 36, said in slice 1 and in TD-008. The owner session's acceptance at `b99280e` names the ribs' miss and not the 39; it is put to the owner at the handover.
+
+### P3: each number against its source
+
+Each number of the arms, the trunk and their rows in the two files, against the builder's notes in [sources](sources.md), on 2026-12-17 at `729ddee`. "Read by the builder" or "a checker's" is as the notes say.
+
+Walking:
+- Shoulder flexion -7.7 at 0 and 16.7 at 50: Kahn 2019, Table 2, most back -7.7 and most forward 16.7, read by the builder. The moments are from De Blasiis 2022 (read by the builder) and Yegian 2019 (a checker's; a bot check stopped the builder).
+- Shoulder abduction -4.6: Kahn's 6.4 out from the body, less the model's 11.0 at rest. Difference said in the key's source and in this evidence.
+- Elbow 0 at 5 and 27.4 at 55: Kahn's least -0.6 drawn as 0, as its spread is 7.9, said in the key; most 27.4. De Blasiis has the elbow most bent at 50 to 60; 55 is the builder's, and the moment 5 is the builder's, said.
+- The erector spinae rows 38 to 62, 52 to 62 and 56 to 62: Ceccato 2009, read by the builder, bursts from 59, 73 and 77 of the paper's cycle, less 21.2 to start at a heel's contact (the builder's shift, said); 37.8, 51.8 and 55.8 rounded. Their end, 62, is the builder's "just after the foot's lift-off", the paper's 81.7 less 21.2.
+- The belly 0 to 100 and the multifidus 0 to 12, 50 to 62 and 87 to 100: Mazaheri 2016, a checker's. The belly through the whole cycle is the paper's; the multifidus's stretches are the builder's placing of its loading, push-off and end of swing, said in the row.
+- The deltoid rows 52 to 72 and 2 to 22: La Scaleia 2014, read by the builder: the peaks around the start of each leg's swing; 10 per cent either side is the builder's, said.
+- "Not shown": the trunk's rocking about 3 (Ceccato's 3 ± 1); its turn about 6 (Prins 2016, 6.0 ± 2.2, a checker's); the head's about 4 (De Blasiis, 4.1 ± 1.8); the arm turned in about 10 (Kahn, 10.3); its sideways swing about 6 (Kahn's range 5.8). Each rounded, said as "about".
+
+Running:
+- Elbow 92: Yegian 2019, 1.61 ± 0.10 radians, the readers' reckoning to 92.2, a checker's; the builder could not read it, a bot check. Said in the sources.
+- Trunk 3.1: Carson 2024, Table 1, 4.9 ± 1.0 on the sacrum to C7 line, read by the builder on PubMed Central; 3.1 is the builder's reckoning from the model's 3.12 at rest and 0.570 a file degree, said; measured 4.88 in the page.
+- The lower back's row 0 to 18 and 52 to 84: Bach 2021's words, two bursts, read by the builder; the per cents are the builder's, said in the row.
+- The belly's row 0 to 36 and 50 to 86: Engeler 2025, read by the builder: the mean over each step's time on the ground, right side; the left foot's time and both sides are the builder's reading, said.
+- "Not shown": the shoulders' line about 24 (Pontzer 2009, 23.75, a checker's), the shoulder blades 34 to 45 (Lang 2023, 34.3 to 44.8, read by the builder), the head about 6 (Pontzer, 6.1 ± 1.6), the crossing (Arellano 2014, a checker's), the lean's words (Preece 2016, its abstract as the readers gave it).
+
+The deep breath's 16 angles of Wilson and others were checked in slice 1 and are not checked again here.
+
+Result: no number differs from its notes beyond the differences listed, each of which the file says. Passed, with the caution that Yegian, Pontzer, Prins, Mazaheri and Arellano rest on readers and checkers, not on the builder's own reading.
+
+### W10: a fresh reader's look at the pictures
+
+On 2026-12-17, at `e9f393b`, `trial/w10.js` drew the canvas at eight places of each stride, 0 to 87.5 per cent, from the side and from the front, at 380 by 719 (760 by 506 pixels at twice the screen), and sent the 32 pictures to a saver outside the repository. A reader who had not seen the repository looked at all of them, first on its own and then against the owner's sample. Its findings, each answered:
+
+- Running's arms do not move at all; both forearms point forward together, "a runner carrying an invisible tray" (would stop a watcher). As built: the swing waits for a source, the owner's word at `f1bfa47`; TD-009.
+- Walking's and running's arms are the wrong way round: walking's swing, running's not (would stop a watcher). The same cause.
+- Running's hands flat, palms down, fingers spread (noticeable). The forearm, the wrist and the fingers stay at rest, as no text read gives them in running. "Not shown" now says so.
+- Walking's arms held out from the body in an A-shape, palms forward (noticeable). A counting error, fixed: the file added Kahn's 6.4 to the model's own 11.0 at rest; the file now holds -4.6, and the arm stands 6.4 out. Taken again after the fix, 16 pictures of walking under the names `after-walking-*`: the arms hang near the body. The palms forward are the model's rest: the arm's inward turn of about 10 degrees is under "Not shown".
+- Walking's backswing small against its forward swing (minor). As Kahn gives it: 7.7 back and 16.7 forward.
+- In the two times in the air every trunk muscle goes dark (noticeable). As the texts give them: the belly was measured only on the ground, and the lower back's bursts end before. "Not shown" now says that this is no rest.
+- The flight frames look like a lunge, and the landing foot far ahead (minor). The legs are the data set's and not this goal's; plan-1 keeps the legs' angles out of it.
+- The shoulder muscles light only at 12.5 and 62.5 per cent in walking, both shoulders at once (minor). As built: La Scaleia's front deltoid of one side with the back deltoid of the other, each over 20 per cent; the eight places fall inside them only there.
+- No shoulder muscle marked in running (noticeable). The owner's answer 8: the trapezius and the deltoid stay in words.
+- A yellow strip at the back of the neck at 50 only (minor). The right side's neck part of the erector spinae, 38 to 62; at 0 the left side's works, hidden from the right side's view.
+- Nothing seen passing through the body; the far arm hidden in the side views (minor). `tests/watcher.test.ts` holds W3 at every per cent.
+
+The sample, point by point, is answered in [the watcher's sample](watcher-sample.md).

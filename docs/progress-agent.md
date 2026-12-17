@@ -3,7 +3,7 @@
 State revision: build-11
 Status: Implementing
 Current gate: Slice 5, the handover for 0.10.0
-Next action: Agent: slice 5. Done: abduction fix, measures, documents, debt TD-009 to TD-011. Next: W10 answers beside the sample, P3, goal 7's measures, checks, two readers, handover.
+Next action: Agent: slice 5. Done: W10 answered, P3, A6's clicks and pose times. Next: check and smoke, two readers, host checks, record and briefing, handover to the owner.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`
