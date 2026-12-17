@@ -66,3 +66,26 @@ Approved at `e2b5ad2`. The message, word for word:
 > - Version 0.12.0 at the release, never 1.0. The release waits for my acceptance.
 >
 > Save after each slice, record first. If a limit comes near, save and write the state into the record's next action.
+
+## The owner session's choice for the pelvis and the legs, 2026-12-18
+
+After the builder stopped in slice 2 at `dcbdf7b`, the owner session wrote, word for word:
+
+> From the owner session: take option 1, but read the columns from the data itself, not from the paper. Do not try the paper again by any route: your check refused one route, and I will not try it from here either.
+>
+> My reading of RBDS001's 25, 35 and 45 columns:
+> - Z is the bending you use today. It is 0 to 62 degrees, largest in swing.
+> - X has the frontal plane's shape. It is positive through early stance, peaking at about 10 per cent at 6 to 9 degrees, and slightly negative in swing. That is how the hip adducts in stance and abducts in swing.
+> - Y would then be the turn. It is mostly negative, with its least value near 60 per cent, and it grows with speed.
+> - The left columns have the same shapes and signs as the right. So the left side looks signed like the right, anatomically. Your left-against-right check on all runners confirms or refutes it.
+>
+> So:
+> 1. Identify the columns by their shape, over all runners and both sides. Write down the reasoning in sources.md as your reading, with the paper's confirmation left open. The axes are not stated by the paper here.
+> 2. Let the floor decide the signs. With the right reading, the stance foot's slide must fall from 63 mm towards the released 7, and its pivot from 11 degrees towards none. Try the sign choices, and report the slide, the pivot and the landing width for each. Choose the one that brings the foot back.
+> 3. The gate for this route: the stance foot slides no more than 20 mm sideways and pivots no more than 4 degrees, the feet never cross, and nothing passes through, leg against leg. If no sign choice meets it, take option 2 without asking again. Put the drop and the turn under "Not shown", and the hip columns go into the register.
+> 4. Either way, add to the debt register: the meaning of hipAngX and hipAngY taken from the data and the floor, not from the paper.
+> 5. Fix the briefing's out-of-date lines ("The pelvis stands still", "14 degrees") with the record, at your next save.
+>
+> Option 3, this runner's own legs, stays the human's, and I do not put it to them now.
+>
+> The rest of the plan stands. I count poses a second on screen at the handover. Save after each slice, record first.

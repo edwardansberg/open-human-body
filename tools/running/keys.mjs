@@ -18,10 +18,12 @@
 //   docs/workstreams/.../feat-running/evidence.md says how it was found and how badly it fits. Since goal 12 the
 //   pelvis leans by one runner's measured tilt, about 6.5 degrees, and COUNT is what is left of the 14, still one
 //   number of the builder's for the whole stride.
-// - Pelvis: one runner of another study, the runner whose arms are played (tools/running/trunk.mjs). Its tilt is his
-//   change from standing to running by his markers, and the change through the stride by the study's model; its list
-//   and rotation are the study's model's. All three made symmetric by the builder, rounded to a tenth. Its keys stand
-//   at the same places in both halves of the stride, so that the curve keeps the symmetry.
+// - Pelvis: one runner of another study, the runner whose arms are played (tools/running/trunk.mjs). Its tilt alone:
+//   his change from standing to running by his markers, and the change through the stride by the study's model, made
+//   symmetric by the builder, rounded to a tenth. Its keys stand at the same places in both halves of the stride, so
+//   that the curve keeps the symmetry. His list and rotation are not written: under the 39 runners' hips they made the
+//   standing foot slide on the floor, and no reading of the hip's other two columns brought it back (goal 12, the
+//   owner session's word of 2026-12-18; docs/techdebt.md).
 // - Toes: no measure. They are bent up by as much as the foot is tilted on its ball while it is on the ground,
 //   so that they lie on the floor, and brought back after the foot has left. Set by the builder.
 // - The arm: one runner of another study, the mean of both his arms at 3 and 4 m/s, as tools/running/arms.mjs turned
@@ -288,31 +290,19 @@ export function symmetricPlaces(values, fit = FIT) {
   return [...places].sort((a, b) => a - b);
 }
 
-/** The pelvis's three tracks, as running.json holds them, in the app's count (src/model/pelvis.ts). */
+/** The pelvis's track, its tilt, as running.json holds it, in the app's count (src/model/pelvis.ts). */
 export function pelvisTracksOf(trunk) {
   const who = 'one runner, subject 01, the mean of both feet\'s strides at 3 and 4 m/s, made symmetric by the builder';
   const tilt = trunk.angles['pelvis tilt'];
   const lean = trunk.lines.pelvis.change;
   // The study counts the front of the pelvis up; the app counts it down.
   const tilts = tilt.mean.map((v) => lean - (v - tilt.shape.mean));
-  const list = trunk.angles['pelvis list'].mean;
-  const rotation = trunk.angles['pelvis rotation'].mean;
   const keysOf = (values, source) => symmetricPlaces(values).map((at) => ({ at, degrees: round1(values[at]), source: source(at) }));
   return [
     {
       joint: 'pelvis',
       axis: 'tilt',
       keys: keysOf(tilts, (at) => `hamner: ${who}, the front of the pelvis down by ${tilts[at].toFixed(2)} degrees at ${at} per cent of the stride: ${lean.toFixed(2)} from his standing to his running by the line of his hip bones' markers (standing ${trunk.lines.pelvis.standing.toFixed(2)}, running ${trunk.lines.pelvis.running.map((v) => v.toFixed(2)).join(' and ')}), and ${(tilts[at] - lean).toFixed(2)} from the mean of the stride by the study's model`),
-    },
-    {
-      joint: 'pelvis',
-      axis: 'list',
-      keys: keysOf(list, (at) => `hamner: ${who}, the pelvis's right side down by ${list[at].toFixed(2)} degrees at ${at} per cent of the stride, by the study's model`),
-    },
-    {
-      joint: 'pelvis',
-      axis: 'rotation',
-      keys: keysOf(rotation, (at) => `hamner: ${who}, the pelvis's right side forward by ${rotation[at].toFixed(2)} degrees at ${at} per cent of the stride, by the study's model`),
     },
   ];
 }
@@ -347,8 +337,6 @@ if (isMain) {
   for (const [joint, axis] of ARM) means[`${joint} ${axis}`] = armValues(arms, joint, axis);
   const tilt = trunk.angles['pelvis tilt'];
   means['pelvis tilt'] = tilt.mean.map((v) => trunk.lines.pelvis.change - (v - tilt.shape.mean));
-  means['pelvis list'] = trunk.angles['pelvis list'].mean;
-  means['pelvis rotation'] = trunk.angles['pelvis rotation'].mean;
   for (const track of tracks) {
     const values = means[`${track.joint} ${track.axis}`];
     const fit = values ? worst(values, track.keys.map((k) => k.at)) : null;

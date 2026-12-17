@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Thirteen active items and one resolved, 2026-12-17
+Status: Fourteen active items and one resolved, 2026-12-18
 
-Last substantive update: 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-18, in goal 12: TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -169,6 +169,18 @@ Reason for postponement: the owner session, 2026-12-17, at its acceptance of goa
 Revisit trigger: a change of how the parts that take no part are drawn; other nerves of the skin found hanging free; a user or the owner finds it misleading.
 Evidence: goal 11's [evidence](workstreams/archive/2026/2026-12-17-feat-running-arms/evidence.md), "The olive wisp".
 Dependencies and cautions: only this nerve was measured. Whether it lies inside the model's skin was not. Other nerves of the skin may stand off in the same way.
+
+### TD-015: The meaning of the running data set's hipAngX and hipAngY is taken from the data and the floor, not from the paper
+
+State: Deferred
+Area: predefined movements, running; `tools/running/measures.json`
+Date: 2026-12-18
+Problem and impact: the running data set gives the hip in three columns, X, Y and Z. Z is drawn as the bending. Which movement X and Y are, and how they are signed, the files do not say, and the paper was not read. The builder read X as the thigh's sideways angle and Y as its turn from the curves' shapes. The left leg is signed like the right, by the shapes of all 39 runners. The floor then confirmed no sign: drawn under the pelvis of goal 12's one runner, each of the four choices made the standing foot slide 86 to 225 mm sideways and pivot 6.4 to 24.8 degrees. The gate was 20 mm and 4 degrees. So running's hip moves forwards and back only, and the pelvis tilts but does not drop or turn: 3.7 and 5.8 degrees each way, as one runner's did, stand under "Not shown". The means of X and Y are kept in `tools/running/measures.json`, as `hipSideways` and `hipTurn`, and are not drawn.
+Accepted remedy: none now. The way: the paper's own words on the hip's axes and signs, and whether the standing trial's angles were taken off, then the floor's test again.
+Reason for postponement: the owner session, 2026-12-18: "Do not try the paper again by any route: your check refused one route, and I will not try it from here either." Its word was to read the columns from the data. If no sign choice met its gate, the builder was to take option 2 without asking again, put the drop and the turn under "Not shown", and enter the hip columns here.
+Revisit trigger: a reader who can open the paper, PeerJ 5:e3298; a goal that moves the legs to one runner's own data (option 3 of goal 12, the human's to decide); a user or the owner finds the still pelvis or the swinging-only hip misleading.
+Evidence: goal 12's [sources](workstreams/active/feat-running-trunk/sources.md), "The 39 runners' hip columns X and Y", and its [evidence](workstreams/active/feat-running-trunk/evidence.md), "Slice 2".
+Dependencies and cautions: one runner's pelvis over 39 runners' hips may not fit even with the right signs. The pelvis's tilt alone keeps the foot within 9 mm and 0.8 degrees of the stride as released. TD-012 and TD-013 bear on it.
 
 ## Resolved or Closed Debt
 

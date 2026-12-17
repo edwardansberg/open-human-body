@@ -107,15 +107,13 @@ describe('the tracks of running against the measures', () => {
     expect(LEAN_IN_ALL).toBe(14);
   });
 
-  it('of the pelvis lie within half a degree of one runner\'s symmetric means, with keys at the same places in both halves', () => {
+  it('of the pelvis tilt it alone, within half a degree of one runner\'s symmetric means, with keys at the same places in both halves', () => {
     const own = pelvisTracksOf(trunk);
-    expect(own.map((t) => `${t.joint} ${t.axis}`)).toEqual(['pelvis tilt', 'pelvis list', 'pelvis rotation']);
+    // The list and the rotation are not drawn: under the 39 runners' hips they made the standing foot slide.
+    expect(own.map((t) => `${t.joint} ${t.axis}`)).toEqual(['pelvis tilt']);
+    expect(running.tracks.filter((t) => t.joint === 'pelvis').map((t) => t.axis)).toEqual(['tilt']);
     const tilt = trunk.angles['pelvis tilt'];
-    const means: Record<string, number[]> = {
-      tilt: tilt.mean.map((v: number) => trunk.lines.pelvis.change - (v - tilt.shape.mean)),
-      list: trunk.angles['pelvis list'].mean,
-      rotation: trunk.angles['pelvis rotation'].mean,
-    };
+    const means: Record<string, number[]> = { tilt: tilt.mean.map((v: number) => trunk.lines.pelvis.change - (v - tilt.shape.mean)) };
     for (const { axis } of own) {
       const keys = running.tracks.find((t) => t.joint === 'pelvis' && t.axis === axis)!.keys as AnimationKey[];
       expect(keys, axis).toEqual(own.find((t) => t.axis === axis)!.keys);

@@ -81,3 +81,72 @@ export async function before(step = 1) {
   stride.tracks = sort(old);
   try { return await feet(step); } finally { stride.tracks = kept; app.setStride(stride.at); }
 }
+
+/**
+ * The four readings of the hip's other two columns of tools/running/measures.json, each tried on the stride as the
+ * file has it: the thigh's sideways angle and its turn, each as the data give it or the other way round. For each the
+ * standing foot's slide across, its pivot against the stride as released, the landing's width and the least gap.
+ */
+export async function signs() {
+  const app = window.ohb;
+  const stride = app.stride;
+  const kept = stride.tracks;
+  const m = await (await fetch('/tools/running/measures.json?v=' + Date.now())).json();
+  const before = await window.P12before;
+  const keysOf = (values, s) => values.map((v, at) => ({ at, degrees: s * v, source: 'trial' }));
+  const out = {};
+  for (const sx of [1, -1]) for (const sy of [1, -1]) {
+    stride.tracks = { ...kept, sided: [...kept.sided.filter((t) => t.joint !== 'hip' || t.axis === 'flexion'), { joint: 'hip', axis: 'abduction', keys: keysOf(m.hipSideways.mean, sx) }, { joint: 'hip', axis: 'medial rotation', keys: keysOf(m.hipTurn.mean, sy) }] };
+    const rows = await feet(1);
+    const st = rows.filter((r) => r.at < 36);
+    const pivot = st.map((r, i) => r.right.heading - before[i].right.heading);
+    out[`abduction ${sx > 0 ? '+X' : '-X'}, medial rotation ${sy > 0 ? '+Y' : '-Y'}`] = {
+      slide: Math.max(...st.map((r) => r.right.heelAcross)) - Math.min(...st.map((r) => r.right.heelAcross)),
+      pivot: Math.round((Math.max(...pivot) - Math.min(...pivot)) * 10) / 10,
+      landing: rows[0].right.heelAcross,
+      leastGap: Math.min(...rows.filter((r) => r.gap != null).map((r) => r.gap)),
+    };
+  }
+  stride.tracks = kept;
+  app.setStride(stride.at);
+  return out;
+}
+
+/**
+ * The floor's figures of goal 9 measured again on the stride as the file has it: how much lower the body lands than it
+ * left, drawn and by the force (tools/running/measures.json: rise); how far the drawn height strays from the force's
+ * through stance, both laid over each other at their means; the drawn rise and fall in a stride; the heel bone's lowest
+ * point above the floor in the middle of stance. The body's height is its lift, which the floor and the floats give.
+ */
+export async function floor() {
+  const app = window.ohb;
+  const stride = app.stride;
+  const m = await (await fetch('/tools/running/measures.json?v=' + Date.now())).json();
+  const parts = app.catalog.parts;
+  const lift = [];
+  const heel = [];
+  for (let at = 0; at < 100; at++) {
+    app.setStride(at);
+    lift.push(stride.lift * 1000);
+    let low = Infinity;
+    for (const i of stride.feet) {
+      if (parts[i].side !== 'right' || !/calcaneus/.test(parts[i].name)) continue;
+      const pts = app.model.posed(i)?.positions;
+      for (let j = 0; pts && j < pts.length; j += 3) low = Math.min(low, room(stride.turn, stride.lift, [pts[j], pts[j + 1], pts[j + 2]])[1]);
+    }
+    heel.push(Math.round((low - stride.restLowest) * 10000) / 10);
+  }
+  const rise = m.rise.millimetres;
+  const stance = [...Array(36).keys()];
+  const meanOf = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  const d = stance.map((at) => lift[at] - rise[at]);
+  const md = meanOf(d);
+  const off = d.map((v) => Math.abs(v - md));
+  const r1 = (v) => Math.round(v * 10) / 10;
+  return {
+    landsLowerThanLeft: { drawn: r1(lift[36] - lift[50]), byTheForce: r1(rise[36] - rise[50]) },
+    stanceStraysUpTo: r1(Math.max(...off)), at: off.indexOf(Math.max(...off)),
+    riseAndFall: { drawn: r1(Math.max(...lift) - Math.min(...lift)), byTheForce: m.rise.range },
+    heelAboveFloorMidStance: heel.slice(12, 25),
+  };
+}

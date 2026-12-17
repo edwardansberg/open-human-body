@@ -41,6 +41,13 @@ const handBones = (side: string) => armBones(side).filter((i) => !/humerus|radiu
 /** The bones of the trunk and the pelvis: every bone in no limb, the head or the jaw, and not of the shoulder girdle, which hangs on the arm's first joints and lies at the trunk at rest. */
 const trunkBones = index.parts.map((_, i) => i).filter((i) => bone(i) && !limbs.has(i) && !/clavicle|scapula/.test(index.parts[i]!.name));
 const legBones = SIDES.flatMap((side) => [...inChain(`${side}-leg`)].filter(bone));
+/** The bones or the muscles that one leg's chain carries whole: W3 leg against leg, goal 12. */
+const legParts = (side: string, kind: (i: number) => boolean) => [...inChain(`${side}-leg`)].filter(kind);
+/** The points of each leg's parts inside the other leg's parts of the same kind, both ways summed: bones every 4th point, muscles every 8th. */
+const legInLeg = () => ({
+  bones: inside(legParts('left', bone), legParts('right', bone), 4) + inside(legParts('right', bone), legParts('left', bone), 4),
+  muscles: inside(legParts('left', muscle), legParts('right', muscle), 8) + inside(legParts('right', muscle), legParts('left', muscle), 8),
+});
 const armMuscles = (side: string) => [...inChain(`${side}-arm`)].filter(muscle);
 /** The muscles of the trunk, which no limb carries whole or in part, and the muscles of both legs. */
 const trunkMuscles = index.parts.map((_, i) => i).filter((i) => muscle(i) && !limbs.has(i));
@@ -195,6 +202,12 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
     expect(trunkBones.some((i) => /humerus|femur|clavicle|scapula/.test(index.parts[i]!.name))).toBe(false);
     expect(trunkMuscles.map((i) => index.parts[i]!.name)).toEqual(expect.arrayContaining(['left rectus abdominis muscle', 'diaphragm']));
     expect(skull.every((i) => i >= 0 && meshes.has(i))).toBe(true);
+    for (const side of SIDES) {
+      expect(legParts(side, bone).map((i) => index.parts[i]!.name)).toEqual(expect.arrayContaining([`${side} femur`, `${side} tibia`, `${side} calcaneus`]));
+      expect(legParts(side, muscle).length).toBeGreaterThan(10);
+    }
+    // At rest the legs do not lie in each other.
+    expect(legInLeg()).toEqual({ bones: 0, muscles: 0 });
     // At rest the hands hang on their own side and the head faces forward and stands level.
     for (const side of SIDES) expect(across(side)).toBe(0);
     // The line from the occipital bone's middle to the frontal bone's rises by the skull's own shape, so the head's
@@ -213,9 +226,15 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
       const rest = headWay();
       const restBones = Object.fromEntries(SIDES.map((side) => [side, inside(armBones(side), [...trunkBones, ...legBones], 4)]));
       const restMuscles = Object.fromEntries(SIDES.map((side) => [side, inside(armMuscles(side), [...trunkMuscles, ...legMuscles], 8)]));
+      const restLegs = legInLeg();
       const found: string[] = [];
       for (let place = 0; place < 100; place++) {
         at(place);
+        // Goal 12: the pelvis now turns the whole body, which moves nothing against anything else, so it is not
+        // played here; the leg against the other leg is counted, as the arm against the trunk is.
+        const legs = legInLeg();
+        if (legs.bones > restLegs.bones) found.push(`W3 at ${place}: ${legs.bones - restLegs.bones} more points of a leg's bones inside the other leg's bones than at rest`);
+        if (legs.muscles > restLegs.muscles) found.push(`W3 at ${place}: ${legs.muscles - restLegs.muscles} more points of a leg's muscles inside the other leg's muscles than at rest`);
         for (const side of SIDES) {
           const bones = inside(armBones(side), [...trunkBones, ...legBones], 4);
           if (bones > restBones[side]!) found.push(`W3 at ${place}: ${bones - restBones[side]!} more points of the ${side} arm's bones inside another bone than at rest`);

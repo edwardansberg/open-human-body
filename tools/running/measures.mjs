@@ -27,6 +27,12 @@ export const SPEED = '35';
 export const SPEED_METRES_A_SECOND = 3.5;
 /** The bending in the plane of running is the angle about the axis the files call Z; the upward force is Y. */
 export const BEND = { hip: 'hipAngZ', knee: 'kneeAngZ', ankle: 'ankleAngZ' };
+/**
+ * The hip's two other angles, not drawn. The files do not say which movement each is, nor its sign: goal 12 read the
+ * movement from the curves' shapes, and no sign of the two brought the standing foot back on the floor (its
+ * sources.md; docs/techdebt.md, TD-015). A leg without these numbers still counts for the bending.
+ */
+export const HIP_OTHER = { sideways: 'hipAngX', turn: 'hipAngY' };
 export const UPWARD_FORCE = 'grfY';
 export const GRAVITY = 9.81;
 /** The paper's Table 4 at 3.5 m/s, 28 runners, mean and spread: the check on this tool's reading of the columns.
@@ -85,6 +91,10 @@ export function measure(files) {
       for (const [joint, column] of Object.entries(BEND)) leg[joint] = table.columns[`${side}${column}${SPEED}`];
       const force = table.columns[`${side}${UPWARD_FORCE}${SPEED}`];
       if ([leg.hip, leg.knee, leg.ankle].some((curve) => !curve || curve.some((v) => !Number.isFinite(v)))) continue;
+      for (const [key, column] of Object.entries(HIP_OTHER)) {
+        const curve = table.columns[`${side}${column}${SPEED}`];
+        if (curve && curve.every(Number.isFinite)) leg[key] = curve;
+      }
       // A leg's force is taken only if it is what the paper describes: numbers while the foot is on the ground,
       // none after, and nowhere more than some body weights. Four left legs of version 5 hold other numbers.
       const sound = force && Number.isFinite(force[0]) && Number.isFinite(leaving(force)) && Math.max(...force.filter(Number.isFinite)) < 5 * GRAVITY;
@@ -115,6 +125,23 @@ export function measure(files) {
     };
   };
   const hip = curveOf('hip');
+  const sideways = curveOf('sideways');
+  const turn = curveOf('turn');
+  // Whether the left leg's numbers are signed as the right's: the shape of each runner's left curve against his
+  // right. Signed in the room's axes, a sideways or turning angle would run the other way on the left.
+  const leftAgainstRight = (key) => {
+    const r = runners.map((runner) => {
+      const [right, left] = ['R', 'L'].map((side) => runner.legs.find((leg) => leg.side === side)?.[key]);
+      if (!right || !left) return null;
+      const mr = mean(right);
+      const ml = mean(left);
+      let num = 0, a = 0, b = 0;
+      for (let i = 0; i < right.length; i++) { num += (right[i] - mr) * (left[i] - ml); a += (right[i] - mr) ** 2; b += (left[i] - ml) ** 2; }
+      return num / Math.sqrt(a * b);
+    }).filter((v) => v !== null).sort((x, y) => x - y);
+    return { runners: r.length, alike: r.filter((v) => v > 0).length, least: round(r[0]), median: round(r[Math.floor(r.length / 2)]) };
+  };
+  const legsWith = (key) => runners.reduce((n, runner) => n + runner.legs.filter((leg) => leg[key]).length, 0);
   const knee = curveOf('knee');
   const ankle = curveOf('ankle');
   const force = curveOf('force');
@@ -169,6 +196,8 @@ export function measure(files) {
     forceLeftOut,
     table4,
     hip: joint(hip),
+    sideways: { ...joint(sideways), legs: legsWith('sideways'), leftAgainstRight: leftAgainstRight('sideways') },
+    turn: { ...joint(turn), legs: legsWith('turn'), leftAgainstRight: leftAgainstRight('turn') },
     knee: joint(knee),
     ankle: joint(ankle),
     upwardForce: { mean: force.mean.slice(0, 100).map((v) => round(v)), meanOfBothLegsOverTheStride: round(meanForce, 3) },
@@ -194,6 +223,8 @@ export function asFile(m) {
     strideSeconds: { value: STRIDE_SECONDS, says: "from the paper's Table 4, 85.68 strides a minute, 28 runners; the files hold no time" },
     degrees: 'as the data set counts them, between the measured frames of two segments; not from this model\'s standing body',
     hip: { column: BEND.hip, positive: 'the thigh bent forward against the pelvis', mean: m.hip.mean, spread: m.hip.spread },
+    hipSideways: { column: HIP_OTHER.sideways, positive: 'not said by the data set; by the curve\'s shape (goal 12) the thigh\'s sideways angle, positive where the thigh is drawn in early in stance; its sign not confirmed, and not drawn (docs/techdebt.md, TD-015)', legs: m.sideways.legs, leftAgainstRight: m.sideways.leftAgainstRight, mean: m.sideways.mean, spread: m.sideways.spread },
+    hipTurn: { column: HIP_OTHER.turn, positive: 'not said by the data set; by the curve\'s shape (goal 12) the thigh\'s turn about its own length; its sign not known, and not drawn (docs/techdebt.md, TD-015)', legs: m.turn.legs, leftAgainstRight: m.turn.leftAgainstRight, mean: m.turn.mean, spread: m.turn.spread },
     knee: { column: BEND.knee, positive: 'the knee bent', mean: m.knee.mean, spread: m.knee.spread },
     ankle: { column: BEND.ankle, positive: 'the foot drawn up', mean: m.ankle.mean, spread: m.ankle.spread },
     upwardForce: { column: UPWARD_FORCE, unit: 'newtons per kilogram', legsLeftOut: m.forceLeftOut.length, mean: m.upwardForce.mean },
@@ -207,6 +238,8 @@ function report(m) {
     `runners with both legs at ${SPEED_METRES_A_SECOND} m/s: ${m.runners}${m.leftOut.length ? `; left out: ${m.leftOut.join('; ')}` : ''}`,
     `legs whose force is not taken: ${m.forceLeftOut.length ? m.forceLeftOut.join('; ') : 'none'}`,
     `hip   (${BEND.hip}): greatest ${m.hip.greatest.degrees} at ${m.hip.greatest.at}, least ${m.hip.least.degrees} at ${m.hip.least.at}; each runner's greatest ${m.hip.eachRunnersGreatest.mean} (${m.hip.eachRunnersGreatest.spread}), least ${m.hip.eachRunnersLeast.mean} (${m.hip.eachRunnersLeast.spread}); at landing ${m.hip.mean[0]}`,
+    `hip sideways (${HIP_OTHER.sideways}): greatest ${m.sideways.greatest.degrees} at ${m.sideways.greatest.at}, least ${m.sideways.least.degrees} at ${m.sideways.least.at}; ${m.sideways.legs} legs; left against right: ${JSON.stringify(m.sideways.leftAgainstRight)}`,
+    `hip turn (${HIP_OTHER.turn}): greatest ${m.turn.greatest.degrees} at ${m.turn.greatest.at}, least ${m.turn.least.degrees} at ${m.turn.least.at}; ${m.turn.legs} legs; left against right: ${JSON.stringify(m.turn.leftAgainstRight)}`,
     `knee  (${BEND.knee}): greatest ${m.knee.greatest.degrees} at ${m.knee.greatest.at}, least ${m.knee.least.degrees} at ${m.knee.least.at}; each runner's greatest ${m.knee.eachRunnersGreatest.mean} (${m.knee.eachRunnersGreatest.spread}), least ${m.knee.eachRunnersLeast.mean} (${m.knee.eachRunnersLeast.spread}); at landing ${m.knee.mean[0]}`,
     `ankle (${BEND.ankle}): greatest ${m.ankle.greatest.degrees} at ${m.ankle.greatest.at}, least ${m.ankle.least.degrees} at ${m.ankle.least.at}; each runner's greatest ${m.ankle.eachRunnersGreatest.mean} (${m.ankle.eachRunnersGreatest.spread}), least ${m.ankle.eachRunnersLeast.mean} (${m.ankle.eachRunnersLeast.spread}); at landing ${m.ankle.mean[0]}`,
     `the foot has left at ${m.leaving.mean} per cent (spread ${m.leaving.spread}, from ${m.leaving.least} to ${m.leaving.greatest})`,
