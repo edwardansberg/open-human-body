@@ -124,3 +124,33 @@ Measured on the file as it now is, the tilt alone, at every whole per cent, 2026
 - The hip bones' line at rest, the plan's early test: this model's line from the back spine to the front spine of each hip bone points 5.2 degrees front down on the right and 5.6 on the left, where this runner's markers stood at 14.95. The builder's rule for the spines: the hip bone's most forward and most backward points above the hips' middle. It is reported and not used.
 
 Checks at the stop, 2026-12-18: typecheck, every test in two shards (489 tests) and the build passed.
+
+## Slice 3: the trunk against the pelvis, and the head
+
+Drawn in the app, at the slice's code, 2026-12-18:
+- The trunk joint plays this runner's lumbar joint (`tools/running/keys.mjs`, `trunkTracksOf`):
+  - the bend forward: his thorax's change against his pelvis from standing, 0.77 degrees, plus the study's extension about its mean, the sign changed;
+  - the side bend: the study's bending, the sign changed;
+  - the turn: the study's rotation.
+  - Each curve lies within 0.12 to 0.23 degrees of its symmetric mean. The keys are rounded half away from nought, so that each half mirrors the other exactly.
+- The carson track, the trunk bent by 3.1 throughout, is gone. Carson's 4.9 stands beside the drawn lean under "Not shown".
+- The neck holds the head (`neckTracksOf`). At each of 36 places where a key of the pelvis or the trunk stands, the neck's three angles are solved to bring the head back to its rest in the room, within 0.01 degrees. The solve uses the app's own `columnTable`, `inOrder` and `pelvisTurn`, loaded from the TypeScript sources by Node 24. The neck's keys run from 9.3 to 5.7 degrees back, 7.6 each way to the side and 9.1 each way in turn.
+- This model turns each pin's axes in its own order: the turn, then the bend, then the side bend. The study turns the extension, then the bending, then the rotation. On the whole angles of running's trunk, the two orders differ by 0.40 degrees at most, at 16 per cent (the builder's script, outside the repository).
+
+Measured in the page on the drawn meshes, every whole per cent, in the room ([trial/trunk12.js](trial/trunk12.js)):
+- W7, the lean: the line from the sacrum's back point to C7's leans 3.1 degrees at rest, as goal 10 measured (3.12). In running it averages 10.1, from 9.0 to 11.5, against his markers' 10.9 and Carson's 4.9. The plan's arithmetic gave 10.1.
+- The thorax, C7 to the top of the breastbone, turns 7.0 degrees more forward than at rest on average, from 5.4 to 9.1. His turned 6.8 and 7.7 more than standing. Passed.
+- W13, seen from above: the line across the collarbones' outer ends turns 7.5 degrees each way, the right end furthest forward from 26 to 42 per cent (7.4 to 7.5), the left from 76 to 92. That is 81 per cent of the trunk's 9.2. The plan reckoned 85 per cent, about 7.8. His markers' line turned 5.4 to 6.3 each way against his pelvis. The hip bones do not turn, so against the room it is the same 7.5. His trunk turned 13.4 each way against the room, by the study's angles with his pelvis's turn.
+- The trunk's line, the sacrum's back point to C7's, sways 4.0 degrees each way: to the right at 17 and to the left at 67. His trunk against the room, his pelvis's drop added to the lumbar bending, swayed 3.6 degrees each way, at 12 and 62. The two are not the same line.
+- W5, the head: within 0.1 degrees of rest in turn, bend and tilt, at every per cent, in the room. Passed.
+
+In the tests:
+- `tests/running-keys.test.ts`: the trunk's keys against the means, their signs and mirrors. The neck holds the head within 0.25 degrees at each key and within 0.5 between them, by the app's own column and pelvis. Without the neck the head would turn by more than 9 degrees.
+- `tests/watcher.test.ts`: each of the trunk's axes turned alone moves the drawn bones the runner's way. The right collarbone goes forward with the turn to the left, C7 to the right with the side bend to the right, and C7 forward with the bend. W5 for a file with a neck's tracks is now counted in the room with the pelvis's turn, with no subtraction. Walking keeps goal 10's subtraction until slice 4.
+- `tests/stride.test.ts`: the turn is furthest at 26 and 76, the side bend at 16 and 66, the bend's mean 0.77 within 0.1, and the halves mirror.
+
+The speed with the final tracks: not measured. The page was hidden and the session not open in a window, so no time was taken (the handbook's rule). Slice 1's load of a moving trunk and neck, 55.8 ms a frame, is the nearest figure. Pending: the owner's count on screen.
+
+Pictures: running at 26 per cent from the front, at 380 by 719, saved in the owner session's notes folder; the wide size was looked at.
+
+Checks, 2026-12-18: typecheck, every test in two shards (493 tests), the build and the smoke check passed.

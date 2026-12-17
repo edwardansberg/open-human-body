@@ -15,7 +15,8 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { ANIMATIONS } from '../src/content/animations';
 import { Catalog } from '../src/model/catalog';
 import type { JointsFile } from '../src/model/movement';
-import { fromRest, poseAt, sortTracks } from '../src/model/stride';
+import { hipCentre, pelvisTurn, turnedPoint } from '../src/model/pelvis';
+import { fromRest, pelvisAt, poseAt, sortTracks } from '../src/model/stride';
 import type { ModelIndex } from '../src/model/types';
 import type { BodyModel, PoseBuffers } from '../src/viewer/body-model';
 import { Mover } from '../src/viewer/mover';
@@ -168,9 +169,12 @@ function middle(i: number): [number, number, number] {
   return sum.map((v) => (v * 3) / points.length) as [number, number, number];
 }
 
-/** The head's way in degrees, from the middles of four bones of the skull: turned to the left, bent forward, and bent to the left. */
-function headWay(): { turn: number; bend: number; tilt: number } {
-  const [front, back, left, right] = skull.map(middle);
+/**
+ * The head's way in degrees, from the middles of four bones of the skull: turned to the left, bent forward, and bent
+ * to the left. With the pelvis's turn of the whole body, in the room (goal 12).
+ */
+function headWay(body: number[] | null = null): { turn: number; bend: number; tilt: number } {
+  const [front, back, left, right] = skull.map(middle).map((p) => (body ? turnedPoint(body, p) : p));
   const f = [front![0] - back![0], front![1] - back![1], front![2] - back![2]];
   const l = [left![0] - right![0], left![1] - right![1], left![2] - right![2]];
   const deg = (v: number) => (v * 180) / Math.PI;
@@ -217,6 +221,30 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
     expect(Math.abs(rest.tilt)).toBeLessThan(LEVEL);
   });
 
+  it('turns each of the trunk\'s axes alone the way the runner\'s lumbar joint moves', () => {
+    // Goal 12: the study's rotation, positive with the right shoulder forward, is the trunk's turn to the left; its
+    // bending to the right is the trunk's side bend negative; its extension is the trunk's bend forward negative.
+    const mover = new Mover(catalog, model, joints);
+    const c7 = named('seventh cervical vertebra');
+    const shoulders = (['right', 'left'] as const).map((side) => named(`${side} clavicle`));
+    // A joint keeps an angle that is not named, so each pose names all three, the others at rest.
+    const pose = (axis: string, degrees: number) => {
+      mover.setAngles(['flexion', 'lateral flexion', 'rotation'].map((a) => ({ jointId: 'trunk', axis: a, angle: a === axis ? (degrees * Math.PI) / 180 : 0 })));
+      return { c7: middle(c7), right: middle(shoulders[0]!), left: middle(shoulders[1]!) };
+    };
+    const rest = pose('rotation', 0);
+    const turned = pose('rotation', 9.2);
+    expect(turned.right[2] - rest.right[2]).toBeGreaterThan(0.01);
+    expect(turned.left[2] - rest.left[2]).toBeLessThan(-0.01);
+    const bentRight = pose('lateral flexion', -7.2);
+    expect(bentRight.c7[0] - rest.c7[0]).toBeLessThan(-0.02);
+    const bentForward = pose('flexion', 3);
+    expect(bentForward.c7[2] - rest.c7[2]).toBeGreaterThan(0.01);
+    // Back to rest: the meshes are shared with the tests after this one.
+    pose('flexion', 0);
+    expect(middle(c7)).toEqual(rest.c7);
+  });
+
   for (const animation of ANIMATIONS) {
     it(`${animation.id}: nothing passes through, the hands stay on their side, the head faces forward and level but for the trunk's bend`, () => {
       const mover = new Mover(catalog, model, joints);
@@ -224,6 +252,11 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
       const at = (place: number) =>
         mover.setAngles(poseAt(tracks, place).map(({ jointId, axis, degrees }) => ({ jointId, axis, angle: (fromRest(degrees, mover.joint(jointId)?.bentAtRest, axis) * Math.PI) / 180 })));
       const rest = headWay();
+      // The pelvis turns the whole body about the middle of the hips; the head is measured in the room with it.
+      const centre = hipCentre(mover.joint('right-hip')!.point, mover.joint('left-hip')!.point);
+      // A file whose neck holds the head is held to W5 as worded: level and ahead against the room. Without a neck's
+      // track the head goes with the trunk's bend, which is counted off, as goal 10 left it.
+      const held = animation.tracks.some((t) => t.joint === 'neck');
       const restBones = Object.fromEntries(SIDES.map((side) => [side, inside(armBones(side), [...trunkBones, ...legBones], 4)]));
       const restMuscles = Object.fromEntries(SIDES.map((side) => [side, inside(armMuscles(side), [...trunkMuscles, ...legMuscles], 8)]));
       const restLegs = legInLeg();
@@ -243,10 +276,8 @@ describe('the watcher\'s yardstick, W3 to W5, in each movement at every per cent
           const crossed = across(side);
           if (crossed > 0) found.push(`W4 at ${place}: the ${side} hand reaches ${(crossed * 1000).toFixed(1)} mm across the middle line`);
         }
-        const head = headWay();
-        // The neck adds nothing: where the trunk bends forward, the head goes with it by as much, and the evidence
-        // reports that against W5's "level"; any turn or tilt, or a bend beyond the trunk's, is found.
-        const trunkBend = poseAt(tracks, place).find((t) => t.jointId === 'trunk' && t.axis === 'flexion')?.degrees ?? 0;
+        const head = headWay(tracks.pelvis.length ? pelvisTurn(pelvisAt(tracks, place), centre) : null);
+        const trunkBend = held ? 0 : (poseAt(tracks, place).find((t) => t.jointId === 'trunk' && t.axis === 'flexion')?.degrees ?? 0);
         for (const [name, value] of Object.entries(head)) {
           const moved = value - rest[name as keyof typeof rest] - (name === 'bend' ? trunkBend : 0);
           if (Math.abs(moved) > LEVEL) found.push(`W5 at ${place}: the head ${name} ${moved.toFixed(1)} degrees from rest`);

@@ -545,11 +545,12 @@ describe('running, as the file has it', () => {
 
   it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
-    expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion']);
+    expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion', 'trunk lateral flexion', 'trunk rotation', 'neck flexion', 'neck lateral flexion', 'neck rotation']);
+    expect(tracks.pelvis.map((t) => `${t.joint} ${t.axis}`)).toEqual(['pelvis tilt']);
     expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'shoulder medial rotation', 'elbow flexion', 'forearm pronation']);
   });
 
-  it('swings each arm against the leg of the other side, as the one runner did, and holds the trunk leaned by 3.1', () => {
+  it('swings each arm against the leg of the other side, as the one runner did', () => {
     const at = Array.from({ length: 100 }, (_, i) => i);
     const most = (jointId: string, axis: string, sign: 1 | -1) => at.reduce((best, i) => (sign * turn(i, jointId, axis) > sign * turn(best, jointId, axis) ? i : best), 0);
     // Furthest back together with the thigh of the other side; furthest forward 8 per cent before it, the named exception.
@@ -562,12 +563,36 @@ describe('running, as the file has it', () => {
       expect(turn(i, 'right-elbow', 'flexion')).toBeGreaterThan(84);
       expect(turn(i, 'right-elbow', 'flexion')).toBeLessThan(126.5);
       expect(turn(i, 'left-elbow', 'flexion')).toBeCloseTo(turn((i + 50) % 100, 'right-elbow', 'flexion'), 6);
-      expect(turn(i, 'trunk', 'flexion')).toBeCloseTo(3.1, 6);
     }
-    expect(running.tracks.some((t) => t.joint === 'neck')).toBe(false);
     expect(running.notShown.some((item) => item.says.startsWith('The arms are one runner\'s') && /uncertain by about 5 degrees/.test(item.says) && item.source.startsWith('hamner: '))).toBe(true);
-    expect(running.notShown.some((item) => item.says.startsWith('The trunk leans forward by 4.9 degrees') && /preece: /.test(item.source))).toBe(true);
-    expect(running.notShown.some((item) => item.says.startsWith('The trunk does not turn') && /pontzer: /.test(item.source) && /lang: /.test(item.source))).toBe(true);
+  });
+
+  it('moves the trunk against the pelvis as the one runner\'s lumbar joint, the halves alike, and holds the head with the neck', () => {
+    const at = Array.from({ length: 100 }, (_, i) => i);
+    const most = (axis: string, sign: 1 | -1) => at.reduce((best, i) => (sign * turn(i, 'trunk', axis) > sign * turn(best, 'trunk', axis) ? i : best), 0);
+    // The right shoulder furthest forward against the pelvis at 26, by a turn to the left; the left at 76.
+    expect(most('rotation', 1)).toBe(26);
+    expect(most('rotation', -1)).toBe(76);
+    expect(turn(26, 'trunk', 'rotation')).toBeCloseTo(9.2, 1);
+    // Bent to the right, toward the standing leg, at 16; to the left at 66.
+    expect(most('lateral flexion', -1)).toBe(16);
+    expect(most('lateral flexion', 1)).toBe(66);
+    // Bent forward by his change from standing on the mean, 0.77, rounded in the keys.
+    const mean = at.reduce((sum, i) => sum + turn(i, 'trunk', 'flexion'), 0) / 100;
+    expect(Math.abs(mean - 0.77)).toBeLessThan(0.1);
+    for (const i of at) {
+      expect(turn(i, 'trunk', 'flexion')).toBeCloseTo(turn((i + 50) % 100, 'trunk', 'flexion'), 6);
+      expect(turn(i, 'trunk', 'rotation')).toBeCloseTo(-turn((i + 50) % 100, 'trunk', 'rotation'), 6);
+      expect(turn(i, 'trunk', 'lateral flexion')).toBeCloseTo(-turn((i + 50) % 100, 'trunk', 'lateral flexion'), 6);
+    }
+    for (const axis of ['flexion', 'lateral flexion', 'rotation']) {
+      expect(track('trunk').keys.every((k) => k.source.startsWith('hamner: '))).toBe(true);
+      const neck = running.tracks.find((t) => t.joint === 'neck' && t.axis === axis)!;
+      expect(neck.keys.every((k) => k.source.startsWith('builder: the neck holds the head'))).toBe(true);
+    }
+    expect(running.notShown.some((item) => item.says.startsWith('The trunk leans forward with the pelvis') && /hamner: /.test(item.source) && /carson: /.test(item.source) && /preece: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The trunk turns against the pelvis') && /pontzer: /.test(item.source) && /lang: /.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The head is held level') && /pontzer: /.test(item.source))).toBe(true);
   });
 
   it('marks the lower back twice a stride and the belly while a foot is on the ground', () => {
@@ -605,7 +630,7 @@ describe('running, as the file has it', () => {
     for (const row of trunk) expect(row.note?.length ?? 0).toBeGreaterThan(40);
     expect(running.notShown.some((item) => /hands come a little across/.test(item.says) && /arellano: /.test(item.source))).toBe(true);
     expect(running.notShown.some((item) => item.says.startsWith('The muscles of the arm are marked from one text') && /hinrichs: /.test(item.source) && /bach: /.test(item.source))).toBe(true);
-    expect(running.notShown.some((item) => item.says.startsWith('The head is not moved on its own') && /6\.1/.test(item.source))).toBe(true);
+    expect(running.notShown.some((item) => item.says.startsWith('The head is held level') && /6\.1/.test(item.source))).toBe(true);
   });
 
   it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {
