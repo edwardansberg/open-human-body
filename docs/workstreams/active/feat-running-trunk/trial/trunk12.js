@@ -113,3 +113,29 @@ export async function trunk(step = 1) {
     },
   };
 }
+
+/**
+ * The trunk's posture as a watcher sees it from the side, at the places given, in the room: the lean of the line from
+ * the sacrum's back point to C7's; the thorax line (C7 to the top of the breastbone), positive with its front end lower;
+ * and how far forward of the sacrum's back point C7 and the skull's middle stand, in millimetres. Added for the fresh
+ * reader's "upright to slightly leaning back", goal 12, slice 5.
+ */
+export async function posture(places) {
+  const app = window.ohb;
+  const marks = landmarks(app);
+  const rows = [];
+  for (const at of places) {
+    app.setStride(at);
+    await new Promise((resolve) => requestAnimationFrame(() => resolve()));
+    const turn = app.stride?.turn ?? null;
+    const lift = app.stride?.lift ?? 0;
+    const at3 = ({ part, vertex }) => { const p = app.model.drawnPoints(part); return room(turn, lift, [p[vertex * 3], p[vertex * 3 + 1], p[vertex * 3 + 2]]); };
+    const s = at3(marks.sacrum);
+    const c = at3(marks.c7);
+    const b = at3(marks.breastbone);
+    const skull = marks.skull.map((part) => { const p = app.model.drawnPoints(part); const m = [0, 0, 0]; for (let k = 0; k < p.length; k += 3) for (let q = 0; q < 3; q++) m[q] += p[k + q]; return room(turn, lift, m.map((v) => (v * 3) / p.length)); });
+    const head = [0, 1, 2].map((q) => skull.reduce((sum, m) => sum + m[q], 0) / skull.length);
+    rows.push({ at, lean: r1(deg(Math.atan2(c[2] - s[2], c[1] - s[1]))), thorax: r1(deg(Math.atan2(c[1] - b[1], b[2] - c[2]))), c7Ahead: Math.round((c[2] - s[2]) * 1000), headAhead: Math.round((head[2] - s[2]) * 1000) });
+  }
+  return rows;
+}

@@ -185,3 +185,47 @@ Pictures: walking at 42 per cent from the front, at 380 by 719, saved in the own
 
 Checks, 2026-12-18:
 - Passed: typecheck, all 495 tests in two shards, the build, the smoke check, and both tools' `--check`.
+
+## Slice 5: the guide, the debt register, a fresh reader, the handover
+
+The guide, `docs/dev/add-an-animation.md`, brought up to goal 12, 2026-12-18:
+- The watcher's checks: leg against leg, the head in the room for a file with a neck track, and each trunk axis alone.
+- A file can turn the pelvis: a track of `pelvis` with `tilt`, `list` or `rotation`, a turn of the whole body about the hip joints. It is set apart from the list of joints, which `tests/docs.test.ts` holds to the joints with a table.
+- The trunk's factor example is now walking's thorax line, 0.945. The head is held by a neck track that the tools work out, on the owner's word; a moving trunk no longer costs a pose's time twice.
+- One track passes a limit now, running's ankle. The hip's count is 7.5 and it stays inside its limit; the text keeps why it was not a pattern to copy. The "Not shown" lists of both movements are told as they now stand.
+
+The debt register, 2026-12-18:
+- TD-010, the head bending with running's lean, and TD-013, the study's trunk and pelvis columns, are Promoted into this goal and remedied. They become Resolved at the owner's acceptance.
+- TD-003 is brought up to the count of 7.5 and the floor's figures of slice 2. TD-012 says what goal 12 gave and what stays: no pelvis in the Move mode, walking's pelvis still, and no drop or turn in running (TD-015).
+- TD-005 waits for walking's pelvis. TD-015's links point into this folder until the close moves it.
+
+Checks after these changes, 2026-12-18:
+- Passed: typecheck, all 495 tests in two shards, the build and the smoke check.
+
+### W10: a fresh reader's look
+
+On 2026-12-18 a reader who knew neither the plan nor the repository looked at six sheets. Each held eight places of a stride, 0 to 87.5 per cent, from one view: walking and running, each from the side, the front and above. The sheets were drawn at 1280 by 800 by [trial/w10-12.js](trial/w10-12.js) and kept outside the repository, under names that do not say what they show. The reader was told only that a body repeats a movement. It is a model of the builder's kind, not a person. The builder looked at all six sheets too.
+
+It named every sheet's movement and view correctly. It found nothing plainly passing through. Among what it found believable:
+- "Arms and legs work in opposition in every sheet."
+- "The head stays steady and faces forward in every picture."
+- "The pelvis and shoulders move a little without jerking between pictures."
+
+Goal 11's reader's first fault, a trunk "square to the front", was not raised.
+
+Its faults, in its order, each answered:
+1. Running from the side, pictures 4 and 8, "plainly wrong for a run": "both feet are on the floor at once", and "Across all eight pictures I found none with both feet in the air"; "It reads as a fast walk with running arms more than a run." Goal 11's reader said the same. Pictures 4 and 8 are at 37.5 and 87.5 per cent, inside the two floats, where the foot stays 0 to 3.9 mm above the floor (slice 2). The floats and the body's small rise and fall are under "Not shown" and in TD-003.
+2. Running from the side: "the trunk is upright to slightly leaning back." Not so by the bones. Measured in the page at the same eight places (`posture` in [trial/trunk12.js](trial/trunk12.js)):
+   - The line from the sacrum to C7 leans 9.0 to 11.0 degrees forward. In the stride as released, version 0.11.0's file in memory, it leaned 4.9.
+   - C7 stands 82 to 100 mm ahead of the sacrum's back point, against 45 as released. The skull's middle stands 149 to 170 mm ahead, against 114.
+   - Why it reads as upright is not established. Walking's side sheet drew the next fault's "sway-back" too, with no pelvis tilt.
+3. Walking from the side, pictures 1, 3 and 4, and running from the side, pictures 1 and 2: "the belly bulges well forward and the chest sits slightly back of the hips, giving a slight sway-back posture." Walking's pelvis does not move, and its trunk is upright on average. The model's own shape and the marked belly muscles were not looked into further.
+4. Running from above, pictures 1, 2, 5 and 6: "a short bare white bone end sticks up beside the skull", "the elbow of the arm swung back". It is the point of the elbow, seen from above. The arms are goal 11's, not changed.
+5. Running from above: "the elbows flare far out to the sides". These are the one runner's arms of goal 11, as measured, not changed. "Not shown" says how they are counted.
+6. The deltoid "sticks out as a flat curved flap", and on walking's front sheet "thin yellow straps cross the front of one thigh". These are the shapes of the model's muscles, from Z-Anatomy. They were not looked into in this goal.
+7. "a small dark green-brown bit pokes out at the front of the hip or groin", from the side in both movements. It was not looked into. TD-014 holds a like case, a nerve at the back of the thigh.
+8. Feet turned outward, walking from the front, pictures 1 and 5, and running from the front, picture 3. This is the model's stance at rest, as goal 11's reader also saw.
+9. Possible, not confirmed by the reader:
+   - a hand merging into the belly's edge, running from the front, pictures 1 and 7;
+   - an arm across the belly, walking from the side, pictures 4 and 8.
+   W3 holds at every per cent of both movements: no bone or muscle of an arm lies further inside the trunk than at rest. The skin was not measured.
