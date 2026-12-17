@@ -23,8 +23,8 @@ Walking:
 Running:
 - The elbows bent to about a right angle and staying so: as built, 92 degrees.
 - The arms swinging further than in walking, opposite the legs, the hands to chest height and back past the hip: not built. The swing waits for a source (TD-009); both forearms point forward together.
-- The shoulders low and loose: low, as at rest; the still forearms and open hands read as tense to the reader.
-- The body leaning a little forward as one line, not bent at the waist: leaning by Carson's 4.9 degrees, the least that a text gave; the reader saw little lean. It is drawn as a bend of the back above an upright pelvis, as the pelvis has no joint.
+- The shoulders low and loose: low, as at rest; the still forearms and open hands read as tense to the reader, in its answer against this point.
+- The body leaning a little forward as one line, not bent at the waist: leaning by Carson's 4.9 degrees, the least that a text gave; the reader, in its answer against this point, saw little or no lean. It is drawn as a bend of the back above an upright pelvis, as the pelvis has no joint.
 - The trunk turning a little against the hips: not drawn, under "Not shown" with Pontzer's and Lang's numbers.
 - The head level, facing forward: facing forward; it bends 3.1 degrees with the lean, beyond the yardstick of 2 by 1.1, by the owner's choice A (TD-010).
 

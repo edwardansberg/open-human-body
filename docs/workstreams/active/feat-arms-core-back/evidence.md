@@ -288,13 +288,13 @@ Measured on 2026-12-17 at `e9f393b` in the builder's preview with `trial/first-p
 - At 380 by 719, walking then running then walking: walking's first pose 1,505 ms; running's floating parts' measure 1,506 ms and its pose 21; walking again 33.
 - At 1280 by 800, running then walking then running: running's measure 2,457 ms and its pose 24; walking's first pose 447; running again, its measure 121.
 - The cause, tried at 380 by 719: with the shoulders, the elbows and the trunk bent once by hand and set back to rest before, walking's first pose took 793 ms and running's measure 181, as at slice 2 (849 and 184, with a frame in them). The rest is the one-time sorting of the arms' and the spine's points to their bones, which slices 3 and 4 brought, as walking now moves the arms and running the elbows and the trunk. It is paid once in a page, by the first movement that bends those joints.
-- Before and after: slice 2 measured walking 849 ms and running after it 184 at 380 by 719, as drawn. After slices 3 and 4, the work alone is about 1.5 s for the first movement chosen in a page, at most 2.5 s when running comes first. No aim was set for this time; it is reported as measured. The time as drawn, and from a link with a stride, with the page on screen: Pending, the owner's to measure.
+- Before and after: slice 2 measured walking 849 ms and running after it 184 at 380 by 719, as drawn. After slices 3 and 4, the work alone is about 1.5 s for the first movement chosen in a page, at most 2.5 s when running comes first; running chosen after walking also takes about 1.5 s where it took 184 ms, as walking does not bend the trunk and running does. The next choice of either is again fast: 33 ms for walking, 121 for running. No aim was set for this time; it is reported as measured. The time as drawn, and from a link with a stride, with the page on screen: Pending, the owner's to measure.
 
 ### Walking's arm held out by Kahn's 6.4, counted from the model's rest
 
-The fresh reader of W10 (below) saw walking's arms held out from the body in an A-shape. Measured on 2026-12-17 with `trial/handover-5.js`: at rest, this model's upper arm, on the line from the shoulder joint's point (the middle of a sphere fitted to the humerus's head) to the elbow joint's point (the middle of the line through the epicondyles), stands 11.0 degrees out from the upright on the right and 10.9 on the left, and 1.2 back. The shoulder has no bend at rest in `public/data/joints.json`, so the file's 6.4 degrees of Kahn 2019 were added to the model's 11.0: the arm stood about 17.4 out where Kahn's healthy walkers hold it 6.4 out from the body. The app's rule for a joint that stands bent at rest (`fromRest`, as for the elbow's 14.8) takes off a rest bend of 3 degrees or more and leaves a smaller one; so the file now holds -4.6, and the key's source says why. The 1.2 degrees back stay, under the rule's 3.
+The fresh reader of W10 (below) saw walking's arms held out from the body in an A-shape. Measured on 2026-12-17 in the page: at rest, this model's upper arm, on the line from the shoulder joint's point (the middle of a sphere fitted to the humerus's head) to the elbow joint's point (the middle of the line through the epicondyles), stands 11.0 degrees out from the upright on the right and 10.9 on the left, and 1.2 back. The right side's is `trial/handover-5.js`'s `upperArm`; both sides were first read by the same reckoning typed in the page. The shoulder has no bend at rest in `public/data/joints.json`, so the file's 6.4 degrees of Kahn 2019 were added to the model's 11.0: the arm stood about 17.4 out where Kahn's healthy walkers hold it 6.4 out from the body. The app's rule for a joint that stands bent at rest (`fromRest`, as for the elbow's 14.8) takes off a rest bend of 3 degrees or more and leaves a smaller one; so the file now holds -4.6, and the key's source says why. The 1.2 degrees back stay, under the rule's 3.
 
-- Measured after it, on the humerus's own points (the middles of its top and bottom 7 per cent), which stand 9.4 out at rest: 4.7 to 5.0 out through the stride. On the joints' line, the one used: 6.4. The two lines differ by 1.6 degrees; the joints' line is the one a body model of the arm takes, from the ball's middle to the elbow's.
+- Measured after it, on the humerus's own points (the middles of its top and bottom 7 per cent), which stand 9.4 out at rest: 4.7 to 5.0 out through the stride, a turn of 4.4 to 4.7 inward. The joints' line was not measured through the stride, as the mover does not give the joints' moved points; on it the arm stands at 6.4 by reckoning, 11.0 less 4.6. The two lines differ by 1.6 degrees at rest; the joints' line is the one a body model of the arm takes, from the ball's middle to the elbow's.
 - Only walking's file changed; `joints.json` and the sliders are as they were. The watcher's test (W3, W4) passes with it.
 - A7 again for walking, real clicks on "From the front" and "From the side" at 380 by 719: no arm corner under the legend or outside the canvas. Passed. At 1280 by 800 not tried again; the arms now lie nearer the body than when it passed there.
 
@@ -325,6 +325,7 @@ Walking:
 - Shoulder abduction -4.6: Kahn's 6.4 out from the body, less the model's 11.0 at rest. Difference said in the key's source and in this evidence.
 - Elbow 0 at 5 and 27.4 at 55: Kahn's least -0.6 drawn as 0, as its spread is 7.9, said in the key; most 27.4. De Blasiis has the elbow most bent at 50 to 60; 55 is the builder's, and the moment 5 is the builder's, said.
 - The erector spinae rows 38 to 62, 52 to 62 and 56 to 62: Ceccato 2009, read by the builder, bursts from 59, 73 and 77 of the paper's cycle, less 21.2 to start at a heel's contact (the builder's shift, said); 37.8, 51.8 and 55.8 rounded. Their end, 62, is the builder's "just after the foot's lift-off", the paper's 81.7 less 21.2.
+- The muscles along the spine, 0 to 12 and 50 to 62: Thompson's course page, the loading response and the preswing, as in goal 9.
 - The belly 0 to 100 and the multifidus 0 to 12, 50 to 62 and 87 to 100: Mazaheri 2016, a checker's. The belly through the whole cycle is the paper's; the multifidus's stretches are the builder's placing of its loading, push-off and end of swing, said in the row.
 - The deltoid rows 52 to 72 and 2 to 22: La Scaleia 2014, read by the builder: the peaks around the start of each leg's swing; 10 per cent either side is the builder's, said.
 - "Not shown": the trunk's rocking about 3 (Ceccato's 3 ± 1); its turn about 6 (Prins 2016, 6.0 ± 2.2, a checker's); the head's about 4 (De Blasiis, 4.1 ± 1.8); the arm turned in about 10 (Kahn, 10.3); its sideways swing about 6 (Kahn's range 5.8). Each rounded, said as "about".
@@ -338,7 +339,7 @@ Running:
 
 The deep breath's 16 angles of Wilson and others were checked in slice 1 and are not checked again here.
 
-Result: no number differs from its notes beyond the differences listed, each of which the file says. Passed, with the caution that Yegian, Pontzer, Prins, Mazaheri and Arellano rest on readers and checkers, not on the builder's own reading.
+Result: no number differs from its notes beyond the differences listed, each of which the file says. Passed, with the caution that Yegian, Pontzer, Prins, Mazaheri, Arellano and Preece rest on readers and checkers, not on the builder's own reading.
 
 ### W10: a fresh reader's look at the pictures
 
@@ -356,4 +357,15 @@ On 2026-12-17, at `e9f393b`, `trial/w10.js` drew the canvas at eight places of e
 - A yellow strip at the back of the neck at 50 only (minor). The right side's neck part of the erector spinae, 38 to 62; at 0 the left side's works, hidden from the right side's view.
 - Nothing seen passing through the body; the far arm hidden in the side views (minor). `tests/watcher.test.ts` holds W3 at every per cent.
 
-The sample, point by point, is answered in [the watcher's sample](watcher-sample.md).
+Against the sample the reader also found that running's still forearms and open hands read as tense, not loose, and that it saw little or no forward lean. The sample, point by point, is answered in [the watcher's sample](watcher-sample.md).
+
+### A second fresh look at walking, after the arm fix
+
+On 2026-12-17, at `cfd66ce`, another reader who had not seen the repository looked at the 16 pictures of walking taken after the fix. It found the arms moving opposite the legs, the two sides matching half a stride apart, nothing passing through the body, and the arms hanging in only a slight A-shape. Its other points, answered:
+
+- The swing sits mostly in front of the body; the back arm reaches only about the upright. As Kahn gives it, 16.7 forward and 7.7 back, on a model whose arm hangs 1.2 back at rest.
+- The hands stiff and open, the fingers fanned, the palms partly forward; the hand cocked at the wrist at the front of the swing. The forearm, the wrist and the fingers stay at rest, as no text read gives them in walking; "Not shown" now says so, as running's does, beside the arm's inward turn of about 10 degrees.
+- The forward hand does not come toward the middle. No text read gives it in walking; not drawn.
+- No turn of the trunk and no rise and fall of the head seen. The trunk's turn is under "Not shown". The body rises and falls here only by the app's lift that keeps the lower foot on the floor; no text read gives walking's rise and fall, and it is not measured here.
+- The belly bulges and the head sits ahead of the chest: the model's own shape at rest.
+- The deltoid looks like a flat plate: the model's mesh, as drawn at rest.

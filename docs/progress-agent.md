@@ -1,13 +1,13 @@
 # Active workstream: feat-arms-core-back
 
 State revision: build-11
-Status: Implementing
-Current gate: Slice 5, the handover for 0.10.0
-Next action: Agent: slice 5. Done: W10 answered, P3, A6's clicks and pose times. Next: check and smoke, two readers, host checks, record and briefing, handover to the owner.
+Status: Ready for user validation
+Current gate: The owner's look at goal 10's handover
+Next action: Owner: look at goal 10's handover for 0.10.0; decide the fifth mark's 39 and a pelvis item; accept or name what is missing. Agent then: close.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`
 Implementation base: `879037a`
-Snapshot observation: 2026-12-16, agent, at `8833179`, clean.
+Snapshot observation: 2026-12-17, agent, slice 5's tree before its last commit.
 
 ## Goal and scope
 
@@ -49,16 +49,16 @@ Criteria A1 to A9, the watcher's yardstick W1 to W11, slices 0 to 5 and seven qu
 - [x] Plan-1 approved for slices 1 and 2, 2026-12-16.
 - [x] Slice 1, the deep breath by the paper of 2001: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 1". The ribs' miss of 10.2 to 12.9 mm: Failed against the 10 mm yardstick, a named exception; the same at 1280 by 800.
 - [x] Slice 2, the groundwork: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 2" sections, 2026-12-17.
-- [x] Slice 3, walking, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 3". The trunk held upright by the owner's word: 42 ms a pose; drawn rate the owner's to measure. W10 Pending, with running.
-- [x] Slice 4, running, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 4". Elbow 92, lean on Carson's line 4.88 in the page, 25 to 27 ms a pose; two readers' 15 findings fixed. W5 Failed: the head bends 3.1 with the lean, for the owner.
-- [ ] Slice 5.
+- [x] Slice 3, walking, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 3". The trunk held upright by the owner's word: 42 ms a pose; the owner measured 15.4 poses a second.
+- [x] Slice 4, running, 2026-12-17: [evidence](/docs/workstreams/active/feat-arms-core-back/evidence.md), "Slice 4". Elbow 92, lean on Carson's line 4.88 in the page, 25 to 27 ms a pose; two readers' 15 findings fixed. W5 not met by 1.1, the owner's choice A.
+- [x] Slice 5, the handover, 2026-12-17: evidence, "Slice 5". Walking's arm counted from rest; W10, P3, A6; TD-009 to TD-011.
 
 ## Evidence and unresolved risks
 
 - Risk, 2026-12-17: no text that could be read gives running's shoulder swing in degrees; the SimTK download is with the human.
-- Check, 2026-12-17, slice 4's working tree, this machine: `npm run check` Passed, 475 tests; `npm run smoke` Passed.
+- Check, 2026-12-17, slice 5's working tree, this machine: `npm run check` Passed, 475 tests; `npm run smoke` Passed.
 - The deep breath's fifth mark: Failed as before, 39 of 3,392 (TD-008).
 
 ## Human review and next gate
 
-Slice 5, the handover of goal 10 for 0.10.0, for the owner session.
+Goal 10's handover for 0.10.0: the owner's look, two decisions, and acceptance.

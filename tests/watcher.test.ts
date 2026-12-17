@@ -3,7 +3,9 @@
 // movement. W3: no bone of an arm comes into a bone of the trunk, the pelvis or a leg, and no muscle of an arm into a
 // muscle of the trunk or a thigh, further than at rest. W4: no point of a hand passes the body's middle line. W5: the
 // head faces forward and stays level, within 2 degrees, a yardstick of the builder's on the owner session's word of
-// 2026-12-16. Where a text gives the head another way, the test is to say so with the text.
+// 2026-12-16; the test counts the head's bend beyond the trunk's own, so running's head, bent 3.1 degrees with its
+// lean, passes here while W5 as worded is not met (the owner's choice A, 2026-12-17; docs/techdebt.md, TD-010).
+// Where a text gives the head another way, the test is to say so with the text.
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { NodeIO } from '@gltf-transform/core';
