@@ -2,8 +2,8 @@
 
 State revision: plan-0
 Status: Planning
-Current gate: A decision on SimTK's sign-in, then plan-1
-Next action: Owner session and the human: SimTK gives its files only to a signed-in account; decide how the first runner's file, `subject01.zip`, is fetched. Agent then: note its size, read it, write plan-1. Nothing is downloaded.
+Current gate: Investigation and plan
+Next action: Agent: read the arm columns of subject 01's files at 3 and 4 m/s, the strides, their spread, left against right, and the axes against this model's; then plan-1, reviewed, for the owner session. Draw nothing.
 Workspace: /docs/workstreams/active/feat-running-arms/
 Repository / branch: `open-human-body`, `dev/feat-running-arms`, from main
 Implementation base: `a4565eeb4e93bb2149ca84f410fc736646190e42`
@@ -35,9 +35,9 @@ To be written in plan-1.
 ## Evidence and unresolved risks
 
 - The use agreement, read 2026-12-17 on the project page: the MIT licence, Stanford University; nothing in it forbids worked-out angles in an MIT project: [sources](/docs/workstreams/active/feat-running-arms/sources.md).
-- Blocked, 2026-12-17: the download's confirmation page asks for a SimTK account. The builder stopped there, by the owner session's limits.
-- Open: whether a runner's file holds worked-out joint angles or only markers; the sizes; what the confirmation page asks.
+- The human fetched subject 01's file, 2026-12-17: `Subject01-latest.zip`, 207,415,296 bytes, SHA-256 `80b5a346…cdaa0`. A copy with the same sum lies outside the repository; the owner session has the path.
+- Limit: only the arm's angles enter the notes, the plan or the app; no trunk number.
 
 ## Human review and next gate
 
-Now: who signs in to SimTK, or another way. Then the owner session's approval of plan-1.
+The owner session's approval of plan-1.
