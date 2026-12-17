@@ -1,10 +1,18 @@
 {
   "id": "walking",
   "name": "Walking",
-  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The angles at the named moments and the muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's.",
+  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The legs' angles at the named moments and the legs' muscles are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's. The arms, the trunk's rocking and the muscles of the back, the belly and the shoulder are from measured studies, named where they are used.",
   "sources": {
     "perry": "Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage",
-    "thompson": "Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage"
+    "thompson": "Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage",
+    "kahn": "Kahn MB, Clark RA, Williams G, Bower KJ, Banky M, Olver J and Mentiplay BF, The nature and extent of upper limb associated reactions during walking in people with acquired brain injury, Journal of NeuroEngineering and Rehabilitation 16:160, 2019, doi 10.1186/s12984-019-0637-2; read on PubMed Central, PMC6935151; its 36 healthy people walked at 1.27 metres a second. Under the Creative Commons Attribution 4.0 licence: free to use with credit",
+    "deblasiis": "De Blasiis P, Fullin A, Sansone M, Perna A, Caravelli S, Mosca M, De Luca A and Lucariello A, Kinematic Evaluation of the Sagittal Posture during Walking in Healthy Subjects by 3D Motion Analysis Using DB-Total Protocol, Journal of Functional Morphology and Kinesiology 7(3):57, 2022, doi 10.3390/jfmk7030057; read on the journal's page. Under the Creative Commons Attribution 4.0 licence: free to use with credit",
+    "yegian": "Yegian AK, Tucker Y, Gillinov S and Lieberman DE, Straight arm walking, bent arm running: gait-specific elbow angles, Journal of Experimental Biology 222(13):jeb197228, 2019, doi 10.1242/jeb.197228; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
+    "ceccato": "Ceccato JC, de Sèze M, Azevedo C and Cazalets JR, Comparison of Trunk Activity during Gait Initiation and Walking in Humans, PLoS ONE 4(12):e8193, 2009, doi 10.1371/journal.pone.0008193; read on the journal's page; nine men walking at 1.4 metres a second. Under the Creative Commons Attribution licence: free to use with credit",
+    "prins": "Prins MR, van der Wurff P, Meijer OG, Bruijn SM and van Dieën JH, Mechanical Perturbations of the Walking Surface Reveal Unaltered Axial Trunk Stiffness in Chronic Low Back Pain Patients, PLoS One 11(6):e0157253, 2016, doi 10.1371/journal.pone.0157253; read on PubMed Central, PMC4911008. Under the Creative Commons Attribution licence: free to use with credit",
+    "lascaleia": "La Scaleia V, Sylos-Labini F, Hoellinger T, Wang L, Cheron G, Lacquaniti F and Ivanenko YP, Control of Leg Movements Driven by EMG Activity of Shoulder Muscles, Frontiers in Human Neuroscience 8:838, 2014, doi 10.3389/fnhum.2014.00838; read on the journal's page. Under the Creative Commons Attribution licence: free to use with credit",
+    "pontzer": "Pontzer H, Holloway JH, Raichlen DA and Lieberman DE, Control and function of arm swing in human walking and running, Journal of Experimental Biology 212(4):523-534, 2009, doi 10.1242/jeb.024927; read by the builder's readers on the journal's page. Free to read, not under an open licence; cited for facts, by the heading of the passage",
+    "mazaheri": "Mazaheri R, Sanjari MA, Radmehr G, Halabchi F and Angoorani H, The Activation Pattern of Trunk and Lower Limb Muscles in an Electromyographic Assessment; Comparison Between Ground and Treadmill Walking, Asian Journal of Sports Medicine 7(3):e35308, 2016, doi 10.5812/asjsm.35308; read on PubMed Central, PMC5098207. Under the Creative Commons Attribution-NonCommercial 4.0 licence; its finding is told in this app's own words, with no sentence or figure of it, on the owner's word"
   },
   "strideSeconds": {
     "value": 1.1,
@@ -121,6 +129,40 @@
         { "at": 50, "degrees": -20, "source": "perry: Stance, Terminal Stance (about 20 degrees bent up at the end of that part)" },
         { "at": 62, "degrees": -20, "source": "builder: the chapter gives no angle of the toes in preswing; the last one given is held until the foot leaves the floor" },
         { "at": 75, "degrees": 0, "source": "builder: the chapter does not say when the toes come back; set to the end of initial swing" }
+      ]
+    },
+    {
+      "joint": "shoulder",
+      "axis": "flexion",
+      "keys": [
+        { "at": 0, "degrees": -7.7, "source": "kahn: Table 2, the healthy people's peak extension of the shoulder, 7.7 degrees back; the moment is deblasiis: Results, the elbow furthest behind the shoulder at the end of the swing and the heel's landing" },
+        { "at": 50, "degrees": 16.7, "source": "kahn: Table 2, the healthy people's peak flexion of the shoulder, 16.7 degrees forward; the moment is yegian: Results, the shoulder furthest forward near the other heel's landing, which is at 50 here; deblasiis: Results, the elbow in front of the shoulder from 40 to 60 per cent" }
+      ]
+    },
+    {
+      "joint": "shoulder",
+      "axis": "abduction",
+      "keys": [
+        { "at": 0, "degrees": 6.4, "source": "kahn: Table 2, the healthy people's mean abduction of the shoulder, 6.4 degrees; held through the stride, because the paper gives its range of 5.8 degrees without the moments, and the places 0 and 50 only carry a flat line" },
+        { "at": 50, "degrees": 6.4, "source": "kahn: Table 2, the mean abduction, held as at 0" }
+      ]
+    },
+    {
+      "joint": "elbow",
+      "axis": "flexion",
+      "keys": [
+        { "at": 5, "degrees": -0.6, "source": "kahn: Table 2, the healthy people's least bend of the elbow, 0.6 degrees beyond straight; the moment is set by the builder, half a stride from the most bent, because neither text gives it" },
+        { "at": 55, "degrees": 27.4, "source": "kahn: Table 2, the healthy people's greatest bend of the elbow, 27.4 degrees; deblasiis: Results, the elbow most bent in the push-off, 50 to 60 per cent; the middle, 55, is set by the builder" }
+      ]
+    },
+    {
+      "joint": "trunk",
+      "axis": "flexion",
+      "keys": [
+        { "at": 24, "degrees": -1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane: the thorax, the line from T3 to the breastbone, rocks by 3 degrees from most to least, least inclined at 45 and 94 per cent of the paper's cycle. That cycle begins when the ankles pass each other, and the heel lands at 21.2 per cent of it (Table 1), so the builder takes 21 off. The rocking is drawn about the upright rest, as perry: Functional Elements has the trunk upright; 1.6 degrees of this joint turn this model's line from the back of T3 to the manubrium by 1.5, measured by the builder" },
+        { "at": 46, "degrees": 1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane: most inclined at 67 per cent of the paper's cycle, just before the other heel lands; 21 taken off, as at 24" },
+        { "at": 73, "degrees": -1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane: least inclined at 94 per cent of the paper's cycle; 21 taken off, as at 24" },
+        { "at": 97, "degrees": 1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane: most inclined at 18 per cent of the paper's cycle, just before this heel lands; 21 taken off, as at 24" }
       ]
     }
   ],
@@ -287,6 +329,70 @@
       "does": "they steady the trunk as the weight passes from one leg to the other, and keep it from tipping forwards; they work again, and more, on the side of the leg that is about to leave the floor",
       "note": "This row rests on Thompson's page alone; the chapter does not name these muscles. Thompson's page says \"erector spinae\"; the four parts of the lower back and the chest are the builder's reading. In this model the trunk does not move.",
       "source": "thompson: Loading Response, Preswing"
+    },
+    {
+      "name": "erector spinae, neck part",
+      "of": "trunk",
+      "parts": ["iliocostalis cervicis", "longissimus cervicis", "longissimus capitis", "spinalis colli muscle", "spinalis capitis muscle"],
+      "active": [{ "from": 38, "to": 62 }],
+      "does": "on the side of the standing leg the long muscles of the back fire in a wave that runs down the back, beginning at the neck after the other leg has swung halfway, and the trunk then bends a little toward that side",
+      "note": "The paper timed them by electrodes over the vertebrae: this row is its burst at C7, which begins at 59 per cent of its cycle, 38 here. Which parts of the model stand for that level is the builder's match by their names, and so is the end at 62 for the paper's \"just after toe off\". Thompson's page, in the row under each leg, has the back's muscles at work at 0 to 12 and 50 to 62; the paper times one side at a time.",
+      "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: the main bursts start on the side of the standing leg, at C7 after mid-swing, and end just after toe off"
+    },
+    {
+      "name": "erector spinae, chest part",
+      "of": "trunk",
+      "parts": ["iliocostalis thoracis", "longissimus thoracis", "spinalis thoracis"],
+      "active": [{ "from": 52, "to": 62 }],
+      "does": "the wave of the back's long muscles reaches the middle of the back as the other heel lands",
+      "note": "The paper's burst at T7 begins at 73 per cent of its cycle, 52 here. The match of the parts to that level and the end at 62 are the builder's, as for the neck part.",
+      "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: at T7 the main burst starts at heel on"
+    },
+    {
+      "name": "erector spinae, lower back part",
+      "of": "trunk",
+      "parts": ["iliocostalis lumborum"],
+      "active": [{ "from": 56, "to": 62 }],
+      "does": "the wave reaches the lower back last, while both feet are on the floor",
+      "note": "The paper's burst at L3 begins at 77 per cent of its cycle, 56 here. The match and the end at 62 are the builder's, as for the neck part. The paper's weaker bursts on the other side come at the same time and are not marked.",
+      "source": "ceccato: Results, Comparison of Erector Spinae EMG Activity: at L3 the main burst starts in the middle of double support"
+    },
+    {
+      "name": "rectus abdominis and external oblique",
+      "of": "trunk",
+      "bothSides": true,
+      "parts": ["rectus abdominis muscle", "external oblique"],
+      "active": [{ "from": 0, "to": 100 }],
+      "does": "the straight muscle of the belly and the outer oblique work at a low level through the whole stride",
+      "note": "The paper measured the right side of 19 men and found both muscles at work through the whole stride in every one of them, on the ground and on a treadmill. That the left side works alike is the builder's reading.",
+      "source": "mazaheri: Results and Table 1, active through the whole gait cycle"
+    },
+    {
+      "name": "multifidus, lower back",
+      "of": "trunk",
+      "parts": ["multifidus lumborum muscle"],
+      "active": [{ "from": 0, "to": 12 }, { "from": 50, "to": 62 }, { "from": 87, "to": 100 }],
+      "does": "the deep short muscle beside the lower spine works as the heel takes the weight, as the foot pushes off, and at the end of the swing",
+      "note": "The paper names the parts of the stride and found it in all 19 men in the first two and in nine of ten in the last; the per cents are this file's own parts of the stride. It measured the right side.",
+      "source": "mazaheri: Results, the multifidus in loading response, pre-swing and terminal swing"
+    },
+    {
+      "name": "front of the deltoid",
+      "of": "arm",
+      "parts": ["clavicular part of deltoid"],
+      "active": [{ "from": 52, "to": 72 }],
+      "does": "it peaks as the leg of its side leaves the floor, at the same moment as the back of the other shoulder's deltoid",
+      "note": "The paper gives the moment of the peak and no start or end: 10 per cent either side of this leg's lift-off at 62 is the builder's width. Pontzer and his colleagues found the front and the back of the deltoid firing largely together, steadying the shoulder more than swinging the arm, and many bursts working while the arm moves the other way (pontzer: Results, Muscle activity).",
+      "source": "lascaleia: Results, the front deltoid of one side and the back deltoid of the other peak around the start of the swing of the leg on the front's side"
+    },
+    {
+      "name": "back of the deltoid",
+      "of": "arm",
+      "parts": ["spinal part of deltoid"],
+      "active": [{ "from": 2, "to": 22 }],
+      "does": "it peaks as the other leg leaves the floor, at the same moment as the front of the other shoulder's deltoid",
+      "note": "The paper gives the moment of the peak and no start or end: 10 per cent either side of the other leg's lift-off at 12 is the builder's width. Pontzer and his colleagues found the two parts firing largely together (pontzer: Results, Muscle activity).",
+      "source": "lascaleia: Results, the back deltoid of one side peaks with the front deltoid of the other, around the start of the swing of the other leg"
     }
   ],
   "notShown": [
@@ -303,12 +409,24 @@
       "source": "builder: measured in the app, the lowest point of each foot at every second per cent of the stride"
     },
     {
-      "says": "The arms do not swing. No text with their angles has been read; the chapter calls their swing passive.",
-      "source": "perry: Functional Elements"
+      "says": "The arm's turn and its small swing sideways are not drawn. Walking people hold the arm turned inwards by about 10 degrees, with a spread between people larger than that, and move it sideways through about 6 degrees at moments the paper gives only in a figure; the arm is held out by its mean of 6.4 degrees.",
+      "source": "kahn: Table 2, shoulder abduction and rotation"
     },
     {
-      "says": "The trunk and the head do not move. The chapter says the trunk stays upright with little change.",
-      "source": "perry: Functional Elements"
+      "says": "Of the muscles of the arm and the shoulder only the deltoid is marked. When the latissimus dorsi, the trapezius, the rhomboids, the pectoralis major, the biceps and the triceps work in walking was not found in a text that could be read.",
+      "source": "builder: the texts read for this app give their times only in figures, or could not be read"
+    },
+    {
+      "says": "The trunk turns against the pelvis through about 6 degrees: the shoulders turn toward the swinging leg, and the turn reverses just before each heel lands. It is not drawn: 3 degrees each way would hardly be seen, and turning the trunk costs this app more time than a smooth play allows.",
+      "source": "prins: Table 2, the trunk's rotation against the pelvis at 1.06 metres a second; ceccato: Results, Description of Trunk Kinematics, Horizontal plane, and Angle Analysis"
+    },
+    {
+      "says": "The trunk also bends a little to the side, toward the swinging leg, most while both feet are on the floor; the line of the shoulders tilts most as a foot leaves the floor. Its size is given only in a figure, so it is not drawn.",
+      "source": "ceccato: Results, Description of Trunk Kinematics, Frontal plane, and Angle Analysis, Frontal plane"
+    },
+    {
+      "says": "The head is not moved on its own: it goes with the trunk, which rocks by about 1.5 degrees either way. Seen from the side, a walking person's head moves through about 4 degrees.",
+      "source": "deblasiis: Table 3, the angle from C7 to the nose's root"
     },
     {
       "says": "The leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.",

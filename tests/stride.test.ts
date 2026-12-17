@@ -441,10 +441,33 @@ describe('walking, as the file has it', () => {
   const tracks = sortTracks(walking, has);
   const turn = (at: number, jointId: string, axis: string) => poseAt(tracks, at).find((t) => t.jointId === jointId && t.axis === axis)!.degrees;
 
-  it('moves hip, knee, ankle and toes of both legs and nothing that the model lacks', () => {
+  it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
-    expect(tracks.whole).toEqual([]);
-    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion']);
+    expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion']);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'elbow flexion']);
+  });
+
+  it('swings each arm against the leg of the other side, by the measured extremes', () => {
+    // Kahn's Table 2: 7.7 degrees back at the heel's landing, 16.7 forward as the other heel lands.
+    expect(turn(0, 'right-shoulder', 'flexion')).toBeCloseTo(-7.7, 6);
+    expect(turn(50, 'right-shoulder', 'flexion')).toBeCloseTo(16.7, 6);
+    expect(turn(0, 'left-shoulder', 'flexion')).toBeCloseTo(16.7, 6);
+    for (let at = 0; at < 100; at += 0.5) {
+      expect(turn(at, 'right-shoulder', 'flexion')).toBeGreaterThanOrEqual(-7.7 - 1e-9);
+      expect(turn(at, 'right-shoulder', 'flexion')).toBeLessThanOrEqual(16.7 + 1e-9);
+      expect(turn(at, 'right-shoulder', 'abduction')).toBeCloseTo(6.4, 6);
+    }
+    // The elbow is bent most in the push-off and nearly straight as the arm is back.
+    expect(turn(55, 'right-elbow', 'flexion')).toBeCloseTo(27.4, 6);
+    expect(turn(5, 'right-elbow', 'flexion')).toBeCloseTo(-0.6, 6);
+  });
+
+  it('rocks the trunk a little, leaning most just before each heel lands', () => {
+    expect(turn(46, 'trunk', 'flexion')).toBeCloseTo(1.6, 6);
+    expect(turn(97, 'trunk', 'flexion')).toBeCloseTo(1.6, 6);
+    expect(turn(24, 'trunk', 'flexion')).toBeCloseTo(-1.6, 6);
+    expect(turn(73, 'trunk', 'flexion')).toBeCloseTo(-1.6, 6);
+    expect(tracks.whole.find((t) => t.axis === 'rotation')).toBeUndefined();
   });
 
   it('lands on the right heel at 0 with the hip bent and the knee nearly straight, and on the left half a stride later', () => {
@@ -479,8 +502,25 @@ describe('walking, as the file has it', () => {
     // The hamstrings brake the leg before it lands.
     expect(names(95, 'right')).toContain('hamstrings, before the landing');
     expect(names(45, 'left')).toContain('hamstrings, before the landing');
-    // In midswing the chapter has the iliacus and the shin's front; nothing else.
-    expect(names(80, 'right').sort()).toEqual(['iliacus, swinging the leg', 'muscles in front of the shin, in swing']);
+    // In midswing the chapter has the iliacus and the shin's front; nothing else of the leg.
+    const legs = (at: number, side: string) => workingAt(walking, at, side).filter((row) => row.of === undefined).map((row) => row.name);
+    expect(legs(80, 'right').sort()).toEqual(['iliacus, swinging the leg', 'muscles in front of the shin, in swing']);
+  });
+
+  it('marks the back, the belly and the deltoid as the papers time them', () => {
+    const listed = (at: number) => listedAt(walking, at).map((row) => row.label);
+    // The back's long muscles on the side of the standing leg, from the neck down, until the foot leaves the floor.
+    expect(listed(40)).toContain('Trunk, right side: erector spinae, neck part');
+    expect(listed(40)).not.toContain('Trunk, right side: erector spinae, chest part');
+    expect(listed(58)).toEqual(expect.arrayContaining(['Trunk, right side: erector spinae, neck part', 'Trunk, right side: erector spinae, chest part', 'Trunk, right side: erector spinae, lower back part']));
+    expect(listed(64)).not.toContain('Trunk, right side: erector spinae, neck part');
+    expect(listed(90)).toContain('Trunk, left side: erector spinae, neck part');
+    // The belly through the whole stride, listed once.
+    for (const at of [0, 33, 66, 99]) expect(listed(at).filter((label) => label === 'Trunk: rectus abdominis and external oblique')).toHaveLength(1);
+    // The front of one deltoid with the back of the other, as the leg of the front's side leaves the floor.
+    expect(listed(62)).toEqual(expect.arrayContaining(['Right arm: front of the deltoid', 'Left arm: back of the deltoid']));
+    expect(listed(12)).toEqual(expect.arrayContaining(['Left arm: front of the deltoid', 'Right arm: back of the deltoid']));
+    expect(listed(40)).not.toContain('Right arm: front of the deltoid');
   });
 
   it('says where a muscle works while it is drawn out', () => {

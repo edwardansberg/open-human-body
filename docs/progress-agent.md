@@ -3,7 +3,7 @@
 State revision: build-7
 Status: Implementing
 Current gate: Slice 3, walking, then its handover for the owner's look
-Next action: Agent: slice 3 by plan-2 and the owner's eight answers; then slice 4 without running's arm swing, which waits for the human on the SimTK download.
+Next action: Agent: slice 3, walking's file built and its tests pass; next the page's measures of W1 to W9 at both sizes, two readers, the handover. Then slice 4 without running's arm swing.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`

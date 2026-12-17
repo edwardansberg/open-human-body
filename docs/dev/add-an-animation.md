@@ -196,7 +196,7 @@ In the handover, name every track that passes a limit, with its number, what it 
 A text will have the body do things this model cannot. Which of three things you do depends on what the text gives.
 
 1. The text gives angles for a joint or an axis that the model does not have (the pelvis; a single finger). Write a track all the same, with a field `says`: one sentence for the user about what a body does there. Name `joint` and `axis` in plain words (`"pelvis"`, `"backward tilt"`) and write the keys as the text gives them, at least two; a positive number is the movement the axis is named after. The app moves nothing and puts the sentence under "Not shown"; the keys keep the text's numbers for the day the model can. A joint without a side is taken as it stands, not twice. If the model does have the joint and the axis, the track is played and `says` is not shown: `walking.json` carries one on the toes in case a model lacks them.
-2. The body does something that the drawing does not, and the text gives no angle for it, or it is this app's own doing (the body does not travel; the arms' muscles are not named). Write an entry of `notShown`.
+2. The body does something that the drawing does not, and the text gives no angle for it, or it is this app's own doing (the body does not travel; a muscle whose times no text gives is not named). Write an entry of `notShown`.
 3. The movement makes no sense without the thing (a jump without leaving the ground). That is the list under "What a file cannot say".
 
 The pelvis is the common case, and it is case 1 or 2, not 3: "as a thigh rises the pelvis tips backwards by about 5 degrees" is a `says` track; "the pelvis drops a little" with no number is a `notShown` entry. The movement is drawn with the pelvis still, and the user is told.
@@ -221,7 +221,7 @@ At every place of the stride at least one row must hold, on either side, and a t
 
 ### `notShown`
 
-What a body does in this movement and the model cannot: one sentence each for the user, with its source. Be complete: a person who sees the drawing should not take its gaps for facts. For walking: the pelvis stands still, the body does not travel, the arms and the trunk do not move.
+What a body does in this movement and the model cannot: one sentence each for the user, with its source. Be complete: a person who sees the drawing should not take its gaps for facts. For walking: the pelvis stands still, the body does not travel, the trunk's turn and its bend to the side are not drawn.
 
 Two things the app does by itself, and the panel says so: the body stays on the spot, because the app never moves the view; and the whole body is lifted or lowered so that the lower foot stands on a floor while a foot is on the ground; in a float the body follows the arc of a free fall from where it left to where it lands. That lift is the app's reckoning, not a number of a text.
 
