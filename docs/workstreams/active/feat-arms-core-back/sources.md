@@ -249,6 +249,7 @@ Mazaheri, Sanjari, Radmehr, Halabchi and Angoorani.
   - Place: PLoS One 19(5):e0302249; doi 10.1371/journal.pone.0302249.
   - Licence: CC BY (a checker).
   - At 3.58 m/s, asked to run as upright as they could, the line from the sacrum to the seventh neck vertebra leaned forward by 4.9 ± 1.0 degrees. Their own habitual lean was not measured.
+  - Read again by the builder on 2026-12-17, on PubMed Central (PMC11135760), where Table 1 is text; on the journal's page it is a picture. Table 1, the upright trials: "torso flexion angle", the line from the sacral marker to the C7 marker against the vertical, 4.9 ± 1.0 degrees; "postural lean angle", from the stance ankle to C7, 1.7 ± 0.7. 16 runners, 8 women and 8 men. Licence: Creative Commons Attribution, on the journal's page.
 - Folland 2017: PMC5473370, CC BY-NC-ND. The mean forward lean of the trunk varies by about 20 degrees between runners. The table of means was not readable as text.
 - Preece 2016: Gait and Posture 46:132-134, Elsevier, abstract only. Recreational runners lean more as they go faster; elite runners stay upright. No degrees were read.
 
@@ -259,14 +260,17 @@ Mazaheri, Sanjari, Radmehr, Halabchi and Angoorani.
   - Title: "Muscle Synergies in Children Walking and Running on a Treadmill".
   - Place: Frontiers in Human Neuroscience 15, 2021; doi 10.3389/fnhum.2021.637157.
   - Licence: CC BY, read by the builder.
-  - 23 children and 7 adults at their own speed. In running:
+  - 23 children and 7 adults at their own speed. 16 muscles on both sides, the erector spinae at the level of L2 among them; read again by the builder on 2026-12-17. In running:
     - the lower back's erector spinae fires twice a stride, in early stance and in the middle of the swing;
     - the trapezius and the back deltoid show two clear peaks a stride;
     - the arm's muscles show a clear pattern.
   - The per cents are in a figure only, with the adults and the children drawn together.
 - Pontzer 2009, above: in running the front and back deltoid fire almost only together.
 - Engeler 2025:
-  - Place: International Journal of Sports Physical Therapy 20(8):1186-1197; doi 10.26603/001c.142485.
+  - Authors: Engeler, Lichtenstein, Faude and Roth, read by the builder on the journal's page on 2026-12-17.
+  - Title: "How Downhill and Uphill Running Interfere Posture and Muscle Activity: A Descriptive Laboratory Study".
+  - Place: International Journal of Sports Physical Therapy 20(8):1186-1197; doi 10.26603/001c.142485; PMC12317792.
+  - Electrodes on nine muscles of the right side, the rectus abdominis, the external oblique and the erector spinae among them. Each muscle's mean during the stance phase was taken for each step of 30-second recordings on a treadmill; the stance runs from the foot's first contact to its full lift-off, by force plate.
   - Licence: CC BY-NC 4.0.
   - In level running, while the foot is on the ground, the erector spinae work at 55.5, the external oblique at 48.0 and the rectus abdominis at 41.0 per cent of a full effort. No timing within the stride.
 - García-Arrabé 2025: Sensors 25(10):3016, CC BY 4.0. Averages over 30 s, no timing.
