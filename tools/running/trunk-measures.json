@@ -1,0 +1,167 @@
+{
+  "about": "Worked out by tools/running/trunk.mjs: the pelvis and the trunk of one runner, subject 01 of the study, the runner whose arms the app already plays. \"angles\": the study's own columns for the pelvis and the lumbar joint at each per cent of a stride from the landing of the right foot, the mean of both feet's strides at 3 and at 4 metres a second, each speed counted alike; then made symmetric by the builder's rule, the second half of the stride the first half mirrored, with \"beforeSymmetry\" saying how the curve ran before it. \"lines\": from his markers, the slope of three lines in degrees, standing at rest and running at 3 and 4 m/s, and the change from standing to running, the mean of the two speeds. None of the study's own rows is here, and none of its files is in the repository.",
+  "credit": "Samuel R. Hamner and Scott L. Delp, Muscle contributions to fore-aft and vertical body mass center accelerations over a range of running speeds, Journal of Biomechanics 46(4):780-787, 2013; the data at SimTK, project nmbl_running, https://simtk.org/projects/nmbl_running, subject 01, read on 2026-12-17. Copyright (c) 2013, Stanford University, MIT licence. Changes: the means over the strides, both feet and two speeds were taken, made symmetric and rounded; four lines were worked out from the markers.",
+  "runners": 1,
+  "file": "Subject01-latest.zip",
+  "strides": {
+    "3 m/s": {
+      "r": 5,
+      "l": 6
+    },
+    "4 m/s": {
+      "r": 6,
+      "l": 6
+    }
+  },
+  "degrees": "the angles as the study's model counts them; the lines from level or upright",
+  "lines": {
+    "what": {
+      "pelvis": "the line from the middle of the back points of the hip bones to the middle of their front points; positive: the front end lower",
+      "thorax": "the line from the base of the neck (C7) to the top of the breastbone; positive: the front end lower",
+      "thoraxOnPelvis": "the thorax's line less the pelvis's",
+      "backToNeck": "the line from the middle of the back points of the hip bones up to C7; positive: C7 ahead of upright"
+    },
+    "pelvis": {
+      "standing": 14.95,
+      "running": [21.22, 21.68],
+      "change": 6.5
+    },
+    "thorax": {
+      "standing": 22.25,
+      "running": [29.04, 29.98],
+      "change": 7.26
+    },
+    "thoraxOnPelvis": {
+      "standing": 7.29,
+      "running": [7.82, 8.3],
+      "change": 0.77
+    },
+    "backToNeck": {
+      "standing": -1.22,
+      "running": [10.65, 11.09],
+      "change": 12.08
+    }
+  },
+  "angles": {
+    "pelvis tilt": {
+      "positive": "the front of the pelvis up",
+      "beforeSymmetry": {
+        "mean": -13.51,
+        "least": -15.52,
+        "leastAt": 87,
+        "most": -11.81,
+        "mostAt": 50,
+        "range": 3.71
+      },
+      "shape": {
+        "mean": -13.51,
+        "least": -14.69,
+        "leastAt": 37,
+        "most": -12.19,
+        "mostAt": 0,
+        "range": 2.51
+      },
+      "mean": [-12.19, -12.21, -12.26, -12.34, -12.47, -12.64, -12.84, -13.02, -13.15, -13.22, -13.24, -13.24, -13.24, -13.26, -13.3, -13.35, -13.4, -13.45, -13.49, -13.54, -13.59, -13.66, -13.73, -13.78, -13.81, -13.84, -13.85, -13.88, -13.94, -14.02, -14.12, -14.23, -14.34, -14.45, -14.55, -14.63, -14.68, -14.69, -14.66, -14.57, -14.42, -14.2, -13.94, -13.64, -13.32, -13.01, -12.73, -12.51, -12.37, -12.3, -12.19, -12.21, -12.26, -12.34, -12.47, -12.64, -12.84, -13.02, -13.15, -13.22, -13.24, -13.24, -13.24, -13.26, -13.3, -13.35, -13.4, -13.45, -13.49, -13.54, -13.59, -13.66, -13.73, -13.78, -13.81, -13.84, -13.85, -13.88, -13.94, -14.02, -14.12, -14.23, -14.34, -14.45, -14.55, -14.63, -14.68, -14.69, -14.66, -14.57, -14.42, -14.2, -13.94, -13.64, -13.32, -13.01, -12.73, -12.51, -12.37, -12.3]
+    },
+    "pelvis list": {
+      "positive": "the right side of the pelvis down",
+      "beforeSymmetry": {
+        "mean": 0.19,
+        "least": -3.08,
+        "leastAt": 10,
+        "most": 4.68,
+        "mostAt": 68,
+        "range": 7.76
+      },
+      "shape": {
+        "mean": 0,
+        "least": -3.74,
+        "leastAt": 17,
+        "most": 3.74,
+        "mostAt": 67,
+        "range": 7.48
+      },
+      "mean": [-0.56, -0.6, -0.64, -0.73, -0.9, -1.19, -1.58, -2.03, -2.46, -2.8, -3.03, -3.15, -3.22, -3.3, -3.41, -3.56, -3.68, -3.74, -3.69, -3.54, -3.3, -3, -2.66, -2.3, -1.92, -1.5, -1.05, -0.58, -0.1, 0.36, 0.76, 1.08, 1.31, 1.44, 1.48, 1.41, 1.28, 1.09, 0.87, 0.65, 0.44, 0.28, 0.15, 0.08, 0.07, 0.11, 0.2, 0.32, 0.44, 0.54, 0.56, 0.6, 0.64, 0.73, 0.9, 1.19, 1.58, 2.03, 2.46, 2.8, 3.03, 3.15, 3.22, 3.3, 3.41, 3.56, 3.68, 3.74, 3.69, 3.54, 3.3, 3, 2.66, 2.3, 1.92, 1.5, 1.05, 0.58, 0.1, -0.36, -0.76, -1.08, -1.31, -1.44, -1.48, -1.41, -1.28, -1.09, -0.87, -0.65, -0.44, -0.28, -0.15, -0.08, -0.07, -0.11, -0.2, -0.32, -0.44, -0.54]
+    },
+    "pelvis rotation": {
+      "positive": "the right side of the pelvis forward",
+      "beforeSymmetry": {
+        "mean": -0.5,
+        "least": -5.78,
+        "leastAt": 10,
+        "most": 5.83,
+        "mostAt": 60,
+        "range": 11.61
+      },
+      "shape": {
+        "mean": 0,
+        "least": -5.8,
+        "leastAt": 10,
+        "most": 5.8,
+        "mostAt": 60,
+        "range": 11.61
+      },
+      "mean": [-5.17, -5.13, -5.07, -5.01, -4.98, -5.04, -5.17, -5.38, -5.59, -5.75, -5.8, -5.72, -5.52, -5.22, -4.88, -4.53, -4.19, -3.87, -3.55, -3.22, -2.88, -2.53, -2.15, -1.75, -1.31, -0.83, -0.32, 0.22, 0.77, 1.34, 1.89, 2.42, 2.9, 3.34, 3.72, 4.03, 4.28, 4.45, 4.55, 4.6, 4.62, 4.64, 4.66, 4.7, 4.76, 4.83, 4.91, 4.98, 5.05, 5.1, 5.17, 5.13, 5.07, 5.01, 4.98, 5.04, 5.17, 5.38, 5.59, 5.75, 5.8, 5.72, 5.52, 5.22, 4.88, 4.53, 4.19, 3.87, 3.55, 3.22, 2.88, 2.53, 2.15, 1.75, 1.31, 0.83, 0.32, -0.22, -0.77, -1.34, -1.89, -2.42, -2.9, -3.34, -3.72, -4.03, -4.28, -4.45, -4.55, -4.6, -4.62, -4.64, -4.66, -4.7, -4.76, -4.83, -4.91, -4.98, -5.05, -5.1]
+    },
+    "lumbar extension": {
+      "positive": "the trunk bent back against the pelvis",
+      "beforeSymmetry": {
+        "mean": 1.88,
+        "least": -1.62,
+        "leastAt": 18,
+        "most": 6.84,
+        "mostAt": 88,
+        "range": 8.46
+      },
+      "shape": {
+        "mean": 1.88,
+        "least": -0.57,
+        "leastAt": 17,
+        "most": 4.69,
+        "mostAt": 38,
+        "range": 5.26
+      },
+      "mean": [1.44, 1.41, 1.43, 1.47, 1.52, 1.54, 1.52, 1.39, 1.17, 0.87, 0.54, 0.22, -0.05, -0.26, -0.41, -0.51, -0.56, -0.57, -0.51, -0.38, -0.19, 0.08, 0.38, 0.71, 1.05, 1.38, 1.71, 2.04, 2.38, 2.72, 3.06, 3.37, 3.67, 3.95, 4.19, 4.4, 4.57, 4.67, 4.69, 4.62, 4.46, 4.2, 3.88, 3.5, 3.08, 2.67, 2.29, 1.97, 1.73, 1.58, 1.44, 1.41, 1.43, 1.47, 1.52, 1.54, 1.52, 1.39, 1.17, 0.87, 0.54, 0.22, -0.05, -0.26, -0.41, -0.51, -0.56, -0.57, -0.51, -0.38, -0.19, 0.08, 0.38, 0.71, 1.05, 1.38, 1.71, 2.04, 2.38, 2.72, 3.06, 3.37, 3.67, 3.95, 4.19, 4.4, 4.57, 4.67, 4.69, 4.62, 4.46, 4.2, 3.88, 3.5, 3.08, 2.67, 2.29, 1.97, 1.73, 1.58]
+    },
+    "lumbar bending": {
+      "positive": "the trunk bent to the right against the pelvis",
+      "beforeSymmetry": {
+        "mean": 1.2,
+        "least": -6.75,
+        "leastAt": 67,
+        "most": 7.92,
+        "mostAt": 11,
+        "range": 14.67
+      },
+      "shape": {
+        "mean": 0,
+        "least": -7.16,
+        "leastAt": 66,
+        "most": 7.16,
+        "mostAt": 16,
+        "range": 14.32
+      },
+      "mean": [2.55, 2.69, 2.82, 3.02, 3.33, 3.78, 4.37, 5.03, 5.67, 6.18, 6.53, 6.72, 6.81, 6.88, 6.97, 7.08, 7.16, 7.16, 7.03, 6.75, 6.36, 5.88, 5.33, 4.74, 4.1, 3.4, 2.66, 1.88, 1.1, 0.35, -0.33, -0.91, -1.36, -1.68, -1.86, -1.9, -1.85, -1.71, -1.54, -1.36, -1.22, -1.13, -1.11, -1.16, -1.28, -1.47, -1.71, -1.97, -2.21, -2.43, -2.55, -2.69, -2.82, -3.02, -3.33, -3.78, -4.37, -5.03, -5.67, -6.18, -6.53, -6.72, -6.81, -6.88, -6.97, -7.08, -7.16, -7.16, -7.03, -6.75, -6.36, -5.88, -5.33, -4.74, -4.1, -3.4, -2.66, -1.88, -1.1, -0.35, 0.33, 0.91, 1.36, 1.68, 1.86, 1.9, 1.85, 1.71, 1.54, 1.36, 1.22, 1.13, 1.11, 1.16, 1.28, 1.47, 1.71, 1.97, 2.21, 2.43]
+    },
+    "lumbar rotation": {
+      "positive": "the trunk turned to the left against the pelvis: the right shoulder forward",
+      "beforeSymmetry": {
+        "mean": 2.26,
+        "least": -6.95,
+        "leastAt": 90,
+        "most": 12.04,
+        "mostAt": 26,
+        "range": 18.99
+      },
+      "shape": {
+        "mean": 0,
+        "least": -9.19,
+        "leastAt": 76,
+        "most": 9.19,
+        "mostAt": 26,
+        "range": 18.38
+      },
+      "mean": [-6.14, -5.78, -5.39, -4.95, -4.41, -3.73, -2.89, -1.94, -0.96, -0.01, 0.81, 1.48, 2.01, 2.47, 2.94, 3.47, 4.1, 4.81, 5.58, 6.34, 7.06, 7.7, 8.23, 8.65, 8.94, 9.12, 9.19, 9.18, 9.1, 8.99, 8.85, 8.73, 8.63, 8.56, 8.52, 8.53, 8.56, 8.62, 8.69, 8.74, 8.76, 8.71, 8.59, 8.41, 8.16, 7.87, 7.55, 7.2, 6.84, 6.47, 6.14, 5.78, 5.39, 4.95, 4.41, 3.73, 2.89, 1.94, 0.96, 0.01, -0.81, -1.48, -2.01, -2.47, -2.94, -3.47, -4.1, -4.81, -5.58, -6.34, -7.06, -7.7, -8.23, -8.65, -8.94, -9.12, -9.19, -9.18, -9.1, -8.99, -8.85, -8.73, -8.63, -8.56, -8.52, -8.53, -8.56, -8.62, -8.69, -8.74, -8.76, -8.71, -8.59, -8.41, -8.16, -7.87, -7.55, -7.2, -6.84, -6.47]
+    }
+  }
+}

@@ -10,13 +10,14 @@ import { across, draggedAxis, endAfter, lookFrom, reachFrom, showHelps, sideways
 import { PreparedChanges } from './model/changes';
 import { hasHandle, NO_HANDLE, type Joint, type JointsFile } from './model/movement';
 import { curveValues, markOf, marksOf, roundPhaseAt, rowsAt, takingPart } from './model/process';
-import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, headingsOf, LEADING_SIDE, legendShare, listedAt, onGround, OTHER_SIDE, phaseAt, poseAt, sortTracks, wrap, type ListedRow } from './model/stride';
-import type { Selection } from './model/types';
+import { arcLift, beyondTracks, beyondWords, floatAt, floatsOf, fromRest, groundWords, headingsOf, LEADING_SIDE, legendShare, listedAt, onGround, OTHER_SIDE, pelvisAt, phaseAt, poseAt, sortTracks, wrap, type ListedRow } from './model/stride';
+import { hipCentre, pelvisMoves, pelvisTurn, turnedHeight, type PelvisAngles } from './model/pelvis';
+import type { Selection, Vec3 } from './model/types';
 import { WORKING, type MoveView, type StrideView } from './ui/move-panel';
 import { Ui, type UiActions, type UiState } from './ui/ui';
 import { decodeState, encodeState, type UrlState } from './url-state';
 import { BodyModel, PROCESS_COLOURS, type PoseBuffers, type ProcessLook } from './viewer/body-model';
-import { Mover } from './viewer/mover';
+import { Mover, type ColumnCard } from './viewer/mover';
 import { Navigation, type NavigationMode, type View } from './viewer/navigation';
 import { Viewer, webglAvailable } from './viewer/viewer';
 
@@ -62,6 +63,11 @@ interface PlayedMovement extends Played {
   /** The bones of the feet, and how low the lowest of them lies at rest: the body is lifted so that the lower foot stands on the floor. */
   feet: number[];
   restLowest: number;
+  /** The middle point between the hip joints, about which the pelvis turns the whole body (src/model/pelvis.ts). */
+  centre: Vec3;
+  /** The pelvis's angles at this place, and its turn of the whole body; null where it does not turn it. */
+  pelvis: PelvisAngles;
+  turn: number[] | null;
   lift: number;
   /** How high the lowest point of each foot lies above the floor, in metres, by the side of the body. */
   clearance: Record<string, number>;
@@ -258,7 +264,9 @@ export class App {
     // Where the parts are now: a moved limb is not where the index has it.
     const parts = this.catalog.partsOf(this.selection);
     const moved = this.mover && !this.mover.atRest() ? this.mover.boundsNow(parts) : null;
-    const bounds = moved ?? this.catalog.boundsOf(parts);
+    const own = moved ?? this.catalog.boundsOf(parts);
+    // As the body's place in the room puts them: lifted, and turned by the pelvis.
+    const bounds = this.viewer.roomBox(own.min, own.max);
     this.navigation.flyTo(this.navigation.viewOfBox(bounds.min, bounds.max, 0.55));
   }
 
@@ -329,6 +337,22 @@ export class App {
 
   // ---- Move mode ------------------------------------------------------------
 
+  /** What the mover gives the graphics card for the spine's bend: the body model takes the column and each part's levels. */
+  private columnCard(): ColumnCard {
+    return { column: (step) => this.model.setColumn(step), levels: (index, levels) => this.model.setColumnLevels(index, levels) };
+  }
+
+  /**
+   * Whether the graphics card makes the spine's bend, as it does from the start, or the main processor, as before
+   * version 0.12.0. For a check that the two draw the same picture; the app never switches it itself.
+   */
+  setColumnOnCard(on: boolean): void {
+    if (!this.mover || this.mover.onCard() === on) return;
+    this.model.setColumn(null);
+    this.mover.setCard(on ? this.columnCard() : null);
+    this.viewer.invalidate();
+  }
+
   /**
    * Switches the Move mode on or off. On: loads the joints the first time
    * and shows bones and muscles, which are what moves and what is marked.
@@ -350,7 +374,9 @@ export class App {
       this.moverLoading ??= (async () => {
         const response = await fetch(`${this.dataUrl}${this.catalog.index.movement.file}?v=${this.catalog.index.revision}`);
         if (!response.ok) throw new Error(`The server answered ${response.status}.`);
-        return new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
+        const mover = new Mover(this.catalog, this.model, (await response.json()) as JointsFile);
+        mover.setCard(this.columnCard());
+        return mover;
       })();
       try {
         this.mover ??= await this.moverLoading;
@@ -793,8 +819,11 @@ export class App {
     if (!mover) throw new Error(`The joints could not be loaded. ${this.moveError}`);
     this.restJoints();
     if (!animation) return this.startProcess(process!, at);
-    // The bones of the feet: everything of the skeleton that lies under the ankles at rest.
+    // The bones of the feet: everything of the skeleton that lies under the ankles at rest. Each gets its points now,
+    // so that a foot that is never bent can be read through the pelvis's turn.
     const feet = this.catalog.parts.flatMap((part, index) => (part.group === 'bone' && part.max[1] < 0.09 ? [index] : []));
+    for (const index of feet) this.model.poseBuffers(index);
+    const hip = (side: string) => mover.joint(`${side}-hip`)?.point ?? [0, 0, 0];
     this.stride = {
       id: animation.id,
       seconds: animation.strideSeconds.value,
@@ -810,6 +839,9 @@ export class App {
       rate: null,
       feet,
       restLowest: Math.min(...feet.map((index) => this.catalog.parts[index]!.min[1])),
+      centre: hipCentre(hip(LEADING_SIDE), hip(OTHER_SIDE)),
+      pelvis: pelvisAt({}, 0),
+      turn: null,
       lift: 0,
       clearance: {},
       floats: [],
@@ -1067,13 +1099,17 @@ export class App {
    * Bends every joint to a place in the stride and measures the feet: how low the lowest bone of each foot lies, by
    * the side of the body, and by how much the body has to be lifted so that the lower foot stands on the floor.
    */
-  private bendStride(stride: PlayedMovement, at: number): { carried: number; low: Record<string, number> } {
+  private bendStride(stride: PlayedMovement, at: number): { carried: number; low: Record<string, number>; pelvis: PelvisAngles; turn: number[] | null } {
     const mover = this.mover!;
     mover.setAngles(
       poseAt(stride.tracks, at).map(({ jointId, axis, degrees }) => {
         return { jointId, axis, angle: (fromRest(degrees, mover.joint(jointId)?.bentAtRest, axis) * Math.PI) / 180 };
       }),
     );
+    // The pelvis turns the whole body about the hips; the feet are read as the turn puts them.
+    const pelvis = pelvisAt(stride.tracks, at);
+    const turn = pelvisMoves(pelvis) ? pelvisTurn(pelvis, stride.centre) : null;
+    const height = (x: number, y: number, z: number) => (turn ? turnedHeight(turn, x, y, z) : y);
     // The floor: the whole body is lifted or lowered, as one piece, so that the lowest bone of the lower foot lies as
     // high as the feet's lowest bone lies at rest. This is the app's own reckoning, not a number of a source.
     const low: Record<string, number> = {};
@@ -1081,14 +1117,15 @@ export class App {
       const part = this.catalog.parts[index]!;
       const side = part.side ?? '';
       const points = this.model.posed(index)?.positions;
-      // A bone that has never been bent has no points of its own yet and lies where it lies at rest: a leg that
-      // stands straight from the first pose on. Left out, the body sank until the lifted foot met the floor.
-      let lowest = points ? Infinity : part.min[1];
-      if (points) for (let i = 1; i < points.length; i += 3) if (points[i]! < lowest) lowest = points[i]!;
+      let lowest = Infinity;
+      if (points) for (let i = 0; i < points.length; i += 3) lowest = Math.min(lowest, height(points[i]!, points[i + 1]!, points[i + 2]!));
+      // A bone that is not loaded yet lies where it lies at rest: its box's lowest corner as the turn puts it.
+      // Left out, the body sank until the lifted foot met the floor.
+      else for (const x of [part.min[0], part.max[0]]) for (const y of [part.min[1], part.max[1]]) for (const z of [part.min[2], part.max[2]]) lowest = Math.min(lowest, height(x, y, z));
       if (lowest < (low[side] ?? Infinity)) low[side] = lowest;
     }
     const lowest = Math.min(...Object.values(low));
-    return { carried: Number.isFinite(lowest) ? stride.restLowest - lowest : 0, low };
+    return { carried: Number.isFinite(lowest) ? stride.restLowest - lowest : 0, low, pelvis, turn };
   }
 
   /**
@@ -1111,7 +1148,9 @@ export class App {
     const mover = this.mover;
     if (!stride || !mover) return;
     if (!stride.animation) return this.poseRound(stride);
-    const { carried, low } = this.bendStride(stride, stride.at);
+    const { carried, low, pelvis, turn } = this.bendStride(stride, stride.at);
+    stride.pelvis = pelvis;
+    stride.turn = turn;
     const working = listedAt(stride.animation, stride.at);
     const key = working.map(({ label }) => label).join('|');
     if (key !== stride.marked) {
@@ -1134,7 +1173,7 @@ export class App {
     // The height, in the body's own measure, that lies on the floor.
     const floor = stride.restLowest - lift;
     stride.clearance = Object.fromEntries(Object.entries(low).map(([side, y]) => [side, Math.round((y - floor) * 10000) / 10000]));
-    this.viewer.setBodyLift(stride.lift);
+    this.viewer.setBodyPlace(stride.lift, stride.turn);
     stride.poses++;
     this.viewer.invalidate();
   }
@@ -1263,7 +1302,7 @@ export class App {
       }
       this.stride = null;
       this.viewer.setFloor(false);
-      this.viewer.setBodyLift(0);
+      this.viewer.setBodyPlace(0, null);
     }
     this.mover?.rest();
     this.jointDegrees.clear();
@@ -1444,6 +1483,9 @@ export class App {
             pose: poseAt(this.stride.tracks, this.stride.at).map(({ jointId, axis, degrees }) => ({ joint: jointId, axis, degrees: Math.round(degrees * 10) / 10 })),
             // The parts that are marked, by their names.
             marked: listedAt(this.stride.animation, this.stride.at).flatMap((listed) => this.partsOfListed(listed).map((index) => this.catalog.parts[index]!.name)),
+            // The pelvis's turn of the whole body, in degrees: tilt (the front down), list (the right side down) and
+            // rotation (the right side forward); all 0 for a movement without a pelvis track.
+            pelvis: Object.fromEntries(Object.entries(this.stride.pelvis).map(([axis, degrees]) => [axis, Math.round(degrees * 10) / 10])),
             // By how much the body is lifted so that the lower foot stands on the floor, in metres; below zero it is lowered.
             lift: this.stride.lift,
             // How high the lowest point of each foot is above the floor, in metres: 0 for the foot that stands.

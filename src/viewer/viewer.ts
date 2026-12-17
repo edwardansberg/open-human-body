@@ -23,7 +23,11 @@ export class Viewer {
 
   private readonly renderer: THREE.WebGLRenderer;
   private readonly raycaster = new THREE.Raycaster();
+  /** The body's box at rest, and as the root now places it: the near plane is set from the second. */
+  private readonly restBox: THREE.Box3;
   private readonly bodyBox: THREE.Box3;
+  /** The pelvis's turn of the whole body, as a 3 by 4 matrix in rows (src/model/pelvis.ts), or null. */
+  private turn: readonly number[] | null = null;
   private needsRender = true;
   private lastTime = 0;
   private frames = 0;
@@ -36,7 +40,8 @@ export class Viewer {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(new THREE.Color('#15181d'));
-    this.bodyBox = new THREE.Box3(new THREE.Vector3(...bounds.min), new THREE.Vector3(...bounds.max));
+    this.restBox = new THREE.Box3(new THREE.Vector3(...bounds.min), new THREE.Vector3(...bounds.max));
+    this.bodyBox = this.restBox.clone();
 
     // Light comes from the sky and from a lamp on the camera, so that the
     // inside of a cavity is lit wherever the camera goes.
@@ -71,11 +76,33 @@ export class Viewer {
     this.needsRender = true;
   }
 
-  /** Lifts or lowers the whole body by so much, in metres, as one piece. The view does not follow. */
-  setBodyLift(metres: number): void {
-    if (this.model.root.position.y === metres) return;
-    this.model.root.position.y = metres;
+  /**
+   * Places the whole body as one piece: turned by the pelvis (a 3 by 4 matrix in rows, src/model/pelvis.ts; null for
+   * none), then lifted or lowered by so much, in metres. The view does not follow.
+   */
+  setBodyPlace(lift: number, turn: readonly number[] | null = null): void {
+    const root = this.model.root;
+    if (root.position.y === lift + (turn?.[7] ?? 0) && sameTurn(this.turn, turn)) return;
+    this.turn = turn ? [...turn] : null;
+    if (turn) {
+      const m = new THREE.Matrix4().set(turn[0]!, turn[1]!, turn[2]!, turn[3]!, turn[4]!, turn[5]!, turn[6]!, turn[7]!, turn[8]!, turn[9]!, turn[10]!, turn[11]!, 0, 0, 0, 1);
+      root.quaternion.setFromRotationMatrix(m);
+      root.position.set(turn[3]!, turn[7]! + lift, turn[11]!);
+    } else {
+      root.quaternion.identity();
+      root.position.set(0, lift, 0);
+    }
+    root.updateMatrix();
+    this.bodyBox.copy(this.restBox).applyMatrix4(root.matrix);
     this.needsRender = true;
+  }
+
+  /** A box of the model's own points, as the body's place in the room puts it: a box round the turned box. */
+  roomBox(min: readonly number[], max: readonly number[]): { min: [number, number, number]; max: [number, number, number] } {
+    const root = this.model.root;
+    root.updateMatrix();
+    const box = new THREE.Box3(new THREE.Vector3(min[0], min[1], min[2]), new THREE.Vector3(max[0], max[1], max[2])).applyMatrix4(root.matrix);
+    return { min: box.min.toArray(), max: box.max.toArray() };
   }
 
   /** Asks for a new frame. */
@@ -165,4 +192,9 @@ export function webglAvailable(): boolean {
   } catch {
     return false;
   }
+}
+
+function sameTurn(a: readonly number[] | null, b: readonly number[] | null): boolean {
+  if (a === null || b === null) return a === b;
+  return a.every((v, i) => v === b[i]);
 }

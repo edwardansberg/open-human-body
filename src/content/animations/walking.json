@@ -1,7 +1,7 @@
 {
   "id": "walking",
   "name": "Walking",
-  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The legs' angles at the named moments, the legs' muscles and one row of the back's are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's. The arms and the other muscles of the back, the belly and the shoulder are from measured studies, named where they are used.",
+  "about": "One stride of level walking at an easy pace, from the moment the right heel lands to its next landing. The legs' angles at the named moments, the legs' muscles and one row of the back's are from two texts; the hip's angles are counted 10 degrees less than the chapter gives them, and the curve between the moments is this app's. The arms, the trunk's turn and rock, and the other muscles of the back, the belly and the shoulder are from measured studies, named where they are used; the neck holds the head's turn, by this app's rule.",
   "sources": {
     "perry": "Jacquelin Perry, Normal Gait, chapter 13 of the Atlas of Limb Prosthetics: Surgical, Prosthetic, and Rehabilitation Principles, 2nd edition, American Academy of Orthopaedic Surgeons, 1992; read in the O&P Virtual Library, https://www.oandplibrary.org/alp/chap13-01.asp. Free to read, not under an open licence; cited for facts, by the heading of the passage",
     "thompson": "Dave Thompson, Muscle activity during the gait cycle, a course page of the University of Oklahoma Health Sciences Center, last updated 2001, https://ouhsc.edu/bserdac/dthompso/web/gait/kinetics/mmactsum.htm. Free to read, not under an open licence; cited for facts, by the heading of the passage",
@@ -153,6 +153,35 @@
       "keys": [
         { "at": 5, "degrees": 0, "source": "kahn: Table 2, the healthy people's least bend of the elbow, -0.6 degrees with a spread of 7.9, so drawn straight; the moment is set by the builder, half a stride from the most bent, because neither text gives it" },
         { "at": 55, "degrees": 27.4, "source": "kahn: Table 2, the healthy people's greatest bend of the elbow, 27.4 degrees; deblasiis: Results, the elbow most bent in the push-off, 50 to 60 per cent; the middle, 55, is set by the builder" }
+      ]
+    },
+    {
+      "joint": "trunk",
+      "axis": "flexion",
+      "keys": [
+        { "at": 24, "degrees": -1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane, the thorax rocks through 3 degrees and leans least at 45 per cent of the paper's cycle, 24 here by the builder's shift of 21.2; about the upright rest, as perry: Functional Elements, has walking upright; 1.6 degrees of the trunk's bend turn the thorax's line by 1.5, by the builder's measure on this model" },
+        { "at": 46, "degrees": 1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane, the thorax rocks through 3 degrees and leans most at 67 per cent of the paper's cycle, 46 here by the builder's shift of 21.2; about the upright rest, as perry: Functional Elements, has walking upright; 1.6 degrees of the trunk's bend turn the thorax's line by 1.5, by the builder's measure on this model" },
+        { "at": 73, "degrees": -1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane, the thorax rocks through 3 degrees and leans least at 94 per cent of the paper's cycle, 73 here by the builder's shift of 21.2; about the upright rest, as perry: Functional Elements, has walking upright; 1.6 degrees of the trunk's bend turn the thorax's line by 1.5, by the builder's measure on this model" },
+        { "at": 97, "degrees": 1.6, "source": "ceccato: Results, Angle Analysis, Sagittal plane, the thorax rocks through 3 degrees and leans most at 18 per cent of the paper's cycle, 97 here by the builder's shift of 21.2; about the upright rest, as perry: Functional Elements, has walking upright; 1.6 degrees of the trunk's bend turn the thorax's line by 1.5, by the builder's measure on this model" }
+      ]
+    },
+    {
+      "joint": "trunk",
+      "axis": "rotation",
+      "keys": [
+        { "at": 42, "degrees": 3, "source": "prins: Table 2, the thorax against the pelvis turns through 6.0 degrees at 1.06 metres a second, half of it each way; ceccato: Results, Description of Trunk Kinematics, Horizontal plane, the upper trunk turns toward the swinging leg, and Angle Analysis, its turn reverses at 63 per cent of the paper's cycle; 42 here, the paper's less its heel's contact at 21.2, the builder's shift; the right shoulder forward" },
+        { "at": 97, "degrees": -3, "source": "prins: Table 2, the thorax against the pelvis turns through 6.0 degrees at 1.06 metres a second, half of it each way; ceccato: Results, Description of Trunk Kinematics, Horizontal plane, the upper trunk turns toward the swinging leg, and Angle Analysis, its turn reverses at 18 per cent of the paper's cycle; 97 here, the paper's less its heel's contact at 21.2, the builder's shift; the left shoulder forward" }
+      ]
+    },
+    {
+      "joint": "neck",
+      "axis": "rotation",
+      "keys": [
+        { "at": 24, "degrees": -0.9, "source": "builder: the neck holds the head looking ahead against the trunk's turn: -0.89 degrees at 24 per cent of the stride bring the head's heading back to rest, worked out with the app's own column; the head rocks with the trunk; no measure" },
+        { "at": 42, "degrees": -3, "source": "builder: the neck holds the head looking ahead against the trunk's turn: -3.00 degrees at 42 per cent of the stride bring the head's heading back to rest, worked out with the app's own column; the head rocks with the trunk; no measure" },
+        { "at": 46, "degrees": -2.9, "source": "builder: the neck holds the head looking ahead against the trunk's turn: -2.91 degrees at 46 per cent of the stride bring the head's heading back to rest, worked out with the app's own column; the head rocks with the trunk; no measure" },
+        { "at": 73, "degrees": 0.6, "source": "builder: the neck holds the head looking ahead against the trunk's turn: 0.57 degrees at 73 per cent of the stride bring the head's heading back to rest, worked out with the app's own column; the head rocks with the trunk; no measure" },
+        { "at": 97, "degrees": 3, "source": "builder: the neck holds the head looking ahead against the trunk's turn: 3.00 degrees at 97 per cent of the stride bring the head's heading back to rest, worked out with the app's own column; the head rocks with the trunk; no measure" }
       ]
     }
   ],
@@ -388,7 +417,7 @@
   ],
   "notShown": [
     {
-      "says": "The pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This model has no joint for it.",
+      "says": "The pelvis stands still. In a walking body it drops a little on the side of the swinging leg, turns with it and tilts forwards, by about 4 degrees each. This app does not move walking's pelvis yet.",
       "source": "perry: Functional Elements, Energy Conservation"
     },
     {
@@ -412,20 +441,12 @@
       "source": "builder: the texts read for this app give their times only in figures, or could not be read"
     },
     {
-      "says": "The trunk is held upright, where a walking trunk rocks forward and back by about 3 degrees, twice a stride: it leans most just before each heel lands and least about a quarter of a stride later. Drawn, it moved the head by about 3 pixels from the side in a window 380 pixels wide and made each pose take about twice as long, so it is left out.",
-      "source": "ceccato: Results, Angle Analysis, Sagittal plane, the thorax most inclined at 18 and 67 per cent of the paper's cycle and least at 45 and 94, which begins when the ankles pass each other; perry: Functional Elements, the trunk upright; builder: the pixels and the time measured in the app"
-    },
-    {
-      "says": "The trunk turns against the pelvis through about 6 degrees: the shoulders turn toward the swinging leg, and the turn reverses just before each heel lands. It is not drawn: 3 degrees each way would hardly be seen, and turning the trunk costs this app more time than a smooth play allows.",
-      "source": "prins: Table 2, the trunk's rotation against the pelvis at 1.06 metres a second; ceccato: Results, Description of Trunk Kinematics, Horizontal plane, and Angle Analysis"
-    },
-    {
       "says": "The trunk also bends a little to the side, toward the swinging leg, most while both feet are on the floor; the line of the shoulders tilts most as a foot leaves the floor. Its size is given only in a figure, so it is not drawn.",
       "source": "ceccato: Results, Description of Trunk Kinematics, Frontal plane, and Angle Analysis, Frontal plane"
     },
     {
-      "says": "The head and the trunk stay upright. Seen from the side, a walking person's head moves through about 4 degrees.",
-      "source": "deblasiis: Table 3, the angle from C7 to the nose's root"
+      "says": "The head rocks forward and back with the trunk, by about 1.6 degrees each way, and does not turn: the neck turns it back against the trunk's turn, by this app's rule. Seen from the side, a walking person's head moves through about 4 degrees.",
+      "source": "deblasiis: Table 3, the angle from C7 to the nose's root; builder: the neck's turn worked out with the app's own column"
     },
     {
       "says": "The leg moves forwards and back only. The chapter gives the hip a small movement sideways, at most 4 degrees towards the middle in midstance, and says it comes from the pelvis dropping on the other side. This model's pelvis does not drop, so the thigh is not moved sideways. The foot's turn under the ankle is not shown either.",

@@ -142,7 +142,7 @@ describe('the measures of running that are in the repository', () => {
       expect(text, place).toContain('https://doi.org/10.6084/m9.figshare.4543435.v5');
       expect(text, place).toContain('https://creativecommons.org/licenses/by/4.0/');
       expect(text, place).toMatch(/CC BY 4\.0|Creative Commons Attribution 4\.0 International/);
-      expect(text, place).toMatch(/14 degrees (were|are) taken off the hip's angle/);
+      expect(text, place).toMatch(/7\.5 degrees (were|are) taken off the hip's angle/);
       expect(text, place).toMatch(/mean over (the|39) runners and both legs/);
     }
   });
@@ -170,6 +170,8 @@ describe('the measures of running that are in the repository', () => {
       expect(text, place).toMatch(/Copyright \(c\) 2013 Stanford University/);
       expect(text, place).toMatch(/subject 01/);
       expect(text, place).toMatch(/angles (of the arms )?(were|are) turned into this model's/);
+      // Goal 12: his pelvis's tilt is played too, and each credit says so.
+      expect(text, place).toMatch(/pelvis's\s+forward tilt/);
     }
   });
 
