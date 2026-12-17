@@ -1,0 +1,55 @@
+# Evidence: goal 12, a living trunk in running
+
+Measures taken for plan-1. Nothing in the app was changed for them.
+
+## What a moving trunk costs now
+
+Measured by the builder on 2026-12-18, in the builder's preview of `32a6e22`, with trial tracks added in the page's memory by [trial/speed12.js](trial/speed12.js). The trial's angles are round numbers near this runner's ranges: a turn of 10 degrees each way, a side bend of 7, a bend forward and back of 1 to 7. They load the clock; they are not the plan's angles.
+
+Time to work out a pose (`setStride`), median of 40 places, page 1024 by 768:
+- Running as released (the lean held, the arms swinging): 39.7 ms. 1,299 parts are bent, 640,498 points.
+- Running with the trunk turning only: 64.4 ms.
+- Running with the trunk turning, bending sideways and forward and back: 64.7 ms. 2,890 parts, 1,767,296 points.
+- The same with the neck turned against it: 64.5 ms.
+- Walking as released: 31.0 ms. With the trunk turning and rocking: 59.6 ms. With the neck against it as well: 69.0 ms.
+
+So the cost is in moving the trunk at all, not in how many ways it moves: every part that the spine carries is bent again at every pose. That is 1,591 parts and 1.13 million points more than running as released.
+
+A whole frame, page at 380 by 719, device pixel ratio 2. Each frame is the pose, the drawing, and a read of one pixel that waits until the graphics card has finished. Medians of 24 frames:
+- Running as released: pose 43.5 ms, drawing with the upload 19.8 ms, frame 63.0 ms. If nothing else ran, about 15.9 poses a second.
+- Running with the trunk moving: 69.1, 33.0, 101.4 ms; about 9.9 poses a second.
+- Walking as released: 29.3, 19.1, 48.4 ms; about 20.7.
+- Walking with the trunk turning and rocking: 60.5, 32.7, 93.1 ms; about 10.7.
+
+The extra drawing time is the upload of the extra points to the graphics card.
+
+Limits of these numbers:
+- This session's window was not on screen, so the pane drew about one or two frames a second on its own. No poses-a-second figure drawn on screen was taken. The figures above are frame times in the page, turned into an estimate. W8 on screen is Pending.
+- As a cross-check: the owner session measured running at 16.4 poses a second on screen at `f1bfa47`, and this estimate gives 15.9 for running as released.
+
+## The runner's angles, read again against the markers
+
+Scripts in the builder's scratchpad, outside the repository, run with `python -I` on the copy outside the repository. They read `Run_30002.mot`, `Run_40002.mot` (the study's joint angles), the ground force files, `Run_300 02.trc`, `Run_400 02.trc` and `Static_FJC.trc` (markers).
+
+The order of the pelvis's three turns:
+- The model's file names the axes: tilt about the sideways axis, list about the forward axis, rotation about the upright, in that order. Whether each turn is made about the turned axes or about the room's was not read from the file.
+- So the builder put the model's four pelvis markers through both readings, at every fifth frame, and compared them with the markers as measured.
+- 3 m/s: the turns about turned axes put the line across the pelvis 2.95 degrees from the measured line on average, and the line from back to front 1.64. The turns about the room's axes give 3.24 and 1.92.
+- 4 m/s: 2.09 and 2.28, against 2.43 and 2.52.
+- The two readings differ by 0.3 degrees or less, because the angles are small. The plan takes the turns about turned axes.
+
+The lumbar joint's three angles:
+- The model's torso markers were put through the pelvis and then the lumbar joint.
+- With the lumbar angles, the line between the two acromion markers lies 2.12 to 2.29 degrees from the measured line, and the line from C7 to the top of the breastbone 5.79 to 5.85.
+- With the lumbar angles left out, those figures are 6.55 to 7.48, and 9.87 to 10.26.
+- So the lumbar angles bring the model's torso about three times closer to the markers. Their signs and axes are read as the plan reads them.
+
+Running against standing, from the markers alone:
+- The pelvis's line from the back points to the front points (PSIS to ASIS): 14.95 degrees, front down, when standing; 21.22 at 3 m/s and 21.68 at 4 m/s. That is 6.27 and 6.72 more.
+- The line from the back point of the sacrum region (the middle of the two PSIS markers) to C7, against the upright: 1.22 back when standing. Running, it is 10.65 forward at 3 m/s and 11.09 at 4 m/s.
+- The line from C7 to the top of the breastbone (CLAV) is tilted 6.79 and 7.73 more than when standing. Against the pelvis's own line that is only 0.52 and 1.01 more. The thorax as a piece turns with the pelvis, and the lower back bends forward, carrying C7 ahead.
+- The line across the shoulders turns through 19.85 degrees at 3 m/s and 23.24 at 4 m/s, against the room. The line across the pelvis turns through 11.50 and 12.82. The shoulders' line turns against the pelvis's through 10.73 and 12.64.
+
+## The 39 runners' files hold the sideways and turning angles of the hip
+
+From the first line of one of the 39 runners' files in the repository's ignored folder, read by a script kept elsewhere: each file has `hipAngX`, `hipAngY` and `hipAngZ` for each side at 2.5, 3.5 and 4.5 m/s. Today only `hipAngZ`, the bending, is used. The data set has no column for the pelvis itself.
