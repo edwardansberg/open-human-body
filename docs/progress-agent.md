@@ -3,7 +3,7 @@
 State revision: build-6
 Status: Planning
 Current gate: Slice 0, the sources, then plan-2 for the owner's approval; slices 1 and 2 accepted
-Next action: Agent: slice 0, search and read the sources, notes in `sources.md`; then plan-2 for the owner.
+Next action: Agent: slice 0's notes in `sources.md` (four readers, two checkers and the builder's own reading of 2026-12-17); search the gaps: running's shoulder swing in degrees, running's lean, the muscles' times; then plan-2 for the owner.
 Workspace: /docs/workstreams/active/feat-arms-core-back/
 Repository / branch: `open-human-body`, `dev/feat-arms-core-back`, begun at `879037a`; main brought in after the release of 0.9.0
 Implementation base: `879037a`
