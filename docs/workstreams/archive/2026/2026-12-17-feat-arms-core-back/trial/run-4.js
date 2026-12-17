@@ -1,5 +1,5 @@
 // Slice 4's measures of running, read in the page of the builder's preview, never by the app:
-//   const t = await import('/docs/workstreams/active/feat-arms-core-back/trial/run-4.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/run-4.js');
 //   await t.legend('running')   // A7: after a real click on a view button, every arm bone's box corners, at every
 //                               // second per cent, against the legend and the canvas
 //   await t.seen('running')     // W9: each marked part of the trunk, hit by a ray from the side or the front view

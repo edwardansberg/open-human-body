@@ -1,6 +1,6 @@
 # Goal 10: the request, the approval and its conditions
 
-The owner session's words. The [work record](/docs/progress-agent.md) carries the summary.
+The owner session's words. The [work record](workstream.md) carries the summary.
 
 ## The approval of plan-1 for slices 1 and 2, received 2026-12-16, at `8833179`
 

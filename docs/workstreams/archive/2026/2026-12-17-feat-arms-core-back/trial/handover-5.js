@@ -1,5 +1,5 @@
 // Slice 5's measures, read in the page of the builder's preview, never by the app:
-//   const t = await import('/docs/workstreams/active/feat-arms-core-back/trial/handover-5.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/handover-5.js');
 //   await t.upperArm('walking')   // the upper arm's angle out from the upright and forward, at rest and through the stride
 //   await t.hands('running')      // W4: each hand's nearest point to the body's middle line, through the stride
 // The upper arm's line: from the shoulder joint's point, the middle of a sphere fitted to the humerus's head, to the

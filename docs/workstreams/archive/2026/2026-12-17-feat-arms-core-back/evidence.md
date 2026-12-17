@@ -1,6 +1,6 @@
 # Goal 10: evidence
 
-What was read, done and measured. The [work record](/docs/progress-agent.md) carries the summary; the [plan](plan.md) the criteria; [ground](ground.md) what the repository said before planning.
+What was read, done and measured. The [work record](workstream.md) carries the summary; the [plan](plan.md) the criteria; [ground](ground.md) what the repository said before planning.
 
 ## Cheap measures before the plan
 

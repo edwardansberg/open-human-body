@@ -1,5 +1,5 @@
 // W10's pictures, taken in the page of the builder's preview, never by the app:
-//   const t = await import('/docs/workstreams/active/feat-arms-core-back/trial/w10.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/w10.js');
 //   await t.pictures('http://127.0.0.1:5199')   // eight places of each stride, from the side and the front
 //   await t.pictures(saver, places, ['walking'], 'after-')   // again, for one movement, under other names
 // The canvas is drawn and read in one task, so no frame of the pane is waited on. Each picture is sent to a

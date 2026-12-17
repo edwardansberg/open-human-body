@@ -1,7 +1,7 @@
 // The ribs of the deep breath by the angles of Wilson, Legrand, Gevenois and De Troyer (J Physiol 530(2), 2001),
 // as goal 7's notes give them, held against the model before the file is changed. Read by the page of the
 // builder's preview, never by the app; it moves nothing:
-//   const t = await import('/docs/workstreams/active/feat-arms-core-back/trial/ribs-2001.js'); await t.measure()
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/ribs-2001.js'); await t.measure()
 //
 // Three ways of the second ("bucket") turn are reckoned for each rib, after the first ("pump") turn about the
 // left-right line through the rib's hinge:

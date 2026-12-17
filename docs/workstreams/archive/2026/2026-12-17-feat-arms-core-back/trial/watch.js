@@ -1,5 +1,5 @@
 // The watcher's W2, read in the page of the builder's preview, never by the app:
-//   const w = await import('/docs/workstreams/active/feat-arms-core-back/trial/watch.js');
+//   const w = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/watch.js');
 //   await w.w2('walking')            // as the file has it
 //   await w.w2('walking', { sided })  // with tracks added in the page's memory, as speed.js's trial
 // W2, plan-1: the hand's travel forward and back through the stride, from the mover's box of each hand's bones,

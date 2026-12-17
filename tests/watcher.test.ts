@@ -1,4 +1,4 @@
-// The watcher's yardstick of goal 10, W3 to W5 (docs/workstreams/active/feat-arms-core-back/plan.md): what a person
+// The watcher's yardstick of goal 10, W3 to W5 (docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/plan.md): what a person
 // watching a walker and a runner sees first, held by the real meshes and the real mover at every per cent of each
 // movement. W3: no bone of an arm comes into a bone of the trunk, the pelvis or a leg, and no muscle of an arm into a
 // muscle of the trunk or a thigh, further than at rest. W4: no point of a hand passes the body's middle line. W5: the

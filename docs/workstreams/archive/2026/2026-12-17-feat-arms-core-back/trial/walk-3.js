@@ -1,5 +1,5 @@
 // Slice 3's measures of walking, read in the page of the builder's preview, never by the app:
-//   const t = await import('/docs/workstreams/active/feat-arms-core-back/trial/walk-3.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/walk-3.js');
 //   await t.file()      // W1, W6, W7 from the file's curve and the model's spine
 //   await t.speed()     // W8: ms to work out a pose, poses drawn a second while playing, time to the first pose
 //   await t.marks()     // W9: each marked muscle, is it hit by a ray from "From the side" or "From the front"

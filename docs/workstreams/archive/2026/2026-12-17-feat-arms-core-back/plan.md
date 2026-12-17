@@ -1,6 +1,6 @@
 # Plan: the arms, the core and the back, in walking and running
 
-The detailed plan for `feat-arms-core-back`, goal 10 of the [roadmap](/docs/roadmap.md). The [work record](/docs/progress-agent.md) carries the summary and the state. Written on 2026-12-16 on `dev/feat-arms-core-back`. What the repository already says is in [ground](ground.md), the measures in [evidence](evidence.md), and two readers' 38 findings with their answers in [review](review.md).
+The detailed plan for `feat-arms-core-back`, goal 10 of the [roadmap](/docs/roadmap.md). The [work record](workstream.md) carries the summary and the state. Written on 2026-12-16 on `dev/feat-arms-core-back`. What the repository already says is in [ground](ground.md), the measures in [evidence](evidence.md), and two readers' 38 findings with their answers in [review](review.md).
 
 Slices 3 to 5 are revised in [plan-2](plan-2.md), written on 2026-12-17 after slice 0. This plan is written before any new text was found. Until the human answers on fetching, nothing is searched or read on the web. So the angles and the rows of muscles are planned by what they need, not by what a text gives. When the sources are found, the plan is revised as plan-2. A new text, a download, or a change of scope then comes back to you.
 

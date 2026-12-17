@@ -1,5 +1,5 @@
 // W8's time from choosing a movement to its first pose, as work alone, read in the page of the builder's preview:
-//   const t = await import('/docs/workstreams/active/feat-arms-core-back/trial/first-pose.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/first-pose.js');
 //   await t.choose()   // on a page just loaded: walking, then running, then walking again
 // A page that is not on screen draws about one frame a second, and the first pose waits for a frame that shows the
 // sign "Working". For this trial only, the page's requestAnimationFrame is replaced in memory by a timer of 0 ms,

@@ -1,6 +1,6 @@
 // The time of a pose, and how often each part is bent in it, for the speed work of goal 10's slice 2. Read by the
 // page of the builder's preview, never by the app:
-//   const s = await import('/docs/workstreams/active/feat-arms-core-back/trial/speed.js');
+//   const s = await import('/docs/workstreams/archive/2026/2026-12-17-feat-arms-core-back/trial/speed.js');
 //   await s.measure()       // the cases below, each at 30 places of the stride; the median time and the bends
 //   await s.fingerprint()   // the points of every loaded part at 12 places of each case, as sums, to compare two builds
 // Tracks are added in the page's memory to the movement being played, as in the evidence's second set; nothing is
