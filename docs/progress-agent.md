@@ -25,7 +25,7 @@ Plan-1 is being written in the workspace.
 
 ## Evidence and unresolved risks
 
-None yet.
+- The [review](/docs/workstreams/active/fix-ready-for-1-0/review.md), 2026-12-18 on `55965dd`: every open debt item and the toes; open things the register does not hold; a fresh reader's first ten minutes at 1280 by 800 and 380 by 719, with 21 faults ranked. Four readers, one checker who agreed with all fourteen reviews and corrected six; the builder checked four faults in the page. Readers are models, not people.
 
 ## Human review and next gate
 
