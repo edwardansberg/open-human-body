@@ -4,17 +4,18 @@ State revision: closed-1
 Status: Completed
 Next action: Owner session: name the next goal, or none.
 
-Last outcome: getting ready for version 1.0, goal 14. A review of every open debt item and a fresh reader's first ten minutes, then the repairs the owner session approved: Move's controls in view; Help and About open at their top, with "First steps", and close from their top or with a tap beside them; a process names where it is seen, and the view moves only when the user asks; no muscle through the skin; the free skin nerve not drawn in a movement with the skin off (TD-014 resolved); the stray vein piece left out, and a test of sides; "not in this model" in the search for the 41 structures known to be missing; the words and the register made true. Accepted result: `572976a`, handover `bda2ed3`, by the owner session on 2026-12-19; version 0.14.0 set at the closeout. [Archive](/docs/workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/workstream.md).
+Last outcome: getting ready for version 1.0, goal 14. A review of every open debt item and a fresh reader's first ten minutes, then the repairs the owner session approved: Move's controls in view; Help and About open at their top, with "First steps", and close from their top or with a tap beside them; a process names where it is seen, and the view moves only when the user asks; no muscle through the skin; the free skin nerve not drawn in a movement or a process with the skin off (TD-014 resolved); the stray vein piece left out, and a test of sides; "not in this model" in the search for the 41 structures known to be missing; the words and the register made true. Accepted result: `572976a`, handover `bda2ed3`, by the owner session on 2026-12-19; version 0.14.0 set at the closeout. [Archive](/docs/workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/workstream.md).
 
-The exceptions that the owner session accepted: the big toe not built, and the small toes' limit not to be raised by eye; TD-017's trial not built; 13 parts named left or right that cross the middle line, left for a reader with anatomical training; two faults seen once and not reproduced; the fresh reader's four "confuses" under faults 3, 5, 8 and 14. W8 counted by the owner session on screen: running 19.2 frames a second, walking 25.7.
+The exceptions that the owner session accepted: the big toe not built, and the small toes' limit not to be raised by eye; TD-017 open, with its trial; 13 parts named left or right that cross the middle line, left for a reader with anatomical training; two faults seen once and not reproduced; the fresh reader's four "confuses" under faults 3, 5, 8 and 14. W8 counted by the owner session on screen: running 19.2 frames a second, walking 25.7.
 
-Release plan of that outcome: the public site, version 0.14.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
+Release plan of that outcome: the public site, version 0.14.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names the target, who releases and the checks. Release receipts: annotated `live-*` tags.
 
 ## For a person at a screen
 
 What no instrument and no session has closed; none of it is authorized work:
 
-- The app on a real phone, with the keyboard alone, in another browser, and read by a person trained in anatomy: still open from goals 6, 7 and 9. The human's answer of 2026-12-19 asked: what does "half of standard anatomy list missing" mean?
+- The deep breath's played clock of 8 seconds and its drawn rate since goal 10: W8 was counted for walking and running only.
+- The play of the movements and processes as a person sees it, a real phone, the keyboard alone, another browser, and a reader trained in anatomy: still open from goals 6, 7 and 9. The human's answer of 2026-12-19 asked: what does "half of standard anatomy list missing" mean?
 - Whether running's trunk reads as leaning to a person (TD-016), and whether its small rise shows the times in the air (TD-003).
 
 ## For the next goal

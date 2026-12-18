@@ -24,7 +24,7 @@ Goal 14: getting ready for version 1.0. Find what stands between the app and a r
 
 ## Acceptance criteria and plan
 
-[Plan-1](/docs/workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/plan.md), 2026-12-18. Human-facing: after this goal a first-time user meets in ten minutes no fault ranked "blocks", "nearly blocks" or "misleads"; what remains is stated; 1.0 waits on the human's three questions.
+[Plan-1](/docs/workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/plan.md), 2026-12-18. Human-facing: after this goal a first-time user meets in ten minutes no fault ranked "blocks", "nearly blocks" or "misleads"; what remains is stated; 1.0 waits on the human's three questions, answered on 2026-12-19 (above).
 
 - [x] Slice 1: the first ten minutes: Move's controls in view, Help and About open at the top with "First steps", fault 3 by a line to go to the process's place, the phone's drawer, the rate's words, wrapped lines, capitals, the search box, pinch, alignment.
 - [x] Slice 2: no muscle through the skin, measured first; the skin's nerves not drawn in a movement or process with the skin off (TD-014).
@@ -47,7 +47,7 @@ Agent execution: slice 1 first after approval; a slice that fails its gate is re
 
 Accepted by the owner session on 2026-12-19 at `572976a`, handover `bda2ed3`. W8 counted by it on screen: running 19.2 frames a second, walking 25.7, against 12: Passed, as reported.
 
-Checks on the closeout tree, 2026-12-19, by the builder: typecheck, the tests, the build and the smoke check on the close's tree, with version 0.14.0, as the close's commit message gives them; every link of the bundle resolves.
+Checks on the closeout tree, 2026-12-19, by the builder: typecheck, 529 tests in 28 files, the build and the smoke check on the tree of `f8b5448`, with version 0.14.0: Passed; every link of the bundle and the records resolves.
 
 Follow-ups: TD-017 and the 13 parts across the middle line, for a reader with anatomical training (TD-002), in the [debt register](/docs/techdebt.md); the small toes' limit, left by the owner session's word, not raised by eye; the two faults seen once and not reproduced; the fresh reader's faults that the plan left: 5, 6, 8 to 12, 21 and the cosmetic ones of slice 6.
 
