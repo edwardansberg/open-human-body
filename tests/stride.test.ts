@@ -790,20 +790,25 @@ describe('running, as the file has it', () => {
   });
 
   it('holds every row to its stretch, to its word for how the muscle works, to a section of the paper and to a note', () => {
-    // 87 is the paper's one per cent for the measured activity. 0, 18, 36 and 68 are the landing, the leaving and the
-    // halves of this file's time on and off the ground; 57, 79 and 6 are places that the builder chose.
+    // 87 is the paper's one per cent for the measured activity. 0, 17.5, 35 and 67.5 are the one runner's landing and
+    // leaving and the halves of his time on and off the ground; 57 and 78 bound the middle third of the time off the
+    // ground, and 4 is where the drawn forefoot reaches the floor: places that the builder chose.
     const legs = running.muscles.filter((row) => row.of === undefined);
     expect(legs.map((row) => [row.name.split(',')[0], row.active.map((a) => `${a.from} to ${a.to}`).join('; '), row.how ?? 'not said'])).toEqual([
-      ['quadriceps', '87 to 18', 'not said'],
-      ['rectus femoris alone', '57 to 79', 'not said'],
-      ['hamstrings', '68 to 18', 'not said'],
-      ['gluteus maximus', '68 to 18', 'not said'],
-      ['gastrocnemius and soleus', '87 to 18', 'not said'],
-      ['tibialis anterior', '36 to 100', 'not said'],
-      ['tibialis anterior', '0 to 6', 'lengthening'],
-      ['psoas major and iliacus', '18 to 68', 'not said'],
-      ['gluteus medius', '0 to 36', 'not said'],
+      ['quadriceps', '87 to 17.5', 'not said'],
+      ['rectus femoris alone', '57 to 78', 'not said'],
+      ['hamstrings', '67.5 to 17.5', 'not said'],
+      ['gluteus maximus', '67.5 to 17.5', 'not said'],
+      ['gastrocnemius and soleus', '87 to 17.5', 'not said'],
+      ['tibialis anterior', '35 to 100', 'not said'],
+      ['tibialis anterior', '0 to 4', 'lengthening'],
+      ['psoas major and iliacus', '17.5 to 67.5', 'not said'],
+      ['gluteus medius', '0 to 35', 'not said'],
     ]);
+    // The phases are the halves of his time on and off the ground.
+    expect(running.phases.map((phase) => [phase.from, phase.to])).toEqual([[0, 17.5], [17.5, 35], [35, 67.5], [67.5, 100]]);
+    const trunkRows = running.muscles.filter((row) => row.of === 'trunk');
+    expect(trunkRows.map((row) => row.active.map((a) => `${a.from} to ${a.to}`).join('; '))).toEqual(['0 to 17.5; 51 to 84', '0 to 35; 50 to 85']);
     for (const row of legs) {
       expect(row.source, row.name).toMatch(/^novacheck: section \d/);
       expect((row.note ?? '').length, row.name).toBeGreaterThan(60);

@@ -65,3 +65,24 @@ Measured by the builder on 2026-12-18 on the drawn bones in the builder's previe
 - `tests/stride.test.ts` holds the file's drop and turn: the list most at 67 and 17 (3.7), the rotation most at 60 and 10 (5.8), the halves each other's mirror, every key his.
 - W13, the trunk against the room, by trunk12.js: the line across the collarbones' outer ends turns 12.0 degrees each way, the right end furthest forward at 40 and the left at 90. The plan expected about 11.7 on the drawn collarbones and 13.4 by his angles. Passed.
 - Beside them: the lean from the sacrum to C7 is 8.9 to 11.3 degrees, mean 10.0; the trunk bends to the side by 1.2 each way.
+
+## Slice 3: the events and the muscles' rows
+
+Done by the builder on 2026-12-18 after `fa745eb`. His events: the foot leaves at 35 per cent; the stride is 0.702 seconds.
+
+The phases are the halves of his time on and off the ground, by plain arithmetic as before: 0 to 17.5, 17.5 to 35, 35 to 67.5, 67.5 to 100. Their words take his curves: the knee bent most at 66 per cent, the thigh coming back from 79. Checked against his curves: the knee bends from 10.8 degrees at the landing to 44.2 at 15, and hip and knee stretch from 17.5 to 35.
+
+Each row of the legs and the trunk against his events, moved only where its own words tie it to an event:
+- Row 0, quadriceps: 87 to 17.5. The paper's 87 stays; "to midstance" is the middle of the time on the ground.
+- Row 1, rectus femoris alone: 57 to 78. "Midswing", the middle third of the time off the ground, 35 to 100: 56.7 to 78.3.
+- Rows 2 and 3, hamstrings and gluteus maximus: 67.5 to 17.5. "The second half of swing and the first half of stance."
+- Row 4, the calf: 87 to 17.5. The quadriceps' beginning and the middle of the time on the ground, by its note.
+- Row 5, tibialis anterior in the swing: 35 to 100. "In swing", the whole time off the ground.
+- Row 6, tibialis anterior as the forefoot comes down: 0 to 4. "The first part of stance": measured again on the drawn foot, the forefoot reaches the floor at 4 per cent, within 0.1 mm at 3.5 (in 0.12.0, 5.5).
+- Row 7, psoas and iliacus: 17.5 to 67.5. "From the second half of stance through the first half of swing."
+- Row 8, gluteus medius: 0 to 35. "Through stance."
+- Row 9, erector spinae: 0 to 17.5 and 51 to 84. "Early stance" and "the middle of the swing", read as the first half of the time on the ground and the middle half of the time off it, 51.25 to 83.75.
+- Row 10, the belly: 0 to 35 and 50 to 85. Each foot's time on the ground.
+- Rows 11 to 14, the arms: his already, by his own arms' turns; not moved.
+
+The rows' notes that named 0.12.0's places now name his: the knee bent most at 66, the thigh forward until 79, the foot pointing down until 39, the overlap of rows 1 and 7 from 57 to 67.5. `tests/stride.test.ts` holds every row's stretch and the phases.
