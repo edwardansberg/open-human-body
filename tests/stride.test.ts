@@ -649,6 +649,20 @@ describe('running, as the file has it', () => {
     expect(running.notShown.some((item) => item.says.startsWith('The head is held level') && /6\.1/.test(item.source))).toBe(true);
   });
 
+  it('drops the pelvis on the swinging leg\'s side and turns it, as the one runner\'s, the halves each other\'s mirror', () => {
+    const at = Array.from({ length: 100 }, (_, i) => i);
+    const angle = (i: number, axis: 'list' | 'rotation') => pelvisAt(tracks, i)[axis];
+    const most = (axis: 'list' | 'rotation', sign: 1 | -1) => at.reduce((best, i) => (sign * angle(i, axis) > sign * angle(best, axis) ? i : best), 0);
+    // The right side lowest at 67, while the left foot stands and the right leg swings; the left side at 17.
+    expect([most('list', 1), most('list', -1)]).toEqual([67, 17]);
+    expect(angle(67, 'list')).toBeCloseTo(3.7, 6);
+    // The right side furthest forward at 60, as the right leg swings forward; the left at 10.
+    expect([most('rotation', 1), most('rotation', -1)]).toEqual([60, 10]);
+    expect(angle(60, 'rotation')).toBeCloseTo(5.8, 6);
+    for (const i of at) for (const axis of ['list', 'rotation'] as const) expect(angle(i, axis)).toBeCloseTo(-angle((i + 50) % 100, axis), 6);
+    for (const track of running.tracks.filter((t) => t.joint === 'pelvis')) for (const k of track.keys) expect(k.source).toMatch(/^hamner: one runner, subject 01/);
+  });
+
   it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {
     expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(26.7, 6);
     expect(turn(0, 'right-hip', 'abduction')).toBeCloseTo(-7.5, 6);

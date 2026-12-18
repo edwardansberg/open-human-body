@@ -1,9 +1,9 @@
 # Active workstream: feat-running-legs
 
-State revision: impl-1
+State revision: impl-2
 Status: Implementing
-Current gate: Slice 2, the pelvis's turn and the head
-Next action: Builder: slice 2. The neck's tool under his pelvis's list and rotation; W5, W12 and W13 (the trunk against the room, about 11.7 degrees on the drawn collarbones). Then slices 3 to 5 as plan-1 has them.
+Current gate: Slice 3, the events and the muscles' rows
+Next action: Builder: slice 3. The phases at 0, 17.5, 35, 67.5 and 100; each muscle row checked against his events and moved only by a reason its text gives. Then slices 4 and 5 as plan-1 has them.
 Workspace: /docs/workstreams/active/feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -32,6 +32,7 @@ Plan-1: [plan](/docs/workstreams/active/feat-running-legs/plan.md); its facts: [
 - 2026-12-18, builder, slice 1 on the page's meshes ([evidence](/docs/workstreams/active/feat-running-legs/evidence.md)): the owner's gate passed. While the heel is down: slide 23.3 mm (gate 25), pivot against 0.12.0 3.2 degrees (gate 4). The feet never cross (least gap 45.5 mm); W3 leg against leg passed. The whole time on the ground: slide 32.4 mm, his own foot 37.1.
 - 2026-12-18, TD-003 against his force: lands 5.2 mm lower than it left (his 12.7); rise and fall 43.2 drawn, 81.3 by his force; heel 7.7 to 12.8 mm off the floor in mid-stance.
 - 2026-12-18, speed, pane not on screen, a comparison only: the hip's two new axes cost 6 to 15 ms a pose; the posing now makes a joint's turns of the same points as one. Frame 75.7 ms against 0.12.0's 72.8, within the spread. Pending: the owner's count on screen.
+- 2026-12-18, builder, slice 2 on the drawn bones: W5 head within 0.1 degrees; W13 the collarbones' line turns 12.0 each way against the room (plan about 11.7); W12 the pelvis drops 4.1 at 17 and 67 and turns 5.4 to 5.5 at 10 and 60. The drop is up to 0.6 off the file's list, W12's 0.5 as worded: the tilt tips the turned line, in his model's own order. For the owner.
 - 2026-12-18: the stride 0.702 s, his unrounded mean, not the approval's 0.705; the toes held at their limit of 50 degrees at 34 to 35 per cent, where his foot tilts about 54.
 - Review of plan-1 by two readers: 27 findings, answered in the review file; the plan's figures were measured again before the handover.
 - Risk: this model's ankle axis lies about 24 degrees from his, seen from above; the pivot passed with it.

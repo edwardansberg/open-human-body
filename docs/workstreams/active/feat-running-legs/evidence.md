@@ -54,3 +54,14 @@ The pane was not on screen: this session was in no window, though the page was n
 
 - `npm run check`: typecheck, every test and the build. `npm run smoke`: passed on 2026-12-18 before the last change to the posing.
 - `node tools/running/legs.mjs <zip> --check`, `keys.mjs --check`, `trunk.mjs <zip> --check`, `arms.mjs <zip> --check`: each passed.
+
+## Slice 2: the pelvis's turn and the head
+
+Measured by the builder on 2026-12-18 on the drawn bones in the builder's preview, at `3bec9af` and the slice's own test.
+
+- The neck: its tool takes the pelvis's list and rotation with its tilt since slice 1 (`tools/running/keys.mjs`); the test holds the head within a quarter of a degree at every key and half a degree between them, by the app's own column and pelvis.
+- W5, the head level and ahead: by goal 12's [trunk12.js](../../archive/2026/2026-12-18-feat-running-trunk/trial/trunk12.js), at every second per cent, the head turns, bends and tilts by 0.1 degrees at most. Gate 2. Passed. `tests/watcher.test.ts` passes W5 at every per cent.
+- W12, the pelvis, by [trial/pelvis13.js](trial/pelvis13.js): the line between the hip bones' front points drops 4.1 degrees on the right at 67 and on the left at 17, the swinging leg's side; it turns 5.5 degrees with the right side forward at 60 and 5.4 with the left at 10. The file has 3.7 and 5.8 at the same per cents. The places are exact. The turn is within 0.4 degrees. The drop differs from the file's list by up to 0.6 degrees through the stride, 0.4 at the two lowest places, beyond W12's 0.5 by 0.1. With the tilt set to nought the drawn line drops exactly 3.7 at 17 and 67: the tilt of 6.4 degrees tips the turned line further. His study's model makes the three turns in the same order, tilt, list, then rotation ([sources](sources.md), his model), so his own hip bones would show it alike. W12 as worded, within 0.5 of the list: Failed by 0.1. Read as his pelvis drawn as his model draws it: Passed. The owner decides which reading stands.
+- `tests/stride.test.ts` holds the file's drop and turn: the list most at 67 and 17 (3.7), the rotation most at 60 and 10 (5.8), the halves each other's mirror, every key his.
+- W13, the trunk against the room, by trunk12.js: the line across the collarbones' outer ends turns 12.0 degrees each way, the right end furthest forward at 40 and the left at 90. The plan expected about 11.7 on the drawn collarbones and 13.4 by his angles. Passed.
+- Beside them: the lean from the sacrum to C7 is 8.9 to 11.3 degrees, mean 10.0; the trunk bends to the side by 1.2 each way.
