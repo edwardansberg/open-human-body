@@ -1,9 +1,9 @@
 # Active workstream: feat-running-legs
 
-State revision: handover-1
-Status: Ready for user validation
-Current gate: The owner session's count on screen and its acceptance
-Next action: Owner session: count running's poses a second on screen at 380 by 719 (W8, at least 12); decide which reading of W12 stands; accept or name what to change. After acceptance the builder sets 0.13.0 and closes and releases by the close and release playbooks.
+State revision: accepted-1
+Status: Completed
+Current gate: Close, merge and release, on the owner session's word of 2026-12-18
+Next action: Builder: close by the close playbook, merge pull request 25 with a merge commit once its three host checks pass, release 0.13.0 with its receipt.
 Workspace: /docs/workstreams/active/feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -20,6 +20,7 @@ Not in it: a new download; the study's data beyond small files of means; walking
 - Standing agreement: [context](/docs/context.md#standing-working-agreement).
 - The human, 2026-12-18, in the owner session: "Yes, use his legs", saved in [approval](/docs/workstreams/active/feat-running-legs/approval.md).
 - The owner session, 2026-12-18, the task and its limits, word for word in the same file; version 0.13.0 at the release, never 1.0.
+- The owner session accepted goal 13 at `c00a38e` for 0.13.0 on 2026-12-18, word for word in the same file, with its word to close, merge and release: W8 Pending, its estimate about 18.8; W12 read as his pelvis drawn as his model draws it; the accepted exceptions; TD-015 resolved.
 - The owner session approved plan-1 at `109d9d2`, word for word in the same file: the floor gate while the heel is down, slide at most 25 mm, pivot against 0.12.0 at most 4; the hip's count 7.01; the sway not drawn; his events; muscle rows moved only by a reason the text gives.
 - Still in force: OpenStax is not read; closed texts are cited for facts; two readers at most for a review; a number that moves a part is never chosen to make a mark pass.
 
@@ -32,8 +33,8 @@ Plan-1: [plan](/docs/workstreams/active/feat-running-legs/plan.md); facts: [sour
 All in [evidence](/docs/workstreams/active/feat-running-legs/evidence.md), by the builder, 2026-12-18, slices 1 to 5:
 - The floor gate passed: while the heel is down, slide 23.3 mm, pivot 3.2 degrees. Feet never cross, least gap 45.5 mm; W3 leg against leg passed. Legs' bones at least 25 mm apart.
 - TD-003 against his force: rise and fall 43.2 mm drawn, 81.3 by his force; lands 5.2 lower, his 12.7; heel 7.7 to 12.8 mm up in mid-stance.
-- W1 4 per cent, W2 21.4 and 19.3 pixels, W3, W4, W5 0.1 degrees, W6, W9, W13 12.1 degrees: Passed. W7 lean 10.0. W12: Failed as worded by 0.1, the tilt tipping the drop in his model's order; for the owner.
-- W8: Pending, the owner's count. In the hidden pane, frame 75.7 ms against 0.12.0's 72.8.
+- W1 4 per cent, W2 21.4 and 19.3 pixels, W3, W4, W5 0.1 degrees, W6, W9, W13 12.1 degrees: Passed. W7 lean 10.0. W12: Passed as the owner reads it, his pelvis drawn as his model draws it.
+- W8: Pending, the owner's estimate about 18.8 poses a second. In the hidden pane, frame 75.7 ms against 0.12.0's 72.8.
 - The count keeps the thigh in the room within 0.8 degrees; the words say so.
 - Fresh reader: no flight seen; the feet are 5 to 37 mm up in the air, 2 to 4 pixels. Knees pass close, not through.
 - Two readers of the change: every finding answered; thirteen corrected, three answered without a change.
@@ -42,4 +43,4 @@ All in [evidence](/docs/workstreams/active/feat-running-legs/evidence.md), by th
 
 ## Human review and next gate
 
-The owner session's count on screen, its word on W12, and its acceptance. Release 0.13.0 only after it.
+Accepted by the owner session on 2026-12-18 at `c00a38e`. W8 is counted by it the next time the page is on screen.

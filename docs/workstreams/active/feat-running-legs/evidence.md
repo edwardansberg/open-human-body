@@ -118,11 +118,11 @@ Measured by the builder on 2026-12-18 at `245a925`, in the builder's preview at 
 - W5, the head level and ahead: within 0.1 degrees (slice 2). Passed.
 - W6, the elbows: the arms' keys are unchanged since goal 11; held between 84 and 126.5 at every per cent by `tests/stride.test.ts`. Passed.
 - W7, the lean from the sacrum to C7: mean 10.0, 8.9 to 11.3 (slice 4), beside his markers' 10.9 and Carson's 4.9. Reported.
-- W8, speed: in the hidden pane, a comparison only (slice 1): frame 75.7 ms against 0.12.0's 72.8, within the spread. On screen: Pending, the owner's count, at least 12 poses a second.
+- W8, speed: in the hidden pane, a comparison only (slice 1): frame 75.7 ms against 0.12.0's 72.8, within the spread. On screen: Pending, the owner's count, at least 12 poses a second. The owner session's decision of 2026-12-18 ([approval](approval.md)): Pending, with its estimate of about 18.8 poses a second, from 0.12.0's 19.5 on screen and this comparison. It counts W8 the next time the page is on screen; under 12, it comes back as a fix.
 - W9, the marks: every row's stretch held by `tests/stride.test.ts`; the muscles and their colours unchanged. Passed.
 - W10, the fresh reader: below.
 - W11 and W13, the trunk against the room: the collarbones' line turns 12.1 each way, the right end most forward at 41 (slice 4's measure; slice 2's, every second per cent, 12.0 at 40). By his angles 13.4. Passed.
-- W12, the pelvis: drops 4.1 at 17 and 67, turns 5.4 and 5.5 at 10 and 60 (slice 2). Within 0.5 of the file's list as worded: Failed by 0.1, for the tilt tips the turned line in his model's own order. For the owner.
+- W12, the pelvis: drops 4.1 at 17 and 67, turns 5.4 and 5.5 at 10 and 60 (slice 2). Within 0.5 of the file's list as worded: Failed by 0.1, for the tilt tips the turned line in his model's own order. For the owner. The owner session's reading, 2026-12-18: "his pelvis drawn as his model draws it". The reason: the drop of 4.1 against the list's 3.7 comes from the order of the turns, tilt, list, then rotation, which is the same in his model. So read, W12 Passed.
 - The floor: the owner's gate passed (slice 1).
 - The pictures: from the side, the front and above at eight places, and sixteen frames of one stride from the side, at 380 by 719 and at 1280 by 800, drawn by [trial/w10-13.js](trial/w10-13.js) and kept outside the repository. The builder looked at all eight sheets: the feet stay apart from the front, the standing foot stays on the floor, the head is level.
 
@@ -165,3 +165,15 @@ Answered without a change:
 - The foot rising 5 mm in its first per cent in the air: measured above, 5.2 at 36.
 - "Since version 0.13.0" stands in the credits before the release; it becomes true at the close, which sets 0.13.0.
 - TD-012's lines on TD-003's trigger stand under its own note, "the rest of this entry is as written on 2026-12-17".
+
+## The owner's acceptance
+
+The owner session accepted goal 13 at `c00a38e` for version 0.13.0 on 2026-12-18 ([approval](approval.md)). Its own checks, reported by it, on a clean copy of that commit:
+- `npm ci`, typecheck, the 503 tests in 24 files, the build and the smoke check: Passed;
+- in the page, from the side at 380 by 719 at 10, 30 and 43 per cent: his own legs, the feet clear of the floor at 43, nothing through the body; from the front at 1280 by 800 at 25 and 75 per cent: the pelvis drops and turns the opposite way at each, the knees pass close without touching; no error in the console.
+
+W8: Pending, the owner's estimate about 18.8 poses a second; it counts W8 the next time the page is on screen. W12: read as his pelvis drawn as his model draws it, Passed.
+
+The accepted exceptions: the rise and fall, 43 mm against his force's 81 (TD-003); the foot turning outward late in stance where his turned inward, by the ankle's axis, under "Not shown" and in the debt register; the toes held at their limit at 35 per cent; the hip's count of 7.01 keeping his thigh in the room within 0.8 degrees; W8 pending. TD-015 is resolved.
+
+Version 0.13.0 is set in `package.json` and `package-lock.json` at the closeout, on the owner's "for 0.13.0"; the accepted tree is otherwise unchanged by it.

@@ -84,3 +84,39 @@ Received as a message from the owner session, at `109d9d2`. Saved word for word.
 > - 0.13.0, never 1.0, with the release after my acceptance.
 >
 > Save after each slice, record first.
+
+## The owner session's acceptance, 2026-12-18
+
+Its message to the builder, word for word:
+
+> From the owner session: goal 13 is accepted at c00a38e for 0.13.0. Close it, merge it and release it.
+>
+> What I checked on a clean copy of c00a38e: `npm ci` (the lock had changed by the version only), then typecheck, the 503 tests in 24 files, the build and the smoke check. All passed.
+>
+> In the page:
+> - From the side at 380 by 719, at 10, 30 and 43 per cent: a runner with his own legs, the feet clear of the floor at 43, and nothing through the body.
+> - From the front at 1280 by 800, at 25 and 75 per cent: the pelvis drops and turns the opposite way at each, and the knees pass close without touching.
+> - No error in the console.
+>
+> W8, the poses a second on screen: not counted. The browser pane was hidden again, and the page drew under 2 frames a second. Your comparison says 75.7 ms a frame against 0.12.0's 72.8, and 0.12.0 played at 19.5 on screen. From that I expect about 18.8. Write W8 as Pending with that estimate. I count it the next time the page is on screen, and if it is under 12 it comes back as a fix.
+>
+> Decisions:
+> 1. W12: read it as "his pelvis drawn as his model draws it". The drop of 4.1 against the list's 3.7 comes from the order of the turns, which is the same in his model. Write the reading and the reason beside W12.
+> 2. The accepted exceptions:
+>    - The rise and fall: 43 mm against his force's 81 (TD-003, as rewritten).
+>    - The foot turns outward late in stance, where his turned inward, because of the ankle's axis. It stays under "Not shown". Put it into the debt register if it is not there.
+>    - The toes are held at their limit at 35 per cent.
+>    - The hip's count of 7.01 keeps his thigh in the room within 0.8 degrees.
+>    - W8 pending as above.
+> 3. TD-015 is resolved.
+>
+> Then you have my word, on the human's standing word in docs/context.md, line 49:
+> - Close the workstream by the close playbook.
+> - Merge pull request 25 with a merge commit when all three host checks have passed at the head you merge.
+> - Release 0.13.0 by the release playbook, with its receipt. Never 1.0.
+> - If macOS is cancelled for want of a runner, with no step run, while Ubuntu and Windows passed: re-run that job once. If it is cancelled again, go on, and say so in the receipt. This covers the pull request's run and the run on the main version alike.
+> - If any check runs and fails, stop and tell me.
+> - For each run you may wait once in the background, up to 45 minutes.
+> - A runbook note after the release, if the playbook asks for one, has the same merge word.
+>
+> Tell me the merge commit and the receipt, with the numbers the public site should show, and I check it. Save after each part, record first.
