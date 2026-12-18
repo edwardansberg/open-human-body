@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import type { Bounds } from '../model/catalog';
 import type { BodyModel } from './body-model';
+import { seenHit } from './skin-depth';
 
 export interface PickResult {
   partIndex: number;
@@ -37,7 +38,8 @@ export class Viewer {
     private readonly model: BodyModel,
     bounds: Bounds,
   ) {
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+    // The stencil holds the skin's outline while the skin is drawn solid (skin-depth.ts).
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance', stencil: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     this.renderer.setClearColor(new THREE.Color('#15181d'));
     this.restBox = new THREE.Box3(new THREE.Vector3(...bounds.min), new THREE.Vector3(...bounds.max));
@@ -152,7 +154,7 @@ export class Viewer {
   private cast(raycaster: THREE.Raycaster, meshes: THREE.Mesh[]): PickResult | null {
     raycaster.near = this.camera.near;
     raycaster.far = this.camera.far;
-    const hit = raycaster.intersectObjects(meshes, false)[0];
+    const hit = seenHit(raycaster.intersectObjects(meshes, false), raycaster.ray.direction, this.model.skinCovers());
     if (!hit) return null;
     return { partIndex: hit.object.userData.partIndex as number, point: hit.point, distance: hit.distance, vertex: hit.face?.a ?? null };
   }

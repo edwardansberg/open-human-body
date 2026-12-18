@@ -152,6 +152,20 @@ a {
   cursor: default;
 }
 
+/* A structure that the model does not have: its name, and below it the reason. */
+#search-results .not-drawn {
+  flex-direction: column;
+  gap: 2px;
+}
+
+#search-results .not-drawn:hover {
+  background: none;
+}
+
+.hit-reason {
+  font-size: 12px;
+}
+
 .swatch {
   flex: none;
   width: 10px;
@@ -495,6 +509,61 @@ dialog form {
   text-align: right;
 }
 
+/* The heading and a Close that stay at the dialog's top while its text scrolls: Help is several screens on a phone. */
+.dialog-head {
+  position: sticky;
+  top: -18px;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: -18px -22px 0;
+  padding: 14px 22px 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-head h2 {
+  margin: 0;
+}
+
+.dialog-head form {
+  margin: 0;
+}
+
+/* Help's first steps: the short way in, above the full list of keys. */
+.first-steps {
+  margin: 0 0 14px;
+  padding: 8px 12px;
+  background: var(--panel-2);
+  border-radius: 6px;
+}
+
+.first-steps h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.first-steps ol {
+  margin: 0 0 6px;
+  padding-left: 20px;
+}
+
+.first-steps li {
+  margin-bottom: 4px;
+}
+
+.first-steps p {
+  margin: 0;
+  color: var(--muted);
+}
+
+/* The dialog's heading takes the focus when it opens, so that it opens at its top; it shows no ring for that. */
+dialog h2:focus {
+  outline: none;
+}
+
 /* ---- narrow screens: panels become drawers ---- */
 
 @media (max-width: 900px) {
@@ -830,6 +899,17 @@ body.working * {
   .legend-short {
     display: inline;
   }
+
+  /* Help on a phone: each key above its words, in one column. */
+  .keys {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+
+  .keys dt {
+    margin-top: 6px;
+    white-space: normal;
+  }
 }
 
 .move-joint-label {
@@ -864,13 +944,35 @@ body.working * {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
-  align-items: center;
+  align-items: baseline;
   margin: 0;
 }
 
 .stride-label {
+  min-width: 5.6em;
   color: var(--muted);
   font-size: 0.85rem;
+}
+
+/* The buttons of one line wrap in their own column, beside the label. */
+.stride-options {
+  display: flex;
+  flex: 1 1 0;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 0;
+}
+
+/* A process's line under its name: where it is seen, with the button that goes there. */
+.stride-go {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* The line's words are muted; its button is not, or it reads as one that cannot be pressed. */
+.stride .stride-go button {
+  color: var(--text);
 }
 
 .stride button,
@@ -918,10 +1020,7 @@ body.working * {
 
 .stride-leg {
   margin: 0 0 2px;
-  overflow: hidden;
   font-size: 0.85rem;
-  white-space: nowrap;
-  text-overflow: ellipsis;
 }
 
 .stride-side,
@@ -930,7 +1029,7 @@ body.working * {
 }
 
 .stride-buttons {
-  margin-top: 6px;
+  margin: 2px 0 6px;
 }
 
 .stride-not-shown {

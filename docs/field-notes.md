@@ -968,3 +968,13 @@ The owner's first floor gate, 20 mm, was its own number; the plan's early test i
 Every reader of pictures since goal 11 has said that running shows no flight. Each time the measure says the feet are in the air, and each time by a few millimetres that a small window draws as two pixels. The evidence holds both, and no number was moved to make the picture agree; whether a person sees a run is still open (TD-003).
 
 The pane was hidden again for the whole goal, and the speed on screen went to the owner's estimate. Two goals in a row, the one check that needs a person's screen was the one left open.
+
+### 110. A goal that only made the app ready found its own regression through the reader it ended with
+
+2026-12-19, goal 14. `plan.md`, `evidence.md`, `checkpoint.md`. Kind: Worked, Slowed.
+
+The goal had no feature of its own: a review chose the faults, the owner chose which to mend, and a fresh reader at the end was the yardstick. That reader found two new faults, and one was made by the goal itself: phase lines allowed to wrap, as slice 1 mended, changed height while the stride played and moved the buttons under the finger. A reader told nothing found what the builder, who checked each mend by its own number, could not see. A mend checked only against the fault it mends can make the next one.
+
+Two of slice 3's changes failed gates written before they were tried, and both were taken back. The gates, set in the plan by what the feet must do and not by what the change would give, made that a measured result rather than a choice.
+
+The reviewers found two document lines that had not kept up with the code: a register item that still said nothing was tried after the goal had built its remedy, and a count that did not add up. Both were in files the slices had touched, written before the last change. A last pass that reads the register against the diff, as note 105 asked of the matter, would have caught them earlier.

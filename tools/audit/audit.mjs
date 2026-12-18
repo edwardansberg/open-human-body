@@ -534,7 +534,9 @@ const terms = ta2.map((t) => ({ ...t, chapter: chapterOf(t.id)[1], ...decideTerm
 // ---- the documents ---------------------------------------------------------------
 
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
-const shown = (d) => (d.object.side ? `${cap(d.object.base)}, ${d.object.side}` : cap(d.object.base));
+// The side is added to the name unless the name says it already: "Superior lobe of left lung", not "…, left".
+const saysSide = (base, side) => new RegExp(`\\b${side}\\b`, 'i').test(base);
+const shown = (d) => (d.object.side && !saysSide(d.object.base, d.object.side) ? `${cap(d.object.base)}, ${d.object.side}` : cap(d.object.base));
 
 // Check: what the plan took must be in the built model.
 const notBuilt = decided.filter((d) => d.status === 'taken' && !takenIds.has(d.id));

@@ -456,6 +456,46 @@ describe('the table of movements', () => {
     expect(pairs).toBeGreaterThanOrEqual(13);
   });
 
+  it('names OpenStax as today\'s text in the 24 rows that named it before the human\'s word on it, and in no other (TD-006)', () => {
+    // The project does not read OpenStax. These rows stay as released until the human decides; a new row that marks
+    // "1918 and today differ" names another text, StatPearls as the handbook allows.
+    const named = [
+      'elbow extension: extensors of the wrist',
+      'elbow extension: extensor digitorum and extensor digiti minimi',
+      'fingers flexion: abductor digiti minimi',
+      'fingers abduction: flexor digiti minimi brevis',
+      'forearm supination: extensors of the thumb',
+      'hip flexion: tensor fasciae latae',
+      'hip extension: pubofemoral ligament',
+      'hip extension: ischiofemoral ligament',
+      'hip abduction: tensor fasciae latae',
+      'hip abduction: sartorius',
+      'hip medial rotation: iliacus and psoas major',
+      'jaw opening: lateral pterygoid',
+      'knee flexion: posterior cruciate ligament',
+      'neck left rotation: right semispinalis capitis',
+      'neck right rotation: left semispinalis capitis',
+      'shoulder adduction: subscapularis',
+      'shoulder lateral rotation: deltoid, hinder fibres',
+      'sole inversion: ligaments on the outer side of the ankle',
+      'sole eversion: deltoid ligament',
+      'thumb flexion: adductor pollicis',
+      'thumb adduction: flexor pollicis brevis',
+      'toes adduction: flexor digitorum brevis',
+      'toes adduction: adductor hallucis, transverse head',
+      'wrist abduction: extensors of the thumb',
+    ];
+    const found: string[] = [];
+    for (const movements of MOVEMENTS) {
+      for (const pair of movements.pairs) {
+        for (const movement of [pair.forth, pair.back]) {
+          for (const row of movement.roles) if (row.today?.source.startsWith('OpenStax')) found.push(`${movements.joint} ${movement.id}: ${row.name}`);
+        }
+      }
+    }
+    expect(found.sort()).toEqual([...named].sort());
+  });
+
   it('names for every row the parts of the model, on both sides, and the passage it follows', () => {
     for (const movements of MOVEMENTS) {
       expect(movements.sources.roles).toMatch(/Gray.*1918.*p+\. \d+/);

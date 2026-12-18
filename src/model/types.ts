@@ -83,6 +83,12 @@ export interface SetInfo {
   parts: number[];
 }
 
+/** A structure that the model does not have, and why (tools/data/other-names.json). */
+export interface NotDrawnInfo {
+  name: string;
+  reason: string;
+}
+
 export interface ModelIndex {
   revision: string;
   formatVersion: number;
@@ -96,6 +102,8 @@ export interface ModelIndex {
   sets: SetInfo[];
   /** Other names under which the search finds a part or a set. */
   aliases: AliasInfo[];
+  /** Structures the project knows it does not draw, each with its reason: the search answers them "not in this model". */
+  notDrawn?: NotDrawnInfo[];
   /** A hash of the parts and the sets alone: what the audit in docs/audit describes. `revision` changes with the joints as well. */
   partsRevision: string;
   /** The file with the joints of the Move mode, beside the index. */

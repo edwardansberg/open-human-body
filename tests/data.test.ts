@@ -547,7 +547,12 @@ describe('the audit', () => {
     const list = readFileSync(join(__dirname, '..', 'docs', 'audit', 'standard-list.md'), 'utf8').toLowerCase();
     for (const name of Object.keys(names.notDrawn)) expect(list, name).toContain(`${name.toLowerCase()} [`);
     // What is drawn inside another part is findable in the app under its own name.
-    for (const name of Object.keys(names.inside)) expect(catalog.search(name).length, name).toBeGreaterThan(0);
+    for (const name of Object.keys(names.inside)) expect(catalog.search(name).length, name).toBeGreaterThan(0);    // What is not drawn is answered by the search, with its reason, and is no name of the model.
+    expect(index.notDrawn).toEqual(Object.entries(names.notDrawn).map(([name, reason]) => ({ name, reason })));
+    for (const name of Object.keys(names.notDrawn)) {
+      expect(catalog.notDrawn(name, catalog.search(name).length > 0).map((n) => n.name), name).toContain(name);
+      expect(index.parts.some((p) => p.name === name), name).toBe(false);
+    }
   });
 
   it('is what the README reports', () => {

@@ -7,6 +7,7 @@ import type { Mark } from '../content/movements';
 import type { Catalog } from '../model/catalog';
 import { alongColumn, type ColumnStep, type Shares } from '../model/movement';
 import { columnUniforms, drawsColumn, LEVEL_ATTRIBUTE, setColumn as putColumn } from './column-card';
+import { drawnInFront, drawnWithinSkin, marksItsPixels } from './skin-depth';
 
 export type LayerStatus = 'idle' | 'loading' | 'ready' | 'error';
 
@@ -154,6 +155,10 @@ export class BodyModel {
   /** Counts each change of a carried part's points or of the column: drawn points are worked out again after one. */
   private drawnCount = 0;
   private readonly carried = new Map<number, Carried>();
+  /** Whether the skin is drawn solid, so that nothing else is drawn beyond its outline (skin-depth.ts). */
+  private covers = false;
+  /** While a movement or a process is chosen: the parts left out while the skin is off (src/content/free-nerves.ts). */
+  private leftOut: ReadonlySet<number> | null = null;
 
   constructor(
     private readonly catalog: Catalog,
@@ -308,6 +313,8 @@ export class BodyModel {
         (mesh.material as THREE.Material).dispose();
         mesh.material = this.materials.get(part.group)!.base;
         mesh.userData.partIndex = selection.index;
+        // The skin's layer is drawn in front of what lies just outside it, and a click there is on it (skin-depth.ts).
+        if (id === 'skin') mesh.userData.skin = true;
         this.meshes[selection.index] = mesh;
         node.add(mesh);
       }
@@ -597,8 +604,17 @@ export class BodyModel {
       this.layerState(part.layer).visible &&
       (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true || this.solid?.has(index) === true) &&
       !this.hidden.has(index) &&
-      (this.isolated === null || this.isolated.has(index))
+      (this.isolated === null || this.isolated.has(index)) &&
+      // A part left out is still drawn while the user has chosen it, or shows it alone.
+      !(this.leftOut?.has(index) === true && !this.selected.has(index) && this.isolated?.has(index) !== true && !this.layerState('skin').visible)
     );
+  }
+
+  /** The parts that are not drawn while the skin is off, from choosing a movement or a process until it is left; null otherwise. */
+  setLeftOut(parts: ReadonlySet<number> | null): void {
+    this.leftOut = parts;
+    this.applyVisibility();
+    this.onChange();
   }
 
   /**
@@ -638,6 +654,35 @@ export class BodyModel {
     for (let i = 0; i < this.meshes.length; i++) {
       const mesh = this.meshes[i];
       if (mesh) mesh.visible = this.isPartVisible(i);
+    }
+    this.applySkinCover();
+  }
+
+  /** Whether the skin is shown and drawn solid: then nothing else is drawn beyond its outline. */
+  skinCovers(): boolean {
+    return this.covers;
+  }
+
+  /**
+   * While the skin itself is shown and drawn solid, its layer is drawn first and marks its pixels, and every other
+   * part is drawn on those pixels only (skin-depth.ts). Otherwise every part is drawn as before.
+   */
+  private applySkinCover(): void {
+    const skin = this.meshes.find((mesh) => mesh?.userData.skin === true && this.catalog.parts[mesh.userData.partIndex as number]!.name === 'skin');
+    const material = skin?.material;
+    this.covers = skin !== undefined && skin.visible && material !== undefined && !Array.isArray(material) && !material.transparent;
+    const marks = new Set<THREE.Material>(this.markMaterials.values());
+    for (let i = 0; i < this.meshes.length; i++) {
+      const mesh = this.meshes[i];
+      if (!mesh) continue;
+      const own = mesh.userData.skin === true;
+      for (const one of Array.isArray(mesh.material) ? mesh.material : [mesh.material]) {
+        if (own) {
+          if (!marks.has(one)) marksItsPixels(one, this.covers);
+        } else drawnWithinSkin(one, this.covers);
+      }
+      // Drawn first while it covers; otherwise the selection is drawn last, so that it shows through see-through layers.
+      mesh.renderOrder = own && this.covers ? -1 : this.selected.has(i) ? 1 : 0;
     }
   }
 
@@ -699,11 +744,15 @@ export class BodyModel {
       const material = selected ? set.selected : mark ? this.markMaterials.get(mark)! : i === this.hovered && !(this.solid && colour) ? set.hovered : unmarked;
       const pair = this.twoSided.get(material);
       if (pair) bothFaces(mesh.geometry);
-      for (const one of pair ?? [material]) drawsColumn(one, this.columnUniforms);
+      for (const one of pair ?? [material]) {
+        drawsColumn(one, this.columnUniforms);
+        // Not a mark's material, which the parts of every layer share.
+        if (mesh.userData.skin && (selected || !mark)) drawnInFront(one);
+      }
       mesh.material = pair ?? material;
-      // Draw the selection last, so that it shows through see-through layers.
-      mesh.renderOrder = selected ? 1 : 0;
     }
+    // The order of drawing, and whether the skin's outline holds the other parts (applySkinCover).
+    this.applySkinCover();
   }
 }
 

@@ -1,7 +1,7 @@
 // The catalog: the model index plus lookups. It knows the name and bounding
 // box of every part before any geometry is loaded.
-import { SearchIndex, type SearchAlias, type SearchHit } from './search';
-import type { LayerInfo, ModelIndex, PartInfo, Selection, SetInfo, Vec3 } from './types';
+import { SearchIndex, notDrawnFor, type SearchAlias, type SearchHit } from './search';
+import type { LayerInfo, ModelIndex, NotDrawnInfo, PartInfo, Selection, SetInfo, Vec3 } from './types';
 
 export const SUPPORTED_FORMAT = 2;
 
@@ -37,6 +37,12 @@ export class Catalog {
 
   search(text: string, limit?: number): SearchHit[] {
     return this.searchIndex.search(text, limit);
+  }
+
+  /** The structures that the model does not have that a search for `text` names; `modelFound` when the model had hits. */
+  notDrawn(text: string, modelFound: boolean): NotDrawnInfo[] {
+    const all = this.index.notDrawn ?? [];
+    return notDrawnFor(all.map((n) => n.name), text, modelFound).map((i) => all[i]!);
   }
 
   /** Finds a part or a set by its FMA id. */
@@ -85,9 +91,10 @@ export class Catalog {
   }
 }
 
-/** "left femur" -> "Left femur". */
+/** "left femur" -> "Left femur"; "hepatovenous segment iv" -> "Hepatovenous segment IV". The data keeps its own spelling. */
 export function displayName(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  const roman = name.replace(/\b(?:i{1,3}|iv|vi{0,3}|ix|xi{0,3})\b/g, (numeral) => numeral.toUpperCase());
+  return roman.charAt(0).toUpperCase() + roman.slice(1);
 }
 
 export async function loadCatalog(dataUrl: string): Promise<Catalog> {

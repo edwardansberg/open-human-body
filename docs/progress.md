@@ -1,36 +1,29 @@
-# Briefing: version 0.13.0 released, one runner's legs in running
+# Briefing: goal 14, getting ready for version 1.0: closed
 
-Date: 2026-12-18. Status: Completed. Revision closed-2, for the owner session.
+Date: 2026-12-19. Status: Completed. Accepted result `572976a`, for the owner session.
 
-You accepted goal 13 at `c00a38e` for version 0.13.0. It is closed and archived, and version 0.13.0 was released to the public site on 2026-12-18 on your word. Next is your check of the public site.
+You accepted goal 14 at `572976a` for version 0.14.0. It is closed and archived. The release plan: the public site, version 0.14.0, by the release runbook with its receipt, on your word. A fresh reader, a model and not a person, found nothing in the first ten minutes that blocks a user or shows something false; no second reader looked after the last mends. Version 1.0 stays the human's word; the human said on 2026-12-19 that they would not call it finished yet. The next goal is yours to name.
 
-## What was accepted
+## What the goal changed
 
-- Running draws subject 01's own hips, knees and ankles under his own pelvis, which drops and turns as his did.
-- The hip's count is 7.01 degrees, worked out from his measures.
-- His stride takes 0.702 seconds and his foot leaves at 35 per cent; the muscles' rows are placed on those events.
-- The 39 runners' data stays as a comparison.
-- W12 is read as you decided: his pelvis drawn as his model draws it.
+- Move's controls come into view. Help and About open at their top, with a short "First steps", and close from their top or with a tap beside them.
+- A process says where it is seen, with a button that goes there; the view moves only when the user asks.
+- No muscle shows through the skin. The skin nerve at the back of the thigh no longer hangs between the legs in a movement or a process (TD-014, resolved).
+- A stray piece of the right fibular vein is gone from the left thigh. A test now holds every part named left or right to its side.
+- The search answers "not in this model", with the reason, for the 41 structures the project knows it lacks.
+- Walking's and the deep breath's words match what is drawn. The debt register is brought up to the app.
 
-## The exceptions you accepted
+## Accepted as they are
 
-- The body rises and falls 43 mm, against his force's 81 (TD-003).
-- The foot turns outward late in stance, where his turned inward, because of the ankle's axis. This is now TD-017.
-- The toes are held at their limit at 35 per cent.
-- The count keeps his thigh in the room within 0.8 degrees.
-- W8 is pending. Your estimate is about 18.8 poses a second; you count it the next time the page is on screen.
+- The big toe is not built, and the small toes' limit is not raised by eye.
+- TD-017 stays open, with its trial.
+- 13 parts named left or right that cross the middle line stay as they are, for a reader with anatomical training.
+- Two faults seen once and not reproduced. The fresh reader's four "confuses" under faults the plan left.
 
-TD-015 is resolved.
+## Still open, for a person
 
-## The release
+- The deep breath's played clock and its drawn rate: W8 was counted for walking and running only.
+- The app on a real phone, with the keyboard alone, in another browser, and by a person trained in anatomy.
+- Whether running's trunk reads as leaning, and whether its small rise shows the times in the air.
 
-- Merge commit `0dea5d4`, merged by the human after my tool refused the merge twice. Receipt `live-2026-12-18.2`, rollback target `live-2026-12-18`.
-- All three host checks passed on the pull request's head `c73e573` and on the merge, each at the first try. The release workflow passed.
-- Every check of the runbook passed against the public address.
-- The site should show, in About, version 0.13.0. Running at 26: the pelvis tilted 6.8, listed -1 and turned -0.3; the hips 0.7 and 43.2; the right hip's abduction -6.8; the knees 25.4 and 87.6; the right foot on the ground; the neck -7.7, 2.3 and -8.8. Running at 43: no foot on the ground, the feet 22 and 46 mm up, and only the ankle beyond its limit.
-
-## Next
-
-The roadmap names no next goal. Version 1.0 is the human's word.
-
-Source: `docs/progress-agent.md`, revision closed-2; the archive: `docs/workstreams/archive/2026/2026-12-18-feat-running-legs/workstream.md`.
+Source: `docs/progress-agent.md`, revision closed-1; the [archive](workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/workstream.md).

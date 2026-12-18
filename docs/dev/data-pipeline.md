@@ -99,4 +99,8 @@ BodyParts3D 4.0 has no nerves outside the head, no spinal cord, no lung tissue, 
 
 Two files of BodyParts3D lie in each other's place: the mesh that its lists call the left flexor pollicis brevis is in the right hand, and the right one in the left. The build reads each from the other's file (`EXCHANGED_FILES` in `tools/data/build.mjs`), so that id, name, sets and place agree; `tests/movement.test.ts` asks of every part that a table of movements names that it lies in the half of the body its name says. Found by a review on 2026-12-03.
 
+One file of BodyParts3D is listed in a part it is not part of: the right fibular vein has three files, two in the right calf and foot, the mirrors of the left fibular vein's two, and a third, FJ2190, high in the left thigh, where no fibular vein runs. The build leaves that file out (`DROPPED_FILES` in `tools/data/build.mjs`), of the part and of every set. Found by goal 14's review on 2026-12-18.
+
+`tests/sides.test.ts` measures every part with a side on the shipped meshes: no point may lie more than 20 mm across the middle line. It lets pass the parts of the heart and the liver, organs that lie across the line, which it measures as such, and it names the 13 other parts it found on 2026-12-19; a part that newly reaches across fails it.
+
 Not corrected, and not judged: of the 2,609 parts with a side, 39 have the middle of their box in the other half, all within 5 cm of the middle line. Most are parts of the liver, the heart and the stomach, which lie across it. Three pairs look exchanged by one to two centimetres, each at the same distance on either side: the middle pharyngeal constrictor, the ascending lumbar vein and the brachium of the superior colliculus. Nobody trained has looked at them.
