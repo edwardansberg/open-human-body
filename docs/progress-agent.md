@@ -1,9 +1,9 @@
 # Active workstream: feat-running-legs
 
-State revision: impl-3
+State revision: impl-4
 Status: Implementing
-Current gate: Slice 4, the words
-Next action: Builder: slice 4, the words: running.json's about and Not shown, the help text, About, README, DATA-LICENSE, docs/data-sources.md, docs/dev/add-an-animation.md, docs/dev/architecture.md, TD-003, TD-012, TD-015. Then slice 5.
+Current gate: Slice 5, the yardstick and the handover
+Next action: Builder: slice 5: W1 to W13 at 380 by 719 and wide, the fresh reader, two readers of the change, `npm run check`, `npm run smoke`, every tool's `--check`; then the handover with the briefing.
 Workspace: /docs/workstreams/active/feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -34,7 +34,8 @@ Plan-1: [plan](/docs/workstreams/active/feat-running-legs/plan.md); its facts: [
 - 2026-12-18, speed, pane not on screen, a comparison only: the hip's two new axes cost 6 to 15 ms a pose; the posing now makes a joint's turns of the same points as one. Frame 75.7 ms against 0.12.0's 72.8, within the spread. Pending: the owner's count on screen.
 - 2026-12-18, builder, slice 2 on the drawn bones: W5 head within 0.1 degrees; W13 the collarbones' line turns 12.0 each way against the room (plan about 11.7); W12 the pelvis drops 4.1 at 17 and 67 and turns 5.4 to 5.5 at 10 and 60. The drop is up to 0.6 off the file's list, W12's 0.5 as worded: the tilt tips the turned line, in his model's own order. For the owner.
 - 2026-12-18, builder, slice 3: the phases at 0, 17.5, 35, 67.5; rows 0 to 10 moved to his events where their own words tie them to one; row 6 ends at 4, where the drawn forefoot reaches the floor.
-- 2026-12-18: the stride 0.702 s, his unrounded mean, not the approval's 0.705; the toes held at their limit of 50 degrees at 34 to 35 per cent, where his foot tilts about 54.
+- 2026-12-18: the stride 0.702 s, his unrounded mean, not the approval's 0.705; the toes held at their limit of 50 degrees at 35 per cent, where the drawn foot tilts 56.
+- 2026-12-18, builder, slice 4: the words in the app and the repository name one runner's legs, the count 7.01, 0.702 s, the 39 runners as a comparison and the muscles timed on other runners' strides. TD-003 rewritten, TD-015 resolved pending acceptance. The sway of 2.6 mm is not named: not visible.
 - Review of plan-1 by two readers: 27 findings, answered in the review file; the plan's figures were measured again before the handover.
 - Risk: this model's ankle axis lies about 24 degrees from his, seen from above; the pivot passed with it.
 

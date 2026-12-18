@@ -15,7 +15,7 @@ Built by the builder on 2026-12-18 on `dev/feat-running-legs` after `3bd6e87`; m
 
 - The count is 7.01: his pelvis's lean as his study counts it, 13.51 degrees forward on the mean, less the drawn lean, 6.5 by his markers. It is worked out from his measures; it is no measure itself. The file names it so in every key of the hip's bend.
 - The stride is 0.702 seconds, not the 0.705 of the approval. The owner's 0.705 is the mean of 0.72 and 0.69, his two times rounded first; the unrounded mean of 0.716 and 0.688 is 0.702. The file takes the measured figure.
-- The toes are held at the model's limit of 50 degrees where his foot tilts further, from 34 to 35 per cent: his foot pitches about 54 degrees as it leaves. Each such key says that the foot stands there on the tips of its toes. His own model's toes do not bend at all.
+- The toes are held at the model's limit of 50 degrees where the drawn foot tilts further on its ball: at 35 per cent, as it leaves, by 56.2. His foot, by his markers, pitches about 54 degrees there. Each such key says that the foot stands there on the tips of its toes. His own model's toes do not bend at all.
 
 ### The owner's gate
 
@@ -86,3 +86,21 @@ Each row of the legs and the trunk against his events, moved only where its own 
 - Rows 11 to 14, the arms: his already, by his own arms' turns; not moved.
 
 The rows' notes that named 0.12.0's places now name his: the knee bent most at 66, the thigh forward until 79, the foot pointing down until 39, the overlap of rows 1 and 7 from 57 to 67.5. `tests/stride.test.ts` holds every row's stretch and the phases.
+
+## Slice 4: the words
+
+Written by the builder on 2026-12-18 after `cb21394`.
+
+- `running.json`: "about" names one runner's legs, pelvis, trunk and arms, the count of 7.01 worked out from his measures, and muscles from texts on other runners. The Hamner credit grows to the legs and names `tools/running/leg-measures.json`; the Fukuchi credit says "Used for comparison".
+- "Not shown":
+  - Rewritten: the count and the body's height; the times in the air, 15 per cent each; the toes held at 50 where the drawn foot tilts 56 at 35; the legs his too, the arm 4 per cent before the thigh; the trunk against the room; one man, with the 39 runners' figures beside his; the muscles timed on other runners' strides.
+  - Gone: the pelvis that "does not drop or turn".
+  - New: the ankle about this model's axis, about 24 degrees from his, so the foot turns outward about 15 degrees from the middle of stance to the leaving where his turned inward about 16; the sole, which his model holds still; the foot turned outward at rest, with no figure beside his, for his was measured on other points.
+  - His pelvis's sideways shift of 2.6 mm each way: not named. It is not visible at the drawn size, the owner's word 3.
+- Figures measured again for the words, on the drawn bones, in the builder's preview:
+  - the lean from the sacrum to C7: mean 10.0, from 8.9 to 11.3;
+  - the line across the collarbones' outer ends: against the pelvis 7.8 each way (0.12.0's text 7.5); against the room 12.1, the right end most forward at 41.
+  - the right foot's heading from the heel bone's middle to the metatarsals', outward positive, by [trial/feet13.js](trial/feet13.js) `feet()`: 23.7 at the landing, 25.2 at 4 and 5, 19.2 at 17 and 18, 34.4 at 34, the last per cent on the ground, and 36.7 at 35. So 19.2 to 25.2 in the first half of stance, and 15.2 outward from the middle of stance to the last per cent on the ground. At rest the foot points 24.8 outward ([sources](sources.md)). The trial in sources.md that gave about 12 was the tool's, not the page's.
+- The help text, the About dialog, README, DATA-LICENSE, docs/data-sources.md, the guide's running lines, architecture: one runner's legs, the count 7.01, the stride 0.702 s, the 39 runners as a comparison, the muscles timed on other runners' strides.
+- The debt register: TD-003 rewritten from the measured height, TD-012 brought up to goal 13, TD-015 resolved (the floor held in slice 1), the owner's acceptance pending. TD-004's per cents brought to goal 13.
+- `tests/running-measures.test.ts`: the Fukuchi credit is read as a comparison; the Hamner credit is read for the legs and the count 7.01 in the same four places.
