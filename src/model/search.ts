@@ -59,6 +59,31 @@ export function scoreName(name: string, query: string): number {
   return score - Math.min(words.length, 20);
 }
 
+/** The query as names are matched: normalized, and without "muscle" and "bone". */
+function queryOf(text: string): string {
+  const query = normalize(text);
+  // "masseter muscle", "frontal bone": the names of one vocabulary carry
+  // these words and those of the other do not.
+  const telling = query.split(' ').filter((word) => !/^(muscle|muscles|bone|bones)$/.test(word));
+  return telling.length > 0 ? telling.join(' ') : query;
+}
+
+/**
+ * The names of structures that the model does not have, among `names`, that
+ * a search for `text` answers: each that matches when nothing of the model
+ * does, and otherwise each whose name begins with the text. Best first.
+ */
+export function notDrawnFor(names: readonly string[], text: string, modelFound: boolean, limit = 3): number[] {
+  const query = queryOf(text);
+  if (query.length === 0) return [];
+  return names
+    .map((name, index) => ({ index, name: normalize(name), score: scoreName(normalize(name), query) }))
+    .filter((n) => n.score > 0 && (!modelFound || n.name.startsWith(query)))
+    .sort((a, b) => b.score - a.score || a.name.localeCompare(b.name, 'en'))
+    .slice(0, limit)
+    .map((n) => n.index);
+}
+
 export class SearchIndex {
   private readonly partNames: string[];
   private readonly setNames: string[];
@@ -75,12 +100,8 @@ export class SearchIndex {
   }
 
   search(text: string, limit = 30): SearchHit[] {
-    let query = normalize(text);
+    const query = queryOf(text);
     if (query.length === 0) return [];
-    // "masseter muscle", "frontal bone": the names of one vocabulary carry
-    // these words and those of the other do not.
-    const telling = query.split(' ').filter((word) => !/^(muscle|muscles|bone|bones)$/.test(word));
-    if (telling.length > 0) query = telling.join(' ');
     const hits: SearchHit[] = [];
     const idQuery = /^(fma)? ?\d+$/.test(query) ? 'FMA' + query.replace(/\D/g, '') : null;
     const collect = (type: 'part' | 'set', names: string[], items: readonly Searchable[]) => {

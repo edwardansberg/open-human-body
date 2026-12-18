@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { SearchIndex, normalize, scoreName } from '../src/model/search';
+import { SearchIndex, normalize, notDrawnFor, scoreName } from '../src/model/search';
 
 const parts = [
   { id: 'FMA24474', name: 'right femur' },
@@ -80,5 +80,26 @@ describe('SearchIndex', () => {
     const own = withNames.search('femur');
     expect(own.filter((h) => h.type === 'set' && h.index === 0)).toHaveLength(1);
     expect(own[0]!.alias).toBeUndefined();
+  });
+});
+
+describe('notDrawnFor, the structures the model does not have', () => {
+  const names = ['chorda tympani', 'cranial arachnoid', 'spinal arachnoid', 'ischiocavernosus muscle', 'lateral cord of brachial plexus'];
+
+  it('answers a name that nothing of the model matches', () => {
+    expect(notDrawnFor(names, 'chorda', false)).toEqual([0]);
+    expect(notDrawnFor(names, 'arachnoid', false).map((i) => names[i])).toEqual(['cranial arachnoid', 'spinal arachnoid']);
+    // "muscle" is left out of the query, as for the model's own names.
+    expect(notDrawnFor(names, 'ischiocavernosus muscle', false)).toEqual([3]);
+  });
+
+  it('when the model has matches, answers only a name that begins with the text', () => {
+    expect(notDrawnFor(names, 'brachial plexus', true)).toEqual([]);
+    expect(notDrawnFor(names, 'lateral cord', true)).toEqual([4]);
+  });
+
+  it('answers nothing for an empty text or one that matches no name', () => {
+    expect(notDrawnFor(names, '  ', false)).toEqual([]);
+    expect(notDrawnFor(names, 'zzqx', false)).toEqual([]);
   });
 });

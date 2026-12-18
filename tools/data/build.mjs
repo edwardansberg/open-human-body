@@ -84,6 +84,23 @@ const EXCHANGED_FILES = new Map([
   ['FJ1469M', 'FJ1469'],
 ]);
 
+/**
+ * Files that the source's lists put into a part they are not part of; the
+ * part is built without them. The right fibular vein has three files: two lie
+ * in the right calf and foot, mirrors of the left fibular vein's two, and the
+ * third, FJ2190, lies high in the left thigh, 0.62 to 0.80 m above the floor,
+ * among the left deep femoral and perforating veins, where no fibular vein
+ * runs. The lists name it nowhere else. Found by goal 14's review on
+ * 2026-12-18; tests/data.test.ts asks of every part named left or right
+ * that it lies on its side.
+ */
+const DROPPED_FILES = new Map([['FMA44885', ['FJ2190']]]);
+for (const [id, dropped] of DROPPED_FILES) {
+  const files = partFiles.get(id);
+  if (!files || !dropped.every((file) => files.includes(file))) fail(`${id} no longer has the files ${dropped.join(', ')} that the build drops`);
+  partFiles.set(id, files.filter((file) => !dropped.includes(file)));
+}
+
 function readObjFiles(fileIds) {
   const pathOf = (id) => `${zipFolder}/${EXCHANGED_FILES.get(id) ?? id}.obj`;
   const wanted = new Set(fileIds.map(pathOf));
@@ -522,9 +539,13 @@ async function main() {
   parts.forEach((part, index) => part.files.forEach((file) => partIndexOfFile.set(file, index)));
   const partIndexOfId = new Map(parts.map((part, index) => [part.id, index]));
   const sets = [];
+  // A file that the build drops belongs to no part, and so to no set.
+  const droppedFiles = new Set([...DROPPED_FILES.values()].flat());
   for (const [id, files] of tables.filesOf) {
     if (partIndexOfId.has(id)) continue;
-    const members = [...new Set([...files].map((file) => partIndexOfFile.get(file)))].sort((a, b) => a - b);
+    const kept = [...files].filter((file) => !droppedFiles.has(file));
+    if (kept.some((file) => !partIndexOfFile.has(file))) fail(`the set ${id} has a file that is in no part`);
+    const members = [...new Set(kept.map((file) => partIndexOfFile.get(file)))].sort((a, b) => a - b);
     if (members.length < 2 || members.length > MAX_SET_PARTS) continue;
     sets.push({ id, name: tables.names.get(id), parts: members });
   }
@@ -746,6 +767,8 @@ async function main() {
     })),
     sets,
     aliases,
+    // The structures the project knows it does not draw, with its reason: the search answers them.
+    notDrawn: Object.entries(otherNames.notDrawn).map(([name, reason]) => ({ name, reason })),
     // What the audit describes: parts and sets. The joints of the Move mode do not change it.
     partsRevision: createHash('sha256').update(JSON.stringify([parts.map((p) => [p.id, p.name, p.layer, p.group, p.source, p.min, p.max, p.triangles]), sets])).digest('hex').slice(0, 12),
     reports: { zAnatomyFit: fitReport, ear: earReport, handMade: handMadeReport, takenTwice },

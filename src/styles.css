@@ -152,6 +152,20 @@ a {
   cursor: default;
 }
 
+/* A structure that the model does not have: its name, and below it the reason. */
+#search-results .not-drawn {
+  flex-direction: column;
+  gap: 2px;
+}
+
+#search-results .not-drawn:hover {
+  background: none;
+}
+
+.hit-reason {
+  font-size: 12px;
+}
+
 .swatch {
   flex: none;
   width: 10px;

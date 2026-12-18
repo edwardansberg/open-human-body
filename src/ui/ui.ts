@@ -458,8 +458,14 @@ export class Ui {
         h('span', { class: 'hit-note' }, note),
       );
     });
+    // What the model does not have: said so, with the reason, after what it has.
+    const missing = this.catalog.notDrawn(text, items.length > 0).map((n) =>
+      h('li', { class: 'empty not-drawn', role: 'option', 'aria-disabled': 'true' }, h('span', { class: 'hit-name' }, `${displayName(n.name)}: not in this model`), h('span', { class: 'hit-reason' }, `${n.reason.charAt(0).toUpperCase()}${n.reason.slice(1)}.`)),
+    );
     this.searchList.replaceChildren(
-      ...(items.length > 0 ? items : [h('li', { class: 'empty', role: 'option', 'aria-disabled': 'true' }, `No part is called “${text}”.`)]),
+      ...items,
+      ...missing,
+      ...(items.length + missing.length > 0 ? [] : [h('li', { class: 'empty', role: 'option', 'aria-disabled': 'true' }, `No part is called “${text}”.`)]),
     );
     this.searchList.hidden = false;
     this.searchInput.setAttribute('aria-expanded', 'true');

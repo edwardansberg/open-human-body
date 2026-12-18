@@ -78,3 +78,28 @@ Result of the trial:
 - Beside the gates: the heel is down only from 0 to 5 per cent, against 0 to 15 today, and in the middle of stance it stands 13.2 to 16.3 mm above the floor, against 7.7 to 12.8 today.
 
 So TD-017 stays under "Not shown" and in the register, with this trial added there.
+
+## Slice 4: data faults a careful user can find
+
+### The right fibular vein
+
+Look first, on 2026-12-19, in the earlier allowed download of BodyParts3D in `.cache/bodyparts3d`, by the build's own readers: the source's lists give the right fibular vein (FMA44885) three files. FJ2194 and FJ2200 lie in the right foot and calf, mirrors of the left fibular vein's two files (FJ2184, FJ2187). FJ2190 lies at the left thigh, 618 to 796 mm above the floor, among the left deep femoral vein and the perforating veins, and no other part of the lists has it. So it is a file listed in the wrong part, not a stretch of the vein.
+Remedy: the build leaves FJ2190 out (`DROPPED_FILES` in `tools/data/build.mjs`), of the part and of the sets, beside the thumb's exchanged files.
+Check of the rebuild: an unchanged rebuild first gave identical files (revision `77ae86f74999` again). With the change, only the right fibular vein changed among the 3,022 parts, and none of the 1,765 sets. Its box is now 54 by 312 by 30 mm, 0.03 to 0.34 m up, on the right alone. The joints file changed with it: the right leg holds the vein whole, the left leg no longer partly. The parts revision is `fa21c8b9f687`, from `5b95150a4ca3`.
+Result: Passed. In the page at 1280 by 800 the selected vein lights only the right calf and foot.
+
+### The sides test
+
+`tests/sides.test.ts` measures every part with a side, 2,609 or more, on the shipped meshes: a point more than 20 mm across the middle line is out of place.
+Result, before the vein's remedy: 37 parts. After it, 36: 25 of the heart and the liver, by the model's own sets, organs that the test measures as lying across the line; and 13 others. Whether these 13 are faults is an anatomical call that was not made, and nothing was cut. They are named in the test and shown to the owner session: the right and the left ascending lumbar vein, each mostly on the other's side, as `docs/dev/data-pipeline.md` already noted; a septal branch of the right posterior interventricular artery; a branch of the left hepatic artery and a tributary of the left hepatic vein; the right vagus nerve, up to 70 mm across; the right pulmonary artery; the right gastro-epiploic artery and vein; the left brachiocephalic vein; the right gastric artery; the right rectus capitis anterior, by one point; the right seventh costal cartilage, by three points, 50 mm across.
+
+### The audit, the register and the search
+
+- The audit no longer prints a side twice ("Superior lobe of left lung, left"): the side is added only to a name that does not say it. Regenerated, it changed only in those names, in the reworded reason below and in the revision. The README names `fa21c8b9f687`; the data test holds the two together.
+- The register's TD-001 named `e731ab26d628`; it names `fa21c8b9f687`. TD-002's thumb and vein are marked mended, and the 13 parts added.
+- The 14 bare reasons "neither source has it" read "neither of the two models this app is drawn from has it".
+- The build ships the 41 structures of `notDrawn` with their reasons in the index. A search answers "not in this model" and the reason, for a name that nothing of the model matches, and beside the model's matches for a name that begins with the text. Tests in `tests/search.test.ts` and `tests/data.test.ts`; all 41 names are answered.
+- In the page on 2026-12-19: "chorda tympani", "great auricular", "recurrent laryngeal", "ischiocavernosus muscle" and "arachnoid" each answered so at 1280 by 800; "zzqx" still "No part is called"; "brachial plexus" listed its 29 parts and nothing more. At 380 by 719 "arachnoid" gave both answers, each wrapped to two lines within the list, which stands 12 to 368 px in the window.
+- `npm run check` (525 tests) and `npm run smoke` passed.
+
+Limit: the other 27 reasons still begin "neither source has it;" or similar; only the 14 bare ones were reworded, as the plan said. How `.cache` was read: by the build itself, by a node script in the builder's scratch folder that calls the build's own readers, and by `grep` of the source's table files; nothing that came with the download was run.

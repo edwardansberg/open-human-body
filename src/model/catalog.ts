@@ -1,7 +1,7 @@
 // The catalog: the model index plus lookups. It knows the name and bounding
 // box of every part before any geometry is loaded.
-import { SearchIndex, type SearchAlias, type SearchHit } from './search';
-import type { LayerInfo, ModelIndex, PartInfo, Selection, SetInfo, Vec3 } from './types';
+import { SearchIndex, notDrawnFor, type SearchAlias, type SearchHit } from './search';
+import type { LayerInfo, ModelIndex, NotDrawnInfo, PartInfo, Selection, SetInfo, Vec3 } from './types';
 
 export const SUPPORTED_FORMAT = 2;
 
@@ -37,6 +37,12 @@ export class Catalog {
 
   search(text: string, limit?: number): SearchHit[] {
     return this.searchIndex.search(text, limit);
+  }
+
+  /** The structures that the model does not have that a search for `text` names; `modelFound` when the model had hits. */
+  notDrawn(text: string, modelFound: boolean): NotDrawnInfo[] {
+    const all = this.index.notDrawn ?? [];
+    return notDrawnFor(all.map((n) => n.name), text, modelFound).map((i) => all[i]!);
   }
 
   /** Finds a part or a set by its FMA id. */
