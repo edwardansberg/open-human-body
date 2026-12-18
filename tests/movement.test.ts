@@ -795,6 +795,38 @@ describe('a joint turned about several axes at once', () => {
   });
 });
 
+describe('a joint turned about several axes at once, carrying the far ends of bands', () => {
+  it('moves those ends, for each turn after the first too, as the turns one by one move them', () => {
+    const hip = { ...hinge, id: 'hip', point: [0.09, 0.95, 0.01] as [number, number, number], axes: { flexion: [1, 0, 0] as [number, number, number], abduction: [0, 0, 1] as [number, number, number], rotation: [0, 1, 0] as [number, number, number] } };
+    const knee = { ...hinge, id: 'knee' };
+    const rest = new Float32Array([0.1, 1.05, 0.05, 0.12, 0.8, -0.02, 0.08, 0.6, 0.0, 0.11, 0.95, 0.03]);
+    const normals = new Float32Array([0, 0, 1, 1, 0, 0, 0, 1, 0, 0.6, 0.8, 0]);
+    const shares = new Float32Array([1, 0.6, 1, 0]);
+    // A band whose far end the plain turns carry, and then a turn of that band, which reads the moved end.
+    const other = { run: new Float32Array([0, 0, 0.3, 0.6]), from: [0.1, 1.05, 0.03] as [number, number, number], to: [0.1, 0.7, 0.02] as [number, number, number], far: 2 };
+    const turns = [
+      { joint: hip, axis: hip.axes.rotation, angle: 0.3, shares, carriesEnds: [{ span: other, share: 0.5 }] },
+      { joint: hip, axis: hip.axes.abduction, angle: -0.2, shares, carriesEnds: [{ span: other, share: 0.7 }] },
+      { joint: hip, axis: hip.axes.flexion, angle: 1.1, shares, carriesEnds: [{ span: other, share: 1 }] },
+      { joint: knee, axis: knee.axes.flexion!, angle: 0.4, shares: 0, span: other },
+    ];
+    // A turn of another joint by nought between them keeps them apart: each is then made alone.
+    const zero = { joint: knee, axis: knee.axes.flexion!, angle: 0, shares: 0 };
+    const apart = [turns[0]!, zero, turns[1]!, zero, turns[2]!, turns[3]!];
+    const together = new Float32Array(rest.length);
+    const togetherNormals = new Float32Array(rest.length);
+    bend(rest, together, turns, normals, togetherNormals);
+    const one = new Float32Array(rest.length);
+    const oneNormals = new Float32Array(rest.length);
+    bend(rest, one, apart, normals, oneNormals);
+    for (let i = 0; i < rest.length; i++) {
+      expect(together[i]).toBeCloseTo(one[i]!, 6);
+      expect(togetherNormals[i]).toBeCloseTo(oneNormals[i]!, 6);
+    }
+    expect(Math.abs(together[7]! - rest[7]!)).toBeGreaterThan(0.01);
+  });
+});
+
 describe('a band turned about several axes of one joint at once', () => {
   it('puts every point, its normal and the far ends of the part\'s other bands where the turns one by one put them', () => {
     const hip = { ...hinge, id: 'hip', point: [0.09, 0.95, 0.01] as [number, number, number], axes: { flexion: [1, 0, 0] as [number, number, number], abduction: [0, 0, 1] as [number, number, number], rotation: [0, 1, 0] as [number, number, number] } };

@@ -123,7 +123,7 @@ At rest this model's right heel bone stands 72.9 mm outward of the middle line, 
 
 ### Three counts of his angles
 
-The leaving is at 35 per cent and the stride 0.705 s. The figures are without his pelvis's way across; with it, in brackets where they differ.
+The leaving is at 35 per cent and the stride 0.705 s (the file has 0.702, his unrounded mean: evidence, slice 1). The figures are without his pelvis's way across; with it, in brackets where they differ.
 
 1. **His model's zero, the hip's flexion less 7.01** (the recommended count: his tilt column's mean of 13.51 less the drawn 6.5):
    - over the time on the ground: slide 33.2 mm (31.8); pivot against 0.12.0 4.1 degrees; the heading's own range 16.4;
@@ -152,7 +152,7 @@ Two diagnoses, on count 2 only:
   - the heading's own range over the time on the ground falls to 6.3 degrees, and to 2.6 while the heel is down; the slide is 24.6 mm;
   - so the ankle's axis is part of the heading's change.
 
-  This model's ankle axis lies about 30 degrees back from the side-to-side line, seen from above, and level. His lies 6 back and 10 down. From the middle of stance to the foot leaving, his heel-to-toe line turns about 16 degrees inward (from -3.3 to -19, outward positive), and the drawn one about 12 outward (from 19.6 to 31.2).
+  This model's ankle axis lies about 30 degrees back from the side-to-side line, seen from above, and level. His lies 6 back and 10 down. From the middle of stance to the foot leaving, his heel-to-toe line turns about 16 degrees inward (from -3.3 to -19, outward positive), and the drawn one about 12 outward (from 19.6 to 31.2), in this trial; in the page, 15.2 (evidence, slice 4).
 - **His ankle's turn shared onto this model's ankle and sole axes as the nearest pair** (`FLOOR13_ANKLE=directions`): the heading's own range 17.8 degrees over the time on the ground and 10.3 while the heel is down, slide 20.6 mm, least gap 31.8 mm. That rough share is no remedy.
 
 ### What the test says

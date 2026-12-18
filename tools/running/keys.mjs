@@ -23,7 +23,8 @@
 //   mean of its tilt column, 13.51 degrees; the app leans this model's by his markers' change from standing, 6.5,
 //   with the same shape through the stride. The two pelvises turn in the same order, so his leans further forward
 //   by the difference at every per cent, and that much is taken off the hip's flexion: his thigh then stands in the
-//   room as his did (goal 13's plan, approved by the owner session on 2026-12-18). Not a number of the builder's.
+//   room as his did, within 0.8 degrees, for his list and rotation turn between the tilt and the hip (goal 13's
+//   slice 5). Goal 13's plan, approved by the owner session on 2026-12-18. Not a number of the builder's.
 // - Pelvis: the same runner (tools/running/trunk.mjs). Its tilt: his change from standing to running by his markers,
 //   and the change through the stride by the study's model. Its list and its rotation: the study's columns as they
 //   are, which the app counts as the study does. Made symmetric by the builder, rounded to a tenth. Its keys stand at
@@ -76,7 +77,7 @@ export const TOES_BACK = 10;
 /** The curve through the keys stays within so many degrees of the mean at every whole per cent. */
 export const FIT = 0.5;
 /** The model's limits that the tracks meet, src/content/movements/<joint>.json: degrees. */
-export const LIMITS = { hipBack: 17, hipOut: 40, hipIn: 25, hipTurnIn: 35, hipTurnOut: 40, kneeBent: 138, kneeStraight: 1, ankleUp: 13, ankleDown: 55, toesUp: 50, armBack: 45 };
+export const LIMITS = { hipForward: 130, hipBack: 17, hipOut: 40, hipIn: 25, hipTurnIn: 35, hipTurnOut: 40, kneeBent: 138, kneeStraight: 1, ankleUp: 13, ankleDown: 55, toesUp: 50, armBack: 45 };
 
 const round1 = (value) => Math.round(value * 10) / 10;
 const wrap = (at) => ((at % 100) + 100) % 100;
@@ -202,7 +203,7 @@ export function tracksOf(legs, trunk) {
   const keysOf = (name, source) => placesOf(values[name]).map((at) => ({ at, degrees: round1(values[name][at]) || 0, source: source(at) }));
   const study = (name, at) => legs.angles[name].mean[at].toFixed(2);
 
-  const hipKeys = keysOf('hip flexion', (at) => `${who}, the hip at ${at} per cent of the stride: ${study('hip flexion', at)} degrees forward against his pelvis by the study's hip flexion, less the count of ${count} degrees: his pelvis's lean less the drawn lean, the study's tilt of his pelvis, ${(-trunk.angles['pelvis tilt'].shape.mean).toFixed(2)} forward on the mean, less the drawn ${trunk.lines.pelvis.change.toFixed(2)} by his markers, so that his thigh stands in the room as his did`);
+  const hipKeys = keysOf('hip flexion', (at) => `${who}, the hip at ${at} per cent of the stride: ${study('hip flexion', at)} degrees forward against his pelvis by the study's hip flexion, less the count of ${count} degrees: his pelvis's lean less the drawn lean, the study's tilt of his pelvis, ${(-trunk.angles['pelvis tilt'].shape.mean).toFixed(2)} forward on the mean, less the drawn ${trunk.lines.pelvis.change.toFixed(2)} by his markers, so that his thigh stands in the room as his did, within a degree`);
   const outKeys = keysOf('hip abduction', (at) => `${who}, the thigh drawn ${values['hip abduction'][at] < 0 ? 'in' : 'out'} at the hip by ${Math.abs(values['hip abduction'][at]).toFixed(2)} degrees at ${at} per cent of the stride, by the study's hip adduction, its sign changed`);
   const turnKeys = keysOf('hip medial rotation', (at) => `${who}, the thigh turned ${values['hip medial rotation'][at] < 0 ? 'out' : 'in'} at the hip by ${Math.abs(values['hip medial rotation'][at]).toFixed(2)} degrees at ${at} per cent of the stride, by the study's hip rotation`);
   const kneeKeys = keysOf('knee flexion', (at) => `${who}, the knee bent by ${values['knee flexion'][at].toFixed(2)} degrees at ${at} per cent of the stride, by the study's knee angle, its sign changed`);
@@ -246,7 +247,7 @@ export function tracksOf(legs, trunk) {
   // session allowed it on 2026-12-09 and kept it in its approval of goal 13's plan; any other stops the tool.
   const drawnOf = (keys) => Array.from({ length: 200 }, (_, n) => curveAt(keys, n / 2));
   const within = [
-    ['the hip forward', drawnOf(hipKeys), (v) => v <= 130], ['the hip back', drawnOf(hipKeys), (v) => v >= -LIMITS.hipBack],
+    ['the hip forward', drawnOf(hipKeys), (v) => v <= LIMITS.hipForward], ['the hip back', drawnOf(hipKeys), (v) => v >= -LIMITS.hipBack],
     ['the thigh out', drawnOf(outKeys), (v) => v <= LIMITS.hipOut], ['the thigh in', drawnOf(outKeys), (v) => v >= -LIMITS.hipIn],
     ['the thigh turned in', drawnOf(turnKeys), (v) => v <= LIMITS.hipTurnIn], ['the thigh turned out', drawnOf(turnKeys), (v) => v >= -LIMITS.hipTurnOut],
     ['the knee bent', drawnOf(kneeKeys), (v) => v <= LIMITS.kneeBent], ['the knee stretched', drawnOf(kneeKeys), (v) => v >= -LIMITS.kneeStraight],

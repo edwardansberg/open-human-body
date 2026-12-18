@@ -104,3 +104,64 @@ Written by the builder on 2026-12-18 after `cb21394`.
 - The help text, the About dialog, README, DATA-LICENSE, docs/data-sources.md, the guide's running lines, architecture: one runner's legs, the count 7.01, the stride 0.702 s, the 39 runners as a comparison, the muscles timed on other runners' strides.
 - The debt register: TD-003 rewritten from the measured height, TD-012 brought up to goal 13, TD-015 resolved (the floor held in slice 1), the owner's acceptance pending. TD-004's per cents brought to goal 13.
 - `tests/running-measures.test.ts`: the Fukuchi credit is read as a comparison; the Hamner credit is read for the legs and the count 7.01 in the same four places.
+
+## Slice 5: the yardstick, the fresh reader, the review, the handover
+
+Measured by the builder on 2026-12-18 at `245a925`, in the builder's preview at 380 by 719 unless said otherwise. The pane was hidden throughout, so no time below is a time on screen.
+
+### The yardstick, W1 to W13 and the floor
+
+- W1, the arm against the other side's thigh: furthest back within 2 per cent, furthest forward 4 per cent before it, by the file at every per cent (`tests/stride.test.ts`). In 0.12.0, against the 39 runners' legs, 8. Passed.
+- W2, the swing is seen, from the side at 380 by 719, by goal 10's `w2` in its trial/watch.js: the right hand's middle travels 211.1 mm, 21.4 pixels, the left 206.9 mm, 19.3 pixels. The bar is 10. Passed.
+- W3, nothing passes through, the arms against the trunk and leg against leg, bones and muscles, every per cent: `tests/watcher.test.ts` in `npm run check`. Passed.
+- W4, each hand on its own side: held by the same test. Passed.
+- W5, the head level and ahead: within 0.1 degrees (slice 2). Passed.
+- W6, the elbows: the arms' keys are unchanged since goal 11; held between 84 and 126.5 at every per cent by `tests/stride.test.ts`. Passed.
+- W7, the lean from the sacrum to C7: mean 10.0, 8.9 to 11.3 (slice 4), beside his markers' 10.9 and Carson's 4.9. Reported.
+- W8, speed: in the hidden pane, a comparison only (slice 1): frame 75.7 ms against 0.12.0's 72.8, within the spread. On screen: Pending, the owner's count, at least 12 poses a second.
+- W9, the marks: every row's stretch held by `tests/stride.test.ts`; the muscles and their colours unchanged. Passed.
+- W10, the fresh reader: below.
+- W11 and W13, the trunk against the room: the collarbones' line turns 12.1 each way, the right end most forward at 41 (slice 4's measure; slice 2's, every second per cent, 12.0 at 40). By his angles 13.4. Passed.
+- W12, the pelvis: drops 4.1 at 17 and 67, turns 5.4 and 5.5 at 10 and 60 (slice 2). Within 0.5 of the file's list as worded: Failed by 0.1, for the tilt tips the turned line in his model's own order. For the owner.
+- The floor: the owner's gate passed (slice 1).
+- The pictures: from the side, the front and above at eight places, and sixteen frames of one stride from the side, at 380 by 719 and at 1280 by 800, drawn by [trial/w10-13.js](trial/w10-13.js) and kept outside the repository. The builder looked at all eight sheets: the feet stay apart from the front, the standing foot stays on the floor, the head is level.
+
+### Checks
+
+- `npm run check` at `245a925`: typecheck, 24 files and 502 tests, the build. Passed.
+- `npm run smoke`: Passed.
+- `node tools/running/legs.mjs <zip> --check`, `keys.mjs --check`, `trunk.mjs <zip> --check`, `arms.mjs <zip> --check`: each Passed.
+- After the review's corrections below: `npm run check`, 24 files and 503 tests, Passed; `npm run smoke` Passed; `keys.mjs --check` and `legs.mjs <zip> --check` Passed.
+
+### W10: the fresh reader's look
+
+On 2026-12-18 a reader who knew neither the plan nor the repository looked at the four sheets drawn at 380 by 719, told only that a body repeats one movement. It is a model of the builder's kind, not a person. It named the movement and every view. Believable, in its words: "the arms swing opposite to the legs", the stance knee bending at mid-stance, the push-off ending on the toes, "the shoulders and head stay level and centred", the two halves mirror images.
+
+Its faults, in its order, each answered with a measure taken in the page the same day:
+1. "There is no flight phase", "both feet are on the floor at once" at 37.5 and 87.5 per cent, "a walk-jog, not a run". Goals 11 and 12's readers said the same. Measured, the lowest point of each foot above the floor: at 36 the foot that has left is 5.2 mm up and the other 33.3; at 37, 9.7 and 35.0; at 41, 27.5 and 27.2; at 45, 72.7 and 18.3; at 49, 125.4 and 5.0. Both feet are in the air from 36 to 49, but at 380 by 719 the lowest is 2 to 4 pixels up. The small rise of the body is TD-003; the times in the air are in "Not shown". Not changed: no number of mine is moved to make it show.
+2. "The landing foot goes toes-down, flat, heel, flat, and slides forward about 16 px while on the floor." The foot it watched is in the air there (above): it points down in the swing, as his ankle did, and its heel is its lowest point from 39 per cent until it lands at 50, heel first. Its moving forward between 37.5 and 43.75 is the swing, 20 to 36 mm above the floor. No change.
+3. "The knees may touch or pass into each other at mid-swing", at 12.5 and 62.5 from the front and above. Measured, the least distance between the two legs' bones, femur, patella, tibia and fibula: 39 mm at 12.5, 26 at 14, 25 at 64, 40 at 62.5; 129 at 0 and 50. W3 holds that no bone or muscle of one leg lies further inside the other than at rest. The knees pass close, as his narrow track has them, and do not pass through.
+4. Lesser: the trunk "very upright", the elbows out, the hands near the middle. The lean is 10.0 degrees by the bones (W7); goal 12's reader saw it so too (TD-016). The arms are goal 11's, as measured; W4 holds each hand on its own side.
+
+### The review of the change
+
+On 2026-12-18 two readers read `3bd6e87..245a925`, read only: one the numbers and the code, one the words.
+
+The first recomputed the count 7.01 (7.006 from the exact mean), the mirror of every pelvis, trunk and neck key, the leg extremes, the events (0.702, 34.97, 23 strides, 81.3), the toes' 56.2 at 35, every muscle row against the events and the 39 runners' comparison figures, and checked the new posing code against the turns made one by one with its own test: 6e-8 at most. `keys.mjs --check` passed in its hands. Its findings, each answered:
+- The guide's belly row, 0 to 36 and 50 to 86: now 0 to 35 and 50 to 85.
+- The count keeps the thigh "as his did" only nearly, for his list and rotation turn between his tilt and his hip: it found 0.71 degrees at most. The builder's own reckoning of the thigh's frame, both signs of the hip's sideways and turn: 0.80 at most, 0.54 on the mean. The words now say "within 0.8 degrees" or "within a degree" in `keys.mjs`, the hip's keys' sources, running.json's about and "Not shown", README and TD-003.
+- The hip's forward limit of 130 stood as a number in `keys.mjs`: now `LIMITS.hipForward`, held against the model's limit by `tests/running-keys.test.ts`.
+- The merged turns' carrying of other bands' ends had no test: `tests/movement.test.ts` now has one, and it fails with that line taken out.
+
+The second found lines that still told the old state or claimed too much. Corrected:
+- README's trunk line, which said the pelvis does not drop or turn; README's 0.702, now named the mean of his two speeds; the help text's 3.5 metres a second, now named the mean of his strides at 3 and 4.
+- The debt register's count of items, now twelve active and four resolved; TD-004's belly row and stride.
+- DATA-LICENSE's line that put the drop and turn under "change from standing"; it now gives them as the study's angles, and names the stride's time, the leaving at 50 newtons and the rise as worked out from his force.
+- "Not shown"'s trunk entry, which gave a drawn figure without the builder's measure in its source.
+- The Hamner credit's reading date: the arms and the trunk read on 2026-12-17, the legs on 2026-12-18, in running.json and `leg-measures.json`.
+- sources.md's 0.705 and "about 12 outward", each now pointing to the evidence that replaced it.
+
+Answered without a change:
+- The foot rising 5 mm in its first per cent in the air: measured above, 5.2 at 36.
+- "Since version 0.13.0" stands in the credits before the release; it becomes true at the close, which sets 0.13.0.
+- TD-012's lines on TD-003's trigger stand under its own note, "the rest of this entry is as written on 2026-12-17".

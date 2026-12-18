@@ -242,6 +242,7 @@ describe('the tracks of running against the measures', () => {
 
   it('take the model\'s limits as the joints\' tables have them', async () => {
     const limit = async (joint: string, axis: string) => ((await import(`../src/content/movements/${joint}.json`)).default.pairs as { axis: string; forth: { limit: number }; back: { limit: number } }[]).find((p) => p.axis === axis)!;
+    expect((await limit('hip', 'flexion')).forth.limit).toBe(LIMITS.hipForward);
     expect((await limit('hip', 'flexion')).back.limit).toBe(LIMITS.hipBack);
     expect((await limit('hip', 'abduction')).forth.limit).toBe(LIMITS.hipOut);
     expect((await limit('hip', 'abduction')).back.limit).toBe(LIMITS.hipIn);
