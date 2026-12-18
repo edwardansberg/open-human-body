@@ -1,9 +1,9 @@
 # Active workstream: feat-running-legs
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session's approval of plan-1 and its answers to five questions
-Next action: Owner session: approve plan-1 or send it back, and answer its questions 1 to 4, first the floor gate's measure. Builder: then slice 1 (the legs and the floor); nothing is drawn in the app before the approval.
+State revision: impl-0
+Status: Implementing
+Current gate: Slice 1, the legs and the floor gate
+Next action: Builder: slice 1. Write `tools/running/legs.mjs` and `leg-measures.json`, his legs and the pelvis's list and rotation into running.json by `keys.mjs`, then measure the floor in the page's meshes against the owner's gate (heel down: slide at most 25 mm, pivot against 0.12.0 at most 4 degrees; the feet never cross; nothing passes through). If it fails: stop and report with pictures.
 Workspace: /docs/workstreams/active/feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -20,6 +20,7 @@ Not in it: a new download; the study's data in the repository beyond a small fil
 - Standing agreement: [context](/docs/context.md#standing-working-agreement).
 - The human, 2026-12-18, in the owner session: "Yes, use his legs", to the question and after the words saved in [approval](/docs/workstreams/active/feat-running-legs/approval.md).
 - The owner session, 2026-12-18, the task, word for word in the same file: a plan by the plan playbook, then stop; the floor as the first slice and its gate; if the gate fails, stop and report with pictures, no fallback chosen by the builder; only this runner's file and the texts already read, one bounded round for a further text, no download, no sign-in, no way around a bot check, no route a permission check refused; version 0.13.0 at the release, never 1.0.
+- The owner session, 2026-12-18, approved plan-1 at `109d9d2`, word for word in the same file: the gate while the heel is down, slide at most 25 mm (changed from its 20, which it called its own number, to his own 23.9 with a margin), pivot against 0.12.0 at most 4; the whole time on the ground reported with no gate; the hip's count 7.01; the foot by the arms' method as one trial if the pivot fails, shown before it is kept; the sway not drawn; his events; the muscles' rows moved only by a reason the text gives.
 - Still in force: OpenStax is not read; closed texts are cited for facts; two readers at most for a review; a number that moves a part is never chosen to make a mark pass.
 
 ## Acceptance criteria and plan
