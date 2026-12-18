@@ -91,7 +91,7 @@ const EXCHANGED_FILES = new Map([
  * third, FJ2190, lies high in the left thigh, 0.62 to 0.80 m above the floor,
  * among the left deep femoral and perforating veins, where no fibular vein
  * runs. The lists name it nowhere else. Found by goal 14's review on
- * 2026-12-18; tests/data.test.ts asks of every part named left or right
+ * 2026-12-18; tests/sides.test.ts asks of every part named left or right
  * that it lies on its side.
  */
 const DROPPED_FILES = new Map([['FMA44885', ['FJ2190']]]);

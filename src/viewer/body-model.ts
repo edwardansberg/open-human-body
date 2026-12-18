@@ -605,7 +605,8 @@ export class BodyModel {
       (this.isGroupVisible(part.group) || this.selected.has(index) || this.marks?.has(index) === true || this.solid?.has(index) === true) &&
       !this.hidden.has(index) &&
       (this.isolated === null || this.isolated.has(index)) &&
-      !(this.leftOut?.has(index) === true && !this.selected.has(index) && !this.layerState('skin').visible)
+      // A part left out is still drawn while the user has chosen it, or shows it alone.
+      !(this.leftOut?.has(index) === true && !this.selected.has(index) && this.isolated?.has(index) !== true && !this.layerState('skin').visible)
     );
   }
 

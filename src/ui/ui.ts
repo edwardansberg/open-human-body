@@ -374,6 +374,7 @@ export class Ui {
     this.showAllButton.addEventListener('click', () => actions.showAll());
     byId('btn-help').addEventListener('click', () => openAtTop(byId<HTMLDialogElement>('help-dialog')));
     byId('btn-about').addEventListener('click', () => openAtTop(byId<HTMLDialogElement>('about-dialog')));
+    for (const id of ['help-dialog', 'about-dialog']) closesOnShade(byId<HTMLDialogElement>(id));
     const panels = byId('btn-panels');
     panels.addEventListener('click', () => {
       const open = byId('app').classList.toggle('panels-open');
@@ -501,4 +502,14 @@ export class Ui {
 function openAtTop(dialog: HTMLDialogElement): void {
   dialog.showModal();
   dialog.scrollTop = 0;
+}
+
+/** A click on the shade around a dialog closes it: a phone has no Escape key. The shade's click is the dialog's own. */
+function closesOnShade(dialog: HTMLDialogElement): void {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const box = dialog.getBoundingClientRect();
+    const inside = event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
+    if (!inside) dialog.close();
+  });
 }

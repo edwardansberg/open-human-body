@@ -197,6 +197,16 @@ describe('the dialogs', () => {
     }
   });
 
+  it('have a Close at their top, beside the heading, as well as at their end: Help is several screens long on a phone', () => {
+    for (const id of ['help-dialog', 'about-dialog']) {
+      const text = dialog(id);
+      const head = text.slice(text.indexOf('<div class="dialog-head">'), text.indexOf('</div>', text.indexOf('<div class="dialog-head">')));
+      expect(head, id).toMatch(/<h2 [^>]*autofocus>/);
+      expect(head, id).toContain('<form method="dialog"><button type="submit">Close</button></form>');
+      expect(text.match(/<form method="dialog">/g), id).toHaveLength(2);
+    }
+  });
+
   it('begin Help with its first steps, before the list of keys', () => {
     const help = dialog('help-dialog');
     expect(help.indexOf('First steps')).toBeGreaterThan(0);

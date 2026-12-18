@@ -509,6 +509,29 @@ dialog form {
   text-align: right;
 }
 
+/* The heading and a Close that stay at the dialog's top while its text scrolls: Help is several screens on a phone. */
+.dialog-head {
+  position: sticky;
+  top: -18px;
+  z-index: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  margin: -18px -22px 0;
+  padding: 14px 22px 8px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.dialog-head h2 {
+  margin: 0;
+}
+
+.dialog-head form {
+  margin: 0;
+}
+
 /* Help's first steps: the short way in, above the full list of keys. */
 .first-steps {
   margin: 0 0 14px;
@@ -947,6 +970,11 @@ body.working * {
   font-size: 0.85rem;
 }
 
+/* The line's words are muted; its button is not, or it reads as one that cannot be pressed. */
+.stride .stride-go button {
+  color: var(--text);
+}
+
 .stride button,
 .stride select {
   padding: 4px 9px;
@@ -1001,7 +1029,7 @@ body.working * {
 }
 
 .stride-buttons {
-  margin-top: 6px;
+  margin: 2px 0 6px;
 }
 
 .stride-not-shown {

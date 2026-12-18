@@ -18,12 +18,18 @@ const hooked = new WeakSet<THREE.Material>();
 
 // After the point is projected: a front face, one whose normal faces the eye, is moved towards the eye along the line
 // of sight, which keeps its place on the screen and changes only its depth; never by more than half its distance, so
-// that it stays in front of the camera's near plane. A face seen from inside the body is drawn where it lies.
+// that it stays in front of the camera's near plane. A face seen from inside the body is drawn where it lies. A material
+// that draws the back faces (the see-through skin's first half) has its normals turned round by three.js
+// (FLIP_SIDED); the face's own normal is meant, so the turn is undone here.
 const LEAD = /* glsl */ `#include <project_vertex>
 {
   vec3 toEye = - mvPosition.xyz;
   float away = length( toEye );
-  if ( away > 0.0 && dot( transformedNormal, toEye ) > 0.0 ) {
+  vec3 outward = transformedNormal;
+  #ifdef FLIP_SIDED
+    outward = - outward;
+  #endif
+  if ( away > 0.0 && dot( outward, toEye ) > 0.0 ) {
     float lead = min( ${SKIN_LEAD.toFixed(3)}, 0.5 * away );
     vec4 nearer = projectionMatrix * vec4( mvPosition.xyz + toEye * ( lead / away ), 1.0 );
     gl_Position.z = nearer.z / nearer.w * gl_Position.w;

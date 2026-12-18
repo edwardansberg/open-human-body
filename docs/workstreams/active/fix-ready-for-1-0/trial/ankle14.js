@@ -61,6 +61,7 @@ export async function trial() {
   const right = app.mover.joint('right-ankle').axes.dorsiflexion;
   const left = app.mover.joint('left-ankle').axes.dorsiflexion;
   const kept = { right: [...right], left: [...left] };
+  const at = app.stride.at;
   const his = { right: HIS_RIGHT, left: [-HIS_RIGHT[0], HIS_RIGHT[1], HIS_RIGHT[2]] };
   const today = measure(await feet(1), leaves);
   try {
@@ -87,7 +88,8 @@ export async function trial() {
       right[k] = kept.right[k];
       left[k] = kept.left[k];
     }
-    app.setStride(50);
-    app.setStride(app.stride.at);
+    // Away and back, so that the pose is drawn again with today's axes, at the place the trial began.
+    app.setStride(at === 50 ? 51 : 50);
+    app.setStride(at);
   }
 }

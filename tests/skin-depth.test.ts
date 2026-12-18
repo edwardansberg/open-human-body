@@ -57,6 +57,15 @@ describe('the skin drawn in front of what lies just outside it', () => {
     expect(shader.vertexShader).toContain('0.020');
   });
 
+  it('judges a face by its own normal, which three.js turns round in a material that draws the back faces', () => {
+    const material = new THREE.MeshStandardMaterial({ side: THREE.BackSide });
+    drawnInFront(material);
+    const shader = { vertexShader: 'void main() {\n#include <project_vertex>\n}', fragmentShader: '', uniforms: {} } as unknown as THREE.WebGLProgramParametersWithUniforms;
+    material.onBeforeCompile(shader, {} as THREE.WebGLRenderer);
+    expect(shader.vertexShader).toMatch(/#ifdef FLIP_SIDED\s+outward = - outward;\s+#endif/);
+    expect(shader.vertexShader).toContain('dot( outward, toEye )');
+  });
+
   it('marks the skin\'s pixels and holds the other parts to them while it covers, and lets both go when it does not', () => {
     const skin = new THREE.MeshStandardMaterial();
     const other = new THREE.MeshStandardMaterial();

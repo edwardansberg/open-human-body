@@ -100,7 +100,10 @@
     </div>
 
     <dialog id="help-dialog" aria-labelledby="help-title">
-      <h2 id="help-title" tabindex="-1" autofocus>How to move around</h2>
+      <div class="dialog-head">
+        <h2 id="help-title" tabindex="-1" autofocus>How to move around</h2>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
       <section class="first-steps" aria-labelledby="first-steps-title">
         <h3 id="first-steps-title">First steps</h3>
         <ol>
@@ -218,7 +221,10 @@
     </dialog>
 
     <dialog id="about-dialog" aria-labelledby="about-title">
-      <h2 id="about-title" tabindex="-1" autofocus>About Open Human Body</h2>
+      <div class="dialog-head">
+        <h2 id="about-title" tabindex="-1" autofocus>About Open Human Body</h2>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </div>
       <p>
         An open-source 3D model of the human body that runs in the browser. Version <span id="about-version"></span>.
       </p>

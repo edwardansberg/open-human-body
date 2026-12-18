@@ -46,7 +46,8 @@ interface Found {
 }
 
 let found: Found[] = [];
-let sided = 0;
+/** Every part with a side that has a mesh, by id, with how far its farthest point lies across the middle line. */
+const farthestOf = new Map<string, number>();
 
 beforeAll(async () => {
   await MeshoptDecoder.ready;
@@ -59,7 +60,6 @@ beforeAll(async () => {
         const part = byId.get(node.getName());
         const primitive = node.getMesh()?.listPrimitives()[0];
         if (!part || !primitive || (part.side !== 'left' && part.side !== 'right')) continue;
-        sided++;
         const m = node.getWorldMatrix();
         const positions = primitive.getAttribute('POSITION')!;
         const p = [0, 0, 0];
@@ -74,6 +74,7 @@ beforeAll(async () => {
           if (beyond > ACROSS) across++;
           farthest = Math.max(farthest, beyond);
         }
+        farthestOf.set(part.id, farthest);
         if (across > 0) found.push({ id: part.id, name: part.name, points: positions.getCount(), across, farthest });
       }
     }
@@ -85,12 +86,20 @@ const organParts = (name: string) => new Set(index.sets.find((s) => s.name === n
 
 describe('the parts named left or right', () => {
   it('are measured, all of them', () => {
-    expect(sided).toBeGreaterThan(1500);
+    const named = index.parts.filter((p) => p.side === 'left' || p.side === 'right').map((p) => p.id);
+    expect([...farthestOf.keys()].sort()).toEqual(named.sort());
   });
 
   it('lie on their side of the body, but for the parts of the heart and the liver and those not judged', () => {
     const ofOrgans = new Set(ACROSS_ORGANS.flatMap((name) => [...organParts(name)]));
-    expect(found.filter((f) => !ofOrgans.has(f.id)).map((f) => f.id)).toEqual([...NOT_JUDGED].sort());
+    const others = found.filter((f) => !ofOrgans.has(f.id)).map((f) => f.id);
+    // A part that newly reaches across fails here.
+    expect(others.filter((id) => !NOT_JUDGED.includes(id))).toEqual([]);
+  });
+
+  it('name as not judged only parts that still reach across, or nearly: a rebuild may move a point by a fraction of a millimetre', () => {
+    // On 2026-12-19 the nearest of them, the right rectus capitis anterior, reached 20.02 mm across.
+    for (const id of NOT_JUDGED) expect(farthestOf.get(id), id).toBeGreaterThan(ACROSS - 0.002);
   });
 
   it('let the parts of an organ pass only for an organ that lies across the middle line', () => {

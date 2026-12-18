@@ -406,8 +406,8 @@ export class MovePanel {
           ...(goTo ? [goTo] : []),
           h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, `${word.charAt(0).toUpperCase()}${word.slice(1)} `, output), rate),
           input,
-          ...legs,
-          ...(ground ? [ground] : []),
+          // The buttons stand above the lines of the phases, whose length changes as the stride plays: below them, a
+          // button moved under the finger (goal 14's reader).
           h(
             'div',
             { class: 'stride-buttons' },
@@ -419,6 +419,8 @@ export class MovePanel {
                 ]),
             h('button', { type: 'button', title: 'Put the body back to rest and move the joints by hand again', onclick: () => this.actions.chooseAnimation(null) }, 'Leave'),
           ),
+          ...legs,
+          ...(ground ? [ground] : []),
         );
       }
     }

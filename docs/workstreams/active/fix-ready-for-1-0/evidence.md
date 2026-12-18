@@ -90,8 +90,8 @@ Result: Passed. In the page at 1280 by 800 the selected vein lights only the rig
 
 ### The sides test
 
-`tests/sides.test.ts` measures every part with a side, 2,609 or more, on the shipped meshes: a point more than 20 mm across the middle line is out of place.
-Result, before the vein's remedy: 37 parts. After it, 36: 25 of the heart and the liver, by the model's own sets, organs that the test measures as lying across the line; and 13 others. Whether these 13 are faults is an anatomical call that was not made, and nothing was cut. They are named in the test and shown to the owner session: the right and the left ascending lumbar vein, each mostly on the other's side, as `docs/dev/data-pipeline.md` already noted; a septal branch of the right posterior interventricular artery; a branch of the left hepatic artery and a tributary of the left hepatic vein; the right vagus nerve, up to 70 mm across; the right pulmonary artery; the right gastro-epiploic artery and vein; the left brachiocephalic vein; the right gastric artery; the right rectus capitis anterior, by one point; the right seventh costal cartilage, by three points, 50 mm across.
+`tests/sides.test.ts` measures every part with a side, all 2,610, on the shipped meshes: a point more than 20 mm across the middle line is out of place.
+Result, before the vein's remedy: 37 parts. After it, 36: 23 of the heart and the liver, by the model's own sets, organs that the test measures as lying across the line; and 13 others. Whether these 13 are faults is an anatomical call that was not made, and nothing was cut. They are named in the test and shown to the owner session: the right and the left ascending lumbar vein, each mostly on the other's side, as `docs/dev/data-pipeline.md` already noted; a septal branch of the right posterior interventricular artery; a branch of the left hepatic artery and a tributary of the left hepatic vein; the right vagus nerve, up to 70 mm across; the right pulmonary artery; the right gastro-epiploic artery and vein; the left brachiocephalic vein; the right gastric artery; the right rectus capitis anterior, by one point; the right seventh costal cartilage, by three points, 50 mm across.
 
 ### The audit, the register and the search
 
@@ -117,3 +117,46 @@ Checks in the page at 380 by 719 on 2026-12-19, by goal 13's `feet13.js` and goa
 - `npm run check` (526 tests, `tests/docs.test.ts` among them) and `npm run smoke` passed.
 
 Seen once and not reproduced: in a page where the right fibular vein had been chosen by the search and "See through" was on, walking's body was not lifted at all (a lift of 0 at every place). On a fresh page, four tries with a part chosen, "See through", or fewer layers all lifted it as they should. Pending: the cause is not known.
+
+## Slice 6: the yardstick, two reviewers, and what they found
+
+On 2026-12-19, on `9cec73d`. A fresh reader, a model told nothing of the project, used the app through the browser only, at 1280 by 800 and 380 by 719. Two reviewers read the change from `55965dd` to `9cec73d`: one the app's code, one the data tools, the tests and the documents. Readers are models, not people.
+
+### The fresh reader
+
+No fault ranked "blocks", "nearly blocks" or "misleads". No error in the console at either size. What worked, in the reader's words, shortened: a quick load; turning, selecting and the panel; search with lay words, and the honest "not in this model" for the chorda tympani and the arachnoid; places, and the phone's drawer closing after one; the skin; dragging a joint; walking and running from the side; the four processes and their "Go to" buttons.
+
+Ranked "confuses", six:
+
+1. On a phone, Help is about 3,700 pixels tall with Close only at its end, and a tap beside it does nothing; About the same. New, not left by the plan. Mended: a Close at the top beside the heading, which stays in view while the text scrolls, and a tap on the shade closes either dialog.
+2. While a stride plays, the phase lines change length and the buttons below them move; two taps on Leave missed. New, and caused by slice 1's mend of fault 15, which let the lines wrap. Mended: the buttons stand above the phase lines.
+3. On a phone in the Move mode, the legend lies over the feet. Read by the builder as fault 8, the phone's layout, which the plan leaves; the owner session may judge otherwise.
+4. After "The heart's beat", "Leave" keeps the close view, and with the skin back it shows only skin. Fault 3, as the owner session decided it: the view does not move by itself.
+5. The texts of walking and running read as method notes; Help is long; About names the README and `docs/audit` with no link to them. Fault 5, left by the plan.
+6. The rate read "0 poses a second" while the reader's pane was in the background. Fault 14; the line stays by the owner session's word.
+
+Seen again of slices 1 and 2: none ranked above cosmetic. The reader once found the Move panel opened scrolled down with the Movements row out of view; the builder did not reproduce it at 380 by 719, with a part chosen and then Move pressed, or with the panel scrolled and Move pressed again: the row stood at 431 pixels with its panel at its top. Pending. The line "Go to … to see it" had a button that looked disabled; mended, it is drawn like the other buttons.
+
+Cosmetic or unclear, and left: white eyes with the skin on; the names of the external and internal obliques worded unlike each other; no search for misspelt names; "Group" repeating "Layer"; the Skin layer's count of 6 parts beside 2 entries; the selection panel keeping its scroll after a place; the internal oblique picked at the front of the upper belly where the external lies over it; one click after Leave that did nothing, not tried by the builder.
+
+### The two reviewers
+
+Eight findings, all answered:
+
+- The skin's lead also moved the skin's inner faces, in the see-through skin's back-face pass, where three.js turns the normal round. Checked in three.js's own shader code; mended in `src/viewer/skin-depth.ts`, with a test.
+- A nerve left out of a movement vanished when isolated and then unselected. Mended: it is drawn while isolated.
+- This file gave 25 parts of the heart and liver among the 36; the builder counted 23 with the test itself. Mended.
+- TD-014 still read as if nothing was tried. Mended: it states the remedy built in slice 2 and awaits acceptance.
+- The sides test's list held a part 0.023 mm beyond the 20 mm, so a harmless rebuild could fail it; and "all measured" asked for more than 1,500 of 2,610. Mended: a part that newly reaches across still fails; a listed part must reach at least 18 mm; all 2,610 parts with a side must be measured.
+- A comment in `tools/data/build.mjs` named the wrong test, and `trial/ankle14.js` did not put the stride back where it began. Mended.
+
+### Checks after the mends
+
+In the page, on 2026-12-19:
+- At 380 by 719, Help's Close stays at 32 to 63 pixels from the top after the dialog scrolled 1,500 pixels; a tap on the shade closed Help, a tap inside About's edge did not close it, and its top Close did.
+- Leave stood at 504 pixels at all 40 places of walking, while each phase line was one or two lines tall.
+- At 1280 by 800, it stood at 368 pixels at 20 places of running; Help's Close sat at the dialog's top right.
+- Walking with the skin on drew the see-through skin with no error.
+- The left posterior femoral cutaneous nerve was hidden in walking, shown when chosen and when isolated, hidden again after.
+
+`npm run check`, 529 tests, and `npm run smoke` passed. No second fresh reader looked after the mends.
