@@ -1,49 +1,45 @@
-# Briefing: goal 14, getting ready for version 1.0: plan-1 for your approval
+# Briefing: goal 14, getting ready for version 1.0: the result for your acceptance
 
-Date: 2026-12-18. Status: Awaiting plan approval. Revision plan-1, for the owner session.
+Date: 2026-12-19. Status: Ready for user validation. Result `572976a`, for the owner session.
 
-I reviewed every open debt item and the toes, and a fresh reader tried the whole app at 1280 by 800 and 380 by 719. Nothing of the app has changed.
+The six slices are done. Four were built as planned, and slice 3's two changes were tried and not built, because each failed a test set before it. A new fresh reader, told nothing, found nothing that blocks a first-time user or shows something false. Two "confuses" faults it found are mended and checked in the page. Your next step is to try the result, count W8 on screen, and accept it or send it back.
 
-## What stands between the app and a finished release
+## What a user now finds
 
-The register holds no item that a first-time user would read as broken, except TD-014: the skin nerve hanging between the thighs in walking and running. The first ten minutes, though, hold four faults that do:
-- With the left panel scrolled down, pressing Move seems to do nothing: its controls appear out of view. I saw it myself.
-- Help and About open scrolled to their end, because their Close buttons take the focus. I saw it myself.
-- With the skin on, muscles show through it on the forehead, neck, belly and shins, like wounds. I saw it myself.
-- A process started from the whole body shows its organs a few pixels wide; the next can open on an unreadable close-up.
+- Move's controls in view. Help and About open at their top, with a short "First steps". On a phone they also have a Close at the top and close with a tap beside them.
+- A process says where it is seen, with a button that goes there; the view still moves only when the user asks.
+- No muscle shows through the skin.
+- The skin nerve at the back of the thigh no longer hangs between the legs in walking and running (TD-014).
+- The stray piece of the right fibular vein is gone from the left thigh.
+- The search answers "not in this model", with the reason, for the 41 structures the project knows it lacks.
+- Walking's and the deep breath's words match what is drawn. The debt register is brought up to version 0.13.0.
+- Walking's and running's buttons no longer move while the stride plays.
 
-Twenty-one faults are ranked in the review.
+## Not built
 
-## What I propose to repair, in six slices
+- The big toe within its own limit: the foot would push off on its second toe. Letting both toes follow needs a higher limit for the small toes, set by eye. That is your call; I do not propose it.
+- TD-017, the runner's foot turning outward: with his ankle's axis, the foot still turned 7.8 degrees against the gate of 5. It stays in the register, with the trial.
 
-1. The first ten minutes. This includes a short "First steps" at the top of Help.
-2. The skin and the nerves of the skin. The skin is measured first.
-3. Running's foot:
-   - the big toe follows the foot within its own limit of 60;
-   - TD-017 by a trial in the page's memory, with two gates set before it, built only if both hold.
-4. Data faults a careful user can find:
-   - a piece of the "right fibular vein" drawn in the left thigh;
-   - the search answering "not in this model" for the 41 structures the project knows it lacks.
-   This is the slice cut if time runs short.
-5. The words made true. Several figures in the app and the register are stale; I checked them in the files.
-6. A new fresh reader, two readers, the handover.
+## For your judgment
 
-About six to eight days of work. No download, no new source, and nothing for TD-006 is read.
+- 13 parts named left or right reach more than 2 cm across the middle line. Among them are the right and the left ascending lumbar veins, each mostly on the other's side and perhaps exchanged. Nobody here can make that call, so nothing was cut; a test names them.
+- The fresh reader's other four "confuses" fall under faults the plan left:
+  - Leave keeping a close view (fault 3, as you decided);
+  - the technical texts (fault 5);
+  - the rate line (fault 14, which you keep).
+  - The legend over the feet on a phone I read as fault 8, the phone's layout; you may judge otherwise.
+- The data build and one of my scripts read the downloaded `.cache` folder through the repository's own tools, as builds always have. It is noted in the evidence.
 
-## Your decisions in approving it
+## Limits
 
-- Fault 3 reverses the rule of goal 6 that only the view buttons move the view. I propose a narrow exception: clicking a process while the whole body is in view takes the view to the process's place, and "Leave" brings back the whole body. The alternative keeps the rule and shows "Go to the heart to see it".
-- Faults 6, 9, 10 and 11 are small product choices; you may add any of them to slice 1.
-- TD-004's calf in the push would reverse your earlier choice. I recommend leaving it.
+- Readers are models, not people. No second fresh reader looked after the last mends; I checked them in the page at 380 by 719 and 1280 by 800.
+- Seen once and not reproduced:
+  - walking not lifted off the floor in a page with a part chosen;
+  - Move opening with its Movements row out of view.
+- Checks: 529 tests and the smoke check passed.
 
-## Three questions for the human
+## After you accept
 
-1. OpenStax: move the 24 rows to StatPearls before 1.0, or keep naming OpenStax, or ask its publisher? I recommend moving them, in a short goal after this one.
-2. May 1.0 be called finished with its limits written down: one male body, about half a standard list missing, no trained anatomist's reading, tried in one desktop browser by models? I recommend yes, and that the human tries it on a phone for ten minutes first.
-3. Measured data before 1.0? Running's muscle times would be a new download. Walking's hip and pelvis would need a new source. Running's height from the study's pelvis would be a question of whether the word of 2026-12-17 covers it. I recommend none before 1.0.
+I close the goal with a version of at most 0.14.0, never 1.0. Then I mark the pull request ready and merge it, as two separate commands pinned to its head; if either is refused, I stop and tell you the words.
 
-## Left to you
-
-W8, counted on screen.
-
-Source: `docs/progress-agent.md`, revision plan-1; the [plan](workstreams/active/fix-ready-for-1-0/plan.md) and the [review](workstreams/active/fix-ready-for-1-0/review.md).
+Source: `docs/progress-agent.md`, revision plan-1, result `572976a`; the [evidence](workstreams/active/fix-ready-for-1-0/evidence.md).
