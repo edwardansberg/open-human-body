@@ -1,7 +1,9 @@
 // Writes the tracks of running, src/content/animations/running.json, out of the mean curves in
-// tools/running/measures.json, tools/running/arm-measures.json and tools/running/trunk-measures.json: the keys of hip,
-// knee and ankle, the toes' bend, the arm's (the shoulder in its three ways, the elbow and the forearm), the pelvis's
-// tilt, the trunk's three ways against the pelvis, and the neck's, which holds the head as it stands at rest.
+// tools/running/leg-measures.json, tools/running/arm-measures.json and tools/running/trunk-measures.json: the keys of
+// the hip in its three ways, the knee and the ankle, the toes' bend, the arm's (the shoulder in its three ways, the
+// elbow and the forearm), the pelvis's three ways, the trunk's three ways against the pelvis, and the neck's, which
+// holds the head as it stands at rest. All of one runner, subject 01 of Hamner and Delp (2013); the 39 runners of
+// tools/running/measures.json are kept beside them as a comparison and are not drawn since goal 13.
 //
 //   node tools/running/keys.mjs            prints the keys' places and how well the curve through them fits
 //   node tools/running/keys.mjs --write    also writes its tracks into running.json; the rest of that file is by hand
@@ -12,18 +14,20 @@
 // The whole list is written out in the tool's own layout, so a track by hand is laid out as the tool lays out its own.
 //
 // What is a measure and what is not:
-// - Knee and ankle: the data set's mean at the key's per cent, as the data set counts it, rounded to a tenth.
-// - Hip: the data set's mean less COUNT. The data set counts the thigh against the pelvis. Goal 9 drew the thigh 14
-//   degrees further back than that, for a runner's pelvis that leans forward on a model whose pelvis stood upright;
-//   docs/workstreams/.../feat-running/evidence.md says how it was found and how badly it fits. Since goal 12 the
-//   pelvis leans by one runner's measured tilt, about 6.5 degrees, and COUNT is what is left of the 14, still one
-//   number of the builder's for the whole stride.
-// - Pelvis: one runner of another study, the runner whose arms are played (tools/running/trunk.mjs). Its tilt alone:
-//   his change from standing to running by his markers, and the change through the stride by the study's model, made
-//   symmetric by the builder, rounded to a tenth. Its keys stand at the same places in both halves of the stride, so
-//   that the curve keeps the symmetry. His list and rotation are not written: under the 39 runners' hips they made the
-//   standing foot slide on the floor, and no reading of the hip's other two columns brought it back (goal 12, the
-//   owner session's word of 2026-12-18; docs/techdebt.md).
+// - The legs: his hip, knee and ankle (tools/running/legs.mjs), both legs as one curve, rounded to a tenth, turned
+//   into this model's count: the hip's flexion as the study counts it less the count of the hip (countOf); its
+//   abduction the study's adduction with the sign changed; its medial rotation the study's rotation; the knee's
+//   flexion the study's knee angle with the sign changed; the ankle's dorsiflexion as the study counts it. The signs
+//   were checked by the direction in which each moves this model's legs (goal 13's trial/floor13.mjs).
+// - The count of the hip: his pelvis's lean less the drawn lean. The study's model leans his pelvis forward by the
+//   mean of its tilt column, 13.51 degrees; the app leans this model's by his markers' change from standing, 6.5,
+//   with the same shape through the stride. The two pelvises turn in the same order, so his leans further forward
+//   by the difference at every per cent, and that much is taken off the hip's flexion: his thigh then stands in the
+//   room as his did (goal 13's plan, approved by the owner session on 2026-12-18). Not a number of the builder's.
+// - Pelvis: the same runner (tools/running/trunk.mjs). Its tilt: his change from standing to running by his markers,
+//   and the change through the stride by the study's model. Its list and its rotation: the study's columns as they
+//   are, which the app counts as the study does. Made symmetric by the builder, rounded to a tenth. Its keys stand at
+//   the same places in both halves of the stride, so that the curve keeps the symmetry.
 // - Trunk: the same runner's lumbar joint, which carries his whole torso against his pelvis. Its bend forward is his
 //   thorax's change against his pelvis from standing to running by his markers, 0.77 degrees, and the study's
 //   extension through the stride about its mean, the sign changed; its side bend is the study's bending, the sign
@@ -33,8 +37,9 @@
 //   the neck's three angles that bring the head back to how it stands at rest, level and looking ahead in the room,
 //   found with the app's own column and pelvis functions (src/model/movement.ts, src/model/pelvis.ts) by small
 //   corrections until the head is within NECK_HOLDS degrees. The builder's rule.
-// - Toes: no measure. They are bent up by as much as the foot is tilted on its ball while it is on the ground,
-//   so that they lie on the floor, and brought back after the foot has left. Set by the builder.
+// - Toes: no measure; the study's model holds its toes still. They are bent up by as much as the foot is tilted on
+//   its ball while it is on the ground, so that they lie on the floor, and brought back after the foot has left. Set
+//   by the builder.
 // - The arm: one runner of another study, the mean of both his arms at 3 and 4 m/s, as tools/running/arms.mjs turned
 //   it into this model's angles, rounded to a tenth. Where it passes the shoulder's limit by less than that rounding
 //   it is held at the limit.
@@ -48,7 +53,7 @@ import { columnTable, inOrder } from '../../src/model/movement.ts';
 import { pelvisTurn } from '../../src/model/pelvis.ts';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const MEASURES = join(ROOT, 'tools', 'running', 'measures.json');
+const LEGS = join(ROOT, 'tools', 'running', 'leg-measures.json');
 const ARMS = join(ROOT, 'tools', 'running', 'arm-measures.json');
 const TRUNK = join(ROOT, 'tools', 'running', 'trunk-measures.json');
 const FILE = join(ROOT, 'src', 'content', 'animations', 'running.json');
@@ -57,21 +62,21 @@ const JOINTS = join(ROOT, 'public', 'data', 'joints.json');
 export const NECK_HOLDS = 0.01;
 
 /**
- * Degrees taken off the data set's hip angle, as one number. Set by the builder: 14 on the owner session's word of
- * 2026-12-09, of which the pelvis's measured tilt now draws 6.5 (the owner session's approval of goal 12's plan,
- * 2026-12-18), so 7.5 are left.
+ * The count of the hip, in degrees taken off the study's hip flexion: his pelvis's lean less the drawn lean. The
+ * study's model leans his pelvis forward by its tilt column's mean (the study counts the front up, so the mean is
+ * below zero); the app leans this model's by his markers' change from standing.
  */
-export const COUNT = 7.5;
-/** The whole lean that goal 9 drew into the thigh, of which COUNT is what the pelvis's tilt leaves. */
-export const LEAN_IN_ALL = 14;
-/** The per cent at which the foot has left the ground, as the file has it: measures.json gives 36.5 as the mean of the first per cent without a force. */
-export const LEAVES = 36;
+export function countOf(trunk) {
+  return Math.round((-trunk.angles['pelvis tilt'].shape.mean - trunk.lines.pelvis.change) * 100) / 100;
+}
+/** The per cent at which the foot has left the ground, as the file has it: leg-measures.json gives 34.97, his mean of both speeds. */
+export const LEAVES = 35;
 /** Over so many per cent after the leaving the toes come back to straight. */
 export const TOES_BACK = 10;
 /** The curve through the keys stays within so many degrees of the mean at every whole per cent. */
 export const FIT = 0.5;
 /** The model's limits that the tracks meet, src/content/movements/<joint>.json: degrees. */
-export const LIMITS = { hipBack: 17, ankleUp: 13, toesUp: 50, armBack: 45 };
+export const LIMITS = { hipBack: 17, hipOut: 40, hipIn: 25, hipTurnIn: 35, hipTurnOut: 40, kneeBent: 138, kneeStraight: 1, ankleUp: 13, ankleDown: 55, toesUp: 50, armBack: 45 };
 
 const round1 = (value) => Math.round(value * 10) / 10;
 const wrap = (at) => ((at % 100) + 100) % 100;
@@ -176,33 +181,48 @@ export function stretches(test) {
   return found.join(' and ');
 }
 
-/** The five tracks of running's legs, as running.json holds them. */
-export function tracksOf(measures, trunk) {
-  const runners = measures.runners;
-  const hip = measures.hip.mean.map((v) => v - COUNT);
-  const knee = measures.knee.mean;
-  const ankle = measures.ankle.mean;
-  const who = `the mean of ${runners} runners at ${measures.speed} m/s`;
-  const keysOf = (values, source) => placesOf(values).map((at) => ({ at, degrees: round1(values[at]), source: source(at) }));
+/** The legs' five curves in this model's count, at each per cent: his means turned as the header says. */
+export function legValues(legs, trunk) {
+  const count = countOf(trunk);
+  const a = (name) => legs.angles[name].mean;
+  return {
+    'hip flexion': a('hip flexion').map((v) => v - count),
+    'hip abduction': a('hip adduction').map((v) => -v),
+    'hip medial rotation': a('hip rotation'),
+    'knee flexion': a('knee angle').map((v) => -v),
+    'ankle dorsiflexion': a('ankle angle'),
+  };
+}
 
-  const hipKeys = keysOf(hip, (at) => `fukuchi: ${who}, the hip at ${at} per cent of the stride: ${measures.hip.mean[at].toFixed(2)} degrees against the pelvis, less the count of ${COUNT} degrees that is set by the builder: of the ${LEAN_IN_ALL} degrees that the thigh is drawn further back for the pelvis's lean, the rest after the pelvis's measured tilt`);
-  const kneeKeys = keysOf(knee, (at) => `fukuchi: ${who}, the knee at ${at} per cent of the stride: ${knee[at].toFixed(2)} degrees, as the data set counts it`);
-  const ankleKeys = keysOf(ankle, (at) => `fukuchi: ${who}, the ankle at ${at} per cent of the stride: ${ankle[at].toFixed(2)} degrees, as the data set counts it`);
+/** The tracks of running's legs, as running.json holds them: the hip in three ways, the knee, the ankle and the toes. */
+export function tracksOf(legs, trunk) {
+  const count = countOf(trunk);
+  const values = legValues(legs, trunk);
+  const who = `hamner: one runner, subject 01, the mean of both legs' strides at 3 and 4 m/s`;
+  const keysOf = (name, source) => placesOf(values[name]).map((at) => ({ at, degrees: round1(values[name][at]) || 0, source: source(at) }));
+  const study = (name, at) => legs.angles[name].mean[at].toFixed(2);
+
+  const hipKeys = keysOf('hip flexion', (at) => `${who}, the hip at ${at} per cent of the stride: ${study('hip flexion', at)} degrees forward against his pelvis by the study's hip flexion, less the count of ${count} degrees: his pelvis's lean less the drawn lean, the study's tilt of his pelvis, ${(-trunk.angles['pelvis tilt'].shape.mean).toFixed(2)} forward on the mean, less the drawn ${trunk.lines.pelvis.change.toFixed(2)} by his markers, so that his thigh stands in the room as his did`);
+  const outKeys = keysOf('hip abduction', (at) => `${who}, the thigh drawn ${values['hip abduction'][at] < 0 ? 'in' : 'out'} at the hip by ${Math.abs(values['hip abduction'][at]).toFixed(2)} degrees at ${at} per cent of the stride, by the study's hip adduction, its sign changed`);
+  const turnKeys = keysOf('hip medial rotation', (at) => `${who}, the thigh turned ${values['hip medial rotation'][at] < 0 ? 'out' : 'in'} at the hip by ${Math.abs(values['hip medial rotation'][at]).toFixed(2)} degrees at ${at} per cent of the stride, by the study's hip rotation`);
+  const kneeKeys = keysOf('knee flexion', (at) => `${who}, the knee bent by ${values['knee flexion'][at].toFixed(2)} degrees at ${at} per cent of the stride, by the study's knee angle, its sign changed`);
+  const ankleKeys = keysOf('ankle dorsiflexion', (at) => `${who}, the ankle at ${at} per cent of the stride: ${values['ankle dorsiflexion'][at].toFixed(2)} degrees, the foot drawn up above zero, by the study's ankle angle`);
 
   // The foot's tilt as the app will draw it: from the curves through the keys, not from the means. The hip counts
   // against the pelvis, and the pelvis's tilt takes the thigh back in the room by as much.
   const pelvisTilt = pelvisTracksOf(trunk)[0].keys;
   const tilt = Array.from({ length: 100 }, (_, at) => curveAt(hipKeys, at) - curveAt(pelvisTilt, at) - curveAt(kneeKeys, at) + curveAt(ankleKeys, at));
-  const bend = toesBend(tilt);
-  const bentMost = Math.max(...bend.map((v) => -v));
-  if (bentMost > LIMITS.toesUp) throw new Error(`the toes would be bent up by ${bentMost.toFixed(1)} degrees to lie on the floor, beyond the model's ${LIMITS.toesUp}: the foot leaves at ${LEAVES} per cent, and a later leaving tilts the foot further`);
+  // Where the foot is tilted further than the toes can bend, they are held at their limit, and the foot stands on
+  // the tips of its toes until it leaves: his own model's toes do not bend at all.
+  const asked = toesBend(tilt);
+  const bend = asked.map((v) => Math.max(v, -LIMITS.toesUp));
   // Keys of the toes: the last straight per cent before the heel rises, then every per cent in which the curve would
   // differ from the bend by more than FIT, the leaving, and the per cent at which they are straight again.
   const rises = bend.findIndex((v) => v < 0);
   const toePlaces = new Set([Math.max(0, rises - 1), LEAVES, LEAVES + TOES_BACK]);
   const sortedToes = () => [...toePlaces].sort((a, b) => a - b);
   for (let round = 0; round < 100; round++) {
-    const keys = sortedToes().map((at) => ({ at, degrees: round1(bend[at]) }));
+    const keys = sortedToes().map((at) => ({ at, degrees: round1(bend[at]) || 0 }));
     let most = 0;
     let where = 0;
     for (let at = 0; at <= LEAVES; at++) {
@@ -213,37 +233,36 @@ export function tracksOf(measures, trunk) {
     toePlaces.add(where);
   }
   const toeKeys = sortedToes().map((at) => {
-    const degrees = round1(bend[at]);
+    const degrees = round1(bend[at]) || 0;
     let source;
-    if (at < rises) source = `builder: the data set has no angle of the toes; straight until the heel rises, which the drawn foot does after ${at} per cent of the stride`;
-    else if (at <= LEAVES) source = `builder: the data set has no angle of the toes; bent up by as much as the drawn foot is tilted on its ball at ${at} per cent of the stride, ${Math.abs(degrees).toFixed(1)} degrees, so that they lie on the floor`;
-    else source = `builder: the data set has no angle of the toes; straight again ${TOES_BACK} per cent of the stride after the foot has left, a time that is set by the builder`;
+    if (at < rises) source = `builder: the study's model holds the toes still, so there is no angle of them; straight until the heel rises, which the drawn foot does after ${at} per cent of the stride`;
+    else if (at <= LEAVES && asked[at] < -LIMITS.toesUp) source = `builder: the study's model holds the toes still, so there is no angle of them; held at the model's limit of ${LIMITS.toesUp} degrees at ${at} per cent of the stride, where the drawn foot is tilted on its ball by ${(-asked[at]).toFixed(1)}: there the foot stands on the tips of its toes`;
+    else if (at <= LEAVES) source = `builder: the study's model holds the toes still, so there is no angle of them; bent up by as much as the drawn foot is tilted on its ball at ${at} per cent of the stride, ${Math.abs(degrees).toFixed(1)} degrees, so that they lie on the floor`;
+    else source = `builder: the study's model holds the toes still, so there is no angle of them; straight again ${TOES_BACK} per cent of the stride after the foot has left, a time that is set by the builder`;
     return { at, degrees, source };
   });
 
-  // Where the tracks pass the model's limits, from the curve as it is drawn.
-  const hipLeast = Math.min(...hipKeys.map((k) => k.degrees));
-  const hipLeastAt = hipKeys.find((k) => k.degrees === hipLeast).at;
+  // Where the tracks pass the model's limits, from the curve as it is drawn. Only the ankle's lift may: the owner
+  // session allowed it on 2026-12-09 and kept it in its approval of goal 13's plan; any other stops the tool.
+  const drawnOf = (keys) => Array.from({ length: 200 }, (_, n) => curveAt(keys, n / 2));
+  const within = [
+    ['the hip forward', drawnOf(hipKeys), (v) => v <= 130], ['the hip back', drawnOf(hipKeys), (v) => v >= -LIMITS.hipBack],
+    ['the thigh out', drawnOf(outKeys), (v) => v <= LIMITS.hipOut], ['the thigh in', drawnOf(outKeys), (v) => v >= -LIMITS.hipIn],
+    ['the thigh turned in', drawnOf(turnKeys), (v) => v <= LIMITS.hipTurnIn], ['the thigh turned out', drawnOf(turnKeys), (v) => v >= -LIMITS.hipTurnOut],
+    ['the knee bent', drawnOf(kneeKeys), (v) => v <= LIMITS.kneeBent], ['the knee stretched', drawnOf(kneeKeys), (v) => v >= -LIMITS.kneeStraight],
+    ['the ankle pointed down', drawnOf(ankleKeys), (v) => v >= -LIMITS.ankleDown],
+  ];
+  for (const [name, curve, holds] of within) if (!curve.every(holds)) throw new Error(`${name} passes this model's limit; only the ankle's lift may, on the owner session's word`);
   const ankleMost = Math.max(...ankleKeys.map((k) => k.degrees));
   const ankleMostAt = ankleKeys.find((k) => k.degrees === ankleMost).at;
-  const hipBy = round1(-hipLeast - LIMITS.hipBack);
   const ankleBy = round1(ankleMost - LIMITS.ankleUp);
   if (!(ankleBy > 0)) throw new Error('a track that is said to pass its limit does not pass it');
-  const measuredLeast = Math.min(...measures.hip.mean);
+  const ankle = legs.angles['ankle angle'];
 
   return [
-    {
-      joint: 'hip',
-      axis: 'flexion',
-      // Since goal 12 the hip stays within its slider: the pelvis's tilt draws part of what passed it before.
-      ...(hipBy > 0 ? { beyond: {
-        direction: 'back',
-        degrees: hipBy,
-        says: `Hip: the thigh goes up to ${(-hipLeast).toFixed(1)} degrees behind the upright body, ${hipBy.toFixed(1)} more than this model's hip goes by its slider (${LIMITS.hipBack}), from ${stretches((at) => curveAt(hipKeys, at) < -LIMITS.hipBack)} per cent of each leg's stride. The runners' hips were not measured that far: in the mean of the ${runners} runners the hip is stretched by ${(-measuredLeast).toFixed(1)} degrees at most, counted against the runner's own pelvis. This app draws the thigh ${COUNT} degrees further back than that measure, a number that is set by the builder and not measured, the part of a runner's forward lean that this model's pelvis, tilted by one runner's measure, does not draw. So most of what shows here as a stretch of the hip stands for the pelvis's lean.`,
-        source: `fukuchi: ${who}; the hip's least is ${measuredLeast.toFixed(2)} degrees against the pelvis at ${hipLeastAt} per cent, and the keys are that measure less the count of ${COUNT} degrees, which is set by the builder and not measured; novacheck has, in words and without degrees, that the thigh against the pelvis and the thigh against the vertical differ by the pelvis (the captions of its Figures 5 and 6c) and that the pelvis leans further forward with speed; the pass is allowed on the owner session's word of 2026-12-09`,
-      } } : {}),
-      keys: hipKeys,
-    },
+    { joint: 'hip', axis: 'flexion', keys: hipKeys },
+    { joint: 'hip', axis: 'abduction', keys: outKeys },
+    { joint: 'hip', axis: 'medial rotation', keys: turnKeys },
     { joint: 'knee', axis: 'flexion', keys: kneeKeys },
     {
       joint: 'ankle',
@@ -251,8 +270,8 @@ export function tracksOf(measures, trunk) {
       beyond: {
         direction: 'forth',
         degrees: ankleBy,
-        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => curveAt(ankleKeys, at) > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are the mean of ${runners} measured runners; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. Where the ankle's zero lies in the data set is uncertain by 3 to 5 degrees. Why the runners' ankle goes further than the reference value is not established here.`,
-        source: `fukuchi: ${who}; the ankle's most is ${Math.max(...ankle).toFixed(2)} degrees at ${ankleMostAt} per cent, as the data set counts it; its zero is unsure by 3 to 5 degrees, by the builder's comparison of the paper's table with the files; the pass is allowed on the owner session's word of 2026-12-09`,
+        says: `Ankle: while the weight is on the foot the ankle is drawn up by up to ${ankleMost.toFixed(1)} degrees, ${ankleBy.toFixed(1)} more than this model's ankle goes by its slider (${LIMITS.ankleUp}), from ${stretches((at) => curveAt(ankleKeys, at) > LIMITS.ankleUp)} per cent of each leg's stride. The ${ankleMost.toFixed(1)} are one measured runner's, the mean of his strides at two speeds; the slider's ${LIMITS.ankleUp} are a reference value for how far the joint goes. Why the runner's ankle goes further than the reference value is not established here.`,
+        source: `${who}; the ankle's most is ${Math.max(...ankle.mean).toFixed(2)} degrees at ${ankle.shape.mostAt} per cent, as the study counts it; the pass is allowed on the owner session's word of 2026-12-09, kept in its approval of goal 13's plan on 2026-12-18`,
       },
       keys: ankleKeys,
     },
@@ -304,19 +323,43 @@ export function symmetricPlaces(values, fit = FIT) {
   return [...places].sort((a, b) => a - b);
 }
 
-/** The pelvis's track, its tilt, as running.json holds it, in the app's count (src/model/pelvis.ts). */
-export function pelvisTracksOf(trunk) {
-  const who = 'one runner, subject 01, the mean of both feet\'s strides at 3 and 4 m/s, made symmetric by the builder';
+/** The pelvis's three curves in the app's count (src/model/pelvis.ts), at each per cent. */
+export function pelvisValues(trunk) {
   const tilt = trunk.angles['pelvis tilt'];
   const lean = trunk.lines.pelvis.change;
-  // The study counts the front of the pelvis up; the app counts it down.
-  const tilts = tilt.mean.map((v) => lean - (v - tilt.shape.mean));
-  const keysOf = (values, source) => symmetricPlaces(values).map((at) => ({ at, degrees: round1(values[at]), source: source(at) }));
+  return {
+    // The study counts the front of the pelvis up; the app counts it down.
+    tilt: tilt.mean.map((v) => lean - (v - tilt.shape.mean)),
+    // Both count the list with the right side down, and the rotation with the right side forward.
+    list: trunk.angles['pelvis list'].mean,
+    rotation: trunk.angles['pelvis rotation'].mean,
+  };
+}
+
+/** The pelvis's tracks, its tilt, its list and its rotation, as running.json holds them, in the app's count (src/model/pelvis.ts). */
+export function pelvisTracksOf(trunk) {
+  const who = 'one runner, subject 01, the mean of both feet\'s strides at 3 and 4 m/s, made symmetric by the builder';
+  const lean = trunk.lines.pelvis.change;
+  const values = pelvisValues(trunk);
+  // Rounded half away from nought, so that a key of the list or the rotation and its mirror half a stride later stay
+  // each other's opposite.
+  const away = (v) => Math.sign(v) * round1(Math.abs(v));
+  const keysOf = (axis, source) => symmetricPlaces(values[axis]).map((at) => ({ at, degrees: (axis === 'tilt' ? round1(values[axis][at]) : away(values[axis][at])) || 0, source: source(at) }));
   return [
     {
       joint: 'pelvis',
       axis: 'tilt',
-      keys: keysOf(tilts, (at) => `hamner: ${who}, the front of the pelvis down by ${tilts[at].toFixed(2)} degrees at ${at} per cent of the stride: ${lean.toFixed(2)} from his standing to his running by the line of his hip bones' markers (standing ${trunk.lines.pelvis.standing.toFixed(2)}, running ${trunk.lines.pelvis.running.map((v) => v.toFixed(2)).join(' and ')}), and ${(tilts[at] - lean).toFixed(2)} from the mean of the stride by the study's model`),
+      keys: keysOf('tilt', (at) => `hamner: ${who}, the front of the pelvis down by ${values.tilt[at].toFixed(2)} degrees at ${at} per cent of the stride: ${lean.toFixed(2)} from his standing to his running by the line of his hip bones' markers (standing ${trunk.lines.pelvis.standing.toFixed(2)}, running ${trunk.lines.pelvis.running.map((v) => v.toFixed(2)).join(' and ')}), and ${(values.tilt[at] - lean).toFixed(2)} from the mean of the stride by the study's model`),
+    },
+    {
+      joint: 'pelvis',
+      axis: 'list',
+      keys: keysOf('list', (at) => `hamner: ${who}, the ${values.list[at] >= 0 ? 'right' : 'left'} side of the pelvis down by ${Math.abs(values.list[at]).toFixed(2)} degrees at ${at} per cent of the stride, by the study's pelvis list`),
+    },
+    {
+      joint: 'pelvis',
+      axis: 'rotation',
+      keys: keysOf('rotation', (at) => `hamner: ${who}, the ${values.rotation[at] >= 0 ? 'right' : 'left'} side of the pelvis forward by ${Math.abs(values.rotation[at]).toFixed(2)} degrees at ${at} per cent of the stride, by the study's pelvis rotation`),
     },
   ];
 }
@@ -456,17 +499,16 @@ export function mergedTracks(own, there) {
 
 const isMain = process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1];
 if (isMain) {
-  const measures = JSON.parse(readFileSync(MEASURES, 'utf8'));
+  const legs = JSON.parse(readFileSync(LEGS, 'utf8'));
   const arms = JSON.parse(readFileSync(ARMS, 'utf8'));
   const trunk = JSON.parse(readFileSync(TRUNK, 'utf8'));
   const joints = JSON.parse(readFileSync(JOINTS, 'utf8'));
   const pelvisTracks = pelvisTracksOf(trunk);
   const trunkTracks = trunkTracksOf(trunk);
-  const tracks = [...tracksOf(measures, trunk), ...armTracksOf(arms), ...pelvisTracks, ...trunkTracks, ...neckTracksOf(joints, pelvisTracks, trunkTracks)];
-  const means = { 'hip flexion': measures.hip.mean.map((v) => v - COUNT), 'knee flexion': measures.knee.mean, 'ankle dorsiflexion': measures.ankle.mean };
+  const tracks = [...tracksOf(legs, trunk), ...armTracksOf(arms), ...pelvisTracks, ...trunkTracks, ...neckTracksOf(joints, pelvisTracks, trunkTracks)];
+  const means = { ...legValues(legs, trunk) };
   for (const [joint, axis] of ARM) means[`${joint} ${axis}`] = armValues(arms, joint, axis);
-  const tilt = trunk.angles['pelvis tilt'];
-  means['pelvis tilt'] = tilt.mean.map((v) => trunk.lines.pelvis.change - (v - tilt.shape.mean));
+  for (const [axis, values] of Object.entries(pelvisValues(trunk))) means[`pelvis ${axis}`] = values;
   for (const [axis, values] of Object.entries(trunkValues(trunk))) means[`trunk ${axis}`] = values;
   for (const track of tracks) {
     const values = means[`${track.joint} ${track.axis}`];

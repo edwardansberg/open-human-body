@@ -1,0 +1,56 @@
+# Evidence: goal 13, one runner's matched pelvis and legs in running
+
+## Slice 1: the legs and the floor
+
+Built by the builder on 2026-12-18 on `dev/feat-running-legs` after `3bd6e87`; measured on the drawn meshes in the builder's preview at 380 by 719, with running chosen.
+
+### What was built
+
+- `tools/running/legs.mjs` and `tools/running/leg-measures.json`: subject 01's hip (three angles), knee and ankle, both legs as one curve from each leg's own landing, the mean of all strides at 3 and at 4 m/s, then of the two speeds. Strides: 5 right and 6 left at 3 m/s, 6 and 6 at 4. The stride's events by the force on his plates, and his body's rise and fall by his own force. `--check` passes.
+- `tools/running/keys.mjs` writes his legs: the hip's bend less the count, the hip out and in, the hip turned, the knee, the ankle, the toes; and the pelvis's list and rotation beside its tilt. `--check` passes. Every key within 0.5 degrees of his mean.
+- `running.json`: the stride 0.702 seconds and the leaving at 35 per cent, both his, with their sources. The phases, the muscles' rows and the words are for slices 3 and 4.
+- `src/model/movement.ts`: a joint's several turns of the same points, and of the same band, are made as one turn worked out once for each share; a band point's cosine and sine are worked out once for the point and its normal. Tests in `tests/movement.test.ts` hold both to the turns made one by one.
+
+### Decisions in this slice
+
+- The count is 7.01: his pelvis's lean as his study counts it, 13.51 degrees forward on the mean, less the drawn lean, 6.5 by his markers. It is worked out from his measures; it is no measure itself. The file names it so in every key of the hip's bend.
+- The stride is 0.702 seconds, not the 0.705 of the approval. The owner's 0.705 is the mean of 0.72 and 0.69, his two times rounded first; the unrounded mean of 0.716 and 0.688 is 0.702. The file takes the measured figure.
+- The toes are held at the model's limit of 50 degrees where his foot tilts further, from 34 to 35 per cent: his foot pitches about 54 degrees as it leaves. Each such key says that the foot stands there on the tips of its toes. His own model's toes do not bend at all.
+
+### The owner's gate
+
+The owner session changed the gate on 2026-12-18 in its approval of plan-1, from its own 20 mm to 25: "My 20 mm was my number, not a measure. His own foot moves 23.9 mm by his markers while his heel is down." Measured by [trial/feet13.js](trial/feet13.js), `gate()`, as goal 12 measured the floor: the right heel bone's middle across, and the foot's heading against 0.12.0's at the same per cent ([trial/running-before-13.json](trial/running-before-13.json), the file at `c06f755`).
+
+The heel is down where the right heel bone lies within 10 mm of the floor, its least, the same rule as for his own 23.9 mm: 0 to 5 and 9 to 15 per cent of the stride. Taken as 0 to 15 whole, the figures are the same to a tenth.
+
+- The slide while the heel is down: 23.3 mm. Gate 25. Passed.
+- The pivot against 0.12.0 while the heel is down: 3.2 degrees. Gate 4. Passed.
+- The feet never cross: the least gap between them, where they overlap front to back, is 45.5 mm, at 76 per cent (0.12.0: 125.1). Passed.
+- Nothing passes through, leg against leg: `tests/watcher.test.ts`, W3, at every per cent with the new tracks. Passed.
+
+Beside it, with no gate, the whole time on the ground, 0 to 34 per cent:
+- The slide 32.4 mm; his own foot 37.1 by his markers.
+- The foot's heading turns through 15.2 degrees; his 15.7. The pivot against 0.12.0 is 3.8.
+- The heel lands 6.9 mm outward of the body's middle line (0.12.0: 77.7), and crosses it by up to 16.5 mm at 9 per cent.
+
+The same script with 0.12.0's tracks gives goal 12's own figures: landing 77.7 mm out, slide 8.4, gap 125.1, the heel 16.5 to 17.9 mm off the floor from 12 to 18 per cent. So the method measures as goal 12's did.
+
+### TD-003: the body's height
+
+By `floor()` in the same script, against his own force (`leg-measures.json`, `rise`):
+- The body lands 5.2 mm lower than it left; by his force 12.7.
+- In stance the drawn height strays from his force's by up to 28.7 mm, at the landing (0.12.0: 39.0 against the 39 runners').
+- The rise and fall over the stride: 43.2 mm drawn (0.12.0: 23.2); 81.3 by his force (84.3 at 3 m/s, 80.0 at 4).
+- The heel bone stands 7.7 to 12.8 mm off the floor from 12 to 18 per cent (0.12.0: 16.5 to 17.9).
+
+### The speed
+
+The pane was not on screen: this session was in no window, though the page was not hidden. So these are a comparison in one page, not a count. By [trial/speed13.js](trial/speed13.js), `compare`, medians of 40 frames, each the pose, the drawing and a read of one pixel.
+- Before the change to the posing: 0.12.0's tracks, pose 41.3 to 44.4 ms and frame 70.4 to 76.9 in five rounds; the new tracks 47.7 to 55.0 and 76.9 to 89.6. The hip's two new axes cost it: with them at nought the pose was 6 to 15 ms quicker.
+- After it, four rounds: the new tracks, pose 42.5 to 47.1 ms, frame 73.6 to 79.8, median 75.7. 0.12.0's tracks under the same code: 33.0 to 42.1, frame 63.1 to 77.5.
+- Against 0.12.0 as released, before the change: 75.7 ms against 72.8, within the spread of either. The plan's gate, no longer than 0.12.0's: met within the spread, by this method. Pending: the owner's count on screen, at least 12 poses a second.
+
+### Checks
+
+- `npm run check`: typecheck, every test and the build. `npm run smoke`: passed on 2026-12-18 before the last change to the posing.
+- `node tools/running/legs.mjs <zip> --check`, `keys.mjs --check`, `trunk.mjs <zip> --check`, `arms.mjs <zip> --check`: each passed.

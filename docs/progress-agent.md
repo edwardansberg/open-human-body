@@ -1,9 +1,9 @@
 # Active workstream: feat-running-legs
 
-State revision: impl-0
+State revision: impl-1
 Status: Implementing
-Current gate: Slice 1, the legs and the floor gate
-Next action: Builder: slice 1. Write `tools/running/legs.mjs` and `leg-measures.json`, his legs and the pelvis's list and rotation into running.json by `keys.mjs`, then measure the floor in the page's meshes against the owner's gate (heel down: slide at most 25 mm, pivot against 0.12.0 at most 4 degrees; the feet never cross; nothing passes through). If it fails: stop and report with pictures.
+Current gate: Slice 2, the pelvis's turn and the head
+Next action: Builder: slice 2. The neck's tool under his pelvis's list and rotation; W5, W12 and W13 (the trunk against the room, about 11.7 degrees on the drawn collarbones). Then slices 3 to 5 as plan-1 has them.
 Workspace: /docs/workstreams/active/feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -29,12 +29,13 @@ Plan-1: [plan](/docs/workstreams/active/feat-running-legs/plan.md); its facts: [
 
 ## Evidence and unresolved risks
 
-- 2026-12-18, builder, node outside the app, boxes not meshes (0.12.0 measured alike: within 2 to 9 mm of the page, heel heights 8 mm lower): this model's legs under his mean angles, the recommended count of 7.01, measured as goal 12 measured the floor. Over the time on the ground: slide 33.2 mm, pivot against 0.12.0 4.1 degrees. While the heel is down: 21.6 mm and 3.2. The feet do not cross (least gap 35.8 mm). Rise and fall 47.3 mm (0.12.0 alike 25.2; his force 84.3 and 80). Question 1 of the plan; no fallback chosen.
-- 2026-12-18, his own foot by his markers: 37.1 mm and 15.7 degrees over the time on the ground; 23.9 mm and 1.6 while his heel is down.
+- 2026-12-18, builder, slice 1 on the page's meshes ([evidence](/docs/workstreams/active/feat-running-legs/evidence.md)): the owner's gate passed. While the heel is down: slide 23.3 mm (gate 25), pivot against 0.12.0 3.2 degrees (gate 4). The feet never cross (least gap 45.5 mm); W3 leg against leg passed. The whole time on the ground: slide 32.4 mm, his own foot 37.1.
+- 2026-12-18, TD-003 against his force: lands 5.2 mm lower than it left (his 12.7); rise and fall 43.2 drawn, 81.3 by his force; heel 7.7 to 12.8 mm off the floor in mid-stance.
+- 2026-12-18, speed, pane not on screen, a comparison only: the hip's two new axes cost 6 to 15 ms a pose; the posing now makes a joint's turns of the same points as one. Frame 75.7 ms against 0.12.0's 72.8, within the spread. Pending: the owner's count on screen.
+- 2026-12-18: the stride 0.702 s, his unrounded mean, not the approval's 0.705; the toes held at their limit of 50 degrees at 34 to 35 per cent, where his foot tilts about 54.
 - Review of plan-1 by two readers: 27 findings, answered in the review file; the plan's figures were measured again before the handover.
-- Risk: this model's ankle axis lies about 24 degrees from his, seen from above; it likely adds to the pivot.
-- Risk: the slide while the heel is down is at the gate's edge by a rough test; the page decides.
+- Risk: this model's ankle axis lies about 24 degrees from his, seen from above; the pivot passed with it.
 
 ## Human review and next gate
 
-The owner session approves the plan or sends it back. Nothing is drawn in the app before that.
+The owner session's count on screen and its acceptance, at the handover after slice 5. Release 0.13.0 only after it.

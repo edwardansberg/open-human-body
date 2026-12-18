@@ -626,7 +626,8 @@ function bendLimbs(rest: Float32Array, out: Float32Array, turns: readonly Turn[]
   };
   const offset = new Float32Array(3);
   const lifted = new Float32Array(3);
-  for (const { joint, axis, angle, shares, span, carriesEnds, carried } of turns) {
+  for (let t = 0; t < turns.length; t++) {
+    const { joint, axis, angle, shares, span, carriesEnds, carried } = turns[t]!;
     if (angle === 0) continue;
     const origin = joint.pivot ?? joint.point;
     const carriedAt = (k: number) => (!carried ? 0 : typeof carried.shares === 'number' ? carried.shares : carried.shares[k]!);
@@ -646,6 +647,16 @@ function bendLimbs(rest: Float32Array, out: Float32Array, turns: readonly Turn[]
       points[i + 1] = y + (1 - along) * (points[i + 1]! - y) + along * (lifted[1]! - carried.end[1]);
       points[i + 2] = z + (1 - along) * (points[i + 2]! - z) + along * (lifted[2]! - carried.end[2]);
     };
+    if (span && !carried) {
+      // The joint's next turns of the same band, with nothing carried: made as one, so each point is gone over once.
+      let last = t;
+      while (last + 1 < turns.length && turns[last + 1]!.joint === joint && turns[last + 1]!.span === span && !turns[last + 1]!.carried) last++;
+      if (last > t) {
+        bandTogether(rest, out, turns.slice(t, last + 1), origin, span, endOf, restNormals && outNormals ? outNormals : undefined);
+        t = last;
+        continue;
+      }
+    }
     if (span) {
       // A band between two ends: each point keeps its place along the line from the one end to the other, and its place beside the line turns by its share of the angle.
       const end = endOf(span);
@@ -654,28 +665,53 @@ function bendLimbs(rest: Float32Array, out: Float32Array, turns: readonly Turn[]
       const ez = end[2]!;
       move(end, 0, angle, carriedAt(span.far));
       const [fx, fy, fz] = span.from;
-      const banded = (points: Float32Array, i: number, f: number, along = 0) => {
+      // The offset from the line turns by the point's share of the angle; its cosine and sine are given.
+      const banded = (points: Float32Array, i: number, f: number, cos: number, sin: number) => {
         offset[0] = points[i]! - (fx + f * (ex - fx));
         offset[1] = points[i + 1]! - (fy + f * (ey - fy));
         offset[2] = points[i + 2]! - (fz + f * (ez - fz));
-        turnInPlace(offset, 0, origin, axis, angle * f * (1 - along), true);
+        turnByCosSin(offset, 0, origin, axis, cos, sin, true);
         points[i] = fx + f * (end[0]! - fx) + offset[0]!;
         points[i + 1] = fy + f * (end[1]! - fy) + offset[1]!;
         points[i + 2] = fz + f * (end[2]! - fz) + offset[2]!;
       };
       // The far ends of the part's other bands go as the points beside them go.
-      for (const other of carriesEnds ?? []) if (other.share !== 0) banded(endOf(other.span), 0, other.share);
+      for (const other of carriesEnds ?? []) if (other.share !== 0) banded(endOf(other.span), 0, other.share, Math.cos(angle * other.share), Math.sin(angle * other.share));
+      // The point and its normal turn by the same angle, and neighbouring points often by the same: worked out once.
+      let held = NaN;
+      let cos = 1;
+      let sin = 0;
       for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
         const f = span.run[k]!;
         if (f === 0) continue;
-        const along = carriedAt(k);
-        banded(out, i, f, along);
-        if (restNormals && outNormals) turnInPlace(outNormals, i, origin, axis, angle * f * (1 - along), true);
+        const by = angle * f * (1 - carriedAt(k));
+        if (by !== held) {
+          held = by;
+          cos = Math.cos(by);
+          sin = Math.sin(by);
+        }
+        banded(out, i, f, cos, sin);
+        if (restNormals && outNormals) turnByCosSin(outNormals, i, origin, axis, cos, sin, true);
       }
       continue;
     }
     for (const other of carriesEnds ?? []) if (other.share !== 0) move(endOf(other.span), 0, angle * other.share, carriedAt(other.span.far));
     if (shares === 0) continue;
+    // The joint's next turns of the same points, one after the other about the same place: a hip that bends, turns
+    // out and turns in. They are made as one turn, worked out once for each share, so the points are gone over once.
+    if (!carried) {
+      let last = t;
+      while (last + 1 < turns.length && sameWay(turns[last + 1]!, turns[t]!)) last++;
+      if (last > t) {
+        for (let u = t + 1; u <= last; u++) {
+          const next = turns[u]!;
+          for (const other of next.carriesEnds ?? []) if (other.share !== 0) turnInPlace(endOf(other.span), 0, origin, next.axis, next.angle * other.share);
+        }
+        turnTogether(rest, out, turns.slice(t, last + 1), origin, shares, restNormals && outNormals ? outNormals : undefined);
+        t = last;
+        continue;
+      }
+    }
     if (carried) {
       for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
         const share = typeof shares === 'number' ? shares : shares[k]!;
@@ -700,6 +736,139 @@ function bendLimbs(rest: Float32Array, out: Float32Array, turns: readonly Turn[]
       }
       turnByCosSin(out, i, origin, axis, cos, sin);
       if (restNormals && outNormals) turnByCosSin(outNormals, i, origin, axis, cos, sin, true);
+    }
+  }
+}
+
+/**
+ * Several turns of one band about one joint, nothing carried, made as one. Each turn moves the band's far end and
+ * turns each point's offset from the line between its ends by the point's share of the angle; the offsets' turns
+ * are put together into one matrix for each share, and each point is placed once from the line as it is at the end.
+ * The far ends of the part's other bands go turn by turn, as one turn alone moves them.
+ */
+function bandTogether(rest: Float32Array, out: Float32Array, turns: readonly Turn[], origin: Vec3, span: Span, endOf: (span: Span) => Float32Array, normals?: Float32Array): void {
+  const end = endOf(span);
+  const [fx, fy, fz] = span.from;
+  const sx = end[0]!;
+  const sy = end[1]!;
+  const sz = end[2]!;
+  const offset = new Float32Array(3);
+  for (const { axis, angle, carriesEnds } of turns) {
+    if (angle === 0) continue;
+    const ex = end[0]!;
+    const ey = end[1]!;
+    const ez = end[2]!;
+    turnInPlace(end, 0, origin, axis, angle);
+    for (const other of carriesEnds ?? []) {
+      if (other.share === 0) continue;
+      const f = other.share;
+      const points = endOf(other.span);
+      offset[0] = points[0]! - (fx + f * (ex - fx));
+      offset[1] = points[1]! - (fy + f * (ey - fy));
+      offset[2] = points[2]! - (fz + f * (ez - fz));
+      turnInPlace(offset, 0, origin, axis, angle * f, true);
+      points[0] = fx + f * (end[0]! - fx) + offset[0]!;
+      points[1] = fy + f * (end[1]! - fy) + offset[1]!;
+      points[2] = fz + f * (end[2]! - fz) + offset[2]!;
+    }
+  }
+  const m = new Float64Array(9);
+  const r = new Float64Array(9);
+  const p = new Float64Array(9);
+  const matrixAt = (share: number) => {
+    m.fill(0);
+    m[0] = m[4] = m[8] = 1;
+    for (const { axis, angle } of turns) {
+      if (angle === 0) continue;
+      rotationInto(r, axis, angle * share);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) p[i * 3 + j] = r[i * 3]! * m[j]! + r[i * 3 + 1]! * m[3 + j]! + r[i * 3 + 2]! * m[6 + j]!;
+      m.set(p);
+    }
+  };
+  const ex = end[0]!;
+  const ey = end[1]!;
+  const ez = end[2]!;
+  let held = NaN;
+  for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
+    const f = span.run[k]!;
+    if (f === 0) continue;
+    if (f !== held) {
+      held = f;
+      matrixAt(f);
+    }
+    const vx = out[i]! - (fx + f * (sx - fx));
+    const vy = out[i + 1]! - (fy + f * (sy - fy));
+    const vz = out[i + 2]! - (fz + f * (sz - fz));
+    out[i] = fx + f * (ex - fx) + m[0]! * vx + m[1]! * vy + m[2]! * vz;
+    out[i + 1] = fy + f * (ey - fy) + m[3]! * vx + m[4]! * vy + m[5]! * vz;
+    out[i + 2] = fz + f * (ez - fz) + m[6]! * vx + m[7]! * vy + m[8]! * vz;
+    if (normals) {
+      const nx = normals[i]!;
+      const ny = normals[i + 1]!;
+      const nz = normals[i + 2]!;
+      normals[i] = m[0]! * nx + m[1]! * ny + m[2]! * nz;
+      normals[i + 1] = m[3]! * nx + m[4]! * ny + m[5]! * nz;
+      normals[i + 2] = m[6]! * nx + m[7]! * ny + m[8]! * nz;
+    }
+  }
+}
+
+/** The matrix of a turn about a direction through nought, by an angle, into `r`, row by row. */
+function rotationInto(r: Float64Array, axis: Vec3, angle: number): void {
+  const c = Math.cos(angle);
+  const s = Math.sin(angle);
+  const k = 1 - c;
+  const [x, y, z] = axis;
+  r[0] = c + x * x * k; r[1] = x * y * k - z * s; r[2] = x * z * k + y * s;
+  r[3] = y * x * k + z * s; r[4] = c + y * y * k; r[5] = y * z * k - x * s;
+  r[6] = z * x * k - y * s; r[7] = z * y * k + x * s; r[8] = c + z * z * k;
+}
+
+/** Whether a turn goes with the one before it: the same joint, the same points by the same shares, nothing carried and no band. */
+function sameWay(next: Turn, first: Turn): boolean {
+  return next.joint === first.joint && next.shares === first.shares && !next.span && !next.carried;
+}
+
+/**
+ * Several turns about one place, each of the same points by the same shares, made as one: for each share the turns
+ * are put together into one matrix, the first turn applied first, and each point is turned once.
+ */
+function turnTogether(rest: Float32Array, out: Float32Array, turns: readonly Turn[], origin: Vec3, shares: Shares, normals?: Float32Array): void {
+  const m = new Float64Array(9);
+  const r = new Float64Array(9);
+  const p = new Float64Array(9);
+  const matrixAt = (share: number) => {
+    m.fill(0);
+    m[0] = m[4] = m[8] = 1;
+    for (const { axis, angle } of turns) {
+      if (angle === 0) continue;
+      rotationInto(r, axis, angle * share);
+      for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) p[i * 3 + j] = r[i * 3]! * m[j]! + r[i * 3 + 1]! * m[3 + j]! + r[i * 3 + 2]! * m[6 + j]!;
+      m.set(p);
+    }
+  };
+  const [ox, oy, oz] = origin;
+  let held = NaN;
+  for (let i = 0, k = 0; i < rest.length; i += 3, k++) {
+    const share = typeof shares === 'number' ? shares : shares[k]!;
+    if (share === 0) continue;
+    if (share !== held) {
+      held = share;
+      matrixAt(share);
+    }
+    const vx = out[i]! - ox;
+    const vy = out[i + 1]! - oy;
+    const vz = out[i + 2]! - oz;
+    out[i] = m[0]! * vx + m[1]! * vy + m[2]! * vz + ox;
+    out[i + 1] = m[3]! * vx + m[4]! * vy + m[5]! * vz + oy;
+    out[i + 2] = m[6]! * vx + m[7]! * vy + m[8]! * vz + oz;
+    if (normals) {
+      const nx = normals[i]!;
+      const ny = normals[i + 1]!;
+      const nz = normals[i + 2]!;
+      normals[i] = m[0]! * nx + m[1]! * ny + m[2]! * nz;
+      normals[i + 1] = m[3]! * nx + m[4]! * ny + m[5]! * nz;
+      normals[i + 2] = m[6]! * nx + m[7]! * ny + m[8]! * nz;
     }
   }
 }

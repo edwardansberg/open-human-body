@@ -561,16 +561,17 @@ describe('running, as the file has it', () => {
   it('moves the legs, the arms and the trunk, and nothing that the model lacks', () => {
     expect(tracks.notShown).toEqual([]);
     expect(tracks.whole.map((t) => `${t.joint} ${t.axis}`)).toEqual(['trunk flexion', 'trunk lateral flexion', 'trunk rotation', 'neck flexion', 'neck lateral flexion', 'neck rotation']);
-    expect(tracks.pelvis.map((t) => `${t.joint} ${t.axis}`)).toEqual(['pelvis tilt']);
-    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'shoulder medial rotation', 'elbow flexion', 'forearm pronation']);
+    expect(tracks.pelvis.map((t) => `${t.joint} ${t.axis}`)).toEqual(['pelvis tilt', 'pelvis list', 'pelvis rotation']);
+    expect(tracks.sided.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'hip abduction', 'hip medial rotation', 'knee flexion', 'ankle dorsiflexion', 'toes flexion', 'big-toe flexion', 'shoulder flexion', 'shoulder abduction', 'shoulder medial rotation', 'elbow flexion', 'forearm pronation']);
   });
 
   it('swings each arm against the leg of the other side, as the one runner did', () => {
     const at = Array.from({ length: 100 }, (_, i) => i);
     const most = (jointId: string, axis: string, sign: 1 | -1) => at.reduce((best, i) => (sign * turn(i, jointId, axis) > sign * turn(best, jointId, axis) ? i : best), 0);
-    // Furthest back together with the thigh of the other side; furthest forward 8 per cent before it, the named exception.
+    // Furthest back together with the thigh of the other side; furthest forward 4 per cent before it. Since goal 13
+    // both the arm and the leg are his.
     expect(Math.abs(most('right-shoulder', 'flexion', -1) - most('left-hip', 'flexion', -1))).toBeLessThanOrEqual(2);
-    expect(most('left-hip', 'flexion', 1) - most('right-shoulder', 'flexion', 1)).toBe(8);
+    expect(most('left-hip', 'flexion', 1) - most('right-shoulder', 'flexion', 1)).toBe(4);
     for (const i of at) {
       // The upper arm stays behind its place at rest and within the shoulder's reach; the elbow opens and closes.
       expect(turn(i, 'right-shoulder', 'flexion')).toBeGreaterThanOrEqual(-45);
@@ -649,48 +650,56 @@ describe('running, as the file has it', () => {
   });
 
   it('lands on the right foot at 0 and on the left half a stride later, with the knee bent most in swing', () => {
-    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(30.5, 6);
-    expect(turn(0, 'right-knee', 'flexion')).toBeCloseTo(11.2, 6);
-    expect(turn(0, 'right-ankle', 'dorsiflexion')).toBeCloseTo(4, 6);
-    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(30.5, 6);
-    expect(turn(68, 'right-knee', 'flexion')).toBeCloseTo(106.5, 6);
-    expect(turn(18, 'left-knee', 'flexion')).toBeCloseTo(106.5, 6);
+    expect(turn(0, 'right-hip', 'flexion')).toBeCloseTo(26.7, 6);
+    expect(turn(0, 'right-hip', 'abduction')).toBeCloseTo(-7.5, 6);
+    expect(turn(0, 'right-hip', 'medial rotation')).toBeCloseTo(3.3, 6);
+    expect(turn(0, 'right-knee', 'flexion')).toBeCloseTo(10.8, 6);
+    expect(turn(0, 'right-ankle', 'dorsiflexion')).toBeCloseTo(2.7, 6);
+    expect(turn(50, 'left-hip', 'flexion')).toBeCloseTo(26.7, 6);
+    expect(turn(50, 'left-hip', 'abduction')).toBeCloseTo(-7.5, 6);
+    expect(turn(66, 'right-knee', 'flexion')).toBeCloseTo(104.9, 6);
+    expect(turn(16, 'left-knee', 'flexion')).toBeCloseTo(104.9, 6);
   });
 
-  it('leaves the ground twice in a stride: a foot is on it for 36 per cent, and a stride takes 0.7 seconds', () => {
-    expect(running.strideSeconds.value).toBe(0.7);
+  it('leaves the ground twice in a stride: a foot is on it for 35 per cent, and a stride takes 0.702 seconds, as the one runner\'s', () => {
+    expect(running.strideSeconds.value).toBe(0.702);
+    expect(running.strideSeconds.source).toMatch(/^hamner: /);
+    expect(running.ground!.source).toMatch(/^hamner: /);
     expect(onGround(running, 10)).toEqual(['right']);
-    expect(onGround(running, 36)).toEqual([]);
+    expect(onGround(running, 34.5)).toEqual(['right']);
+    expect(onGround(running, 35)).toEqual([]);
     expect(onGround(running, 49.5)).toEqual([]);
     expect(onGround(running, 60)).toEqual(['left']);
     expect(onGround(running, 90)).toEqual([]);
-    expect(floatsOf(running).map((f) => f.length)).toEqual([14, 14]);
+    expect(floatsOf(running).map((f) => f.length)).toEqual([15, 15]);
   });
 
-  it('takes the ankle 10.5 degrees past the model\'s limit and says so; the hip stays within its slider since the pelvis leans; no other track passes a limit', () => {
-    expect(Math.min(...track('hip').keys.map((k) => k.degrees))).toBe(-14);
+  it('takes the ankle 11.2 degrees past the model\'s limit and says so; the hip stays within its slider since the pelvis leans; no other track passes a limit', () => {
+    expect(Math.min(...track('hip').keys.map((k) => k.degrees))).toBe(-15.5);
     for (let at = 0; at < 100; at += 0.5) expect(curveAt(track('hip').keys, at), `hip at ${at}`).toBeGreaterThanOrEqual(-17);
     expect(track('hip').beyond).toBeUndefined();
-    expect(Math.max(...track('ankle').keys.map((k) => k.degrees))).toBe(23.5);
-    expect(track('ankle').beyond).toMatchObject({ direction: 'forth', degrees: 10.5 });
+    expect(Math.max(...track('ankle').keys.map((k) => k.degrees))).toBe(24.2);
+    expect(track('ankle').beyond).toMatchObject({ direction: 'forth', degrees: 11.2 });
     expect(running.tracks.filter((t) => t.beyond).map((t) => t.joint)).toEqual(['ankle']);
     const lines = beyondWords(tracks, running);
     expect(lines.length).toBe(1);
-    expect(lines[0]).toMatch(/^Ankle: .*23\.5 degrees, 10\.5 more than .*\(13\), from 12 to 27\.5 per cent.*uncertain by 3 to 5 degrees.*not established/);
+    expect(lines[0]).toMatch(/^Ankle: .*24\.2 degrees, 11\.2 more than .*\(13\), from 10 to 25\.5 per cent.*one measured runner's.*not established/);
     // The stretch that the line names is all of it, at every step of the stride's slider.
-    for (let at = 0; at < 100; at += 0.5) expect(curveAt(track('ankle').keys, at) > 13, `ankle at ${at}`).toBe(at >= 12 && at <= 27.5);
+    for (let at = 0; at < 100; at += 0.5) expect(curveAt(track('ankle').keys, at) > 13, `ankle at ${at}`).toBe(at >= 10 && at <= 25.5);
     // Walking passes no limit and says nothing of the kind.
     const walking = ANIMATIONS.find((a) => a.id === 'walking')!;
     expect(walking.tracks.some((t) => t.beyond)).toBe(false);
     expect(beyondWords(sortTracks(walking, has), walking)).toEqual([]);
   });
 
-  it('cites the data set for every key of hip, knee and ankle, the hip\'s with the count taken off; the toes are the builder\'s and stay within their limit', () => {
-    for (const joint of ['hip', 'knee', 'ankle']) for (const k of track(joint).keys) expect(k.source, `${joint} at ${k.at}`).toMatch(/^fukuchi: the mean of 39 runners at 3\.5 m\/s/);
-    for (const k of track('hip').keys) expect(k.source, `hip at ${k.at}`).toContain('less the count of 7.5 degrees that is set by the builder');
+  it('cites the one runner for every key of hip, knee and ankle, the hip\'s bend with the count taken off; the toes are the builder\'s and stay within their limit', () => {
+    const legTracks = running.tracks.filter((t) => ['hip', 'knee', 'ankle'].includes(t.joint));
+    expect(legTracks.map((t) => `${t.joint} ${t.axis}`)).toEqual(['hip flexion', 'hip abduction', 'hip medial rotation', 'knee flexion', 'ankle dorsiflexion']);
+    for (const t of legTracks) for (const k of t.keys) expect(k.source, `${t.joint} ${t.axis} at ${k.at}`).toMatch(/^hamner: one runner, subject 01, the mean of both legs' strides at 3 and 4 m\/s/);
+    for (const k of track('hip').keys) expect(k.source, `hip at ${k.at}`).toContain('less the count of 7.01 degrees: his pelvis\'s lean less the drawn lean');
     for (const joint of ['toes', 'big-toe']) {
       for (const k of track(joint).keys) {
-        expect(k.source, `${joint} at ${k.at}`).toMatch(/^builder: the data set has no angle of the toes/);
+        expect(k.source, `${joint} at ${k.at}`).toMatch(/^builder: the study's model holds the toes still, so there is no angle of them/);
         expect(k.degrees, `${joint} at ${k.at}`).toBeGreaterThanOrEqual(-50);
         expect(k.degrees, `${joint} at ${k.at}`).toBeLessThanOrEqual(0);
       }

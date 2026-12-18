@@ -195,6 +195,7 @@ function frame(at, count, withSway) {
     out[side] = {
       across: outward * (heel[0] - centre[0]) * 1000,
       heading: outward * Math.atan2(ball[0] - heel[0], ball[2] - heel[2]) / DEG,
+      pitch: Math.atan2(heel[1] - ball[1], Math.hypot(ball[0] - heel[0], ball[2] - heel[2])) / DEG,
       lowest: Math.min(...corners.map((c) => c[1])),
       heelLowest: Math.min(...heelCorners.map((c) => c[1])),
       x: [Math.min(...corners.map((c) => c[0])), Math.max(...corners.map((c) => c[0]))],
@@ -275,6 +276,12 @@ function report(title, m) {
   console.log(`  while the heel bone is within 10 mm of the floor (${m.heelDown.length ? `${m.heelDown[0]} to ${m.heelDown[m.heelDown.length - 1]}` : 'never'}): slide ${m.heelDown.length ? span(right(m.heelDown, 'across')) : '-'} mm; pivot against 0.12.0 ${m.heelDown.length ? span(against(m.heelDown)) : '-'}; the heading's own range ${m.heelDown.length ? span(right(m.heelDown, 'heading')) : '-'} degrees`);
   console.log(`  the landing: the right heel bone's middle ${r1(m.rows[0].right.across)} mm outward; the feet's least gap across, box edge to box edge, ${r1(m.leastGap)} mm at ${m.gapAt}`);
   console.log(`  the body's rise and fall over the whole stride, floats drawn as the app draws them: ${span(m.lift)} mm; the right heel bone at 12 to 18 per cent ${r1(Math.min(...heelOff))} to ${r1(Math.max(...heelOff))} mm above the floor`);
+}
+if (process.env.FLOOR13_PITCH) {
+  // A diagnosis: the right foot's pitch in the room, heel above ball positive, less its pitch at rest, from 25 to 40 per cent.
+  const rest = restFoot.right.pitch;
+  const his = measure("his model's zero", false, 35, 0.705);
+  for (const [name, m] of [['0.12.0', before], ['his, the count of the run', his]]) console.log(`pitch, ${name}: ${[25, 28, 30, 32, 34, 35, 36, 38].map((at) => `${at}: ${r1(m.rows[at].right.pitch - rest)}`).join(', ')}`);
 }
 report('0.12.0 as released, near enough (the 39 runners\' means, the hip less 7.5, the pelvis tilted only, leaving at 36, 0.7 s)', before);
 const LEAVES = 35; // his foot leaves at 35 per cent, the mean of 36.38 and 33.55
