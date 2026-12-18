@@ -1,7 +1,7 @@
 // Goal 13's survey before the plan: what subject 01's file says about his legs, his standing pose, his foot on the
 // treadmill and his body's rise and fall. It prints figures; it writes nothing.
 //
-//   node docs/workstreams/active/feat-running-legs/trial/survey13.mjs <Subject01-latest.zip>
+//   node docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/survey13.mjs <Subject01-latest.zip>
 //
 // The file is read by tools/running/arms.mjs: its checksum first, then its files as plain text in memory. Nothing of
 // it is unpacked to the disk or run. The repository's root is found by going up to package.json, so the script

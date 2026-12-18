@@ -2,7 +2,7 @@
 // angles under his pelvis, at every per cent of the stride, worked out in node from the model's own files. Nothing is
 // drawn in the app; no file of the app is changed. It prints figures; it writes nothing.
 //
-//   node docs/workstreams/active/feat-running-legs/trial/floor13.mjs <Subject01-latest.zip>
+//   node docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/floor13.mjs <Subject01-latest.zip>
 //
 // How the model is turned, as the app does it (src/model/movement.ts, src/model/pelvis.ts):
 // - each joint turns about its point and its axes as they lie at rest (public/data/joints.json); the far joints

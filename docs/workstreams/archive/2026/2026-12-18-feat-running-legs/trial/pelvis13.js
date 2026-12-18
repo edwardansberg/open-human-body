@@ -1,5 +1,5 @@
 // Goal 13, slice 2: W12, the pelvis's drop and turn as drawn. Not part of the app. In the builder's preview, with
-// running chosen: `const P = await import('/docs/workstreams/active/feat-running-legs/trial/pelvis13.js')`, then
+// running chosen: `const P = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/pelvis13.js')`, then
 // `await P.pelvis()`. It reads the app's private fields, which only an unminified build has.
 //
 // Each hip bone's front point (its point furthest forward at rest, near the front of the iliac crest) is followed as

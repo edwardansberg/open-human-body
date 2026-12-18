@@ -1,6 +1,6 @@
 // Goal 13, slice 1: the floor under subject 01's own legs, measured on the drawn meshes, as goal 12 measured it (its
 // trial/pelvis12.js). Not part of the app and not loaded by it. In the builder's preview, with running chosen:
-//   const F = await import('/docs/workstreams/active/feat-running-legs/trial/feet13.js')
+//   const F = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/feet13.js')
 //   await F.gate()     the owner's gate and the figures beside it
 //   await F.floor()    TD-003's misfit, against his own force
 // It reads the app's private fields, which only an unminified build has.
@@ -76,7 +76,7 @@ export async function feet(step = 1) {
 /** The same with the tracks of 0.12.0, then the file's own again. */
 export async function before(step = 1) {
   const app = window.ohb;
-  const old = await (await fetch('/docs/workstreams/active/feat-running-legs/trial/running-before-13.json')).json();
+  const old = await (await fetch('/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/running-before-13.json')).json();
   const stride = app.stride;
   const kept = stride.tracks;
   const sort = (animation) => {

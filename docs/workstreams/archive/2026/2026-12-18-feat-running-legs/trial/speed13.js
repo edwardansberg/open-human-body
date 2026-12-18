@@ -1,6 +1,6 @@
 // Goal 13, slice 1: what one runner's legs cost a frame against 0.12.0's tracks, in the same page. Not part of the app.
 // In the builder's preview, with running chosen:
-//   const S = await import('/docs/workstreams/active/feat-running-legs/trial/speed13.js')
+//   const S = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/speed13.js')
 //   await S.compare(3)   rounds of 40 frames each, 0.12.0's tracks and the file's, one after the other
 // A frame is the pose, the drawing, and a read of one pixel that waits until the graphics card has finished, as goal
 // 12 measured it (its trial/speed12.js). Medians in ms. A pane that is not on screen gives a comparison, not a count.
@@ -30,7 +30,7 @@ export function frame(n = 40) {
 /** 0.12.0's tracks (running-before-13.json beside this file), each axis that they lack played as nought, then the file's. */
 export async function compare(rounds = 3) {
   const app = window.ohb;
-  const old = await (await fetch('/docs/workstreams/active/feat-running-legs/trial/running-before-13.json')).json();
+  const old = await (await fetch('/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/running-before-13.json')).json();
   const stride = app.stride;
   const kept = stride.tracks;
   const sort = (animation) => {

@@ -1,5 +1,5 @@
 // W10's sheets for goal 13, drawn in the page of the builder's preview, never by the app:
-//   const t = await import('/docs/workstreams/active/feat-running-legs/trial/w10-13.js');
+//   const t = await import('/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/trial/w10-13.js');
 //   await t.sheets('http://127.0.0.1:5199')
 // Running only, at the size the page has (380 by 719 for the human's window). Eight places of the stride from the side,
 // the front and above, each view on one sheet of four by two, places in order from the top left; and a run of sixteen

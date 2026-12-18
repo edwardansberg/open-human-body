@@ -958,3 +958,13 @@ The plan made the play's speed on screen the final word, and the builder's pane 
 The fresh reader saw running's trunk as upright. The bones, measured at the same places, lean 9 to 11 degrees, twice as far as before the goal. Neither is wrong about what it measured. A reader's look and a measure answer different questions, and the evidence holds both without choosing; the owner made it an open question (TD-016).
 
 A second reader of the change found eleven lines that still told the old state, some in files the slices had not touched: the licences, the architecture page, a note on the toes. A search by matter, as note 105 found, would have caught them; the slices searched by the words they changed.
+
+### 109. A gate the owner set by its own number was moved to the runner's own, and the last word went to a reader of pictures again
+
+2026-12-18, goal 13. `plan.md`, `evidence.md`, `checkpoint.md`. Kind: Worked, Open question.
+
+The owner's first floor gate, 20 mm, was its own number; the plan's early test in node put the slide at the edge of it, and the plan said so before a line was drawn. The owner moved the gate to the runner's own foot, 23.9 mm, with a margin, and wrote why. A gate that names its source can be moved for a reason; one that does not could only be met or missed.
+
+Every reader of pictures since goal 11 has said that running shows no flight. Each time the measure says the feet are in the air, and each time by a few millimetres that a small window draws as two pixels. The evidence holds both, and no number was moved to make the picture agree; whether a person sees a run is still open (TD-003).
+
+The pane was hidden again for the whole goal, and the speed on screen went to the owner's estimate. Two goals in a row, the one check that needs a person's screen was the one left open.

@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Twelve active items and four resolved, 2026-12-18
+Status: Thirteen active items and four resolved, 2026-12-18
 
-Last substantive update: 2026-12-18, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it, TD-015 resolved, awaiting the owner session's acceptance. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -43,7 +43,7 @@ Problem and impact: since goal 13 running's legs are one runner's, subject 01 of
 Accepted remedy: none now.
 Reason for postponement: goal 13 drew his legs and measured the misfit; making the height fit is no part of it. The owner session's approval of goal 13's plan, 2026-12-18: "TD-003 rewritten from the measured height".
 Revisit trigger: a user or the owner finds the running body's height misleading; a goal that gives the body a height of its own, as his model's pelvis has; before version 1.0.
-Evidence: goal 13's [evidence](workstreams/active/feat-running-legs/evidence.md), "Slice 1", "TD-003: the body's height"; goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "Slice 2", the floor.
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 1", "TD-003: the body's height"; goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "Slice 2", the floor.
 Dependencies and cautions: why the height does not fit is not established. Possible reasons, not told apart: this model wears no shoe; its ankle turns about another axis than his, about 24 degrees from his seen from above; the force gives the height of the body's centre, not of the pelvis; and the floor holds the lowest foot bone, not a heel pad or a sole. His own model moves his pelvis up and down; this model's body is placed by its feet.
 
 ### TD-004: The times of running's muscles rest on one paper's words
@@ -159,16 +159,28 @@ Revisit trigger: a user or the owner finds the lean misleading; a further reader
 Evidence: goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "W10: a fresh reader's look", fault 2.
 Dependencies and cautions: no angle may be chosen to make the picture read as leaning; the lean is the runner's measure.
 
+### TD-017: Running's foot turns outward late in stance, where the runner's turned inward
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-18
+Problem and impact: running's ankle turns about this model's own axis, which lies about 24 degrees from the ankle axis of the runner's model, seen from above, and his ankle's angle is put on it as it is. So from the middle of stance to the last per cent on the ground the drawn foot turns 15.2 degrees outward, from 19.2 to 34.4, where his heel-to-toe line turned about 16 inward. The model's foot also stands turned outward at rest, 24.8 degrees. A watcher who looks at the foot from above sees it swing out as the heel rises. The app says so under "Not shown".
+Accepted remedy: none now. A way that was tried: his ankle's turn shared onto this model's ankle and sole axes as the nearest pair, which left the foot's heading changing by 17.8 degrees over the time on the ground; no remedy.
+Reason for postponement: the owner session, 2026-12-18, at the acceptance of goal 13: "It stays under "Not shown". Put it into the debt register if it is not there."
+Revisit trigger: an ankle joint of this model whose axis can be set apart from the slider's; a user or the owner finds the foot's turn misleading.
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 4", the right foot's heading, and its [sources](workstreams/archive/2026/2026-12-18-feat-running-legs/sources.md), the ankle's axis.
+Dependencies and cautions: the floor gate held with this axis, a pivot of 3.2 degrees against 0.12.0 while the heel is down. A change of the ankle's axis moves the standing foot and needs the floor measured again.
+
 ## Resolved or Closed Debt
 
 ### TD-015: The meaning of the running data set's hipAngX and hipAngY was taken from the data and the floor, not from the paper
 
-State: Resolved, 2026-12-18, goal 13; the owner session's acceptance pending
+State: Resolved, 2026-12-18, goal 13, accepted by the owner session at `c00a38e`
 Area: predefined movements, running; `tools/running/measures.json`
 Problem: the 39 runners' data set gives the hip in three columns, and which movement X and Y are and how they are signed, the files do not say. No choice of signs kept the standing foot still under one runner's pelvis, so running's hip moved forwards and back only, and the pelvis did not drop or turn.
 Remedy: goal 13 draws the legs from the one runner's own file, whose model names each angle and its sign, on the human's "Yes, use his legs" of 2026-12-18. The pelvis drops and turns as his did, and the standing foot passed the owner session's gate on the drawn meshes: while the heel is down it slides 23.3 mm (gate 25) and pivots 3.2 degrees against 0.12.0 (gate 4).
 What stays: X and Y of the 39 runners are kept in `tools/running/measures.json` as read in goal 12, `hipSideways` and `hipTurn`, and are not drawn; their meaning is still the builder's reading.
-Evidence: goal 13's [evidence](workstreams/active/feat-running-legs/evidence.md), "Slice 1"; goal 12's [sources](workstreams/archive/2026/2026-12-18-feat-running-trunk/sources.md), "The 39 runners' hip columns X and Y".
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 1"; goal 12's [sources](workstreams/archive/2026/2026-12-18-feat-running-trunk/sources.md), "The 39 runners' hip columns X and Y".
 
 ### TD-013: What the running arms' study holds of the trunk and the pelvis was not opened
 
