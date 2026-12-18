@@ -1,6 +1,6 @@
 # No active workstream
 
-State revision: closed-1
+State revision: closed-2
 Status: Completed
 Next action: Owner session: name the next goal, or none.
 
@@ -9,6 +9,8 @@ Last outcome: one runner's matched pelvis and legs in running, goal 13. Running'
 The exceptions that the owner session accepted: the body rises and falls 43 mm against his force's 81 (TD-003); the foot turns outward late in stance where his turned inward, by the ankle's axis (TD-017); the toes are held at their limit at 35 per cent; the hip's count keeps his thigh in the room within 0.8 degrees; W8 pending, the owner session's estimate about 18.8 poses a second, counted by it the next time the page is on screen; the close went on with W8 Pending on that acceptance.
 
 Release plan of that outcome: the public site, version 0.13.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names the target, who releases and the checks. Release receipts: annotated `live-*` tags.
+
+Released on 2026-12-18 and checked against the public address: `0dea5d4`, version 0.13.0, receipt `live-2026-12-18.2`, rollback target `live-2026-12-18`; every check of the runbook passed, the new ones of 0.13.0 included. The agent's tool refused the merge twice; the human merged pull request 25 themself, and their words are saved in the [approval](/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/approval.md). The runbook's note of this release is a documents-only change on its own branch.
 
 ## For a person at a screen
 

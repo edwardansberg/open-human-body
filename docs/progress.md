@@ -1,8 +1,8 @@
-# Briefing: goal 13 closed, one runner's legs in running
+# Briefing: version 0.13.0 released, one runner's legs in running
 
-Date: 2026-12-18. Status: Completed. Revision closed-1, for the owner session.
+Date: 2026-12-18. Status: Completed. Revision closed-2, for the owner session.
 
-You accepted goal 13 at `c00a38e` for version 0.13.0. It is closed and archived. The release plan: the public site, version 0.13.0, by the release runbook with its receipt, on your word.
+You accepted goal 13 at `c00a38e` for version 0.13.0. It is closed and archived, and version 0.13.0 was released to the public site on 2026-12-18 on your word. Next is your check of the public site.
 
 ## What was accepted
 
@@ -22,8 +22,15 @@ You accepted goal 13 at `c00a38e` for version 0.13.0. It is closed and archived.
 
 TD-015 is resolved.
 
+## The release
+
+- Merge commit `0dea5d4`, merged by the human after my tool refused the merge twice. Receipt `live-2026-12-18.2`, rollback target `live-2026-12-18`.
+- All three host checks passed on the pull request's head `c73e573` and on the merge, each at the first try. The release workflow passed.
+- Every check of the runbook passed against the public address.
+- The site should show, in About, version 0.13.0. Running at 26: the pelvis tilted 6.8, listed -1 and turned -0.3; the hips 0.7 and 43.2; the right hip's abduction -6.8; the knees 25.4 and 87.6; the right foot on the ground; the neck -7.7, 2.3 and -8.8. Running at 43: no foot on the ground, the feet 22 and 46 mm up, and only the ankle beyond its limit.
+
 ## Next
 
 The roadmap names no next goal. Version 1.0 is the human's word.
 
-Source: `docs/progress-agent.md`, revision closed-1; the archive: `docs/workstreams/archive/2026/2026-12-18-feat-running-legs/workstream.md`.
+Source: `docs/progress-agent.md`, revision closed-2; the archive: `docs/workstreams/archive/2026/2026-12-18-feat-running-legs/workstream.md`.
