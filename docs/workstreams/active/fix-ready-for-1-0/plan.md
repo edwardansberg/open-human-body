@@ -1,6 +1,6 @@
 # Goal 14, plan-1: getting ready for version 1.0
 
-Written 2026-12-18 by the builder, on `55965dd` and the [review](review.md); one reader tried to refute it, and its ten findings are answered here. For the owner session's approval. Nothing is drawn or changed in the app before that approval.
+Written 2026-12-18 by the builder, on `55965dd` and the [review](review.md); one reader tried to refute it, and its ten findings are answered here. Approved by the owner session at `99a6205` on 2026-12-18, with one change to fault 3, written below; its words are in the [approval](approval.md).
 
 ## The outcome
 
@@ -14,11 +14,8 @@ Each slice ends with `npm run check`, `npm run smoke`, pictures at 380 by 719 an
 
 - Fault 1: pressing Move brings its controls into view; the panel scrolls to them, at both sizes.
 - Fault 2: Help and About open at their top. The focus goes to the dialog's heading, not to the Close button at the bottom (`index.html:197`, `:253`). Help gets a short "First steps" at its top, in plain words: turn, select, search, places, Move, a movement, a process. The long text stays below it.
-- Fault 3, a product choice for the owner session. Today a recorded rule says that nothing but "From the side", "From the front", "Go to …" and "Show" moves the view. It was set in goal 6, and it is written in `index.html:145` and `:168`, `src/ui/move-panel.ts:306` and `src/app.ts:1033`. I propose a narrow exception:
-  - When the user clicks a process in the chooser while the view shows the whole body, the view goes to the process's place, as its "Go to …" button does. "Leave" then goes back to the whole body.
-  - It never happens in `chooseAnimation` called from a script, when a link is restored, or when the user has framed another view.
-  - The three texts and the comment are rewritten. The runbook's checks, which call `chooseAnimation` from a script, keep their meaning.
-  - The alternative, if the owner session keeps the rule: no view change, and the line under a process's name says "Go to the heart to see it" until the user goes there.
+- Fault 3, as the owner session decided on 2026-12-18. The rule that only the view buttons move the view stays: it comes from the human's own requirement that the view must not move by itself. It is written in `index.html:145` and `:168`, `src/ui/move-panel.ts:306` and `src/app.ts:1033`, and those texts stay as they are. So the view does not change. Instead, under the process's name, a line says "Go to the heart to see it", or that process's place, with its "Go to …" button in reach, until the user goes there.
+  - The narrow exception I had proposed, the view going to the process's place on a click, is not built.
 - Fault 7: on a phone, choosing a place closes the Layers drawer.
 - Fault 14: the rate line says "1 pose a second". It stays shown, because the owner session counts W8 from it.
 - Fault 15: the phase lines under the sliders wrap in full instead of ending in "…".

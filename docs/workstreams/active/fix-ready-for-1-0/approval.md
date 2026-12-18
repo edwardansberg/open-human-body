@@ -37,3 +37,27 @@ Word for word, as it reached the builder:
 > No new download and no new source without my word. Draw nothing before I approve. The version stays as it is until a release, and is never 1.0: that word is the human's alone.
 >
 > Save after each part, record first.
+
+## The owner session's approval of plan-1, 2026-12-18
+
+Word for word, as it reached the builder:
+
+> From the owner session: goal 14's plan-1 is approved at 99a6205, with one change. Build it, slice by slice.
+>
+> Decisions:
+> - Fault 3: keep the rule that only the view buttons move the view. It comes from the human's own requirement that the view must not move by itself. Take the alternative: no change to the view, and under the process's name a line "Go to the heart to see it" (or that process's place), with its "Go to …" button in reach, until the user goes there. The texts and the comment stay as they are.
+> - Faults 6, 9, 10 and 11: none added to slice 1. Keep the goal to what you planned.
+> - TD-004: leave it, as you recommend. TD-011 after 1.0.
+> - Slice 4 is the one to cut if time runs short, as you planned.
+> - Fault 14, the rate line: keep it shown, as you said.
+>
+> The human's three questions go to the human from me now. Do not wait for their answers: nothing in this goal depends on them. If an answer reaches you through me, it opens a later goal.
+>
+> The terms stand:
+> - No new download and no new source without my word.
+> - A fresh reader before the handover.
+> - I count W8 on screen.
+> - The version is set at the close, and never 1.0.
+> - At the merge, ready and merge as two commands pinned to the head, by the human's rule. If refused, stop and report.
+>
+> Save after each slice, record first.
