@@ -133,8 +133,8 @@ describe('the measures of running that are in the repository', () => {
     const places = {
       'running.json': running.sources.fukuchi!,
       'the About dialog': part(read('index.html'), 'id="about-movements"', '</ul>'),
-      'DATA-LICENSE.md': part(read('DATA-LICENSE.md'), '## `src/content/animations/running.json`'),
-      'docs/data-sources.md': part(read('docs/data-sources.md'), '### The running data set', '## Software'),
+      'DATA-LICENSE.md': part(read('DATA-LICENSE.md'), '## `tools/running/measures.json`', '## The legs, the arms'),
+      'docs/data-sources.md': part(read('docs/data-sources.md'), '### The running data set', '### The running legs'),
     };
     for (const [place, text] of Object.entries(places)) {
       expect(text, place).toContain('Reginaldo K. Fukuchi, Claudiane A. Fukuchi and Marcos Duarte');
@@ -142,7 +142,8 @@ describe('the measures of running that are in the repository', () => {
       expect(text, place).toContain('https://doi.org/10.6084/m9.figshare.4543435.v5');
       expect(text, place).toContain('https://creativecommons.org/licenses/by/4.0/');
       expect(text, place).toMatch(/CC BY 4\.0|Creative Commons Attribution 4\.0 International/);
-      expect(text, place).toMatch(/7\.5 degrees (were|are) taken off the hip's angle/);
+      // Goal 13: the drawn legs are one runner's, and these means stand beside them as a comparison.
+      expect(text, place).toMatch(/[Uu]sed for comparison/);
       expect(text, place).toMatch(/mean over (the|39) runners and both legs/);
     }
   });
@@ -159,8 +160,8 @@ describe('the measures of running that are in the repository', () => {
     const places = {
       'running.json': running.sources.hamner!,
       'the About dialog': part(about, 'https://simtk.org/projects/nmbl_running', '</li>'),
-      'DATA-LICENSE.md': part(read('DATA-LICENSE.md'), '## The arms in', '## The texts'),
-      'docs/data-sources.md': part(read('docs/data-sources.md'), '### The running arms of', '## Software'),
+      'DATA-LICENSE.md': part(read('DATA-LICENSE.md'), '## The legs, the arms', '## The texts'),
+      'docs/data-sources.md': part(read('docs/data-sources.md'), '### The running legs, arms', '## Software'),
     };
     for (const [place, text] of Object.entries(places)) {
       expect(text, place).toContain('Samuel R. Hamner and Scott L. Delp');
@@ -169,7 +170,10 @@ describe('the measures of running that are in the repository', () => {
       expect(text, place).toContain('https://opensource.org/license/mit');
       expect(text, place).toMatch(/Copyright \(c\) 2013 Stanford University/);
       expect(text, place).toMatch(/subject 01/);
-      expect(text, place).toMatch(/angles (of the arms )?(were|are) turned into this model's/);
+      expect(text, place).toMatch(/angles (of the (legs|arms)( and the arms)? )?(were|are) turned into this model's/);
+      // Goal 13: his legs are drawn, by a count of 7.01 degrees off the hip's bend, and each credit says so.
+      expect(text, place).toMatch(/\blegs\b/);
+      expect(text, place).toMatch(/7\.01 degrees/);
       // Goal 12: his pelvis's tilt is played too, and each credit says so.
       expect(text, place).toMatch(/pelvis's\s+forward tilt/);
     }

@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Thirteen active items and three resolved, 2026-12-18
+Status: Thirteen active items and four resolved, 2026-12-18
 
-Last substantive update: 2026-12-18, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -34,17 +34,17 @@ Revisit trigger: the next change to `tools/audit/` or `tools/data/` after 2026-1
 Evidence: the owner session's message of 2026-12-01, quoted in the [archive](workstreams/archive/2026/2026-12-01-feat-complete-body-second-pass/workstream.md); `tools/audit/same-as.json`; `docs/audit/same-place.md`.
 Dependencies and cautions: nobody with anatomical training has read the pairs.
 
-### TD-003: Running's hip is counted by one number that is not measured
+### TD-003: Running's body height fits the runner's force poorly, and the hip is counted by a number that is worked out, not measured
 
 State: Deferred
 Area: predefined movements, running
-Date: 2026-12-09
-Problem and impact: the data set counts the hip as the thigh against the pelvis, and a runner's pelvis leans forward. Until goal 12 the model's stood upright and `src/content/animations/running.json` took 14 degrees off the hip's whole curve, a number set by the builder. Since goal 12 the pelvis tilts as one runner's did, 6.5 degrees forward on average, and the file takes off the remaining 7.5, still the builder's (`tools/running/keys.mjs`, `COUNT`). Measured on 2026-12-18, with the goal 11 stride in brackets: the drawn body's height strays from the height that the runners' force gives by up to 39.0 mm through stance (35.3); the body rises and falls 23.2 mm in a stride where the force says 79.7 (29.5); the heel is drawn 16.5 to 17.9 mm off the floor in the middle of stance (17.1 to 18.3). The thigh no longer passes the model's hip limit. A user sees a runner whose body hardly rises and whose heel hangs; the app says so under "Not shown".
-Accepted remedy: none now. The way to replace the number by a measure: the marker files of the same data set at 3.5 m/s and its standing trials, 164 MB, same licence, and a tool that works the pelvis's lean at every per cent out of the markers, proved by finding the processed files' angles again. Then the count is a curve of these runners and not a number. The download is the human's to allow.
-Reason for postponement: the owner session, 2026-12-09: "One number now, not the marker files", with "the marker files into the debt register as the way to replace the number by a measure. No new download is asked of the human." What the marker files would gain is not measured. Two sub-agents reckoned a pelvis whose lean changes, in stiff-links models of their own and with the hip held: their variants gave 19.6 to 68 mm for the height's largest difference, and the one whose swing of the lean lies inside the study that was read gave 24.1 mm. That reckoning is not comparable with the 35 mm measured in the app.
-Revisit trigger: the marker files allowed; a user or the owner finds the running body's height misleading; before version 1.0. The earlier trigger, a pelvis that moves, was met in goal 12 for the tilt and left the misfit as it was.
-Evidence: goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "Slice 2", the floor; [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Slice 2, the hip's count"; `docs/workstreams/archive/2026/2026-12-10-feat-running/trial/running-file-rows.txt`.
-Dependencies and cautions: why the height does not fit is not established: no shoe, a pelvis that neither leans more at the landing nor drops to the side, the body's centre against the pelvis, and the ankle's zero were not told apart. A measured lean may leave most of the misfit.
+Date: 2026-12-09, rewritten 2026-12-18 in goal 13
+Problem and impact: since goal 13 running's legs are one runner's, subject 01 of Hamner and Delp, and his study counts the hip against his pelvis as its model tilts it, 13.51 degrees forward on the mean. This model's pelvis leans by his change from standing to running, 6.5 degrees by his markers, so `tools/running/keys.mjs` takes the difference, 7.01, off the hip's bend (`countOf`): it keeps his thigh in the room where his was, within 0.8 degrees, for his pelvis drops and turns between the tilt and the hip. It is worked out from his measures and is not itself a measure. The body's height is the app's: the lower foot is held on the floor. Measured on the drawn meshes on 2026-12-18, with goal 12's stride over the 39 runners' legs in brackets, against his own force: the body lands 5.2 mm lower than it left, where his force says 12.7 (15.4 against the runners' 14); through stance the drawn height strays from his force's by up to 28.7 mm (39.0); in a stride the body rises and falls 43.2 mm where his force says 81.3 (23.2 against 79.7); in the middle of stance the heel is drawn 7.7 to 12.8 mm off the floor (16.5 to 17.9). A user sees a runner whose body rises and falls about half as much as his did; the app says so under "Not shown".
+Accepted remedy: none now.
+Reason for postponement: goal 13 drew his legs and measured the misfit; making the height fit is no part of it. The owner session's approval of goal 13's plan, 2026-12-18: "TD-003 rewritten from the measured height".
+Revisit trigger: a user or the owner finds the running body's height misleading; a goal that gives the body a height of its own, as his model's pelvis has; before version 1.0.
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 1", "TD-003: the body's height"; goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "Slice 2", the floor.
+Dependencies and cautions: why the height does not fit is not established. Possible reasons, not told apart: this model wears no shoe; its ankle turns about another axis than his, about 24 degrees from his seen from above; the force gives the height of the body's centre, not of the pelvis; and the floor holds the lowest foot bone, not a heel pad or a sole. His own model moves his pelvis up and down; this model's body is placed by its feet.
 
 ### TD-004: The times of running's muscles rest on one paper's words
 
@@ -56,7 +56,7 @@ Accepted remedy: none now. A measured source of the muscles' activity in running
 Reason for postponement: the owner session, 2026-12-10, at the acceptance of goal 9: "the times of running's muscles rest on one paper's words; a measured source would sharpen them, first the calf in the push, where a reader of other books will miss it." The owner session gave no further reason. What the record bears: no measured source under an open licence has been read; each row has its section of the paper, and the owner session wrote of the three ends that differ from its sample: "my sample does not overrule a source".
 Revisit trigger: an open source with measured times of the muscles in running; a user or the owner finds a row misleading; before version 1.0.
 Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Slice 3"; [the builder's notes of the paper](workstreams/archive/2026/2026-12-10-feat-running/sources.md), last section.
-Dependencies and cautions: since goal 10 the file has two rows of the trunk from other texts: the lower back's erector spinae from the words of Bach and others, 2021, its per cents 0 to 18 and 52 to 84 the builder's reading, and the belly's straight and outer oblique muscles from Engeler and others, 2025, who measured the right side over the time on the ground, written 0 to 36 and 50 to 86 for both sides; see goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), "Slice 4". Goal 11 added four rows of the arm from the words of one thesis abstract, Hinrichs 1982, their per cents the builder's: [sources](workstreams/archive/2026/2026-12-17-feat-running-arms/sources.md). Against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
+Dependencies and cautions: since goal 10 the file has two rows of the trunk from other texts: the lower back's erector spinae from the words of Bach and others, 2021, its per cents 0 to 17.5 and 51 to 84 since goal 13, the builder's reading, and the belly's straight and outer oblique muscles from Engeler and others, 2025, who measured the right side over the time on the ground, written 0 to 36 and 50 to 86 for both sides, since goal 13 0 to 35 and 50 to 85; see goal 10's [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), "Slice 4". Goal 11 added four rows of the arm from the words of one thesis abstract, Hinrichs 1982, their per cents the builder's: [sources](workstreams/archive/2026/2026-12-17-feat-running-arms/sources.md). Against the owner session's own sample three ends differ: the calf ends at the middle of stance where the sample has four fifths of it; gluteus medius works through all of stance; the hip's flexors begin in the middle of stance. The paper's measured activity is from an older study with a stride of 0.6 seconds, where the file has 0.7, since goal 13 0.702. A text that is not under an open licence is cited for facts and not copied; another data download is the human's to allow. Nobody trained in anatomy has read the rows.
 
 ### TD-005: Walking's landing foot stands 28 mm above the floor at the landing
 
@@ -123,7 +123,7 @@ Dependencies and cautions: TD-007 and TD-008 are the same file's other open poin
 State: Deferred
 Area: the Move mode and the predefined movements, walking and running
 Date: 2026-12-17
-Since goal 12, 2026-12-18: a movement's file can turn the pelvis, as a turn of the whole body about the hip joints (`src/model/pelvis.ts`), and running's tilts as one runner's did; both trunks turn against the pelvis. What stays: the Move mode has no pelvis; walking's pelvis stands still; running's does not drop or turn, for its hip's sideways and turning angles are not drawn (TD-015). The rest of this entry is as written on 2026-12-17.
+Since goal 12, 2026-12-18: a movement's file can turn the pelvis, as a turn of the whole body about the hip joints (`src/model/pelvis.ts`), and running's tilts as one runner's did; both trunks turn against the pelvis. Since goal 13, the same day: running's pelvis drops and turns as his did, over his own legs, with the hip's sideways and turning angles drawn. What stays: the Move mode has no pelvis; walking's pelvis stands still. The rest of this entry is as written on 2026-12-17.
 Problem and impact: `public/data/joints.json` has no joint for the pelvis, so in every movement it stands upright and still. What that blocks:
 - the trunk's turn: walking's turn against the pelvis, about 6 degrees (Prins and others, 2016), and running's line of the shoulders, about 24 degrees (Pontzer and others, 2009), stand under "Not shown" only; running's entry says that the pelvis cannot turn;
 - the pelvis's own movement: in walking its drop, turn and forward tilt, about 4 degrees each by Perry's chapter, and in running its lean, drop and turn, all under "Not shown"; with them the hip's sideways and turning angles that running's data set gives, which are counted against the pelvis and so not drawn;
@@ -147,18 +147,6 @@ Revisit trigger: a change of how the parts that take no part are drawn; other ne
 Evidence: goal 11's [evidence](workstreams/archive/2026/2026-12-17-feat-running-arms/evidence.md), "The olive wisp".
 Dependencies and cautions: only this nerve was measured. Whether it lies inside the model's skin was not. Other nerves of the skin may stand off in the same way.
 
-### TD-015: The meaning of the running data set's hipAngX and hipAngY is taken from the data and the floor, not from the paper
-
-State: Deferred
-Area: predefined movements, running; `tools/running/measures.json`
-Date: 2026-12-18
-Problem and impact: the running data set gives the hip in three columns, X, Y and Z. Z is drawn as the bending. Which movement X and Y are, and how they are signed, the files do not say, and the paper was not read. The builder read X as the thigh's sideways angle and Y as its turn from the curves' shapes. The left leg is signed like the right, by the shapes of all 39 runners. The floor then confirmed no sign: drawn under the pelvis of goal 12's one runner, each of the four choices made the standing foot slide 86 to 225 mm sideways and pivot 6.4 to 24.8 degrees. The gate was 20 mm and 4 degrees. So running's hip moves forwards and back only, and the pelvis tilts but does not drop or turn: 3.7 and 5.8 degrees each way, as one runner's did, stand under "Not shown". The means of X and Y are kept in `tools/running/measures.json`, as `hipSideways` and `hipTurn`, and are not drawn.
-Accepted remedy: none now. The way: the paper's own words on the hip's axes and signs, and whether the standing trial's angles were taken off, then the floor's test again.
-Reason for postponement: the owner session, 2026-12-18: "Do not try the paper again by any route: your check refused one route, and I will not try it from here either." Its word was to read the columns from the data. If no sign choice met its gate, the builder was to take option 2 without asking again, put the drop and the turn under "Not shown", and enter the hip columns here.
-Revisit trigger: a reader who can open the paper, PeerJ 5:e3298; a goal that moves the legs to one runner's own data (option 3 of goal 12, the human's to decide); a user or the owner finds the still pelvis or the swinging-only hip misleading.
-Evidence: goal 12's [sources](workstreams/archive/2026/2026-12-18-feat-running-trunk/sources.md), "The 39 runners' hip columns X and Y", and its [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "Slice 2".
-Dependencies and cautions: one runner's pelvis over 39 runners' hips may not fit even with the right signs. The pelvis's tilt alone keeps the foot within 9 mm and 0.8 degrees of the stride as released. TD-012 and TD-013 bear on it.
-
 ### TD-016: A reader sees running's trunk as upright, where it leans 9 to 11 degrees
 
 State: Deferred, as an open question
@@ -171,7 +159,28 @@ Revisit trigger: a user or the owner finds the lean misleading; a further reader
 Evidence: goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), "W10: a fresh reader's look", fault 2.
 Dependencies and cautions: no angle may be chosen to make the picture read as leaning; the lean is the runner's measure.
 
+### TD-017: Running's foot turns outward late in stance, where the runner's turned inward
+
+State: Deferred
+Area: predefined movements, running
+Date: 2026-12-18
+Problem and impact: running's ankle turns about this model's own axis, which lies about 24 degrees from the ankle axis of the runner's model, seen from above, and his ankle's angle is put on it as it is. So from the middle of stance to the last per cent on the ground the drawn foot turns 15.2 degrees outward, from 19.2 to 34.4, where his heel-to-toe line turned about 16 inward. The model's foot also stands turned outward at rest, 24.8 degrees. A watcher who looks at the foot from above sees it swing out as the heel rises. The app says so under "Not shown".
+Accepted remedy: none now. A way that was tried: his ankle's turn shared onto this model's ankle and sole axes as the nearest pair, which left the foot's heading changing by 17.8 degrees over the time on the ground; no remedy.
+Reason for postponement: the owner session, 2026-12-18, at the acceptance of goal 13: "It stays under "Not shown". Put it into the debt register if it is not there."
+Revisit trigger: an ankle joint of this model whose axis can be set apart from the slider's; a user or the owner finds the foot's turn misleading.
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 4", the right foot's heading, and its [sources](workstreams/archive/2026/2026-12-18-feat-running-legs/sources.md), the ankle's axis.
+Dependencies and cautions: the floor gate held with this axis, a pivot of 3.2 degrees against 0.12.0 while the heel is down. A change of the ankle's axis moves the standing foot and needs the floor measured again.
+
 ## Resolved or Closed Debt
+
+### TD-015: The meaning of the running data set's hipAngX and hipAngY was taken from the data and the floor, not from the paper
+
+State: Resolved, 2026-12-18, goal 13, accepted by the owner session at `c00a38e`
+Area: predefined movements, running; `tools/running/measures.json`
+Problem: the 39 runners' data set gives the hip in three columns, and which movement X and Y are and how they are signed, the files do not say. No choice of signs kept the standing foot still under one runner's pelvis, so running's hip moved forwards and back only, and the pelvis did not drop or turn.
+Remedy: goal 13 draws the legs from the one runner's own file, whose model names each angle and its sign, on the human's "Yes, use his legs" of 2026-12-18. The pelvis drops and turns as his did, and the standing foot passed the owner session's gate on the drawn meshes: while the heel is down it slides 23.3 mm (gate 25) and pivots 3.2 degrees against 0.12.0 (gate 4).
+What stays: X and Y of the 39 runners are kept in `tools/running/measures.json` as read in goal 12, `hipSideways` and `hipTurn`, and are not drawn; their meaning is still the builder's reading.
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 1"; goal 12's [sources](workstreams/archive/2026/2026-12-18-feat-running-trunk/sources.md), "The 39 runners' hip columns X and Y".
 
 ### TD-013: What the running arms' study holds of the trunk and the pelvis was not opened
 
@@ -179,7 +188,7 @@ State: Resolved, 2026-12-18, goal 12, accepted by the owner session at `53c5329`
 Area: predefined movements, running
 Problem: the study's file held subject 01's trunk and pelvis columns, which the human's yes for the arms did not cover.
 Remedy: the human's answer of 2026-12-17, "yes, absolutely"; goal 12 drew the pelvis's tilt and the trunk against the pelvis from those columns.
-What stays: one runner's pelvis and trunk over 39 runners' legs; the pelvis's drop and turn are not drawn (TD-015).
+What stays: one runner's pelvis and trunk over 39 runners' legs; the pelvis's drop and turn are not drawn (TD-015). Since goal 13 the legs are his too, and the pelvis drops and turns.
 Evidence: goal 12's [approval](workstreams/archive/2026/2026-12-18-feat-running-trunk/approval.md) and [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md).
 
 ### TD-010: In running the head bent with the trunk's lean

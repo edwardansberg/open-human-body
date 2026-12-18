@@ -764,3 +764,96 @@ describe('a turn with its cosine and sine given', () => {
     }
   });
 });
+
+describe('a joint turned about several axes at once', () => {
+  it('puts every point and direction where the turns one after the other put them', () => {
+    const hip = { ...hinge, point: [0.09, 0.95, 0.01] as [number, number, number], axes: { flexion: [1, 0, 0] as [number, number, number], abduction: [0, 0, 1] as [number, number, number], rotation: [0, 1, 0] as [number, number, number] } };
+    const rest = new Float32Array([0.1, 0.5, 0.05, 0.12, 0.2, -0.02, 0.08, 0.9, 0.0, 0.3, 0.1, 0.1]);
+    const normals = new Float32Array([0, 0, 1, 1, 0, 0, 0, 1, 0, 0.6, 0.8, 0]);
+    const shares = new Float32Array([1, 1, 0.4, 0]);
+    const turns = [
+      { joint: hip, axis: hip.axes.rotation, angle: 0.3, shares },
+      { joint: hip, axis: hip.axes.abduction, angle: -0.2, shares },
+      { joint: hip, axis: hip.axes.flexion, angle: 1.1, shares },
+    ];
+    const out = new Float32Array(rest.length);
+    const outNormals = new Float32Array(rest.length);
+    bend(rest, out, turns, normals, outNormals);
+    const points = rest.slice();
+    const directions = normals.slice();
+    for (const turn of turns) {
+      for (let k = 0; k < 4; k++) {
+        turnInPlace(points, k * 3, hip.point, turn.axis, turn.angle * shares[k]!);
+        turnInPlace(directions, k * 3, hip.point, turn.axis, turn.angle * shares[k]!, true);
+      }
+    }
+    for (let i = 0; i < rest.length; i++) {
+      expect(out[i]).toBeCloseTo(points[i]!, 6);
+      expect(outNormals[i]).toBeCloseTo(directions[i]!, 6);
+    }
+    expect(Array.from(out.slice(9))).toEqual(Array.from(rest.slice(9)));
+  });
+});
+
+describe('a joint turned about several axes at once, carrying the far ends of bands', () => {
+  it('moves those ends, for each turn after the first too, as the turns one by one move them', () => {
+    const hip = { ...hinge, id: 'hip', point: [0.09, 0.95, 0.01] as [number, number, number], axes: { flexion: [1, 0, 0] as [number, number, number], abduction: [0, 0, 1] as [number, number, number], rotation: [0, 1, 0] as [number, number, number] } };
+    const knee = { ...hinge, id: 'knee' };
+    const rest = new Float32Array([0.1, 1.05, 0.05, 0.12, 0.8, -0.02, 0.08, 0.6, 0.0, 0.11, 0.95, 0.03]);
+    const normals = new Float32Array([0, 0, 1, 1, 0, 0, 0, 1, 0, 0.6, 0.8, 0]);
+    const shares = new Float32Array([1, 0.6, 1, 0]);
+    // A band whose far end the plain turns carry, and then a turn of that band, which reads the moved end.
+    const other = { run: new Float32Array([0, 0, 0.3, 0.6]), from: [0.1, 1.05, 0.03] as [number, number, number], to: [0.1, 0.7, 0.02] as [number, number, number], far: 2 };
+    const turns = [
+      { joint: hip, axis: hip.axes.rotation, angle: 0.3, shares, carriesEnds: [{ span: other, share: 0.5 }] },
+      { joint: hip, axis: hip.axes.abduction, angle: -0.2, shares, carriesEnds: [{ span: other, share: 0.7 }] },
+      { joint: hip, axis: hip.axes.flexion, angle: 1.1, shares, carriesEnds: [{ span: other, share: 1 }] },
+      { joint: knee, axis: knee.axes.flexion!, angle: 0.4, shares: 0, span: other },
+    ];
+    // A turn of another joint by nought between them keeps them apart: each is then made alone.
+    const zero = { joint: knee, axis: knee.axes.flexion!, angle: 0, shares: 0 };
+    const apart = [turns[0]!, zero, turns[1]!, zero, turns[2]!, turns[3]!];
+    const together = new Float32Array(rest.length);
+    const togetherNormals = new Float32Array(rest.length);
+    bend(rest, together, turns, normals, togetherNormals);
+    const one = new Float32Array(rest.length);
+    const oneNormals = new Float32Array(rest.length);
+    bend(rest, one, apart, normals, oneNormals);
+    for (let i = 0; i < rest.length; i++) {
+      expect(together[i]).toBeCloseTo(one[i]!, 6);
+      expect(togetherNormals[i]).toBeCloseTo(oneNormals[i]!, 6);
+    }
+    expect(Math.abs(together[7]! - rest[7]!)).toBeGreaterThan(0.01);
+  });
+});
+
+describe('a band turned about several axes of one joint at once', () => {
+  it('puts every point, its normal and the far ends of the part\'s other bands where the turns one by one put them', () => {
+    const hip = { ...hinge, id: 'hip', point: [0.09, 0.95, 0.01] as [number, number, number], axes: { flexion: [1, 0, 0] as [number, number, number], abduction: [0, 0, 1] as [number, number, number], rotation: [0, 1, 0] as [number, number, number] } };
+    const knee = { ...hinge, id: 'knee' };
+    const rest = new Float32Array([0.1, 1.05, 0.05, 0.12, 0.8, -0.02, 0.08, 0.6, 0.0, 0.11, 0.95, 0.03]);
+    const normals = new Float32Array([0, 0, 1, 1, 0, 0, 0, 1, 0, 0.6, 0.8, 0]);
+    const span = { run: new Float32Array([0, 0.4, 1, 0.1]), from: [0.1, 1.05, 0.03] as [number, number, number], to: [0.08, 0.6, 0.0] as [number, number, number], far: 2 };
+    const other = { run: new Float32Array([0, 0, 0.3, 0.6]), from: [0.1, 1.05, 0.03] as [number, number, number], to: [0.1, 0.7, 0.02] as [number, number, number], far: 2 };
+    const turns = [
+      { joint: hip, axis: hip.axes.rotation, angle: 0.3, shares: 0, span, carriesEnds: [{ span: other, share: 0.5 }] },
+      { joint: hip, axis: hip.axes.abduction, angle: -0.2, shares: 0, span, carriesEnds: [{ span: other, share: 0.5 }] },
+      { joint: hip, axis: hip.axes.flexion, angle: 1.1, shares: 0, span, carriesEnds: [{ span: other, share: 0.5 }] },
+      { joint: hip, axis: hip.axes.flexion, angle: 0.4, shares: 0, span: other },
+    ];
+    // A turn of another joint by nought between them keeps them apart: each is then made alone.
+    const apart = [turns[0]!, { joint: knee, axis: knee.axes.flexion!, angle: 0, shares: 0 }, turns[1]!, { joint: knee, axis: knee.axes.flexion!, angle: 0, shares: 0 }, turns[2]!, turns[3]!];
+    const together = new Float32Array(rest.length);
+    const togetherNormals = new Float32Array(rest.length);
+    bend(rest, together, turns, normals, togetherNormals);
+    const one = new Float32Array(rest.length);
+    const oneNormals = new Float32Array(rest.length);
+    bend(rest, one, apart, normals, oneNormals);
+    for (let i = 0; i < rest.length; i++) {
+      expect(together[i]).toBeCloseTo(one[i]!, 6);
+      expect(togetherNormals[i]).toBeCloseTo(oneNormals[i]!, 6);
+    }
+    // The points moved: the test is not of nothing.
+    expect(Math.abs(together[7]! - rest[7]!)).toBeGreaterThan(0.01);
+  });
+});
