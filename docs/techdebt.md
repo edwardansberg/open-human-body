@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Thirteen active items and four resolved, 2026-12-18
+Status: Twelve active items and five resolved, 2026-12-19
 
-Last substantive update: 2026-12-19, in goal 14: TD-014 remedied, awaiting acceptance; TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-19, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -133,18 +133,6 @@ Revisit trigger: a goal that moves walking's pelvis or gives the Move mode one; 
 Evidence: goal 12's [evidence](workstreams/archive/2026/2026-12-18-feat-running-trunk/evidence.md), slices 1 to 4; goal 10's [ground](workstreams/archive/2026/2026-12-17-feat-arms-core-back/ground.md), the model's joints, and its [evidence](workstreams/archive/2026/2026-12-17-feat-arms-core-back/evidence.md), W11 in "Slice 3" and, for running, in "Slice 5".
 Dependencies and cautions: a turn of the trunk also costs time. A trunk whose angle changes at every pose bends the whole spine again; measured in walking, each pose took about twice as long (running's "Not shown" and its source). TD-005 depends on this item.
 
-### TD-014: The skin nerve at the back of the thigh hangs free
-
-State: Remedied in goal 14, slice 2, 2026-12-19; moves to resolved if the owner session accepts the goal
-Area: model data, seen in the predefined movements
-Date: 2026-12-17
-Problem and impact: in running and in walking, seen from the side, a small olive wisp stands between the thighs below the buttock. It is the posterior femoral cutaneous nerve of each side, from Z-Anatomy, drawn faint as a part that takes no part. A nerve of the skin, it has no muscle to lie on, and the fat and the skin that cover it are not shown there. At rest its furthest point already lies 38 to 40 mm from the nearest corner point of any muscle's mesh; in the two movements 34 to 58, most in the leg that is behind. A fresh reader took it for "a stray loose piece".
-Accepted remedy: the first of goal 11's candidates, built in goal 14 on the owner session's approval of its plan: while the skin is off, a movement or a process does not draw the two posterior femoral cutaneous nerves, listed in `src/content/free-nerves.ts`, unless the user has chosen or isolated one; "Leave" draws them again. The model's data is not changed. The other candidates, laying the nerve closer or tying it to the thigh, were not tried.
-Reason for postponement: the owner session, 2026-12-17, at its acceptance of goal 11: "Give this a short look only. Repair nothing: put what you find into the debt register."
-Revisit trigger: a change of how the parts that take no part are drawn; other nerves of the skin found hanging free; a user or the owner finds it misleading.
-Evidence: goal 11's [evidence](workstreams/archive/2026/2026-12-17-feat-running-arms/evidence.md), "The olive wisp"; goal 14's [evidence](workstreams/active/fix-ready-for-1-0/evidence.md), "The nerves that hang free (TD-014)".
-Dependencies and cautions: goal 14 measured all 274 nerves at rest: only these two have a point more than 20 mm from every muscle, bone, organ, vessel and the brain and cord, 28.7 and 28.5 mm; the next, the sciatic, 15.4. `tests/free-nerves.test.ts` fails if the list and the measure part. The nerve lies 66 mm from the skin at the median, so with the skin on it is covered. A nerve that stands off only in motion would not be found by this measure, which is taken at rest.
-
 ### TD-016: Readers see running's trunk as upright, where it leans 9 to 11 degrees
 
 State: Deferred, as an open question
@@ -166,10 +154,19 @@ Problem and impact: running's ankle turns about this model's own axis, which lie
 Accepted remedy: none now. Two ways that were tried: his ankle's turn shared onto this model's ankle and sole axes as the nearest pair, which left the foot's heading changing by 17.8 degrees over the time on the ground (goal 13); and, in goal 14, the ankle turned about his own axis through this model's ankle point, which halved the outward turn to 7.8 degrees, failing the gate of 5 set before the trial, and kept the heel down only from 0 to 5 per cent, 13 to 16 mm above the floor in the middle of stance. No remedy.
 Reason for postponement: the owner session, 2026-12-18, at the acceptance of goal 13: "It stays under "Not shown". Put it into the debt register if it is not there."
 Revisit trigger: an ankle joint of this model whose axis can be set apart from the slider's; a user or the owner finds the foot's turn misleading.
-Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 4", the right foot's heading, and its [sources](workstreams/archive/2026/2026-12-18-feat-running-legs/sources.md), the ankle's axis; goal 14's [evidence](workstreams/active/fix-ready-for-1-0/evidence.md), "Slice 3", and its trial.
+Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 4", the right foot's heading, and its [sources](workstreams/archive/2026/2026-12-18-feat-running-legs/sources.md), the ankle's axis; goal 14's [evidence](workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/evidence.md), "Slice 3", and its trial.
 Dependencies and cautions: the floor gate held with this axis, a pivot of 3.2 degrees against 0.12.0 while the heel is down. A change of the ankle's axis moves the standing foot and needs the floor measured again.
 
 ## Resolved or Closed Debt
+
+### TD-014: The skin nerve at the back of the thigh hung free
+
+State: Resolved, 2026-12-19, goal 14, accepted by the owner session at `572976a`
+Area: model data, seen in the predefined movements
+Problem: in running and in walking, seen from the side, the posterior femoral cutaneous nerve of each side, from Z-Anatomy, hung between the thighs as a small olive wisp, drawn faint as a part that takes no part; a fresh reader took it for "a stray loose piece".
+Remedy: while the skin is off, a movement or a process does not draw the two nerves listed in `src/content/free-nerves.ts`, unless the user has chosen or isolated one; "Leave" draws them again. Of all 274 nerves measured at rest, only these two have a point more than 20 mm from every other part outside the skin's layer, 28.7 and 28.5 mm; `tests/free-nerves.test.ts` holds the list to the measure.
+What stays: the model's data is not changed. A nerve that stands off only in motion would not be found by a measure taken at rest.
+Evidence: goal 11's [evidence](workstreams/archive/2026/2026-12-17-feat-running-arms/evidence.md), "The olive wisp"; goal 14's [evidence](workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/evidence.md), "The nerves that hang free (TD-014)".
 
 ### TD-015: The meaning of the running data set's hipAngX and hipAngY was taken from the data and the floor, not from the paper
 

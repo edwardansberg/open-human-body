@@ -1,7 +1,7 @@
 // The skin drawn in front of what lies just outside it. The skin of the model and the parts under it come from
 // different bodies and sources, and some parts reach a little outside the skin: in goal 14 (2026-12-19), drawn from
 // the front, the back and both sides, muscles stood up to 8 mm in front of it, the iliotibial tracts 15.6 mm and the
-// lateral femoral cutaneous nerves 16.6 mm (docs/workstreams, fix-ready-for-1-0, slice 2). No part's data is moved:
+// lateral femoral cutaneous nerves 16.6 mm (docs/workstreams/archive/2026/2026-12-19-fix-ready-for-1-0, slice 2). No part's data is moved:
 // the skin's outer faces are drawn as if they lay SKIN_LEAD nearer the viewer, along the line of sight, so that they
 // cover what lies less than that outside them, and a click there selects the skin (viewer.ts).
 //

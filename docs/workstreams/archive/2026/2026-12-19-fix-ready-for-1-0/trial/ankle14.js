@@ -1,6 +1,6 @@
 // Goal 14, slice 3: TD-017's trial. Running's ankle turned about his ankle's axis, placed in this model's shank, in
 // the page's memory only. Not part of the app and not loaded by it. In the builder's preview, with running chosen:
-//   const A = await import('/docs/workstreams/active/fix-ready-for-1-0/trial/ankle14.js')
+//   const A = await import('/docs/workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/trial/ankle14.js')
 //   await A.trial()
 // It reads the app's private fields, which only an unminified build has, and goal 13's feet13.js for the feet.
 //
