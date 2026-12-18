@@ -1,36 +1,49 @@
-# Briefing: version 0.13.0 released, one runner's legs in running
+# Briefing: goal 14, getting ready for version 1.0: plan-1 for your approval
 
-Date: 2026-12-18. Status: Completed. Revision closed-2, for the owner session.
+Date: 2026-12-18. Status: Awaiting plan approval. Revision plan-1, for the owner session.
 
-You accepted goal 13 at `c00a38e` for version 0.13.0. It is closed and archived, and version 0.13.0 was released to the public site on 2026-12-18 on your word. Next is your check of the public site.
+I reviewed every open debt item and the toes, and a fresh reader tried the whole app at 1280 by 800 and 380 by 719. Nothing of the app has changed.
 
-## What was accepted
+## What stands between the app and a finished release
 
-- Running draws subject 01's own hips, knees and ankles under his own pelvis, which drops and turns as his did.
-- The hip's count is 7.01 degrees, worked out from his measures.
-- His stride takes 0.702 seconds and his foot leaves at 35 per cent; the muscles' rows are placed on those events.
-- The 39 runners' data stays as a comparison.
-- W12 is read as you decided: his pelvis drawn as his model draws it.
+The register holds no item that a first-time user would read as broken, except TD-014: the skin nerve hanging between the thighs in walking and running. The first ten minutes, though, hold four faults that do:
+- With the left panel scrolled down, pressing Move seems to do nothing: its controls appear out of view. I saw it myself.
+- Help and About open scrolled to their end, because their Close buttons take the focus. I saw it myself.
+- With the skin on, muscles show through it on the forehead, neck, belly and shins, like wounds. I saw it myself.
+- A process started from the whole body shows its organs a few pixels wide; the next can open on an unreadable close-up.
 
-## The exceptions you accepted
+Twenty-one faults are ranked in the review.
 
-- The body rises and falls 43 mm, against his force's 81 (TD-003).
-- The foot turns outward late in stance, where his turned inward, because of the ankle's axis. This is now TD-017.
-- The toes are held at their limit at 35 per cent.
-- The count keeps his thigh in the room within 0.8 degrees.
-- W8 is pending. Your estimate is about 18.8 poses a second; you count it the next time the page is on screen.
+## What I propose to repair, in six slices
 
-TD-015 is resolved.
+1. The first ten minutes. This includes a short "First steps" at the top of Help.
+2. The skin and the nerves of the skin. The skin is measured first.
+3. Running's foot:
+   - the big toe follows the foot within its own limit of 60;
+   - TD-017 by a trial in the page's memory, with two gates set before it, built only if both hold.
+4. Data faults a careful user can find:
+   - a piece of the "right fibular vein" drawn in the left thigh;
+   - the search answering "not in this model" for the 41 structures the project knows it lacks.
+   This is the slice cut if time runs short.
+5. The words made true. Several figures in the app and the register are stale; I checked them in the files.
+6. A new fresh reader, two readers, the handover.
 
-## The release
+About six to eight days of work. No download, no new source, and nothing for TD-006 is read.
 
-- Merge commit `0dea5d4`, merged by the human after my tool refused the merge twice. Receipt `live-2026-12-18.2`, rollback target `live-2026-12-18`.
-- All three host checks passed on the pull request's head `c73e573` and on the merge, each at the first try. The release workflow passed.
-- Every check of the runbook passed against the public address.
-- The site should show, in About, version 0.13.0. Running at 26: the pelvis tilted 6.8, listed -1 and turned -0.3; the hips 0.7 and 43.2; the right hip's abduction -6.8; the knees 25.4 and 87.6; the right foot on the ground; the neck -7.7, 2.3 and -8.8. Running at 43: no foot on the ground, the feet 22 and 46 mm up, and only the ankle beyond its limit.
+## Your decisions in approving it
 
-## Next
+- Fault 3 reverses the rule of goal 6 that only the view buttons move the view. I propose a narrow exception: clicking a process while the whole body is in view takes the view to the process's place, and "Leave" brings back the whole body. The alternative keeps the rule and shows "Go to the heart to see it".
+- Faults 6, 9, 10 and 11 are small product choices; you may add any of them to slice 1.
+- TD-004's calf in the push would reverse your earlier choice. I recommend leaving it.
 
-The roadmap names no next goal. Version 1.0 is the human's word.
+## Three questions for the human
 
-Source: `docs/progress-agent.md`, revision closed-2; the archive: `docs/workstreams/archive/2026/2026-12-18-feat-running-legs/workstream.md`.
+1. OpenStax: move the 24 rows to StatPearls before 1.0, or keep naming OpenStax, or ask its publisher? I recommend moving them, in a short goal after this one.
+2. May 1.0 be called finished with its limits written down: one male body, about half a standard list missing, no trained anatomist's reading, tried in one desktop browser by models? I recommend yes, and that the human tries it on a phone for ten minutes first.
+3. Measured data before 1.0? Running's muscle times would be a new download. Walking's hip and pelvis would need a new source. Running's height from the study's pelvis would be a question of whether the word of 2026-12-17 covers it. I recommend none before 1.0.
+
+## Left to you
+
+W8, counted on screen.
+
+Source: `docs/progress-agent.md`, revision plan-1; the [plan](workstreams/active/fix-ready-for-1-0/plan.md) and the [review](workstreams/active/fix-ready-for-1-0/review.md).

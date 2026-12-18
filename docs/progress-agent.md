@@ -1,9 +1,9 @@
 # Active workstream: fix-ready-for-1-0
 
-State revision: plan-0
-Status: Planning
-Current gate: Investigation and plan
-Next action: Builder: review the open debt, have a fresh reader try the whole app, write plan-1 for the owner session.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: The owner session's approval of plan-1
+Next action: Owner session: approve plan-1, or ask for changes; decide fault 3's view rule; put the three questions to the human.
 Workspace: /docs/workstreams/active/fix-ready-for-1-0/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-ready-for-1-0`
 Implementation base: `55965dd` (main, the merge of pull request 26)
@@ -21,12 +21,22 @@ Goal 14: getting ready for version 1.0. Find what stands between the app and a r
 
 ## Acceptance criteria and plan
 
-Plan-1 is being written in the workspace.
+[Plan-1](/docs/workstreams/active/fix-ready-for-1-0/plan.md), 2026-12-18. Human-facing: after this goal a first-time user meets in ten minutes no fault ranked "blocks", "nearly blocks" or "misleads"; what remains is stated; 1.0 waits on the human's three questions.
+
+- [ ] Slice 1: the first ten minutes: Move's controls in view, Help and About open at the top with "First steps", fault 3 by the owner's choice, the phone's drawer, the rate's words, wrapped lines, capitals, the search box, pinch, alignment.
+- [ ] Slice 2: no muscle through the skin, measured first; the skin's nerves not drawn in a movement or process with the skin off (TD-014).
+- [ ] Slice 3: the big toe within its own 60; TD-017 by a trial with two gates set before it, built only if both hold.
+- [ ] Slice 4: the stray piece of the right fibular vein, a test for sides, the audit's doubled side, the search's "not in this model" (TD-002, TD-001); the cut if time runs short.
+- [ ] Slice 5: the words made true (TD-003, TD-005, TD-006's test, TD-008, TD-012, TD-016, the roadmap).
+- [ ] Slice 6: a new fresh reader's ten minutes; two readers; handover.
+
+Agent execution: slice 1 first after approval; a slice that fails its gate is recorded and left; only slice 5's TD-003 figures wait on slice 3.
 
 ## Evidence and unresolved risks
 
 - The [review](/docs/workstreams/active/fix-ready-for-1-0/review.md), 2026-12-18 on `55965dd`: every open debt item and the toes; open things the register does not hold; a fresh reader's first ten minutes at 1280 by 800 and 380 by 719, with 21 faults ranked. Four readers, one checker who agreed with all fourteen reviews and corrected six; the builder checked four faults in the page. Readers are models, not people.
+- A reader tried to refute plan-1 on 2026-12-18; its ten findings are answered in the plan, among them fault 3's conflict with the recorded rule that nothing else moves the view.
 
 ## Human review and next gate
 
-The owner session approves plan-1, or asks for changes. It puts the grouped questions to the human.
+The owner session approves plan-1 at the commit that carries it, or asks for changes. It decides fault 3's view rule and may add faults 6, 9, 10 or 11 to slice 1. It puts the three questions to the human. Nothing of the app changes before the approval.
