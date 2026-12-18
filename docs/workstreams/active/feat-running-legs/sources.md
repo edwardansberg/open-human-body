@@ -85,59 +85,82 @@ His body's rise and fall by his own force, worked out as `tools/running/measures
 
 ## The early test: this model under his angles
 
-`floor13.mjs` turns this model's leg and foot bones the way the app does:
-- the joints' points and axes from `public/data/joints.json`;
-- the foot bones' rest boxes from `public/data/index.json`;
-- the pelvis by 0.12.0's tilt and his list and rotation from `tools/running/trunk-measures.json`;
-- the left leg half a stride later.
+`floor13.mjs` turns this model's leg and foot bones the way the app turns them:
+- the joints' points and axes come from `public/data/joints.json`, and the foot bones' rest boxes from `public/data/index.json`;
+- the far joints turn first, and within the hip the turn about the thigh, then sideways, then forward;
+- the pelvis turns by 0.12.0's tilt and his list and rotation from `tools/running/trunk-measures.json`, about the middle of the hips;
+- the left leg plays half a stride later.
 
-It works in node and draws nothing in the app. It holds the bones' boxes, not their meshes, so its heights are rough. The app's lift is up and down only, so the slide and the heading need no lift.
+It works in node and draws nothing in the app.
+
+It measures as goal 12 measured the floor in the page (its `trial/pelvis12.js`):
+- **The slide:** the right heel bone's middle's range across while the foot is on the ground (per cents 0 to 35).
+- **The pivot:** the range of the foot's heading (from the heel bone's middle to the metatarsals' middle, seen from above) less 0.12.0's at the same per cent. The heading's own range is given beside it.
+- **The windows:** each figure also while the heel bone is within 10 mm of the floor.
+- **The feet's least gap:** across, edge to edge of the feet's boxes, where they overlap fore and aft.
+- **The body's lift:** as `src/app.ts` sets it. While a foot is down, the lower foot's lowest corner lies on the rest floor. In a float the body follows the arc of a free fall (`arcLift`, gravity 9.81) where that is higher. The rise and fall is the lift's range over the whole stride.
+- **The heel's height:** the heel bone's lowest corner above the floor at 12 to 18 per cent.
+
+The test holds boxes, not meshes. 0.12.0, measured the same way and with the 39 runners' means at each per cent where the file has keys and the app's curve between them, gives (goal 12's figures from the page in brackets):
+- slide 10.6 mm (9);
+- landing 75.4 mm right of the middle (78);
+- least gap 115.8 mm (125);
+- rise and fall 25.2 mm (23.2);
+- the heel bone 7.9 to 9.2 mm above the floor (16.5 to 17.9).
+
+Its heading's own range over the time on the ground is 12.7 degrees, and 5.9 while its heel is down.
 
 ### Directions
 
-Each angle alone at 20 degrees on the right leg moves the parts as its name says:
-- hip flexion moves the knee 146 mm forward;
-- abduction moves it 147 mm outward;
-- the hip turned in, with the knee bent 90, swings the ankle 132 mm outward;
-- knee flexion takes the ankle 133 mm back;
-- dorsiflexion lifts the metatarsals 31 mm.
+Each angle alone at 20 degrees moves the parts as its name says, on the right leg and as the mirror on the left (millimetres; this model's x runs to the left):
+- **Hip flexion:** the knee 146 mm forward on both legs.
+- **Abduction:** the knee 147 mm outward, to x -147 on the right and +147 on the left.
+- **The hip turned in, with the knee bent 90:** the ankle swings 132 and 130 mm outward.
+- **Knee flexion:** the ankle 133 mm back.
+- **Dorsiflexion:** the metatarsals 31 mm up.
 
 At rest this model's right heel bone stands 72.9 mm outward of the middle line, and its foot points 24.8 degrees outward.
 
 ### Three counts of his angles
 
-The slide is the heel bone's middle across; the pivot is the heading from the heel bone's middle to the metatarsals' middle. Both are over the whole stance (0 to 35 per cent) and while the heel bone is within 10 mm of the floor. The figures are given with his pelvis's way across drawn, and without it in brackets.
+The leaving is at 35 per cent and the stride 0.705 s. The figures are without his pelvis's way across; with it, in brackets where they differ.
 
-1. **From his standing pose** (each angle less his standing one):
-   - the heel lands 26 mm across the middle line, on the other foot's side;
-   - slide 16.4 (15.4) mm over the whole stance, 15.8 (13.6) while the heel is down;
-   - pivot 8.0 and 6.7 degrees;
-   - the feet's least gap where they overlap fore and aft is 32 mm;
-   - the rise and fall while a foot is down is 72.6 mm.
-2. **At his model's zero** (his angles as they are):
-   - the heel's path across is 12.9 mm at the landing, then -6.6, then 6.6 as the foot leaves. His heel's own path is 14.8, -9.7, 27.4;
-   - slide 19.9 (22.1) mm, the same whether the heel is down or not;
-   - pivot 11.6 over the whole stance and 7.3 while the heel is down;
-   - the least gap is 34.2 mm;
-   - the rise and fall is 85.8 mm, and the heel bone rests on the floor at 12 to 18 per cent.
-
-   The thigh then stands 6.94 degrees further forward in the room than his: his model's pelvis leans 13.44 forward running, the drawn one 6.5.
-3. **At his model's zero, the hip's flexion less 6.94**, so that his thigh's angle in the room is kept:
-   - slide 31.6 (33.0) mm over the whole stance, 19.3 (21.6) while the heel is down;
-   - pivot 16.3 and 6.9;
-   - the least gap is 35.8 mm;
-   - the rise and fall is 45.2 mm, and the heel bone is 2.8 to 4.8 mm above the floor at 12 to 18 per cent.
+1. **His model's zero, the hip's flexion less 7.01** (the recommended count: his tilt column's mean of 13.51 less the drawn 6.5):
+   - over the time on the ground: slide 33.2 mm (31.8); pivot against 0.12.0 4.1 degrees; the heading's own range 16.4;
+   - while the heel bone is down (0 to 20): slide 21.6 mm (19.3); pivot 3.2; the heading's own range 6.9;
+   - landing 3.7 mm outward of the middle line;
+   - least gap 35.8 mm;
+   - rise and fall 47.3 mm;
+   - the heel bone 2.9 to 4.9 mm above the floor.
+2. **His model's zero, no count:**
+   - the heel's path across: 13.4 mm at the landing, -8.4 at 10, 6.3 at 35. His heel marker's path: 14.8 at the landing, -9.7 at mid-stance, 27.4 at the leaving;
+   - over the time on the ground: slide 22.1 mm (19.9); pivot 4.3; the heading's own range 11.6;
+   - while the heel is down (0 to 23): slide 22.1 (19.9); pivot 3.5; the heading's own range 7.3;
+   - least gap 34.2 mm;
+   - rise and fall 85.8 mm;
+   - the heel bone on the floor.
+3. **From his standing pose** (each angle less his standing one):
+   - the right heel lands 25.5 mm across the middle line;
+   - over the time on the ground: slide 15.4 mm (16.4); pivot 7.3; the heading's own range 8;
+   - while the heel is down (0 to 22): slide 13.6 (15.8); pivot 3.0; the heading's own range 6.7;
+   - least gap 32 mm;
+   - rise and fall 72.6 mm.
 
 Two diagnoses, on count 2 only:
 
-- **The ankle held at its mean:** pivot 6.3 over the whole stance, 2.6 while the heel is down; slide 24.6 mm. The ankle's axis is part of the pivot.
-  - This model's ankle axis lies about 30 degrees back from the side-to-side line, seen from above, and level. His lies 6 back and 10 down.
-  - From the middle of stance to the foot leaving, his heel-to-toe line turns about 16 degrees inward (from -3.3 to -19, outward positive), and the drawn one about 12 outward (from 19.6 to 31.2).
-- **His ankle's turn shared onto this model's ankle and sole axes as the nearest pair:** pivot 17.8 over the whole stance and 10.3 while the heel is down, slide 20.6 mm, the feet's least gap 31.8 mm. That rough share is no remedy.
+- **The ankle held at its mean** (`FLOOR13_HOLD=ankle`):
+  - the heading's own range over the time on the ground falls to 6.3 degrees, and to 2.6 while the heel is down; the slide is 24.6 mm;
+  - so the ankle's axis is part of the heading's change.
+
+  This model's ankle axis lies about 30 degrees back from the side-to-side line, seen from above, and level. His lies 6 back and 10 down. From the middle of stance to the foot leaving, his heel-to-toe line turns about 16 degrees inward (from -3.3 to -19, outward positive), and the drawn one about 12 outward (from 19.6 to 31.2).
+- **His ankle's turn shared onto this model's ankle and sole axes as the nearest pair** (`FLOOR13_ANKLE=directions`): the heading's own range 17.8 degrees over the time on the ground and 10.3 while the heel is down, slide 20.6 mm, least gap 31.8 mm. That rough share is no remedy.
 
 ### What the test says
 
-- **The gate as worded is not met under any count tried.** No count keeps the pivot within 4 degrees, over the whole stance or while the heel is down. Over the whole stance only count 1 keeps the slide within 20 mm.
-- **His own foot fails it too**, by its markers: 37.1 mm and 15.7 degrees over the whole stance, 23.9 mm while the heel is down.
-- **The feet do not cross.** Their least gap falls from 0.12.0's 125 mm to 32 to 36 mm, which is how his feet pass.
-- **The rise and fall depends on the hip's count:** 45 to 86 mm, against his 80 to 91 and 0.12.0's 23.2.
+- **The gate's slide of 20 mm, over the time on the ground, fails under counts 1 and 2 and passes under count 3; count 2 passes only with the sway drawn, at 19.9. While the heel is down it is at the edge:** with count 1, 21.6 mm, or 19.3 with the sway drawn.
+- **The pivot, as goal 12 measured it**, is 3.0 to 3.5 degrees while the heel is down, and 4.1 to 7.3 over the time on the ground.
+- **His own foot**, by his markers, slides more than any drawn count over the time on the ground (37.1 mm), and also while his heel is down (23.9).
+- **The feet do not cross:** their least gap is 32 to 36 mm edge to edge, against 0.12.0's 115.8 measured the same way.
+- **The rise and fall and the heel's height depend on the count.** With count 1, 47.3 mm and 2.9 to 4.9 mm, against 0.12.0's 25.2 and 7.9 to 9.2 measured the same way, and his force's 84.3 and 80.
+- **His knee's centre:** 0.6 degrees behind his femur's axis, seen from the hip, by its place at a straight knee in his model (x about -0.0045, y about -0.432 m). This model's knee is 0.5 degrees behind upright at rest, from `joints.json`. So count 1 keeps the thigh's line in the room within about a degree.
+- **His model's pelvis markers:** the line from the back spine to the front spine is 8.7 (right) and 9.5 (left) degrees front down at his model's zero tilt. This model's bone points give 5.2 and 5.6 at rest (goal 12). Reported, not used: the count is set by the thigh's line, not by the pelvis's look.

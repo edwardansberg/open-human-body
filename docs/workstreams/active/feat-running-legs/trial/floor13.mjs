@@ -94,12 +94,23 @@ const standing = (() => {
 })();
 
 /** This model's angles at a per cent, by one count. */
+const measures = JSON.parse(readFileSync(join(root, 'tools', 'running', 'measures.json'), 'utf8'));
+/** 0.12.0's legs, near enough: the 39 runners' means at the per cent (the file keys them and the app draws a curve
+ * between the keys), the hip less the count of 7.5; the hip's other two angles not drawn. */
+function anglesOf012(at) {
+  const k = ((at % 100) + 100) % 100;
+  return { flexion: measures.hip.mean[k] - 7.5, abduction: 0, medial: 0, knee: measures.knee.mean[k], ankle: measures.ankle.mean[k] };
+}
 function anglesAt(at, count) {
+  if (count === '0.12.0') return anglesOf012(at);
   const g = (c) => hisLeg[c][((at % 100) + 100) % 100] - (count === 'from standing' ? standing[c] : 0);
   const angles = { flexion: g('hip_flexion'), abduction: -g('hip_adduction'), medial: g('hip_rotation'), knee: -g('knee_angle'), ankle: g('ankle_angle') };
   // A diagnosis only, by FLOOR13_HOLD=ankle: the ankle held at its stride's mean, to see what the ankle's axis does to the heading.
   // By FLOOR13_COUNT=<degrees>: the hip's flexion less a count, to keep his thigh's angle in the room under the drawn
-  // pelvis: his model's pelvis leans 13.44 forward running, the drawn one 6.5, so 6.94.
+  // pelvis. The drawn tilt is 6.5 plus the shape of his tilt column about its mean (-13.51, front up), and the two
+  // pelvises turn in the same order, so his pelvis leans further forward than the drawn one by 13.51 - 6.5 = 7.01 at
+  // every per cent. His knee's centre lies 0.6 degrees behind his femur's axis, seen from the hip; this model's at rest
+  // 0.5 degrees behind its upright, so the thigh's line in the room is kept within about a degree.
   if (process.env.FLOOR13_COUNT) angles.flexion -= Number(process.env.FLOOR13_COUNT);
   if (process.env.FLOOR13_HOLD === 'ankle') angles.ankle = mean(hisLeg.ankle_angle) - (count === 'from standing' ? standing.ankle_angle : 0);
   return angles;
@@ -174,7 +185,7 @@ const feet = Object.fromEntries(['right', 'left'].map((side) => {
 
 function frame(at, count, withSway) {
   const out = {};
-  const pelvis = count === 'rest' ? { tilt: 0, list: 0, rotation: 0 } : pelvisAt(at);
+  const pelvis = count === 'rest' ? { tilt: 0, list: 0, rotation: 0 } : count === '0.12.0' ? { ...pelvisAt(at), list: 0, rotation: 0 } : pelvisAt(at);
   for (const side of ['right', 'left']) {
     const a = count === 'rest' ? { flexion: 0, abduction: 0, medial: 0, knee: 0, ankle: 0 } : anglesAt(side === 'right' ? at : at + 50, count);
     const f = feet[side];
@@ -194,50 +205,81 @@ function frame(at, count, withSway) {
 }
 
 // ---- the directions, one angle at a time, at 20 degrees, on the right leg at rest
-console.log('Directions, the right leg, one angle of 20 degrees at a time (mm: + left, + up, + forward):');
-const restKnee = joints['right-knee'].point, restAnkle = joints['right-ankle'].point;
+for (const side of ['right', 'left']) {
+console.log(`Directions, the ${side} leg, one angle of 20 degrees at a time (mm: + left, + up, + forward):`);
+const restKnee = joints[`${side}-knee`].point, restAnkle = joints[`${side}-ankle`].point;
 for (const [name, a] of [['hip flexion', { flexion: 20 }], ['hip abduction', { abduction: 20 }], ['hip medial rotation, knee bent 90', { medial: 20, knee: 90 }], ['knee flexion', { knee: 20 }], ['ankle dorsiflexion', { ankle: 20 }]]) {
   const angles = { flexion: 0, abduction: 0, medial: 0, knee: 0, ankle: 0, ...a };
-  const base = name.includes('rotation') ? legPoints('right', { ...angles, medial: 0 }, [restAnkle, feet.right.ball])[0] : null;
-  const [k, an, ball] = legPoints('right', angles, [restKnee, restAnkle, feet.right.ball]);
+  const base = name.includes('rotation') ? legPoints(side, { ...angles, medial: 0 }, [restAnkle, feet[side].ball])[0] : null;
+  const [k, an, ball] = legPoints(side, angles, [restKnee, restAnkle, feet[side].ball]);
   const d = (p, q) => p.map((v, i) => r1((v - q[i]) * 1000)).join(', ');
   if (name.startsWith('hip flexion') || name.startsWith('hip abduction')) console.log(`  ${name}: the knee moves ${d(k, restKnee)}`);
   else if (name.includes('rotation')) console.log(`  ${name}: the ankle moves ${d(an, base)} against the bent knee alone`);
   else if (name.startsWith('knee')) console.log(`  ${name}: the ankle moves ${d(an, restAnkle)}`);
-  else console.log(`  ${name}: the metatarsals' middle moves ${d(ball, feet.right.ball)}`);
+  else console.log(`  ${name}: the metatarsals' middle moves ${d(ball, feet[side].ball)}`);
+}
 }
 const restFoot = frame(0, 'rest', false);
 
 // ---- the stride
+// Each count is measured as goal 12 measured the floor (its trial/pelvis12.js), on bones' boxes here, not meshes:
+// - the slide: the range across of the right heel bone's middle while the foot is on the ground (at < 36, as goal 12);
+// - the pivot as goal 12 measured it: the range of the right foot's heading less 0.12.0's at the same per cent;
+// - the heading's own range in the same window, and both again while the heel bone is within 10 mm of the floor;
+// - the landing: the heel bone's middle across at 0; the least gap across between the feet's boxes where they
+//   overlap fore and aft, edge to edge;
+// - the body's lift as the app sets it (src/app.ts, poseStride): while a foot is down the lower foot's lowest point
+//   on the rest floor; in a float the larger of that and the arc of a free fall from the lift at the leaving to the
+//   lift at the landing (src/model/stride.ts, arcLift, GRAVITY 9.81), in the float's time; its range over the whole
+//   stride is the rise and fall, as goal 12 took it over every per cent;
+// - the right heel bone's lowest corner above the floor at 12 to 18 per cent.
+const GRAVITY = 9.81;
+function measure(count, withSway, leaves, seconds) {
+  const rows = Array.from({ length: 100 }, (_, at) => frame(at, count, withSway));
+  const floor = rows.map((r) => Math.min(r.right.lowest, r.left.lowest));
+  const restLowest = Math.min(restFoot.right.lowest, restFoot.left.lowest);
+  const carried = rows.map((r, at) => restLowest - floor[at]);
+  const length = 50 - leaves;
+  const lift = carried.map((c, at) => {
+    for (const from of [leaves, leaves + 50]) {
+      const share = (at - from) / length;
+      if (share > 0 && share < 1) {
+        const [a, b] = [carried[from % 100], carried[(from + length) % 100]];
+        const s = (length / 100) * seconds;
+        return Math.max(c, a + (b - a) * share + (GRAVITY / 2) * s * s * share * (1 - share));
+      }
+    }
+    return c;
+  });
+  const window = rows.map((_, at) => at).filter((at) => at < 36);
+  const heelDown = window.filter((at) => rows[at].right.heelLowest - floor[at] <= 0.010);
+  let leastGap = Infinity, gapAt = -1;
+  rows.forEach((r, at) => {
+    const overlap = Math.min(r.right.z[1], r.left.z[1]) - Math.max(r.right.z[0], r.left.z[0]);
+    if (overlap <= 0) return;
+    const gap = (r.left.x[0] - r.right.x[1]) * 1000;
+    if (gap < leastGap) { leastGap = gap; gapAt = at; }
+  });
+  return { rows, floor, lift: lift.map((l) => l * 1000), window, heelDown, leastGap, gapAt };
+}
+const span = (values) => r1(Math.max(...values) - Math.min(...values));
+const before = measure('0.12.0', false, 36, 0.7);
+function report(title, m) {
+  const right = (ats, key) => ats.map((at) => m.rows[at].right[key]);
+  const against = (ats) => ats.map((at) => m.rows[at].right.heading - before.rows[at].right.heading);
+  const heelOff = [12, 13, 14, 15, 16, 17, 18].map((at) => (m.rows[at].right.heelLowest - m.floor[at]) * 1000);
+  console.log(`\n${title}:`);
+  console.log(`  the right heel bone's middle, mm outward of the middle line, at 0 5 ... 35: ${[0, 5, 10, 15, 20, 25, 30, 35].map((at) => r1(m.rows[at].right.across)).join(' ')}`);
+  console.log(`  the right foot's heading, degrees outward, at 0 5 ... 35: ${[0, 5, 10, 15, 20, 25, 30, 35].map((at) => r1(m.rows[at].right.heading)).join(' ')}`);
+  console.log(`  on the ground, 0 to 35: slide ${span(right(m.window, 'across'))} mm; pivot against 0.12.0 ${span(against(m.window))} degrees; the heading's own range ${span(right(m.window, 'heading'))} degrees`);
+  console.log(`  while the heel bone is within 10 mm of the floor (${m.heelDown.length ? `${m.heelDown[0]} to ${m.heelDown[m.heelDown.length - 1]}` : 'never'}): slide ${m.heelDown.length ? span(right(m.heelDown, 'across')) : '-'} mm; pivot against 0.12.0 ${m.heelDown.length ? span(against(m.heelDown)) : '-'}; the heading's own range ${m.heelDown.length ? span(right(m.heelDown, 'heading')) : '-'} degrees`);
+  console.log(`  the landing: the right heel bone's middle ${r1(m.rows[0].right.across)} mm outward; the feet's least gap across, box edge to box edge, ${r1(m.leastGap)} mm at ${m.gapAt}`);
+  console.log(`  the body's rise and fall over the whole stride, floats drawn as the app draws them: ${span(m.lift)} mm; the right heel bone at 12 to 18 per cent ${r1(Math.min(...heelOff))} to ${r1(Math.max(...heelOff))} mm above the floor`);
+}
+report('0.12.0 as released, near enough (the 39 runners\' means, the hip less 7.5, the pelvis tilted only, leaving at 36, 0.7 s)', before);
 const LEAVES = 35; // his foot leaves at 35 per cent, the mean of 36.38 and 33.55
 for (const count of ['from standing', "his model's zero"]) {
-  for (const withSway of [false, true]) {
-    const rows = Array.from({ length: 100 }, (_, at) => frame(at, count, withSway));
-    const stance = rows.slice(0, LEAVES + 1).map((r) => r.right);
-    const floor = rows.map((r) => Math.min(r.right.lowest, r.left.lowest));
-    const heelDown = rows.map((r, at) => (at <= LEAVES && r.right.heelLowest - floor[at] <= 0.010 ? at : -1)).filter((at) => at >= 0);
-    const spanOf = (list, key) => r1(Math.max(...list.map((r) => r[key])) - Math.min(...list.map((r) => r[key])));
-    let leastGap = Infinity, gapAt = -1;
-    rows.forEach((r, at) => {
-      const overlap = Math.min(r.right.z[1], r.left.z[1]) - Math.max(r.right.z[0], r.left.z[0]);
-      if (overlap <= 0) return;
-      const gap = (r.left.x[0] - r.right.x[1]) * 1000;
-      if (gap < leastGap) { leastGap = gap; gapAt = at; }
-    });
-    console.log(`\n${count}, ${withSway ? 'with' : 'without'} his pelvis's way across:`);
-    console.log(`  the right heel bone's middle, mm outward of the middle line, at 0 5 ... 35: ${stance.filter((_, at) => at % 5 === 0).map((r) => r1(r.across)).join(' ')}`);
-    console.log(`  the right foot's heading, degrees outward, at 0 5 ... 35: ${stance.filter((_, at) => at % 5 === 0).map((r) => r1(r.heading)).join(' ')}`);
-    console.log(`  the whole stance, 0 to ${LEAVES}: slide ${spanOf(stance, 'across')} mm, pivot ${spanOf(stance, 'heading')} degrees`);
-    console.log(`  while the heel bone is within 10 mm of the floor (${heelDown.length ? `${heelDown[0]} to ${heelDown[heelDown.length - 1]}` : 'never'}): slide ${heelDown.length ? spanOf(heelDown.map((at) => rows[at].right), 'across') : '-'} mm, pivot ${heelDown.length ? spanOf(heelDown.map((at) => rows[at].right), 'heading') : '-'} degrees`);
-    console.log(`  the feet's least gap across where they overlap fore and aft: ${r1(leastGap)} mm at ${gapAt}`);
-    // The body's height as the app sets it while a foot is down: the lower foot's lowest point held at the rest
-    // floor. (In the floats the app draws an arc; those per cents are left out.) And the heel bone above that floor.
-    const restLowest = Math.min(restFoot.right.lowest, restFoot.left.lowest);
-    const carried = rows.map((r, at) => ({ at, lift: restLowest - Math.min(r.right.lowest, r.left.lowest) })).filter(({ at }) => at <= LEAVES || (at >= 50 && at <= 50 + LEAVES));
-    const lifts = carried.map((c) => c.lift * 1000);
-    const heelOff = rows.slice(12, 19).map((r, k) => (r.right.heelLowest - floor[12 + k]) * 1000);
-    console.log(`  the body's height while a foot is down: from ${r1(Math.min(...lifts))} to ${r1(Math.max(...lifts))} mm against rest, a rise and fall of ${r1(Math.max(...lifts) - Math.min(...lifts))} mm; the right heel bone at 12 to 18 per cent ${r1(Math.min(...heelOff))} to ${r1(Math.max(...heelOff))} mm above the floor`);
-  }
+  for (const withSway of [false, true]) report(`${count}, ${withSway ? 'with' : 'without'} his pelvis's way across${process.env.FLOOR13_COUNT ? `, the hip less ${process.env.FLOOR13_COUNT}` : ''}`, measure(count, withSway, LEAVES, 0.705));
 }
 console.log(`\nAt rest, as this model stands: the right heel bone's middle ${r1(restFoot.right.across)} mm outward, the foot's heading ${r1(restFoot.right.heading)} degrees outward.`);
 console.log(`His pelvis's way across, the middle of his hip joints, made symmetric: ${r1(Math.min(...swayRight))} to ${r1(Math.max(...swayRight))} mm toward his right.`);

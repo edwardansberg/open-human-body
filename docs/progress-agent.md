@@ -1,9 +1,9 @@
 # Active workstream: feat-running-legs
 
-State revision: plan-0
-Status: Planning
-Current gate: Investigation and plan
-Next action: Builder: survey subject 01's leg columns and this model's legs, then write the plan for the owner session's approval. Draw nothing in the app before it.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: The owner session's approval of plan-1 and its answers to five questions
+Next action: Owner session: approve plan-1 or send it back, and answer its questions 1 to 4, first the floor gate's measure. Builder: then slice 1 (the legs and the floor); nothing is drawn in the app before the approval.
 Workspace: /docs/workstreams/active/feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -24,11 +24,15 @@ Not in it: a new download; the study's data in the repository beyond a small fil
 
 ## Acceptance criteria and plan
 
-To be written: the plan for the owner session's approval.
+Plan-1: [plan](/docs/workstreams/active/feat-running-legs/plan.md); its facts: [sources](/docs/workstreams/active/feat-running-legs/sources.md); its review: [review](/docs/workstreams/active/feat-running-legs/review.md). Five slices after approval: the legs and the floor (gate first); the pelvis's turn and the head; the events and the muscles' rows; the words; the yardstick W1 to W13, the fresh reader and the handover. Version 0.13.0 at the release.
 
 ## Evidence and unresolved risks
 
-None yet.
+- 2026-12-18, builder, node outside the app, boxes not meshes (0.12.0 measured alike: within 2 to 9 mm of the page, heel heights 8 mm lower): this model's legs under his mean angles, the recommended count of 7.01, measured as goal 12 measured the floor. Over the time on the ground: slide 33.2 mm, pivot against 0.12.0 4.1 degrees. While the heel is down: 21.6 mm and 3.2. The feet do not cross (least gap 35.8 mm). Rise and fall 47.3 mm (0.12.0 alike 25.2; his force 84.3 and 80). Question 1 of the plan; no fallback chosen.
+- 2026-12-18, his own foot by his markers: 37.1 mm and 15.7 degrees over the time on the ground; 23.9 mm and 1.6 while his heel is down.
+- Review of plan-1 by two readers: 27 findings, answered in the review file; the plan's figures were measured again before the handover.
+- Risk: this model's ankle axis lies about 24 degrees from his, seen from above; it likely adds to the pivot.
+- Risk: the slide while the heel is down is at the gate's edge by a rough test; the page decides.
 
 ## Human review and next gate
 

@@ -1,21 +1,41 @@
-# Briefing: version 0.12.0 released, a living trunk in running
+# Briefing: goal 13's plan, one runner's legs in running
 
-Date: 2026-12-18. Status: Completed. Accepted by the owner session at `53c5329`.
+Date: 2026-12-18. Status: Awaiting plan approval. Plan-1, for the owner session.
 
-Running's trunk now moves as one measured runner's did, the neck keeps the head level, and walking's trunk turns and rocks a little. You accepted the result with its exceptions and counted the play on screen: running 19.5 poses a second, walking 23.0. The goal is closed and archived, and version 0.12.0 was released to the public site on 2026-12-18 on your word. Next is your check of the public site.
+The plan draws subject 01's own hips, knees and ankles under his pelvis, which then drops and turns as his did. Nothing is drawn in the app yet. Before writing the plan, I turned this model's legs by his angles in node, outside the app, and measured the floor as goal 12 did. The result: the feet never cross, but the standing foot's slide is over or at your 20 mm, depending on the window the gate measures. Two readers reviewed the plan; I answered their 27 findings and measured again before handing it over.
 
-## Done
+## What the test found
 
-- Your acceptance and your word to close, merge and release are saved word for word in the archive's approval file.
-- W8 is recorded as Passed with your figures and the date.
-- The fresh reader's "upright" lean is in the debt register as an open question, TD-016. The head bending with the lean (TD-010) and the study's unopened trunk and pelvis (TD-013) are resolved.
-- Version 0.12.0 is set; nothing else changed from the tree you accepted, apart from the documents of the close.
-- The workspace is archived under `docs/workstreams/archive/2026/2026-12-18-feat-running-trunk/`. The roadmap has goal 12 completed and names no next goal.
-- Released: merge commit `47cb174`, receipt `live-2026-12-18`, rollback target `live-2026-12-17.2`. All three host checks passed on the pull request's head and on the merge, each at the first try. Every check of the runbook passed against the public address, among them running at 26 with the pelvis tilted 6.8, the trunk turned 9.2 and the neck -9.1, and walking at 42 with the trunk turned 3 and the neck -3.
+These figures use the recommended count. The test works on the bones' boxes; measured the same way, 0.12.0 comes within 2 to 9 mm of the page.
+
+- **The standing foot**, over its whole time on the ground:
+  - slide 33.2 mm;
+  - pivot against 0.12.0, 4.1 degrees.
+- **While its heel is down:** 21.6 mm and 3.2 degrees.
+- **His own foot** by his markers: 37.1 mm and 15.7 degrees over the whole time on the ground; 23.9 mm while his heel is down.
+- **The feet never cross.** They pass 36 mm apart edge to edge, where 0.12.0's passed 116 mm apart.
+- **The body's rise and fall:** 47 mm, against 0.12.0's 25 measured the same way and his force's 80 to 84. It comes closer, but does not close.
+- **The heel in mid-stance:** about 5 mm lower than 0.12.0's.
+- **The hip's 7.5 of mine goes away.** It becomes 7.01: his pelvis's lean less the drawn lean, which keeps his thigh's line in the room.
+
+## Your questions
+
+1. **The floor gate's window.** I recommend measuring the slide and the pivot only while the heel is down. After that the foot rolls on its ball, as his did. The test predicts 21.6 mm, at the edge of 20, and 3.2 degrees. The alternatives:
+   - the whole time on the ground, as goal 12 measured: 33.2 mm, a fail;
+   - against his own foot: a fail on the heading by 0.7 degrees.
+
+   If the page fails the gate you choose, I stop and report with pictures.
+2. **The hip's count.** I recommend 7.01. The alternatives:
+   - none, which leaves his thighs 7 degrees too far forward in the room;
+   - counting from his standing pose, which lands the heel across the middle line.
+
+   Also: if the pivot fails, may I first try the foot by the arms' method?
+3. **His pelvis's sideways shift, 2.6 mm each way.** I recommend not drawing it.
+4. **The stride's events.** I recommend his: the foot leaving at 35, 0.705 seconds, 3.5 m/s.
 
 ## Open
 
-- TD-015: running's pelvis does not drop or turn. TD-016: whether the lean reads as leaning to a person.
-- TD-003: the hip's count of 7.5 is my number, not measured. You listed "no moment with both feet off the ground" under TD-003; the page shows running at 43 with no foot on the ground, the feet 33.8 and 5.4 mm up.
+- TD-003 is rewritten after slice 1, from the measured height.
+- TD-015 is resolved only if the floor holds.
 
-Source: `docs/progress-agent.md`, revision closed-2.
+Source: `docs/progress-agent.md`, revision plan-1.

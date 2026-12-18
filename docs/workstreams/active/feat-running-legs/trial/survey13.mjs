@@ -231,3 +231,31 @@ for (const [name, column, sign, theirs] of MODEL) {
   const rb = rbds[theirs]?.mean;
   console.log(`  ${name}: his ${summit(his)}, at 0 ${r2(his[0])}; standing ${r2(stand(column))} in the study's count${rb ? `; the 39 runners' columns ${summit(rb)}, at 0 ${r2(rb[0])}` : ''}`);
 }
+
+// 8. His model's pelvis markers and his knee's place in the femur, for the count of the hip.
+console.log('8. His model: the pelvis markers and the knee in the femur');
+{
+  const xml = files.model;
+  const marks = {};
+  for (const m of xml.matchAll(/<Marker name="([^"]+)">([\s\S]*?)<\/Marker>/g)) {
+    const body = (m[2].match(/<(?:socket_parent_frame|body)>([^<]+)</) || [])[1];
+    const loc = (m[2].match(/<location>([^<]+)</) || [])[1];
+    if (body && /pelvis/.test(body) && loc) marks[m[1]] = loc.trim().split(/\s+/).map(Number);
+  }
+  for (const side of ['R', 'L']) {
+    const [asis, psis] = [marks[`${side}ASI`], marks[`${side}PSI`]];
+    if (asis && psis) console.log(`  ${side}: the line from the back spine to the front spine, ${(Math.atan2(psis[1] - asis[1], asis[0] - psis[0]) * 180 / Math.PI).toFixed(2)} degrees front down at his model's zero tilt`);
+  }
+  const knee = xml.slice(xml.indexOf('name="knee_r"'));
+  const spline = (axis) => {
+    const at = knee.indexOf(`<TransformAxis name="${axis}">`);
+    const part = knee.slice(at, knee.indexOf('</TransformAxis>', at));
+    const [xs, ys] = ['x', 'y'].map((tag) => part.match(new RegExp(`<${tag}>([^<]+)<`))[1].trim().split(/\s+/).map(Number));
+    return (q) => { let i = 1; while (i < xs.length - 1 && xs[i] < q) i++; return ys[i - 1] + ((ys[i] - ys[i - 1]) * (q - xs[i - 1])) / (xs[i] - xs[i - 1]); };
+  };
+  const [tx, ty] = [spline('tx'), spline('ty')];
+  for (const degrees of [0, -10, -45, -90]) {
+    const q = (degrees * Math.PI) / 180;
+    console.log(`  knee at ${degrees}: its centre in the femur at x ${tx(q).toFixed(4)}, y ${ty(q).toFixed(4)} m, ${((Math.atan2(-tx(q), -ty(q)) * 180) / Math.PI).toFixed(2)} degrees behind the femur's axis (straight-line reading between the spline's points)`);
+  }
+}
