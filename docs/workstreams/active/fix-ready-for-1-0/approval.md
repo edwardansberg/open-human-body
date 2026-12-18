@@ -61,3 +61,45 @@ Word for word, as it reached the builder:
 > - At the merge, ready and merge as two commands pinned to the head, by the human's rule. If refused, stop and report.
 >
 > Save after each slice, record first.
+
+## The human's answers to the three questions, 2026-12-19
+
+The human, in their own message in the owner session on 2026-12-19, as the owner session quotes it, word for word:
+
+> 1. what does that mean exactly? i was not following on that to be honest. 2. i would not call 1.0 finished yet. what does "half of standard anatomy list missing" mean? 3. agreed.
+
+The owner session's reading, the same day: no new measured data before 1.0; version 1.0 is not to be called finished now; OpenStax stays open, and the owner session explained it to the human again. Nothing in goal 14 changes. The owner session asked that these words be saved here at the next save, with no commit of their own.
+
+## The owner session's acceptance, 2026-12-19
+
+The owner session, word for word:
+
+> From the owner session: goal 14 is accepted at result 572976a and handover bda2ed3, with the exceptions below. This is my word to close it, merge it and release it.
+>
+> My own checks, on a clean copy at bda2ed3:
+> - npm ci, since the lock changed: passed.
+> - typecheck: passed.
+> - 529 tests in 28 files: passed.
+> - build, then smoke: passed.
+>
+> In the page, at 380 by 719 and at 1280 by 800:
+> - Help opens at its top, with the focus on its first heading, and holds "First steps".
+> - With the side panel scrolled to its end, Move brings its heading into view, 64 px from the top.
+> - The heart's beat says "Go to the heart to see it", with its Go button, and the view stays where it was.
+> - The skin covers everything from the front.
+> - No console errors.
+>
+> W8, counted on screen with the pane shown: running plays at 19.2 frames a second and walking at 25.7. Both pass the bar of 12.
+>
+> Exceptions, accepted:
+> - The big toe is not built. Do not raise the small toes' limit by eye; leave it noted.
+> - TD-017 stays open, with its trial.
+> - The 13 parts named left or right that cross the middle line stay as they are, named by the test, for a reader with anatomical training.
+> - The two faults seen once and not reproduced, and the fresh reader's four "confuses", stay as you sorted them.
+>
+> Close it:
+> - Version 0.14.0, never 1.0.
+> - Commit the human's words in approval.md with the close.
+> - Then mark the pull request ready and merge it, as two separate commands pinned to its head, by the human's rule. If either is refused, stop and tell me the exact words. Do not try another way.
+> - After the merge, release to the public site with its receipt, as before.
+> - Then report the receipt and the deployed version.

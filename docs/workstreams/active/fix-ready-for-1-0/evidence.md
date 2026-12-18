@@ -160,3 +160,7 @@ In the page, on 2026-12-19:
 - The left posterior femoral cutaneous nerve was hidden in walking, shown when chosen and when isolated, hidden again after.
 
 `npm run check`, 529 tests, and `npm run smoke` passed. No second fresh reader looked after the mends.
+
+## Acceptance
+
+The owner session accepted the goal at `572976a` and `bda2ed3` on 2026-12-19, word for word in the [approval](approval.md). Reported by the owner session, not run by the builder: on a clean copy at `bda2ed3`, `npm ci`, the typecheck, 529 tests in 28 files, the build and the smoke check passed; in the page at both sizes, Help at its top with "First steps", Move's heading 64 pixels from the top after the panel was scrolled to its end, the heart's beat's line with the view kept, the skin covering from the front, no console error. W8, counted on screen with the pane shown: running 19.2 frames a second, walking 25.7, against the bar of 12: Passed, as reported. Checked by the builder: the host's three check jobs passed on `bda2ed3`.
