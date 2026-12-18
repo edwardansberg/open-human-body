@@ -51,3 +51,30 @@ Result: of 274 nerves, the left and the right posterior femoral cutaneous nerves
 
 Remedy: from choosing a movement or a process until "Leave", while the skin is off, these two are not drawn; a selected one still is.
 Result, in the page: Passed. Hidden during walking, shown again after "Leave". No nerve hangs free from the side in walking or running at 25, 50 and 75 per cent, at 380 by 719 and 1280 by 800.
+
+## Slice 3: running's foot
+
+Both parts of the slice were tried and measured, and neither is built: each failed a test set in the plan before it was tried. The running file and the keys tool are as they were at `51bda96`.
+
+### The big toe within its own limit: not built
+
+Change tried: `tools/running/keys.mjs` gave the big toe its own limit of 60, so that it followed the foot's tilt to 56.2 at 35 per cent, while the four small toes stayed held at their 50. `--write` and `--check` passed, and the tests, changed to hold each toe to its own limit, passed.
+Check: in the page at 1280 by 800, on 2026-12-19, the right foot's bones at 33, 34, 34.5, 35 and 36 per cent of running, before and after, in the same page (before: the big toe given the small toes' keys again, in memory). The floor is at 7.6 mm; heights are the lowest point of each bone.
+
+- Before: the lowest bone is the big toe's tip at 33 to 35. The ball of the foot, the lowest point of the metatarsals, at 11.2, 13.1, 14.2 and 15.1 mm.
+- After: at 34, 34.5 and 35 the lowest bone is the second toe's tip, held at its 50, and the big toe's tip stands 0.6 to 3.3 mm above it. The ball at 11.6, 13.0 and 14.3: 0.4 to 1.5 mm lower than before from 34 on.
+
+Result: Failed. The done-when asked for the big toe as the lowest bone, and the ball lower. The first already held before the change and did not hold after it: the foot would push off on its second toe. The change was taken back. What would let both toes follow is a higher limit for the small toes, set by eye; the plan leaves that to the owner session and does not propose it.
+
+### TD-017: his ankle's axis, a trial in memory: not built
+
+Trial: `trial/ankle14.js`, beside this file. Each ankle turned about his axis in place of this model's own, both through this model's ankle point: on the right (-0.979, -0.174, -0.105) in this model's room, to the right, 6 degrees back and 10 down, against this model's 30 degrees back and level; 26.5 degrees apart on the right, 27.4 on the left. Measured by goal 13's `feet13.js`, the right foot at every per cent, on the trial's own build, on 2026-12-19.
+Check of the measure: today's build gave the figures goal 13 recorded, 15.2 degrees outward from 19.2 to 34.4, and a slide of 23.3 mm while the heel is down.
+
+Result of the trial:
+
+- Heading: Failed. Over the time on the ground the foot turns 7.8 degrees outward, from 23.8 at its least to 31.6 at the last per cent on the ground, against the gate of 5. His turned about 16 inward.
+- Floor: Passed. While the heel is down, the heel slides 13.4 mm (gate 25) and the foot turns 1.3 degrees (gate 4). The feet's least gap is 38.7 mm.
+- Beside the gates: the heel is down only from 0 to 5 per cent, against 0 to 15 today, and in the middle of stance it stands 13.2 to 16.3 mm above the floor, against 7.7 to 12.8 today.
+
+So TD-017 stays under "Not shown" and in the register, with this trial added there.
