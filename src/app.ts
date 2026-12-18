@@ -2,6 +2,7 @@
 // navigation and the interface, and offers the same actions as an API on
 // `window.ohb` for scripts, tests and AI agents.
 import { ANIMATIONS, type Animation, type AnimationMuscle } from './content/animations';
+import { FREE_NERVES } from './content/free-nerves';
 import { MOVEMENTS, NOT_YET, marksFor, marksOfAll, nearEndOf, plainName, reachOf, type JointMovements, type Mark, type MovementPair, type Standing, fitted } from './content/movements';
 import { PLACES, type PlaceDefinition } from './content/places';
 import { PROCESSES, type Process } from './content/processes';
@@ -818,6 +819,8 @@ export class App {
     const mover = this.mover;
     if (!mover) throw new Error(`The joints could not be loaded. ${this.moveError}`);
     this.restJoints();
+    // The nerves that would hang free in the air are not drawn while the skin is off (src/content/free-nerves.ts).
+    this.model.setLeftOut(new Set(FREE_NERVES.flatMap((id) => { const found = this.catalog.find(id); return found?.type === 'part' ? [found.index] : []; })));
     if (!animation) return this.startProcess(process!, at);
     // The bones of the feet: everything of the skeleton that lies under the ankles at rest. Each gets its points now,
     // so that a foot that is never bent can be read through the pelvis's turn.
@@ -1301,6 +1304,7 @@ export class App {
         for (const buffers of this.stride.moved) buffers.changed();
       }
       this.stride = null;
+      this.model.setLeftOut(null);
       this.viewer.setFloor(false);
       this.viewer.setBodyPlace(0, null);
     }

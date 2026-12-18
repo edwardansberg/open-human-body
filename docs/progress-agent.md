@@ -2,8 +2,8 @@
 
 State revision: plan-1, approved
 Status: Implementing
-Current gate: Slice 2, the skin and the nerves of the skin
-Next action: Builder: measure what stands in front of the skin, then choose the remedy; then slices 3 to 6; save after each slice, record first.
+Current gate: Slice 3, the toes and TD-017's trial
+Next action: Builder: the big toe within 60, then TD-017's trial with its two gates; then slices 4 to 6; save after each slice, record first.
 Workspace: /docs/workstreams/active/fix-ready-for-1-0/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-ready-for-1-0`
 Implementation base: `55965dd` (main, the merge of pull request 26)
@@ -26,7 +26,7 @@ Goal 14: getting ready for version 1.0. Find what stands between the app and a r
 [Plan-1](/docs/workstreams/active/fix-ready-for-1-0/plan.md), 2026-12-18. Human-facing: after this goal a first-time user meets in ten minutes no fault ranked "blocks", "nearly blocks" or "misleads"; what remains is stated; 1.0 waits on the human's three questions.
 
 - [x] Slice 1: the first ten minutes: Move's controls in view, Help and About open at the top with "First steps", fault 3 by a line to go to the process's place, the phone's drawer, the rate's words, wrapped lines, capitals, the search box, pinch, alignment.
-- [ ] Slice 2: no muscle through the skin, measured first; the skin's nerves not drawn in a movement or process with the skin off (TD-014).
+- [x] Slice 2: no muscle through the skin, measured first; the skin's nerves not drawn in a movement or process with the skin off (TD-014).
 - [ ] Slice 3: the big toe within its own 60; TD-017 by a trial with two gates set before it, built only if both hold.
 - [ ] Slice 4: the stray piece of the right fibular vein, a test for sides, the audit's doubled side, the search's "not in this model" (TD-002, TD-001); the cut if time runs short.
 - [ ] Slice 5: the words made true (TD-003, TD-005, TD-006's test, TD-008, TD-012, TD-016, the roadmap).
@@ -38,7 +38,7 @@ Agent execution: slice 1 first after approval; a slice that fails its gate is re
 
 - The [review](/docs/workstreams/active/fix-ready-for-1-0/review.md), 2026-12-18 on `55965dd`: every open debt item and the toes; open things the register does not hold; a fresh reader's first ten minutes at 1280 by 800 and 380 by 719, with 21 faults ranked. Four readers, one checker who agreed with all fourteen reviews and corrected six; the builder checked four faults in the page. Readers are models, not people.
 - A reader tried to refute plan-1 on 2026-12-18; its ten findings are answered in the plan, among them fault 3's conflict with the recorded rule that nothing else moves the view.
-- Slice 1, 2026-12-19, builder, in the page at 1280 by 800 and 380 by 719 (touch wording under the phone preset): Passed. Move scrolls its panel to the top; Help and About open at scroll 0 with the heading focused; choosing a process leaves the view as it was, its line "Go to … to see it" shows and goes on its button, which alone moves the view; the drawer closes on a place; the box empties on a choice; "segment IV"; "1 pose a second"; the leg lines wrap; Help is one column; "Processes" stands beside both its rows. `npm run check` (508 tests) and `npm run smoke` passed. Limit: the line goes only by its own button or "Go to …", not when the user frames the place by hand.
+- Slices 1 and 2, 2026-12-19, builder, in the page at 1280 by 800 and 380 by 719: Passed; details and limits in the [evidence](/docs/workstreams/active/fix-ready-for-1-0/evidence.md). Slice 2: the skin's outer faces drawn 20 mm nearer the viewer (the largest reach measured, 16.6 mm, rounded up) and nothing drawn beyond the skin's outline while it is solid; whole-body pictures from four sides show nothing through it. Decided from the measure: TD-014's list is the nerves that stand more than 20 mm from every other part, the two posterior femoral cutaneous nerves, not "the nerves at the skin" of the plan; a test holds it. `npm run check` and `npm run smoke` passed at each slice.
 
 ## Human review and next gate
 
