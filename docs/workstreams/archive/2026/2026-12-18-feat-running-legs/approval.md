@@ -120,3 +120,21 @@ Its message to the builder, word for word:
 > - A runbook note after the release, if the playbook asks for one, has the same merge word.
 >
 > Tell me the merge commit and the receipt, with the numbers the public site should show, and I check it. Save after each part, record first.
+
+## The human's words on the merge of pull request 25, 2026-12-18
+
+The builder's tool refused the merge on the owner session's word, and nothing of the command ran. The owner session asked the human, and relayed the question and the answer to the builder word for word.
+
+The owner session's question to the human:
+
+> Will you merge pull request 25 yourself on GitHub, marking it ready for review first and then choosing "Create a merge commit"? Or will you allow the builder to do the merge?
+
+The human's answer, in their own message in the owner session:
+
+> allow the builder do it
+
+The builder's tool refused again, at `gh pr ready 25`, the first of the two commands; nothing of it ran, and no other route was tried. The human then merged pull request 25 themself. Their word in the owner session, as the owner session relayed it:
+
+> merged
+
+The owner session checked the merge: `0dea5d4` on main, with two parents, and its tree equals that of `c73e573`, the head on which all three host checks had passed.
