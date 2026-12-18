@@ -2,8 +2,8 @@
 
 State revision: plan-1, approved
 Status: Implementing
-Current gate: Slice 5, the words
-Next action: Builder: slice 5, then 6; save after each slice, record first.
+Current gate: Slice 6, the fresh reader and the handover
+Next action: Builder: a fresh reader and at most two reviewers, then the handover; save first.
 Workspace: /docs/workstreams/active/fix-ready-for-1-0/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-ready-for-1-0`
 Implementation base: `55965dd` (main, the merge of pull request 26)
@@ -29,7 +29,7 @@ Goal 14: getting ready for version 1.0. Find what stands between the app and a r
 - [x] Slice 2: no muscle through the skin, measured first; the skin's nerves not drawn in a movement or process with the skin off (TD-014).
 - [x] Slice 3: the big toe within its own 60; TD-017 by a trial with two gates set before it, built only if both hold.
 - [x] Slice 4: the stray piece of the right fibular vein, a test for sides, the audit's doubled side, the search's "not in this model" (TD-002, TD-001); the cut if time runs short.
-- [ ] Slice 5: the words made true (TD-003, TD-005, TD-006's test, TD-008, TD-012, TD-016, the roadmap).
+- [x] Slice 5: the words made true (TD-003, TD-005, TD-006's test, TD-008, TD-012, TD-016, the roadmap).
 - [ ] Slice 6: a new fresh reader's ten minutes; two readers; handover.
 
 Agent execution: slice 1 first after approval; a slice that fails its gate is recorded and left; only slice 5's TD-003 figures wait on slice 3.
@@ -38,9 +38,11 @@ Agent execution: slice 1 first after approval; a slice that fails its gate is re
 
 - The [review](/docs/workstreams/active/fix-ready-for-1-0/review.md), 2026-12-18 on `55965dd`: every open debt item and the toes; open things the register does not hold; a fresh reader's first ten minutes at 1280 by 800 and 380 by 719, with 21 faults ranked. Four readers, one checker who agreed with all fourteen reviews and corrected six; the builder checked four faults in the page. Readers are models, not people.
 - A reader tried to refute plan-1 on 2026-12-18; its ten findings are answered in the plan, among them fault 3's conflict with the recorded rule that nothing else moves the view.
-- Slices 1 and 2, 2026-12-19, builder, in the page at 1280 by 800 and 380 by 719: Passed; details and limits in the [evidence](/docs/workstreams/active/fix-ready-for-1-0/evidence.md). Slice 2: the skin's outer faces drawn 20 mm nearer the viewer (the largest reach measured, 16.6 mm, rounded up) and nothing drawn beyond the skin's outline while it is solid; whole-body pictures from four sides show nothing through it. Decided from the measure: TD-014's list is the nerves that stand more than 20 mm from every other part, the two posterior femoral cutaneous nerves, not "the nerves at the skin" of the plan; a test holds it. `npm run check` and `npm run smoke` passed at each slice.
-- Slice 3, 2026-12-19, builder, in the page at 1280 by 800: both parts tried, neither built, each failing a test set before it. The big toe to its own 60: Failed, the foot then leaves on its second toe's tip; taken back. TD-017, his ankle's axis in memory: heading 7.8 degrees outward against the gate of 5, Failed; floor gates Passed. Recorded in the evidence and in TD-017.
-- Slice 4, 2026-12-19, builder, in the page at both sizes: Passed. The right fibular vein's third file, in the left thigh, left out by the build; parts revision `fa21c8b9f687`. A sides test found 13 other parts across the middle line, not judged and not cut, for the owner session. The audit's doubled sides mended; the search answers the 41 structures not drawn. Check and smoke passed.
+- Slices 1 to 5, 2026-12-19, builder, in the page at both sizes, each with check and smoke Passed; details, figures and limits in the [evidence](/docs/workstreams/active/fix-ready-for-1-0/evidence.md).
+  - 1 and 2: Passed. The skin drawn 20 mm nearer and nothing beyond its outline; TD-014's two nerves, picked by measure, not drawn in a movement with the skin off.
+  - 3: both parts tried, neither built, each failing a test set before it: the big toe at 60 leaves the foot on its second toe; TD-017's trial turns 7.8 degrees outward against the gate of 5.
+  - 4: Passed. The vein's stray file left out, parts revision `fa21c8b9f687`; 13 parts across the middle line found by the sides test, not judged or cut, for the owner; the search answers the 41 structures not drawn.
+  - 5: Passed. Walking's 6.5, the deep breath's volumes, the register brought up to 0.13.0, TD-006 held by a test. One fault seen once and not reproduced: walking not lifted in a page with a chosen part; Pending.
 
 ## Human review and next gate
 

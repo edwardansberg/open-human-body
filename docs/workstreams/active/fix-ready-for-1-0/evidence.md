@@ -103,3 +103,17 @@ Result, before the vein's remedy: 37 parts. After it, 36: 25 of the heart and th
 - `npm run check` (525 tests) and `npm run smoke` passed.
 
 Limit: the other 27 reasons still begin "neither source has it;" or similar; only the 14 bare ones were reworded, as the plan said. How `.cache` was read: by the build itself, by a node script in the builder's scratch folder that calls the build's own readers, and by `grep` of the source's table files; nothing that came with the download was run.
+
+## Slice 5: the words made true
+
+Checks in the page at 380 by 719 on 2026-12-19, by goal 13's `feet13.js` and goal 10's archived `deep-measures.js`, on this goal's build.
+
+- TD-005, walking: at every half per cent, the landing foot is 28.4 mm above the floor at the landing (the left 28.9 at 50), stands from 6.5 per cent (the left from 57), and the other foot leaves then, 6.5 and 57; the body rises and falls 35.8 mm. These are goal 10's figures, unchanged. The line under "Not shown" said "from 8 per cent", from a measure at every second per cent; it now says 6.5, that the other foot leaves then where the texts keep it down until 12, and that the leaving foot leaves at 57; its source says every half per cent. Passed: the line shows in the page.
+- TD-008, the deep breath at its deepest: the liver 0.964 of its volume at rest, the stomach 1.100, the spleen 1.169; 39 of 3,392 points of the sheet in the organs, 7 at rest. The stomach's and the spleen's lines now give 110 and 117 hundredths, as the liver's gives 96. Passed: both lines show under "How it is drawn".
+- TD-003, running, measured again after slice 3, which built nothing: lands 5.2 mm lower than it left (his force 12.7); strays up to 28.7 mm through stance; rises and falls 43.2 mm (81.3); the heel 7.7 to 12.8 mm off the floor in mid-stance. The register's figures, unchanged; a line added.
+- TD-012 rewritten as of version 0.13.0: the Move mode has no pelvis, walking's pelvis stands still; running's moves since goals 12 and 13. TD-016 carries goal 13's figures, 8.9 to 11.3 degrees, 10.0 on the mean, and its reader.
+- TD-006: `tests/movement.test.ts` names the 24 rows that name OpenStax and fails on any other. The rows are as released.
+- The roadmap's goal 9 entry gives the human's answer of 2026-12-16, "yes, on both", as the owner session quoted it.
+- `npm run check` (526 tests, `tests/docs.test.ts` among them) and `npm run smoke` passed.
+
+Seen once and not reproduced: in a page where the right fibular vein had been chosen by the search and "See through" was on, walking's body was not lifted at all (a lift of 0 at every place). On a fresh page, four tries with a part chosen, "See through", or fewer layers all lifted it as they should. Pending: the cause is not known.
