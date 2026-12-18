@@ -1,6 +1,6 @@
 # No active workstream
 
-State revision: closed-1
+State revision: closed-2
 Status: Completed
 Next action: Owner session: name the next goal, or none.
 
@@ -9,6 +9,8 @@ Last outcome: a living trunk in running, goal 12. Running's pelvis leans and roc
 The exceptions that the owner session accepted: running's pelvis does not drop or turn, the hip's other columns read from the data and not the paper (TD-015); the trunk turns 9.2 degrees each way against the room, the runner's about 13; a reader saw the lean as upright where the bones lean 9 to 11 degrees (TD-016); no moment with both feet off the ground (TD-003); the hip's count of 7.5 is the builder's number. W8 on screen, the owner session's count at 380 by 719: running 19.5 poses a second, walking 23.0.
 
 Release plan of that outcome: the public site, version 0.12.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
+
+Released on 2026-12-18 and checked against the public address: `47cb174`, version 0.12.0, receipt `live-2026-12-18`, rollback target `live-2026-12-17.2`; every check of the runbook passed, the new ones of 0.12.0 included. The runbook's note of this release is a documents-only change on its own branch.
 
 ## For a person at a screen
 
