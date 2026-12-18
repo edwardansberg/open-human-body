@@ -88,7 +88,7 @@ export class Ui {
     const placeList = byId('place-list');
     for (const place of places) {
       placeList.append(
-        h('li', {}, h('button', { type: 'button', onclick: () => actions.goToPlace(place.id) }, place.name, h('small', {}, place.about))),
+        h('li', {}, h('button', { type: 'button', onclick: () => this.goToPlace(place.id) }, place.name, h('small', {}, place.about))),
       );
     }
     byId('about-version').textContent = version;
@@ -273,6 +273,8 @@ export class Ui {
     const key = selection ? `${selection.type}:${selection.index}` : '';
     if (key === this.lastSelectionKey) return;
     this.lastSelectionKey = key;
+    // A selection made or cleared elsewhere leaves no old query in the field, unless the field is in use.
+    if (document.activeElement !== this.searchInput) this.searchInput.value = '';
     if (!selection) {
       this.info.replaceChildren(
         h('h2', {}, 'Selection'),
@@ -370,13 +372,23 @@ export class Ui {
     );
     this.ghostButton.addEventListener('click', () => actions.setGhost(this.ghostButton.getAttribute('aria-pressed') !== 'true'));
     this.showAllButton.addEventListener('click', () => actions.showAll());
-    byId('btn-help').addEventListener('click', () => byId<HTMLDialogElement>('help-dialog').showModal());
-    byId('btn-about').addEventListener('click', () => byId<HTMLDialogElement>('about-dialog').showModal());
+    byId('btn-help').addEventListener('click', () => openAtTop(byId<HTMLDialogElement>('help-dialog')));
+    byId('btn-about').addEventListener('click', () => openAtTop(byId<HTMLDialogElement>('about-dialog')));
     const panels = byId('btn-panels');
     panels.addEventListener('click', () => {
       const open = byId('app').classList.toggle('panels-open');
       panels.setAttribute('aria-pressed', String(open));
     });
+  }
+
+  /** A place is chosen. On a narrow window the drawer that holds the places closes, so that the place is seen. */
+  private goToPlace(id: string): void {
+    this.actions.goToPlace(id);
+    const app = byId('app');
+    if (app.classList.contains('panels-open') && window.matchMedia('(max-width: 900px)').matches) {
+      app.classList.remove('panels-open');
+      byId('btn-panels').setAttribute('aria-pressed', 'false');
+    }
   }
 
   // ---- search --------------------------------------------------------------
@@ -463,6 +475,8 @@ export class Ui {
 
   private choose(hit: SearchHit): void {
     this.closeResults();
+    // The query has done its work; an old one left in the field would read as the name of what is shown next.
+    this.searchInput.value = '';
     // Hand the keyboard to the view, so that the camera keys work at once.
     byId('view').focus({ preventScroll: true });
     this.actions.select({ type: hit.type, index: hit.index }, true);
@@ -475,4 +489,10 @@ export class Ui {
     this.searchInput.setAttribute('aria-expanded', 'false');
     this.searchInput.removeAttribute('aria-activedescendant');
   }
+}
+
+/** Opens a dialog with its beginning in view: its heading takes the focus, not a button at its end. */
+function openAtTop(dialog: HTMLDialogElement): void {
+  dialog.showModal();
+  dialog.scrollTop = 0;
 }

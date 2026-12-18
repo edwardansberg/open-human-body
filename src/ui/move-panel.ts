@@ -196,7 +196,9 @@ export class MovePanel {
   private readonly strideBox = byId('move-stride');
   private strideKey = 'not drawn yet';
   private strideRowsKey = '';
-  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[]; ground: HTMLElement | null } | null = null;
+  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[]; ground: HTMLElement | null; goTo: HTMLElement | null } | null = null;
+  /** Whether the Move section was shown at the last drawing: when it comes up, the panel is scrolled to it. */
+  private shown = false;
   /** The joint whose sliders are shown. */
   private chosen = '';
   /** The joint that was moved last and where it stood, as the app said it: a drag in the view brings its sliders up. */
@@ -288,6 +290,12 @@ export class MovePanel {
   render(view: MoveView): void {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
+    // The section stands first in its panel; a panel scrolled down to the places would hide it, so it is brought up.
+    if (view.on && !this.shown) {
+      const panel = this.section.parentElement;
+      if (panel) panel.scrollTop = 0;
+    }
+    this.shown = view.on;
     // A process whose file marks nothing and colours nothing has no legend: an empty box would lie over the view.
     this.legend.hidden = !view.on || (view.stride?.body !== undefined && view.stride.body !== null && view.stride.marks.length === 0 && view.stride.colours.length === 0);
     document.body.classList.toggle('working', view.working);
@@ -352,7 +360,7 @@ export class MovePanel {
             'p',
             { class: 'stride-choose' },
             h('span', { class: 'stride-label' }, 'Movements'),
-            ...view.animations.map((a) => h('button', { type: 'button', title: `Play ${a.name.toLowerCase()} on the body and see which muscles work when`, onclick: () => this.actions.chooseAnimation(a.id) }, a.name)),
+            h('span', { class: 'stride-options' }, ...view.animations.map((a) => h('button', { type: 'button', title: `Play ${a.name.toLowerCase()} on the body and see which muscles work when`, onclick: () => this.actions.chooseAnimation(a.id) }, a.name))),
           ),
           // The second line, while there is a process to choose.
           ...(view.processes.length > 0
@@ -361,7 +369,8 @@ export class MovePanel {
                   'p',
                   { class: 'stride-choose' },
                   h('span', { class: 'stride-label' }, 'Processes'),
-                  ...view.processes.map((p) => h('button', { type: 'button', title: `Play ${p.name.toLowerCase()} on the body and see which parts take part`, onclick: () => this.actions.chooseAnimation(p.id) }, p.name)),
+                  // The buttons wrap within their own column, so that the label stands beside all of them.
+                  h('span', { class: 'stride-options' }, ...view.processes.map((p) => h('button', { type: 'button', title: `Play ${p.name.toLowerCase()} on the body and see which parts take part`, onclick: () => this.actions.chooseAnimation(p.id) }, p.name))),
                 ),
               ]
             : []),
@@ -380,9 +389,21 @@ export class MovePanel {
         const rate = h('span', { class: 'stride-rate', title: `How many poses of the ${word} this machine draws in a second. The ${word} takes its true time on any machine; a slow one shows fewer poses of it.` }, '');
         // Said in words as well: on a small window the gap between the feet and the floor is three pixels at the most.
         const ground = stride.ground === null ? null : h('p', { class: 'stride-leg stride-ground', title: 'Which foot is on the ground at this place of the stride' });
-        this.strideParts = { play, input, output, rate, speed, legs, ground };
+        // A process: the view does not move by itself, so a line under its name says where it is seen, with the button
+        // that goes there, until the user has gone there once.
+        const goTo =
+          stride.frame === null
+            ? null
+            : h(
+                'p',
+                { class: 'stride-go' },
+                h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.goToFrame() }, `Go to ${stride.frame}`),
+                ' to see it.',
+              );
+        this.strideParts = { play, input, output, rate, speed, legs, ground, goTo };
         this.strideBox.replaceChildren(
           h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
+          ...(goTo ? [goTo] : []),
           h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, `${word.charAt(0).toUpperCase()}${word.slice(1)} `, output), rate),
           input,
           ...legs,
@@ -391,7 +412,7 @@ export class MovePanel {
             'div',
             { class: 'stride-buttons' },
             ...(stride.frame !== null
-              ? [h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.actions.showFrame() }, `Go to ${stride.frame}`)]
+              ? [h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.goToFrame() }, `Go to ${stride.frame}`)]
               : [
                   h('button', { type: 'button', title: 'Turn the view to the whole body from its right side', onclick: () => this.actions.showStride('side') }, 'From the side'),
                   h('button', { type: 'button', title: 'Turn the view to the whole body from the front', onclick: () => this.actions.showStride('front') }, 'From the front'),
@@ -412,7 +433,7 @@ export class MovePanel {
     if (Number(parts.input.value) !== at) parts.input.value = String(at);
     const percent = `${Math.round(stride.at)} %`;
     if (parts.output.textContent !== percent) parts.output.textContent = percent;
-    const rate = stride.rate === null ? '' : `${stride.rate} poses a second`;
+    const rate = stride.rate === null ? '' : `${stride.rate} ${stride.rate === 1 ? 'pose' : 'poses'} a second`;
     if (parts.rate.textContent !== rate) parts.rate.textContent = rate;
     if (stride.body) {
       // A process: one line, the named part of the round and its plain words.
@@ -437,6 +458,12 @@ export class MovePanel {
       line.title = leg.phase;
       line.replaceChildren(h('span', { class: 'stride-side' }, `${leg.side.charAt(0).toUpperCase()}${leg.side.slice(1)} leg: `), h('strong', {}, (term ?? '').toLowerCase()), h('span', { class: 'stride-plain' }, rest.length > 0 ? `: ${rest.join(': ')}` : ''));
     });
+  }
+
+  /** "Go to …": turns the view to the process's frame; the line that pointed there has done its work for this choice. */
+  private goToFrame(): void {
+    this.actions.showFrame();
+    if (this.strideParts?.goTo) this.strideParts.goTo.hidden = true;
   }
 
   /** The muscles that work at this place of the stride, leg by leg, and what the model does not show. Drawn anew only when a muscle begins or ends its work. */

@@ -184,3 +184,22 @@ describe('the names that a user reads', () => {
     for (const file of played) expect(entries, `help dialog: <dt>${file.name}</dt>`).toContain(file.name);
   });
 });
+
+describe('the dialogs', () => {
+  const html = read('index.html');
+  const dialog = (id: string) => html.slice(html.indexOf(`id="${id}"`), html.indexOf('</dialog>', html.indexOf(`id="${id}"`)));
+
+  it('give the focus to their heading, so that they open at their top, and not to Close at their end', () => {
+    for (const id of ['help-dialog', 'about-dialog']) {
+      const text = dialog(id);
+      expect(text, id).toMatch(/<h2 id="[a-z-]+" tabindex="-1" autofocus>/);
+      expect(text.match(/autofocus/g), id).toHaveLength(1);
+    }
+  });
+
+  it('begin Help with its first steps, before the list of keys', () => {
+    const help = dialog('help-dialog');
+    expect(help.indexOf('First steps')).toBeGreaterThan(0);
+    expect(help.indexOf('First steps')).toBeLessThan(help.indexOf('<dl class="keys">'));
+  });
+});

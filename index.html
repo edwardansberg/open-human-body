@@ -100,7 +100,27 @@
     </div>
 
     <dialog id="help-dialog" aria-labelledby="help-title">
-      <h2 id="help-title">How to move around</h2>
+      <h2 id="help-title" tabindex="-1" autofocus>How to move around</h2>
+      <section class="first-steps" aria-labelledby="first-steps-title">
+        <h3 id="first-steps-title">First steps</h3>
+        <ol>
+          <li>Drag the body to turn it. Scroll, or pinch on a touch screen, to come closer. "Reset view" brings the whole body back.</li>
+          <li>Click a part to select it, and the panel names it. Esc clears the selection.</li>
+          <li>Type a name into the search field at the top, for example "femur" or "kneecap", and pick a result.</li>
+          <li>
+            Under "Layers", switch the skeleton, the muscles, the nervous system, the vessels, the organs and the skin on
+            and off. Under "Places", go straight to a part of the body, such as the heart or the inside of the ear. On a
+            narrow screen both are behind the "Layers" button.
+          </li>
+          <li>"Move" lets you bend the joints with sliders, or by dragging an arm or a leg, and marks the muscles that work.</li>
+          <li>
+            In the Move mode, "Walking" and "Running" play a stride, and under "Processes" four processes of the body
+            play: quiet breathing, a deep breath, the heart's beat, and what the organs do after a meal. A process's
+            "Go to …" button turns the view to where it happens.
+          </li>
+        </ol>
+        <p>The rest of this page says more about each.</p>
+      </section>
       <dl class="keys">
         <dt>Drag</dt>
         <dd>Turn the body around the point you grabbed. In fly mode: look around.</dd>
@@ -194,11 +214,11 @@
         To go inside the nose or the ear, pick it under <em>Places</em>, or scroll into it and switch to fly mode. A
         layer set to half see-through or less lets clicks pass through to what is behind it.
       </p>
-      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      <form method="dialog"><button type="submit">Close</button></form>
     </dialog>
 
     <dialog id="about-dialog" aria-labelledby="about-title">
-      <h2 id="about-title">About Open Human Body</h2>
+      <h2 id="about-title" tabindex="-1" autofocus>About Open Human Body</h2>
       <p>
         An open-source 3D model of the human body that runs in the browser. Version <span id="about-version"></span>.
       </p>
@@ -250,7 +270,7 @@
         or treatment. Parts marked as schematic are drawn by hand and show a typical shape, not this body. Some
         structures are still missing; the README lists them.
       </p>
-      <form method="dialog"><button type="submit" autofocus>Close</button></form>
+      <form method="dialog"><button type="submit">Close</button></form>
     </dialog>
 
     <script type="module" src="/src/main.ts"></script>

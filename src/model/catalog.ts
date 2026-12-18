@@ -85,9 +85,10 @@ export class Catalog {
   }
 }
 
-/** "left femur" -> "Left femur". */
+/** "left femur" -> "Left femur"; "hepatovenous segment iv" -> "Hepatovenous segment IV". The data keeps its own spelling. */
 export function displayName(name: string): string {
-  return name.charAt(0).toUpperCase() + name.slice(1);
+  const roman = name.replace(/\b(?:i{1,3}|iv|vi{0,3}|ix|xi{0,3})\b/g, (numeral) => numeral.toUpperCase());
+  return roman.charAt(0).toUpperCase() + roman.slice(1);
 }
 
 export async function loadCatalog(dataUrl: string): Promise<Catalog> {

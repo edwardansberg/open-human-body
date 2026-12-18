@@ -1683,7 +1683,9 @@ export class App {
     if (this.moveOn) return 'Move mode: drag a limb or the head, or choose a joint and use its sliders. Drag beside the body to turn the view.';
     return this.navigation.mode === 'fly'
       ? 'Fly mode: drag to look around, W A S D Q E to fly, scroll to move.'
-      : 'Drag to turn, scroll to move closer, click a part to select it.';
+      : window.matchMedia('(pointer: coarse)').matches
+        ? 'Drag to turn, pinch to move closer, tap a part to select it.'
+        : 'Drag to turn, scroll to move closer, click a part to select it.';
   }
 
   private queueUi(): void {
