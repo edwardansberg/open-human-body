@@ -5,7 +5,7 @@ Authority: Direction, not implementation or release authorization. The human des
 
 ## Current
 
-None named.
+13. One runner's matched pelvis and legs in running: the hip, the knee and the ankle of both legs, with the pelvis's drop and turn, by the angles of the runner of Hamner and Delp (2013) whose arms, pelvis and trunk goals 11 and 12 drew. The 39 runners' data stays as a comparison. The human allowed it on 2026-12-18, in the owner session: "Yes, use his legs". The owner session named the goal on the same day; it begins with a plan for the owner session's approval.
 
 ## Next
 
