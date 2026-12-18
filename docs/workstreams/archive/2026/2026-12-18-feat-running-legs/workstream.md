@@ -3,7 +3,7 @@
 State revision: close-1
 Status: Completed
 Current gate: Closed: accepted at `c00a38e`, archived 2026-12-18
-Next action: None in this workstream. The merge and the release follow the release plan below, on the owner session's word of 2026-12-18.
+Next action: None in this workstream. Merge and release: by the release plan below, on the owner session's word of 2026-12-18.
 Workspace: /docs/workstreams/archive/2026/2026-12-18-feat-running-legs/
 Repository / branch: `open-human-body`, `dev/feat-running-legs`, from main
 Implementation base: `c06f755c546669532e60de2c93009ac53007b0d7`
@@ -44,6 +44,12 @@ All in [evidence](/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/ev
 ## Human review and next gate
 
 The owner session accepted goal 13 at `c00a38e` for 0.13.0 on 2026-12-18, with its own checks and the exceptions it accepted, word for word in [approval](/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/approval.md): the rise and fall, 43 mm against his force's 81 (TD-003); the foot turning outward late in stance where his turned inward, by the ankle's axis (TD-017); the toes held at their limit at 35 per cent; the hip's count of 7.01 keeping his thigh in the room within 0.8 degrees; W8 pending, its estimate about 18.8 poses a second, counted by it the next time the page is on screen. W12 read as his pelvis drawn as his model draws it. TD-015 resolved.
+
+A departure from the close playbook, named: it asks every required check Passed before a close. W8, the play's poses a second on screen, is Pending; the close goes on with it Pending on the owner session's acceptance of 2026-12-18, which accepted W8 as Pending with its estimate and keeps the count for itself.
+
+Checks on the closeout tree, 2026-12-18, by the builder: typecheck, 503 tests in 24 files, the build and the smoke check on the tree of `1aa9359`, with version 0.13.0: Passed; every link of the bundle resolves.
+
+Follow-ups: W8 counted on screen by the owner session, under 12 a fix; TD-003, TD-016 and TD-017 in the [debt register](/docs/techdebt.md).
 
 Development outcome: goal 13 as planned in plan-1 with the owner's changed floor gate, accepted at `c00a38e` by the owner session on 2026-12-18; version 0.13.0 set at the closeout.
 Release plan: GitHub Pages, released by the agent on the owner session's word with `docs/ops/release.md`, and its checks after the release.

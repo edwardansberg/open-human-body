@@ -4,11 +4,11 @@ State revision: closed-1
 Status: Completed
 Next action: Owner session: name the next goal, or none.
 
-Last outcome: one runner's matched pelvis and legs in running, goal 13. Running's hips, knees and ankles are the angles of the runner of Hamner and Delp (2013) whose arms, pelvis and trunk goals 11 and 12 drew; his pelvis drops and turns; the hip counts 7.01 degrees, worked out from his measures; his stride of 0.702 seconds and his foot leaving at 35 per cent, with the muscles' rows on them; the 39 runners' data stays as a comparison. Version 0.13.0. Accepted result: `c00a38e`, by the owner session on 2026-12-18; version 0.13.0 set at the closeout. [Archive](/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/workstream.md).
+Last outcome: one runner's matched pelvis and legs in running, goal 13. Running's hips, knees and ankles are the angles of the runner of Hamner and Delp (2013) whose arms, pelvis and trunk goals 11 and 12 drew; his pelvis drops and turns; the hip counts 7.01 degrees, worked out from his measures; his stride of 0.702 seconds and his foot leaving at 35 per cent, with the muscles' rows on them; the 39 runners' data stays as a comparison. Accepted result: `c00a38e`, by the owner session on 2026-12-18; version 0.13.0 set at the closeout. [Archive](/docs/workstreams/archive/2026/2026-12-18-feat-running-legs/workstream.md).
 
-The exceptions that the owner session accepted: the body rises and falls 43 mm against his force's 81 (TD-003); the foot turns outward late in stance where his turned inward, by the ankle's axis (TD-017); the toes are held at their limit at 35 per cent; the hip's count keeps his thigh in the room within 0.8 degrees; W8 pending, the owner session's estimate about 18.8 poses a second, counted by it the next time the page is on screen.
+The exceptions that the owner session accepted: the body rises and falls 43 mm against his force's 81 (TD-003); the foot turns outward late in stance where his turned inward, by the ankle's axis (TD-017); the toes are held at their limit at 35 per cent; the hip's count keeps his thigh in the room within 0.8 degrees; W8 pending, the owner session's estimate about 18.8 poses a second, counted by it the next time the page is on screen; the close went on with W8 Pending on that acceptance.
 
-Release plan of that outcome: the public site, version 0.13.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
+Release plan of that outcome: the public site, version 0.13.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names the target, who releases and the checks. Release receipts: annotated `live-*` tags.
 
 ## For a person at a screen
 
