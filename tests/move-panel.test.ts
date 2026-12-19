@@ -34,6 +34,11 @@ describe('the Move panel', () => {
     expect(/\.move-hint:empty\s*\{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/display|visibility/);
   });
 
+  it('keeps the step of space between "How Move works" and the chooser', () => {
+    // The folds' own margin of 0 comes later in the file: the step holds only with a rule that outweighs it.
+    expect(/\.move-fold\.move-help\s*\{([^}]*)\}/.exec(css)?.[1]).toContain('margin: 0 0 var(--gap-m)');
+  });
+
   it('brings the panel to its top when Move is switched on, after the class that shows it on a phone', () => {
     const shown = panel.indexOf("byId('app').classList.toggle('move-on', view.on);");
     const top = panel.indexOf('if (panel) panel.scrollTop = 0;');

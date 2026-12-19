@@ -725,7 +725,8 @@ body.working * {
   margin: 0 0 var(--gap-s);
 }
 
-.move-help {
+/* The step before the chooser. Both classes, so that the folds' own margin of 0, later in this file, does not undo it. */
+.move-fold.move-help {
   margin: 0 0 var(--gap-m);
 }
 

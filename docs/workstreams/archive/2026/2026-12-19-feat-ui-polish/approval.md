@@ -67,3 +67,40 @@ The owner session, word for word:
 > - Merge as two commands pinned to the head.
 > - Goal 15 stays parked on its branch.
 > - Save after each slice, record first.
+
+## The acceptance, 2026-12-19
+
+The owner session's message to the builder, word for word:
+
+> From the owner session: goal 16 is accepted at 7e046e2, on one repair and the exceptions below. After the repair, this is my word to close it, merge it and release it.
+>
+> My own checks, on a clean copy at 7e046e2:
+> - npm ci, since the lock changed: passed.
+> - typecheck: passed.
+> - 543 tests in 30 files: passed.
+> - build, then smoke: passed.
+>
+> In the page:
+> - At 1280 by 800 and at 380 by 719, with the neck chosen and moved to 27 degrees, it matches the plan's after-pictures.
+> - The chooser stands in two even columns under headings.
+> - Each slider is a card with Show beside its track and the rest mark below.
+> - Phones keep the view and show the first slider whole.
+>
+> The repair, before the close:
+> - At 1280 the fold "How Move works" ends exactly where the heading MOVEMENTS begins. I measured a gap of 0 pixels: fold bottom at 163, heading top at 163.
+> - The plan's after-picture has the section step there, and C2 promises it. Give it the space between sections, like the other headings.
+> - Measure the gap in the page, add one line to the evidence, and save it with the close. No new handover is needed.
+>
+> Exceptions, accepted:
+> - No screen reader and no Safari were tried.
+> - The rest mark may sit a few pixels off near the ends in Safari.
+> - Chrome reads a slider's value as a number.
+> - Question 5 is still open.
+> - The fresh reader's eleven findings outside this goal stay as notes. Put them in the debt register or the roadmap as you see fit, each with its reason.
+> - W8 is not counted, because my browser pane was hidden. I will count it on the public site when it is shown.
+>
+> Close it:
+> - Version 0.15.0, since goal 15 is parked. Goal 15 takes the next number.
+> - Then ready and merge as two commands pinned to the head.
+> - Then release with its receipt, as before.
+> - Report the receipt and the deployed version.
