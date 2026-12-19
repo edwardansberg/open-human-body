@@ -1,20 +1,27 @@
-# Briefing: goal 15 stopped again at NCBI's robot check
+# Briefing: goal 15, plan-1 for your approval
 
-Date: 2026-12-19. Status: Blocked. Revision plan-0b, for the owner session.
+Date: 2026-12-19. Status: Awaiting plan approval. Revision plan-1, for the owner session.
 
-Main is merged into goal 15's branch, and the human's words and your reading of the terms are saved. Then I opened the first page by your terms: StatPearls' own page, `NBK430685`, in my browser pane. NCBI answered with "Checking your browser" and a reCAPTCHA. I clicked nothing, closed the tab at once and tried no other address. No article has been read, and no row has changed.
+I read Europe PMC's terms, then the StatPearls articles through its REST API, one at a time in my own pane. No check and no refusal came up. Two ankle articles answered with a server error, and I left them alone. I kept no copy. No row has changed yet.
 
-NCBI's check is its own judgement that my pane's reading is automated, which is the question your decision turned on. Your decision is how goal 15 goes on.
+## What the plan does
 
-## The choice
+- 20 rows keep their "1918 and today differ" mark. Each names the StatPearls article that says the same: title, NBK number, date of its last update, "via Europe PMC".
+- 2 rows lose their mark, the semispinalis capitis in turning the head. StatPearls has it turn the head to the other side, as Gray does, so the two do not differ.
+- 2 rows lose their place, because Gray does not name them and no article I read says they do the movement:
+  - the deltoid's hinder fibres in turning the arm outwards;
+  - the deltoid ligament in turning the sole outwards.
+- 32 rows differ instead of 36, and 9 are not named by Gray instead of 11. The README, the tests, the movement guide and the handbook change with them, and TD-006 is resolved.
+- Version 0.16.0 at the close.
 
-These are alternatives; one answer is needed.
+Row by row: [plan-1](workstreams/active/fix-statpearls-rows/plan.md).
 
-1. Europe PMC, the route that `docs/dev/handbook.md` names for StatPearls, "because the NCBI Bookshelf refuses automated readers". Its terms would be read first, as with NCBI, and the 24 articles read there one at a time. I have not opened it; I would only on your word.
-2. The human passes the check in my pane, as they offered. I would not touch the check. But NCBI's terms bar automated processes from retrieving content systematically, and the check shows that NCBI counts my reading as one. So this needs the human's word knowing that, not only their click.
-3. You read in your pane, where no check came up, and pass me each article's title, NBK number, date and what it says of the row's claim. The rows would cite your reading, marked as reported. Your pane is also driven by a model, so NCBI's rule may cover it the same way.
-4. No source read. Each of the 24 rows loses its "1918 and today differ" mark, or its place where Gray does not name it, and the counts in the README and the test change with it.
+## Your answers needed
 
-I recommend option 1: it is the project's own documented route, and its terms can be read before any article. Option 4 is the fallback if its terms do not allow it.
+1. The outer ligaments of the ankle in turning the sole inwards: StatPearls names the calcaneofibular ligament alone. I recommend the row keeps only that one. The alternative keeps all three and names only that one in the text.
+2. The deltoid ligament: StatPearls only says that a stress test turns the heel outwards to look for its injury. I recommend the row goes. The alternative keeps it on the test.
+3. The twelve older StatPearls rows have no NBK number or date. I recommend leaving them for a later goal, since the scope excludes them.
 
-Source: `docs/progress-agent.md`, revision plan-0b; the [approval](workstreams/active/fix-statpearls-rows/approval.md).
+Do you approve plan-1, with these three answers?
+
+Source: `docs/progress-agent.md`, revision plan-1.
