@@ -1,9 +1,9 @@
 # Active workstream: feat-ui-polish
 
-State revision: build-4
-Status: Implementing
-Current gate: Slices 1 to 4 of plan-1, each saved with the record first; then W8 for the owner session
-Next action: Builder: the fresh reader's first ten minutes, the pictures as built, then W8.
+State revision: review-1
+Status: Ready for user validation
+Current gate: W8, the owner session's: review the result and the pictures as built, then accept, or ask for changes
+Next action: Owner session: look at the pictures as built and the evidence, then accept goal 16 or ask for changes. Builder: nothing until then.
 Workspace: /docs/workstreams/active/feat-ui-polish/
 Repository / branch: edwardansberg/open-human-body, `dev/feat-ui-polish`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28)
@@ -31,9 +31,10 @@ Goal 16: polish the interface, with UX research first; not a rework. In scope: t
 - 2026-12-19, builder: five readers read 92 public pages (NN/g, Material 3, Apple's guidelines, WCAG 2.2 and the ARIA practices, other viewers' help pages). BioDigital's help site refused with HTTP 403; that reader stopped there. No robot check was met.
 - 2026-12-19, builder: pictures before and after at 380 by 719, 1024 by 640, 1280 by 800 and 1780 by 1900, 14 states, taken with a headless Chrome on a throwaway profile against the dev server at `87453be`; numbers measured in the page.
 - 2026-12-19: one reader tried to refute the first draft; 14 findings, two blocking, each answered in the plan's last section, with the trial and the pictures taken again.
-- 2026-12-19, builder: slices 1 to 3 and the gates of keyboard, accessibility tree and contrast: Passed, each with `npm run check` and `npm run smoke`; the details in [evidence](/docs/workstreams/active/feat-ui-polish/evidence.md). Two older faults mended on the way (focus after "Rest position"; a slider's ends unheard). No screen reader was run.
+- 2026-12-19, builder: slices 1 to 4, all gates Passed: `npm run check` (543 tests) and `npm run smoke`; the keyboard alone and Chrome's accessibility tree at 1280 and 380; contrast by test and every visible text at 12 pixels or more in the page; the runbook's interface lines at 380. Details in [evidence](/docs/workstreams/active/feat-ui-polish/evidence.md). Three older faults mended on the way (focus after "Rest position"; a slider's ends unheard; Move opening scrolled down on a phone). No screen reader was run.
+- 2026-12-19: a fresh reader, a model, found nothing that blocks in the changed panels; eleven faults outside this goal's scope are listed in the evidence. One code reviewer, a model: twelve findings, ten mended, two left with reasons.
 - Open: the human's screen breaks a slider title that none of the builder's pictures do (zoom, scaling or another font); question 5 of the plan.
 
 ## Human review and next gate
 
-W8, the owner session's: after slice 4, the pictures before and after and the gates' results.
+W8, the owner session's. Candidate: the head of `dev/feat-ui-polish` after this record's commit. What to look at: the [pictures as built](/docs/workstreams/active/feat-ui-polish/evidence.md#pictures-as-built) beside the plan's, at 1280, 1024, 1780 and 380; in the app, Move with a joint, a movement and a process. Recovery: each slice is its own commit and can be reverted. The version, at most 0.16.0, is set at the close.

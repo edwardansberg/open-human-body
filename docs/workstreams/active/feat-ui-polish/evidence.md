@@ -10,7 +10,7 @@ The results of each slice and of the gates, moved here from the [work record](/d
 
 ## Pictures as built
 
-Taken on 2026-12-19 from the dev server at `ef43deb`, with the picture tool and its [list](/docs/workstreams/active/feat-ui-polish/trial/shots.py), the same states and sizes as the plan's pictures, with no trial laid over the app. The plan's "before" pictures are 0.14.0; its "after" pictures are the approved trial.
+Taken on 2026-12-19 from the dev server after the review's mends (the commit after `533e5d9`), with the picture tool and its [list](/docs/workstreams/active/feat-ui-polish/trial/shots.py), the same states and sizes as the plan's pictures, with no trial laid over the app. The plan's "before" pictures are 0.14.0; its "after" pictures are the approved trial.
 
 Measured as built: at 1280, 1024 and 1780 with the neck chosen, the panel is 307, 300 and 340 pixels wide, the view 723, 474 and 1,150; "Walking" stands 120 pixels below Move's heading; the neck's titles take 1, 2 and 1 lines and its ends 2. At 380 by 719: top bar 152, view 250, panel 402 to 693, first slider's ends at 674, next title at 686, chooser and Show 32 pixels, no sideways scroll. No error in the page at any size.
 
@@ -28,3 +28,41 @@ Measured as built: at 1280, 1024 and 1780 with the neck chosen, the panel is 307
 - 380, a deep breath: [before](pictures/before-380-deep-breath.png), [trial](pictures/after-380-deep-breath.png), [built](pictures/built-380-deep-breath.png).
 - 380, a selected part: [before](pictures/before-380-selected.png), [trial](pictures/after-380-selected.png), [built](pictures/built-380-selected.png).
 - 380, the Layers drawer: [before](pictures/before-380-drawer.png), [trial](pictures/after-380-drawer.png), [built](pictures/built-380-drawer.png).
+
+## The fresh reader's first ten minutes
+
+On 2026-12-19, on `ef43deb`, in the dev server. The reader was a model told nothing of the project, not a person. It used the browser pane only, at 1280 by 800 and 380 by 719, by clicks, drags, typing and keys. The pane was hidden throughout and drew about one frame a second, so timing and held keys were not judged. There were no errors in the console at either size.
+
+It ranked nothing as "blocks" in the parts this goal changed. What worked, in short: the landing page, Help's first steps, selecting, search in lay words, layers, places, the Move sliders and the joint chooser, dragging a limb, "Show", the rows of muscles, walking and the heart's beat with Play, Pause, the slider, "From the side", "Go to the heart" and Leave. Its picture of the layout: tidy at 1280 but long and dense in Move; at 380, targets big enough and text readable, but the view cramped.
+
+Mended in this goal, from its report:
+- Fault 4, confuses, 380: Move opened with its panel scrolled down. Reproduced by the builder: Move switched off and on again kept the panel's old scroll, because the reset ran while the phone's panel was still hidden. Goal 14's reader saw the same, left as Pending then. Mended: the reset runs after the panel is shown. Checked in 8 ways at 380 and 1280: the panel opens at its top every time.
+
+Left, outside this goal's scope (the panels' layout and texts as the plan names them), for the owner session to weigh:
+- Fault 1, nearly blocks: "See through", switched on by search and by places, clouds a process's subject. This is the view's behaviour.
+- Fault 2: on a phone in Move, a selected part's details give way to the Move panel. This is the phone layout of goal 5, unchanged.
+- Fault 3, misleads, minor: "Size" of a picked pair spans both sides.
+- Fault 5: on a phone in Move the view is short, and the legend lies over its lower edge. The plan kept the view at 250 pixels and the legend as it was; goal 14's fault 8.
+- Fault 6: a movement throws away poses set by hand, and after Leave the joint chooser returns to its first joint. Behaviour older than this goal; the second could be a small mend.
+- Fault 7: some words are hard for a newcomer ("Kind: Body of organ", an FMA id, "the builder", "0 poses a second", a muscle named two ways, the line "Cannot be moved here" under a process).
+- Faults 8 to 11: Help speaks of a mouse and keys on a phone; Layers covers the phone's view; a drag in a close view swings the part away; the search's colour dots have no key; the legend has no close button.
+- Fault 12: Fly mode's keys were not judged at one frame a second.
+
+## The code review
+
+On 2026-12-19, one reviewer, a model, read the change `b5a6c3a..ef43deb` against the plan and tried to refute it. It ran no browser. It found nothing lost in the names, groups and states, and nothing that moves the view by itself. Its findings, and what was done (`npm run check` 543 tests and `npm run smoke` Passed after the mends):
+
+1. Two kinds of small print, the legend's and the sources under "How it is drawn", fell to about 10.8 pixels through the browser's own size for `small`. Mended: `small` has 12 pixels and the legend's 13. The claim "no text under 12" in slice 1's line was false until then. Checked in the page: every visible text in ten states at 1280 and 380 is 12 pixels or more.
+2. An unmet row's sign, on its button's fill, was 4.25 to 1. Mended: `--faint` is `#8892a2`, 5.14 on the panel and 4.58 on the fill; the test checks both, and the signs on both.
+3. "About …" was drawn anew while a movement played, so a click on it could be lost. Mended: it is built once for each choice, outside the rows that are drawn anew; the roles fold likewise, when its words change. Checked in the page: both stay the same element through three seconds of walking, the heart's beat, and a dragged elbow.
+4. At 380 with a mouse, "Show" was 24 pixels, not 32. Mended: 32 at phone width with a mouse or a finger.
+5. The tests missed these faults. The contrast test now checks the faint colour and the signs on both fills, opacity in per cent, and `small`. The panel's test still reads the code, not a drawn page; the behaviour is checked in the browser by `checks.py` and `keys.py`.
+6. The movement's buttons lost their hover and a pressed button its fill, already so in 0.14.0. Mended.
+7. A process's folds were bolder than Move's own. Mended.
+8. A fold's line on a touch screen was 39.6 pixels. Mended: at least 40.
+9. A stray line and space at the top of the phone's Layers drawer in Move. Mended.
+10. The focus could jump to Play after the user had moved it elsewhere. Mended: it moves only when the focus is lost to the page or still in the chooser.
+11. A screen reader might repeat a fold's name at each redraw. The folds are no longer drawn anew while a movement plays; not checked with a screen reader.
+12. The rest mark assumes a thumb 16 pixels wide, as Chrome and Firefox draw it; Safari's may sit a few pixels off near the ends. Left.
+
+Rerun after the mends, on the working tree that became the next commit, in a headless Chrome: the page checks, the keyboard walk at both sizes, the runbook's lines at 380, and the pictures as built. All Passed. In that browser, which draws without a graphics card, Play and Pause by Enter took up to about 1.5 seconds to show. Two runs of the walk read Pause as not yet taken after half a second and one read Go to the chest as not yet done; two more runs and a poll every quarter second showed each one taken.

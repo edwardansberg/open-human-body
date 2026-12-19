@@ -258,6 +258,12 @@ export class MovePanel {
     return details;
   }
 
+  /** Whether the focus is lost to the page or still in the chooser's box: only then is it moved for the user. */
+  private focusIsFree(): boolean {
+    const focused = document.activeElement;
+    return !focused || focused === document.body || this.strideBox.contains(focused);
+  }
+
   /** Puts a part's new children in its box. A fold's line that held the focus hands it to the same fold, drawn anew. */
   private redraw(box: HTMLElement, ...children: (Node | string)[]): void {
     const focused = document.activeElement;
@@ -271,6 +277,12 @@ export class MovePanel {
   private readonly unfolded = new Set<string>();
   /** A process's rows, drawn anew when a row begins or ends, and its folds, built once for the process: a fold that is clicked or holds the focus is not replaced while the round plays. */
   private roundRows: HTMLElement | null = null;
+  /** A movement's rows, drawn anew when a muscle begins or ends its work; its "About …" stands before them and is built once. */
+  private strideRowsBox: HTMLElement | null = null;
+  private strideRowsFor = '';
+  /** A joint's rows, drawn anew at every step; the fold of where the roles come from stands after them and is built when its words change. */
+  private activeRows: HTMLElement | null = null;
+  private rolesText = '';
   private roundFolds: HTMLElement | null = null;
   private roundFoldsFor = '';
 
@@ -329,17 +341,18 @@ export class MovePanel {
   render(view: MoveView): void {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
-    // The section stands first in its panel; a panel scrolled down to the places would hide it, so it is brought up.
-    if (view.on && !this.shown) {
-      const panel = this.section.parentElement;
-      if (panel) panel.scrollTop = 0;
-    }
-    this.shown = view.on;
     // A process whose file marks nothing and colours nothing has no legend: an empty box would lie over the view.
     this.legend.hidden = !view.on || (view.stride?.body !== undefined && view.stride.body !== null && view.stride.marks.length === 0 && view.stride.colours.length === 0);
     document.body.classList.toggle('working', view.working);
     // On a narrow window the chooser and the sliders stand under the view while the mode is on (styles.css).
     byId('app').classList.toggle('move-on', view.on);
+    // The section stands first in its panel; a panel scrolled down to the places would hide it, so it is brought up.
+    // After the class above: on a narrow window the panel is shown only by it, and a hidden panel keeps its scroll.
+    if (view.on && !this.shown) {
+      const panel = this.section.parentElement;
+      if (panel) panel.scrollTop = 0;
+    }
+    this.shown = view.on;
     if (!view.on) return;
     this.statusLine.classList.toggle('move-working', view.working);
     // The live line stays in the page and is empty while all is ready, so that a screen reader hears "Working" when it comes.
@@ -409,8 +422,8 @@ export class MovePanel {
             ? [group('move-processes-label', 'Processes', view.processes.map((p) => h('button', { type: 'button', 'data-id': p.id, title: `Play ${p.name.toLowerCase()} on the body and see which parts take part`, onclick: choose(p.id) }, p.name)))]
             : []),
         );
-        // After "Leave" the focus comes back to the button of the movement that was left.
-        if (this.focusNext !== null && this.focusNext !== 'play') [...this.strideBox.querySelectorAll<HTMLElement>('button[data-id]')].find((b) => b.dataset.id === this.focusNext)?.focus();
+        // After "Leave" the focus comes back to the button of the movement that was left, unless it has gone elsewhere.
+        if (this.focusNext !== null && this.focusNext !== 'play' && this.focusIsFree()) [...this.strideBox.querySelectorAll<HTMLElement>('button[data-id]')].find((b) => b.dataset.id === this.focusNext)?.focus();
         this.focusNext = null;
       } else {
         const play = h('button', { type: 'button', class: 'stride-play', onclick: () => this.actions.playStride(play.getAttribute('aria-pressed') !== 'true') }, 'Play') as HTMLButtonElement;
@@ -460,7 +473,7 @@ export class MovePanel {
           ...legs,
           ...(ground ? [ground] : []),
         );
-        if (this.focusNext === 'play') play.focus();
+        if (this.focusNext === 'play' && this.focusIsFree()) play.focus();
         this.focusNext = null;
       }
     }
@@ -502,7 +515,7 @@ export class MovePanel {
     });
   }
 
-  /** What a movement or a process is, in a few lines: folded under "About walking", "About a deep breath". */
+  /** What a movement or a process is, in a few lines: folded under "About walking", "About a deep breath". Built once for each choice, outside the rows that are drawn anew while it plays, so that a click on it is never lost. */
   private aboutFold(stride: StrideView): HTMLElement {
     return this.fold(`${stride.id}|about`, `About ${stride.name.charAt(0).toLowerCase()}${stride.name.slice(1)}`, [h('p', {}, stride.about)], 'stride-about');
   }
@@ -546,9 +559,13 @@ export class MovePanel {
       ),
     ),
   );
+    if (this.strideRowsFor !== stride.id || !this.strideRowsBox?.isConnected) {
+      this.strideRowsBox = h('div', { class: 'move-round' });
+      this.strideRowsFor = stride.id;
+      this.activeBox.replaceChildren(this.aboutFold(stride), this.strideRowsBox);
+    }
     this.redraw(
-      this.activeBox,
-      this.aboutFold(stride),
+      this.strideRowsBox,
       ...stride.legs.flatMap((leg) => [
         h('h3', {}, `${leg.side.charAt(0).toUpperCase()}${leg.side.slice(1)} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`),
         h('p', { class: 'move-term' }, leg.phase.split(': ').slice(1).join(': ')),
@@ -597,11 +614,10 @@ export class MovePanel {
       this.roundRows = h('div', { class: 'move-round' });
       this.roundFolds = h('div', { class: 'move-round' }, ...this.roundFoldsOf(stride, fold, cite, sentence, select));
       this.roundFoldsFor = stride.id;
-      this.activeBox.replaceChildren(this.roundRows, this.roundFolds);
+      this.activeBox.replaceChildren(this.aboutFold(stride), this.roundRows, this.roundFolds);
     }
     this.redraw(
       this.roundRows,
-      this.aboutFold(stride),
       h('h3', {}, term ?? ''),
       h('p', { class: 'move-term' }, plain.join(': ')),
       body.rows.length === 0
@@ -788,6 +804,7 @@ export class MovePanel {
     // The list is redrawn at every step; only the name of the movement is said aloud, when it changes.
     if ((active?.name ?? '') !== this.announce.textContent) this.announce.textContent = active?.name ?? '';
     if (!active) {
+      this.rolesText = '';
       this.redraw(this.activeBox, h('p', { class: 'move-hint' }, 'At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.'));
       return;
     }
@@ -835,8 +852,16 @@ export class MovePanel {
           ),
         ),
       );
+    // The method is the detail, folded after the rows, which are the task and stay open. It is built again only when
+    // its words change, so that a click on it is not lost while a slider is dragged.
+    const rolesText = `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. The textbook speaks of ligaments at the end of a movement; "tightening" and "slackening" on the way there is this app's reading. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`;
+    if (rolesText !== this.rolesText || !this.activeRows?.isConnected) {
+      this.rolesText = rolesText;
+      this.activeRows = h('div', { class: 'move-round' });
+      this.activeBox.replaceChildren(this.activeRows, this.fold(`move|${FOLD_TITLES.roles}`, FOLD_TITLES.roles, [h('p', {}, rolesText)], 'move-rules'));
+    }
     this.redraw(
-      this.activeBox,
+      this.activeRows,
       h('h3', {}, active.name),
       h('p', { class: 'move-term' }, active.term),
       rowsOf(active.rows),
@@ -852,14 +877,6 @@ export class MovePanel {
             ...also.flatMap((other) => [h('h3', { class: 'move-also' }, `Held: ${other.name}`), h('p', { class: 'move-term' }, other.term), rowsOf(other.rows)]),
           ]
         : []),
-      // The method is the detail, folded; the rows above are the task and stay open.
-      this.fold(`move|${FOLD_TITLES.roles}`, FOLD_TITLES.roles, [
-        h(
-          'p',
-          {},
-          `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. The textbook speaks of ligaments at the end of a movement; "tightening" and "slackening" on the way there is this app's reading. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`,
-        ),
-      ], 'move-rules'),
     );
   }
 }

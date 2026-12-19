@@ -5,8 +5,9 @@
   --line: #343a46;
   /* A control's edge: 3:1 or more against the panels and the cards (WCAG 1.4.11). --line stays for dividers. */
   --edge: #6b7588;
-  /* Text that is fainter than --muted and still reaches 4.5:1 on the panel: a row whose condition is not met. */
-  --faint: #838c9c;
+  /* Text that is fainter than --muted and still reaches 4.5:1 on the panel and on a button's fill: a row whose
+     condition is not met. */
+  --faint: #8892a2;
   --text: #e6e8ec;
   --muted: #9aa3b2;
   --accent: #5aa7ff;
@@ -64,6 +65,11 @@ button,
 input {
   font: inherit;
   color: inherit;
+}
+
+/* Small print has a size of its own, never the browser's "smaller", which falls under 12 pixels. */
+small {
+  font-size: 12px;
 }
 
 button {
@@ -671,6 +677,13 @@ dialog h2:focus {
     display: none;
   }
 
+  /* The sections' space and line are for a section below another that is shown. */
+  #app.move-on.panels-open #move-section + section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
   #app.move-on:not(.panels-open) #sidebar > section:not(#move-section),
   #app.move-on:not(.panels-open) #info,
   #app.move-on:not(.panels-open) #move-heading,
@@ -945,6 +958,7 @@ body.working * {
   display: inline;
   margin: 0;
   font-size: 14px;
+  font-weight: inherit;
 }
 
 .move-fold > summary:focus-visible {
@@ -985,6 +999,7 @@ body.working * {
 
 .move-legend small {
   color: var(--muted);
+  font-size: 13px;
 }
 
 .legend-short {
@@ -1093,6 +1108,15 @@ body.working * {
   cursor: pointer;
 }
 
+/* The rule above sets the whole edge; hover and a pressed button keep their change. */
+.stride button:hover {
+  border-color: var(--text);
+}
+
+.stride button[aria-pressed='true'] {
+  background: #23405f;
+}
+
 .stride .stride-options button {
   min-height: 34px;
   padding: 6px 10px;
@@ -1189,6 +1213,7 @@ body.working * {
   }
 
   .move-fold > summary {
+    min-height: 40px;
     padding: 10px 0;
   }
 
@@ -1219,8 +1244,13 @@ body.working * {
     gap: 4px;
   }
 
-  .stride .stride-options button {
+  /* The chooser and "Show" at 32 pixels, with a mouse or a finger, so that the first slider keeps its place. */
+  .stride .stride-options button,
+  .move-show {
     min-height: 32px;
+  }
+
+  .stride .stride-options button {
     padding: 3px 8px;
   }
 
@@ -1243,12 +1273,5 @@ body.working * {
 
   .stride {
     margin-bottom: 4px;
-  }
-}
-
-/* A phone's touch screen: the chooser and "Show" at 32 pixels, so that the first slider keeps its place in the panel. */
-@media (max-width: 760px) and (pointer: coarse) {
-  .move-show {
-    min-height: 32px;
   }
 }

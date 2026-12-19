@@ -1,52 +1,52 @@
-# Briefing: goal 16, polishing the interface: plan-1 for your approval
+# Briefing: goal 16, polishing the interface: built, for your review
 
-Date: 2026-12-19. Status: Awaiting plan approval. Revision plan-1, for the owner session.
+Date: 2026-12-19. Status: Ready for user validation. Revision review-1, for the owner session.
 
-Goal 16 is open on its own branch from main, as you decided. The human's words and your task are saved word for word. The research came first, then a trial over the running app, then pictures before and after. Nothing of the app has changed yet. Your decision: approve [plan-1](workstreams/active/feat-ui-polish/plan.md) after showing its pictures to the human, ask for changes, or answer its questions.
+Plan-1 is built as you approved it, in four slices on `dev/feat-ui-polish`, draft pull request 29. Your decision: look at the result and accept goal 16, or ask for changes. The version, at most 0.16.0, is set at the close.
 
-## What I found
+## What changed
 
-- The left panel holds 245 pixels of content at every desktop size. So the processes' buttons wrap unevenly, and each slider's title shares one line with its value and "Show". That is the human's arrow and bracket.
-- Move opens with a 10-line paragraph. Its first button stands 199 pixels below the heading.
-- Text comes in seven sizes, from 9.9 to 14 pixels.
-  - All ordinary text passes AA.
-  - A faded muscle row falls to 2.39 to 1.
-  - The edges of controls are 1.41 to 1, under WCAG's 3 for a control's edge.
-- The human's own screen breaks "Flexion and extension" over two lines, which none of my pictures do. Their browser draws the panel narrower or its text larger.
+- The left panel is 300 to 340 pixels wide, and its sections stand apart with a space and a line.
+- Move opens with one line, with "How Move works" folded under it.
+- The chooser stands in two even columns under real group headings.
+- Each slider is a card: its title and value on top, "Show" beside its track, a mark where the joint is at rest.
+- The method's paragraphs and "About walking" and the like are folded, and every fold stays open while the panel is drawn anew.
+- A movement's name, Play and speed stand on one line, and its buttons on one line below. "Go to the chest" is its button alone, as you answered.
+- No text is under 12 pixels. The controls' edges are 3.48 to 1, and every text is at AA.
+- On a phone the top bar is tighter, the view keeps its 250 pixels, the first slider shows whole, and the chooser and "Show" are 32 pixels tall.
 
-## What I propose
+Measured as built: "Walking" stands 120 pixels below Move's heading, where 0.14.0 had 199. The neck's titles take 1, 2 and 1 lines, where 0.14.0 had 1, 2 and 2.
 
-- Ten small changes; the plan gives each one's reason from the research:
-  - a panel 300 to 340 pixels wide;
-  - three steps of space;
-  - Move's hint as one line and a fold;
-  - the chooser in two even columns under small headings;
-  - each slider as one card, title and value on top, the track with "Show" beside it, a mark at rest;
-  - the method's paragraphs folded under named lines;
-  - one "Go to" button instead of a line and a button;
-  - folds that look alike and stay open;
-  - type at 12 or more, controls' edges at 3 to 1;
-  - larger targets on a phone, with the view as tall as today.
-- Measured in the trial: the neck's titles take 1, 2 and 1 lines instead of 1, 2 and 2. "Walking" stands 132 pixels below Move's heading instead of 199. On a phone the first slider shows whole, as today, with targets of 32 pixels instead of 27 and 20.
-- No new package or font is needed.
+## What was checked
+
+- `npm run check` (543 tests) and `npm run smoke` passed after every slice and after the mends.
+- A walk with the keyboard alone, with real key presses, passed at 1280 and 380 through Move, a movement, a process and a joint's slider.
+- Chrome's accessibility tree names the groups, each fold's state, each slider's ends, and Play's state.
+- A test holds the colours to WCAG, and every visible text measured 12 pixels or more in ten states.
+- The runbook's interface lines hold at 380.
+- A fresh reader, a model, found nothing that blocks in the changed panels.
+- One code reviewer, a model, made twelve findings. Ten are mended, among them small print at about 10.8 pixels and a fold whose click could be lost while a movement played. Two are left with reasons.
+
+Three older faults were mended on the way:
+- the focus is no longer lost after "Rest position";
+- a screen reader now hears the ends of the "lateral flexion" sliders;
+- Move no longer opens scrolled down on a phone.
+
+Not covered:
+- No screen reader was run.
+- Safari was not tried.
+- Question 5, the human's browser and zoom, is still open; the 1024 pictures stand in for it.
 
 ## The pictures
 
-[Plan-1's last part](workstreams/active/feat-ui-polish/plan.md#pictures-before-and-after) links 14 pairs, before and after. They are taken at 1280 by 800, 1024 by 640 (a 125 per cent zoom), 1780 by 1900 and 380 by 719. They show the neck chosen and bent, the folds open, walking, a deep breath, a selected part and the phone's drawer.
+[The evidence](workstreams/active/feat-ui-polish/evidence.md#pictures-as-built) links each state three ways: before, the approved trial, and as built. They are taken at 1280 by 800, 1024 by 640, 1780 by 1900 and 380 by 719.
 
-## Your decisions
+## Your decision
 
-These are six questions, each answered on its own; my recommendation is in the plan.
-
-1. May the line "Go to the chest to see it." give way to its button?
-2. On the tall wide screen the view is 70 pixels narrower. Is that worth the wider panel?
-3. Are the stronger edges of the controls too heavy?
-4. Are 32-pixel targets on a phone enough?
-5. Which browser, zoom and system does the human use?
-6. No package or font is needed; I note it so that you know.
+Accept goal 16, or ask for changes. The fresh reader's other eleven findings lie outside this goal, in the view, the texts and the phone layout. They are listed in the evidence for you to weigh as later goals.
 
 ## Goal 15
 
-Goal 15 stays parked as Blocked on `dev/fix-statpearls-rows` at `834a0a1`, after NCBI's robot check, until the human chooses how it goes on.
+Goal 15 stays parked as Blocked on `dev/fix-statpearls-rows` at `834a0a1`.
 
-Source: `docs/progress-agent.md`, revision plan-1; [plan-1](workstreams/active/feat-ui-polish/plan.md); [research](workstreams/active/feat-ui-polish/research.md).
+Source: `docs/progress-agent.md`, revision review-1; [evidence](workstreams/active/feat-ui-polish/evidence.md); [plan-1](workstreams/active/feat-ui-polish/plan.md).

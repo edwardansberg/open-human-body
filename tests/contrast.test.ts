@@ -58,8 +58,9 @@ describe('contrast', () => {
       ['var(--accent)', 'var(--panel)'],
       ['var(--accent)', 'var(--panel-2)'],
       ['var(--danger)', 'var(--panel)'],
-      // A row whose condition is not met stands on the panel, never on a card.
+      // A row whose condition is not met: its kind on the panel, its sign on its button's fill.
       ['var(--faint)', 'var(--panel)'],
+      ['var(--faint)', 'var(--panel-2)'],
     ];
     for (const [fg, bg] of pairs) expect(ratio(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(4.5);
   });
@@ -67,7 +68,8 @@ describe('contrast', () => {
   it('gives the signs of the list 4.5:1 or more on the panel', () => {
     const signs = [...css.matchAll(/\.mark-[\w-]+ \.mark-sign[^{]*\{\s*color:\s*(#[0-9a-f]{6});/gi)].map((m) => m[1]!);
     expect(signs.length).toBeGreaterThanOrEqual(8);
-    for (const sign of signs) expect(ratio(sign, 'var(--panel)'), sign).toBeGreaterThanOrEqual(4.5);
+    // A sign stands in its row's button, on the button's fill, and in the legend on the panel's colour or darker.
+    for (const sign of signs) for (const bg of ['var(--panel)', 'var(--panel-2)']) expect(ratio(sign, bg), `${sign} on ${bg}`).toBeGreaterThanOrEqual(4.5);
   });
 
   it("gives a control's edge, its states and the focus ring 3:1 or more", () => {
@@ -82,7 +84,7 @@ describe('contrast', () => {
   });
 
   it('fades no text by opacity', () => {
-    const faded = [...css.matchAll(/(^|[\s;{])opacity:\s*([\d.]+)/g)].filter((m) => Number(m[2]) < 1);
+    const faded = [...css.matchAll(/(^|[\s;{])opacity:\s*([\d.]+)(%?)/g)].filter((m) => Number(m[2]) / (m[3] ? 100 : 1) < 1);
     expect(faded.map((m) => m[0])).toEqual([]);
   });
 
@@ -90,5 +92,8 @@ describe('contrast', () => {
     const sizes = [...css.matchAll(/font-size:\s*([\d.]+)(px|rem|em)/g)].map((m) => ({ text: m[0], px: Number(m[1]) * (m[2] === 'px' ? 1 : 14) }));
     expect(sizes.length).toBeGreaterThan(20);
     expect(sizes.filter((s) => s.px < 12).map((s) => s.text)).toEqual([]);
+    // The browser's own size for small print is "smaller", about 10.8 pixels in 13-pixel text: the styles set one.
+    expect(rule('small')).toMatch(/font-size:\s*1[2-9]px/);
+    expect(css).not.toMatch(/font-size:\s*(smaller|x-small|xx-small|[\d.]+%)/);
   });
 });

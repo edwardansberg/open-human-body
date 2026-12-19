@@ -34,6 +34,13 @@ describe('the Move panel', () => {
     expect(/\.move-hint:empty\s*\{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/display|visibility/);
   });
 
+  it('brings the panel to its top when Move is switched on, after the class that shows it on a phone', () => {
+    const shown = panel.indexOf("byId('app').classList.toggle('move-on', view.on);");
+    const top = panel.indexOf('if (panel) panel.scrollTop = 0;');
+    expect(shown).toBeGreaterThan(0);
+    expect(top).toBeGreaterThan(shown);
+  });
+
   it("keeps each slider's name, its ends and its value in words, and names each Show", () => {
     expect(panel).toMatch(/h\('label', \{ for: id \}, slider\.title, ' ', value\)/);
     expect(panel).toContain("'aria-describedby': `${id}-ends`");
@@ -63,8 +70,14 @@ describe('the Move panel', () => {
     expect(panel).toContain('open: this.unfolded.has(key)');
     // A part that is drawn anew at every step goes through redraw(), which hands the focus on.
     expect(panel).not.toContain('this.roundRows.replaceChildren');
-    // The one plain replacement of the box: a process's two boxes, put in once when the process is chosen.
-    expect(panel.match(/this\.activeBox\.replaceChildren\([^)]*\)/g)).toEqual(['this.activeBox.replaceChildren(this.roundRows, this.roundFolds)']);
+    // The plain replacements of the box put in, once, the parts that are not drawn anew at every step: a movement's or
+    // a process's "About …", a process's folds, a joint's fold of where the roles come from. A click on them is never lost.
+    expect(panel.match(/this\.activeBox\.replaceChildren\(.*\);/g)).toEqual([
+      'this.activeBox.replaceChildren(this.aboutFold(stride), this.strideRowsBox);',
+      'this.activeBox.replaceChildren(this.aboutFold(stride), this.roundRows, this.roundFolds);',
+      "this.activeBox.replaceChildren(this.activeRows, this.fold(`move|${FOLD_TITLES.roles}`, FOLD_TITLES.roles, [h('p', {}, rolesText)], 'move-rules'));",
+    ]);
+    expect(panel).not.toMatch(/this\.redraw\(\s*this\.(roundRows|strideRowsBox|activeRows),\s*this\.(aboutFold|fold)\(/);
     for (const title of Object.values(FOLD_TITLES)) expect(panel).toContain(title === 'How Move works' ? 'FOLD_TITLES.help' : title === 'Where this joint turns' ? 'FOLD_TITLES.measured' : 'FOLD_TITLES.roles');
   });
 });
