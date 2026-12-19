@@ -41,3 +41,29 @@ After goal 15 stopped at NCBI's robot check (its branch `dev/fix-statpearls-rows
 > - Open goal 16 now from main, instead of waiting for 0.15.0. The order of goals is mine, and I am changing it.
 > - Goal 16's work record lives on its own branch. When goal 15 resumes, bring main into its branch with a merge; never rewrite history.
 > - Goal 16 may be released as 0.15.0, since its number is set at the close. Goal 15 then takes the next number.
+
+## The approval of plan-1, 2026-12-19
+
+The owner session showed the human five of the plan's pictures: before and after at 1280 with the neck, before and after at 380 with the neck, and the deep breath after. The human answered in their own message in the owner session on 2026-12-19, word for word:
+
+> Build it
+
+The owner session, word for word:
+
+> goal 16's plan-1 is approved at 7eb289f. Build it, slice by slice.
+>
+> Your questions:
+> 1. Yes. "Go to the chest" as a button takes the place of the line. Change the runbook's line in slice 3 to match.
+> 2. Yes to the wider panel.
+> 3. Yes to the edges at 3.48 to 1.
+> 4. Yes. 32 pixels for the chooser and Show on a phone is enough.
+> 5. Still open. I asked the human for their browser and zoom, and they have not said yet. It does not block you. If their answer reaches you, I will pass it on. Until then, the 1024 pictures stand in.
+> 6. Noted: no new package and no font.
+>
+> Terms:
+> - The gates are as planned, the fresh reader's ten minutes included.
+> - W8 is mine.
+> - The version is set at the close, at most 0.16.0, never 1.0. It may be 0.15.0, since goal 15 is parked.
+> - Merge as two commands pinned to the head.
+> - Goal 15 stays parked on its branch.
+> - Save after each slice, record first.

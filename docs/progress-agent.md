@@ -1,9 +1,9 @@
 # Active workstream: feat-ui-polish
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: The owner session shows plan-1's pictures to the human, then approves it, changes it, or answers its six questions
-Next action: Owner session: approve [plan-1](/docs/workstreams/active/feat-ui-polish/plan.md) or ask for changes. Builder: nothing of the app until then.
+State revision: build-1
+Status: Implementing
+Current gate: Slices 1 to 4 of plan-1, each saved with the record first; then W8 for the owner session
+Next action: Builder: slice 2 (C3 to C6, C8) in `move-panel.ts` and the styles, with its tests.
 Workspace: /docs/workstreams/active/feat-ui-polish/
 Repository / branch: edwardansberg/open-human-body, `dev/feat-ui-polish`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28)
@@ -17,7 +17,8 @@ Goal 16: polish the interface, with UX research first; not a rework. In scope: t
 
 - The human's answer of 2026-12-19 and the owner session's task and change of order of that day, word for word in the [approval](/docs/workstreams/active/feat-ui-polish/approval.md). Standing agreement: [context](/docs/context.md#standing-working-agreement).
 - Research reads public pages only; a refusal or a robot check stops that reading, and no other way is tried.
-- Not yet authorized: changing the app before the owner session approves a plan (a trial in the workspace, for pictures, changes no file of the app); any download; the version before the close (at most 0.16.0, never 1.0).
+- 2026-12-19: plan-1 approved at `7eb289f` by the owner session, after the human's "Build it"; questions 1 to 4 answered yes, 5 open and not blocking (the 1024 pictures stand in), 6 noted. Word for word in the approval.
+- Not authorized: any download, package or font; the version before the close (at most 0.16.0, never 1.0; 0.15.0 allowed).
 - When goal 15 resumes, main is merged into its branch; no history is rewritten.
 - At this goal's merge: `gh pr ready` and `gh pr merge` as two separate commands, pinned to the head; if either is refused, stop and tell the owner session the words.
 
@@ -30,8 +31,9 @@ Goal 16: polish the interface, with UX research first; not a rework. In scope: t
 - 2026-12-19, builder: five readers read 92 public pages (NN/g, Material 3, Apple's guidelines, WCAG 2.2 and the ARIA practices, other viewers' help pages). BioDigital's help site refused with HTTP 403; that reader stopped there. No robot check was met.
 - 2026-12-19, builder: pictures before and after at 380 by 719, 1024 by 640, 1280 by 800 and 1780 by 1900, 14 states, taken with a headless Chrome on a throwaway profile against the dev server at `87453be`; numbers measured in the page.
 - 2026-12-19: one reader tried to refute the first draft; 14 findings, two blocking, each answered in the plan's last section, with the trial and the pictures taken again.
+- Slice 1 (C1, C2, C9), builder, 2026-12-19, on the branch with the dev server and a headless Chrome: `npm run check` Passed (535 tests, with `tests/contrast.test.ts`, which reads the colours from `src/styles.css`); `npm run smoke` Passed. Measured: panel 307 at 1280, 300 at 1024, 340 at 1780; view 723, 474, 1150; no text under 12 pixels; phone view 250, no sideways scroll, Show 24. "Walking" now stands 228 below Move's heading (199 before): the hint's lines are taller until slice 2 folds it.
 - Open: the human's screen breaks a slider title that none of the builder's pictures do (zoom, scaling or another font); question 5 of the plan.
 
 ## Human review and next gate
 
-The owner session shows plan-1's pictures to the human, then approves the plan or asks for changes.
+W8, the owner session's: after slice 4, the pictures before and after and the gates' results.
