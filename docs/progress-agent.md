@@ -1,9 +1,9 @@
 # Active workstream: feat-ui-polish
 
-State revision: plan-0
-Status: Planning
-Current gate: UX research, then plan-1 with pictures before and after
-Next action: Builder: look at the app at three sizes, read the named guidance and other viewers' public pages, try the changes as a trial, write plan-1 with its pictures for the owner session.
+State revision: plan-1
+Status: Awaiting plan approval
+Current gate: The owner session shows plan-1's pictures to the human, then approves it, changes it, or answers its six questions
+Next action: Owner session: approve [plan-1](/docs/workstreams/active/feat-ui-polish/plan.md) or ask for changes. Builder: nothing of the app until then.
 Workspace: /docs/workstreams/active/feat-ui-polish/
 Repository / branch: edwardansberg/open-human-body, `dev/feat-ui-polish`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28)
@@ -23,11 +23,14 @@ Goal 16: polish the interface, with UX research first; not a rework. In scope: t
 
 ## Acceptance criteria and plan
 
-Plan-1 is being written in the workspace.
+[Plan-1](/docs/workstreams/active/feat-ui-polish/plan.md): ten changes (C1 to C10) in four slices, its acceptance, and six questions. Research first: [research](/docs/workstreams/active/feat-ui-polish/research.md). The trial in `trial/` changes no file of the app; it is laid over the dev server for the pictures only.
 
 ## Evidence and unresolved risks
 
-None yet.
+- 2026-12-19, builder: five readers read 92 public pages (NN/g, Material 3, Apple's guidelines, WCAG 2.2 and the ARIA practices, other viewers' help pages). BioDigital's help site refused with HTTP 403; that reader stopped there. No robot check was met.
+- 2026-12-19, builder: pictures before and after at 380 by 719, 1024 by 640, 1280 by 800 and 1780 by 1900, 14 states, taken with a headless Chrome on a throwaway profile against the dev server at `87453be`; numbers measured in the page.
+- 2026-12-19: one reader tried to refute the first draft; 14 findings, two blocking, each answered in the plan's last section, with the trial and the pictures taken again.
+- Open: the human's screen breaks a slider title that none of the builder's pictures do (zoom, scaling or another font); question 5 of the plan.
 
 ## Human review and next gate
 
