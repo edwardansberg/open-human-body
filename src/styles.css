@@ -667,7 +667,8 @@ dialog h2:focus {
   #app.move-on:not(.panels-open) #sidebar > section:not(#move-section),
   #app.move-on:not(.panels-open) #info,
   #app.move-on:not(.panels-open) #move-heading,
-  #app.move-on:not(.panels-open) .move-hint.move-usual {
+  #app.move-on:not(.panels-open) .move-lead,
+  #app.move-on:not(.panels-open) .move-help {
     display: none;
   }
 }
@@ -694,27 +695,81 @@ body.working * {
   line-height: 1.5;
 }
 
+/* The live line stays in the page while it is empty, so that a screen reader hears it when it speaks; it takes no room then. */
+.move-hint:empty {
+  margin: 0;
+}
+
+/* Move's one line at its top; how Move works is folded under it. */
+.move-lead {
+  margin: 0 0 var(--gap-s);
+}
+
+.move-help {
+  margin: 0 0 var(--gap-m);
+}
+
 .move-sliders {
   list-style: none;
   margin: 0 0 8px;
   padding: 0;
 }
 
-.move-sliders li {
-  margin-bottom: 10px;
+/* A slider's card: a shared background and no border (one level of container). */
+.move-sliders li.move-card {
+  margin-bottom: var(--gap-m);
+  padding: 8px 10px 6px;
+  background: var(--panel-2);
+  border-radius: 8px;
 }
 
 .move-slider-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-s);
 }
 
+/* The title in semibold and its value at the right, on one line where the title fits. */
 .move-sliders label {
   flex: 1;
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  font-weight: 600;
+}
+
+/* The track and "Show" beside it, so that the title has the card's width but for its value. */
+.move-track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+
+.move-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Where the joint is at rest: a small mark under the track, inside the slider's own height. */
+.rest-tick {
+  position: absolute;
+  top: calc(50% + 5px);
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  background: var(--muted);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* While a "Show" is ringed: what the ring means. */
+.move-ring-note {
+  margin: 0 0 var(--gap-m);
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* Turns the view to the movement of this slider. */
@@ -732,12 +787,17 @@ body.working * {
 
 .move-sliders output {
   color: var(--muted);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .move-sliders input[type='range'] {
+  display: block;
   width: 100%;
-  margin: 4px 0 0;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .move-ends {
@@ -746,6 +806,18 @@ body.working * {
   gap: 8px;
   color: var(--muted);
   font-size: 12px;
+}
+
+.move-ends > span {
+  max-width: 48%;
+}
+
+.move-ends > span + span {
+  text-align: right;
+}
+
+.move-sliders li.move-measured {
+  margin: 0 0 var(--gap-s);
 }
 
 /* A row whose condition is not met: listed, and not marked in the view. Fainter by its colour, not by opacity,
@@ -843,29 +915,44 @@ body.working * {
   color: #f0752a;
 }
 
-/* A process's long sections: folded until opened. The heading is the handle. */
 /* A process's rows and its folds stand in two boxes that take no room of their own. */
 .move-round {
   display: contents;
 }
 
+/* Every fold looks the same: its triangle, then its name in the text's colour, in semibold. The name is the handle. */
 .move-fold {
   margin: 0;
 }
 
 .move-fold > summary {
+  padding: 4px 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  list-style-position: outside;
-  margin-left: 1.1em;
+  list-style-position: inside;
 }
 
-.move-fold > summary h3 {
+#move-section .move-fold > summary h3 {
   display: inline;
+  margin: 0;
+  font-size: 14px;
 }
 
 .move-fold > summary:focus-visible {
-  outline: 2px solid var(--accent, #8ab4f8);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* The words inside a fold of Move's own: the detail, in the notes' size. */
+.move-help > p,
+.move-measured-fold > p,
+.move-rules > p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .move-legend {
@@ -939,11 +1026,20 @@ body.working * {
   }
 }
 
-.move-joint-label {
+/* The small headings of the Move panel's groups: the joint, the movements, the processes. */
+.move-joint-label,
+.stride-label {
   display: block;
-  margin-bottom: 2px;
+  margin: 0 0 var(--gap-s);
   color: var(--muted);
-  font-size: 13px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.move-joint-label {
+  margin-top: var(--gap-m);
 }
 
 #move-joint {
@@ -967,27 +1063,15 @@ body.working * {
   display: none;
 }
 
+/* The chooser: each group under its heading, its buttons in two even columns. */
 .stride-choose {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: baseline;
-  margin: 0;
+  margin: 0 0 var(--gap-m);
 }
 
-.stride-label {
-  min-width: 5.6em;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* The buttons of one line wrap in their own column, beside the label. */
 .stride-options {
-  display: flex;
-  flex: 1 1 0;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-s);
 }
 
 /* A process's line under its name: where it is seen, with the button that goes there. */
@@ -1011,6 +1095,12 @@ body.working * {
   border-radius: 4px;
   font: inherit;
   cursor: pointer;
+}
+
+.stride .stride-options button {
+  min-height: 34px;
+  padding: 6px 10px;
+  text-align: left;
 }
 
 .stride-head,
@@ -1072,4 +1162,44 @@ body.working * {
 
 .stride-source {
   overflow-wrap: anywhere;
+}
+
+/* A phone: after the rules above, which it narrows. */
+@media (max-width: 760px) {
+  /* The panel under the view is short: each group's heading stands in a column of its own beside its buttons,
+     so that the chooser keeps three rows; the buttons keep two even columns. */
+  .stride-choose {
+    display: grid;
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    align-items: start;
+    gap: 0 var(--gap-s);
+    margin-bottom: 4px;
+  }
+
+  .stride-label {
+    margin: 0;
+    padding-top: 7px;
+  }
+
+  .stride-options {
+    gap: 4px;
+  }
+
+  .stride .stride-options button {
+    min-height: 32px;
+    padding: 3px 8px;
+  }
+
+  .move-joint-label {
+    margin-top: 2px;
+  }
+
+  #move-joint {
+    margin-bottom: var(--gap-s);
+  }
+
+  .move-sliders li.move-card {
+    margin-bottom: 8px;
+    padding: 4px 8px;
+  }
 }

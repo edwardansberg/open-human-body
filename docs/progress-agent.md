@@ -1,9 +1,9 @@
 # Active workstream: feat-ui-polish
 
-State revision: build-1
+State revision: build-2
 Status: Implementing
 Current gate: Slices 1 to 4 of plan-1, each saved with the record first; then W8 for the owner session
-Next action: Builder: slice 2 (C3 to C6, C8) in `move-panel.ts` and the styles, with its tests.
+Next action: Builder: slice 3 (C7, C10) and the runbook's line for 0.14.0.
 Workspace: /docs/workstreams/active/feat-ui-polish/
 Repository / branch: edwardansberg/open-human-body, `dev/feat-ui-polish`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28)
@@ -32,6 +32,7 @@ Goal 16: polish the interface, with UX research first; not a rework. In scope: t
 - 2026-12-19, builder: pictures before and after at 380 by 719, 1024 by 640, 1280 by 800 and 1780 by 1900, 14 states, taken with a headless Chrome on a throwaway profile against the dev server at `87453be`; numbers measured in the page.
 - 2026-12-19: one reader tried to refute the first draft; 14 findings, two blocking, each answered in the plan's last section, with the trial and the pictures taken again.
 - Slice 1 (C1, C2, C9), builder, 2026-12-19, on the branch with the dev server and a headless Chrome: `npm run check` Passed (535 tests, with `tests/contrast.test.ts`, which reads the colours from `src/styles.css`); `npm run smoke` Passed. Measured: panel 307 at 1280, 300 at 1024, 340 at 1780; view 723, 474, 1150; no text under 12 pixels; phone view 250, no sideways scroll, Show 24. "Walking" now stands 228 below Move's heading (199 before): the hint's lines are taller until slice 2 folds it.
+- Slice 2 (C3 to C6, C8), builder, 2026-12-19, same environment: `npm run check` Passed (541 tests, with `tests/move-panel.test.ts`); `npm run smoke` Passed. In the page ([checks](/docs/workstreams/active/feat-ui-polish/trial/checks.py)), at 1280 and 380: the live line keeps `role="status"`, is shown and empty when ready; both chooser groups are named by their headings; each slider keeps its label, ends and value text; each Show its name; an opened fold stays open and keeps the focus when its part is drawn anew (roles, "Takes part"); the focus goes to Play after a choice and back to its button after Leave. Measured: "Walking" 120 below Move's heading; the neck's titles take 1, 2, 1 lines at 1024, 1280 and 1780. Limitation: at 380 the first slider's ends end 3 pixels below the panel until slice 3.
 - Open: the human's screen breaks a slider title that none of the builder's pictures do (zoom, scaling or another font); question 5 of the plan.
 
 ## Human review and next gate

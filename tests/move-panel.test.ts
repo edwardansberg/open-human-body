@@ -1,0 +1,61 @@
+// The Move panel's words and the code that names its parts for a screen reader. The test has no page to draw in, so
+// it holds the panel's words to those of version 0.14.0 and reads the code for the names and states that a
+// screen reader needs; goal 16's checks in a browser (docs/workstreams/) read the same in the drawn page.
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { describe, expect, it } from 'vitest';
+import { FOLD_TITLES, HOW_MOVE_WORKS, MOVE_LEAD, RING_NOTE } from '../src/ui/move-panel';
+
+const root = join(__dirname, '..');
+const read = (path: string) => readFileSync(join(root, path), 'utf8');
+const panel = read('src/ui/move-panel.ts');
+const css = read('src/styles.css').replace(/\/\*[\s\S]*?\*\//g, '');
+
+describe('the Move panel', () => {
+  it('folds the whole of the paragraph that version 0.14.0 showed at its top, under one short line', () => {
+    expect(HOW_MOVE_WORKS).toBe(
+      'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. "Show" beside a slider brings its joint near and turns the view to where the movement is seen; the button stands out where a movement of the slider could not be seen from where you look. Nothing else moves the view. Drag beside the body to turn the view, as before; fly mode works too.',
+    );
+    expect(MOVE_LEAD).toBe('Choose a joint, drag a limb in the view, or play a movement.');
+    expect(FOLD_TITLES.help).toBe('How Move works');
+  });
+
+  it('says what a ringed "Show" means in words, where a touch screen opens no tooltip', () => {
+    expect(RING_NOTE).toContain('A ringed "Show"');
+    expect(panel).toMatch(/this\.ringNote\.hidden = !ringed/);
+  });
+
+  it('keeps the live line in the page, empty while all is ready', () => {
+    expect(read('index.html')).toMatch(/<p id="move-status" class="move-hint" role="status"><\/p>/);
+    expect(panel).not.toMatch(/statusLine\.hidden/);
+    expect(panel).not.toContain('move-usual');
+    expect(css).not.toContain('move-usual');
+    // Empty, it takes no room; it is never taken out of the page.
+    expect(/\.move-hint:empty\s*\{([^}]*)\}/.exec(css)?.[1]).not.toMatch(/display|visibility/);
+  });
+
+  it("keeps each slider's name, its ends and its value in words, and names each Show", () => {
+    expect(panel).toMatch(/h\('label', \{ for: id \}, slider\.title, ' ', value\)/);
+    expect(panel).toContain("'aria-describedby': `${id}-ends`");
+    expect(panel).toContain("h('span', { class: 'move-ends', id: `${id}-ends` }");
+    expect(panel).toMatch(/setAttribute\('aria-valuetext'/);
+    expect(panel).toContain("'aria-label': `Show in the view: ${slider.title}`");
+    // The mark of rest is a drawing only.
+    expect(panel).toContain("h('span', { class: 'rest-tick', 'aria-hidden': 'true' })");
+  });
+
+  it('names each group of the chooser by its heading', () => {
+    expect(panel).toContain("h('div', { class: 'stride-choose', role: 'group', 'aria-labelledby': id }, h('h3', { class: 'stride-label', id }, label)");
+  });
+
+  it('builds every fold in one place, as a details with a summary that is kept open and keeps the focus', () => {
+    expect(panel.match(/h\('details'/g)).toHaveLength(1);
+    expect(panel).toContain("h('summary', { 'data-fold': key }, title)");
+    expect(panel).toContain('open: this.unfolded.has(key)');
+    // A part that is drawn anew at every step goes through redraw(), which hands the focus on.
+    expect(panel).not.toContain('this.roundRows.replaceChildren');
+    // The one plain replacement of the box: a process's two boxes, put in once when the process is chosen.
+    expect(panel.match(/this\.activeBox\.replaceChildren\([^)]*\)/g)).toEqual(['this.activeBox.replaceChildren(this.roundRows, this.roundFolds)']);
+    for (const title of Object.values(FOLD_TITLES)) expect(panel).toContain(title === 'How Move works' ? 'FOLD_TITLES.help' : title === 'Where this joint turns' ? 'FOLD_TITLES.measured' : 'FOLD_TITLES.roles');
+  });
+});
