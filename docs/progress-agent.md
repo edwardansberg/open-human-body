@@ -1,9 +1,9 @@
 # Active workstream: fix-statpearls-rows
 
-State revision: build-3
-Status: Implementing
+State revision: handover-1
+Status: Ready for user validation
 Current gate: The owner session's acceptance at the handover
-Next action: Builder: slice 3, look at the app, the fresh reader, the evidence and the handover.
+Next action: Owner session: check a sample of rows against their articles through Europe PMC, and accept or ask for changes. Builder: then the close, slice 4.
 Workspace: /docs/workstreams/active/fix-statpearls-rows/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28); main at `1bcf5fb` merged in as `5e08bbc`
@@ -30,12 +30,11 @@ Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's t
 
 ## Evidence and unresolved risks
 
-- 2026-12-19, builder, in the app's own browser pane: the first page opened, NCBI Bookshelf's copyright page (`ncbi.nlm.nih.gov/books/about/copyright/`), showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA challenge. Nothing was clicked; no other address or tool was tried. No term and no article was read then. StatPearls' articles are published on NCBI Bookshelf, so the rows' reading meets the same check.
-- 2026-12-19, owner session, in its own pane: the copyright page loaded with no check; its reading of NCBI's and StatPearls' terms is in the approval.
-- 2026-12-19, builder, in its own pane, the first page under the owner's terms: StatPearls' page `NBK430685` showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA. Nothing was clicked; the tab was closed at once; no other address or tool was tried. No article was read there.
+- 2026-12-19: NCBI Bookshelf showed a reCAPTCHA check twice in the builder's pane, at its copyright page and at `NBK430685`; nothing was clicked and no other address was tried. The owner session's pane met no check. Details in the [approval](/docs/workstreams/active/fix-statpearls-rows/approval.md) and at `2427fce`.
 - 2026-12-19, builder: Europe PMC's terms read, with no check or refusal: its copyright page names the REST, SOAP, OAI and bulk services as the only routes for automated reading; nothing names AI or books. Details in [terms](/docs/workstreams/active/fix-statpearls-rows/terms.md).
 - 2026-12-19, builder, slice 1: the 24 rows as plan-1 says, the two tests and the README count. `npm run check` Passed, 544 tests in 30 files; `npm run smoke` Passed. No row of `src/` names OpenStax.
 - 2026-12-19, builder, slice 2: movement guide, handbook, TD-019, and one dated section at the end of `gray-passages.md` for the 24 rows, since the elbow and the knee's bending have no passage there to sit under. `npm run check` Passed, 544 tests.
+- 2026-12-19, builder, slice 3: the app looked at in a headless Chrome at 1280 by 800 and 380 by 719, seven movements; the working semispinalis capitis shows "runs against its role" (1 per cent longer at 40 degrees), and no number was changed. The fresh reader confirmed rows, counts and tests and found two documentary faults, mended. `npm run check` Passed, 544 tests. [Evidence](/docs/workstreams/active/fix-statpearls-rows/evidence.md).
 - 2026-12-19, builder, in its own pane, Europe PMC's REST search and `bookXML`, one article at a time: no check and no refusal. Two ankle articles answered with a server error and were left alone. The builder's notes, in its own words, lie outside the repository; what each article says of each row is in the plan.
 
 ## Human review and next gate
