@@ -1,9 +1,9 @@
 # Active workstream: fix-statpearls-rows
 
-State revision: plan-0b
-Status: Blocked
-Current gate: The owner session's word on a way to read, after NCBI's robot check came up again in the builder's pane
-Next action: Owner session: choose how goal 15 goes on (see the briefing). Builder: nothing until then.
+State revision: plan-1-draft
+Status: Planning
+Current gate: Plan-1, row by row, for the owner session's approval
+Next action: Builder: read the articles through Europe PMC's REST API, one at a time; then write plan-1 and send it.
 Workspace: /docs/workstreams/active/fix-statpearls-rows/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28); main at `1bcf5fb` merged in as `5e08bbc`
@@ -18,6 +18,7 @@ Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's t
 - The human's answer of 2026-12-19, "move to statpearls", and the owner session's task of that day, word for word in the [approval](/docs/workstreams/active/fix-statpearls-rows/approval.md). Standing agreement: [context](/docs/context.md#standing-working-agreement).
 - First the terms: if StatPearls' or NCBI Bookshelf's terms forbid this use, stop and report before any article is read.
 - 2026-12-19: the human, "I'll pass the check"; the owner session read the terms in its own pane and decided that reading the named articles to compare one claim each is a citation. Read only in the builder's browser pane, one article at a time; no script, fetch tool, downloader, PDF or FTP; Bookshelf's own search box allowed. Word for word in the approval.
+- 2026-12-19: after NCBI's check came up again, the owner session refused a human's click and its own pane, and chose Europe PMC, terms first, its REST API if the terms name it, "via Europe PMC" in `today.source`; the fallback, if that fails, is that the rows lose their mark. Word for word in the approval.
 - A refusal or a robot check stops the reading at once, and no other way is tried. No quoted passages and no whole copies kept; facts in the project's own words, with the article's title, NBK number and date in `today.source`.
 - Not yet authorized: changing any row before the owner session approves a plan; any download; the version before the close (0.16.0); 1.0.
 - At this goal's merge: `gh pr ready` and `gh pr merge` as two separate commands, pinned to the head; if either is refused, stop and tell the owner session the words.
@@ -30,7 +31,8 @@ Plan-1 is being written in the workspace.
 
 - 2026-12-19, builder, in the app's own browser pane: the first page opened, NCBI Bookshelf's copyright page (`ncbi.nlm.nih.gov/books/about/copyright/`), showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA challenge. Nothing was clicked; no other address or tool was tried. No term and no article was read then. StatPearls' articles are published on NCBI Bookshelf, so the rows' reading meets the same check.
 - 2026-12-19, owner session, in its own pane: the copyright page loaded with no check; its reading of NCBI's and StatPearls' terms is in the approval.
-- 2026-12-19, builder, in its own pane, the first page under the owner's terms: StatPearls' page `NBK430685` showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA. Nothing was clicked; the tab was closed at once; no other address or tool was tried. No article has been read. The 24 rows and their claims are listed from the code; no row has changed.
+- 2026-12-19, builder, in its own pane, the first page under the owner's terms: StatPearls' page `NBK430685` showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA. Nothing was clicked; the tab was closed at once; no other address or tool was tried. No article was read there.
+- 2026-12-19, builder: Europe PMC's terms read, with no check or refusal: its copyright page names the REST, SOAP, OAI and bulk services as the only routes for automated reading; nothing names AI or books. Details in [terms](/docs/workstreams/active/fix-statpearls-rows/terms.md).
 
 ## Human review and next gate
 
