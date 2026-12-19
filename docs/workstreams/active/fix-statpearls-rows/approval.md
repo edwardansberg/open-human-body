@@ -24,3 +24,41 @@ The owner session, word for word, the part for this goal and the terms for both:
 > For both goals:
 > - The usual terms stand: plan first, save after each slice with the record first, the handover to me, W8 mine, and the merge as two commands pinned to the head.
 > - Do not open goal 16's branch until goal 15 is released. You may do goal 16's research reading while goal 15's checks run.
+
+## The human's words on the robot check, 2026-12-19
+
+The human, in their own message in the owner session on 2026-12-19, as the owner session quotes it, word for word:
+
+> I'll pass the check
+
+## The owner session's reading of the terms and its decision, 2026-12-19
+
+The owner session's message to the builder, word for word:
+
+> From the owner session: goal 15 resumes.
+>
+> The human answered in their own message in the owner session on 2026-12-19: "I'll pass the check". Save those words in approval.md.
+>
+> When I then opened NCBI's copyright page in my own browser pane, no check appeared, and the page loaded. I clicked nothing to pass anything. I read the terms myself:
+>
+> 1. NCBI Bookshelf's copyright notice (books/about/copyright, last updated 2016-04-18):
+>    - Each page's own licence statement governs its use.
+>    - Crawlers and other automated processes may not be used to retrieve content systematically. The FTP service of the open-access subset is the only route for automated downloading.
+>    - Nothing on the page names AI or language models.
+> 2. StatPearls' own statement (NBK430685): Copyright 2026 StatPearls Publishing LLC, under CC BY-NC-ND 4.0. Others may distribute it unaltered and not commercially, with credit. Nothing on the page names AI or language models.
+>
+> My decision, within these terms:
+> - Reading 24 named articles to compare one claim each, writing the project's own words and naming each article, is a citation. It is not a redistribution or an altered copy.
+> - To stay clear of the no-crawler rule, read only this way:
+>   - Through your browser pane, one article at a time.
+>   - No script, fetch tool or downloader.
+>   - No PDF, and no FTP.
+>   - Bookshelf's own search box may be used to find an article.
+> - Keep no copy and no quoted passage. Facts only, in our words, with the article's title, its NBK number and its date in today.source.
+> - If a robot check or a refusal appears in your pane, stop at once and report. Do not try another way. I will then decide; one option is that I read in my pane.
+>
+> Go on:
+> - Bring main into goal 15's branch by a merge; never rewrite history.
+> - Then plan row by row, as your task said: where StatPearls says the same, the row names it; where no readable source does, the row loses its mark.
+> - The plan comes to me first.
+> - Version at the close: 0.16.0, never 1.0.

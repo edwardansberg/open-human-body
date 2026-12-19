@@ -1,24 +1,25 @@
 # Active workstream: fix-statpearls-rows
 
-State revision: plan-0
-Status: Blocked
-Current gate: The owner session's word on a way to read, after NCBI asked the builder to prove it is not a robot
-Next action: Owner session: choose how goal 15 goes on (see the briefing). Builder: nothing until then.
+State revision: plan-1-draft
+Status: Planning
+Current gate: Plan-1, row by row, for the owner session's approval
+Next action: Builder: read the StatPearls articles in the browser pane, one at a time, by the owner session's terms; then write plan-1 and send it.
 Workspace: /docs/workstreams/active/fix-statpearls-rows/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
-Implementation base: `b5a6c3a` (main, the merge of pull request 28)
-Snapshot observation: 2026-12-19, builder: branch made from `origin/main` at `b5a6c3a`; nothing uncommitted. Version 0.14.0 released from `4dcbebb`, receipt `live-2026-12-19`; since then only documents changed. The human's `.claude/settings.local.json` is ignored by Git and is not edited.
+Implementation base: `b5a6c3a` (main, the merge of pull request 28); main at `1bcf5fb` merged in as `5e08bbc`
+Snapshot observation: 2026-12-19, builder: branch made from `origin/main` at `b5a6c3a`; goal 16 then closed, and version 0.15.0 was released from `78f5558`, receipt `live-2026-12-19.2`; main merged into this branch on resuming, no history rewritten. The human's `.claude/settings.local.json` is ignored by Git and is not edited.
 
 ## Goal and scope
 
-Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's text (TD-006) carried over to StatPearls. Where a StatPearls article says the same, the row names it; where no readable source does, the row loses its "1918 and today differ" mark or its place, and the counts in the README and the test change with it. Release as 0.15.0. Excluded: OpenStax, which stays unread; any other row; goal 16, the interface, which opens only after this release.
+Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's text (TD-006) carried over to StatPearls. Where a StatPearls article says the same, the row names it; where no readable source does, the row loses its "1918 and today differ" mark or its place, and the counts in the README and the test change with it. Release as 0.16.0, by the owner session's word of 2026-12-19 (goal 16 took 0.15.0). Excluded: OpenStax, which stays unread; any other row.
 
 ## Decisions and authorization
 
 - The human's answer of 2026-12-19, "move to statpearls", and the owner session's task of that day, word for word in the [approval](/docs/workstreams/active/fix-statpearls-rows/approval.md). Standing agreement: [context](/docs/context.md#standing-working-agreement).
 - First the terms: if StatPearls' or NCBI Bookshelf's terms forbid this use, stop and report before any article is read.
-- Read on the web only; a refusal or a robot check stops the reading, and no other way is tried. No quoted passages and no whole copies kept; the project's own words.
-- Not yet authorized: changing any row before the owner session approves a plan; any download; the version before the close; 1.0.
+- 2026-12-19: the human, "I'll pass the check"; the owner session read the terms in its own pane and decided that reading the named articles to compare one claim each is a citation. Read only in the builder's browser pane, one article at a time; no script, fetch tool, downloader, PDF or FTP; Bookshelf's own search box allowed. Word for word in the approval.
+- A refusal or a robot check stops the reading at once, and no other way is tried. No quoted passages and no whole copies kept; facts in the project's own words, with the article's title, NBK number and date in `today.source`.
+- Not yet authorized: changing any row before the owner session approves a plan; any download; the version before the close (0.16.0); 1.0.
 - At this goal's merge: `gh pr ready` and `gh pr merge` as two separate commands, pinned to the head; if either is refused, stop and tell the owner session the words.
 
 ## Acceptance criteria and plan
@@ -27,7 +28,8 @@ Plan-1 is being written in the workspace.
 
 ## Evidence and unresolved risks
 
-- 2026-12-19, builder, in the app's own browser pane: the first page opened, NCBI Bookshelf's copyright page (`ncbi.nlm.nih.gov/books/about/copyright/`), showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA challenge. Nothing was clicked; no other address or tool was tried. No term and no article has been read. StatPearls' articles are published on NCBI Bookshelf, so the rows' reading meets the same check.
+- 2026-12-19, builder, in the app's own browser pane: the first page opened, NCBI Bookshelf's copyright page (`ncbi.nlm.nih.gov/books/about/copyright/`), showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA challenge. Nothing was clicked; no other address or tool was tried. No term and no article was read then. StatPearls' articles are published on NCBI Bookshelf, so the rows' reading meets the same check.
+- 2026-12-19, owner session, in its own pane: the copyright page loaded with no check; its reading of NCBI's and StatPearls' terms is in the approval.
 
 ## Human review and next gate
 
