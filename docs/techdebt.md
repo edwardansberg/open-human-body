@@ -2,7 +2,7 @@
 
 Status: Thirteen active items and five resolved, 2026-12-19
 
-Last substantive update: 2026-12-19, at the close of goal 16: TD-018 added on the owner session's word. Before it, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-19, in goal 15: TD-019 added on the owner session's word. Before it, at the close of goal 16: TD-018 added on the owner session's word. Before it, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -179,6 +179,17 @@ Reason for postponement: outside goal 16's scope, the left panel's layout and it
 Revisit trigger: the next goal on the interface; a user who meets one; before version 1.0.
 Evidence: goal 16's [evidence](workstreams/archive/2026/2026-12-19-feat-ui-polish/evidence.md), "The fresh reader's first ten minutes".
 Dependencies and cautions: the reader is a model, not a person, and its pane drew about one frame a second, so nothing about timing was judged. Fault 4 of the same report, Move opening scrolled down on a phone, was mended in goal 16. Goal 14's fresh reader saw faults 5, 8 and 9 too.
+
+### TD-019: Twelve older StatPearls rows lack the NBK number and the date
+
+State: Deferred
+Area: movements of joints, the comparison with textbooks of today
+Date: 2026-12-19
+Problem and impact: twelve rows marked "1918 and today differ" name a StatPearls article by its title and a section only, without the NBK number, the date of the update and "via Europe PMC" that goal 15 gave the 20 rows it carried over. A reader cannot tell which version of the article was read.
+Accepted remedy: a later goal reads the twelve articles again first, through Europe PMC's REST API, and then gives each row the full form, or changes the row where the article now says otherwise.
+Reason for postponement: outside goal 15's scope, the 24 rows that named OpenStax. The owner session, 2026-12-19, at its approval of plan-1: "leave the twelve older StatPearls rows for later. Add one line to the debt register: they lack the NBK number and the date, and a later goal reads them again first."
+Revisit trigger: the next goal on the movement tables; before version 1.0.
+Evidence: goal 15's [plan](workstreams/active/fix-statpearls-rows/plan.md), question 3.
 
 ## Resolved or Closed Debt
 

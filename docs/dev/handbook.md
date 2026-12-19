@@ -53,7 +53,7 @@ If nobody answers a question that one of these steps needs, do not take the step
 
 - Gray, "Anatomy of the Human Body", 20th edition, 1918, public domain: the app's textbook, for every kind of change, read in the Internet Archive's item `anatomyofhumanbo1918gray`. Passages already read, quoted: [gray-passages.md](gray-passages.md); the movement guide says when one of them may stand in for your own reading, and your handover then says so.
 - StatPearls: a text of today, read through Europe PMC's public interface because the NCBI Bookshelf refuses automated readers. In a table of movements and in a predefined movement it is read to compare only; in a process it may stand beside Gray.
-- OpenStax "Anatomy and Physiology": do not read it at all, to compare or otherwise; its pages say that the book may not be taken into language models without its publisher's permission. Rows and notes that name it were written before that rule and stand until the owner decides on them ([debt register](../techdebt.md), TD-006).
+- OpenStax "Anatomy and Physiology": do not read it at all, to compare or otherwise; its pages say that the book may not be taken into language models without its publisher's permission. Since version 0.16.0 no row names it: goal 15 carried the 24 rows that did over to StatPearls. Dated notes in [gray-passages.md](gray-passages.md) still name it, as the record of what was read in goals 4 and 5.
 - The texts that each file of the app rests on are named in the file, under `sources`, and in the README.
 - Read every passage yourself, in your session. Do not write from memory, however sure you are. A site that answers an automated reader with a refusal or a check for robots is left alone: say so, and do not go around it.
 
