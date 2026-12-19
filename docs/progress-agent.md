@@ -1,42 +1,29 @@
-# Active workstream: fix-statpearls-rows
+# No active workstream
 
-State revision: handover-1
-Status: Ready for user validation
-Current gate: The owner session's acceptance at the handover
-Next action: Owner session: check a sample of rows against their articles through Europe PMC, and accept or ask for changes. Builder: then the close, slice 4.
-Workspace: /docs/workstreams/active/fix-statpearls-rows/
-Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
-Implementation base: `b5a6c3a` (main, the merge of pull request 28); main at `1bcf5fb` merged in as `5e08bbc`
-Snapshot observation: 2026-12-19, builder: branch made from `origin/main` at `b5a6c3a`; goal 16 then closed, and version 0.15.0 was released from `78f5558`, receipt `live-2026-12-19.2`; main merged into this branch on resuming, no history rewritten. The human's `.claude/settings.local.json` is ignored by Git and is not edited.
+State revision: closed-1
+Status: Completed
+Next action: Owner session: name the next goal, or none.
 
-## Goal and scope
+Last outcome: StatPearls for the 24 rows that named OpenStax, goal 15 (TD-006). Each row compared again with an article of StatPearls, read one at a time through Europe PMC's REST API: 20 rows keep their "1918 and today differ" mark and name their article, its NBK number, its date and "via Europe PMC"; the two semispinalis capitis rows lose their mark; two rows go; the outer-ankle row keeps only the calcaneofibular ligament. 32 rows differ, 9 are not named by Gray; no row names OpenStax. Accepted result: `632b283`, by the owner session on 2026-12-19, after its own checks and a sample of three rows against their articles; version 0.16.0 set at the closeout. [Archive](/docs/workstreams/archive/2026/2026-12-19-fix-statpearls-rows/workstream.md).
 
-Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's text (TD-006) carried over to StatPearls. Where a StatPearls article says the same, the row names it; where no readable source does, the row loses its "1918 and today differ" mark or its place, and the counts in the README and the test change with it. Release as 0.16.0, by the owner session's word of 2026-12-19 (goal 16 took 0.15.0). Excluded: OpenStax, which stays unread; any other row.
+The exceptions that the owner session accepted: two ankle articles not read, as Europe PMC answered with a server error; the hip's sideways row follows the joint's article where the sartorius's says otherwise; the working semispinalis capitis drawn 1 per cent longer at 40 degrees, which the panel says runs against its role.
 
-## Decisions and authorization
+Release plan of that outcome: the public site, version 0.16.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
 
-- The human's answer of 2026-12-19, "move to statpearls", and the owner session's task of that day, word for word in the [approval](/docs/workstreams/active/fix-statpearls-rows/approval.md). Standing agreement: [context](/docs/context.md#standing-working-agreement).
-- First the terms: if StatPearls' or NCBI Bookshelf's terms forbid this use, stop and report before any article is read.
-- 2026-12-19: the human, "I'll pass the check"; the owner session read the terms in its own pane and decided that reading the named articles to compare one claim each is a citation. Read only in the builder's browser pane, one article at a time; no script, fetch tool, downloader, PDF or FTP; Bookshelf's own search box allowed. Word for word in the approval.
-- 2026-12-19: after NCBI's check came up again, the owner session refused a human's click and its own pane, and chose Europe PMC, terms first, its REST API if the terms name it, "via Europe PMC" in `today.source`; the fallback, if that fails, is that the rows lose their mark. Word for word in the approval.
-- A refusal or a robot check stops the reading at once, and no other way is tried. No quoted passages and no whole copies kept; facts in the project's own words, with the article's title, NBK number and date in `today.source`.
-- 2026-12-19: the owner session approved plan-1 at `4a7c46e`, with answers 1 to 3 as recommended, and a debt line for the twelve older StatPearls rows. A fresh reader checks the changed rows and the counts; the owner session checks a sample against Europe PMC at the handover. Word for word in the approval.
-- Not yet authorized: any download; the version before the close (0.16.0); 1.0.
-- At this goal's merge: `gh pr ready` and `gh pr merge` as two separate commands, pinned to the head; if either is refused, stop and tell the owner session the words.
+## For a person at a screen
 
-## Acceptance criteria and plan
+What no instrument and no session has closed; none of it is authorized work:
 
-[Plan-1](/docs/workstreams/active/fix-statpearls-rows/plan.md), 2026-12-19: 20 rows keep their mark with a StatPearls article; 2 lose it, since StatPearls agrees with Gray; 2 lose their place. 32 rows differ, 9 are not named by Gray. Version 0.16.0. Three questions for the owner session in the plan.
+- The app on a real phone, with a screen reader, in Safari, and read by a person trained in anatomy: still open from goals 6, 7, 9 and 16.
+- The speed on screen of goal 16's build (W8), and why the human's screen breaks a slider title that the builder's pictures do not (question 5).
+- Whether running's trunk reads as leaning to a person (TD-016), and whether its small rise shows the times in the air (TD-003).
 
-## Evidence and unresolved risks
+## For the next goal
 
-- 2026-12-19: NCBI Bookshelf showed a reCAPTCHA check twice in the builder's pane, at its copyright page and at `NBK430685`; nothing was clicked and no other address was tried. The owner session's pane met no check. Details in the [approval](/docs/workstreams/active/fix-statpearls-rows/approval.md) and at `2427fce`.
-- 2026-12-19, builder: Europe PMC's terms read, with no check or refusal: its copyright page names the REST, SOAP, OAI and bulk services as the only routes for automated reading; nothing names AI or books. Details in [terms](/docs/workstreams/active/fix-statpearls-rows/terms.md).
-- 2026-12-19, builder, slice 1: the 24 rows as plan-1 says, the two tests and the README count. `npm run check` Passed, 544 tests in 30 files; `npm run smoke` Passed. No row of `src/` names OpenStax.
-- 2026-12-19, builder, slice 2: movement guide, handbook, TD-019, and one dated section at the end of `gray-passages.md` for the 24 rows, since the elbow and the knee's bending have no passage there to sit under. `npm run check` Passed, 544 tests.
-- 2026-12-19, builder, slice 3: the app looked at in a headless Chrome at 1280 by 800 and 380 by 719, seven movements; the working semispinalis capitis shows "runs against its role" (1 per cent longer at 40 degrees), and no number was changed. The fresh reader confirmed rows, counts and tests and found two documentary faults, mended. `npm run check` Passed, 544 tests. [Evidence](/docs/workstreams/active/fix-statpearls-rows/evidence.md).
-- 2026-12-19, builder, in its own pane, Europe PMC's REST search and `bookXML`, one article at a time: no check and no refusal. Two ankle articles answered with a server error and were left alone. The builder's notes, in its own words, lie outside the repository; what each article says of each row is in the plan.
+- The human's message of 2026-12-08 in [context](/docs/context.md#standing-working-agreement) governs: the owner session's approval, acceptance and word to merge and release are the human's, for every release before 1.0. Version 1.0 is the human's word. A download beyond the named ones is the human's.
+- OpenStax is no source and is not read. StatPearls is read through Europe PMC's REST API, one article at a time; a robot check or a refusal stops the reading, and no other way is tried. A text not under an open licence is cited for facts, no copy kept. Two readers at most for a review. A number that moves a part is never chosen to make a mark pass.
+- The sub-agents' worktree folders under `.claude/worktrees` stay; removing them is the human's.
 
-## Human review and next gate
+To build on: `docs/dev/handbook.md`, `docs/dev/add-a-movement.md` (the form of `today.source`), `tests/movement.test.ts`, and goal 16's picture tool, `docs/workstreams/archive/2026/2026-12-19-feat-ui-polish/trial/shoot.mjs`, which drives a headless Chrome over its debugging protocol.
 
-The owner session accepts the result at the handover, after checking a sample of rows.
+Open postponed problems: [debt register](/docs/techdebt.md), TD-001 to TD-005, TD-007, TD-008, TD-011, TD-012, TD-016 to TD-019.

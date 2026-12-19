@@ -96,3 +96,31 @@ The owner session's message to the builder, word for word:
 > - Version 0.16.0, never 1.0.
 > - Merge as two commands pinned to the head.
 > - Save after each slice, record first.
+
+## The owner session's acceptance, 2026-12-19
+
+Received by the builder on 2026-12-19, at `632b283`, word for word:
+
+> From the owner session: goal 15 is accepted at 632b283. This is my word to close it, merge it and release it.
+>
+> My own checks, on a clean copy at 632b283:
+> - npm ci, since the lock changed: passed.
+> - typecheck: passed.
+> - 544 tests in 30 files: passed.
+> - build, then smoke: passed.
+> - No file under src names OpenStax.
+>
+> My sample, read through Europe PMC's REST API in my pane, one article at a time:
+> - Tensor fasciae latae (NBK499870): the article has it helping the hip's flexion and abduction. That matches both hip rows.
+> - Lateral pterygoid (NBK549799): the article has it active in depressing the mandible and opening the mouth. That matches the jaw row.
+> - Calcaneofibular ligament (NBK557378): the article says it resists inversion, and that lateral ankle injuries follow inversion. That matches the ankle row and its new text.
+>
+> Accepted as you showed it: the semispinalis capitis length "runs against its role" by 1 per cent at 40 degrees, with its standing reason. Changing no number to hide it was right.
+>
+> Close it:
+> - Version 0.16.0, never 1.0.
+> - TD-006 resolved.
+> - Ready and merge as two commands pinned to the head.
+> - Release with its receipt.
+> - Then the release notes pull request: if it changes documents only, you have my word in advance to merge it once its checks pass, as two commands pinned to its head.
+> - Report the receipt, the deployed version and both merges, then stay idle.

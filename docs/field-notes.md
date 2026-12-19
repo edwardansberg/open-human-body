@@ -990,3 +990,16 @@ The fresh reader and the reviewer each found what the builder's checks did not. 
 The owner then found a step of 0 pixels between a fold and the next heading, a space the plan promised and no check measured: a later rule in the same file undid it. Measures taken of the things a plan names are only as complete as the list; the spaces between them were not on it.
 
 The browser pane was hidden again, so W8 waits for the public site.
+
+### 112. A goal blocked by a robot check found a route the source's own terms name, and the reader it ended with found only documents
+
+2026-12-19, goal 15. `plan.md`, `terms.md`, `approval.md`, `evidence.md`. Kind: Worked, Slowed.
+
+NCBI Bookshelf asked the builder twice to prove it is not a robot. The builder stopped each time and tried no other address; the goal was parked, and goal 16 went first. The owner session refused a human's click and its own pane, and chose Europe PMC, terms first. Its terms named the REST API as the route for automated reading, and the 24 articles were read through it one at a time without a check. A blocked step was answered by a decision, not by a way around it.
+
+The plan went row by row, with what each article said and what the row would become, so the owner could answer three questions and approve it at once. The rows were then changed by text, not by a JSON round trip, because two files keep arrays inline; counts before and after held the edit to the plan.
+
+One row now works where it did not, and the drawing makes it a little longer as it works. The panel says so in its standing words; no number was moved to hide it, and the owner accepted it as shown.
+
+The fresh reader found no fault in the rows and two in the documents: a count in the register, and a sentence that claimed more than four rows could give. As in note 110, the last check found what was written before the last change.
+
