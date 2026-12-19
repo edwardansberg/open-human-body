@@ -1,6 +1,6 @@
 # No active workstream
 
-State revision: closed-1
+State revision: closed-2
 Status: Completed
 Next action: Owner session: name the next goal, or none; goal 15 may resume.
 
@@ -9,6 +9,8 @@ Last outcome: polishing the interface, goal 16. The left panel made calmer witho
 The exceptions that the owner session accepted: no screen reader and no Safari tried; the rest mark may sit a few pixels off in Safari; Chrome reads a slider's value as its number; question 5, the human's browser and zoom, open; the fresh reader's eleven faults outside the goal, now TD-018. W8 not counted: the owner's pane was hidden; it counts it on the public site.
 
 Release plan of that outcome: the public site, version 0.15.0, by the [release runbook](/docs/ops/release.md), on the owner session's word; the archive's "Release plan" names what the receipt says. Release receipts: annotated `live-*` tags.
+
+Released on 2026-12-19 and checked against the public address: `78f5558`, version 0.15.0, receipt `live-2026-12-19.2`, rollback target `live-2026-12-19`; every check of the runbook passed, with goal 16's panel added. Pull request 29 was marked ready and merged by the agent on the owner session's word, two commands pinned to its head `b0f1d24`. The runbook's note of this release is a documents-only change on its own branch.
 
 ## For a person at a screen
 
