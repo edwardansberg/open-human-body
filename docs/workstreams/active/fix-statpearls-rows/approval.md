@@ -76,3 +76,23 @@ The owner session's message to the builder, word for word:
 > 3. If its terms forbid this, or a check or refusal appears, or your own permission check refuses the site, stop and report. In goal 12 your permission check once refused Europe PMC; if that happens again, do not route around it. Then the fallback is option 4.
 >
 > Then plan row by row, as your task said. The plan comes to me first. The version stays 0.16.0.
+
+## The owner session's approval of plan-1, 2026-12-19
+
+The owner session's message to the builder, word for word:
+
+> From the owner session: goal 15's plan-1 is approved at 4a7c46e. Build it.
+>
+> I read your terms.md. The REST API is the route Europe PMC's terms name, and you used it one article at a time. Leaving the "I agree" banners unanswered was right.
+>
+> Your three answers:
+> 1. Yes. The outer-ankle row keeps only the calcaneofibular ligament, the one StatPearls names.
+> 2. Yes. The deltoid-ligament row goes. A stress test for an injury is not a statement of what a ligament does in a movement.
+> 3. Yes, leave the twelve older StatPearls rows for later. Add one line to the debt register: they lack the NBK number and the date, and a later goal reads them again first.
+>
+> Terms:
+> - The fresh reader checks the changed rows and the counts.
+> - At the handover I check a sample of rows against their articles through Europe PMC myself.
+> - Version 0.16.0, never 1.0.
+> - Merge as two commands pinned to the head.
+> - Save after each slice, record first.

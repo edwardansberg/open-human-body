@@ -1,9 +1,9 @@
 # Active workstream: fix-statpearls-rows
 
-State revision: plan-1
-Status: Awaiting plan approval
-Current gate: Plan-1, row by row, for the owner session's approval
-Next action: Owner session: approve plan-1 or ask for changes, and answer its three questions. Builder: then slice 1.
+State revision: build-1
+Status: Implementing
+Current gate: The owner session's acceptance at the handover
+Next action: Builder: slice 1, the 24 rows and their tests.
 Workspace: /docs/workstreams/active/fix-statpearls-rows/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28); main at `1bcf5fb` merged in as `5e08bbc`
@@ -20,7 +20,8 @@ Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's t
 - 2026-12-19: the human, "I'll pass the check"; the owner session read the terms in its own pane and decided that reading the named articles to compare one claim each is a citation. Read only in the builder's browser pane, one article at a time; no script, fetch tool, downloader, PDF or FTP; Bookshelf's own search box allowed. Word for word in the approval.
 - 2026-12-19: after NCBI's check came up again, the owner session refused a human's click and its own pane, and chose Europe PMC, terms first, its REST API if the terms name it, "via Europe PMC" in `today.source`; the fallback, if that fails, is that the rows lose their mark. Word for word in the approval.
 - A refusal or a robot check stops the reading at once, and no other way is tried. No quoted passages and no whole copies kept; facts in the project's own words, with the article's title, NBK number and date in `today.source`.
-- Not yet authorized: changing any row before the owner session approves a plan; any download; the version before the close (0.16.0); 1.0.
+- 2026-12-19: the owner session approved plan-1 at `4a7c46e`, with answers 1 to 3 as recommended, and a debt line for the twelve older StatPearls rows. A fresh reader checks the changed rows and the counts; the owner session checks a sample against Europe PMC at the handover. Word for word in the approval.
+- Not yet authorized: any download; the version before the close (0.16.0); 1.0.
 - At this goal's merge: `gh pr ready` and `gh pr merge` as two separate commands, pinned to the head; if either is refused, stop and tell the owner session the words.
 
 ## Acceptance criteria and plan
@@ -37,4 +38,4 @@ Goal 15: the 24 rows of `src/content/movements/` that name OpenStax as today's t
 
 ## Human review and next gate
 
-The owner session approves plan-1, or asks for changes.
+The owner session accepts the result at the handover, after checking a sample of rows.
