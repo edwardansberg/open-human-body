@@ -456,44 +456,18 @@ describe('the table of movements', () => {
     expect(pairs).toBeGreaterThanOrEqual(13);
   });
 
-  it('names OpenStax as today\'s text in the 24 rows that named it before the human\'s word on it, and in no other (TD-006)', () => {
-    // The project does not read OpenStax. These rows stay as released until the human decides; a new row that marks
-    // "1918 and today differ" names another text, StatPearls as the handbook allows.
-    const named = [
-      'elbow extension: extensors of the wrist',
-      'elbow extension: extensor digitorum and extensor digiti minimi',
-      'fingers flexion: abductor digiti minimi',
-      'fingers abduction: flexor digiti minimi brevis',
-      'forearm supination: extensors of the thumb',
-      'hip flexion: tensor fasciae latae',
-      'hip extension: pubofemoral ligament',
-      'hip extension: ischiofemoral ligament',
-      'hip abduction: tensor fasciae latae',
-      'hip abduction: sartorius',
-      'hip medial rotation: iliacus and psoas major',
-      'jaw opening: lateral pterygoid',
-      'knee flexion: posterior cruciate ligament',
-      'neck left rotation: right semispinalis capitis',
-      'neck right rotation: left semispinalis capitis',
-      'shoulder adduction: subscapularis',
-      'shoulder lateral rotation: deltoid, hinder fibres',
-      'sole inversion: ligaments on the outer side of the ankle',
-      'sole eversion: deltoid ligament',
-      'thumb flexion: adductor pollicis',
-      'thumb adduction: flexor pollicis brevis',
-      'toes adduction: flexor digitorum brevis',
-      'toes adduction: adductor hallucis, transverse head',
-      'wrist abduction: extensors of the thumb',
-    ];
+  it('names OpenStax as today\'s text in no row (TD-006)', () => {
+    // The project does not read OpenStax. The 24 rows that named it were carried over to StatPearls, read through
+    // Europe PMC, in goal 15: where it said the same the row names it, where not the row lost its mark or its place.
     const found: string[] = [];
     for (const movements of MOVEMENTS) {
       for (const pair of movements.pairs) {
         for (const movement of [pair.forth, pair.back]) {
-          for (const row of movement.roles) if (row.today?.source.startsWith('OpenStax')) found.push(`${movements.joint} ${movement.id}: ${row.name}`);
+          for (const row of movement.roles) if (row.today?.source.includes('OpenStax')) found.push(`${movements.joint} ${movement.id}: ${row.name}`);
         }
       }
     }
-    expect(found.sort()).toEqual([...named].sort());
+    expect(found).toEqual([]);
   });
 
   it('names for every row the parts of the model, on both sides, and the passage it follows', () => {
@@ -524,7 +498,7 @@ describe('the table of movements', () => {
             }
             if (row.today) {
               expect(row.today.says.length, row.name).toBeGreaterThan(20);
-              expect(row.today.source, row.name).toMatch(/^(OpenStax|StatPearls), /);
+              expect(row.today.source, row.name).toMatch(/^StatPearls, /);
             }
           }
         }
@@ -706,15 +680,11 @@ describe('the table of movements', () => {
       'knee lateral rotation: anterior cruciate ligament',
       'knee lateral rotation: posterior cruciate ligament',
       'knee medial rotation: posterior cruciate ligament',
-      'neck left rotation: right semispinalis capitis',
-      'neck right rotation: left semispinalis capitis',
       'scapula upward rotation: trapezius, middle fibres',
       'scapula upward rotation: trapezius, upper fibres',
       'shoulder adduction: subscapularis',
       'shoulder flexion: pectoralis major, sternocostal and abdominal parts',
-      'shoulder lateral rotation: deltoid, hinder fibres',
-      'sole eversion: deltoid ligament',
-      'sole inversion: ligaments on the outer side of the ankle',
+      'sole inversion: calcaneofibular ligament',
       'thumb abduction: extensors of the thumb',
       'thumb adduction: flexor pollicis brevis',
       'thumb flexion: adductor pollicis',
@@ -724,7 +694,7 @@ describe('the table of movements', () => {
     ]);
     // A row that today's books have and Gray has not says so where the passage stands, and gives no muscle to the opposite movement.
     const added = MOVEMENTS.flatMap((m) => m.pairs.flatMap((p) => [p.forth, p.back].flatMap((mv) => mv.roles.filter((r) => /does not name it for this movement/.test(r.source)))));
-    expect(added.length).toBe(11);
+    expect(added.length).toBe(9);
     for (const row of added) expect(row.today?.differs, row.name).toBe(true);
     expect(named('hip', 'flexion', 'back')).toMatchObject({ 'iliofemoral ligament': 'tight', 'pubofemoral ligament': 'differs', 'ischiofemoral ligament': 'differs' });
     expect(named('hip', 'flexion', 'back')['tensor fasciae latae']).toBeUndefined();

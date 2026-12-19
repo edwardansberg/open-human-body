@@ -429,12 +429,7 @@
             "share": "main",
             "side": "right",
             "does": "the thick muscle at the back of the neck on the right",
-            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side",
-            "today": {
-              "differs": true,
-              "says": "A textbook of today says that the semispinalis capitis turns the head to its own side: here the left one would work. Gray has it work with the sternocleidomastoid of its own side, which carries the face to the other side.",
-              "source": "OpenStax, Anatomy and Physiology 2e, Table 11.5, Muscles That Move the Head"
-            }
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side"
           },
           {
             "name": "left splenius",
@@ -538,12 +533,7 @@
             "share": "main",
             "side": "left",
             "does": "the thick muscle at the back of the neck on the left",
-            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side",
-            "today": {
-              "differs": true,
-              "says": "A textbook of today says that the semispinalis capitis turns the head to its own side: here the right one would work. Gray has it work with the sternocleidomastoid of its own side, which carries the face to the other side.",
-              "source": "OpenStax, Anatomy and Physiology 2e, Table 11.5, Muscles That Move the Head"
-            }
+            "source": "Gray 1918, p. 295: the principal muscles by which these movements are produced are the Sternocleidomastoideus and Semispinalis capitis of one side, acting with the Longus capitis, Splenius, Longissimus capitis, Rectus capitis posterior major, and Obliqui capitis superior and inferior of the other side"
           },
           {
             "name": "right splenius",

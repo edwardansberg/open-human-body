@@ -381,12 +381,15 @@ describe('the tables of the trunk and the neck', () => {
     expect(turned.find((r) => r.name === 'right sternocleidomastoid')).toMatchObject({ mark: 'works', sides: ['right'] });
     expect(turned.find((r) => r.name === 'left splenius')).toMatchObject({ mark: 'works', sides: ['left'] });
     expect(turned.find((r) => r.name === 'left sternocleidomastoid')).toMatchObject({ mark: 'gives way', sides: ['left'] });
-    // Where a textbook of today has the muscle of the other side, the row is shown as a difference.
-    expect(turned.find((r) => r.name === 'right semispinalis capitis')).toMatchObject({ mark: 'differs', sides: ['right'] });
+    // Gray and StatPearls agree: one semispinalis capitis turns the head to the other side.
+    expect(turned.find((r) => r.name === 'right semispinalis capitis')).toMatchObject({ mark: 'works', sides: ['right'] });
+    expect(turned.find((r) => r.name === 'left semispinalis capitis')).toMatchObject({ mark: 'gives way', sides: ['left'] });
     // The opposite movement is the mirror.
     const back = marked('neck', 'rotation', 'back');
     expect(back.find((r) => r.name === 'left sternocleidomastoid')).toMatchObject({ mark: 'works', sides: ['left'] });
     expect(back.find((r) => r.name === 'right splenius')).toMatchObject({ mark: 'works', sides: ['right'] });
+    expect(back.find((r) => r.name === 'left semispinalis capitis')).toMatchObject({ mark: 'works', sides: ['left'] });
+    expect(back.find((r) => r.name === 'right semispinalis capitis')).toMatchObject({ mark: 'gives way', sides: ['right'] });
   });
 
   it('take their ranges from the regulation that the owner named, by its note', () => {

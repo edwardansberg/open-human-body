@@ -81,7 +81,7 @@
             "today": {
               "differs": true,
               "says": "Textbooks of today name the tensor fasciae latae as a helper in lifting the thigh forwards. Gray names it only for turning the thigh inwards.",
-              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Tensor Fasciae Latae Muscle\", NBK499870, updated 2023-08-17, via Europe PMC"
             }
           }
         ],
@@ -149,7 +149,7 @@
             "today": {
               "differs": true,
               "says": "Textbooks of today say that all three ligaments of the hip are tightened when the thigh is moved back, as in standing. Gray names the iliofemoral ligament alone for this movement, and this one for moving the thigh sideways.",
-              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6"
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb, Hip Joint\", NBK470555, updated 2023-07-25, via Europe PMC"
             }
           },
           {
@@ -163,7 +163,7 @@
             "today": {
               "differs": true,
               "says": "Textbooks of today say that all three ligaments of the hip are tightened when the thigh is moved back, as in standing. Gray names the iliofemoral ligament alone for this movement, and this one for turning the thigh inwards.",
-              "source": "OpenStax, Anatomy and Physiology 2e, section 9.6"
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb, Hip Joint\", NBK470555, updated 2023-07-25, via Europe PMC"
             }
           }
         ],
@@ -212,7 +212,7 @@
             "today": {
               "differs": true,
               "says": "Textbooks of today name the tensor fasciae latae as a helper in moving the thigh sideways. Gray names it only for turning the thigh inwards.",
-              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Tensor Fasciae Latae Muscle\", NBK499870, updated 2023-08-17, via Europe PMC"
             }
           },
           {
@@ -227,7 +227,7 @@
             "today": {
               "differs": true,
               "says": "Textbooks of today say that the sartorius also moves the thigh sideways. Gray names it for lifting the thigh and for turning it outwards.",
-              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb, Hip Joint\", NBK470555, updated 2023-07-25, via Europe PMC"
             }
           },
           {
@@ -339,8 +339,8 @@
             "source": "Gray 1918, p. 339: the muscles which rotate the thigh inward are the Glutaeus minimus and the anterior fibers of the Glutaeus medius, the Tensor fasciae latae and the Iliacus and Psoas major",
             "today": {
               "differs": true,
-              "says": "Textbooks of today name the iliacus and the psoas major for lifting the thigh, not for turning it inwards.",
-              "source": "OpenStax, Anatomy and Physiology 2e, section 11.6"
+              "says": "Textbooks of today name the iliacus and the psoas major for lifting the thigh and for turning it outwards, not for turning it inwards.",
+              "source": "StatPearls, \"Anatomy, Bony Pelvis and Lower Limb: Iliopsoas Muscle\", NBK531508, updated 2026-06-08, via Europe PMC"
             }
           },
           {
