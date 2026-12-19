@@ -1,9 +1,9 @@
 # Active workstream: fix-statpearls-rows
 
-State revision: plan-1-draft
-Status: Planning
-Current gate: Plan-1, row by row, for the owner session's approval
-Next action: Builder: read the StatPearls articles in the browser pane, one at a time, by the owner session's terms; then write plan-1 and send it.
+State revision: plan-0b
+Status: Blocked
+Current gate: The owner session's word on a way to read, after NCBI's robot check came up again in the builder's pane
+Next action: Owner session: choose how goal 15 goes on (see the briefing). Builder: nothing until then.
 Workspace: /docs/workstreams/active/fix-statpearls-rows/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28); main at `1bcf5fb` merged in as `5e08bbc`
@@ -30,6 +30,7 @@ Plan-1 is being written in the workspace.
 
 - 2026-12-19, builder, in the app's own browser pane: the first page opened, NCBI Bookshelf's copyright page (`ncbi.nlm.nih.gov/books/about/copyright/`), showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA challenge. Nothing was clicked; no other address or tool was tried. No term and no article was read then. StatPearls' articles are published on NCBI Bookshelf, so the rows' reading meets the same check.
 - 2026-12-19, owner session, in its own pane: the copyright page loaded with no check; its reading of NCBI's and StatPearls' terms is in the approval.
+- 2026-12-19, builder, in its own pane, the first page under the owner's terms: StatPearls' page `NBK430685` showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA. Nothing was clicked; the tab was closed at once; no other address or tool was tried. No article has been read. The 24 rows and their claims are listed from the code; no row has changed.
 
 ## Human review and next gate
 
