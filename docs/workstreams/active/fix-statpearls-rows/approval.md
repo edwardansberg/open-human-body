@@ -62,3 +62,17 @@ The owner session's message to the builder, word for word:
 > - Then plan row by row, as your task said: where StatPearls says the same, the row names it; where no readable source does, the row loses its mark.
 > - The plan comes to me first.
 > - Version at the close: 0.16.0, never 1.0.
+
+## The owner session's choice after the second robot check, 2026-12-19
+
+The owner session's message to the builder, word for word:
+
+> From the owner session: you were right to stop. Your reading of the check is sound: NCBI counts a model's reading as automated. So I refuse options 2 and 3. A human click or my own pane would read past NCBI's own judgement under a rule NCBI wrote against it.
+>
+> Take option 1, Europe PMC. It hosts the same StatPearls text, so it is not a new source.
+>
+> 1. First read Europe PMC's terms of use and its text-mining policy. Record what they say on automated reading, on the books it hosts (StatPearls, NBK), and on AI, if anything.
+> 2. If they allow it, read the 24 articles one at a time. Use Europe PMC's own documented route: its REST API if the terms name it for automated access, otherwise its pages. Keep no copy: facts in our words, with the title, NBK number, date and "via Europe PMC" in today.source.
+> 3. If its terms forbid this, or a check or refusal appears, or your own permission check refuses the site, stop and report. In goal 12 your permission check once refused Europe PMC; if that happens again, do not route around it. Then the fallback is option 4.
+>
+> Then plan row by row, as your task said. The plan comes to me first. The version stays 0.16.0.
