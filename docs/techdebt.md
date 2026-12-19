@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Twelve active items and five resolved, 2026-12-19
+Status: Thirteen active items and five resolved, 2026-12-19
 
-Last substantive update: 2026-12-19, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-19, at the close of goal 16: TD-018 added on the owner session's word. Before it, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -156,6 +156,29 @@ Reason for postponement: the owner session, 2026-12-18, at the acceptance of goa
 Revisit trigger: an ankle joint of this model whose axis can be set apart from the slider's; a user or the owner finds the foot's turn misleading.
 Evidence: goal 13's [evidence](workstreams/archive/2026/2026-12-18-feat-running-legs/evidence.md), "Slice 4", the right foot's heading, and its [sources](workstreams/archive/2026/2026-12-18-feat-running-legs/sources.md), the ankle's axis; goal 14's [evidence](workstreams/archive/2026/2026-12-19-fix-ready-for-1-0/evidence.md), "Slice 3", and its trial.
 Dependencies and cautions: the floor gate held with this axis, a pivot of 3.2 degrees against 0.12.0 while the heel is down. A change of the ankle's axis moves the standing foot and needs the floor measured again.
+
+### TD-018: A first-time reader's faults outside the panels that goal 16 polished
+
+State: Deferred
+Area: interface
+Date: 2026-12-19
+Problem and impact: a fresh reader, a model told nothing of the project, used version 0.14.0 with goal 16's changes for ten minutes at 1280 by 800 and at 380 by 719 and ranked nothing in the changed panels as "blocks". It found eleven faults outside the goal's scope, each with the reason it was left:
+- 1, nearly blocks: "See through", which search and places switch on, clouds a process's subject, so the heart or the lungs are hard to see. The view's behaviour, not the panels' layout.
+- 2: on a phone in Move, a selected part's details give way to the Move panel. The phone layout of goal 5, unchanged by this goal.
+- 3, misleads, minor: the "Size" of a picked pair spans both sides of the body. The part's data, not the panels.
+- 5: on a phone in Move the view is short, 250 pixels, and the legend lies over its lower edge. The plan kept the view and the legend as they were; goal 14's fault 8.
+- 6: a movement throws away poses set by hand, and after "Leave" the joint chooser returns to its first joint. Behaviour older than this goal; the second could be a small mend.
+- 7: words that are hard for a newcomer: "Kind: Body of organ", an FMA id, "the builder", "0 poses a second", a muscle named two ways, "Cannot be moved here" under a process. The texts, which the plan left.
+- 8: Help speaks of a mouse and keys on a phone. Help's text.
+- 9: on a phone, Layers covers the view. The drawer of goal 1.
+- 10: in a close view a drag can swing the part away. The view's behaviour.
+- 11: the search's colour dots have no key, and the legend has no close button.
+- 12: fly mode's keys were not judged, as the reader's pane drew about one frame a second. Not a fault found; a check not made.
+Accepted remedy: none now. Each can be its own small goal; the second half of 6 and the key for the dots are the smallest.
+Reason for postponement: outside goal 16's scope, the left panel's layout and its explanations as plan-1 names them. The owner session, 2026-12-19, at its acceptance of goal 16: "The fresh reader's eleven findings outside this goal stay as notes. Put them in the debt register or the roadmap as you see fit, each with its reason."
+Revisit trigger: the next goal on the interface; a user who meets one; before version 1.0.
+Evidence: goal 16's [evidence](workstreams/archive/2026/2026-12-19-feat-ui-polish/evidence.md), "The fresh reader's first ten minutes".
+Dependencies and cautions: the reader is a model, not a person, and its pane drew about one frame a second, so nothing about timing was judged. Fault 4 of the same report, Move opening scrolled down on a phone, was mended in goal 16. Goal 14's fresh reader saw faults 5, 8 and 9 too.
 
 ## Resolved or Closed Debt
 
