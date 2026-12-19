@@ -604,8 +604,15 @@ dialog h2:focus {
     display: inline-block;
   }
 
+  /* A tighter top bar; the pixels it gives back go to the panel under the view, so that the view keeps its height. */
   .topbar {
     flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .toolbar {
+    gap: 4px;
   }
 
   .search {
@@ -653,7 +660,7 @@ dialog h2:focus {
     display: block;
     justify-self: stretch;
     width: auto;
-    max-height: 38vh;
+    max-height: calc(38vh + 18px);
     border-right: none;
     border-top: 1px solid var(--line);
   }
@@ -948,7 +955,8 @@ body.working * {
 /* The words inside a fold of Move's own: the detail, in the notes' size. */
 .move-help > p,
 .move-measured-fold > p,
-.move-rules > p {
+.move-rules > p,
+.stride-about > p {
   margin: 4px 0 8px;
   color: var(--muted);
   font-size: 13px;
@@ -1074,18 +1082,6 @@ body.working * {
   gap: var(--gap-s);
 }
 
-/* A process's line under its name: where it is seen, with the button that goes there. */
-.stride-go {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 13px;
-}
-
-/* The line's words are muted; its button is not, or it reads as one that cannot be pressed. */
-.stride .stride-go button {
-  color: var(--text);
-}
-
 .stride button,
 .stride select {
   padding: 4px 9px;
@@ -1111,9 +1107,21 @@ body.working * {
   align-items: center;
 }
 
+/* The name, "Play" and the speed on one line: a long name takes a second line rather than push the speed down. */
+.stride-head {
+  flex-wrap: nowrap;
+}
+
 .stride-head strong {
+  flex: 1 1 auto;
+  min-width: 0;
   margin-right: auto;
   font-size: 15px;
+}
+
+.stride-head button,
+.stride-head select {
+  flex: none;
 }
 
 .stride-play {
@@ -1149,6 +1157,12 @@ body.working * {
   margin: 2px 0 6px;
 }
 
+/* "From the side", "From the front" and "Leave" on one line in a panel 300 pixels wide. */
+.stride-buttons button {
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
 .stride-not-shown {
   margin: 4px 0 8px;
   padding-left: 18px;
@@ -1162,6 +1176,26 @@ body.working * {
 
 .stride-source {
   overflow-wrap: anywhere;
+}
+
+/* A touch screen: larger targets. The movement's buttons and the folds' lines at least 40 pixels tall, a slider's
+   track a target 28 pixels tall. */
+@media (pointer: coarse) {
+  .stride button,
+  .stride select,
+  .move-show,
+  #btn-rest {
+    min-height: 40px;
+  }
+
+  .move-fold > summary {
+    padding: 10px 0;
+  }
+
+  .move-sliders input[type='range'],
+  .stride input[type='range'] {
+    height: 28px;
+  }
 }
 
 /* A phone: after the rules above, which it narrows. */
@@ -1201,5 +1235,20 @@ body.working * {
   .move-sliders li.move-card {
     margin-bottom: 8px;
     padding: 4px 8px;
+  }
+
+  .move-track-row {
+    margin: 2px 0 0;
+  }
+
+  .stride {
+    margin-bottom: 4px;
+  }
+}
+
+/* A phone's touch screen: the chooser and "Show" at 32 pixels, so that the first slider keeps its place in the panel. */
+@media (max-width: 760px) and (pointer: coarse) {
+  .move-show {
+    min-height: 32px;
   }
 }

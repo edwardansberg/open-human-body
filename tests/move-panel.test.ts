@@ -44,6 +44,13 @@ describe('the Move panel', () => {
     expect(panel).toContain("h('span', { class: 'rest-tick', 'aria-hidden': 'true' })");
   });
 
+  it('gives a process one "Go to" button, beside "Leave", and folds what a movement is under its name', () => {
+    expect(panel).not.toContain('to see it.');
+    expect(panel.match(/`Go to \$\{stride\.frame\}`/g)).toHaveLength(1);
+    expect(panel).toContain("`About ${stride.name.charAt(0).toLowerCase()}${stride.name.slice(1)}`");
+    expect(read('docs/ops/release.md')).toContain('the deep breath shows its button "Go to the chest"');
+  });
+
   it('names each group of the chooser by its heading', () => {
     expect(panel).toContain("h('div', { class: 'stride-choose', role: 'group', 'aria-labelledby': id }, h('h3', { class: 'stride-label', id }, label)");
   });
