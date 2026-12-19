@@ -37,6 +37,8 @@ describe('the Move panel', () => {
   it("keeps each slider's name, its ends and its value in words, and names each Show", () => {
     expect(panel).toMatch(/h\('label', \{ for: id \}, slider\.title, ' ', value\)/);
     expect(panel).toContain("'aria-describedby': `${id}-ends`");
+    // An axis such as "lateral flexion" would put a space in the id, and aria-describedby would read two ids.
+    expect(panel).toContain("const id = `move-${slider.jointId}-${slider.axis}`.replace(/[^\\w-]/g, '-');");
     expect(panel).toContain("h('span', { class: 'move-ends', id: `${id}-ends` }");
     expect(panel).toMatch(/setAttribute\('aria-valuetext'/);
     expect(panel).toContain("'aria-label': `Show in the view: ${slider.title}`");

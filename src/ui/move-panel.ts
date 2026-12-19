@@ -367,7 +367,10 @@ export class MovePanel {
     this.renderSliders(view.sliders);
     if (chosen) this.jointSelect.hidden = true;
     this.restButton.hidden = view.status !== 'ready' || chosen;
+    // At rest the button cannot be pressed; a focus that stood on it goes on to the joint's chooser, not to the page.
+    const restFocused = document.activeElement === this.restButton;
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);
+    if (restFocused && (this.restButton.disabled || this.restButton.hidden)) this.jointSelect.focus();
     if (view.stride) this.renderStrideRows(view.stride);
     else {
       this.strideRowsKey = '';
@@ -700,7 +703,8 @@ export class MovePanel {
       this.inputs.clear();
       this.sliderList.replaceChildren(
         ...sliders.map((slider) => {
-          const id = `move-${slider.jointId}-${slider.axis}`;
+          // An id holds no space: aria-describedby reads a list of ids, and "lateral flexion" would be two of them.
+          const id = `move-${slider.jointId}-${slider.axis}`.replace(/[^\w-]/g, '-');
           const value = h('output', { for: id }, '');
           const input = h('input', {
             id,
