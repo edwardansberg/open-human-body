@@ -1,9 +1,9 @@
 # Active workstream: fix-statpearls-rows
 
 State revision: plan-0
-Status: Planning
-Current gate: The reuse terms first, then the rows and plan-1
-Next action: Builder: read StatPearls' and NCBI Bookshelf's terms on reuse, text mining and AI; stop and report if they forbid this use; else read each row's article and write plan-1 for the owner session.
+Status: Blocked
+Current gate: The owner session's word on a way to read, after NCBI asked the builder to prove it is not a robot
+Next action: Owner session: choose how goal 15 goes on (see the briefing). Builder: nothing until then.
 Workspace: /docs/workstreams/active/fix-statpearls-rows/
 Repository / branch: edwardansberg/open-human-body, `dev/fix-statpearls-rows`
 Implementation base: `b5a6c3a` (main, the merge of pull request 28)
@@ -27,7 +27,7 @@ Plan-1 is being written in the workspace.
 
 ## Evidence and unresolved risks
 
-None yet.
+- 2026-12-19, builder, in the app's own browser pane: the first page opened, NCBI Bookshelf's copyright page (`ncbi.nlm.nih.gov/books/about/copyright/`), showed "Checking your browser before accessing www.ncbi.nlm.nih.gov" with a reCAPTCHA challenge. Nothing was clicked; no other address or tool was tried. No term and no article has been read. StatPearls' articles are published on NCBI Bookshelf, so the rows' reading meets the same check.
 
 ## Human review and next gate
 
