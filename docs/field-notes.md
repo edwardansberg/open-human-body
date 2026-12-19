@@ -978,3 +978,15 @@ The goal had no feature of its own: a review chose the faults, the owner chose w
 Two of slice 3's changes failed gates written before they were tried, and both were taken back. The gates, set in the plan by what the feet must do and not by what the change would give, made that a measured result rather than a choice.
 
 The reviewers found two document lines that had not kept up with the code: a register item that still said nothing was tried after the goal had built its remedy, and a count that did not add up. Both were in files the slices had touched, written before the last change. A last pass that reads the register against the diff, as note 105 asked of the matter, would have caught them earlier.
+
+### 111. A goal about looks was checked by numbers, and the one gap the owner found was a number no check asked for
+
+2026-12-19, goal 16. `plan.md`, `evidence.md`, `approval.md`. Kind: Worked, Slowed.
+
+The plan was argued from public guidance and shown in pictures before a line of the app changed: a trial laid over the dev server, taken at four sizes, approved by the human from five of them. Each slice was then held to the trial's own measures, and the pictures as built matched them.
+
+The fresh reader and the reviewer each found what the builder's checks did not. The reader found Move opening scrolled down on a phone, an older fault that goal 14's reader had also seen and left as Pending. The reviewer found small print at 10.8 pixels behind a test that claimed none under 12, because the test read only the sizes the styles set and not the browser's own. A test of a rule reads what it was told to read.
+
+The owner then found a step of 0 pixels between a fold and the next heading, a space the plan promised and no check measured: a later rule in the same file undid it. Measures taken of the things a plan names are only as complete as the list; the spaces between them were not on it.
+
+The browser pane was hidden again, so W8 waits for the public site.

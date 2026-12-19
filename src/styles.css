@@ -3,11 +3,20 @@
   --panel: #1d2128;
   --panel-2: #252a33;
   --line: #343a46;
+  /* A control's edge: 3:1 or more against the panels and the cards (WCAG 1.4.11). --line stays for dividers. */
+  --edge: #6b7588;
+  /* Text that is fainter than --muted and still reaches 4.5:1 on the panel and on a button's fill: a row whose
+     condition is not met. */
+  --faint: #8892a2;
   --text: #e6e8ec;
   --muted: #9aa3b2;
   --accent: #5aa7ff;
   --danger: #ff8f7a;
   --radius: 6px;
+  /* Three steps of space: inside a group, between rows and cards, between sections. */
+  --gap-s: 6px;
+  --gap-m: 12px;
+  --gap-l: 24px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   font-size: 14px;
   line-height: 1.4;
@@ -33,7 +42,8 @@ body {
 
 #app {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) 290px;
+  /* The left panel grows with the window, so that its chooser has two even columns and the sliders' titles room. */
+  grid-template-columns: clamp(300px, 24vw, 340px) minmax(0, 1fr) clamp(250px, 19vw, 290px);
   grid-template-rows: auto minmax(0, 1fr) auto;
   grid-template-areas:
     'top top top'
@@ -57,16 +67,22 @@ input {
   color: inherit;
 }
 
+/* Small print has a size of its own, never the browser's "smaller", which falls under 12 pixels. */
+small {
+  font-size: 12px;
+}
+
 button {
   background: var(--panel-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   padding: 5px 10px;
   cursor: pointer;
 }
 
+/* The text's colour is 3.78:1 against the edge, so the hover is seen. */
 button:hover {
-  border-color: var(--muted);
+  border-color: var(--text);
 }
 
 button[aria-pressed='true'] {
@@ -112,7 +128,7 @@ a {
   width: 100%;
   padding: 6px 10px;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
 }
 
@@ -207,7 +223,19 @@ a {
 
 #sidebar {
   grid-area: side;
+  padding: 12px 16px 16px;
   border-right: 1px solid var(--line);
+}
+
+/* The panel's sections stand apart: a larger space and a thin line between two that are shown. */
+#sidebar > section + section {
+  margin-top: 0;
+}
+
+#sidebar > section:not([hidden]) ~ section {
+  margin-top: var(--gap-l);
+  padding-top: var(--gap-m);
+  border-top: 1px solid var(--line);
 }
 
 #info {
@@ -322,6 +350,7 @@ input[type='checkbox'] {
 .place-list small {
   display: block;
   color: var(--muted);
+  font-size: 12px;
 }
 
 /* ---- info ---- */
@@ -581,8 +610,15 @@ dialog h2:focus {
     display: inline-block;
   }
 
+  /* A tighter top bar; the pixels it gives back go to the panel under the view, so that the view keeps its height. */
   .topbar {
     flex-wrap: wrap;
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .toolbar {
+    gap: 4px;
   }
 
   .search {
@@ -596,6 +632,7 @@ dialog h2:focus {
   #sidebar {
     grid-area: main;
     z-index: 15;
+    padding: 10px 12px 12px;
     justify-self: start;
     width: min(300px, 86vw);
     display: none;
@@ -629,7 +666,7 @@ dialog h2:focus {
     display: block;
     justify-self: stretch;
     width: auto;
-    max-height: 38vh;
+    max-height: calc(38vh + 18px);
     border-right: none;
     border-top: 1px solid var(--line);
   }
@@ -640,10 +677,18 @@ dialog h2:focus {
     display: none;
   }
 
+  /* The sections' space and line are for a section below another that is shown. */
+  #app.move-on.panels-open #move-section + section {
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
   #app.move-on:not(.panels-open) #sidebar > section:not(#move-section),
   #app.move-on:not(.panels-open) #info,
   #app.move-on:not(.panels-open) #move-heading,
-  #app.move-on:not(.panels-open) .move-hint.move-usual {
+  #app.move-on:not(.panels-open) .move-lead,
+  #app.move-on:not(.panels-open) .move-help {
     display: none;
   }
 }
@@ -666,7 +711,23 @@ body.working * {
 .move-term {
   margin: 4px 0 8px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+/* The live line stays in the page while it is empty, so that a screen reader hears it when it speaks; it takes no room then. */
+.move-hint:empty {
+  margin: 0;
+}
+
+/* Move's one line at its top; how Move works is folded under it. */
+.move-lead {
+  margin: 0 0 var(--gap-s);
+}
+
+/* The step before the chooser. Both classes, so that the folds' own margin of 0, later in this file, does not undo it. */
+.move-fold.move-help {
+  margin: 0 0 var(--gap-m);
 }
 
 .move-sliders {
@@ -675,27 +736,67 @@ body.working * {
   padding: 0;
 }
 
-.move-sliders li {
-  margin-bottom: 10px;
+/* A slider's card: a shared background and no border (one level of container). */
+.move-sliders li.move-card {
+  margin-bottom: var(--gap-m);
+  padding: 8px 10px 6px;
+  background: var(--panel-2);
+  border-radius: 8px;
 }
 
 .move-slider-head {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--gap-s);
 }
 
+/* The title in semibold and its value at the right, on one line where the title fits. */
 .move-sliders label {
   flex: 1;
   display: flex;
+  align-items: baseline;
   justify-content: space-between;
   gap: 8px;
+  font-weight: 600;
+}
+
+/* The track and "Show" beside it, so that the title has the card's width but for its value. */
+.move-track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 6px 0 2px;
+}
+
+.move-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Where the joint is at rest: a small mark under the track, inside the slider's own height. */
+.rest-tick {
+  position: absolute;
+  top: calc(50% + 5px);
+  width: 2px;
+  height: 5px;
+  margin-left: -1px;
+  background: var(--muted);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* While a "Show" is ringed: what the ring means. */
+.move-ring-note {
+  margin: 0 0 var(--gap-m);
+  color: var(--muted);
+  font-size: 13px;
 }
 
 /* Turns the view to the movement of this slider. */
 .move-show {
-  padding: 1px 8px;
-  font-size: 0.8rem;
+  padding: 2px 10px;
+  font-size: 13px;
 }
 
 /* A movement of the slider could not be seen as the view stands: the button stands out, and nothing changes its size. */
@@ -707,12 +808,17 @@ body.working * {
 
 .move-sliders output {
   color: var(--muted);
+  font-weight: 400;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .move-sliders input[type='range'] {
+  display: block;
   width: 100%;
-  margin: 4px 0 0;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
 }
 
 .move-ends {
@@ -720,18 +826,31 @@ body.working * {
   justify-content: space-between;
   gap: 8px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
-/* A row whose condition is not met: listed, and not marked in the view. */
+.move-ends > span {
+  max-width: 48%;
+}
+
+.move-ends > span + span {
+  text-align: right;
+}
+
+.move-sliders li.move-measured {
+  margin: 0 0 var(--gap-s);
+}
+
+/* A row whose condition is not met: listed, and not marked in the view. Fainter by its colour, not by opacity,
+   so that it keeps 4.5:1. */
 .move-rows li.row-unmet .mark-sign,
 .move-rows li.row-unmet .move-kind {
-  opacity: 0.45;
+  color: var(--faint);
 }
 
 #move-active h3 {
   margin: 12px 0 0;
-  font-size: 1rem;
+  font-size: 15px;
 }
 
 .move-rows {
@@ -752,19 +871,20 @@ body.working * {
 
 .move-rows p {
   margin: 4px 0 2px;
-  font-size: 0.85rem;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .move-rows small {
   display: block;
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: 12px;
 }
 
 .move-kind {
   margin-left: 6px;
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: 12px;
 }
 
 .move-today {
@@ -816,29 +936,46 @@ body.working * {
   color: #f0752a;
 }
 
-/* A process's long sections: folded until opened. The heading is the handle. */
 /* A process's rows and its folds stand in two boxes that take no room of their own. */
 .move-round {
   display: contents;
 }
 
+/* Every fold looks the same: its triangle, then its name in the text's colour, in semibold. The name is the handle. */
 .move-fold {
   margin: 0;
 }
 
 .move-fold > summary {
+  padding: 4px 0;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
-  list-style-position: outside;
-  margin-left: 1.1em;
+  list-style-position: inside;
 }
 
-.move-fold > summary h3 {
+#move-section .move-fold > summary h3 {
   display: inline;
+  margin: 0;
+  font-size: 14px;
+  font-weight: inherit;
 }
 
 .move-fold > summary:focus-visible {
-  outline: 2px solid var(--accent, #8ab4f8);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* The words inside a fold of Move's own: the detail, in the notes' size. */
+.move-help > p,
+.move-measured-fold > p,
+.move-rules > p,
+.stride-about > p {
+  margin: 4px 0 8px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.5;
 }
 
 .move-legend {
@@ -851,7 +988,7 @@ body.working * {
   background: rgb(15 17 21 / 88%);
   border: 1px solid var(--line);
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 13px;
   pointer-events: none;
 }
 
@@ -863,6 +1000,7 @@ body.working * {
 
 .move-legend small {
   color: var(--muted);
+  font-size: 13px;
 }
 
 .legend-short {
@@ -877,7 +1015,7 @@ body.working * {
     bottom: 6px;
     max-width: none;
     padding: 4px 8px;
-    font-size: 0.75rem;
+    font-size: 12px;
   }
 
   .move-legend strong,
@@ -912,11 +1050,20 @@ body.working * {
   }
 }
 
-.move-joint-label {
+/* The small headings of the Move panel's groups: the joint, the movements, the processes. */
+.move-joint-label,
+.stride-label {
   display: block;
-  margin-bottom: 2px;
+  margin: 0 0 var(--gap-s);
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.move-joint-label {
+  margin-top: var(--gap-m);
 }
 
 #move-joint {
@@ -925,7 +1072,7 @@ body.working * {
   padding: 5px 6px;
   color: inherit;
   background: var(--panel-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 4px;
   font: inherit;
 }
@@ -940,39 +1087,15 @@ body.working * {
   display: none;
 }
 
+/* The chooser: each group under its heading, its buttons in two even columns. */
 .stride-choose {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  align-items: baseline;
-  margin: 0;
+  margin: 0 0 var(--gap-m);
 }
 
-.stride-label {
-  min-width: 5.6em;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-/* The buttons of one line wrap in their own column, beside the label. */
 .stride-options {
-  display: flex;
-  flex: 1 1 0;
-  flex-wrap: wrap;
-  gap: 6px;
-  min-width: 0;
-}
-
-/* A process's line under its name: where it is seen, with the button that goes there. */
-.stride-go {
-  margin: 6px 0 0;
-  color: var(--muted);
-  font-size: 0.85rem;
-}
-
-/* The line's words are muted; its button is not, or it reads as one that cannot be pressed. */
-.stride .stride-go button {
-  color: var(--text);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-s);
 }
 
 .stride button,
@@ -980,11 +1103,25 @@ body.working * {
   padding: 4px 9px;
   color: inherit;
   background: var(--panel-2);
-  border: 1px solid var(--line);
+  border: 1px solid var(--edge);
   border-radius: 4px;
   font: inherit;
-  font-size: 0.85rem;
   cursor: pointer;
+}
+
+/* The rule above sets the whole edge; hover and a pressed button keep their change. */
+.stride button:hover {
+  border-color: var(--text);
+}
+
+.stride button[aria-pressed='true'] {
+  background: #23405f;
+}
+
+.stride .stride-options button {
+  min-height: 34px;
+  padding: 6px 10px;
+  text-align: left;
 }
 
 .stride-head,
@@ -995,8 +1132,21 @@ body.working * {
   align-items: center;
 }
 
+/* The name, "Play" and the speed on one line: a long name takes a second line rather than push the speed down. */
+.stride-head {
+  flex-wrap: nowrap;
+}
+
 .stride-head strong {
+  flex: 1 1 auto;
+  min-width: 0;
   margin-right: auto;
+  font-size: 15px;
+}
+
+.stride-head button,
+.stride-head select {
+  flex: none;
 }
 
 .stride-play {
@@ -1010,7 +1160,7 @@ body.working * {
   justify-content: space-between;
   margin-top: 6px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 .stride input[type='range'] {
@@ -1020,7 +1170,7 @@ body.working * {
 
 .stride-leg {
   margin: 0 0 2px;
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 .stride-side,
@@ -1032,11 +1182,17 @@ body.working * {
   margin: 2px 0 6px;
 }
 
+/* "From the side", "From the front" and "Leave" on one line in a panel 300 pixels wide. */
+.stride-buttons button {
+  padding-right: 6px;
+  padding-left: 6px;
+}
+
 .stride-not-shown {
   margin: 4px 0 8px;
   padding-left: 18px;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: 13px;
 }
 
 .stride-not-shown li {
@@ -1045,4 +1201,78 @@ body.working * {
 
 .stride-source {
   overflow-wrap: anywhere;
+}
+
+/* A touch screen: larger targets. The movement's buttons and the folds' lines at least 40 pixels tall, a slider's
+   track a target 28 pixels tall. */
+@media (pointer: coarse) {
+  .stride button,
+  .stride select,
+  .move-show,
+  #btn-rest {
+    min-height: 40px;
+  }
+
+  .move-fold > summary {
+    min-height: 40px;
+    padding: 10px 0;
+  }
+
+  .move-sliders input[type='range'],
+  .stride input[type='range'] {
+    height: 28px;
+  }
+}
+
+/* A phone: after the rules above, which it narrows. */
+@media (max-width: 760px) {
+  /* The panel under the view is short: each group's heading stands in a column of its own beside its buttons,
+     so that the chooser keeps three rows; the buttons keep two even columns. */
+  .stride-choose {
+    display: grid;
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    align-items: start;
+    gap: 0 var(--gap-s);
+    margin-bottom: 4px;
+  }
+
+  .stride-label {
+    margin: 0;
+    padding-top: 7px;
+  }
+
+  .stride-options {
+    gap: 4px;
+  }
+
+  /* The chooser and "Show" at 32 pixels, with a mouse or a finger, so that the first slider keeps its place. */
+  .stride .stride-options button,
+  .move-show {
+    min-height: 32px;
+  }
+
+  .stride .stride-options button {
+    padding: 3px 8px;
+  }
+
+  .move-joint-label {
+    margin-top: 2px;
+  }
+
+  #move-joint {
+    margin-bottom: var(--gap-s);
+  }
+
+  .move-sliders li.move-card {
+    margin-bottom: 8px;
+    padding: 4px 8px;
+  }
+
+  .move-track-row {
+    margin: 2px 0 0;
+  }
+
+  .stride {
+    margin-bottom: 4px;
+  }
 }

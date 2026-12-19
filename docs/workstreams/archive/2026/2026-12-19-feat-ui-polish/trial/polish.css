@@ -1,0 +1,405 @@
+/* Goal 16, a trial for the plan's pictures only: laid over src/styles.css by the picture tool, never loaded by the app. */
+
+:root {
+  /* A control's edge at 3:1 or more against the panels (WCAG 1.4.11); --line stays for dividers. */
+  --edge: #6b7588;
+  /* Three steps of space: inside a group, between rows, between sections (NN/g proximity; Material spacing). */
+  --gap-s: 6px;
+  --gap-m: 12px;
+  --gap-l: 24px;
+}
+
+/* 1. The left panel takes the room it needs; the empty right one gives a little. */
+#app {
+  grid-template-columns: clamp(300px, 24vw, 340px) minmax(0, 1fr) clamp(250px, 19vw, 290px);
+}
+
+#sidebar {
+  padding: 12px 16px 16px;
+}
+
+section + section {
+  margin-top: var(--gap-l);
+  padding-top: var(--gap-m);
+  border-top: 1px solid var(--line);
+}
+
+/* Controls have an edge that can be seen. */
+button,
+#move-joint,
+.stride select,
+.search input {
+  border-color: var(--edge);
+}
+
+/* 2. Move's long hint: one line, the rest folded under "How Move works". */
+.move-hint.move-usual {
+  display: none;
+}
+
+.move-lead {
+  margin: 0 0 var(--gap-s);
+  color: var(--text);
+}
+
+.move-help {
+  margin: 0 0 var(--gap-m);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Every fold looks the same: the triangle, then its name in the text's colour, semibold (one kind of control, one look). */
+.move-help > summary,
+.move-measured-fold > summary,
+.stride-about > summary,
+.move-rules > summary,
+.move-fold > summary {
+  cursor: pointer;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 4px 0;
+}
+
+.move-fold > summary {
+  margin-left: 0;
+  list-style-position: inside;
+}
+
+.move-fold > summary h3 {
+  font-size: 14px;
+}
+
+.move-help p,
+.stride-about p,
+.move-rules p {
+  margin: 4px 0 0;
+}
+
+/* While a movement or a process is chosen, the hint about joints has no work to do. */
+#move-section:has(.stride-head) .move-lead,
+#move-section:has(.stride-head) .move-help {
+  display: none;
+}
+
+/* 3. The chooser: each group under its own small heading, its buttons in two even columns. */
+.stride-choose {
+  display: block;
+  margin: 0 0 var(--gap-m);
+}
+
+.stride-label {
+  display: block;
+  min-width: 0;
+  margin: 0 0 var(--gap-s);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.stride-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap-s);
+}
+
+.stride .stride-options button {
+  min-height: 34px;
+  padding: 6px 10px;
+  text-align: left;
+  font-size: 14px;
+}
+
+.move-joint-label {
+  margin-top: var(--gap-m);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* 4. A slider's row is one card: the name and its value on one line, Show at the end; the slider; its two ends. */
+.move-sliders li:not(.move-measured) {
+  position: relative;
+  margin-bottom: var(--gap-m);
+  padding: 8px 10px 6px;
+  background: var(--panel-2);
+  border-radius: 8px;
+}
+
+/* A small mark under the track where the joint is at rest. */
+.rest-tick {
+  position: absolute;
+  width: 2px;
+  height: 6px;
+  margin-left: -1px;
+  background: var(--muted);
+  border-radius: 1px;
+  pointer-events: none;
+}
+
+/* While a "Show" is ringed, one short line says what the ring means. */
+.move-ring-note {
+  margin: 0 0 var(--gap-m);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.move-slider-head {
+  gap: var(--gap-s);
+}
+
+.move-sliders label {
+  align-items: baseline;
+  font-weight: 600;
+}
+
+.move-sliders label output {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.move-show {
+  padding: 2px 10px;
+  font-size: 13px;
+}
+
+.move-sliders input[type='range'] {
+  margin: 6px 0 2px;
+  accent-color: var(--accent);
+}
+
+.move-ends {
+  font-size: 12px;
+}
+
+.move-ends > span {
+  max-width: 48%;
+}
+
+.move-ends > span + span {
+  text-align: right;
+}
+
+/* 5. Notes in one size, read without strain; the measure and the rules folded under the sliders. */
+.move-hint,
+.move-note,
+.move-term,
+.stride-go,
+.stride-at,
+.stride-leg,
+.stride-not-shown {
+  font-size: 13px;
+}
+
+.move-rows small,
+.move-ends,
+.move-legend small,
+.layer-note,
+.hit-note,
+.opacity-row {
+  font-size: 12px;
+}
+
+.move-measured-fold {
+  margin: var(--gap-s) 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#btn-rest {
+  margin: var(--gap-s) 0 var(--gap-m);
+}
+
+/* 6. A movement or a process: name, Play and speed on one line; one line of view buttons; then where it stands. */
+.stride-head strong {
+  font-size: 15px;
+}
+
+.stride-go {
+  display: none;
+}
+
+.stride-about {
+  margin: var(--gap-s) 0 var(--gap-m);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+#move-active h3 {
+  margin-top: var(--gap-m);
+  font-size: 15px;
+}
+
+/* 7. The legend: its small print readable. Its backing stays as it is, so that the body shows through it on a phone. */
+.move-legend {
+  font-size: 13px;
+}
+
+/* Long explanations read with a little more air between lines. */
+.move-help p,
+.stride-about p,
+.move-rules p,
+.move-measured-fold p,
+.move-rows p {
+  line-height: 1.5;
+}
+
+/* A touch screen: the chooser, Show and the folds' lines at least 40 pixels tall. */
+@media (pointer: coarse) {
+  .stride .stride-options button,
+  .stride button,
+  .stride select,
+  .move-show,
+  #btn-rest {
+    min-height: 40px;
+  }
+
+  .move-help > summary,
+  .move-measured-fold > summary,
+  .stride-about > summary,
+  .move-rules > summary,
+  .move-fold > summary {
+    padding: 10px 0;
+  }
+}
+
+/* 8. Phones: the same order, a little more room for the panel under the view. */
+@media (max-width: 900px) {
+  #app {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #sidebar {
+    padding: 10px 12px 12px;
+  }
+
+  /* The 18 pixels the top bar gives back go to the panel, so the view keeps its height. */
+  #app.move-on:not(.panels-open) #sidebar {
+    max-height: calc(38vh + 18px);
+  }
+
+  .topbar {
+    gap: 8px;
+    padding: 6px 10px;
+  }
+
+  .toolbar {
+    gap: 4px;
+  }
+
+  .move-lead,
+  .move-help {
+    display: none;
+  }
+}
+
+/* A phone: the panel under the view is short, so each group's label stands in a column of its own beside its
+   buttons, every row on the same lines; the buttons keep two even columns. */
+@media (max-width: 760px) {
+  .stride-choose {
+    display: grid;
+    grid-template-columns: 6.2em minmax(0, 1fr);
+    align-items: start;
+    gap: 0 var(--gap-s);
+    margin-bottom: 4px;
+  }
+
+  .stride-label {
+    margin: 0;
+    padding-top: 9px;
+  }
+
+  .stride .stride-options button {
+    min-height: 32px;
+    padding: 3px 8px;
+  }
+
+  .stride-label {
+    padding-top: 7px;
+  }
+
+  /* The cards keep their region, with less padding: the panel under the view is short. */
+  .move-sliders li:not(.move-measured) {
+    margin-bottom: 8px;
+    padding: 6px 8px 4px;
+  }
+
+  .move-sliders input[type='range'] {
+    margin: 4px 0 0;
+  }
+
+  .move-joint-label {
+    margin-top: 2px;
+  }
+
+  #move-joint {
+    margin-bottom: var(--gap-s);
+  }
+}
+
+@media (max-width: 760px) {
+  .move-legend {
+    font-size: 12px;
+  }
+}
+
+/* Hover is seen against the new edge: the edge turns to the text's colour (3.78 to 1 against the edge). */
+button:hover {
+  border-color: var(--text);
+}
+
+/* A row whose condition is not met: fainter, still at AA (4.76 to 1 on the panel), and not by opacity. */
+.move-rows li.row-unmet .mark-sign,
+.move-rows li.row-unmet .move-kind {
+  opacity: 1;
+  color: #838c9c;
+}
+
+/* The rest of the small text at 12 or more. */
+.move-kind,
+.place-list small {
+  font-size: 12px;
+}
+
+.move-rows p {
+  font-size: 13px;
+}
+
+/* A touch screen: a slider's track is a taller target. */
+@media (pointer: coarse) {
+  .move-sliders input[type='range'],
+  .stride input[type='range'] {
+    height: 28px;
+  }
+}
+
+/* A slider's row: the title and its value on the first line; the track and "Show" on the second, so that the
+   title has the card's width less the value. */
+.move-track-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.move-track-row input[type='range'] {
+  flex: 1;
+  min-width: 0;
+}
+
+@media (max-width: 760px) {
+  .stride-options {
+    gap: 4px;
+  }
+
+  .move-sliders li:not(.move-measured) {
+    padding: 4px 8px 4px;
+  }
+}
+
+@media (max-width: 760px) and (pointer: coarse) {
+  .move-show {
+    min-height: 32px;
+  }
+}

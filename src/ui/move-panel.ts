@@ -28,6 +28,18 @@ export const MARK_LABELS: Record<Mark, { sign: string; label: string; meaning: s
 /** The mark of a process's row in the list: a text of today that differs comes before a mark of the process's own. */
 const markOfRow = (row: { today?: unknown; mark?: ProcessMarkName }): ProcessMarkName => (row.today ? 'differs' : (row.mark ?? 'works'));
 
+/** Move's one line at its top: the three ways in. */
+export const MOVE_LEAD = 'Choose a joint, drag a limb in the view, or play a movement.';
+
+/** How Move works, in full: folded under the line above. */
+export const HOW_MOVE_WORKS = 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. "Show" beside a slider brings its joint near and turns the view to where the movement is seen; the button stands out where a movement of the slider could not be seen from where you look. Nothing else moves the view. Drag beside the body to turn the view, as before; fly mode works too.';
+
+/** Said under the sliders while a "Show" is ringed: what the ring means, also where no tooltip opens. */
+export const RING_NOTE = 'A ringed "Show": that movement is hard to see from where you look. Show turns the view to it.';
+
+/** The names of the folds that are not a process's own. */
+export const FOLD_TITLES = { help: 'How Move works', measured: 'Where this joint turns', roles: 'Where the roles and ranges come from' } as const;
+
 const SHOW_TITLE = 'Bring this joint near and turn the view to the front or to the side, where this movement is seen.';
 
 export interface MoveSlider {
@@ -196,7 +208,7 @@ export class MovePanel {
   private readonly strideBox = byId('move-stride');
   private strideKey = 'not drawn yet';
   private strideRowsKey = '';
-  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[]; ground: HTMLElement | null; goTo: HTMLElement | null } | null = null;
+  private strideParts: { play: HTMLButtonElement; input: HTMLInputElement; output: HTMLElement; rate: HTMLElement; speed: HTMLSelectElement; legs: HTMLElement[]; ground: HTMLElement | null } | null = null;
   /** Whether the Move section was shown at the last drawing: when it comes up, the panel is scrolled to it. */
   private shown = false;
   /** The joint whose sliders are shown. */
@@ -211,7 +223,14 @@ export class MovePanel {
   private readonly legend = byId('move-legend');
   private slidersKey = '';
   private activeKey = 'not drawn yet';
-  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement; note: HTMLElement; show: HTMLElement }>();
+  private readonly inputs = new Map<string, { input: HTMLInputElement; value: HTMLElement; note: HTMLElement; show: HTMLElement; tick: HTMLElement }>();
+  /** Move's short line and the fold under it; they stand aside while a movement or a process is chosen. */
+  private lead!: HTMLElement;
+  private help!: HTMLElement;
+  /** The line under the sliders that says what a ringed "Show" means; shown while one is ringed. */
+  private ringNote!: HTMLElement;
+  /** Where the focus goes when the chooser is drawn anew: "play" after a movement is chosen, a movement's id after it is left. */
+  private focusNext: string | null = null;
 
   constructor(
     private readonly actions: MoveActions,
@@ -225,13 +244,45 @@ export class MovePanel {
       this.renderSliders(this.lastSliders);
     });
     this.renderLegend(null);
+    this.lead = h('p', { class: 'move-lead' }, MOVE_LEAD);
+    this.help = this.fold(`move|${FOLD_TITLES.help}`, FOLD_TITLES.help, [h('p', {}, HOW_MOVE_WORKS)], 'move-help');
+    this.statusLine.after(this.lead, this.help);
+    this.ringNote = h('p', { class: 'move-ring-note', hidden: true }, RING_NOTE);
+    this.sliderList.after(this.ringNote);
+  }
+
+  /** A fold whose line names what it holds. One that was opened stays open when its part is drawn anew: it is kept by its key. */
+  private fold(key: string, title: Node | string, content: (Node | string)[], kind = ''): HTMLDetailsElement {
+    const details = h('details', { class: `move-fold${kind ? ` ${kind}` : ''}`, open: this.unfolded.has(key) }, h('summary', { 'data-fold': key }, title), ...content);
+    details.addEventListener('toggle', () => (details.open ? this.unfolded.add(key) : this.unfolded.delete(key)));
+    return details;
+  }
+
+  /** Whether the focus is lost to the page or still in the chooser's box: only then is it moved for the user. */
+  private focusIsFree(): boolean {
+    const focused = document.activeElement;
+    return !focused || focused === document.body || this.strideBox.contains(focused);
+  }
+
+  /** Puts a part's new children in its box. A fold's line that held the focus hands it to the same fold, drawn anew. */
+  private redraw(box: HTMLElement, ...children: (Node | string)[]): void {
+    const focused = document.activeElement;
+    const key = focused instanceof HTMLElement && box.contains(focused) ? focused.dataset.fold : undefined;
+    box.replaceChildren(...children);
+    if (key) [...box.querySelectorAll<HTMLElement>('summary[data-fold]')].find((line) => line.dataset.fold === key)?.focus({ preventScroll: true });
   }
 
   private legendKey = 'not drawn yet';
-  /** The folded sections of a process that have been opened: the process's id and the section's title. */
+  /** The folds that have been opened, by their key: a process's id or "move", and the fold's title. */
   private readonly unfolded = new Set<string>();
   /** A process's rows, drawn anew when a row begins or ends, and its folds, built once for the process: a fold that is clicked or holds the focus is not replaced while the round plays. */
   private roundRows: HTMLElement | null = null;
+  /** A movement's rows, drawn anew when a muscle begins or ends its work; its "About …" stands before them and is built once. */
+  private strideRowsBox: HTMLElement | null = null;
+  private strideRowsFor = '';
+  /** A joint's rows, drawn anew at every step; the fold of where the roles come from stands after them and is built when its words change. */
+  private activeRows: HTMLElement | null = null;
+  private rolesText = '';
   private roundFolds: HTMLElement | null = null;
   private roundFoldsFor = '';
 
@@ -290,28 +341,26 @@ export class MovePanel {
   render(view: MoveView): void {
     this.button.setAttribute('aria-pressed', String(view.on));
     this.section.hidden = !view.on;
-    // The section stands first in its panel; a panel scrolled down to the places would hide it, so it is brought up.
-    if (view.on && !this.shown) {
-      const panel = this.section.parentElement;
-      if (panel) panel.scrollTop = 0;
-    }
-    this.shown = view.on;
     // A process whose file marks nothing and colours nothing has no legend: an empty box would lie over the view.
     this.legend.hidden = !view.on || (view.stride?.body !== undefined && view.stride.body !== null && view.stride.marks.length === 0 && view.stride.colours.length === 0);
     document.body.classList.toggle('working', view.working);
     // On a narrow window the chooser and the sliders stand under the view while the mode is on (styles.css).
     byId('app').classList.toggle('move-on', view.on);
+    // The section stands first in its panel; a panel scrolled down to the places would hide it, so it is brought up.
+    // After the class above: on a narrow window the panel is shown only by it, and a hidden panel keeps its scroll.
+    if (view.on && !this.shown) {
+      const panel = this.section.parentElement;
+      if (panel) panel.scrollTop = 0;
+    }
+    this.shown = view.on;
     if (!view.on) return;
     this.statusLine.classList.toggle('move-working', view.working);
-    // The usual hint is left out there; the sign "Working" and an error are not.
-    this.statusLine.classList.toggle('move-usual', !view.working && view.status === 'ready');
-    this.statusLine.textContent = view.working
-      ? WORKING
-      : view.status === 'loading'
-        ? 'Loading the joints …'
-        : view.status === 'error'
-          ? `The joints could not be loaded. ${view.error}`
-          : 'Choose a joint and move a slider, or drag an arm, a leg, the fingers, the thumb, the toes, the head or the lower jaw in the view. "Show" beside a slider brings its joint near and turns the view to where the movement is seen; the button stands out where a movement of the slider could not be seen from where you look. Nothing else moves the view. Drag beside the body to turn the view, as before; fly mode works too.';
+    // The live line stays in the page and is empty while all is ready, so that a screen reader hears "Working" when it comes.
+    const status = view.working ? WORKING : view.status === 'loading' ? 'Loading the joints …' : view.status === 'error' ? `The joints could not be loaded. ${view.error}` : '';
+    if (this.statusLine.textContent !== status) this.statusLine.textContent = status;
+    // The short line and how Move works are about the joints: they stand aside while a movement or a process is chosen.
+    this.lead.hidden = view.status !== 'ready' || view.stride !== null;
+    this.help.hidden = this.lead.hidden;
     // The chooser follows the joint that moves, also when it is moved in the view; it stays where the user put it while nothing moves.
     const movedKey = view.movedJoint ? `${view.movedJoint}:${view.sliders.filter((s) => s.jointId === view.movedJoint).map((s) => s.value).join(',')}` : '';
     if (movedKey !== this.movedKey) {
@@ -331,7 +380,10 @@ export class MovePanel {
     this.renderSliders(view.sliders);
     if (chosen) this.jointSelect.hidden = true;
     this.restButton.hidden = view.status !== 'ready' || chosen;
+    // At rest the button cannot be pressed; a focus that stood on it goes on to the joint's chooser, not to the page.
+    const restFocused = document.activeElement === this.restButton;
     this.restButton.disabled = view.sliders.every((s) => s.value === 0);
+    if (restFocused && (this.restButton.disabled || this.restButton.hidden)) this.jointSelect.focus();
     if (view.stride) this.renderStrideRows(view.stride);
     else {
       this.strideRowsKey = '';
@@ -355,26 +407,24 @@ export class MovePanel {
       this.strideParts = null;
       if (key === '') this.strideBox.replaceChildren();
       else if (!stride) {
+        // Each kind under its own small heading, which names the group for a screen reader; the buttons in two even columns.
+        const group = (id: string, label: string, buttons: HTMLElement[]) =>
+          h('div', { class: 'stride-choose', role: 'group', 'aria-labelledby': id }, h('h3', { class: 'stride-label', id }, label), h('div', { class: 'stride-options' }, ...buttons));
+        const choose = (id: string) => () => {
+          // The chooser gives its place to the movement's controls: the focus goes on to its "Play".
+          this.focusNext = 'play';
+          this.actions.chooseAnimation(id);
+        };
         this.strideBox.replaceChildren(
-          h(
-            'p',
-            { class: 'stride-choose' },
-            h('span', { class: 'stride-label' }, 'Movements'),
-            h('span', { class: 'stride-options' }, ...view.animations.map((a) => h('button', { type: 'button', title: `Play ${a.name.toLowerCase()} on the body and see which muscles work when`, onclick: () => this.actions.chooseAnimation(a.id) }, a.name))),
-          ),
-          // The second line, while there is a process to choose.
+          group('move-movements-label', 'Movements', view.animations.map((a) => h('button', { type: 'button', 'data-id': a.id, title: `Play ${a.name.toLowerCase()} on the body and see which muscles work when`, onclick: choose(a.id) }, a.name))),
+          // The second group, while there is a process to choose.
           ...(view.processes.length > 0
-            ? [
-                h(
-                  'p',
-                  { class: 'stride-choose' },
-                  h('span', { class: 'stride-label' }, 'Processes'),
-                  // The buttons wrap within their own column, so that the label stands beside all of them.
-                  h('span', { class: 'stride-options' }, ...view.processes.map((p) => h('button', { type: 'button', title: `Play ${p.name.toLowerCase()} on the body and see which parts take part`, onclick: () => this.actions.chooseAnimation(p.id) }, p.name))),
-                ),
-              ]
+            ? [group('move-processes-label', 'Processes', view.processes.map((p) => h('button', { type: 'button', 'data-id': p.id, title: `Play ${p.name.toLowerCase()} on the body and see which parts take part`, onclick: choose(p.id) }, p.name)))]
             : []),
         );
+        // After "Leave" the focus comes back to the button of the movement that was left, unless it has gone elsewhere.
+        if (this.focusNext !== null && this.focusNext !== 'play' && this.focusIsFree()) [...this.strideBox.querySelectorAll<HTMLElement>('button[data-id]')].find((b) => b.dataset.id === this.focusNext)?.focus();
+        this.focusNext = null;
       } else {
         const play = h('button', { type: 'button', class: 'stride-play', onclick: () => this.actions.playStride(play.getAttribute('aria-pressed') !== 'true') }, 'Play') as HTMLButtonElement;
         // A round that is not played in life's time does not call its first speed "As in life".
@@ -389,21 +439,11 @@ export class MovePanel {
         const rate = h('span', { class: 'stride-rate', title: `How many poses of the ${word} this machine draws in a second. The ${word} takes its true time on any machine; a slow one shows fewer poses of it.` }, '');
         // Said in words as well: on a small window the gap between the feet and the floor is three pixels at the most.
         const ground = stride.ground === null ? null : h('p', { class: 'stride-leg stride-ground', title: 'Which foot is on the ground at this place of the stride' });
-        // A process: the view does not move by itself, so a line under its name says where it is seen, with the button
-        // that goes there, until the user has gone there once.
-        const goTo =
-          stride.frame === null
-            ? null
-            : h(
-                'p',
-                { class: 'stride-go' },
-                h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.goToFrame() }, `Go to ${stride.frame}`),
-                ' to see it.',
-              );
-        this.strideParts = { play, input, output, rate, speed, legs, ground, goTo };
+        this.strideParts = { play, input, output, rate, speed, legs, ground };
+        // The name, "Play" and the speed on one line; the slider; one line of buttons. A process's "Go to …" names
+        // where it is seen by its own words: the view does not move by itself.
         this.strideBox.replaceChildren(
           h('div', { class: 'stride-head' }, h('strong', {}, stride.name), play, speed),
-          ...(goTo ? [goTo] : []),
           h('div', { class: 'stride-at' }, h('label', { for: 'move-stride-at' }, `${word.charAt(0).toUpperCase()}${word.slice(1)} `, output), rate),
           input,
           // The buttons stand above the lines of the phases, whose length changes as the stride plays: below them, a
@@ -412,16 +452,29 @@ export class MovePanel {
             'div',
             { class: 'stride-buttons' },
             ...(stride.frame !== null
-              ? [h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.goToFrame() }, `Go to ${stride.frame}`)]
+              ? [h('button', { type: 'button', title: `Turn the view to ${stride.frame}, from the front`, onclick: () => this.actions.showFrame() }, `Go to ${stride.frame}`)]
               : [
                   h('button', { type: 'button', title: 'Turn the view to the whole body from its right side', onclick: () => this.actions.showStride('side') }, 'From the side'),
                   h('button', { type: 'button', title: 'Turn the view to the whole body from the front', onclick: () => this.actions.showStride('front') }, 'From the front'),
                 ]),
-            h('button', { type: 'button', title: 'Put the body back to rest and move the joints by hand again', onclick: () => this.actions.chooseAnimation(null) }, 'Leave'),
+            h(
+              'button',
+              {
+                type: 'button',
+                title: 'Put the body back to rest and move the joints by hand again',
+                onclick: () => {
+                  this.focusNext = stride.id;
+                  this.actions.chooseAnimation(null);
+                },
+              },
+              'Leave',
+            ),
           ),
           ...legs,
           ...(ground ? [ground] : []),
         );
+        if (this.focusNext === 'play' && this.focusIsFree()) play.focus();
+        this.focusNext = null;
       }
     }
     const parts = this.strideParts;
@@ -462,10 +515,9 @@ export class MovePanel {
     });
   }
 
-  /** "Go to …": turns the view to the process's frame; the line that pointed there has done its work for this choice. */
-  private goToFrame(): void {
-    this.actions.showFrame();
-    if (this.strideParts?.goTo) this.strideParts.goTo.hidden = true;
+  /** What a movement or a process is, in a few lines: folded under "About walking", "About a deep breath". Built once for each choice, outside the rows that are drawn anew while it plays, so that a click on it is never lost. */
+  private aboutFold(stride: StrideView): HTMLElement {
+    return this.fold(`${stride.id}|about`, `About ${stride.name.charAt(0).toLowerCase()}${stride.name.slice(1)}`, [h('p', {}, stride.about)], 'stride-about');
   }
 
   /** The muscles that work at this place of the stride, leg by leg, and what the model does not show. Drawn anew only when a muscle begins or ends its work. */
@@ -507,8 +559,13 @@ export class MovePanel {
       ),
     ),
   );
-    this.activeBox.replaceChildren(
-      h('p', { class: 'move-note' }, stride.about),
+    if (this.strideRowsFor !== stride.id || !this.strideRowsBox?.isConnected) {
+      this.strideRowsBox = h('div', { class: 'move-round' });
+      this.strideRowsFor = stride.id;
+      this.activeBox.replaceChildren(this.aboutFold(stride), this.strideRowsBox);
+    }
+    this.redraw(
+      this.strideRowsBox,
       ...stride.legs.flatMap((leg) => [
         h('h3', {}, `${leg.side.charAt(0).toUpperCase()}${leg.side.slice(1)} leg: ${leg.phase.split(':')[0]!.toLowerCase()}`),
         h('p', { class: 'move-term' }, leg.phase.split(': ').slice(1).join(': ')),
@@ -551,21 +608,16 @@ export class MovePanel {
       if (parts.length > 0) this.actions.select({ type: 'part', index: parts[0]! }, false);
     };
     // A process's long sections stand folded until they are opened; what was opened stays open when the rows are drawn anew.
-    const fold = (title: string, ...content: (Node | string)[]) => {
-      const key = `${stride.id}|${title}`;
-      const details = h('details', { class: 'move-fold', open: this.unfolded.has(key) }, h('summary', {}, h('h3', {}, title)), ...content) as HTMLDetailsElement;
-      details.addEventListener('toggle', () => (details.open ? this.unfolded.add(key) : this.unfolded.delete(key)));
-      return details;
-    };
+    const fold = (title: string, ...content: (Node | string)[]) => this.fold(`${stride.id}|${title}`, h('h3', {}, title), content);
     const [term, ...plain] = body.phase.split(': ');
     if (this.roundFoldsFor !== stride.id || !this.roundRows?.isConnected || !this.roundFolds?.isConnected) {
       this.roundRows = h('div', { class: 'move-round' });
       this.roundFolds = h('div', { class: 'move-round' }, ...this.roundFoldsOf(stride, fold, cite, sentence, select));
       this.roundFoldsFor = stride.id;
-      this.activeBox.replaceChildren(this.roundRows, this.roundFolds);
+      this.activeBox.replaceChildren(this.aboutFold(stride), this.roundRows, this.roundFolds);
     }
-    this.roundRows.replaceChildren(
-      h('p', { class: 'move-note' }, stride.about),
+    this.redraw(
+      this.roundRows,
       h('h3', {}, term ?? ''),
       h('p', { class: 'move-term' }, plain.join(': ')),
       body.rows.length === 0
@@ -667,7 +719,8 @@ export class MovePanel {
       this.inputs.clear();
       this.sliderList.replaceChildren(
         ...sliders.map((slider) => {
-          const id = `move-${slider.jointId}-${slider.axis}`;
+          // An id holds no space: aria-describedby reads a list of ids, and "lateral flexion" would be two of them.
+          const id = `move-${slider.jointId}-${slider.axis}`.replace(/[^\w-]/g, '-');
           const value = h('output', { for: id }, '');
           const input = h('input', {
             id,
@@ -691,24 +744,32 @@ export class MovePanel {
             },
             'Show',
           );
-          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note, show });
+          // A small mark under the track where the joint is at rest; its place is set with the ends, below.
+          const tick = h('span', { class: 'rest-tick', 'aria-hidden': 'true' });
+          this.inputs.set(`${slider.jointId} ${slider.axis}`, { input, value, note, show, tick });
+          // One card: the title and its value; the track with "Show" beside it; the two ends, each arrow kept with its last word.
           return h(
             'li',
-            {},
-            h('div', { class: 'move-slider-head' }, h('label', { for: id }, slider.title, ' ', value), show),
-            input,
-            h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀ ${slider.back}`), h('span', {}, `${slider.forth} ▶`)),
+            { class: 'move-card' },
+            h('div', { class: 'move-slider-head' }, h('label', { for: id }, slider.title, ' ', value)),
+            h('div', { class: 'move-track-row' }, h('div', { class: 'move-track' }, input, tick), show),
+            h('span', { class: 'move-ends', id: `${id}-ends` }, h('span', {}, `◀\u00a0${slider.back}`), h('span', {}, `${slider.forth}\u00a0▶`)),
             note,
           );
         }),
       );
     }
+    let ringed = false;
     for (const slider of sliders) {
       const known = this.inputs.get(`${slider.jointId} ${slider.axis}`);
       if (!known) continue;
       // The ends first: a value beyond them would be cut.
       if (known.input.min !== String(slider.min)) known.input.min = String(slider.min);
       if (known.input.max !== String(slider.max)) known.input.max = String(slider.max);
+      // Rest lies at this share of the track, between the thumb's two end places (a thumb 16 pixels wide).
+      const share = slider.min < 0 && slider.max > 0 ? -slider.min / (slider.max - slider.min) : null;
+      known.tick.hidden = share === null;
+      if (share !== null) known.tick.style.left = `calc(8px + (100% - 16px) * ${share.toFixed(4)})`;
       if (known.note.textContent !== (slider.note ?? '')) known.note.textContent = slider.note ?? '';
       if (Number(known.input.value) !== slider.value) known.input.value = String(slider.value);
       known.value.textContent = slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))}°`;
@@ -716,16 +777,21 @@ export class MovePanel {
       known.input.setAttribute('aria-valuetext', slider.value === 0 ? 'at rest' : `${Math.abs(Math.round(slider.value))} degrees: ${slider.value > 0 ? slider.forth : slider.back}`);
       // The button stands out where it would help; nothing moves, and no text changes its place.
       const helps = this.actions.showHelps(slider.jointId, slider.axis);
+      ringed ||= helps;
       if (known.show.classList.contains('move-show-helps') !== helps) {
         known.show.classList.toggle('move-show-helps', helps);
         known.show.title = helps ? `From where you look now, a movement of this slider is hard to see. ${SHOW_TITLE}` : SHOW_TITLE;
       }
     }
+    this.ringNote.hidden = !ringed || this.sliderList.hidden;
     const measured = sliders[0]?.measured;
     if (measured !== this.measuredText) {
       this.measuredText = measured;
       this.sliderList.querySelector('.move-measured')?.remove();
-      if (measured) this.sliderList.append(h('li', { class: 'move-measured move-note' }, `Where this joint turns is measured on this model: ${measured}.`));
+      if (measured)
+        this.sliderList.append(
+          h('li', { class: 'move-measured' }, this.fold(`${this.chosen}|${FOLD_TITLES.measured}`, FOLD_TITLES.measured, [h('p', {}, `Where this joint turns is measured on this model: ${measured}.`)], 'move-measured-fold')),
+        );
     }
   }
 
@@ -738,7 +804,8 @@ export class MovePanel {
     // The list is redrawn at every step; only the name of the movement is said aloud, when it changes.
     if ((active?.name ?? '') !== this.announce.textContent) this.announce.textContent = active?.name ?? '';
     if (!active) {
-      this.activeBox.replaceChildren(h('p', { class: 'move-hint' }, 'At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.'));
+      this.rolesText = '';
+      this.redraw(this.activeBox, h('p', { class: 'move-hint' }, 'At rest nothing is marked. Move a joint to see which muscles work, which give way and which ligaments tighten.'));
       return;
     }
     // What the drawing shows of a muscle: whether it is getting shorter or
@@ -785,7 +852,16 @@ export class MovePanel {
           ),
         ),
       );
-    this.activeBox.replaceChildren(
+    // The method is the detail, folded after the rows, which are the task and stay open. It is built again only when
+    // its words change, so that a click on it is not lost while a slider is dragged.
+    const rolesText = `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. The textbook speaks of ligaments at the end of a movement; "tightening" and "slackening" on the way there is this app's reading. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`;
+    if (rolesText !== this.rolesText || !this.activeRows?.isConnected) {
+      this.rolesText = rolesText;
+      this.activeRows = h('div', { class: 'move-round' });
+      this.activeBox.replaceChildren(this.activeRows, this.fold(`move|${FOLD_TITLES.roles}`, FOLD_TITLES.roles, [h('p', {}, rolesText)], 'move-rules'));
+    }
+    this.redraw(
+      this.activeRows,
       h('h3', {}, active.name),
       h('p', { class: 'move-term' }, active.term),
       rowsOf(active.rows),
@@ -801,11 +877,6 @@ export class MovePanel {
             ...also.flatMap((other) => [h('h3', { class: 'move-also' }, `Held: ${other.name}`), h('p', { class: 'move-term' }, other.term), rowsOf(other.rows)]),
           ]
         : []),
-      h(
-        'p',
-        { class: 'move-note' },
-        `Which muscles work and which ligaments tighten: from the textbook, ${active.rolesSource}. The textbook speaks of ligaments at the end of a movement; "tightening" and "slackening" on the way there is this app's reading. "Gives way" is this app's rule: the muscles that make the opposite movement. How far the joint goes: typical values, ${active.rangeSource}. Lengths "in this drawing" are measured on the bent model, not on a body.`,
-      ),
     );
   }
 }
