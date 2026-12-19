@@ -1,8 +1,8 @@
 # Technical Debt Register
 
-Status: Thirteen active items and five resolved, 2026-12-19
+Status: Thirteen active items and six resolved, 2026-12-19
 
-Last substantive update: 2026-12-19, at the close of goal 16: TD-018 added on the owner session's word. Before it, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
+Last substantive update: 2026-12-19, at the close of goal 15: TD-006 resolved. Before it, in goal 15: TD-019 added on the owner session's word. Before it, at the close of goal 16: TD-018 added on the owner session's word. Before it, at the close of goal 14: TD-014 resolved. Before it, in goal 14: TD-017's second trial added; TD-001 and TD-002 brought up to the mended vein, the audit's sides, the search's answer and the sides test; TD-006 held by a test; TD-003, TD-005, TD-012 and TD-016 brought up to version 0.13.0 and measured again where they give figures. Before it, 2026-12-18, at the close of goal 13: TD-015 resolved, TD-017 added on the owner session's word. Before it, in goal 13: TD-003 rewritten from the height measured under one runner's legs, TD-012 brought up to it. Before it, at the close of goal 12: TD-010 and TD-013 resolved, TD-016 added as an open question on the owner session's word. Before it, at goal 12's slice 5: TD-010 and TD-013 promoted into the goal and remedied, TD-003 and TD-012 brought up to it, TD-005 left waiting. Before it, in goal 12, TD-015 added on the owner session's word. Before it, 2026-12-17, in goal 11: TD-009 resolved, TD-013 and TD-014 added. Before it, at the close of goal 10: TD-012 added on the owner session's word, and TD-008's 39 points accepted. Before it, at the handover of goal 10: TD-009, TD-010 and TD-011 added, each an exception that the owner session accepted, under its rule that the register is where the next agent looks for one; TD-004, TD-007 and TD-008 brought up to goal 10
 
 Authority: Accepted deferred recommendations; not implementation authorization
 
@@ -69,18 +69,6 @@ Reason for postponement: the owner session, 2026-12-10: "alternative 1, walking 
 Revisit trigger: walking's pelvis moves; a text that says from where the hip is counted in walking; a user or the owner finds the landing misleading. Goal 12 moved running's pelvis and left walking's still, as its plan said.
 Evidence: [evidence](workstreams/archive/2026/2026-12-10-feat-running/evidence.md), "Walking with its hip not held"; `docs/workstreams/archive/2026/2026-12-10-feat-running/trial/walking-hip-not-held.txt`, all 200 rows of both runs.
 Dependencies and cautions: the measure was made in the page's memory alone; walking's file was not changed. Measured again on 2026-12-19 in goal 14, at every half per cent, with the same figures: 28.4 and 28.9 mm at the landings, on the floor from 6.5 and 57 per cent, a rise and fall of 35.8 mm; the app's entry under "Not shown" now says 6.5, where it said 8 from a measure at every second per cent. A hip at 20 degrees would pass the model's limit, and walking's hip keys are set by the builder: a further pass of a limit needs the owner's yes before it is built (the owner session, 2026-12-10).
-
-### TD-006: 24 rows marked "1918 and today differ" name OpenStax as today's text
-
-State: Deferred
-Area: movements of joints, the comparison with textbooks of today
-Date: 2026-12-15
-Problem and impact: of the 36 rows in `src/content/movements/` that the app marks "1918 and today differ", 24 name OpenStax "Anatomy and Physiology 2e" in `today.source`, three of them beside an article of StatPearls: hip 6; elbow, fingers, neck, shoulder, sole, thumb and toes 2 each; forearm, jaw, knee and wrist 1 each. Each was added or marked because of a comparison with that book in goals 4 and 5. Its pages say, in a folded block that the builder's reading of 2026-12-03 did not open, that the book may not be taken into language models without its publisher's written permission. The app shows the book's name in those 24 places. What a row says of today's books is in this project's own words.
-Accepted remedy: none now. Carrying the 24 rows to another text, row by row, is a goal of its own: where StatPearls or another text that may be read says the same, the row names that text; where none does, the row loses its mark or its place, and the count in the README and in the test changes with it.
-Reason for postponement: the owner session, 2026-12-15: "The 24 rows stay as released until the human has spoken"; "carrying them to another text is a goal of its own." OpenStax is not read, to compare or otherwise, until the human says otherwise.
-Revisit trigger: the human's word on OpenStax; a permission of its publisher; before version 1.0.
-Evidence: [evidence](workstreams/archive/2026/2026-12-16-feat-processes/evidence.md), "OpenStax: out of the guides, and what of it stands in the repository"; the notes of what was compared, [gray-passages.md](dev/gray-passages.md).
-Dependencies and cautions: the README says that the rows were compared with OpenStax, and `tests/movement.test.ts` lets `today.source` begin with its name; both stand until the rows are carried over. Since goal 14 the same test names the 24 rows and fails on any other row that names OpenStax. On 2026-12-15 the nine words of its table that two rows of the neck carried in their source line were taken out, and the quoted words of its tables in the notes on Gray's passages were put in the builder's own words.
 
 ### TD-007: The chest's muscles do not follow the ribs
 
@@ -180,7 +168,27 @@ Revisit trigger: the next goal on the interface; a user who meets one; before ve
 Evidence: goal 16's [evidence](workstreams/archive/2026/2026-12-19-feat-ui-polish/evidence.md), "The fresh reader's first ten minutes".
 Dependencies and cautions: the reader is a model, not a person, and its pane drew about one frame a second, so nothing about timing was judged. Fault 4 of the same report, Move opening scrolled down on a phone, was mended in goal 16. Goal 14's fresh reader saw faults 5, 8 and 9 too.
 
+### TD-019: Twelve older StatPearls rows lack the NBK number and the date
+
+State: Deferred
+Area: movements of joints, the comparison with textbooks of today
+Date: 2026-12-19
+Problem and impact: twelve rows marked "1918 and today differ" name a StatPearls article by its title and a section only, without the NBK number, the date of the update and "via Europe PMC" that goal 15 gave the 20 rows it carried over. A reader cannot tell which version of the article was read.
+Accepted remedy: a later goal reads the twelve articles again first, through Europe PMC's REST API, and then gives each row the full form, or changes the row where the article now says otherwise.
+Reason for postponement: outside goal 15's scope, the 24 rows that named OpenStax. The owner session, 2026-12-19, at its approval of plan-1: "leave the twelve older StatPearls rows for later. Add one line to the debt register: they lack the NBK number and the date, and a later goal reads them again first."
+Revisit trigger: the next goal on the movement tables; before version 1.0.
+Evidence: goal 15's [plan](workstreams/archive/2026/2026-12-19-fix-statpearls-rows/plan.md), question 3.
+
 ## Resolved or Closed Debt
+
+### TD-006: 24 rows marked "1918 and today differ" named OpenStax as today's text
+
+State: Resolved, 2026-12-19, goal 15, accepted by the owner session at `632b283`
+Area: movements of joints, the comparison with textbooks of today
+Problem: 24 rows in `src/content/movements/` named OpenStax "Anatomy and Physiology 2e" in `today.source`, a book whose pages say it may not be taken into language models without its publisher's written permission.
+Remedy: each row was compared again with an article of StatPearls, read one at a time through Europe PMC's REST API. 20 rows keep their mark and name their article, its NBK number, the date of its update and "via Europe PMC"; the two semispinalis capitis rows of the neck lose their mark, as StatPearls agrees with Gray; the deltoid's hinder fibres in turning the arm outwards and the deltoid ligament in turning the sole outwards lose their place; the outer-ankle row keeps only the calcaneofibular ligament. 32 rows now differ and 9 are not named by Gray. `tests/movement.test.ts` fails on any row that names OpenStax and on any `today.source` that does not begin with "StatPearls, ".
+What stays: dated notes in `docs/dev/gray-passages.md` still name OpenStax, as the record of what was read in goals 4 and 5. Twelve older StatPearls rows lack the NBK number and the date (TD-019).
+Evidence: goal 15's [plan](workstreams/archive/2026/2026-12-19-fix-statpearls-rows/plan.md) and [evidence](workstreams/archive/2026/2026-12-19-fix-statpearls-rows/evidence.md).
 
 ### TD-014: The skin nerve at the back of the thigh hung free
 
